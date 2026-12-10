@@ -1,0 +1,144 @@
+{
+  "steps": [
+    {
+      "id": "warm-flat",
+      "type": "cloze",
+      "label": "Warm-up · from the last lesson",
+      "review": false,
+      "text": "At the top of a peak or the bottom of a dip, the tangent line is {{flat}}, so the derivative there equals {{zero}}.",
+      "distractors": [
+        "steep",
+        "one"
+      ],
+      "explain": "Flat tangent, zero slope. That is how calculus finds maximums and minimums."
+    },
+    {
+      "id": "pr-intro",
+      "type": "text",
+      "md": "## A shortcut: the power rule\n\nComputing limits every time would be slow. For powers of $x$ there's a beautiful shortcut:\n\n$$\\frac{d}{dx}\\, x^n = n\\,x^{n-1}$$\n\n**Bring the power down in front, then lower it by one.**\n\n| Function | Derivative |\n|---|---|\n| $x^2$ | $2x$ |\n| $x^3$ | $3x^2$ |\n| $x^5$ | $5x^4$ |\n| $x$ | $1$ |"
+    },
+    {
+      "id": "pr-build",
+      "type": "build",
+      "prompt": "Build the derivative of $x^4$.",
+      "answer": [
+        "$4$",
+        "$x^3$"
+      ],
+      "distractors": [
+        "$x^4$",
+        "$3$",
+        "$x^5$"
+      ],
+      "explain": "Bring down the $4$, then lower the power: $4x^3$."
+    },
+    {
+      "id": "pr-order",
+      "type": "order",
+      "prompt": "Worked example: put the steps for differentiating $3x^5$ in order.",
+      "items": [
+        "Keep the constant $3$ in front",
+        "Multiply by the power: $3 \\cdot 5$",
+        "Lower the power by one: $x^4$",
+        "Simplify: $15x^4$"
+      ],
+      "explain": "Constants ride along in front. The power comes down and multiplies ($3 \\cdot 5 = 15$), then the power drops by one: $15x^4$."
+    },
+    {
+      "id": "pr-input",
+      "type": "input",
+      "prompt": "If $f(x) = x^{{=n}}$, what is $f'({=a})$?",
+      "answer": "=n*a^(n-1)",
+      "hint": "First find $f'(x) = {=n}x^{{=n-1}}$, then plug in ${=a}$.",
+      "explain": "$f'(x) = {=n}x^{{=n-1}}$, so $f'({=a}) = {=n} \\cdot {=a^(n-1)} = {=n*a^(n-1)}$. Differentiate first, then plug in.",
+      "vars": {
+        "n": [
+          2,
+          3,
+          4
+        ],
+        "a": [
+          2,
+          3
+        ]
+      },
+      "mistakes": [
+        {
+          "answer": "=a^n",
+          "feedback": "That is $f({=a})$, the function's value. Differentiate first, then plug in."
+        }
+      ]
+    },
+    {
+      "id": "pr-formula",
+      "type": "input",
+      "math": true,
+      "prompt": "Differentiate $f(x) = x^3 + 2x$. Type $f'(x)$.",
+      "answer": "3x^2 + 2",
+      "hint": "Use the power rule on each term separately. $2x$ is $2x^1$.",
+      "explain": "$\\frac{d}{dx}x^3 = 3x^2$ and $\\frac{d}{dx}2x = 2$, so $f'(x) = 3x^2 + 2$. Any equivalent form, like $2 + 3x^2$, counts.",
+      "mistakes": [
+        {
+          "answer": "3x^2",
+          "feedback": "The $2x$ term has a derivative too: its slope is $2$."
+        },
+        {
+          "answer": "3x^2 + 2x",
+          "feedback": "$2x$ differentiates to $2$, not $2x$: bring the power 1 down and lower it to $x^0 = 1$."
+        },
+        {
+          "answer": "x^2 + 2",
+          "feedback": "Bring the power down in front: $x^3$ becomes $3x^2$."
+        }
+      ]
+    },
+    {
+      "id": "pr-graph",
+      "type": "graph",
+      "md": "Here's $x^n$ (blue) and its derivative $n\\,x^{n-1}$ (pink). Slide $n$ and notice the derivative is always one power lower.",
+      "x": [
+        -2,
+        2
+      ],
+      "y": [
+        -3,
+        4
+      ],
+      "params": [
+        {
+          "name": "n",
+          "label": "$n$",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "value": 2,
+          "digits": 0
+        }
+      ],
+      "plots": [
+        {
+          "name": "f",
+          "expr": "x^n",
+          "color": "aqua",
+          "label": "xⁿ"
+        },
+        {
+          "expr": "n*x^(n-1)",
+          "color": "rose",
+          "label": "n·xⁿ⁻¹"
+        }
+      ]
+    },
+    {
+      "id": "pr-cloze",
+      "type": "cloze",
+      "text": "The derivative of $x^{10}$ is {{$10x^9$}}, and the derivative of $7$ is {{$0$}}.",
+      "distractors": [
+        "$10x^{11}$",
+        "$7$",
+        "$x^9$"
+      ],
+      "explain": "Constants don't change, so their rate of change is zero."
+    }
+  ]
+}

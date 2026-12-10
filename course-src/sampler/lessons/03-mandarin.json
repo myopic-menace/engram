@@ -1,0 +1,138 @@
+{
+  "steps": [
+    {
+      "id": "predict-nihao",
+      "type": "choice",
+      "predict": true,
+      "prompt": "你好 is made of 你 (*you*) + 好 (*good*). What do you think it means?",
+      "options": [
+        "Hello",
+        "You're good at this",
+        "How are you?",
+        "Goodbye"
+      ],
+      "answer": 0,
+      "explain": "你好 (**nǐ hǎo**) means **hello** — literally *you good*. It's the everyday greeting."
+    },
+    {
+      "id": "words-1",
+      "type": "words",
+      "ids": [
+        "ni",
+        "hao",
+        "nihao",
+        "wo"
+      ],
+      "md": "Tap 🔊 to hear each word, and 🐢 to hear it slowly. Mandarin has **tones**: the mark over the vowel shows how the pitch moves."
+    },
+    {
+      "id": "listen-1",
+      "type": "choice",
+      "prompt": "Which word did you hear?",
+      "audio": {
+        "text": "你好"
+      },
+      "options": [
+        "你好 · nǐ hǎo",
+        "我 · wǒ",
+        "好 · hǎo"
+      ],
+      "answer": 0,
+      "explain": "You heard **你好** (nǐ hǎo), *hello*."
+    },
+    {
+      "id": "write-nihao",
+      "type": "write",
+      "chars": "你好",
+      "mode": "trace",
+      "prompt": "Now write **你好** (*hello*). Tap **Watch** to see the stroke order, then trace each stroke.",
+      "explain": "Strokes go roughly **top to bottom, left to right**, and you finish a box's frame before closing it."
+    },
+    {
+      "id": "words-2",
+      "type": "words",
+      "ids": [
+        "shi",
+        "bu",
+        "xiexie",
+        "zaijian"
+      ]
+    },
+    {
+      "id": "order-text",
+      "type": "text",
+      "md": "## Sentences snap together\n\nMandarin word order is a lot like English, and verbs never change form:\n\n- 我是学生。 *I am a student.*\n- 我不是老师。 *I am not a teacher.* (不 goes right before the verb.)\n\nTap any word you've learned to hear it and see what it means."
+    },
+    {
+      "id": "build-sentence",
+      "type": "build",
+      "prompt": "Build the sentence: **I'm not well.**",
+      "answer": [
+        "我",
+        "不",
+        "好"
+      ],
+      "distractors": [
+        "你",
+        "是"
+      ],
+      "explain": "**我不好** (wǒ bù hǎo): *I not good*. Mandarin puts 不 (not) right before the word it negates, and needs no 'am'."
+    },
+    {
+      "id": "match-meanings",
+      "type": "match",
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        [
+          "我",
+          "I, me"
+        ],
+        [
+          "不",
+          "not"
+        ],
+        [
+          "谢谢",
+          "thank you"
+        ],
+        [
+          "再见",
+          "goodbye"
+        ]
+      ],
+      "explain": "These four, plus 你好, cover a surprising amount of polite everyday conversation."
+    },
+    {
+      "id": "write-wo",
+      "type": "write",
+      "chars": "我",
+      "mode": "recall",
+      "prompt": "From memory: write **我** (*I, me*). A hint appears if you get stuck.",
+      "hint": "Seven strokes. It starts with a short sloping stroke at the top left."
+    },
+    {
+      "id": "door",
+      "type": "choice",
+      "label": "Apply it somewhere new",
+      "prompt": "A colleague holds the door open for you. What do you say?",
+      "options": [
+        "谢谢",
+        "再见",
+        "你好",
+        "不"
+      ],
+      "answer": 0,
+      "audio": {
+        "text": "谢谢"
+      },
+      "autoplay": false,
+      "feedback": [
+        null,
+        "再见 is goodbye.",
+        "你好 is hello: fine as a greeting, but it doesn't thank them.",
+        "不 means not."
+      ],
+      "explain": "**谢谢** (xièxie): *thank you*. Tap 🔊 to hear it again."
+    }
+  ]
+}

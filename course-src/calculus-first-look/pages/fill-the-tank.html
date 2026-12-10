@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 92px; gap: 14px; align-items: stretch; }
+  canvas { width: 100%; display: block; border-radius: 18px; }
+  .tank { position: relative; border-radius: 18px; border: 1.5px solid var(--edge); overflow: hidden; background: rgba(10,16,32,.45); min-height: 210px; }
+  .water { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(168,228,242,.85), rgba(179,164,232,.75)); transition: height .12s linear; }
+  .water::before { content: ""; position: absolute; left: -20%; right: -20%; top: -6px; height: 12px; border-radius: 50%; background: rgba(211,239,247,.6); filter: blur(2px); }
+  .lvl { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-weight: 750; font-size: 15px; z-index: 2; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+</style>
+</head>
+<body>
+  <h3>Fill the tank</h3>
+  <p class="e-muted e-small">Water flows in at a changing <b style="color:var(--rose)">rate</b> $r(t)$. Drag time forward: the <b style="color:var(--aqua)">shaded area</b> under the rate curve <i>is</i> the water in the tank.</p>
+  <div class="wrap">
+    <div class="e-glass" style="padding:0"><canvas id="c"></canvas></div>
+    <div class="tank"><div class="lvl" id="lvl">0 L</div><div class="water" id="w"></div></div>
+  </div>
+  <div class="e-row" style="margin-top:12px;flex-wrap:nowrap"><span class="e-muted">t</span><input type="range" id="t" min="0" max="10" step="0.05" value="0"><button class="e-btn" id="play" style="min-height:40px;padding:0 14px">▶</button></div>
+  <div class="stats"><div class="e-stat">rate now <b id="r">0</b> L/min</div><div class="e-stat">total <b id="tot">0</b> L</div></div>
+  <p class="e-small e-muted" style="margin-top:10px">Notice: when the rate is high, the tank fills fast. The rate is the <b>derivative</b> of the total; the total is the <b>integral</b> of the rate.</p>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var r = function (t) { return 2 + 1.5 * Math.sin(t * 0.9) + 0.25 * t; };
+  function total(t) { var n = 200, h = t / n, s = 0; for (var k = 0; k < n; k++) s += r((k + 0.5) * h) * h; return s; }
+  var MAX = total(10), cv = document.getElementById('c'), ctx = cv.getContext('2d'), sl = document.getElementById('t');
+  var W, H, dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  function px(t) { return 26 + t / 10 * (W - 36); } function py(v) { return H - 22 - v / 6 * (H - 34); }
+  function size() { W = cv.clientWidth; H = 210; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+  function draw() {
+    if (!W) return;
+    var t = parseFloat(sl.value);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(211,239,247,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(10), py(0)); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(0), 6); ctx.stroke();
+    ctx.fillStyle = 'rgba(202,212,229,.55)'; ctx.font = '11px system-ui'; ctx.fillText('time', W - 34, H - 6); ctx.fillText('rate', 32, 14);
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(168,228,242,.5)'); g.addColorStop(1, 'rgba(179,164,232,.15)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(px(0), py(0));
+    for (var k = 0; k <= 120; k++) { var x = t * k / 120; ctx.lineTo(px(x), py(r(x))); }
+    ctx.lineTo(px(t), py(0)); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = Engram.color('rose'); ctx.lineWidth = 3; ctx.beginPath();
+    for (k = 0; k <= 200; k++) { x = 10 * k / 200; k ? ctx.lineTo(px(x), py(r(x))) : ctx.moveTo(px(x), py(r(x))); } ctx.stroke();
+    ctx.fillStyle = '#F0F4FA'; ctx.beginPath(); ctx.arc(px(t), py(r(t)), 6, 0, 7); ctx.fill();
+    var tot = total(t);
+    document.getElementById('w').style.height = (tot / MAX * 100) + '%';
+    document.getElementById('lvl').textContent = tot.toFixed(1) + ' L';
+    document.getElementById('r').textContent = r(t).toFixed(2);
+    document.getElementById('tot').textContent = tot.toFixed(1);
+  }
+  var timer = null;
+  document.getElementById('play').onclick = function () {
+    if (timer) { clearInterval(timer); timer = null; this.textContent = '▶'; return; }
+    if (+sl.value >= 10) sl.value = 0;
+    var b = this; b.textContent = '❚❚';
+    timer = setInterval(function () { sl.value = Math.min(10, +sl.value + 0.05); draw(); if (+sl.value >= 10) { clearInterval(timer); timer = null; b.textContent = '▶'; Engram.haptic('success'); Engram.save({ watched: true }); } }, 30);
+  };
+  sl.addEventListener('input', draw);
+  Engram.onReady(function (info) { size(); Engram.renderMath(document.body); if (info.saved && info.saved.watched) { sl.value = 10; draw(); } });
+  window.addEventListener('resize', size);
+})();
+</script>
+</body>
+</html>

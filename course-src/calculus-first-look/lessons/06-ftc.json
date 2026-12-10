@@ -1,0 +1,92 @@
+{
+  "steps": [
+    {
+      "id": "warm-integral",
+      "type": "choice",
+      "label": "Warm-up · from earlier lessons",
+      "review": false,
+      "prompt": "From memory: what does $\\int_a^b f(x)\\,dx$ represent?",
+      "options": [
+        "The signed area under $f$ from $a$ to $b$",
+        "The slope of $f$ at $b$",
+        "The value $f$ approaches near $a$",
+        "The highest point of $f$ between $a$ and $b$"
+      ],
+      "answer": 0,
+      "explain": "An integral adds up infinitely many thin slices: the area under the curve, counting area below the axis as negative."
+    },
+    {
+      "id": "ftc-intro",
+      "type": "text",
+      "md": "## The big connection\n\nHere's the surprise that launched modern science: **derivatives and integrals are opposites.**\n\n- Integrating a *rate* gives the *total* change.\n- Differentiating a *total* gives back the *rate*.\n\nThis is the **Fundamental Theorem of Calculus**:\n\n$$\\int_a^b f'(x)\\,dx = f(b) - f(a)$$"
+    },
+    {
+      "id": "tank",
+      "type": "page",
+      "src": "pages/fill-the-tank.html",
+      "explain": "Watch the rate and the total move together."
+    },
+    {
+      "id": "ftc-match",
+      "type": "match",
+      "prompt": "Match each rate to what integrating it gives you.",
+      "pairs": [
+        [
+          "Speed",
+          "Distance"
+        ],
+        [
+          "Flow rate (L/min)",
+          "Water in the tank"
+        ],
+        [
+          "Growth rate",
+          "Population"
+        ],
+        [
+          "Pay per hour",
+          "Total earnings"
+        ]
+      ],
+      "explain": "Integrating a rate over time always gives the total amount of the thing that rate is measuring."
+    },
+    {
+      "id": "ftc-compute",
+      "type": "input",
+      "prompt": "Using $\\int_a^b f'(x)\\,dx = f(b)-f(a)$ with $f(x) = x^2$: what is $\\displaystyle\\int_1^3 2x\\,dx$?",
+      "answer": 8,
+      "hint": "$2x$ is the derivative of $x^2$. Compute $3^2 - 1^2$.",
+      "explain": "$f(3) - f(1) = 9 - 1 = 8$. No rectangles needed!"
+    },
+    {
+      "id": "ftc-cloze",
+      "type": "cloze",
+      "text": "Differentiation and {{integration}} undo each other. Integrating a speed gives {{distance}}.",
+      "distractors": [
+        "multiplication",
+        "acceleration",
+        "time"
+      ],
+      "explain": "This is the Fundamental Theorem: integrate a rate to get a total, differentiate a total to get back the rate."
+    },
+    {
+      "id": "transfer-battery",
+      "type": "choice",
+      "label": "Apply it somewhere new",
+      "prompt": "Your phone logs how fast the battery is draining (percent per hour) all day, and the rate keeps changing. How would you get the **total** percent used?",
+      "options": [
+        "Integrate the drain rate over the day",
+        "Differentiate the drain rate",
+        "Multiply the final drain rate by 24",
+        "Take the limit of the drain rate"
+      ],
+      "answer": 0,
+      "explain": "A changing rate, and you want the total: that is an integral — the area under the drain-rate curve. Multiplying by 24 would only work if the rate never changed."
+    },
+    {
+      "id": "wrap",
+      "type": "text",
+      "md": "## You've seen the whole map\n\n- **Limits** — zoom in until things get simple\n- **Derivatives** — slopes, speeds, rates *right now*\n- **Integrals** — areas, totals, accumulation\n- **FTC** — the bridge between them\n\n> [!success] Course complete\n> Your flashcards are now in the Review tab. Spaced repetition will bring them back right before you'd forget."
+    }
+  ]
+}

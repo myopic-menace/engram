@@ -1,0 +1,193 @@
+{
+  "steps": [
+    {
+      "id": "predict-center",
+      "type": "choice",
+      "predict": true,
+      "prompt": "What do you think is at the very centre of the Earth?",
+      "options": [
+        "A ball of solid metal",
+        "A sea of melted rock",
+        "A hollow space",
+        "Hot gas"
+      ],
+      "answer": 0,
+      "explain": "It's a **solid ball of iron and nickel** about 2,400 km across — hotter than the surface of the Sun, yet solid. Let's see why."
+    },
+    {
+      "id": "layers-text",
+      "type": "text",
+      "md": "## Four layers, like a peach\n\n- **Crust**: the thin, rocky skin we live on — the peach's skin.\n- **Mantle**: hot rock that flows *very* slowly, like stiff toffee. It's most of Earth's volume.\n- **Outer core**: melted iron and nickel. Its swirling makes Earth's magnetic field.\n- **Inner core**: solid iron and nickel. The pressure is so great it can't melt.\n\n> [!key] Deeper means hotter *and* more squeezed\n> Heat tries to melt rock; pressure fights back."
+    },
+    {
+      "id": "layers-tap",
+      "type": "label",
+      "image": "img/earth-layers.svg",
+      "mode": "tap",
+      "targets": [
+        {
+          "id": "crust",
+          "label": "Crust",
+          "x": 50,
+          "y": 3.5,
+          "circle": [
+            50,
+            50,
+            47.5
+          ]
+        },
+        {
+          "id": "mantle",
+          "label": "Mantle",
+          "x": 50,
+          "y": 14.5,
+          "circle": [
+            50,
+            50,
+            45.5
+          ]
+        },
+        {
+          "id": "outer",
+          "label": "Outer core",
+          "x": 50,
+          "y": 32,
+          "circle": [
+            50,
+            50,
+            26
+          ]
+        },
+        {
+          "id": "inner",
+          "label": "Inner core",
+          "x": 50,
+          "y": 50,
+          "circle": [
+            50,
+            50,
+            9
+          ]
+        }
+      ],
+      "prompt": "Tap each layer as it's named.",
+      "explain": "Crust on the outside, then mantle, outer core, and the inner core at the centre. (The crust is drawn thicker than it really is — at true scale it would be thinner than this line.)"
+    },
+    {
+      "id": "liquid-layer",
+      "type": "choice",
+      "prompt": "Which layer is **liquid**?",
+      "options": [
+        "Outer core",
+        "Mantle",
+        "Inner core",
+        "Crust"
+      ],
+      "answer": 0,
+      "feedback": [
+        null,
+        "Close: the mantle flows, but very slowly, like a solid that creeps. It isn't liquid.",
+        "The inner core is even hotter, but the pressure there keeps it solid.",
+        "The crust is solid rock."
+      ],
+      "explain": "The outer core is molten metal. Deeper still, the inner core is hotter but squeezed so hard it stays solid."
+    },
+    {
+      "id": "layers-name",
+      "type": "label",
+      "image": "img/earth-layers.svg",
+      "mode": "name",
+      "targets": [
+        {
+          "id": "crust",
+          "label": "Crust",
+          "x": 50,
+          "y": 3.5,
+          "circle": [
+            50,
+            50,
+            47.5
+          ]
+        },
+        {
+          "id": "mantle",
+          "label": "Mantle",
+          "x": 50,
+          "y": 14.5,
+          "circle": [
+            50,
+            50,
+            45.5
+          ]
+        },
+        {
+          "id": "outer",
+          "label": "Outer core",
+          "x": 50,
+          "y": 32,
+          "circle": [
+            50,
+            50,
+            26
+          ]
+        },
+        {
+          "id": "inner",
+          "label": "Inner core",
+          "x": 50,
+          "y": 50,
+          "circle": [
+            50,
+            50,
+            9
+          ]
+        }
+      ],
+      "distractors": [
+        "Magma chamber",
+        "Atmosphere"
+      ],
+      "prompt": "Name the numbered layers.",
+      "explain": "From the outside in: crust, mantle, outer core, inner core."
+    },
+    {
+      "id": "core-fraction",
+      "type": "input",
+      "prompt": "Earth's radius is about 6,371 km and the inner core's radius is about 1,220 km. Roughly what fraction of the way to the centre is the inner core's edge from the centre? Give a decimal.",
+      "answer": 0.19,
+      "tolerance": 0.02,
+      "hint": "Divide the inner core's radius by Earth's radius.",
+      "explain": "$1220 / 6371 \\approx 0.19$. The inner core reaches about a fifth of the way out from the centre.",
+      "mistakes": [
+        {
+          "answer": 5.2,
+          "feedback": "That's Earth's radius divided by the core's. Flip the fraction."
+        },
+        {
+          "answer": 0.81,
+          "feedback": "That's the part that isn't inner core. The question asks for the core's share."
+        }
+      ]
+    },
+    {
+      "id": "seismic",
+      "type": "choice",
+      "label": "Apply it somewhere new",
+      "prompt": "Some earthquake waves (S-waves) can't travel through liquid. If you set up sensors around the world, what would you expect to find?",
+      "options": [
+        "A 'shadow' on the far side of the Earth where no S-waves arrive",
+        "S-waves arriving everywhere at the same time",
+        "S-waves getting faster through the core",
+        "No S-waves anywhere"
+      ],
+      "answer": 0,
+      "feedback": [
+        null,
+        "That would happen only if the whole Earth were solid.",
+        "They can't pass through the liquid outer core at all.",
+        "S-waves do travel through the solid crust and mantle, so sensors near the quake detect them."
+      ],
+      "explain": "This **S-wave shadow zone** is real, and it's how scientists discovered that the outer core is liquid."
+    }
+  ]
+}

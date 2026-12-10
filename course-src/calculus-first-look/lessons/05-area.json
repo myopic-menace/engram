@@ -1,0 +1,113 @@
+{
+  "steps": [
+    {
+      "id": "warm-power",
+      "type": "build",
+      "label": "Warm-up · from the last lesson",
+      "review": false,
+      "prompt": "From memory: build the derivative of $x^5$.",
+      "answer": [
+        "$5$",
+        "$x^4$"
+      ],
+      "distractors": [
+        "$x^6$",
+        "$4$",
+        "$x^5$"
+      ],
+      "explain": "Power rule: bring the $5$ down, then lower the power by one."
+    },
+    {
+      "id": "area-intro",
+      "type": "text",
+      "md": "## Adding up tiny rectangles\n\nHow do you find the area under a curve? Curves aren't made of nice shapes… but rectangles are.\n\n**Fill the area with thin rectangles and add them up.** The thinner they get, the better the estimate. In the limit, it's exact:\n\n$$\\int_a^b f(x)\\,dx$$\n\nThat stretched S is an old-fashioned **S for sum**."
+    },
+    {
+      "id": "riemann",
+      "type": "graph",
+      "md": "Estimate the area under $f(x) = \\tfrac{1}{2}x^2 + 1$ from $0$ to $3$. Add rectangles until the estimate is within $0.15$ of the true area ($7.5$).",
+      "x": [
+        -0.5,
+        3.5
+      ],
+      "y": [
+        -0.5,
+        6.5
+      ],
+      "params": [
+        {
+          "name": "n",
+          "label": "$n$",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "value": 3,
+          "digits": 0
+        }
+      ],
+      "plots": [
+        {
+          "name": "f",
+          "expr": "0.5x^2+1",
+          "color": "aqua"
+        }
+      ],
+      "riemann": [
+        {
+          "fn": "f",
+          "from": "0",
+          "to": "3",
+          "n": "n",
+          "rule": "left",
+          "color": "violet"
+        }
+      ],
+      "readouts": [
+        {
+          "label": "rectangles",
+          "expr": "(3/n)*(n*1 + 0.5*(3/n)^2*(n-1)*n*(2n-1)/6)",
+          "digits": 3
+        },
+        {
+          "label": "true area",
+          "expr": "area(f,0,3)",
+          "digits": 3
+        }
+      ],
+      "goal": {
+        "expr": "abs(7.5 - (3/n)*(n*1 + 0.5*(3/n)^2*(n-1)*n*(2n-1)/6))",
+        "below": 0.15,
+        "text": "Get the estimate within 0.15 of 7.5"
+      }
+    },
+    {
+      "id": "more-rects",
+      "type": "choice",
+      "prompt": "Why does the rectangle estimate of the area under the curve improve as you add more rectangles?",
+      "options": [
+        "The gaps between the rectangles and the curve shrink",
+        "Rectangles get taller",
+        "The curve changes shape",
+        "The true area increases"
+      ],
+      "answer": 0,
+      "explain": "Thinner rectangles hug the curve more tightly, so less area is missed.",
+      "ref": "riemann"
+    },
+    {
+      "id": "rect-area",
+      "type": "input",
+      "prompt": "A constant speed of $40$ mph for $3$ hours. What's the area under the speed-vs-time graph?",
+      "answer": 120,
+      "unit": "miles",
+      "explain": "It's just a rectangle: $40 \\times 3 = 120$. Area under a **speed** graph is **distance** — that's the odometer from lesson 1!"
+    },
+    {
+      "id": "signed-area",
+      "type": "truefalse",
+      "prompt": "Area **below** the $x$-axis counts as negative in an integral.",
+      "answer": true,
+      "explain": "Integrals measure *signed* area: above the axis adds, below subtracts."
+    }
+  ]
+}

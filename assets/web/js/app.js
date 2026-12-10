@@ -1,0 +1,797 @@
+/* Engram app shell: bridge, state, library, views. */
+(function () {
+  'use strict';
+  var L = window.EngramLogic, MD = window.EngramMD, V = window.EngramValidate, IC = window.ICON;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = MD.esc;
+  var E = window.Engram = window.Engram || {};
+  E.version = '2.11.0';
+
+  /* ================= Bridge ================= */
+  var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
+  Bridge.call = function (method, args) {
+    if (this.native) {
+      var r = window.EngramNative.call(this.token, method, JSON.stringify(args || {}));
+      return r ? JSON.parse(r) : null;
+    }
+    return Preview[method] ? Preview[method](args || {}) : null;
+  };
+  Bridge.async = function (method, args) {
+    var self = this;
+    return new Promise(function (res) {
+      var id = ++self.n;
+      self.pending[id] = res;
+      if (self.native) self.call(method, Object.assign({ cb: id }, args || {}));
+      else Promise.resolve(Preview[method](args || {})).then(function (r) { window.__engramCb(id, JSON.stringify(r)); });
+    });
+  };
+  window.__engramCb = function (id, json) {
+    var f = Bridge.pending[id]; delete Bridge.pending[id];
+    if (f) f(typeof json === 'string' ? JSON.parse(json) : json);
+  };
+
+  /* Desktop preview bridge (preview.py serves /api/*). */
+  var Preview = {
+    getState: function () { try { return { state: localStorage.getItem('engram-state') }; } catch (e) { return { state: null }; } },
+    saveState: function (a) { try { localStorage.setItem('engram-state', a.state); } catch (e) {} return { ok: true }; },
+    listCourses: function () {
+      var x = new XMLHttpRequest(); x.open('GET', '/api/courses', false);
+      try { x.send(); return { courses: JSON.parse(x.responseText) }; } catch (e) { return { courses: [] }; }
+    },
+    importCourse: function () {
+      return pickFile('.zip').then(function (f) {
+        if (!f) return { ok: false, cancelled: true };
+        return fetch('/api/import?name=' + encodeURIComponent(f.name), { method: 'POST', body: f }).then(function (r) { return r.json(); });
+      });
+    },
+    deleteCourse: function (a) { var x = new XMLHttpRequest(); x.open('POST', '/api/delete?id=' + encodeURIComponent(a.id), false); x.send(); return { ok: true }; },
+    exportBackup: function (a) {
+      var blob = new Blob([a.state], { type: 'application/json' }), u = URL.createObjectURL(blob), l = document.createElement('a');
+      l.href = u; l.download = a.name.replace(/\.zip$/, '.json'); l.click(); return { ok: true, note: 'Preview saves progress only' };
+    },
+    importBackup: function () {
+      return pickFile('.json').then(function (f) { return f ? f.text().then(function (t) { return { ok: true, state: t }; }) : { ok: false, cancelled: true }; });
+    },
+    haptic: function () { return null; }, updateWidget: function () { return null; },
+    diag: function () { return { crash: null, errors: '', version: E.version + ' (preview)' }; }, clearDiag: function () { return null; },
+    logError: function (a) { console.warn('[engram]', a.msg); return null; },
+    installSample: function () { return { ok: true, results: [] }; }, exit: function () { return null; }, pendingIntent: function () { return null; }
+  };
+  function pickFile(accept) {
+    return new Promise(function (res) {
+      var i = document.createElement('input'); i.type = 'file'; i.accept = accept;
+      i.onchange = function () { res(i.files[0] || null); };
+      i.click();
+    });
+  }
+
+  /* ================= State ================= */
+  var S; // persisted state
+  var DEFAULTS = { accent: '#BFD2FF', dayStart: 0, dailyLessons: 2, focusMinutes: 15, reviewBatch: 20, haptics: true, reduceMotion: false, retention: 0.9, newPerDay: 20, checkpointEvery: 0, textScale: 1, remind: false, remindAt: '19:00', sounds: true, soundLevel: 0.5 };
+  function freshState() {
+    return { v: 2, settings: Object.assign({}, DEFAULTS), folders: [], meta: {}, progress: {}, srs: {}, days: {}, pages: {}, intro: {}, miss: {}, pauses: {}, revlog: [], cstats: {}, flags: [], msEarned: {}, msLog: [], resume: null, lastCourse: null, created: Date.now() };
+  }
+  function loadState() {
+    var raw = (Bridge.call('getState') || {}).state;
+    var st = null;
+    if (raw) { try { st = JSON.parse(raw); } catch (e) { st = null; } }
+    S = migrate(st || freshState());
+  }
+  function migrate(st) {
+    var f = freshState();
+    for (var k in f) if (st[k] == null) st[k] = f[k];
+    st.settings = Object.assign({}, DEFAULTS, st.settings || {});
+    // Engram 1.x scheduled reviews with SM-2; convert each item to the FSRS memory model once
+    Object.keys(st.srs).forEach(function (k) { st.srs[k] = L.migrateItem(st.srs[k]); });
+    if (!st.cp0) { st.settings.checkpointEvery = 0; st.cp0 = 1; } // 2.5: mid-lesson check-ins are off unless turned on
+    st.v = 2;
+    L.setParams(st.settings.fsrsW || null); // personal scheduler, if fitted
+    return st;
+  }
+  var saveTimer = null;
+  function save(now) {
+    clearTimeout(saveTimer);
+    var go = function () { Bridge.call('saveState', { state: JSON.stringify(S) }); pushWidget(); };
+    if (now) go(); else saveTimer = setTimeout(go, 250);
+  }
+  E.save = save;
+  E.state = function () { return S; };
+  E.today = function () { return L.dayKey(Date.now(), S.settings.dayStart); };
+  E.day = function () {
+    var k = E.today();
+    if (!S.days[k]) S.days[k] = { lessons: 0, reviews: 0, answered: 0, correct: 0, ms: 0, steps: 0 };
+    var d = S.days[k];
+    if (d.dueStart == null) d.dueStart = dueCount();
+    return d;
+  };
+
+  /* ================= Courses ================= */
+  var COURSES = {}; // id → manifest (+ _base)
+  E.courses = function () { return COURSES; };
+  function refreshCourses() {
+    var r = Bridge.call('listCourses') || { courses: [] };
+    COURSES = {};
+    (r.courses || []).forEach(function (c) {
+      if (!c || !c.manifest || !c.manifest.id) return;
+      var m = c.manifest; m._base = '/courses/' + encodeURIComponent(m.id) + '/';
+      COURSES[m.id] = m;
+      if (!S.meta[m.id]) S.meta[m.id] = { folder: null, added: Date.now() };
+    });
+  }
+  E.base = function (cid) { return COURSES[cid] ? COURSES[cid]._base : ''; };
+  /** URL of a file inside a course; encodes each path segment (spaces, #, unicode) and keeps any ?query. */
+  E.url = function (cid, path) {
+    var m = /^([^?#]*)(.*)$/.exec(String(path).replace(/^\.?\//, ''));
+    return E.base(cid) + m[1].split('/').map(encodeURIComponent).join('/') + m[2];
+  };
+  var lessonCache = {};
+  E.loadLesson = function (cid, lid) {
+    var m = COURSES[cid]; if (!m) return Promise.reject(new Error('Course not installed'));
+    var key = cid + '|' + lid;
+    if (lessonCache[key]) return Promise.resolve(lessonCache[key]);
+    var info = lessonInfo(cid, lid);
+    if (!info) return Promise.reject(new Error('Lesson not found'));
+    var l = info.lesson;
+    var p = l.src ? fetch(E.url(cid, l.src)).then(function (r) { if (!r.ok) throw new Error('Missing ' + l.src); return r.json(); })
+      .then(function (body) { return Object.assign({}, l, body, { id: l.id, title: l.title || body.title }); }) : Promise.resolve(l);
+    return p.then(function (lesson) {
+      (lesson.steps || []).forEach(function (s, i) { if (s && !s.id) s._key = '#' + i; else if (s) s._key = s.id; });
+      lessonCache[key] = lesson; return lesson;
+    });
+  };
+  function lessonInfo(cid, lid) {
+    var m = COURSES[cid]; if (!m) return null;
+    for (var u = 0; u < m.units.length; u++) for (var i = 0; i < m.units[u].lessons.length; i++)
+      if (m.units[u].lessons[i].id === lid) return { unit: m.units[u], lesson: m.units[u].lessons[i], ui: u, li: i };
+    return null;
+  }
+  E.lessonInfo = lessonInfo;
+  function allLessons(m) { var a = []; (m.units || []).forEach(function (u) { u.lessons.forEach(function (l) { a.push({ unit: u, lesson: l }); }); }); return a; }
+  function courseProgress(cid) {
+    var m = COURSES[cid]; var all = allLessons(m), p = S.progress[cid] || {}, done = 0;
+    all.forEach(function (x) { if (p[x.lesson.id] && p[x.lesson.id].done) done++; });
+    return { done: done, total: all.length, pct: all.length ? done / all.length : 0 };
+  }
+  function nextLesson(cid) {
+    var m = COURSES[cid]; if (!m) return null;
+    var all = allLessons(m), p = S.progress[cid] || {};
+    for (var i = 0; i < all.length; i++) if (!(p[all[i].lesson.id] && p[all[i].lesson.id].done)) return all[i];
+    return null;
+  }
+  E.nextLesson = nextLesson;
+  function courseIcon(m, size) {
+    var ic = m.icon || (m.title || '?').trim()[0];
+    if (/\.(png|jpe?g|webp|svg)$/i.test(ic)) { var u = MD.safeUrl(ic, m._base); return u ? '<img src="' + esc(u) + '" alt="">' : ''; }
+    return esc(ic);
+  }
+  /** Red and rose read as "wrong" and "stop", so they never colour a course: they become violet. */
+  function safeAccent(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return hex;
+    var n = parseInt(m[1], 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, hue = 0, sat = mx ? d / mx : 0;
+    if (d) hue = mx === r ? ((g - b) / d + 6) % 6 * 60 : mx === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+    return (sat > 0.18 && (hue >= 315 || hue <= 35)) ? '#B3A4E8' : hex;
+  }
+  E.safeAccent = safeAccent;
+  function accentStyle(m) { return m && m.accent ? ' style="--cacc:' + esc(safeAccent(m.accent)) + '"' : ''; }
+
+  /* ================= UI helpers ================= */
+  var ui = E.ui = {};
+  function haptic(k) { if (S.settings.haptics) Bridge.call('haptic', { kind: k || 'tap' }); }
+  E.haptic = haptic;
+  ui.toast = function (msg, ms) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(ui._tt); ui._tt = setTimeout(function () { t.classList.remove('on'); }, ms || 2600);
+  };
+  /** A toast with one action button (e.g. Undo). The action is offered for `ms` (default 5 s). */
+  ui.actionToast = function (msg, label, fn, ms) {
+    var t = $('#atoast');
+    if (!t) { t = document.createElement('div'); t.id = 'atoast'; t.className = 'glass'; document.body.appendChild(t); }
+    t.innerHTML = '<span class="grow">' + esc(msg) + '</span><button class="btn small">' + esc(label) + '</button>';
+    t.classList.add('on');
+    t.querySelector('button').onclick = function () { clearTimeout(ui._at); t.classList.remove('on'); haptic('tap'); fn(); };
+    clearTimeout(ui._at); ui._at = setTimeout(function () { t.classList.remove('on'); }, ms || 5000);
+  };
+  var sheetStack = [];
+  ui.sheet = function (html, onMount) {
+    var el = document.createElement('div');
+    el.className = 'sheet glass'; el.innerHTML = '<div class="grab"></div>' + html;
+    document.body.appendChild(el);
+    $('#scrim').classList.add('on');
+    sheetStack.push(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
+    if (onMount) onMount(el);
+    return el;
+  };
+  ui.closeSheet = function () {
+    var el = sheetStack.pop(); if (!el) return false;
+    if (el._onClose) { try { el._onClose(); } catch (e) {} }
+    el.classList.remove('on');
+    setTimeout(function () { el.remove(); }, 340);
+    if (!sheetStack.length) $('#scrim').classList.remove('on');
+    return true;
+  };
+  ui.menu = function (title, items) {
+    items = items.filter(Boolean);
+    var html = (title ? '<h3>' + esc(title) + '</h3>' : '') + items.map(function (it, i) {
+      return '<button class="mopt' + (it.danger ? ' danger' : '') + (it.sel ? ' sel' : '') + '" data-i="' + i + '">' + (it.icon ? IC[it.icon] : '') + '<span class="grow">' + esc(it.label) + '</span>' + (it.sel ? IC.check : '') + '</button>';
+    }).join('');
+    ui.sheet(html, function (el) {
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-i]'); if (!b) return;
+        haptic('tap'); ui.closeSheet(); setTimeout(function () { items[+b.dataset.i].go(); }, 60);
+      });
+    });
+  };
+  ui.confirm = function (title, body, okLabel, danger) {
+    return new Promise(function (res) {
+      var done = false;
+      ui.sheet('<h3>' + esc(title) + '</h3><p class="muted">' + esc(body) + '</p><div class="btnrow"><button class="btn" data-a="0">Cancel</button><button class="btn ' + (danger ? 'danger' : 'primary') + '" data-a="1">' + esc(okLabel || 'OK') + '</button></div>', function (el) {
+        el.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-a]'); if (!b || done) return;
+          done = true; ui.closeSheet(); res(b.dataset.a === '1');
+        });
+      });
+    });
+  };
+  ui.prompt = function (title, value, okLabel) {
+    return new Promise(function (res) {
+      var done = false;
+      ui.sheet('<h3>' + esc(title) + '</h3><input class="field" maxlength="40" value="' + esc(value || '') + '" style="margin-top:12px"><div class="btnrow"><button class="btn" data-a="0">Cancel</button><button class="btn primary" data-a="1">' + esc(okLabel || 'Save') + '</button></div>', function (el) {
+        var inp = $('input', el);
+        setTimeout(function () { inp.focus(); inp.select(); }, 350);
+        function finish(ok) { if (done) return; done = true; ui.closeSheet(); res(ok ? inp.value.trim() : null); }
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') finish(true); });
+        el.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) finish(b.dataset.a === '1'); });
+      });
+    });
+  };
+  function ring(pct, size, stroke, colors) {
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r, id = 'rg' + Math.random().toString(36).slice(2, 7);
+    colors = colors || ['#86DCCB', '#BFD2FF', '#B3A4E8'];
+    return '<svg viewBox="0 0 ' + size + ' ' + size + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      colors.map(function (c2, i) { return '<stop offset="' + (i / (colors.length - 1)) + '" stop-color="' + c2 + '"/>'; }).join('') + '</linearGradient></defs>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="url(#' + id + ')" stroke-width="' + stroke + '" class="rg" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - Math.max(0, Math.min(1, pct)))) + '" style="--c:' + c + ';transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/></svg>';
+  }
+  ui.ring = ring;
+
+  /* ================= Router ================= */
+  var TABS = [['today', 'Today', 'today'], ['library', 'Library', 'library'], ['review', 'Review', 'review'], ['stats', 'Stats', 'stats']];
+  var route = { name: 'today', arg: null };
+  var history = [];
+  function isTab(n) { return TABS.some(function (t) { return t[0] === n; }); }
+  function tabIndex(n) { for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === n) return i; return -1; }
+  function tabOf(n) { return n === 'course' || n === 'notebook' ? 'library' : n === 'settings' ? 'today' : n; }
+  function motionOff() { return !!S.settings.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  E.go = function (name, arg, opts) {
+    var v = $('#view');
+    if (name === route.name && (arg || null) === route.arg && isTab(name)) { // tapping the current tab again: back to the top
+      if (v) v.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' });
+      return;
+    }
+    var from = route, dir;
+    if (isTab(name) && isTab(from.name)) dir = tabIndex(name) > tabIndex(from.name) ? 'fwd' : 'back';
+    else dir = isTab(name) && !(opts && opts.keep) ? 'back' : 'push';
+    from.top = v ? v.scrollTop : 0; // so Back returns to the same place
+    if (!(opts && opts.replace)) history.push(from);
+    if (isTab(name) && !(opts && opts.keep)) history = [];
+    if (history.length > 30) history.shift();
+    route = { name: name, arg: arg || null };
+    render(dir);
+  };
+  E.back = function () {
+    if (ui.closeSheet()) return true;
+    if (E.Player && E.Player.isOpen()) { if (!E.Player.stepBack()) E.Player.requestClose(); return true; }
+    if (history.length) { route = history.pop(); render('pop', route.top); return true; }
+    if (route.name !== 'today') { route = { name: 'today' }; render('back'); return true; }
+    return false;
+  };
+  E.refresh = function () { render(false); };
+  var leaving = null;
+  function render(anim, restoreTop) {
+    E._cleanup.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
+    var old = $('#view');
+    var top = old.scrollTop;
+    var fn = VIEWS[route.name] || VIEWS.today;
+    var html;
+    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; }
+    var v = document.createElement('div'); v.id = 'view';
+    v.innerHTML = html;
+    if (anim && !motionOff()) {
+      // the old screen slides away underneath while the new one arrives
+      if (leaving) leaving.remove();
+      old.removeAttribute('id'); old.className = 'view leave ' + anim;
+      old.parentNode.insertBefore(v, old);
+      leaving = old;
+      setTimeout(function () { old.remove(); if (leaving === old) leaving = null; }, 230);
+    } else old.replaceWith(v);
+    v.className = 'view' + (anim ? ' enter ' + anim : '');
+    v.scrollTop = anim ? (restoreTop || 0) : top;
+    if (BIND[route.name]) BIND[route.name](v, route.arg);
+    updateTabs();
+  }
+  /* The tab bar is built once; the highlight bubble slides between tabs. */
+  function updateTabs() {
+    var bar = $('#tabs'), tab = tabOf(route.name);
+    if (!bar.firstChild) {
+      bar.innerHTML = '<i class="pill"></i>' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '">' + IC[t[2]] + '<span>' + t[1] + '</span><span class="badge" hidden></span></button>'; }).join('');
+    }
+    var on = null;
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) {
+      var is = b.dataset.tab === tab;
+      if (is) on = b;
+      b.classList.toggle('on', is);
+      if (b.dataset.tab === 'review') {
+        var n = dueCount(), bd = b.querySelector('.badge'), txt = n > 99 ? '99+' : String(n);
+        if (bd.hidden !== !n || bd.textContent !== txt) { bd.hidden = !n; bd.textContent = txt; if (n) { bd.classList.remove('bump'); void bd.offsetWidth; bd.classList.add('bump'); } }
+      }
+    });
+    var pill = bar.querySelector('.pill');
+    if (on && on.offsetWidth) {
+      var first = !pill.style.width;
+      if (first) pill.style.transition = 'none';
+      pill.style.width = on.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      pill.style.opacity = 1;
+      if (first) { void pill.offsetWidth; pill.style.transition = ''; }
+    }
+  }
+  /** Archived courses are hidden from Today, the library list, reviews and weak spots; nothing is deleted. */
+  function isLive(cid) { return !!COURSES[cid] && !(S.meta[cid] && S.meta[cid].archived); }
+  E.isLive = isLive;
+  function dueCount(cid) { return L.dueKeys(S.srs, E.today(), cid).filter(function (k) { return isLive(k.split('|')[0]); }).length; }
+  E.dueCount = dueCount;
+
+  /* ================= Views ================= */
+  var VIEWS = E.VIEWS = {}, BIND = E.BIND = {};
+  E._cleanup = [];
+  function greeting() { var h = new Date().getHours(); return h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+  function weekBars() {
+    var today = E.today(), out = [], names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    for (var i = 6; i >= 0; i--) {
+      var k = L.addDays(today, -i), d = S.days[k], s = L.score(d, S.settings).total;
+      var dt = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
+      out.push('<div class="col"><div class="n">' + (s || '') + '</div><div class="b' + (s ? '' : ' zero') + (i === 0 ? ' today' : '') + '" style="height:' + Math.max(4, s) + '%"></div><div class="d">' + names[dt.getDay()] + '</div></div>');
+    }
+    return '<div class="week">' + out.join('') + '</div>';
+  }
+
+  VIEWS.today = function () {
+    var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), st = L.streak(S.days, today, S.pauses), act = L.active(d);
+    var ids = Object.keys(COURSES);
+    var html = '<div class="hdr"><div class="grow"><h1>' + greeting() + '</h1><div class="sub">' + new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div><button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
+    html += '<div class="hero"><div class="glass"><div class="flame' + (act ? '' : ' cold') + '">' + IC.flame + '</div><div class="stat-big">' + st + '</div><div class="stat-label">day streak' + (act || !st ? '' : ' · keep it alive') + '</div></div>' +
+      '<div class="glass tap" data-go="stats"><div class="ring">' + ring(sc.total / 100, 104, 10) + '<div class="val">' + sc.total + '</div></div><div class="tierchip">' + L.tier(sc.total) + '</div></div></div>';
+    if (!ids.length) {
+      html += '<div class="glass card empty">' + IC.book + '<div style="font-weight:650;color:var(--text);margin-bottom:6px">No courses yet</div><div class="small">Import a course .zip to start learning.</div><button class="btn primary" style="margin-top:16px" data-act="import">' + IC.plus + 'Import course</button></div>';
+      return html;
+    }
+    var cid = S.lastCourse && COURSES[S.lastCourse] ? S.lastCourse : null;
+    if (!cid || !nextLesson(cid)) cid = ids.filter(function (i) { return nextLesson(i); }).sort(function (a, b) { return (S.meta[b].last || 0) - (S.meta[a].last || 0); })[0] || null;
+    if (cid) {
+      var m = COURSES[cid], nx = nextLesson(cid), pr = courseProgress(cid);
+      html += '<div class="kicker">Continue</div><div class="glass card tap"' + accentStyle(m) + ' data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '"><div class="continue"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div class="muted small ellipsis">' + esc(m.title) + ' · ' + esc(nx.unit.title) + '</div><div style="font-weight:700;font-size:18px" class="ellipsis">' + esc(nx.lesson.title) + '</div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><div class="iconbtn" style="background:var(--cacc);color:var(--ink);border:0">' + IC.play + '</div></div></div>';
+    }
+    var due = dueCount();
+    html += '<div class="glass card tap" data-go="review"><div class="row"><div class="cicon" style="--cacc:var(--violet)">' + IC.review.replace('<svg', '<svg style="width:26px;height:26px"') + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (due ? due + ' review' + (due === 1 ? '' : 's') + ' due' : 'Reviews all clear') + '</div><div class="muted small">' + (due ? 'Spaced repetition keeps it in long-term memory' : 'New reviews appear as you finish lessons') + '</div></div></div></div>';
+    html += '<div class="kicker">This week</div><div class="glass card">' + weekBars() + '</div>';
+    return html;
+  };
+  BIND.today = function (v) { bindCommon(v); };
+
+  VIEWS.library = function () {
+    var html = '<div class="hdr"><h1>Library</h1><button class="iconbtn" data-act="newfolder" aria-label="New folder">' + IC.folderPlus + '</button><button class="iconbtn" data-act="import" aria-label="Import course" style="background:var(--acc);color:var(--ink);border:0">' + IC.plus + '</button></div>';
+    var all = Object.keys(COURSES), ids = all.filter(isLive), archived = all.filter(function (id) { return !isLive(id); });
+    if (!all.length) return html + '<div class="glass card empty">' + IC.library + '<div style="font-weight:650;color:var(--text);margin-bottom:6px">Your library is empty</div><div class="small">Tap + to import a course .zip. Each zip is one full course.</div></div>';
+    var byFolder = {};
+    ids.forEach(function (id) { var f = S.meta[id].folder; if (!S.folders.some(function (x) { return x.id === f; })) f = '_'; (byFolder[f] = byFolder[f] || []).push(id); });
+    function section(fid, name, open) {
+      var list = (byFolder[fid] || []).sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); });
+      var h = '<div class="folder' + (open ? '' : ' closed') + '" data-folder="' + esc(fid) + '"><div class="folder-h"><button class="row grow" data-toggle="' + esc(fid) + '" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">' + esc(name) + '</span><span class="count">' + list.length + '</span></button>' +
+        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
+      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty — move a course here from its ⋯ menu.</div>';
+      list.forEach(function (id) {
+        var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
+        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '">' + IC.more + '</button></div>';
+      });
+      return h + '</div></div>';
+    }
+    S.folders.forEach(function (f) { html += section(f.id, f.name, f.open !== false); });
+    if (byFolder._ || !S.folders.length) html += section('_', S.folders.length ? 'Unfiled' : 'All courses', S.unfiledOpen !== false);
+    if (archived.length) {
+      html += '<div class="folder' + (S.archiveOpen ? '' : ' closed') + '"><div class="folder-h"><button class="row grow" data-toggle="_arch" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">Archived</span><span class="count">' + archived.length + '</span></button></div><div class="folder-b">' +
+        '<div class="muted small" style="padding:0 8px 10px">Hidden from Today and paused in reviews. Progress is kept.</div>' +
+        archived.sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); }).map(function (id) {
+          var m = COURSES[id], pr = courseProgress(id);
+          return '<div class="glass course tap archived"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons · archived</div></div><button class="btn small" data-unarch="' + esc(id) + '">Restore</button></div>';
+        }).join('') + '</div></div>';
+    }
+    return html;
+  };
+  BIND.library = function (v) {
+    bindCommon(v);
+    v.addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-unarch]'))) { e.stopPropagation(); setArchived(t.dataset.unarch, false); return; }
+      if ((t = e.target.closest('[data-cmenu]'))) { e.stopPropagation(); courseMenu(t.dataset.cmenu); return; }
+      if ((t = e.target.closest('[data-fmenu]'))) { folderMenu(t.dataset.fmenu); return; }
+      if ((t = e.target.closest('[data-toggle]'))) {
+        var fid = t.dataset.toggle;
+        if (fid === '_') S.unfiledOpen = S.unfiledOpen === false; else if (fid === '_arch') S.archiveOpen = !S.archiveOpen; else { var f = folderById(fid); f.open = f.open === false; }
+        haptic('tick'); save(); E.refresh(); return;
+      }
+      if ((t = e.target.closest('[data-course]'))) { E.go('course', t.dataset.course); }
+    });
+  };
+  function folderById(id) { return S.folders.filter(function (f) { return f.id === id; })[0]; }
+  function newFolder(name) { var f = { id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, open: true }; S.folders.push(f); return f; }
+  function folderMenu(fid) {
+    var f = folderById(fid), i = S.folders.indexOf(f);
+    var items = [{ label: 'Rename', icon: 'edit', go: function () { ui.prompt('Rename folder', f.name).then(function (n) { if (n) { f.name = n; save(); E.refresh(); } }); } }];
+    if (i > 0) items.push({ label: 'Move up', icon: 'up', go: function () { S.folders.splice(i, 1); S.folders.splice(i - 1, 0, f); save(); E.refresh(); } });
+    if (i < S.folders.length - 1) items.push({ label: 'Move down', icon: 'down', go: function () { S.folders.splice(i, 1); S.folders.splice(i + 1, 0, f); save(); E.refresh(); } });
+    items.push({ label: 'Delete folder', icon: 'trash', danger: true, go: function () {
+      ui.confirm('Delete "' + f.name + '"?', 'Courses inside move to Unfiled. Nothing is uninstalled.', 'Delete', true).then(function (ok) {
+        if (!ok) return; S.folders.splice(S.folders.indexOf(f), 1);
+        Object.keys(S.meta).forEach(function (k) { if (S.meta[k].folder === fid) S.meta[k].folder = null; });
+        save(); E.refresh();
+      });
+    } });
+    ui.menu(f.name, items);
+  }
+  function chooseFolder(cid, suggested) {
+    var cur = S.meta[cid].folder;
+    var items = S.folders.map(function (f) { return { label: f.name, icon: 'folder', sel: f.id === cur, go: function () { S.meta[cid].folder = f.id; save(); E.refresh(); } }; });
+    var hasSug = suggested && !S.folders.some(function (f) { return f.name.toLowerCase() === suggested.toLowerCase(); });
+    if (hasSug) items.push({ label: 'New folder: ' + suggested, icon: 'folderPlus', go: function () { S.meta[cid].folder = newFolder(suggested).id; save(); E.refresh(); } });
+    items.push({ label: 'New folder…', icon: 'folderPlus', go: function () { ui.prompt('New folder', '', 'Create').then(function (n) { if (n) { S.meta[cid].folder = newFolder(n).id; save(); E.refresh(); } }); } });
+    items.push({ label: 'Unfiled', icon: 'library', sel: !cur || !folderById(cur), go: function () { S.meta[cid].folder = null; save(); E.refresh(); } });
+    ui.menu('Put "' + (COURSES[cid] ? COURSES[cid].title : cid) + '" in…', items);
+  }
+  function setArchived(cid, on) {
+    if (!S.meta[cid]) S.meta[cid] = { folder: null, added: Date.now() };
+    S.meta[cid].archived = on;
+    if (on && S.lastCourse === cid) S.lastCourse = null;
+    if (on && S.resume && S.resume.cid === cid) S.resume = null;
+    haptic('success'); save(); E.refresh();
+    ui.toast(on ? 'Archived. Find it at the bottom of the Library.' : 'Restored');
+  }
+  function courseMenu(cid) {
+    var m = COURSES[cid], arch = !isLive(cid);
+    ui.menu(m.title, [
+      { label: 'Move to folder', icon: 'move', go: function () { chooseFolder(cid, m.suggestedFolder); } },
+      E.Flags && E.Flags.count(cid) ? { label: 'Flagged questions (' + E.Flags.count(cid) + ')', icon: 'flag', go: function () { E.Flags.manage(cid); } } : null,
+      arch ? { label: 'Restore from archive', icon: 'upload', go: function () { setArchived(cid, false); } }
+           : { label: 'Archive (hide)', icon: 'archive', go: function () { setArchived(cid, true); } },
+      { label: 'Check course', icon: 'shield', go: function () { checkCourse(cid); } },
+      { label: 'Reset progress', icon: 'reset', go: function () {
+        ui.confirm('Reset progress?', 'Clears finished lessons and reviews for ' + m.title + '. The course stays installed.', 'Reset', true).then(function (ok) {
+          if (!ok) return; delete S.progress[cid]; dropSrs(cid); save(); E.refresh(); ui.toast('Progress reset');
+        });
+      } },
+      { label: 'Remove course', icon: 'trash', danger: true, go: function () {
+        ui.confirm('Remove ' + m.title + '?', 'Uninstalls the course and its progress. You can import the zip again any time.', 'Remove', true).then(function (ok) {
+          if (!ok) return;
+          Bridge.call('deleteCourse', { id: cid });
+          delete S.progress[cid]; delete S.meta[cid]; dropSrs(cid);
+          if (S.lastCourse === cid) S.lastCourse = null;
+          refreshCourses(); save(); if (route.name === 'course') E.go('library', null, { replace: true }); else E.refresh(); ui.toast('Removed');
+        });
+      } }
+    ]);
+  }
+  function dropSrs(cid) {
+    Object.keys(S.srs).forEach(function (k) { if (k.split('|')[0] === cid) delete S.srs[k]; });
+    Object.keys(S.miss).forEach(function (k) { if (k.split('|')[0] === cid) delete S.miss[k]; });
+    if (S.resume && S.resume.cid === cid) S.resume = null;
+  }
+  function checkCourse(cid) {
+    var m = COURSES[cid], base = m._base;
+    ui.toast('Checking…');
+    V.validate(m, {
+      readJson: function (p) { return fetch(E.url(cid, p)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); },
+      exists: function (p) { return fetch(E.url(cid, p), { method: 'HEAD' }).then(function (r) { return r.ok; }).catch(function () { return false; }); }
+    }).then(function (r) {
+      var list = r.errors.map(function (e) { return '✗ ' + e; }).concat(r.warnings.map(function (w) { return '⚠ ' + w; }));
+      ui.sheet('<h3>' + (r.ok ? 'Course looks good' : 'Course has problems') + '</h3><p class="muted">' + r.units + ' units · ' + r.lessons + ' lessons · ' + r.errors.length + ' errors · ' + r.warnings.length + ' warnings</p>' +
+        (list.length ? '<pre class="diag">' + esc(list.join('\n')) + '</pre>' : '') + '<div class="btnrow"><button class="btn" data-x>Done</button></div>', function (el) { $('[data-x]', el).onclick = ui.closeSheet; });
+    });
+  }
+
+  VIEWS.course = function (cid) {
+    var m = COURSES[cid];
+    if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    var pr = courseProgress(cid), nx = nextLesson(cid), p = S.progress[cid] || {}, due = dueCount(cid);
+    var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '">' + IC.more + '</button></div>';
+    html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6, ['#86DCCB', m.accent || '#BFD2FF']) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
+      '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<p>' + MD.inline(m.description, m._base) + '</p>' : '') +
+      '<div class="btnrow">' + (nx ? '<button class="btn primary" data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '">' + IC.play + (pr.done ? 'Continue' : 'Start') + '</button>' : '<button class="btn primary" disabled>' + IC.check + 'Complete</button>') +
+      (due ? '<button class="btn" data-review="' + esc(cid) + '">' + IC.review + due + ' due</button>' : '') + '</div>' +
+      '<button class="btn ghost block small" style="margin-top:10px" data-nb>' + IC.book + 'Notebook · reread and search</button></div>';
+    var seq = !!m.sequential, unlocked = true;
+    m.units.forEach(function (u, ui2) {
+      var udone = u.lessons.filter(function (l) { return p[l.id] && p[l.id].done; }).length, won = udone === u.lessons.length && udone > 0;
+      html += '<div class="glass unit' + (won ? ' won' : '') + '"><div class="row" style="gap:10px;align-items:flex-start"><h3 class="grow">' + esc(u.title) + '</h3><span class="uprog">' + IC.crown + udone + '/' + u.lessons.length + '</span></div>' + (u.description ? '<p>' + MD.inline(u.description, m._base) + '</p>' : '') + '</div><div class="path" data-unit="' + esc(u.id) + '">';
+      u.lessons.forEach(function (l, i) {
+        var done = p[l.id] && p[l.id].done, isNext = nx && nx.lesson.id === l.id, locked = seq && !unlocked, perfect = done && (p[l.id].best || 0) >= 1;
+        var off = Math.round(Math.sin((i + ui2 * 0.7) * 1.15) * 28);
+        html += '<div class="pnode" data-off="' + off + '" style="display:flex;justify-content:center;transform:translateX(' + off + '%)"><button class="node' + (done ? ' done' : '') + (perfect ? ' perfect' : '') + (isNext ? ' next' : '') + (locked ? ' locked' : '') + '" data-lesson="' + esc(l.id) + '">' +
+          (isNext ? '<span class="start">' + (pr.done ? 'NEXT' : 'START') + '</span>' : '') +
+          '<div class="disc">' + (done ? IC.check.replace('<svg', '<svg class="ic"') : locked ? IC.lock.replace('<svg', '<svg class="ic"') : (l.icon ? '<span style="font-size:28px">' + esc(l.icon) + '</span>' : IC.star.replace('<svg', '<svg class="ic"'))) + '</div>' +
+          '<div class="lbl">' + esc(l.title) + '</div>' + (l.minutes ? '<div class="mins">' + l.minutes + ' min</div>' : '') + '</button></div>';
+        if (!done) unlocked = false;
+      });
+      var coff = Math.round(Math.sin((u.lessons.length + ui2 * 0.7) * 1.15) * 28);
+      html += '<div class="pnode" data-off="' + coff + '" style="display:flex;justify-content:center;transform:translateX(' + coff + '%)"><button class="node crown' + (won ? ' won' : '') + '" data-crown="' + esc(u.id) + '"><div class="disc">' + IC.crown.replace('<svg', '<svg class="ic"') + '</div><div class="lbl">' + (won ? 'Unit crown earned' : 'Unit crown') + '</div><div class="mins">' + udone + ' of ' + u.lessons.length + ' lessons</div></button></div>';
+      html += '</div>';
+    });
+    return html + '</div>';
+  };
+  BIND.course = function (v, cid) {
+    bindCommon(v);
+    S.lastCourse = cid; if (S.meta[cid]) S.meta[cid].last = Date.now(); save();
+    v.addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-nb]'))) { haptic('tap'); E.go('notebook', cid); return; }
+      if ((t = e.target.closest('[data-cmenu]'))) { courseMenu(cid); return; }
+      if ((t = e.target.closest('[data-lesson]'))) { haptic('tap'); lessonSheet(cid, t.dataset.lesson, t.classList.contains('locked')); }
+      if ((t = e.target.closest('[data-crown]'))) { haptic('tap'); if (E.Fun) E.Fun.crownSheet(cid, t.dataset.crown); }
+    });
+  };
+  function lessonSheet(cid, lid, locked) {
+    var m = COURSES[cid], info = lessonInfo(cid, lid), p = (S.progress[cid] || {})[lid];
+    var mid = !!(S.resume && S.resume.cid === cid && S.resume.lid === lid && S.resume.ver === (m.version || ''));
+    var html = '<div' + accentStyle(m) + '><div class="muted small">' + esc(info.unit.title) + '</div><h3>' + esc(info.lesson.title) + '</h3>' +
+      (info.lesson.description ? '<p class="muted" style="margin:4px 0 0">' + MD.inline(info.lesson.description, m._base) + '</p>' : '') +
+      '<p class="small muted">' + (info.lesson.minutes ? info.lesson.minutes + ' min · ' : '') + (mid ? 'In progress · your place is saved' : p && p.done ? 'Finished · best ' + Math.round((p.best || 0) * 100) + '% accuracy' : 'Not started') + '</p>' +
+      (locked ? '<p class="small" style="color:var(--rose)">Finish the earlier lessons first.</p>' : '') +
+      '<div class="btnrow"><button class="btn" data-a="0">Close</button><button class="btn primary" data-a="1"' + (locked ? ' disabled' : '') + '>' + IC.play + (mid ? 'Resume' : p && p.done ? 'Practice again' : 'Start') + '</button></div>' +
+      (mid ? '<button class="btn ghost block small" style="margin-top:10px" data-a="2">Start over</button>' : '') + '</div>';
+    ui.sheet(html, function (el) {
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-a]'); if (!b) return;
+        ui.closeSheet();
+        if (b.dataset.a === '1') E.Player.startLesson(cid, lid); else if (b.dataset.a === '2') E.Player.startLesson(cid, lid, { fresh: true });
+      });
+    });
+  }
+
+  VIEWS.review = function () {
+    var today = E.today(), due = dueCount();
+    var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition</div></div></div>';
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10, ['#B3A4E8', '#BFD2FF']) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow — memories strengthen in between') + '</div>' +
+      '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
+    var counts = {}, tomorrow = 0, week = 0, total = 0;
+    Object.keys(S.srs).forEach(function (k) {
+      var cid = k.split('|')[0]; if (!COURSES[cid]) return; total++;
+      var it = S.srs[k];
+      if (L.isDue(it, today)) counts[cid] = (counts[cid] || 0) + 1;
+      else if (it.due <= L.addDays(today, 1)) tomorrow++;
+      else if (it.due <= L.addDays(today, 7)) week++;
+    });
+    html += '<div class="statgrid"><div class="glass"><b>' + tomorrow + '</b><span>tomorrow</span></div><div class="glass"><b>' + week + '</b><span>this week</span></div><div class="glass"><b>' + total + '</b><span>in memory</span></div></div>';
+    var cids = Object.keys(counts);
+    if (cids.length) {
+      html += '<div class="kicker">By course</div>';
+      cids.forEach(function (cid) {
+        var m = COURSES[cid];
+        html += '<div class="glass course tap"' + accentStyle(m) + ' data-review="' + esc(cid) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + counts[cid] + ' due</div></div>' + IC.play.replace('<svg', '<svg style="width:20px;height:20px;color:var(--cacc)"') + '</div>';
+      });
+    }
+    return html;
+  };
+  BIND.review = function (v) { bindCommon(v); };
+
+  VIEWS.stats = function () {
+    var today = E.today(), d = S.days[today], sc = L.score(d, S.settings);
+    var keys = Object.keys(S.days), lessons = 0, reviews = 0, ans = 0, cor = 0, ms = 0, best = 0, perfect = 0;
+    keys.forEach(function (k) {
+      var x = S.days[k]; lessons += x.lessons || 0; reviews += x.reviews || 0; ans += x.answered || 0; cor += x.correct || 0; ms += x.ms || 0;
+      var s = L.score(x, S.settings).total; best = Math.max(best, s); if (s >= 100) perfect++;
+    });
+    var wk = 0; for (var i = 0; i < 7; i++) wk += L.score(S.days[L.addDays(today, -i)], S.settings).total;
+    var completed = Object.keys(COURSES).filter(function (c) { var p = courseProgress(c); return p.total && p.done === p.total; }).length;
+    var html = '<div class="hdr"><div class="grow"><h1>Stats</h1><div class="sub">Productivity score & streaks</div></div></div>';
+    html += '<div class="glass card"><div class="row"><div class="ring" style="width:110px;height:110px;flex:none">' + ring(sc.total / 100, 110, 11) + '<div class="val">' + sc.total + '</div></div><div class="grow parts">' +
+      [['Learn', sc.parts.learn, (S.days[today] && S.days[today].dueStart) || (d && d.reviews) ? 40 : 65], ['Review', sc.parts.review, 25], ['Accuracy', sc.parts.accuracy, 20], ['Focus', sc.parts.focus, 15]].map(function (p) {
+        return '<div class="prow"><span>' + p[0] + '</span><div class="bar"><i style="width:' + (p[2] ? Math.round(p[1] / p[2] * 100) : 0) + '%"></i></div><span>' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
+      }).join('') + '</div></div><div class="muted small" style="margin-top:6px">Today: <b style="color:var(--text)">' + L.tier(sc.total) + '</b> · goal ' + S.settings.dailyLessons + ' lesson' + (S.settings.dailyLessons > 1 ? 's' : '') + ' and ' + S.settings.focusMinutes + ' focused min</div></div>';
+    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / 7) + '</b><span>7-day avg</span></div>' +
+      '<div class="glass"><b>' + best + '</b><span>best day</span></div><div class="glass"><b>' + perfect + '</b><span>peak days</span></div><div class="glass"><b>' + (ans ? Math.round(cor / ans * 100) + '%' : '—') + '</b><span>accuracy</span></div>' +
+      '<div class="glass"><b>' + lessons + '</b><span>lessons</span></div><div class="glass"><b>' + reviews + '</b><span>reviews</span></div><div class="glass"><b>' + fmtTime(ms) + '</b><span>learning</span></div></div>';
+    html += '<div class="kicker">Last 7 days</div><div class="glass card">' + weekBars() + '</div>';
+    // 5-week heat map aligned to weekday columns
+    var cells = [], start = L.addDays(today, -34);
+    var sd = new Date(+start.slice(0, 4), +start.slice(5, 7) - 1, +start.slice(8, 10)).getDay();
+    for (var j = 0; j < sd; j++) cells.push('<i style="opacity:0"></i>');
+    for (var k2 = 0; k2 < 35; k2++) {
+      var key = L.addDays(start, k2), s2 = L.score(S.days[key], S.settings).total;
+      cells.push('<i title="' + key + ': ' + s2 + '" style="' + (s2 ? 'background:rgba(191,210,255,' + (0.15 + s2 / 100 * 0.75).toFixed(2) + ')' : '') + (key === today ? ';outline:2px solid var(--text);outline-offset:1px' : '') + '"></i>');
+    }
+    html += '<div class="kicker">Last 5 weeks</div><div class="glass card"><div class="heat">' + cells.join('') + '</div></div>';
+    html += '<div class="kicker">Courses</div><div class="statgrid"><div class="glass"><b>' + Object.keys(COURSES).length + '</b><span>installed</span></div><div class="glass"><b>' + completed + '</b><span>completed</span></div><div class="glass"><b>' + S.folders.length + '</b><span>folders</span></div></div>';
+    return html;
+  };
+  function fmtTime(ms) { var m = Math.round(ms / 60000); return m < 60 ? m + 'm' : (m / 60).toFixed(m < 600 ? 1 : 0) + 'h'; }
+  BIND.stats = function (v) { bindCommon(v); };
+
+  var ACCENTS = [['#BFD2FF', 'Periwinkle'], ['#A8E4F2', 'Aqua'], ['#86DCCB', 'Teal'], ['#C4BBE8', 'Lavender'], ['#B3A4E8', 'Violet'], ['#9ABFDB', 'Sky'], ['#D3EFF7', 'Ice']];
+  VIEWS.settings = function () {
+    var st = S.settings;
+    function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
+    function tog(key) { return '<button class="toggle' + (st[key] ? ' on' : '') + '" data-tog="' + key + '" aria-label="' + key + '"></button>'; }
+    var diag = Bridge.call('diag') || {};
+    var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
+    html += '<div class="kicker">Look</div><div class="glass card"><div class="t" style="margin-bottom:12px;font-weight:600">Accent</div><div class="swatches">' + ACCENTS.map(function (a) { return '<button class="swatch' + (st.accent === a[0] ? ' on' : '') + '" style="background:' + a[0] + '" data-accent="' + a[0] + '" aria-label="' + a[1] + '"></button>'; }).join('') + '</div>' +
+      '<div class="set" style="margin-top:8px"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
+    html += '<div class="kicker">Goals & score</div><div class="glass card">' +
+      '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +
+      '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
+      '<div class="set"><div class="t"><div>Reviews per session</div></div>' + seg('reviewBatch', [10, 20, 30, 50]) + '</div>' +
+      '<div class="set"><div class="t"><div>New day starts</div><div>For late nights</div></div>' + seg('dayStart', [0, 2, 4], function (v) { return v ? v + ' am' : '12 am'; }) + '</div></div>';
+    html += '<div class="kicker">Data</div><div class="glass card" style="padding:6px 18px">' +
+      '<button class="set" style="width:100%;text-align:left" data-act="export">' + IC.download.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Export backup</div><div>Progress, folders and courses in one file</div></div></button>' +
+      '<button class="set" style="width:100%;text-align:left" data-act="restore">' + IC.upload.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Restore backup</div><div>Replaces everything on this phone</div></div></button>' +
+      '<button class="set" style="width:100%;text-align:left" data-act="sample">' + IC.book.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Reinstall sample course</div><div>Calculus: A First Look</div></div></button></div>';
+    html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
+      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
+    return html;
+  };
+  BIND.settings = function (v) {
+    bindCommon(v);
+    v.addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-set]'))) { S.settings[t.dataset.set] = +t.dataset.v; haptic('tick'); applyTheme(); save(); var sg = t.parentNode.querySelector('.on'); if (sg) sg.classList.remove('on'); t.classList.add('on'); setTimeout(E.refresh, motionOff() ? 0 : 160); return; }
+      if ((t = e.target.closest('[data-tog]'))) { var was = motionOff(); S.settings[t.dataset.tog] = !S.settings[t.dataset.tog]; t.classList.toggle('on'); haptic('tick'); applyTheme(); save(); setTimeout(E.refresh, was ? 0 : 200); return; }
+      if ((t = e.target.closest('[data-accent]'))) { S.settings.accent = t.dataset.accent; haptic('tick'); applyTheme(); save(); E.refresh(); return; }
+    });
+  };
+  function applyTheme() {
+    if (safeAccent(S.settings.accent) !== S.settings.accent) S.settings.accent = '#B3A4E8'; // rose was removed as an app colour in 2.9
+    document.documentElement.style.setProperty('--acc', S.settings.accent);
+    document.documentElement.classList.toggle('reduce-motion', !!S.settings.reduceMotion);
+    document.documentElement.style.setProperty('--ts', String(S.settings.textScale || 1));
+  }
+  E.applyTheme = applyTheme;
+
+  function bindCommon(v) {
+    v.addEventListener('click', function (e) {
+      var t;
+      if ((t = e.target.closest('[data-back]'))) { haptic('tap'); E.back(); return; }
+      if ((t = e.target.closest('[data-go]'))) { haptic('tap'); E.go(t.dataset.go, null, { keep: t.dataset.go === 'settings' }); return; }
+      if ((t = e.target.closest('[data-play]'))) { e.stopPropagation(); haptic('tap'); var p = t.dataset.play.split('|'); E.Player.startLesson(p[0], p[1]); return; }
+      if ((t = e.target.closest('[data-review]'))) { e.stopPropagation(); haptic('tap'); E.Player.startReview(t.dataset.review || null); return; }
+      if ((t = e.target.closest('[data-act]'))) { ACTIONS[t.dataset.act] && ACTIONS[t.dataset.act](); }
+    });
+  }
+
+  /* ================= Actions ================= */
+  var ACTIONS = E.ACTIONS = {};
+  ACTIONS.import = function () { Bridge.async('importCourse').then(afterImport); };
+  ACTIONS.newfolder = function () { ui.prompt('New folder', '', 'Create').then(function (n) { if (n) { newFolder(n); save(); E.refresh(); haptic('success'); } }); };
+  function afterImport(r) {
+    if (!r || r.cancelled) return;
+    if (!r.ok) { haptic('error'); ui.sheet('<h3>Couldn\'t import</h3><p class="muted">' + esc(r.error || 'Unknown error') + '</p><div class="btnrow"><button class="btn" data-x>OK</button></div>', function (el) { $('[data-x]', el).onclick = ui.closeSheet; }); return; }
+    Object.keys(lessonCache).forEach(function (k) { if (k.split('|')[0] === r.id) delete lessonCache[k]; });
+    var isNew = !S.meta[r.id];
+    refreshCourses(); if (r.replaced) syncCards(r.id); save();
+    haptic('success');
+    var m = COURSES[r.id];
+    if (!m) { E.refresh(); return; }
+    ui.toast((r.replaced ? 'Updated ' : 'Imported ') + m.title + (r.replaced && r.prevVersion ? ' (' + r.prevVersion + ' → ' + (m.version || '?') + ')' : ''));
+    if (isNew) {
+      var sug = m.suggestedFolder, match = sug && S.folders.filter(function (f) { return f.name.toLowerCase() === sug.toLowerCase(); })[0];
+      if (match) S.meta[r.id].folder = match.id;
+      route = { name: 'library' }; history = []; render(true);
+      setTimeout(function () { chooseFolder(r.id, sug); }, 400);
+    } else E.refresh();
+  }
+  E.afterImport = afterImport;
+  ACTIONS.export = function () {
+    var name = 'engram-backup-' + E.today() + '.zip';
+    Bridge.async('exportBackup', { state: JSON.stringify(S), name: name }).then(function (r) {
+      if (r && r.ok) ui.toast('Backup saved' + (r.note ? ' — ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
+    });
+  };
+  ACTIONS.restore = function () {
+    ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this phone with the backup.', 'Choose file', true).then(function (ok) {
+      if (!ok) return;
+      Bridge.async('importBackup').then(function (r) {
+        if (!r || r.cancelled) return;
+        if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
+        try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
+        lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); ui.toast('Backup restored');
+      });
+    });
+  };
+  ACTIONS.sample = function () {
+    Bridge.async('installSample').then(function (r) {
+      lessonCache = {}; refreshCourses();
+      (r.results || []).forEach(function (x) { if (x.ok) { placeSample(x.id); } });
+      save(); ui.toast('Sample courses installed'); E.refresh();
+    });
+  };
+  /** File a built-in course in its suggested folder (call after refreshCourses so the manifest is known). */
+  function placeSample(id) {
+    if (!S.meta[id]) S.meta[id] = { folder: null, added: Date.now() };
+    if (!S.meta[id].folder) {
+      var name = (COURSES[id] && COURSES[id].suggestedFolder) || 'Fundamentals';
+      var f = S.folders.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0] || newFolder(name);
+      S.meta[id].folder = f.id;
+    }
+  }
+  ACTIONS.diag = function () {
+    var d = Bridge.call('diag') || {};
+    var txt = 'Engram ' + (d.version || E.version) + '\n' + (d.device || '') + '\n\n' + (d.crash ? '— Last crash —\n' + d.crash + '\n\n' : 'No crashes recorded.\n\n') + (d.errors ? '— Errors —\n' + d.errors : 'No errors logged.');
+    ui.sheet('<h3>Diagnostics</h3><pre class="diag">' + esc(txt) + '</pre><div class="btnrow"><button class="btn" data-c>Clear</button><button class="btn primary" data-x>Done</button></div>', function (el) {
+      $('[data-x]', el).onclick = ui.closeSheet;
+      $('[data-c]', el).onclick = function () { Bridge.call('clearDiag'); ui.closeSheet(); ui.toast('Cleared'); E.refresh(); };
+    });
+  };
+
+  function syncCards(cid) { return E.syncCards(cid); } // defined in features.js with the rest of the review-item intake
+
+  /* ================= Widget ================= */
+  function pushWidget() {
+    if (!Bridge.native) return;
+    var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), lastActive = null;
+    Object.keys(S.days).forEach(function (k) { if (L.active(S.days[k]) && (!lastActive || k > lastActive)) lastActive = k; });
+    var cid = S.lastCourse && isLive(S.lastCourse) ? S.lastCourse : Object.keys(COURSES).filter(isLive)[0], nx = cid ? nextLesson(cid) : null;
+    Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueCount(), next: nx ? nx.lesson.title : '', course: cid && COURSES[cid] ? COURSES[cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
+  }
+
+  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
+
+  /* ================= Errors ================= */
+  function reportError(e) {
+    var msg = (e && (e.stack || e.message)) || String(e);
+    try { Bridge.call('logError', { msg: msg.slice(0, 2000) }); } catch (x) {}
+  }
+  E.reportError = reportError;
+  E.route = function () { return route; };
+  E.motionOff = motionOff;
+  E.fmtTime = fmtTime;
+  window.addEventListener('error', function (e) { reportError(e.error || e.message); });
+  window.addEventListener('unhandledrejection', function (e) { reportError(e.reason); });
+
+  /* ================= Boot ================= */
+  E.insets = function (top, bottom, kb) {
+    var r = document.documentElement.style;
+    r.setProperty('--st', top + 'px'); r.setProperty('--sb', bottom + 'px'); r.setProperty('--kb', (kb || 0) + 'px');
+  };
+  E.handleIntent = function () {
+    var r = Bridge.call('pendingIntent');
+    if (r && r.kind === 'import') afterImport(r.result);
+  };
+  var booted = false;
+  function boot(token) {
+    if (booted) return; booted = true;
+    Bridge.token = token || null;
+    loadState();
+    var updated = [], fresh = [];
+    if (Bridge.native) {
+      var r = Bridge.call('seedSample') || {}; // installs on first launch; refreshes built-in courses after an app update
+      (r.results || []).forEach(function (x) { if (x.ok && x.replaced) updated.push(x.id); else if (x.ok) fresh.push(x.id); });
+    }
+    S.sampleSeeded = true;
+    refreshCourses();
+    fresh.forEach(placeSample);
+    updated.forEach(syncCards);
+    if (!Bridge.native) Object.keys(COURSES).forEach(function (id) { if (!S.meta[id].folder && /^engram\./.test(id)) placeSample(id); });
+    E.day(); save(true);
+    applyTheme();
+    $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) { haptic('tick'); E.go(b.dataset.tab); } });
+    window.addEventListener('resize', function () { var pl = $('#tabs .pill'); if (pl) { pl.style.width = ''; updateTabs(); } });
+    $('#scrim').addEventListener('click', function () { ui.closeSheet(); });
+    render(true);
+    E.handleIntent();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { save(true); return; } // never lose the last answer if the app is killed in the background
+      E.day(); if (!(E.Player && E.Player.isOpen())) E.refresh();
+    });
+  }
+  window.__engramBoot = boot;
+  if (!Bridge.native) document.addEventListener('DOMContentLoaded', function () { boot(null); });
+  else setTimeout(function () { if (!booted) document.body.insertAdjacentHTML('beforeend', '<div class="err" style="position:fixed;top:40%;left:20px;right:20px;z-index:99">Engram could not connect to the app shell. Close and reopen it.</div>'); }, 6000);
+})();

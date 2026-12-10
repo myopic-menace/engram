@@ -1,0 +1,111 @@
+{
+  "steps": [
+    {
+      "id": "warm-liquid",
+      "type": "truefalse",
+      "label": "Warm-up · from an earlier lesson",
+      "review": false,
+      "prompt": "Earth's outer core is solid.",
+      "answer": false,
+      "explain": "The outer core is liquid metal. The **inner** core is the solid one."
+    },
+    {
+      "id": "elements-text",
+      "type": "text",
+      "md": "## Everything is built from elements\n\nAbout 90 kinds of atom make up everything around you. The **periodic table** lists them in order of their **atomic number** (how many protons they have).\n\nA formula says which atoms are in a substance: $\\ce{H2O}$ is two hydrogen atoms and one oxygen. The small number belongs to the atom just before it."
+    },
+    {
+      "id": "table-explore",
+      "type": "element",
+      "prompt": "Explore: find **oxygen (O)** and **carbon (C)**. Tap any element to see its details.",
+      "colors": true
+    },
+    {
+      "id": "find-number",
+      "type": "element",
+      "prompt": "Tap the element with atomic number **8**.",
+      "answer": "O",
+      "hideDetails": true,
+      "explain": "Atomic number 8 is **oxygen (O)**: every oxygen atom has 8 protons.",
+      "variants": [
+        {
+          "prompt": "Tap the element with atomic number **6**.",
+          "answer": "C",
+          "explain": "Atomic number 6 is **carbon (C)**."
+        },
+        {
+          "prompt": "Tap the element with atomic number **11**.",
+          "answer": "Na",
+          "explain": "Atomic number 11 is **sodium (Na)**, from its Latin name *natrium*."
+        }
+      ]
+    },
+    {
+      "id": "count-atoms",
+      "type": "input",
+      "prompt": "How many oxygen atoms are in one unit of $\\ce{Ca(OH)2}$?",
+      "answer": 2,
+      "hint": "The 2 after the bracket multiplies everything inside it.",
+      "explain": "$\\ce{(OH)2}$ means two OH groups, so 2 oxygen and 2 hydrogen atoms (plus 1 calcium).",
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "The 2 after the bracket applies to everything inside it, including the O."
+        }
+      ]
+    },
+    {
+      "id": "conservation-text",
+      "type": "text",
+      "md": "## Equations must balance\n\nIn a reaction, atoms are **rearranged**, never created or destroyed. So each element must appear the same number of times on both sides.\n\nYou balance an equation by changing the **big numbers in front** (how many molecules), never the small numbers inside a formula — that would make a different substance.\n\n$$\\ce{2H2 + O2 -> 2H2O}$$"
+    },
+    {
+      "id": "balance-water",
+      "type": "balance",
+      "prompt": "Balance the equation for making water.",
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "explain": "$\\ce{2H2 + O2 -> 2H2O}$: 4 hydrogen and 2 oxygen atoms on each side."
+    },
+    {
+      "id": "balance-methane",
+      "type": "balance",
+      "prompt": "Balance the burning of methane (natural gas).",
+      "reactants": [
+        "CH4",
+        "O2"
+      ],
+      "products": [
+        "CO2",
+        "H2O"
+      ],
+      "hint": "Balance C first, then H, and leave O for last — it appears in two products.",
+      "explain": "$\\ce{CH4 + 2O2 -> CO2 + 2H2O}$. Leaving oxygen for last is the usual trick, because it turns up in more than one place."
+    },
+    {
+      "id": "why-balance",
+      "type": "choice",
+      "label": "Apply it somewhere new",
+      "prompt": "You burn 16 g of methane completely in oxygen. Compared with the mass of methane plus oxygen you started with, the products (carbon dioxide plus water) weigh…",
+      "options": [
+        "Exactly the same",
+        "Less, because burning destroys some matter",
+        "More, because fire adds energy",
+        "It depends on the temperature"
+      ],
+      "answer": 0,
+      "feedback": [
+        null,
+        "It can look that way because gases escape, but if you catch them, nothing is lost.",
+        "Energy is released, not added as mass.",
+        "Temperature changes how fast it happens, not how much matter there is."
+      ],
+      "explain": "Atoms are only rearranged, so total mass is conserved. That is exactly why equations must balance."
+    }
+  ]
+}

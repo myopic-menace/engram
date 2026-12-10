@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "engram.calculus-first-look",
+  "version": "2.2.0",
+  "title": "Calculus: A First Look",
+  "subtitle": "Sample course · 7 short lessons",
+  "description": "A quick, visual tour of the three big ideas — **limits**, **derivatives** and **integrals**. Built to show off everything Engram can do.",
+  "author": "Claude",
+  "icon": "∫",
+  "accent": "#A8E4F2",
+  "suggestedFolder": "Fundamentals",
+  "tags": [
+    "math",
+    "calculus",
+    "sample"
+  ],
+  "units": [
+    {
+      "id": "change",
+      "title": "Unit 1 · Change and limits",
+      "description": "What calculus is about, and the idea that makes it work.",
+      "lessons": [
+        {
+          "id": "what-is-calculus",
+          "title": "The math of change",
+          "minutes": 4,
+          "src": "lessons/01-what-is-calculus.json",
+          "description": "After this you can say what derivatives and integrals each measure."
+        },
+        {
+          "id": "limits",
+          "title": "Getting really close",
+          "minutes": 5,
+          "src": "lessons/02-limits.json",
+          "description": "After this you can find a limit, even where a function has a hole."
+        }
+      ]
+    },
+    {
+      "id": "derivatives",
+      "title": "Unit 2 · Derivatives",
+      "description": "Instant rates of change: slopes of curves.",
+      "lessons": [
+        {
+          "id": "tangent",
+          "title": "The tangent line",
+          "minutes": 5,
+          "src": "lessons/03-tangent.json",
+          "description": "After this you can read a derivative off a graph as the slope of the tangent."
+        },
+        {
+          "id": "power-rule",
+          "title": "The power rule",
+          "minutes": 6,
+          "src": "lessons/04-power-rule.json",
+          "description": "After this you can differentiate any power of x."
+        }
+      ]
+    },
+    {
+      "id": "integrals",
+      "title": "Unit 3 · Integrals",
+      "description": "Adding up infinitely many tiny pieces.",
+      "lessons": [
+        {
+          "id": "area",
+          "title": "Area under a curve",
+          "minutes": 5,
+          "src": "lessons/05-area.json",
+          "description": "After this you can explain an integral as a sum of thin rectangles."
+        },
+        {
+          "id": "ftc",
+          "title": "The big connection",
+          "minutes": 5,
+          "src": "lessons/06-ftc.json",
+          "description": "After this you can use the link between rates and totals to compute an integral."
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "title": "Unit 4 · Put it together",
+      "description": "Mixed practice across the whole course.",
+      "lessons": [
+        {
+          "id": "mixed-review",
+          "title": "Mixed review",
+          "minutes": 5,
+          "description": "After this you can pick the right tool — limit, derivative or integral — for a new problem.",
+          "src": "lessons/07-mixed-review.json"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "limit-def",
+      "lesson": "limits",
+      "front": "What does $\\lim_{x \\to a} f(x) = L$ mean?",
+      "back": "As $x$ gets closer and closer to $a$, $f(x)$ gets closer and closer to $L$ — whatever happens exactly at $a$."
+    },
+    {
+      "id": "derivative-meaning",
+      "lesson": "tangent",
+      "front": "What does the derivative $f'(a)$ measure?",
+      "back": "The **instantaneous rate of change** of $f$ at $a$ — the slope of the tangent line there."
+    },
+    {
+      "id": "power-rule",
+      "lesson": "power-rule",
+      "front": "Power rule: $\\dfrac{d}{dx}\\,x^n = \\;?$",
+      "back": "$n\\,x^{n-1}$"
+    },
+    {
+      "id": "constant-rule",
+      "lesson": "power-rule",
+      "front": "Derivative of a constant, like $\\dfrac{d}{dx}\\,7$?",
+      "back": "$0$ — a flat line has no slope."
+    },
+    {
+      "id": "integral-meaning",
+      "lesson": "area",
+      "front": "What does $\\int_a^b f(x)\\,dx$ represent?",
+      "back": "The (signed) **area** between the curve and the $x$-axis from $a$ to $b$ — the total accumulation."
+    },
+    {
+      "id": "ftc",
+      "lesson": "ftc",
+      "front": "The Fundamental Theorem of Calculus in one line?",
+      "back": "Differentiation and integration undo each other: $\\int_a^b f'(x)\\,dx = f(b) - f(a)$."
+    }
+  ]
+}

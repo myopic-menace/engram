@@ -1,0 +1,118 @@
+{
+  "steps": [
+    {
+      "id": "warm-limit",
+      "type": "input",
+      "label": "Warm-up · from the last lesson",
+      "review": false,
+      "prompt": "From memory: what is $\\displaystyle\\lim_{x \\to 1} \\frac{x^2-1}{x-1}$?",
+      "answer": 2,
+      "hint": "Factor the top: $(x-1)(x+1)$.",
+      "explain": "Cancel $(x-1)$ to get $x+1$, which heads to $2$. The function has a hole at $x=1$, but the limit still exists."
+    },
+    {
+      "id": "tangent-intro",
+      "type": "text",
+      "md": "## The derivative is a slope\n\nShrink the secant from the first lesson all the way down and you get the **tangent line** — the line that just touches the curve at one point.\n\nIts slope is the **derivative**, written $f'(x)$:\n\n$$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$\n\n> [!tip] Read it as\n> \"rise over run, for a run that's vanishingly small.\""
+    },
+    {
+      "id": "flat-tangent",
+      "type": "graph",
+      "md": "Here's $f(x) = x^3 - 3x$ with its tangent line. Drag the point. Where the curve peaks or dips, the tangent goes **flat**.",
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        -4,
+        4
+      ],
+      "params": [
+        {
+          "name": "p",
+          "label": "$x$",
+          "min": -2.6,
+          "max": 2.6,
+          "step": 0.01,
+          "value": 0.2
+        }
+      ],
+      "plots": [
+        {
+          "name": "f",
+          "expr": "x^3-3x",
+          "color": "aqua"
+        },
+        {
+          "expr": "slope(f,p)*(x-p)+f(p)",
+          "color": "rose",
+          "dashed": true
+        }
+      ],
+      "points": [
+        {
+          "x": "p",
+          "y": "f(p)",
+          "color": "rose",
+          "drag": "p"
+        }
+      ],
+      "readouts": [
+        {
+          "label": "slope $f'(x)$",
+          "expr": "slope(f,p)",
+          "digits": 2
+        }
+      ],
+      "goal": {
+        "expr": "abs(slope(f,p))",
+        "below": 0.08,
+        "text": "Make the tangent line flat (slope ≈ 0)"
+      }
+    },
+    {
+      "id": "flat-where",
+      "type": "choice",
+      "prompt": "Where does $f(x) = x^3 - 3x$ have a flat tangent? Select all that apply.",
+      "options": [
+        "$x = -1$",
+        "$x = 0$",
+        "$x = 1$",
+        "$x = 2$"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "The peak is at $x=-1$ and the dip at $x=1$. Flat tangents mark the turning points — that's how calculus finds maximums and minimums."
+    },
+    {
+      "id": "sign-of-slope",
+      "type": "match",
+      "prompt": "Match what the curve is doing to the sign of $f'(x)$.",
+      "pairs": [
+        [
+          "Rising",
+          "$f'(x) > 0$"
+        ],
+        [
+          "Falling",
+          "$f'(x) < 0$"
+        ],
+        [
+          "Turning",
+          "$f'(x) = 0$"
+        ]
+      ],
+      "explain": "The sign of the derivative tells you which way the curve is heading: positive means uphill, negative means downhill, zero means it has levelled off for an instant."
+    },
+    {
+      "id": "slope-detective",
+      "type": "page",
+      "src": "pages/slope-detective.html",
+      "graded": true,
+      "review": true,
+      "explain": "Estimating slopes by eye is a real skill — engineers and scientists do it constantly from graphs."
+    }
+  ]
+}

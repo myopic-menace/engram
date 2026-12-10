@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "engram.sampler",
+  "version": "1.2.0",
+  "title": "Engram Sampler",
+  "subtitle": "Earth science, chemistry and Mandarin · 3 short lessons",
+  "description": "A quick taste of what Engram can teach: **label a picture**, **balance chemical equations**, explore the **periodic table**, and learn your first **Mandarin** words with audio. No background needed.",
+  "author": "Claude",
+  "icon": "✦",
+  "accent": "#C4BBE8",
+  "suggestedFolder": "Samples",
+  "language": "zh-CN",
+  "tags": [
+    "sample"
+  ],
+  "units": [
+    {
+      "id": "tour",
+      "title": "A short tour",
+      "description": "Three different subjects, three different kinds of practice.",
+      "lessons": [
+        {
+          "id": "earth",
+          "title": "Inside the Earth",
+          "minutes": 4,
+          "icon": "🌍",
+          "description": "After this you can name Earth's four layers and say which one is liquid.",
+          "src": "lessons/01-earth.json"
+        },
+        {
+          "id": "chem",
+          "title": "Elements and equations",
+          "minutes": 5,
+          "icon": "⚗️",
+          "description": "After this you can find elements on the periodic table and balance a simple equation.",
+          "src": "lessons/02-chem.json"
+        },
+        {
+          "id": "mandarin",
+          "title": "Mandarin: first words",
+          "minutes": 5,
+          "icon": "文",
+          "description": "After this you can say hello, thank you and goodbye in Mandarin, and recognise them when you hear them.",
+          "src": "lessons/03-mandarin.json"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "outer-core",
+      "lesson": "earth",
+      "front": "Which of Earth's layers is liquid?",
+      "back": "The **outer core**: molten iron and nickel. Its swirling flow generates Earth's magnetic field."
+    },
+    {
+      "id": "inner-core",
+      "lesson": "earth",
+      "front": "Why is the inner core solid even though it's hotter than the outer core?",
+      "back": "The pressure at the centre is so great that the metal can't melt."
+    },
+    {
+      "id": "conservation",
+      "lesson": "chem",
+      "front": "Why must a chemical equation be balanced?",
+      "back": "Atoms are rearranged in a reaction, never created or destroyed, so each element must appear in equal numbers on both sides."
+    },
+    {
+      "id": "coefficient",
+      "lesson": "chem",
+      "front": "In $\\ce{2H2O}$, what does the 2 in front change, and what does the small 2 change?",
+      "back": "The big 2 means *two molecules* of water. The small 2 is part of the formula (two H atoms per molecule) and is never changed when balancing."
+    }
+  ],
+  "vocab": [
+    {
+      "id": "ni",
+      "word": "你",
+      "reading": "nǐ",
+      "meaning": "you",
+      "lesson": "mandarin",
+      "example": "谢谢你！",
+      "exampleMeaning": "Thank you!"
+    },
+    {
+      "id": "hao",
+      "word": "好",
+      "reading": "hǎo",
+      "meaning": "good, well",
+      "lesson": "mandarin",
+      "example": "我不好。",
+      "exampleMeaning": "I'm not well."
+    },
+    {
+      "id": "nihao",
+      "word": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "hello",
+      "lesson": "mandarin",
+      "example": "你好！我是老师。",
+      "exampleMeaning": "Hello! I'm a teacher."
+    },
+    {
+      "id": "wo",
+      "word": "我",
+      "reading": "wǒ",
+      "meaning": "I, me",
+      "lesson": "mandarin",
+      "example": "我是学生。",
+      "exampleMeaning": "I'm a student."
+    },
+    {
+      "id": "shi",
+      "word": "是",
+      "reading": "shì",
+      "meaning": "to be (am, is, are)",
+      "lesson": "mandarin",
+      "example": "我是学生。",
+      "exampleMeaning": "I'm a student."
+    },
+    {
+      "id": "bu",
+      "word": "不",
+      "reading": "bù",
+      "meaning": "not",
+      "lesson": "mandarin",
+      "example": "我不是老师。",
+      "exampleMeaning": "I'm not a teacher."
+    },
+    {
+      "id": "xiexie",
+      "word": "谢谢",
+      "reading": "xièxie",
+      "meaning": "thank you",
+      "lesson": "mandarin",
+      "example": "谢谢你！",
+      "exampleMeaning": "Thank you!"
+    },
+    {
+      "id": "zaijian",
+      "word": "再见",
+      "reading": "zàijiàn",
+      "meaning": "goodbye",
+      "lesson": "mandarin"
+    }
+  ],
+  "vocabWrite": true
+}

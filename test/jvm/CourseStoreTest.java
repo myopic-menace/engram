@@ -1,0 +1,96 @@
+import com.ev.engram.CourseStore;
+import org.json.*;
+import java.io.*;
+import java.nio.file.*;
+import java.util.zip.*;
+
+public class CourseStoreTest {
+    static int fails = 0, passes = 0;
+    static void check(boolean c, String msg) { if (c) passes++; else { fails++; System.out.println("FAIL: " + msg); } }
+    static File zip(File dir, String name, String[][] entries) throws IOException {
+        File f = new File(dir, name);
+        try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(f))) {
+            for (String[] e : entries) { z.putNextEntry(new ZipEntry(e[0])); z.write(e[1].getBytes("UTF-8")); z.closeEntry(); }
+        }
+        return f;
+    }
+    static String manifest(String id, String ver) {
+        return "{\"format\":1,\"id\":\"" + id + "\",\"title\":\"T\",\"version\":\"" + ver + "\",\"units\":[{\"id\":\"u\",\"title\":\"U\",\"lessons\":[{\"id\":\"l\",\"title\":\"L\",\"steps\":[{\"type\":\"text\",\"md\":\"hi\"}]}]}]}";
+    }
+    public static void main(String[] a) throws Exception {
+        File root = Files.createTempDirectory("cs").toFile(), tmp = Files.createTempDirectory("zips").toFile();
+        CourseStore s = new CourseStore(root);
+        // 1. plain import
+        JSONObject r = s.importZip(zip(tmp, "a.zip", new String[][]{{"course.json", manifest("ev.test", "1.0.0")}, {"pages/p.html", "<p>x</p>"}}));
+        check(r.optBoolean("ok"), "plain import ok: " + r);
+        check(!r.optBoolean("replaced"), "not replaced");
+        check(s.resolve("ev.test", "pages/p.html") != null, "file resolvable");
+        check(s.resolve("ev.test", "../ev.test/course.json") != null, "normalised path inside course ok");
+        check(s.resolve("ev.test", "../../state.json") == null, "path traversal blocked");
+        check(s.list().length() == 1, "list has 1");
+        // 2. nested folder + __MACOSX junk
+        r = s.importZip(zip(tmp, "b.zip", new String[][]{{"My Course/course.json", manifest("ev.nested", "1")}, {"__MACOSX/My Course/._course.json", "junk"}, {"My Course/lessons/a.json", "{}"}}));
+        check(r.optBoolean("ok"), "nested import ok: " + r);
+        check(s.resolve("ev.nested", "lessons/a.json") != null, "nested file extracted");
+        check(!new File(s.coursesDir(), "ev.nested/__MACOSX").exists(), "macosx skipped");
+        // 3. replace keeps id, reports prev version
+        r = s.importZip(zip(tmp, "c.zip", new String[][]{{"course.json", manifest("ev.test", "2.0.0")}}));
+        check(r.optBoolean("ok") && r.optBoolean("replaced") && "1.0.0".equals(r.optString("prevVersion")), "replace reports prev version: " + r);
+        check(s.resolve("ev.test", "pages/p.html") == null, "old files removed on update");
+        // 4. zip slip
+        r = s.importZip(zip(tmp, "d.zip", new String[][]{{"course.json", manifest("ev.slip", "1")}, {"../../evil.txt", "x"}}));
+        check(!r.optBoolean("ok") && r.optString("error").contains("Unsafe"), "zip slip rejected: " + r);
+        check(!new File(root.getParentFile(), "evil.txt").exists(), "no file written outside");
+        check(s.resolve("ev.slip", "course.json") == null, "slip course not installed");
+        // 5. bad id / missing manifest / bad json / not a zip / backup file
+        check(!s.importZip(zip(tmp, "e.zip", new String[][]{{"course.json", manifest("Bad ID!", "1")}})).optBoolean("ok"), "bad id rejected");
+        check(s.importZip(zip(tmp, "f.zip", new String[][]{{"readme.txt", "x"}})).optString("error").contains("No course.json"), "missing manifest message");
+        check(s.importZip(zip(tmp, "g.zip", new String[][]{{"course.json", "{nope"}})).optString("error").contains("not valid JSON"), "bad json message");
+        File notzip = new File(tmp, "h.zip"); Files.write(notzip.toPath(), "hello".getBytes());
+        check(s.importZip(notzip).optString("error").contains("zip"), "not a zip message: " + s.importZip(notzip));
+        check(s.importZip(zip(tmp, "i.zip", new String[][]{{"engram-backup.json", "{}"}, {"state.json", "{}"}})).optString("error").contains("backup"), "backup detected");
+        // no temp dirs left behind
+        String[] left = s.coursesDir().list((d, n) -> n.startsWith("."));
+        check(left.length == 0, "no temp dirs left: " + String.join(",", left));
+        // 6. state atomic write
+        s.writeState("{\"v\":1}"); s.writeState("{\"v\":2}");
+        check("{\"v\":2}".equals(s.readState()), "state roundtrip");
+        // 7. backup round trip
+        File bk = new File(tmp, "backup.zip");
+        try (OutputStream o = new FileOutputStream(bk)) { s.exportBackup("{\"v\":3}", o); }
+        File root2 = Files.createTempDirectory("cs2").toFile();
+        CourseStore s2 = new CourseStore(root2);
+        s2.importZip(zip(tmp, "j.zip", new String[][]{{"course.json", manifest("ev.other", "1")}}));
+        String st = s2.importBackup(bk);
+        check("{\"v\":3}".equals(st) && "{\"v\":3}".equals(s2.readState()), "backup state restored");
+        check(s2.list().length() == 2 && s2.resolve("ev.other", "course.json") == null, "backup replaced courses: " + s2.list().length());
+        try { s2.importBackup(zip(tmp, "k.zip", new String[][]{{"course.json", "{}"}})); check(false, "non-backup should throw"); }
+        catch (IOException e) { check(e.getMessage().contains("isn't an Engram backup"), "non-backup message"); }
+        // 9. damaged state falls back to the previous save
+        s.writeState("{\"v\":10}"); s.writeState("{\"v\":11}");
+        Files.write(new File(root, "state.json").toPath(), "{\"v\":1".getBytes());
+        check("{\"v\":10}".equals(s.readState()), "corrupt state falls back to bak: " + s.readState());
+        check(root.list((d, n) -> n.startsWith("state.corrupt-")).length == 1, "corrupt copy kept");
+        s.writeState("{\"v\":12}"); check("{\"v\":12}".equals(s.readState()), "state writable after recovery");
+        // 10. interrupted import is repaired on next start
+        File c = s.coursesDir();
+        new File(c, ".tmp-abc/x").mkdirs();
+        check(new File(c, "ev.test").renameTo(new File(c, ".old-123")), "simulate crash mid-replace");
+        CourseStore s3 = new CourseStore(root);
+        check(s3.resolve("ev.test", "course.json") != null, "interrupted replace restored old course");
+        check(c.list((d, n) -> n.startsWith(".")).length == 0, "leftovers cleaned");
+        // 11. built-in update only when installed with a different version
+        r = s.importZip(zip(tmp, "u1.zip", new String[][]{{"course.json", manifest("ev.builtin", "1.0.0")}}), true);
+        check(r.optBoolean("skipped") && s.resolve("ev.builtin", "course.json") == null, "onlyUpdate skips when not installed");
+        s.importZip(zip(tmp, "u2.zip", new String[][]{{"course.json", manifest("ev.builtin", "1.0.0")}}));
+        check(s.importZip(zip(tmp, "u3.zip", new String[][]{{"course.json", manifest("ev.builtin", "1.0.0")}}), true).optBoolean("skipped"), "onlyUpdate skips same version");
+        r = s.importZip(zip(tmp, "u4.zip", new String[][]{{"course.json", manifest("ev.builtin", "1.1.0")}}), true);
+        check(r.optBoolean("ok") && r.optBoolean("replaced"), "onlyUpdate updates newer version: " + r);
+        s.delete("ev.builtin");
+        // 8. delete
+        check(s.delete("ev.nested") && s.list().length() == 1, "delete");
+        check(!s.delete("../x"), "delete rejects bad id");
+        System.out.println("CourseStore tests: " + passes + " passed, " + fails + " failed");
+        System.exit(fails == 0 ? 0 : 1);
+    }
+}

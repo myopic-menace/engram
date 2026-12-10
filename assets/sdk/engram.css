@@ -1,0 +1,40 @@
+/* Engram page SDK — Noctilucent Zen glass for custom course pages.
+   Include with: <link rel="stylesheet" href="/sdk/engram.css"> */
+:root {
+  --base: #172136; --top: #24354A; --card: #262E45; --raised: #364564; --plum: #302D4E; --hi: #4B5984; --div: #43546B;
+  --text: #F0F4FA; --text2: #CAD4E5; --muted: #97A5BC; --ink: #17263E; --mist: #A3AAB5;
+  --ice: #D3EFF7; --sky: #9ABFDB; --aqua: #A8E4F2; --link: #A8DCF5; --peri: #BFD2FF; --lav: #C4BBE8; --violet: #B3A4E8; --teal: #86DCCB; --rose: #EFA8C8;
+  --acc: #BFD2FF; --cacc: var(--acc);
+  --glass: rgba(38, 46, 69, .62); --glass2: rgba(54, 69, 100, .55); --edge: rgba(211, 239, 247, .22); --edge2: rgba(211, 239, 247, .12);
+  --r: 22px; --r2: 16px; color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: transparent; color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+body { padding: 4px 6px; overflow-x: hidden; }
+body.e-full { min-height: 100vh; padding: 16px 18px 24px; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 10px; } h2 { font-size: 22px; } h3 { font-size: 18px; }
+p { margin: 0 0 12px; }
+.e-glass { background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--edge); border-radius: var(--r);
+  box-shadow: 0 10px 30px rgba(5, 9, 20, .28), inset 0 1px 0 rgba(255, 255, 255, .05); padding: 16px; }
+.e-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.e-stack { display: flex; flex-direction: column; gap: 12px; }
+.e-muted { color: var(--muted); } .e-small { font-size: 14px; } .e-center { text-align: center; }
+.e-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 650;
+  background: var(--glass2); color: var(--text); border: 1px solid var(--edge); cursor: pointer; transition: transform .12s; }
+.e-btn:active { transform: scale(.97); }
+.e-btn.primary { background: var(--cacc); color: var(--ink); border-color: rgba(255, 255, 255, .35); }
+.e-btn:disabled { opacity: .4; pointer-events: none; }
+.e-chip { display: inline-flex; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--glass2); border: 1.5px solid var(--edge); font-weight: 600; cursor: pointer; user-select: none; }
+.e-chip.on { border-color: var(--cacc); background: color-mix(in srgb, var(--cacc) 18%, var(--glass)); }
+.e-good { color: var(--teal); } .e-bad { color: var(--rose); }
+.e-stat { padding: 8px 14px; border-radius: 12px; background: rgba(10, 16, 32, .45); border: 1px solid var(--edge2); font-variant-numeric: tabular-nums; }
+.e-stat b { margin-left: 6px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--cacc)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--text); border: 3px solid var(--cacc); box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--cacc)); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 3px solid var(--cacc); }
+input[type=text], input[type=number] { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r2); border: 1px solid var(--edge); background: rgba(10, 16, 32, .45); color: var(--text); font: inherit; outline: none; }
+canvas, svg { max-width: 100%; }
+.e-pop { animation: e-pop .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes e-pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -1,0 +1,125 @@
+{
+  "steps": [
+    {
+      "id": "predict-speed",
+      "type": "choice",
+      "prompt": "You drive 120 miles in 2 hours, so you *averaged* 60 mph. Does that tell you your speed at the exact moment you passed the halfway sign?",
+      "options": [
+        "No — you could have been going faster or slower right then",
+        "Yes — it must have been exactly 60 mph",
+        "Yes — speed can't change during a trip"
+      ],
+      "answer": 0,
+      "explain": "An average hides what happens at each instant. Finding the speed at one *instant* is the problem calculus was invented to solve.",
+      "predict": true
+    },
+    {
+      "id": "intro",
+      "type": "text",
+      "md": "## Calculus is the math of change\n\nAlgebra handles things that stay put. Calculus handles things that **move** — a car speeding up, a population growing, water filling a tank.\n\nIt rests on two questions:\n\n1. **How fast is something changing right now?** → *derivatives*\n2. **How much has built up over time?** → *integrals*\n\n> [!key] The trick\n> Both answers come from zooming in until a curve looks straight — that's the idea of a **limit**."
+    },
+    {
+      "id": "which-question",
+      "type": "choice",
+      "prompt": "Your car's speedometer reads 60 mph. Which calculus question does it answer?",
+      "options": [
+        "How fast you're going **right now**",
+        "How far you've driven in total",
+        "How long the trip will take",
+        "How much fuel is left"
+      ],
+      "answer": 0,
+      "explain": "A speedometer shows an *instantaneous* rate of change — that's a derivative.",
+      "feedback": [
+        null,
+        "Total distance is what builds up over the whole trip. That is the odometer, and it's the *integral* idea.",
+        "Trip time depends on distance and speed together; the speedometer alone doesn't give it.",
+        "Fuel is a different quantity altogether. The speedometer only reports a rate."
+      ]
+    },
+    {
+      "id": "odometer",
+      "type": "truefalse",
+      "prompt": "The odometer (total miles driven) is closer to an **integral** than a derivative.",
+      "answer": true,
+      "explain": "It adds up all the little distances over time — accumulation is what integrals measure."
+    },
+    {
+      "id": "secant-explore",
+      "type": "graph",
+      "md": "### Slope between two points\n\nThe average rate of change between two points is the slope of the line joining them (a **secant** line). Drag $h$ smaller and watch the secant settle into one line.",
+      "x": [
+        -1,
+        4
+      ],
+      "y": [
+        -1,
+        9
+      ],
+      "params": [
+        {
+          "name": "h",
+          "label": "$h$",
+          "min": 0.05,
+          "max": 2,
+          "step": 0.01,
+          "value": 1.6
+        }
+      ],
+      "plots": [
+        {
+          "name": "f",
+          "expr": "x^2",
+          "color": "aqua",
+          "label": "y = x²"
+        },
+        {
+          "expr": "((f(1+h)-f(1))/h)*(x-1)+f(1)",
+          "color": "rose",
+          "dashed": true
+        }
+      ],
+      "points": [
+        {
+          "x": "1",
+          "y": "f(1)",
+          "color": "rose"
+        },
+        {
+          "x": "1+h",
+          "y": "f(1+h)",
+          "color": "violet",
+          "drag": "h",
+          "label": "drag"
+        }
+      ],
+      "readouts": [
+        {
+          "label": "secant slope",
+          "expr": "(f(1+h)-f(1))/h",
+          "digits": 3
+        }
+      ]
+    },
+    {
+      "id": "secant-limit",
+      "type": "input",
+      "prompt": "Using the secant graph for $y = x^2$: as $h$ shrinks toward $0$, the slope of the secant line through $x = 1$ approaches what number?",
+      "answer": 2,
+      "tolerance": 0.05,
+      "hint": "Drag $h$ close to $0$ in the graph above and read the secant slope.",
+      "explain": "The slopes go $2.6,\\ 2.3,\\ 2.1,\\ \\dots \\to 2$. That limiting value is the **derivative** of $x^2$ at $x=1$.",
+      "ref": "secant-explore"
+    },
+    {
+      "id": "big-ideas",
+      "type": "cloze",
+      "text": "Calculus has two big tools: {{derivatives}} measure rates of change, and {{integrals}} measure accumulation.",
+      "distractors": [
+        "fractions",
+        "vectors"
+      ],
+      "explain": "Everything in this course builds on these two."
+    }
+  ]
+}

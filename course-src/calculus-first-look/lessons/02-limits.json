@@ -1,0 +1,158 @@
+{
+  "steps": [
+    {
+      "id": "warm-derivative",
+      "type": "choice",
+      "label": "Warm-up · from the last lesson",
+      "review": false,
+      "prompt": "From memory: what does a **derivative** measure?",
+      "options": [
+        "How fast something is changing at one instant",
+        "How much has built up in total",
+        "The largest value a function reaches",
+        "The area of a rectangle"
+      ],
+      "answer": 0,
+      "explain": "Derivative = rate of change *right now*. Integral = total accumulated."
+    },
+    {
+      "id": "limit-intro",
+      "type": "text",
+      "md": "## What is a limit?\n\nA **limit** asks: *as $x$ gets close to some value, what does $f(x)$ get close to?*\n\n$$\\lim_{x \\to a} f(x) = L$$\n\nThe key word is **close**. We don't care what happens *exactly* at $a$ — the function might not even exist there."
+    },
+    {
+      "id": "hole-explore",
+      "type": "graph",
+      "md": "This function has a **hole** at $x = 1$:\n\n$$f(x) = \\frac{x^2 - 1}{x - 1}$$\n\nPlugging in $1$ gives $\\tfrac{0}{0}$ — undefined. Drag the point toward $x = 1$ from either side.",
+      "x": [
+        -2,
+        4
+      ],
+      "y": [
+        -1,
+        5
+      ],
+      "params": [
+        {
+          "name": "a",
+          "label": "$x$",
+          "min": -1.5,
+          "max": 3.5,
+          "step": 0.01,
+          "value": 3
+        }
+      ],
+      "plots": [
+        {
+          "name": "f",
+          "expr": "(x^2-1)/(x-1)",
+          "color": "aqua"
+        }
+      ],
+      "points": [
+        {
+          "x": "1",
+          "y": "2",
+          "color": "rose",
+          "label": "hole",
+          "hollow": true
+        },
+        {
+          "x": "a",
+          "y": "f(a)",
+          "color": "violet",
+          "drag": "a",
+          "guides": true
+        }
+      ],
+      "readouts": [
+        {
+          "label": "$f(x)$",
+          "expr": "f(a)",
+          "digits": 3
+        }
+      ],
+      "goal": {
+        "expr": "abs(a-1)",
+        "below": 0.06,
+        "text": "Get within 0.05 of $x = 1$ (but not on it!)"
+      }
+    },
+    {
+      "id": "hole-limit",
+      "type": "input",
+      "prompt": "What is $\\displaystyle\\lim_{x \\to 1} \\frac{x^2-1}{x-1}$?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explain": "Factor: $\\frac{(x-1)(x+1)}{x-1} = x + 1$ for $x \\neq 1$. As $x \\to 1$, that heads to $2$ — even though $f(1)$ itself is undefined.",
+      "ref": "hole-explore",
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "$\\tfrac{0}{0}$ doesn't mean the limit is $0$. It means plugging in tells you nothing yet, so simplify first."
+        },
+        {
+          "answer": 1,
+          "feedback": "$1$ is where $x$ is heading. The question is where $f(x)$ is heading."
+        }
+      ],
+      "variants": [
+        {
+          "ref": null,
+          "prompt": "What is $\\displaystyle\\lim_{x \\to 2} \\frac{x^2-4}{x-2}$?",
+          "answer": 4,
+          "explain": "Factor: $\\frac{(x-2)(x+2)}{x-2} = x+2$ for $x \\neq 2$, which heads to $4$.",
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "$\\tfrac{0}{0}$ doesn't mean the limit is $0$. Simplify first."
+            }
+          ]
+        },
+        {
+          "ref": null,
+          "prompt": "What is $\\displaystyle\\lim_{x \\to 5} \\frac{x^2-25}{x-5}$?",
+          "answer": 10,
+          "explain": "Factor: $\\frac{(x-5)(x+5)}{x-5} = x+5$ for $x \\neq 5$, which heads to $10$.",
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "$\\tfrac{0}{0}$ doesn't mean the limit is $0$. Simplify first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limit-tf",
+      "type": "truefalse",
+      "prompt": "For a limit to exist at $x = a$, the function must be defined at $a$.",
+      "answer": false,
+      "explain": "Limits only care about values **near** $a$. The hole above is the perfect example."
+    },
+    {
+      "id": "limit-match",
+      "type": "match",
+      "prompt": "Match each limit to its value.",
+      "pairs": [
+        [
+          "$\\lim_{x\\to 3} (2x + 1)$",
+          "$7$"
+        ],
+        [
+          "$\\lim_{x\\to 0} x^2$",
+          "$0$"
+        ],
+        [
+          "$\\lim_{x\\to 2} \\frac{x^2-4}{x-2}$",
+          "$4$"
+        ],
+        [
+          "$\\lim_{x\\to 1} 5$",
+          "$5$"
+        ]
+      ],
+      "explain": "For smooth functions you can just plug the number in. Where plugging in gives $\\tfrac{0}{0}$, simplify first: $\\frac{x^2-4}{x-2} = x+2 \\to 4$."
+    }
+  ]
+}

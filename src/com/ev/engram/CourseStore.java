@@ -1,0 +1,319 @@
+package com.ev.engram;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.*;
+import java.util.regex.Pattern;
+import java.util.zip.*;
+
+/** Course install/storage. Plain Java (no Android imports) so it can be unit tested on the JVM. */
+public final class CourseStore {
+    public static final Pattern ID_RE = Pattern.compile("^[a-z0-9][a-z0-9._-]{1,79}$");
+    static final long MAX_TOTAL = 500L * 1024 * 1024, MAX_ENTRY = 200L * 1024 * 1024;
+    static final int MAX_ENTRIES = 20000;
+    private final File root, courses;
+    private final SecureRandom rnd = new SecureRandom();
+
+    public CourseStore(File root) {
+        this.root = root;
+        this.courses = new File(root, "courses");
+        recover();
+        courses.mkdirs();
+    }
+
+    /** Cleans up after an import or restore that was interrupted (app killed mid-way). */
+    private void recover() {
+        File[] rs = root.listFiles();
+        if (rs != null) for (File f : rs) {
+            String n = f.getName();
+            if (n.startsWith(".restore-")) deleteTree(f);
+            else if (n.startsWith(".oldcourses-")) { if (!courses.exists()) f.renameTo(courses); else deleteTree(f); }
+        }
+        File[] cs = courses.listFiles();
+        if (cs != null) for (File f : cs) {
+            String n = f.getName();
+            if (n.startsWith(".tmp-")) deleteTree(f);
+            else if (n.startsWith(".old-")) {
+                String id = "";
+                try { id = new JSONObject(new String(readAll(new FileInputStream(new File(f, "course.json"))), StandardCharsets.UTF_8)).optString("id", ""); } catch (Exception ignored) { }
+                if (ID_RE.matcher(id).matches() && !new File(courses, id).exists()) f.renameTo(new File(courses, id));
+                else deleteTree(f);
+            }
+        }
+    }
+
+    public File coursesDir() { return courses; }
+
+    /* ---------------- State ---------------- */
+    public synchronized String readState() {
+        File cur = new File(root, "state.json"), bak = new File(root, "state.bak");
+        String s = readValid(cur);
+        if (s != null) return s;
+        // state.json is missing or damaged: fall back to the previous save, and keep the damaged file for diagnosis
+        if (cur.exists()) cur.renameTo(new File(root, "state.corrupt-" + System.currentTimeMillis()));
+        return readValid(bak);
+    }
+
+    private static String readValid(File f) {
+        if (!f.isFile()) return null;
+        try {
+            String s = new String(readAll(new FileInputStream(f)), StandardCharsets.UTF_8);
+            new JSONObject(s);
+            return s;
+        } catch (Exception e) { return null; }
+    }
+
+    public synchronized void writeState(String json) throws IOException {
+        File tmp = new File(root, "state.tmp"), cur = new File(root, "state.json"), bak = new File(root, "state.bak");
+        try (FileOutputStream o = new FileOutputStream(tmp)) { o.write(json.getBytes(StandardCharsets.UTF_8)); o.getFD().sync(); }
+        if (cur.exists()) { bak.delete(); cur.renameTo(bak); }
+        if (!tmp.renameTo(cur)) throw new IOException("Could not save progress");
+    }
+
+    /* ---------------- Courses ---------------- */
+    public JSONArray list() {
+        JSONArray out = new JSONArray();
+        File[] dirs = courses.listFiles();
+        if (dirs == null) return out;
+        Arrays.sort(dirs);
+        for (File d : dirs) {
+            if (!d.isDirectory() || d.getName().startsWith(".")) continue;
+            File m = new File(d, "course.json");
+            if (!m.isFile()) continue;
+            try {
+                JSONObject o = new JSONObject();
+                o.put("manifest", new JSONObject(new String(readAll(new FileInputStream(m)), StandardCharsets.UTF_8)));
+                out.put(o);
+            } catch (Exception ignored) { }
+        }
+        return out;
+    }
+
+    public boolean delete(String id) {
+        if (!ID_RE.matcher(id).matches()) return false;
+        File d = new File(courses, id);
+        return d.exists() && deleteTree(d);
+    }
+
+    /** Returns the file for a course-relative path, or null if it is outside the course or missing. */
+    public File resolve(String id, String path) {
+        if (id == null || !ID_RE.matcher(id).matches() || path == null) return null;
+        File base = new File(courses, id);
+        try {
+            File f = new File(base, path).getCanonicalFile();
+            String b = base.getCanonicalPath() + File.separator;
+            if (!f.getPath().startsWith(b) || !f.isFile()) return null;
+            return f;
+        } catch (IOException e) { return null; }
+    }
+
+    /** Install a course zip. Never throws; returns {ok:false,error} on any problem. */
+    public JSONObject importZip(File zipFile) { return importZip(zipFile, false); }
+
+    /** @param onlyUpdate install only if this course is already installed with a different version (used for built-in courses). */
+    public JSONObject importZip(File zipFile, boolean onlyUpdate) {
+        JSONObject res = new JSONObject();
+        File tmp = null;
+        try {
+            try (ZipFile z = new ZipFile(zipFile)) {
+                List<? extends ZipEntry> entries = Collections.list(z.entries());
+                if (entries.size() > MAX_ENTRIES) throw new UserError("The zip has too many files.");
+                String prefix = findPrefix(z, entries);
+                ZipEntry mfe = z.getEntry(prefix + "course.json");
+                JSONObject m;
+                try { m = new JSONObject(new String(readAll(z.getInputStream(mfe)), StandardCharsets.UTF_8)); }
+                catch (JSONException e) { throw new UserError("course.json is not valid JSON: " + e.getMessage()); }
+                if (m.optInt("format", 0) != 1) throw new UserError("course.json must have \"format\": 1.");
+                String id = m.optString("id", "");
+                if (!ID_RE.matcher(id).matches()) throw new UserError("course.json \"id\" must be lowercase letters, digits, dots or dashes.");
+                if (m.optString("title", "").trim().isEmpty()) throw new UserError("course.json needs a \"title\".");
+                JSONArray units = m.optJSONArray("units");
+                if (units == null || units.length() == 0) throw new UserError("course.json needs at least one unit.");
+                if (onlyUpdate) {
+                    File cur = new File(new File(courses, id), "course.json");
+                    String have = null;
+                    if (cur.isFile()) try { have = new JSONObject(new String(readAll(new FileInputStream(cur)), StandardCharsets.UTF_8)).optString("version", ""); } catch (Exception ignored) { have = "?"; }
+                    if (have == null || have.equals(m.optString("version", ""))) { res.put("ok", false); res.put("skipped", true); return res; }
+                }
+
+                tmp = new File(courses, ".tmp-" + Long.toHexString(rnd.nextLong()));
+                tmp.mkdirs();
+                String tmpCanon = tmp.getCanonicalPath() + File.separator;
+                long total = 0;
+                byte[] buf = new byte[65536];
+                for (ZipEntry e : entries) {
+                    String name = e.getName().replace('\\', '/');
+                    if (!name.startsWith(prefix) || skip(name)) continue;
+                    String rel = name.substring(prefix.length());
+                    if (rel.isEmpty()) continue;
+                    File out = new File(tmp, rel);
+                    if (!out.getCanonicalPath().startsWith(tmpCanon)) throw new UserError("Unsafe file path in zip: " + name);
+                    if (e.isDirectory()) { out.mkdirs(); continue; }
+                    out.getParentFile().mkdirs();
+                    long n = 0;
+                    try (InputStream in = z.getInputStream(e); OutputStream o = new BufferedOutputStream(new FileOutputStream(out))) {
+                        int r;
+                        while ((r = in.read(buf)) > 0) {
+                            n += r; total += r;
+                            if (n > MAX_ENTRY || total > MAX_TOTAL) throw new UserError("The course is too large.");
+                            o.write(buf, 0, r);
+                        }
+                    }
+                }
+                File dest = new File(courses, id);
+                String prevVersion = null;
+                boolean replaced = dest.exists();
+                if (replaced) {
+                    try {
+                        JSONObject old = new JSONObject(new String(readAll(new FileInputStream(new File(dest, "course.json"))), StandardCharsets.UTF_8));
+                        prevVersion = old.optString("version", null);
+                    } catch (Exception ignored) { }
+                    File old = new File(courses, ".old-" + Long.toHexString(rnd.nextLong()));
+                    if (!dest.renameTo(old)) throw new IOException("Could not replace the old version.");
+                    if (!tmp.renameTo(dest)) { old.renameTo(dest); throw new IOException("Could not install the course."); }
+                    deleteTree(old);
+                } else if (!tmp.renameTo(dest)) throw new IOException("Could not install the course.");
+                tmp = null;
+                res.put("ok", true);
+                res.put("id", id);
+                res.put("title", m.optString("title"));
+                res.put("version", m.optString("version", ""));
+                res.put("replaced", replaced);
+                if (prevVersion != null) res.put("prevVersion", prevVersion);
+            }
+        } catch (UserError e) {
+            fail(res, e.getMessage());
+        } catch (ZipException e) {
+            fail(res, "That file isn't a valid zip.");
+        } catch (Exception e) {
+            fail(res, "Import failed: " + e.getMessage());
+        } finally {
+            if (tmp != null) deleteTree(tmp);
+        }
+        return res;
+    }
+
+    /** The course id inside a zip, or null. */
+    public static String peekId(File zipFile) {
+        try (ZipFile z = new ZipFile(zipFile)) {
+            ZipEntry e = z.getEntry("course.json");
+            if (e == null) return null;
+            return new JSONObject(new String(readAll(z.getInputStream(e)), StandardCharsets.UTF_8)).optString("id", null);
+        } catch (Exception ex) { return null; }
+    }
+
+    private static boolean skip(String name) {
+        return name.startsWith("__MACOSX/") || name.contains("/__MACOSX/") || name.endsWith(".DS_Store") || name.endsWith("Thumbs.db");
+    }
+
+    private static String findPrefix(ZipFile z, List<? extends ZipEntry> entries) throws UserError {
+        if (z.getEntry("engram-backup.json") != null) throw new UserError("This is an Engram backup, not a course. Restore it from Settings → Restore backup.");
+        if (z.getEntry("course.json") != null) return "";
+        Set<String> tops = new HashSet<>();
+        for (ZipEntry e : entries) {
+            String n = e.getName().replace('\\', '/');
+            if (skip(n)) continue;
+            int i = n.indexOf('/');
+            tops.add(i < 0 ? "" : n.substring(0, i + 1));
+        }
+        if (tops.size() == 1) {
+            String p = tops.iterator().next();
+            if (!p.isEmpty() && z.getEntry(p + "course.json") != null) return p;
+        }
+        for (ZipEntry e : entries) {
+            String n = e.getName().replace('\\', '/');
+            if (n.endsWith("/course.json") && !skip(n) && n.indexOf('/') == n.length() - "/course.json".length())
+                return n.substring(0, n.length() - "course.json".length());
+        }
+        throw new UserError("No course.json found. Put course.json at the top level of the zip.");
+    }
+
+    /* ---------------- Backup ---------------- */
+    public void exportBackup(String stateJson, OutputStream os) throws IOException {
+        try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(os))) {
+            z.putNextEntry(new ZipEntry("engram-backup.json"));
+            z.write(("{\"format\":1,\"app\":\"engram\",\"created\":" + System.currentTimeMillis() + "}").getBytes(StandardCharsets.UTF_8));
+            z.closeEntry();
+            z.putNextEntry(new ZipEntry("state.json"));
+            z.write(stateJson.getBytes(StandardCharsets.UTF_8));
+            z.closeEntry();
+            addTree(z, courses, "courses/");
+        }
+    }
+
+    private void addTree(ZipOutputStream z, File dir, String prefix) throws IOException {
+        File[] fs = dir.listFiles();
+        if (fs == null) return;
+        byte[] buf = new byte[65536];
+        for (File f : fs) {
+            if (f.getName().startsWith(".")) continue;
+            if (f.isDirectory()) { addTree(z, f, prefix + f.getName() + "/"); continue; }
+            z.putNextEntry(new ZipEntry(prefix + f.getName()));
+            try (InputStream in = new FileInputStream(f)) { int r; while ((r = in.read(buf)) > 0) z.write(buf, 0, r); }
+            z.closeEntry();
+        }
+    }
+
+    /** Restores a backup zip: replaces all courses, returns the saved state JSON. */
+    public String importBackup(File zipFile) throws IOException {
+        File stage = new File(root, ".restore-" + Long.toHexString(rnd.nextLong()));
+        try (ZipFile z = new ZipFile(zipFile)) {
+            if (z.getEntry("engram-backup.json") == null || z.getEntry("state.json") == null)
+                throw new UserError("That file isn't an Engram backup.");
+            String state = new String(readAll(z.getInputStream(z.getEntry("state.json"))), StandardCharsets.UTF_8);
+            try { new JSONObject(state); } catch (JSONException e) { throw new UserError("The backup's progress file is damaged."); }
+            stage.mkdirs();
+            String canon = stage.getCanonicalPath() + File.separator;
+            byte[] buf = new byte[65536];
+            long total = 0;
+            for (ZipEntry e : Collections.list(z.entries())) {
+                String n = e.getName().replace('\\', '/');
+                if (!n.startsWith("courses/") || e.isDirectory()) continue;
+                File out = new File(stage, n.substring("courses/".length()));
+                if (!out.getCanonicalPath().startsWith(canon)) throw new UserError("Unsafe path in backup.");
+                out.getParentFile().mkdirs();
+                try (InputStream in = z.getInputStream(e); OutputStream o = new FileOutputStream(out)) {
+                    int r; while ((r = in.read(buf)) > 0) { total += r; if (total > MAX_TOTAL * 4) throw new UserError("Backup too large."); o.write(buf, 0, r); }
+                }
+            }
+            File old = new File(root, ".oldcourses-" + Long.toHexString(rnd.nextLong()));
+            if (courses.exists() && !courses.renameTo(old)) throw new IOException("Could not replace courses.");
+            if (!stage.renameTo(courses)) { old.renameTo(courses); throw new IOException("Could not restore courses."); }
+            deleteTree(old);
+            writeState(state);
+            return state;
+        } finally {
+            if (stage.exists()) deleteTree(stage);
+            courses.mkdirs();
+        }
+    }
+
+    /* ---------------- Utils ---------------- */
+    public static byte[] readAll(InputStream in) throws IOException {
+        try (InputStream i = in) {
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] b = new byte[16384]; int r;
+            while ((r = i.read(b)) > 0) bo.write(b, 0, r);
+            return bo.toByteArray();
+        }
+    }
+
+    public static boolean deleteTree(File f) {
+        File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) deleteTree(k);
+        return f.delete();
+    }
+
+    private static void fail(JSONObject res, String msg) {
+        try { res.put("ok", false); res.put("error", msg); } catch (JSONException ignored) { }
+    }
+
+    public static final class UserError extends IOException {
+        public UserError(String m) { super(m); }
+    }
+}

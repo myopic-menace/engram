@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.12); transition: background .3s; }
+  .dots i.ok { background: var(--teal); } .dots i.bad { background: var(--rose); } .dots i.now { box-shadow: 0 0 0 2px var(--cacc); }
+  canvas { width: 100%; display: block; border-radius: 18px; touch-action: none; }
+  .ctrl { margin: 14px 2px 4px; display: flex; align-items: center; gap: 12px; }
+  .ctrl b { min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
+  .msg { min-height: 26px; margin: 8px 2px 12px; font-weight: 650; }
+</style>
+</head>
+<body>
+  <div class="top"><h3 style="margin:0">Slope detective</h3><div class="dots" id="dots"></div></div>
+  <p class="e-muted e-small" style="margin:0 0 10px">Tilt the pink line until it's tangent to the curve at the glowing point. Within ±0.4 counts.</p>
+  <div class="e-glass" style="padding:0"><canvas id="c"></canvas></div>
+  <div class="ctrl"><span class="e-muted">slope</span><input type="range" id="s" min="-6" max="6" step="0.05" value="0"><b id="v">0.00</b></div>
+  <div class="msg" id="msg"></div>
+  <button class="e-btn primary" id="go" style="width:100%">Lock it in</button>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var f = function (x) { return x * x * x / 3 - x; }, df = function (x) { return x * x - 1; };
+  var rounds = [-1.8, 0.6, 2.1], i = 0, results = [];
+  var cv = document.getElementById('c'), ctx = cv.getContext('2d'), sl = document.getElementById('s');
+  var W, H, dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1)), xr = [-3, 3], yr = [-3, 3];
+  function size() { W = cv.clientWidth; H = Math.round(W * 0.72); cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+  function px(x) { return (x - xr[0]) / (xr[1] - xr[0]) * W; } function py(y) { return H - (y - yr[0]) / (yr[1] - yr[0]) * H; }
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(211,239,247,.08)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (var g = -3; g <= 3; g++) { ctx.moveTo(px(g), 0); ctx.lineTo(px(g), H); ctx.moveTo(0, py(g)); ctx.lineTo(W, py(g)); } ctx.stroke();
+    ctx.strokeStyle = 'rgba(211,239,247,.35)'; ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H); ctx.stroke();
+    ctx.strokeStyle = Engram.color('aqua'); ctx.lineWidth = 3; ctx.shadowColor = 'rgba(168,228,242,.5)'; ctx.shadowBlur = 10; ctx.beginPath();
+    for (var k = 0; k <= 300; k++) { var x = xr[0] + 6 * k / 300; k ? ctx.lineTo(px(x), py(f(x))) : ctx.moveTo(px(x), py(f(x))); } ctx.stroke(); ctx.shadowBlur = 0;
+    var a = rounds[i] != null ? rounds[i] : rounds[rounds.length - 1], m = parseFloat(sl.value);
+    ctx.strokeStyle = Engram.color('rose'); ctx.lineWidth = 2.5; ctx.setLineDash([9, 7]); ctx.beginPath();
+    ctx.moveTo(px(a - 3), py(f(a) - 3 * m)); ctx.lineTo(px(a + 3), py(f(a) + 3 * m)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(239,168,200,.3)'; ctx.beginPath(); ctx.arc(px(a), py(f(a)), 13, 0, 7); ctx.fill();
+    ctx.fillStyle = Engram.color('rose'); ctx.beginPath(); ctx.arc(px(a), py(f(a)), 6, 0, 7); ctx.fill();
+  }
+  function dots() {
+    document.getElementById('dots').innerHTML = rounds.map(function (_, k) { return '<i class="' + (results[k] === true ? 'ok' : results[k] === false ? 'bad' : '') + (k === i ? ' now' : '') + '"></i>'; }).join('');
+  }
+  sl.addEventListener('input', function () { document.getElementById('v').textContent = (+sl.value).toFixed(2); Engram.haptic('tick'); draw(); });
+  document.getElementById('go').onclick = function () {
+    if (i >= rounds.length) return;
+    var a = rounds[i], err = Math.abs(parseFloat(sl.value) - df(a)), ok = err <= 0.4, msg = document.getElementById('msg');
+    results[i] = ok; Engram.haptic(ok ? 'success' : 'error');
+    msg.className = 'msg e-pop ' + (ok ? 'e-good' : 'e-bad');
+    msg.textContent = (ok ? 'Nice — ' : 'Close — ') + 'the true slope is ' + df(a).toFixed(2) + '.';
+    i++; dots();
+    if (i >= rounds.length) {
+      var score = results.filter(Boolean).length;
+      document.getElementById('go').disabled = true;
+      setTimeout(function () { Engram.complete({ correct: score >= 2, answer: score + ' of 3 within ±0.4 — need 2' }); }, 900);
+    } else { sl.value = 0; document.getElementById('v').textContent = '0.00'; setTimeout(draw, 10); }
+  };
+  Engram.onReady(function () { dots(); size(); });
+  window.addEventListener('resize', size);
+})();
+</script>
+</body>
+</html>

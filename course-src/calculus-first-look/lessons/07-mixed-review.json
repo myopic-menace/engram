@@ -1,0 +1,114 @@
+{
+  "steps": [
+    {
+      "id": "mr-power",
+      "type": "input",
+      "label": "Mixed review · derivatives",
+      "review": false,
+      "prompt": "If $f(x) = x^4$, what is $f'(1)$?",
+      "answer": 4,
+      "hint": "Find $f'(x)$ with the power rule first, then plug in $1$.",
+      "explain": "$f'(x) = 4x^3$, so $f'(1) = 4$. A common slip is to plug in before differentiating, which gives $1$."
+    },
+    {
+      "id": "mr-limit",
+      "type": "input",
+      "label": "Mixed review · limits",
+      "review": false,
+      "prompt": "What is $\\displaystyle\\lim_{x \\to 3} \\frac{x^2-9}{x-3}$?",
+      "answer": 6,
+      "hint": "Factor the top as $(x-3)(x+3)$.",
+      "explain": "Cancel $(x-3)$ to get $x+3$, which heads to $6$. Plugging in $3$ directly gives $\\tfrac{0}{0}$, which tells you to simplify first, not that the limit is $0$."
+    },
+    {
+      "id": "mr-ftc",
+      "type": "input",
+      "label": "Mixed review · integrals",
+      "review": false,
+      "prompt": "$3x^2$ is the derivative of $x^3$. Use that to find $\\displaystyle\\int_0^2 3x^2\\,dx$.",
+      "answer": 8,
+      "hint": "Compute $x^3$ at the top limit minus $x^3$ at the bottom limit.",
+      "explain": "$2^3 - 0^3 = 8$. The integral of a derivative is just the change in the original function."
+    },
+    {
+      "id": "mr-peak",
+      "type": "choice",
+      "label": "Mixed review · reading a graph",
+      "review": false,
+      "figure": {
+        "x": [
+          -1,
+          5
+        ],
+        "y": [
+          -1,
+          5
+        ],
+        "plots": [
+          {
+            "name": "f",
+            "expr": "4x - x^2",
+            "color": "aqua",
+            "label": "f(x)"
+          }
+        ]
+      },
+      "prompt": "For the curve shown, at which $x$ is the derivative zero?",
+      "options": [
+        "$x = 0$",
+        "$x = 2$",
+        "$x = 4$",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "explain": "The derivative is zero where the tangent is flat: at the peak, $x = 2$. At $x = 0$ and $x = 4$ the *function* is zero, but the curve is still sloping."
+    },
+    {
+      "id": "mr-tools",
+      "type": "match",
+      "label": "Mixed review · which tool?",
+      "review": false,
+      "prompt": "Match each question to the tool that answers it.",
+      "pairs": [
+        [
+          "How steep is the curve right here?",
+          "Derivative"
+        ],
+        [
+          "How much built up between two times?",
+          "Integral"
+        ],
+        [
+          "What value is it heading toward near a gap?",
+          "Limit"
+        ]
+      ],
+      "explain": "Choosing the right tool is half of calculus: slope questions are derivatives, total questions are integrals, and 'getting close to' questions are limits."
+    },
+    {
+      "id": "mr-sign",
+      "type": "truefalse",
+      "label": "Mixed review · derivatives",
+      "review": false,
+      "prompt": "If a function's derivative is negative on an interval, the function is rising there.",
+      "answer": false,
+      "explain": "A negative derivative means a downhill slope, so the function is falling. Rising goes with a positive derivative."
+    },
+    {
+      "id": "mr-tank",
+      "type": "choice",
+      "label": "Apply it somewhere new",
+      "review": false,
+      "prompt": "The water level in a tank is still rising, but more and more slowly. What is the flow rate into the tank doing?",
+      "options": [
+        "Positive, but decreasing",
+        "Negative",
+        "Exactly zero",
+        "Positive and increasing"
+      ],
+      "answer": 0,
+      "explain": "The level is the total and the flow rate is its derivative. Still rising means the rate is positive; rising more slowly means the rate is shrinking. It only becomes negative if the level starts to drop."
+    }
+  ]
+}
