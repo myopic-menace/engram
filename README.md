@@ -2,9 +2,9 @@
 
 Offline Duolingo/Brilliant-style learning app for any skill (package `com.ev.engram`): one .zip per course, FSRS spaced repetition, streaks, productivity score, rewards and collection, daily quests, language courses with text-to-speech and hanzi writing, KaTeX maths and chemistry, a widget and reminders. Native WebView shell around an HTML/JS app.
 
-**Latest release: 2.11.0 (versionCode 15).** Complete source.
+**Latest release: 2.11.1 (versionCode 16).** Complete source.
 
-Layout: `src/` Android shell; `assets/web/js/` the app (`logic.js`, `player.js`, `lang.js`, `rewards.js`, `goals.js` and more); `course-src/` built-in course sources; `test/`; `tools/` (`setup-toolchain.sh`, `preview.py` preview server). KaTeX is not included: `npm pack katex`, then copy `dist/katex.min.js`, `dist/contrib/mhchem.min.js` and `fonts/*.woff2` into `assets/sdk/katex/`. Course authoring: [`ENGRAM-COURSE-GUIDE.md`](ENGRAM-COURSE-GUIDE.md) and `docs/`.
+Layout: `src/` Android shell; `assets/web/js/` the app (`logic.js`, `player.js`, `lang.js`, `rewards.js`, `goals.js` and more); `course-src/` built-in course sources; `test/`; `tools/` (`toolchain.sh` pinned toolchain, `preview.py` preview server). KaTeX 0.19.1 (MIT) is vendored in `assets/sdk/katex/` (the .woff/.ttf fallbacks are stripped from `katex.min.css`, since only .woff2 ships); `build.sh` refuses to build without it. Course authoring: [`ENGRAM-COURSE-GUIDE.md`](ENGRAM-COURSE-GUIDE.md) and `docs/`.
 
 ## Build
 
@@ -24,7 +24,7 @@ Target: Pixel 10 on GrapheneOS, sideloaded APK.
 
 Installs and updates come from this repo's GitHub Releases, which Obtainium watches (add the app in Obtainium with this repo's URL).
 
-1. Bump the version in `AndroidManifest.xml` (`versionCode` must go up).
+1. Bump `VERSION` and `CODE` near the top of `build.sh` (`CODE` must go up; it overrides the manifest).
 2. Build and sign with the same key as every earlier release (see Signing key). A different key can't install over the old app.
 3. Commit the APK as `releases/Engram-<version>.apk`, with optional notes in `releases/notes-<version>.md`, along with the source changes. Move the previous APK to `archive/` or delete it.
 4. Push to `main`. `.github/workflows/release.yml` creates release `v<version>` with the APK attached, and Obtainium offers the update.

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Engram build: Gradle-free. Tests must pass before the APK is packaged.
 set -euo pipefail
-VERSION="${VERSION:-2.11.0}"
-CODE="${CODE:-15}"
+VERSION="${VERSION:-2.11.1}"
+CODE="${CODE:-16}"
 TC=${TC:-/root/tc}
 AJ=$TC/aj/android-36/android.jar
 AJRES=$TC/aj/android-34/android.jar  # this aapt2 cannot read the API 35+ resource table
@@ -20,6 +20,11 @@ package com.ev.engram;
 public final class BuildConfig { public static final String VERSION = "$VERSION"; public static final int CODE = $CODE; }
 EOF
 sed -i "s/E.version = '[^']*'/E.version = '$VERSION'/" assets/web/js/app.js
+
+# Maths/chemistry rendering is vendored in assets/sdk/katex; an APK without it shows raw $…$ in every course.
+for f in katex.min.js katex.min.css mhchem.min.js fonts/KaTeX_Main-Regular.woff2; do
+  test -s "assets/sdk/katex/$f" || { echo "✗ assets/sdk/katex/$f is missing" >&2; exit 1; }
+done
 
 echo "▸ Built-in courses"
 rm -f assets/builtin/*.zip
