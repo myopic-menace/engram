@@ -54,7 +54,7 @@
     if (TYPES.indexOf(s.type) < 0) return E('unknown type "' + s.type + '" (use one of ' + TYPES.join(', ') + ')');
     if (s.id != null && !isStr(s.id)) E('"id" must be a string');
     if (s.checkpoint != null && typeof s.checkpoint !== 'boolean') E('"checkpoint" must be true or false');
-    if (s.checkpoint === true) W('"checkpoint": true adds a pause screen; Ev's courses leave these out');
+    if (s.checkpoint === true) W('"checkpoint": true adds a pause screen; the built-in courses leave these out');
     if (s.type === 'explain') W('Ev doesn\'t use "in your own words" (explain) steps; use a question that checks the same idea instead');
     if (GRADED.indexOf(s.type) >= 0 && s.id == null) W('add an "id" so review progress survives course updates');
     switch (s.type) {

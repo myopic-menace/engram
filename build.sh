@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Engram build: Gradle-free. Tests must pass before the APK is packaged.
 set -euo pipefail
-VERSION="${VERSION:-1.0.0}"
-CODE="${CODE:-1}"
-TC=/root/tc
+VERSION="${VERSION:-2.11.0}"
+CODE="${CODE:-15}"
+TC=${TC:-/root/tc}
 AJ=$TC/aj/android-36/android.jar
 AJRES=$TC/aj/android-34/android.jar  # this aapt2 cannot read the API 35+ resource table
 AAPT2=$TC/aapt2dl/aapt2/bin/Linux/aapt2
 DX=$TC/bt/common/framework/dx.jar
 ZIPALIGN=$TC/bt/linux-x86/bin/zipalign
-KS=/root/engram-keys/engram.p12
-PW=$(cat /root/engram-keys/pass.txt)
+KS=${ENGRAM_KEYS:-/root/engram-keys}/engram.p12
+PW=$(cat ${ENGRAM_KEYS:-/root/engram-keys}/pass.txt)
 cd "$(dirname "$0")"
 B=build; rm -rf $B; mkdir -p $B/gen/com/ev/engram $B/classes $B/res $B/test-classes dist assets/builtin
 
