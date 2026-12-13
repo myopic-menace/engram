@@ -25,7 +25,7 @@
     }
     return applyEdits(e);
   }
-  /** Ev's own edits to a review card (S.edits[srsKey]): wording per variant, explanation, a personal note; front/back for flashcards. */
+  /** The learner's own edits to a review card (S.edits[srsKey]): wording per variant, explanation, a personal note; front/back for flashcards. */
   function applyEdits(e) {
     var ed = e && e.srsKey && (E.state().edits || {})[e.srsKey]; if (!ed) return e;
     var note = ed.note ? '\n\n> [!note] Your note\n> ' + String(ed.note).replace(/\n/g, '\n> ') : '';
