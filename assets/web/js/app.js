@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.11.1';
+  E.version = '2.12.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -67,7 +67,7 @@
 
   /* ================= State ================= */
   var S; // persisted state
-  var DEFAULTS = { accent: '#BFD2FF', dayStart: 0, dailyLessons: 2, focusMinutes: 15, reviewBatch: 20, haptics: true, reduceMotion: false, retention: 0.9, newPerDay: 20, checkpointEvery: 0, textScale: 1, remind: false, remindAt: '19:00', sounds: true, soundLevel: 0.5 };
+  var DEFAULTS = { accent: '#A8E4F2', dayStart: 0, dailyLessons: 2, focusMinutes: 15, reviewBatch: 20, haptics: true, reduceMotion: false, retention: 0.9, newPerDay: 20, checkpointEvery: 0, textScale: 1, remind: false, remindAt: '19:00', sounds: true, soundLevel: 0.5 };
   function freshState() {
     return { v: 2, settings: Object.assign({}, DEFAULTS), folders: [], meta: {}, progress: {}, srs: {}, days: {}, pages: {}, intro: {}, miss: {}, pauses: {}, revlog: [], cstats: {}, flags: [], msEarned: {}, msLog: [], resume: null, lastCourse: null, created: Date.now() };
   }
@@ -84,6 +84,7 @@
     // Engram 1.x scheduled reviews with SM-2; convert each item to the FSRS memory model once
     Object.keys(st.srs).forEach(function (k) { st.srs[k] = L.migrateItem(st.srs[k]); });
     if (!st.cp0) { st.settings.checkpointEvery = 0; st.cp0 = 1; } // 2.5: mid-lesson check-ins are off unless turned on
+    if (!st.fl1) { if (st.settings.accent === '#BFD2FF') st.settings.accent = '#A8E4F2'; st.fl1 = 1; } // 2.12: Frostline, aqua is the default accent
     st.v = 2;
     L.setParams(st.settings.fsrsW || null); // personal scheduler, if fitted
     return st;
@@ -616,7 +617,7 @@
   function fmtTime(ms) { var m = Math.round(ms / 60000); return m < 60 ? m + 'm' : (m / 60).toFixed(m < 600 ? 1 : 0) + 'h'; }
   BIND.stats = function (v) { bindCommon(v); };
 
-  var ACCENTS = [['#BFD2FF', 'Periwinkle'], ['#A8E4F2', 'Aqua'], ['#86DCCB', 'Teal'], ['#C4BBE8', 'Lavender'], ['#B3A4E8', 'Violet'], ['#9ABFDB', 'Sky'], ['#D3EFF7', 'Ice']];
+  var ACCENTS = [['#A8E4F2', 'Aqua'], ['#BFD2FF', 'Periwinkle'], ['#86DCCB', 'Teal'], ['#C4BBE8', 'Lavender'], ['#B3A4E8', 'Violet'], ['#9ABFDB', 'Sky'], ['#D3EFF7', 'Ice']];
   VIEWS.settings = function () {
     var st = S.settings;
     function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
