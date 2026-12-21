@@ -1,6 +1,6 @@
 /* Stroke icons, 24px grid */
 (function (root) {
-  function I(d, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '>' + d + '</svg>'; }
+  function I(d, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '>' + d + '</svg>'; }
   root.ICON = {
     today: I('<path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'),
     library: I('<rect x="3.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="9.8" y="4" width="4.5" height="16" rx="1.4"/><path d="m16.6 5.2 3.9-1 3 15.4-3.9 1z" transform="translate(-1.4 .4)"/>'),

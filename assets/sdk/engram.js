@@ -51,8 +51,8 @@
     });
     return katexLoading;
   }
-  var COLORS = { teal: '#86DCCB', aqua: '#A8E4F2', peri: '#BFD2FF', violet: '#B3A4E8', lavender: '#C4BBE8', rose: '#EFA8C8', sky: '#9ABFDB', ice: '#D3EFF7', link: '#A8DCF5', mist: '#A3AAB5',
-    text: '#F0F4FA', text2: '#CAD4E5', muted: '#97A5BC', ink: '#17263E', base: '#172136', card: '#262E45', raised: '#364564', plum: '#302D4E', hi: '#4B5984' };
+  var COLORS = { teal: '#9FFFE6', aqua: '#BAF8F0', peri: '#C3D4FF', violet: '#E4C0F4', lavender: '#B4C0FF', rose: '#FFB0C8', sky: '#C3D4FF', ice: '#D6F6F2', link: '#BAF8F0', mist: '#AEB6CC',
+    text: '#F4F6FA', text2: '#CAD4E5', muted: '#AEB6CC', ink: '#17263E', base: '#0A0E18', card: '#262E45', raised: '#364564', plum: '#302D4E', hi: '#4B5984' };
   window.Engram = {
     version: 1,
     standalone: standalone,
@@ -80,8 +80,13 @@
   };
   var lastTouch = 0;
   function touched() { var n = Date.now(); if (n - lastTouch > 5000) { lastTouch = n; send('touch'); } }
+  // Duskfall slider: the gradient fills the track only up to the thumb
+  function fill(r) { var lo = +(r.min || 0), hi = +(r.max || 100); r.style.setProperty('--sk-fill', (hi > lo ? 100 * (+r.value - lo) / (hi - lo) : 0) + '%'); }
+  function fillAll() { Array.prototype.forEach.call(document.querySelectorAll('input[type=range]'), fill); }
   function start() {
     send('ready');
+    fillAll(); document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) fill(e.target); }, true);
+    if (window.MutationObserver) new MutationObserver(fillAll).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['value'] });
     document.addEventListener('pointerdown', touched, true); document.addEventListener('keydown', touched, true); document.addEventListener('input', touched, true);
     if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.documentElement);
     setTimeout(reportHeight, 50); setTimeout(reportHeight, 400);

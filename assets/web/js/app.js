@@ -174,7 +174,7 @@
     return (sat > 0.18 && (hue >= 315 || hue <= 35)) ? '#B3A4E8' : hex;
   }
   E.safeAccent = safeAccent;
-  function accentStyle(m) { return m && m.accent ? ' style="--cacc:' + esc(safeAccent(m.accent)) + '"' : ''; }
+  function accentStyle(m) { return m && m.accent ? ' style="--ca:' + esc(safeAccent(m.accent)) + '"' : ''; } // Duskfall: a course's colour tints only its own icon
 
   /* ================= UI helpers ================= */
   var ui = E.ui = {};
@@ -194,24 +194,63 @@
     clearTimeout(ui._at); ui._at = setTimeout(function () { t.classList.remove('on'); }, ms || 5000);
   };
   var sheetStack = [];
-  ui.sheet = function (html, onMount) {
-    var el = document.createElement('div');
-    el.className = 'sheet glass'; el.innerHTML = '<div class="grab"></div>' + html;
+  /* Duskfall sheets: an anchored full-width bottom sheet (or, with opts.center, a centred dialog for
+     confirmations). The page behind goes inert, focus moves in and stays in, and returns to the opener on close.
+     Back, Escape, a tap on the dimmed background, or a downward drag on the handle close it. */
+  function sheetInert() {
+    var top = sheetStack[sheetStack.length - 1];
+    ['#app', '#tabs', '#player', '#toast', '#atoast'].forEach(function (s) { var n = $(s); if (n) { if (top) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
+    sheetStack.forEach(function (s) { if (s === top) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+  }
+  function focusables(el) { return Array.prototype.filter.call(el.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'), function (n) { return !n.disabled && n.offsetParent !== null; }); }
+  ui.sheet = function (html, onMount, opts) {
+    var el = document.createElement('div'), center = !!(opts && opts.center);
+    el.className = 'sheet glass' + (center ? ' center' : '');
+    el.setAttribute('role', center ? 'alertdialog' : 'dialog'); el.setAttribute('aria-modal', 'true'); el.tabIndex = -1;
+    el.innerHTML = '<div class="grab" aria-hidden="true"></div>' + html;
+    var h = el.querySelector('h3'); if (h) { h.id = 'sh' + Math.random().toString(36).slice(2, 7); el.setAttribute('aria-labelledby', h.id); }
+    el._opener = document.activeElement;
     document.body.appendChild(el);
     $('#scrim').classList.add('on');
     sheetStack.push(el);
+    sheetInert();
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
     if (onMount) onMount(el);
+    if (!el.contains(document.activeElement)) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+    var grab = el.querySelector('.grab'), y0 = null;
+    grab.addEventListener('pointerdown', function (e) { y0 = e.clientY; try { grab.setPointerCapture(e.pointerId); } catch (x) {} });
+    grab.addEventListener('pointerup', function (e) {
+      if (y0 === null) return; var dy = e.clientY - y0; y0 = null;
+      if (dy > 54 && sheetStack[sheetStack.length - 1] === el && !dirty(el)) ui.closeSheet();
+    });
     return el;
   };
+  function dirty(el) { return Array.prototype.some.call(el.querySelectorAll('input:not([type=checkbox]):not([type=range]), textarea'), function (i) { return i.value !== i.defaultValue; }); }
   ui.closeSheet = function () {
     var el = sheetStack.pop(); if (!el) return false;
     if (el._onClose) { try { el._onClose(); } catch (e) {} }
     el.classList.remove('on');
-    setTimeout(function () { el.remove(); }, 340);
+    setTimeout(function () { el.remove(); }, 500);
     if (!sheetStack.length) $('#scrim').classList.remove('on');
+    sheetInert();
+    var back = el._opener; if (back && back.isConnected && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
     return true;
   };
+  /* Duskfall slider: the gradient fills the track only up to the white thumb. */
+  ui.fillRange = function (r) { var lo = +(r.min || 0), hi = +(r.max || 100), v = +r.value; r.style.setProperty('--sk-fill', (hi > lo ? Math.max(0, Math.min(100, 100 * (v - lo) / (hi - lo))) : 0) + '%'); };
+  function fillAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('input[type=range]'), ui.fillRange); }
+  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
+  document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
+  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function () { if (!fillQ) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
+  document.addEventListener('keydown', function (e) {
+    var top = sheetStack[sheetStack.length - 1]; if (!top) return;
+    if (e.key === 'Escape') { e.preventDefault(); ui.closeSheet(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(top); if (!f.length) { e.preventDefault(); return; }
+    var i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
   ui.menu = function (title, items) {
     items = items.filter(Boolean);
     var html = (title ? '<h3>' + esc(title) + '</h3>' : '') + items.map(function (it, i) {
@@ -232,7 +271,8 @@
           var b = e.target.closest('[data-a]'); if (!b || done) return;
           done = true; ui.closeSheet(); res(b.dataset.a === '1');
         });
-      });
+        setTimeout(function () { var c = el.querySelector('[data-a="0"]'); if (c && !done) c.focus({ preventScroll: true }); }, 0); // the safe choice has focus
+      }, { center: true });
     });
   };
   ui.prompt = function (title, value, okLabel) {
@@ -249,11 +289,11 @@
   };
   function ring(pct, size, stroke, colors) {
     var r = (size - stroke) / 2, c = 2 * Math.PI * r, id = 'rg' + Math.random().toString(36).slice(2, 7);
-    colors = colors || ['#86DCCB', '#BFD2FF', '#B3A4E8'];
+    colors = colors || ['#BAF8F0', '#B4C0FF', '#E4C0F4'];
     return '<svg viewBox="0 0 ' + size + ' ' + size + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       colors.map(function (c2, i) { return '<stop offset="' + (i / (colors.length - 1)) + '" stop-color="' + c2 + '"/>'; }).join('') + '</linearGradient></defs>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="' + stroke + '"/>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="url(#' + id + ')" stroke-width="' + stroke + '" class="rg" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - Math.max(0, Math.min(1, pct)))) + '" style="--c:' + c + ';transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/></svg>';
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="url(#' + id + ')" stroke-width="' + stroke + '" class="rg" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - Math.max(0, Math.min(1, pct)))) + '" style="--c:' + c + ';transition:stroke-dashoffset .48s cubic-bezier(.45,.05,.25,1)"/></svg>';
   }
   ui.ring = ring;
 
@@ -316,27 +356,39 @@
   function updateTabs() {
     var bar = $('#tabs'), tab = tabOf(route.name);
     if (!bar.firstChild) {
-      bar.innerHTML = '<i class="pill"></i>' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '">' + IC[t[2]] + '<span>' + t[1] + '</span><span class="badge" hidden></span></button>'; }).join('');
+      bar.setAttribute('aria-label', 'Main');
+      bar.innerHTML = '<i class="pill" aria-hidden="true"></i>' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '" aria-label="' + t[1] + '">' + IC[t[2]] + '<span>' + t[1] + '</span><span class="badge" hidden></span></button>'; }).join('');
     }
     var on = null;
     Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) {
       var is = b.dataset.tab === tab;
       if (is) on = b;
       b.classList.toggle('on', is);
+      if (is) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       if (b.dataset.tab === 'review') {
         var n = dueCount(), bd = b.querySelector('.badge'), txt = n > 99 ? '99+' : String(n);
+        b.setAttribute('aria-label', n ? 'Review, ' + n + ' due' : 'Review');
         if (bd.hidden !== !n || bd.textContent !== txt) { bd.hidden = !n; bd.textContent = txt; if (n) { bd.classList.remove('bump'); void bd.offsetWidth; bd.classList.add('bump'); } }
       }
     });
+    placeMarker(bar, on);
+  }
+  /* Duskfall: a 20 × 3 gradient underline under the open tab. On a change it stretches toward the new tab
+     (240 ms) and then settles under it (240 ms); a quick second tap retargets from where it is. */
+  function placeMarker(bar, on) {
     var pill = bar.querySelector('.pill');
-    if (on && on.offsetWidth) {
-      var first = !pill.style.width;
-      if (first) pill.style.transition = 'none';
-      pill.style.width = on.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
-      pill.style.opacity = 1;
-      if (first) { void pill.offsetWidth; pill.style.transition = ''; }
-    }
+    if (!pill || !on || !on.offsetWidth) return;
+    var w = 20, x = on.offsetLeft + (on.offsetWidth - w) / 2, y = on.offsetTop + on.offsetHeight - 5;
+    function move(a, width) { pill.style.width = width + 'px'; pill.style.transform = 'translate(' + a + 'px,' + y + 'px)'; }
+    clearTimeout(pill._t);
+    var animate = !!pill.style.width && !motionOff() && pill._x !== x;
+    pill.classList.toggle('go', animate);
+    if (animate) {
+      var start = new DOMMatrix(getComputedStyle(pill).transform).m41, left = Math.min(start, x);
+      move(left, Math.max(start + pill.offsetWidth, x + w) - left);
+      pill._t = setTimeout(function () { move(x, w); }, 240);
+    } else move(x, w);
+    pill._x = x; pill.style.opacity = 1;
   }
   /** Archived courses are hidden from Today, the library list, reviews and weak spots; nothing is deleted. */
   function isLive(cid) { return !!COURSES[cid] && !(S.meta[cid] && S.meta[cid].archived); }
@@ -505,7 +557,7 @@
     if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
     var pr = courseProgress(cid), nx = nextLesson(cid), p = S.progress[cid] || {}, due = dueCount(cid);
     var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '">' + IC.more + '</button></div>';
-    html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6, ['#86DCCB', m.accent || '#BFD2FF']) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
+    html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
       '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<p>' + MD.inline(m.description, m._base) + '</p>' : '') +
       '<div class="btnrow">' + (nx ? '<button class="btn primary" data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '">' + IC.play + (pr.done ? 'Continue' : 'Start') + '</button>' : '<button class="btn primary" disabled>' + IC.check + 'Complete</button>') +
       (due ? '<button class="btn" data-review="' + esc(cid) + '">' + IC.review + due + ' due</button>' : '') + '</div>' +
@@ -561,7 +613,7 @@
   VIEWS.review = function () {
     var today = E.today(), due = dueCount();
     var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition</div></div></div>';
-    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10, ['#B3A4E8', '#BFD2FF']) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow — memories strengthen in between') + '</div>' +
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow — memories strengthen in between') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, tomorrow = 0, week = 0, total = 0;
     Object.keys(S.srs).forEach(function (k) {
@@ -608,7 +660,7 @@
     for (var j = 0; j < sd; j++) cells.push('<i style="opacity:0"></i>');
     for (var k2 = 0; k2 < 35; k2++) {
       var key = L.addDays(start, k2), s2 = L.score(S.days[key], S.settings).total;
-      cells.push('<i title="' + key + ': ' + s2 + '" style="' + (s2 ? 'background:rgba(191,210,255,' + (0.15 + s2 / 100 * 0.75).toFixed(2) + ')' : '') + (key === today ? ';outline:2px solid var(--text);outline-offset:1px' : '') + '"></i>');
+      cells.push('<i title="' + key + ': ' + s2 + '" style="' + (s2 ? 'background:rgba(180,192,255,' + (0.15 + s2 / 100 * 0.75).toFixed(2) + ')' : '') + (key === today ? ';outline:2px solid var(--text);outline-offset:1px' : '') + '"></i>');
     }
     html += '<div class="kicker">Last 5 weeks</div><div class="glass card"><div class="heat">' + cells.join('') + '</div></div>';
     html += '<div class="kicker">Courses</div><div class="statgrid"><div class="glass"><b>' + Object.keys(COURSES).length + '</b><span>installed</span></div><div class="glass"><b>' + completed + '</b><span>completed</span></div><div class="glass"><b>' + S.folders.length + '</b><span>folders</span></div></div>';
@@ -620,12 +672,13 @@
   var ACCENTS = [['#A8E4F2', 'Aqua'], ['#BFD2FF', 'Periwinkle'], ['#86DCCB', 'Teal'], ['#C4BBE8', 'Lavender'], ['#B3A4E8', 'Violet'], ['#9ABFDB', 'Sky'], ['#D3EFF7', 'Ice']];
   VIEWS.settings = function () {
     var st = S.settings;
-    function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
-    function tog(key) { return '<button class="toggle' + (st[key] ? ' on' : '') + '" data-tog="' + key + '" aria-label="' + key + '"></button>'; }
+    function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" aria-pressed="' + (st[key] === v) + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
+    function tog(key) { return '<button class="toggle' + (st[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!st[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     var diag = Bridge.call('diag') || {};
     var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
-    html += '<div class="kicker">Look</div><div class="glass card"><div class="t" style="margin-bottom:12px;font-weight:600">Accent</div><div class="swatches">' + ACCENTS.map(function (a) { return '<button class="swatch' + (st.accent === a[0] ? ' on' : '') + '" style="background:' + a[0] + '" data-accent="' + a[0] + '" aria-label="' + a[1] + '"></button>'; }).join('') + '</div>' +
-      '<div class="set" style="margin-top:8px"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
+    // Duskfall has one palette, so the accent picker is gone; the saved accent is kept untouched in settings.
+    html += '<div class="kicker">Look</div><div class="glass card">' +
+      '<div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
     html += '<div class="kicker">Goals & score</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +
       '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
@@ -650,7 +703,7 @@
   };
   function applyTheme() {
     if (safeAccent(S.settings.accent) !== S.settings.accent) S.settings.accent = '#B3A4E8'; // rose was removed as an app colour in 2.9
-    document.documentElement.style.setProperty('--acc', S.settings.accent);
+    // Duskfall 2.13: one palette; S.settings.accent is kept as saved but no longer paints anything
     document.documentElement.classList.toggle('reduce-motion', !!S.settings.reduceMotion);
     document.documentElement.style.setProperty('--ts', String(S.settings.textScale || 1));
   }
@@ -783,7 +836,7 @@
     E.day(); save(true);
     applyTheme();
     $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) { haptic('tick'); E.go(b.dataset.tab); } });
-    window.addEventListener('resize', function () { var pl = $('#tabs .pill'); if (pl) { pl.style.width = ''; updateTabs(); } });
+    window.addEventListener('resize', function () { var pl = $('#tabs .pill'); if (pl) { pl.style.width = ''; pl._x = null; updateTabs(); } });
     $('#scrim').addEventListener('click', function () { ui.closeSheet(); });
     render(true);
     E.handleIntent();

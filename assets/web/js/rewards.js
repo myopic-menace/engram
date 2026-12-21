@@ -332,7 +332,7 @@
   VIEWS.settings = function () {
     var html = settingsView.apply(this, arguments), s = st().settings, f = fun();
     var card = '<div class="kicker">Sound & celebration</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Sounds</div><div>Soft chimes for answers and finished lessons</div></div><button class="toggle' + (s.sounds ? ' on' : '') + '" data-tog="sounds" aria-label="Sounds"></button></div>' +
+      '<div class="set"><div class="t"><div>Sounds</div><div>Soft chimes for answers and finished lessons</div></div><button class="toggle' + (s.sounds ? ' on' : '') + '" role="switch" aria-checked="' + !!s.sounds + '" data-tog="sounds" aria-label="Sounds"></button></div>' +
       (s.sounds ? '<div class="set"><div class="t"><div>Volume</div></div><div class="seg">' + [[0.5, 'Soft'], [1, 'Normal']].map(function (v) { return '<button data-set="soundLevel" data-v="' + v[0] + '" class="' + ((s.soundLevel || 0.5) === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div></div>' : '') +
       '<button class="set" style="width:100%;text-align:left" data-go="collection">' + ic('gift', 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>Collection</div><div>Skies, map trails, bubbles, flames, celebrations, sounds, icons and titles · ' + ITEMS.filter(function (x) { return owned()[x.id]; }).length + ' of ' + ITEMS.length + '</div></div></button></div>';
     var at = html.indexOf('<div class="kicker">Goals');
