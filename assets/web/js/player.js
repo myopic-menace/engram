@@ -60,7 +60,7 @@
     var el = $('#player');
     el.innerHTML = '<div class="ptop"><button class="iconbtn" data-x aria-label="Close">' + IC.close + '</button><button class="iconbtn" data-prev aria-label="Previous screen" style="visibility:hidden">' + IC.back + '</button><div class="bar"><i style="width:0"></i></div><div class="pcount muted small" style="width:44px;flex:none;text-align:right"></div><button class="iconbtn lookback" data-lb aria-label="Look back" style="visibility:hidden">' + IC.book + '</button><button class="iconbtn flagbtn" data-flag aria-label="Flag this question" style="visibility:hidden">' + IC.flag + '</button></div>' +
       '<div class="pbody"></div><div class="pfoot"><button class="btn primary" disabled>Check</button></div><div class="fb"></div>';
-    if (session.accent) el.style.setProperty('--cacc', E.safeAccent(session.accent)); else el.style.removeProperty('--cacc');
+    if (session.accent) el.style.setProperty('--ca', E.safeAccent(session.accent)); else el.style.removeProperty('--ca'); // Duskfall: controls keep the one gradient
     clearTimeout(closeTimer); el.classList.remove('out');
     el.classList.add('on');
     $('#tabs').classList.add('hide');

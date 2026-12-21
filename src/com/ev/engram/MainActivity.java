@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
         w.setNavigationBarContrastEnforced(false);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0F1626"));
+        web.setBackgroundColor(Color.parseColor("#04091A")); // Duskfall backdrop top, so nothing flashes before the page paints
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

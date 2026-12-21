@@ -179,7 +179,7 @@
   VIEWS.review = function () {
     var s = st(), cs = C(), today = E.today(), due = E.dueCount();
     var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition · target ' + Math.round((s.settings.retention || 0.9) * 100) + '% recall</div></div></div>';
-    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10, ['#B3A4E8', '#BFD2FF']) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' +
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' +
       (due > s.settings.reviewBatch ? 'No rush: ' + s.settings.reviewBatch + ' per session, the most at-risk first. Missing a day costs little.' : due ? 'Each item comes back just before you would forget it' : 'New reviews appear as you finish lessons') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0;
@@ -214,13 +214,14 @@
   /* ================= Settings ================= */
   VIEWS.settings = function () {
     var s = st().settings;
-    function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" class="' + (s[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
-    function tog(key) { return '<button class="toggle' + (s[key] ? ' on' : '') + '" data-tog="' + key + '" aria-label="' + key + '"></button>'; }
+    function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" aria-pressed="' + (s[key] === v) + '" class="' + (s[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
+    function tog(key) { return '<button class="toggle' + (s[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!s[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     function act(name, icon, title, sub) { return '<button class="set" style="width:100%;text-align:left" data-act="' + name + '">' + ic(icon, 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>' + title + '</div><div>' + sub + '</div></div></button>'; }
     var diag = E.Bridge.call('diag') || {}, rest = upcomingRest();
     var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
-    html += '<div class="kicker">Look</div><div class="glass card"><div class="t" style="margin-bottom:12px;font-weight:600">Accent</div><div class="swatches">' + h.ACCENTS.map(function (a) { return '<button class="swatch' + (s.accent === a[0] ? ' on' : '') + '" style="background:' + a[0] + '" data-accent="' + a[0] + '" aria-label="' + a[1] + '"></button>'; }).join('') + '</div>' +
-      '<div class="set" style="margin-top:8px"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
+    // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
+    html += '<div class="kicker">Look</div><div class="glass card">' +
+      '<div class="set"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
     html += '<div class="kicker">Goals & score</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +
       '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
@@ -232,7 +233,7 @@
     html += '<div class="kicker">Course fixes</div><div class="glass card" style="padding:4px 18px">' + act('voices', 'play', 'Voices for language courses', 'Check which languages can be read aloud, and add a voice') + act('flags', 'flag', 'Flagged questions' + (E.Flags && E.Flags.count() ? ' · ' + E.Flags.count() : ''), 'Questions you marked as wrong or confusing; share them for fixing') + act('removed', 'trash', 'Removed cards' + (E.Removed && E.Removed.list().length ? ' · ' + E.Removed.list().length : ''), 'Cards you took out of reviews; restore any of them') + '</div>';
     html += '<div class="kicker">Reminder & pacing</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Daily reminder</div><div>' + (s.remind ? 'Only if you haven\'t studied yet · skips rest days' : 'One gentle nudge a day, never more') + '</div></div>' +
-      (s.remind ? '<input type="time" class="tinput" data-remat value="' + esc(s.remindAt || '19:00') + '">' : '') + '<button class="toggle' + (s.remind ? ' on' : '') + '" data-act="remind" aria-label="Daily reminder"></button></div>' +
+      (s.remind ? '<input type="time" class="tinput" data-remat value="' + esc(s.remindAt || '19:00') + '">' : '') + '<button class="toggle' + (s.remind ? ' on' : '') + '" role="switch" aria-checked="' + !!s.remind + '" data-act="remind" aria-label="Daily reminder"></button></div>' +
       '<div class="set"><div class="t"><div>Checkpoints</div><div>A pause point every few screens</div></div>' + seg('checkpointEvery', [0, 3, 4, 5], function (v) { return v || 'Off'; }) + '</div></div>';
     html += '<div class="kicker">Streak</div><div class="glass card" style="padding:6px 18px">' + act('pause', 'moon', 'Rest days', rest.length ? 'Paused: ' + rest.map(fmtDay).join(', ') : 'Pause the streak for drill weekends or days off') + '</div>';
     html += '<div class="kicker">Data</div><div class="glass card" style="padding:6px 18px">' +

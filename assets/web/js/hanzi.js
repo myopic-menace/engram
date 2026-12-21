@@ -30,13 +30,13 @@
       '<div class="hzbox glass" style="width:' + size + 'px;height:' + size + 'px">' + grid() + '<div class="hzw"></div></div>' +
       '<div class="hzbar"><button class="btn small ghost" data-watch>' + IC.play + 'Watch</button>' + (E.Vocab.audioOf(entry.cid, v) ? E.Audio.html(E.Vocab.audioOf(entry.cid, v), entry.cid, { slow: false }) : '') + '<span class="muted small hzmsg">' + (mode === 'trace' ? 'Trace each stroke in order.' : 'Write it from memory. A hint appears after two misses.') + '</span></div>';
     var k = 0, mistakes = 0, watched = false, writer = null, cs = getComputedStyle(document.getElementById('player'));
-    var acc = (cs.getPropertyValue('--cacc') || '#BFD2FF').trim();
+    var acc = (cs.getPropertyValue('--cacc') || '#C3D4FF').trim();
     footer('Write the character' + (chars.length > 1 ? 's' : ''), false);
     function start() {
       var host = el.querySelector('.hzw'); host.innerHTML = '';
       writer = window.HanziWriter.create(host, chars[k], {
         width: size, height: size, padding: 14, showCharacter: false, showOutline: mode === 'trace',
-        strokeColor: '#F0F4FA', outlineColor: 'rgba(211,239,247,.16)', drawingColor: acc, highlightColor: '#86DCCB',
+        strokeColor: '#F4F6FA', outlineColor: 'rgba(255,255,255,.16)', drawingColor: acc, highlightColor: '#9FFFE6',
         drawingWidth: 22, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 180, showHintAfterMisses: mode === 'recall' ? 2 : 1,
         charDataLoader: loader(entry.cid), onLoadCharDataError: function () { el.querySelector('.hzmsg').textContent = 'Stroke data for ' + chars[k] + ' is missing from this course.'; footer('Skip', true, function () { done(true); }); }
       });

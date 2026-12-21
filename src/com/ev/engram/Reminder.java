@@ -71,7 +71,7 @@ public class Reminder extends BroadcastReceiver {
         Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 8, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_stat).setContentTitle(title).setContentText(text.toString())
-            .setColor(0xFFA8E4F2).setContentIntent(pi).setAutoCancel(true).build();
+            .setColor(0xFFB4C0FF).setContentIntent(pi).setAutoCancel(true).build();
         try { nm.notify(1, n); } catch (SecurityException ignored) { } // notifications turned off
     }
 }

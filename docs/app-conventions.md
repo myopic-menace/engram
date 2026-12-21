@@ -10,7 +10,7 @@ Rules that apply to every app in this project.
 - Test as far as possible without a device (decompiled-bytecode checks, JVM tests, Playwright). Say plainly when something could not be run on a phone.
 
 ## Look and feel
-- Default palette: Noctilucent Zen (`noctilucent-zen-palette`), glassy: translucent surfaces, soft light borders, teal-to-plum gradient top to bottom.
+- Look: Duskfall 1.1 (Dec 2026, replaces Noctilucent Zen, Frostline, Skyglass and Moonglass): one dark palette, Dusk Fade backdrop, soft raised surfaces, Jost, uppercase tracked headings, the mint-periwinkle-lilac gradient only for main actions, key numbers, active markers and data, Glide motion.
 - Exceptions are named per app (Nona uses Aurora Alloy).
 - Use the standard system font; no bundled fonts. Keep the app footprint small.
 - No auto-generated matching wallpapers or time-of-day color shifts (Prism).
