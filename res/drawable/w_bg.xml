@@ -1,23 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Duskfall raised surface for a widget: a widget cannot blur the wallpaper, so the standard's no-blur fill #0A0E18,
-     the neutral 145° sheen (white 7% to clear, light from the upper left) and a faint upper edge. 22dp corners (Duskfall 2.0)
-     (the launcher may round them further). -->
+<!-- Duskfall 2.1 fallback card for a widget on a launcher that does not draw the shared glass card behind it:
+     solid #0E1424, a 1dp line of white at 13% inside the edge, 22dp corners. A widget cannot blur the wallpaper or
+     cast a shadow outside its own bounds; Prism does both when it sends "duskfall_glass", and then this is not drawn. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#FF0A0E18" />
+            <solid android:color="#FF0E1424" />
             <corners android:radius="22dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <gradient android:angle="315" android:startColor="#12FFFFFF" android:endColor="#00FFFFFF" />
-            <corners android:radius="22dp" />
-        </shape>
-    </item>
-    <item>
-        <shape android:shape="rectangle">
-            <stroke android:width="1dp" android:color="#14FFFFFF" />
+            <stroke android:width="1dp" android:color="#21FFFFFF" />
             <corners android:radius="22dp" />
         </shape>
     </item>
