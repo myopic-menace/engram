@@ -329,7 +329,7 @@ Use it rarely, for what a `scene` can't show: a short table, a formula, a quote.
 ```
 - The canvas is 340 × 260 (`w`, `h` to change it). **`items`** are drawn in order, the last on top. **`frames`** are the taps: each says a little (`md`, under 45 words) and lists only what changes (`set`). Changes stay until a later frame changes them again, and the app moves everything smoothly.
 - What can change: `x`, `y` (position), `s` (scale), `o` (opacity, 0 hides), `r` (radius), `rot` (degrees), `n` (number of dots), `wr` (how shriveled a cell is, 0–1), `text`.
-- Shapes: `ball` (`r`), `drop` (`r`), `cell` (`r`, `wr`, `"nucleus": false`), `dots` (`n`, `max`, `box` [x, y, w, h], `avoid` [x, y, r], `seed`), `path` (`d`, or `"line": 3` for an outline), `text` (`text`, `size`, `anchor`), `arrow` (`to` [dx, dy]), `flow` (drops traveling along `to`; `count`, `size`).
+- Shapes: `ball` (`r`), `drop` (`r`), `cell` (`r`, `wr`, `"nucleus": false`), `dots` (`n`, `max`, `box` [x, y, w, h], `avoid` [x, y, r], `seed`), `path` (`d`, or `"line": 3` for an outline), `text` (`text`, `size`, `anchor`), `arrow` (`to` [dx, dy]), `flow` (drops traveling along `to`; `count`, `size`, `"dot": true` for round beads instead of drops).
 - Colors: `mint`, `lav`, `white`, `sky`, `deep`, `sand`, `amber`, `coral`, `leaf`, `slate`, `pink`. Shading is automatic.
 - `more` is optional reading behind a tappable line; `ask` is what that line says ("Why?" by default). `alt` describes the picture for someone who can't see it.
 

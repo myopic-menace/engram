@@ -1,0 +1,843 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "face",
+   "type": "scene",
+   "title": "How does Botox smooth a forehead?",
+   "alt": "A face with wrinkled lines across the forehead, then a close look at the end of a nerve.",
+   "items": [
+    {
+     "id": "fc",
+     "shape": "ball",
+     "x": 170,
+     "y": 134,
+     "r": 92,
+     "color": "sand"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M118 82Q170 70 222 82",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 98Q170 86 228 98",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M122 122Q138 112 154 120",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M186 120Q202 112 218 122",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "y1",
+     "shape": "ball",
+     "x": 139,
+     "y": 136,
+     "r": 6,
+     "color": "slate"
+    },
+    {
+     "id": "y2",
+     "shape": "ball",
+     "x": 201,
+     "y": 136,
+     "r": 6,
+     "color": "slate"
+    },
+    {
+     "id": "mo",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 180Q170 196 196 180",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "hi",
+     "shape": "ball",
+     "x": 206,
+     "y": 88,
+     "r": 13,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Raise your eyebrows and a thin muscle under the skin pulls it into folds."
+    },
+    {
+     "md": "Botox doesn't fill the folds or touch the skin. It works right here, where a **nerve** meets that muscle.",
+     "set": {
+      "hi": {
+       "o": 0.75
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "type": "scene",
+   "title": "First, the signal runs down the nerve",
+   "alt": "A long nerve. A patch of charge travels along it from left to right.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 108H276Q298 108 298 130V130Q298 152 276 152H30Q8 152 8 130V130Q8 108 30 108Z",
+     "color": "lav"
+    },
+    {
+     "id": "na",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 20,
+     "max": 24,
+     "box": [
+      24,
+      54,
+      260,
+      34
+     ],
+     "seed": 4
+    },
+    {
+     "id": "ol",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "Sodium, waiting outside",
+     "size": 14
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 50,
+     "y": 130,
+     "d": "M-8 -22H8Q26 -22 26 -4V4Q26 22 8 22H-8Q-26 22 -26 4V-4Q-26 -22 -8 -22Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "i1",
+     "shape": "arrow",
+     "x": 50,
+     "y": 66,
+     "to": [
+      0,
+      34
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "el",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You know the **pump** that pushes sodium out of cells. In a nerve it keeps sodium waiting outside, like water behind a door."
+    },
+    {
+     "md": "A signal opens a few doors. Sodium rushes in, and that spot flips its **electric charge**.",
+     "set": {
+      "p": {
+       "o": 1
+      },
+      "i1": {
+       "o": 1
+      },
+      "el": {
+       "text": "Charge flips here"
+      }
+     }
+    },
+    {
+     "md": "That opens the doors next to it, and the next. The flip races along the nerve, up to **250 miles an hour**.",
+     "set": {
+      "p": {
+       "x": 262
+      },
+      "i1": {
+       "x": 262
+      },
+      "el": {
+       "x": 236,
+       "text": "And here"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pump-role",
+   "type": "choice",
+   "prompt": "A nerve's sodium pumps have been off for hours. What can't it do?",
+   "options": [
+    "Send a signal",
+    "Stay in one piece",
+    "Grow longer"
+   ],
+   "answer": 0,
+   "explain": "With no sodium waiting outside, there's nothing to rush in. The pumps burn a big share of all the ATP you use at rest.",
+   "feedback": [
+    null,
+    "It holds together for a while. Think about what was waiting outside.",
+    "Growing isn't the point. Think about what was waiting outside."
+   ],
+   "review": false
+  },
+  {
+   "id": "gap",
+   "type": "scene",
+   "title": "Then it hits a gap",
+   "alt": "A nerve ending with small bubbles, a gap, and a muscle with cup-shaped receptors. The bubbles release a chemical that lands in the cups.",
+   "items": [
+    {
+     "id": "ner",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 -10H210V24C250 30 270 60 262 100Q258 112 240 112H100Q82 112 78 100C70 60 90 30 130 24Z",
+     "color": "lav"
+    },
+    {
+     "id": "mus",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M6 190H334Q350 190 350 206V258Q350 274 334 274H6Q-10 274 -10 258V206Q-10 190 6 190Z",
+     "color": "coral"
+    },
+    {
+     "id": "v0",
+     "shape": "ball",
+     "x": 110,
+     "y": 62,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "v1",
+     "shape": "ball",
+     "x": 150,
+     "y": 48,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "v2",
+     "shape": "ball",
+     "x": 190,
+     "y": 48,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "v3",
+     "shape": "ball",
+     "x": 230,
+     "y": 62,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "v4",
+     "shape": "ball",
+     "x": 170,
+     "y": 76,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 80,
+     "y": 186,
+     "d": "M-9 -8V4Q-9 10 0 10Q9 10 9 4V-8",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 140,
+     "y": 186,
+     "d": "M-9 -8V4Q-9 10 0 10Q9 10 9 4V-8",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 200,
+     "y": 186,
+     "d": "M-9 -8V4Q-9 10 0 10Q9 10 9 4V-8",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 260,
+     "y": 186,
+     "d": "M-9 -8V4Q-9 10 0 10Q9 10 9 4V-8",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5,
+     "n": 0,
+     "max": 16,
+     "box": [
+      100,
+      122,
+      140,
+      46
+     ],
+     "seed": 6
+    },
+    {
+     "id": "k0",
+     "shape": "ball",
+     "x": 80,
+     "y": 182,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 140,
+     "y": 182,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 200,
+     "y": 182,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 260,
+     "y": 182,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ln",
+     "shape": "text",
+     "x": 300,
+     "y": 40,
+     "text": "Nerve",
+     "size": 15
+    },
+    {
+     "id": "lm",
+     "shape": "text",
+     "x": 42,
+     "y": 240,
+     "text": "Muscle",
+     "size": 15
+    },
+    {
+     "id": "lg",
+     "shape": "text",
+     "x": 42,
+     "y": 152,
+     "text": "Gap",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 240,
+     "y": 240,
+     "text": "Relaxed",
+     "size": 15,
+     "color": "white"
+    },
+    {
+     "id": "cl0",
+     "shape": "path",
+     "x": 120,
+     "y": 150,
+     "d": "M-16 -5Q0 -12 16 -5Q0 12 -16 -5Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "cl1",
+     "shape": "path",
+     "x": 220,
+     "y": 150,
+     "d": "M-16 -5Q0 -12 16 -5Q0 12 -16 -5Z",
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The nerve stops just short of the muscle. The electric signal **can't jump** the gap. But the nerve's end is full of tiny bubbles."
+    },
+    {
+     "md": "The signal makes the bubbles empty into the gap. They hold a chemical called **acetylcholine**.",
+     "ask": "How do you say that?",
+     "more": "uh-SEE-tul-KOH-leen. Chemicals that cross a nerve gap are called **neurotransmitters**, and there are dozens. The nerve gap itself is called a synapse.",
+     "set": {
+      "v0": {
+       "y": 104,
+       "o": 0.35
+      },
+      "v1": {
+       "y": 104,
+       "o": 0.35
+      },
+      "v2": {
+       "y": 104,
+       "o": 0.35
+      },
+      "v3": {
+       "y": 104,
+       "o": 0.35
+      },
+      "v4": {
+       "y": 104,
+       "o": 0.35
+      },
+      "m": {
+       "n": 14
+      }
+     }
+    },
+    {
+     "md": "It lands in **receptors**, cups shaped just for it. The muscle pulls.",
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "st": {
+       "text": "Pulling"
+      },
+      "m": {
+       "n": 6
+      }
+     }
+    },
+    {
+     "md": "An enzyme clears the gap within about a thousandth of a second, so the muscle can let go again.",
+     "set": {
+      "cl0": {
+       "o": 1
+      },
+      "cl1": {
+       "o": 1
+      },
+      "k0": {
+       "o": 0
+      },
+      "k1": {
+       "o": 0
+      },
+      "k2": {
+       "o": 0
+      },
+      "k3": {
+       "o": 0
+      },
+      "m": {
+       "n": 0
+      },
+      "st": {
+       "text": "Relaxed"
+      },
+      "v0": {
+       "y": 62,
+       "o": 1
+      },
+      "v1": {
+       "y": 48,
+       "o": 1
+      },
+      "v2": {
+       "y": 48,
+       "o": 1
+      },
+      "v3": {
+       "y": 62,
+       "o": 1
+      },
+      "v4": {
+       "y": 76,
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crossing",
+   "type": "choice",
+   "prompt": "How does the message get across the gap?",
+   "options": [
+    "As a chemical that lands in receptors",
+    "As a spark that jumps across",
+    "The nerve bends down and touches the muscle"
+   ],
+   "answer": 0,
+   "explain": "Electric along the nerve, chemical across the gap.",
+   "pic": {
+    "scene": "gap",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "m": {
+       "n": 0
+      }
+     },
+     "note": "Look at the muscle: still relaxed. The charge ends where the nerve ends."
+    },
+    "2": {
+     "set": {
+      "ner": {
+       "y": 62
+      },
+      "v0": {
+       "y": 124
+      },
+      "v1": {
+       "y": 110
+      },
+      "v2": {
+       "y": 110
+      },
+      "v3": {
+       "y": 124
+      },
+      "v4": {
+       "y": 138
+      }
+     },
+     "note": "Here the two touch. Real nerves keep the gap, and it gives the body a place to control the message."
+    }
+   },
+   "after": {
+    "v0": {
+     "y": 104,
+     "o": 0.35
+    },
+    "v1": {
+     "y": 104,
+     "o": 0.35
+    },
+    "v2": {
+     "y": 104,
+     "o": 0.35
+    },
+    "v3": {
+     "y": 104,
+     "o": 0.35
+    },
+    "v4": {
+     "y": 104,
+     "o": 0.35
+    },
+    "m": {
+     "n": 6
+    },
+    "k0": {
+     "o": 1
+    },
+    "k1": {
+     "o": 1
+    },
+    "k2": {
+     "o": 1
+    },
+    "k3": {
+     "o": 1
+    },
+    "st": {
+     "text": "Pulling"
+    }
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "You decide to raise your eyebrows. Put it in order.",
+   "items": [
+    "Charge flips along the nerve",
+    "Bubbles empty into the gap",
+    "Acetylcholine lands in receptors",
+    "The muscle pulls",
+    "An enzyme clears the gap"
+   ],
+   "explain": "All this happens in a few thousandths of a second."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Along a nerve the signal is {{electric}}. Across the gap it is {{chemical}}, and it lands in {{receptors}}.",
+   "distractors": [
+    "hormones",
+    "magnetic"
+   ],
+   "explain": "This is true at nearly every nerve ending in your body, brain included."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Botox stops the bubbles from emptying. What does the forehead muscle do?",
+   "options": [
+    "Stays relaxed, because no message arrives",
+    "Locks tight",
+    "Shrinks away overnight"
+   ],
+   "answer": 0,
+   "explain": "The nerve still fires and the muscle still works. They just can't talk. New nerve endings grow in three or four months, and the folds come back.",
+   "pic": {
+    "scene": "gap",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "st": {
+       "text": "Pulling"
+      },
+      "m": {
+       "n": 6
+      }
+     },
+     "note": "Pulling needs acetylcholine in the cups. None is getting out."
+    },
+    "2": {
+     "set": {},
+     "note": "A muscle does thin a little after months of rest, but not overnight."
+    }
+   },
+   "after": {
+    "ner": {
+     "o": 1
+    }
+   },
+   "label": "Back to the forehead"
+  },
+  {
+   "id": "bug",
+   "type": "choice",
+   "prompt": "Some insect sprays block the enzyme that clears acetylcholine. What happens to the bug's muscles?",
+   "options": [
+    "They can't let go",
+    "They go limp at once",
+    "They grow stronger"
+   ],
+   "answer": 0,
+   "explain": "The cups stay full, so the muscles keep pulling. Nerve gas does the same thing to people.",
+   "feedback": [
+    null,
+    "Limp would need empty cups. Here nothing empties them.",
+    "It's stuck, not trained."
+   ],
+   "pic": {
+    "scene": "gap",
+    "frame": 2,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "k0": {
+       "o": 0
+      },
+      "k1": {
+       "o": 0
+      },
+      "k2": {
+       "o": 0
+      },
+      "k3": {
+       "o": 0
+      },
+      "m": {
+       "n": 0
+      },
+      "st": {
+       "text": "Relaxed"
+      }
+     },
+     "note": "Here the cups are empty. But the thing that empties them is what the spray blocks."
+    }
+   },
+   "after": {
+    "m": {
+     "n": 14
+    }
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "dentist",
+   "type": "choice",
+   "prompt": "A dentist's numbing shot blocks the sodium doors in a nerve. Why don't you feel the drill?",
+   "options": [
+    "The signal can't travel along the nerve",
+    "The tooth stops sending chemicals to the blood",
+    "The brain falls asleep there"
+   ],
+   "answer": 0,
+   "explain": "No sodium rushing in, no flip, no signal. The tooth is still being drilled. The news never arrives.",
+   "feedback": [
+    null,
+    "Feeling travels by nerve, not by blood.",
+    "The brain is fine. It gets no message."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "arrow",
+   "type": "choice",
+   "prompt": "A plant poison used on hunting arrows sits in the muscle's cups and does nothing. What happens to the animal?",
+   "options": [
+    "Its muscles go limp",
+    "Its muscles lock tight",
+    "Its nerves stop firing"
+   ],
+   "answer": 0,
+   "explain": "Every cup is taken, so acetylcholine has nowhere to land. Surgeons use a cousin of this drug to keep muscles still.",
+   "feedback": [
+    null,
+    "Locking needs the cups to be switched on. This only blocks them.",
+    "The nerves fire as usual. The block is on the other side of the gap."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ssri",
+   "type": "choice",
+   "prompt": "Some depression medicines slow the clearing of **serotonin**, another nerve chemical. What happens in the gap?",
+   "options": [
+    "Serotonin stays longer",
+    "Serotonin disappears faster",
+    "The gap closes"
+   ],
+   "answer": 0,
+   "explain": "The message lasts longer. That happens in hours, though feeling better takes weeks, so there must be more to it.",
+   "feedback": [
+    null,
+    "Slower clearing means the opposite.",
+    "The gap stays. Only what's in it changes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wire-all",
+   "type": "truefalse",
+   "prompt": "A signal from your brain to your thumb is electric all the way.",
+   "answer": false,
+   "explain": "It crosses at least two gaps on the way, and each time it's a chemical.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "breath",
+   "type": "choice",
+   "prompt": "Food poisoning from badly canned food can carry the same toxin as Botox. Why can it kill?",
+   "options": [
+    "The breathing muscles stop getting messages",
+    "It eats the lungs",
+    "It uses up the blood's oxygen"
+   ],
+   "answer": 0,
+   "explain": "It's the same relaxed muscle, in the wrong place. A breathing machine keeps people alive until the nerve endings recover.",
+   "feedback": [
+    null,
+    "The lungs are fine. What moves the air in and out?",
+    "The oxygen is fine, if only air came in."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

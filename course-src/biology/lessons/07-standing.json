@@ -1,0 +1,790 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "drop",
+   "type": "scene",
+   "title": "You stand up. Why does your heart speed up?",
+   "alt": "A person with blood spread evenly. On standing, blood sinks into the legs and a pressure gauge drops.",
+   "items": [
+    {
+     "id": "head",
+     "shape": "ball",
+     "x": 172,
+     "y": 38,
+     "r": 23,
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "body",
+     "shape": "path",
+     "x": 172,
+     "y": 116,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "bh",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 4,
+     "max": 8,
+     "box": [
+      -14,
+      -14,
+      28,
+      28
+     ],
+     "x": 172,
+     "y": 38,
+     "seed": 3
+    },
+    {
+     "id": "bc",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 12,
+     "max": 16,
+     "box": [
+      -24,
+      -44,
+      48,
+      66
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 5
+    },
+    {
+     "id": "l1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      -22,
+      50,
+      16,
+      70
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 8
+    },
+    {
+     "id": "l2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      6,
+      50,
+      16,
+      70
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 13
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "x": 178,
+     "y": 102,
+     "d": "M0 34C-54 -4 -44 -50 -16 -50C-6 -50 0 -42 0 -34C0 -42 6 -50 16 -50C44 -50 54 -4 0 34Z",
+     "color": "pink",
+     "s": 0.36
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 40V220",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "gb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 92H270Q278 92 278 100V118Q278 126 270 126H270Q262 126 262 118V100Q262 92 270 92Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "gm",
+     "shape": "ball",
+     "x": 270,
+     "y": 109,
+     "r": 10,
+     "color": "white"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 270,
+     "y": 24,
+     "text": "Pressure",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "When you've been lying down, your blood is spread evenly. The gauge shows your **blood pressure**, and the green zone is where it should be.",
+     "set": {
+      "bh": {
+       "n": 4
+      },
+      "bc": {
+       "n": 12
+      },
+      "l1": {
+       "n": 3
+      },
+      "l2": {
+       "n": 3
+      },
+      "gm": {
+       "y": 109
+      }
+     }
+    },
+    {
+     "md": "Stand up, and gravity pulls about **a pint** of blood down into your legs and belly.",
+     "set": {
+      "l1": {
+       "n": 8
+      },
+      "l2": {
+       "n": 8
+      },
+      "bc": {
+       "n": 6
+      },
+      "bh": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "Now less blood gets back to your heart. Each beat pushes out less, and your pressure starts to fall.",
+     "set": {
+      "bh": {
+       "n": 1
+      },
+      "gm": {
+       "y": 176
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "type": "choice",
+   "prompt": "What makes blood pressure dip when you stand?",
+   "options": [
+    "Blood sinks to your legs, so less returns to the heart",
+    "Your legs use up more oxygen",
+    "Your heart gets tired"
+   ],
+   "answer": 0,
+   "explain": "The heart can only pump what comes back to it.",
+   "pic": {
+    "scene": "drop",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "l1": {
+       "n": 5
+      },
+      "l2": {
+       "n": 5
+      }
+     },
+     "note": "Working legs do draw a bit more blood, but you'd get the same dip on a tilting table, without using them."
+    },
+    "2": {
+     "set": {
+      "gm": {
+       "y": 150
+      }
+     },
+     "note": "Here the blood hasn't moved at all. A healthy heart has plenty to spare for this."
+    }
+   },
+   "after": {
+    "bh": {
+     "n": 1
+    },
+    "bc": {
+     "n": 6
+    },
+    "l1": {
+     "n": 8
+    },
+    "l2": {
+     "n": 8
+    },
+    "gm": {
+     "y": 176
+    }
+   }
+  },
+  {
+   "id": "sensors",
+   "type": "scene",
+   "title": "Who notices?",
+   "alt": "Sensors in the neck feel the pressure drop and tell the brain. The brain speeds the heart and tightens the blood vessels.",
+   "items": [
+    {
+     "id": "head",
+     "shape": "ball",
+     "x": 96,
+     "y": 66,
+     "r": 38,
+     "color": "lav",
+     "o": 0.7
+    },
+    {
+     "id": "neck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M92 98H100Q114 98 114 112V168Q114 182 100 182H92Q78 182 78 168V112Q78 98 92 98Z",
+     "color": "coral",
+     "o": 0.8
+    },
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 96,
+     "y": 132,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 44,
+     "y": 136,
+     "text": "Sensor",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 62C66 40 92 34 98 42C112 34 126 48 120 64C116 78 76 80 70 62Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 166,
+     "y": 52,
+     "text": "Brain",
+     "size": 15,
+     "o": 0,
+     "color": "pink"
+    },
+    {
+     "id": "up",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 124C124 108 124 92 112 76",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "x": 250,
+     "y": 190,
+     "d": "M0 34C-54 -4 -44 -50 -16 -50C-6 -50 0 -42 0 -34C0 -42 6 -50 16 -50C44 -50 54 -4 0 34Z",
+     "color": "coral",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M124 68C190 74 236 98 248 140",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "fa",
+     "shape": "text",
+     "x": 250,
+     "y": 244,
+     "text": "Faster",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "vs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M158 150H162Q170 150 170 158V212Q170 220 162 220H158Q150 220 150 212V158Q150 150 158 150Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "sq1",
+     "shape": "arrow",
+     "x": 132,
+     "y": 186,
+     "to": [
+      16,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "sq2",
+     "shape": "arrow",
+     "x": 188,
+     "y": 186,
+     "to": [
+      -16,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 160,
+     "y": 244,
+     "text": "Tighter",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The big arteries in your neck have **stretch sensors** in their walls. Lower pressure means less stretch."
+    },
+    {
+     "md": "The sensors tell your brain within a heartbeat.",
+     "set": {
+      "br": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "up": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Your brain answers two ways: beat **faster**, and squeeze the blood vessels **tighter**.",
+     "ask": "Which nerves carry that?",
+     "more": "The same fight-or-flight nerves that wake you up when you're startled. At the same moment, the calming nerve that normally holds your heart rate down eases off. That part acts first.",
+     "set": {
+      "ht": {
+       "o": 1
+      },
+      "dn": {
+       "o": 1
+      },
+      "fa": {
+       "o": 1
+      },
+      "vs": {
+       "o": 1
+      },
+      "sq1": {
+       "o": 1
+      },
+      "sq2": {
+       "o": 1
+      },
+      "tl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "beats",
+   "type": "input",
+   "prompt": "Lying down, your heart does **60** beats a minute and pushes out **80 mL** each time. That's **4,800 mL**. Standing, each beat pushes out only **60 mL**. How many beats a minute keep the total the same?",
+   "answer": 80,
+   "unit": "beats",
+   "explain": "80 × 60 = 4,800. Smaller beats, so more of them.",
+   "mistakes": [
+    {
+     "answer": 60,
+     "feedback": "60 × 60 is only 3,600. You need to reach 4,800."
+    },
+    {
+     "answer": 100,
+     "feedback": "100 × 60 is 6,000, more than you need."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "type": "scene",
+   "title": "A few seconds later",
+   "alt": "The pressure gauge returns to the green zone and blood fills the chest and head again.",
+   "items": [
+    {
+     "id": "head",
+     "shape": "ball",
+     "x": 172,
+     "y": 38,
+     "r": 23,
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "body",
+     "shape": "path",
+     "x": 172,
+     "y": 116,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "bh",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 4,
+     "max": 8,
+     "box": [
+      -14,
+      -14,
+      28,
+      28
+     ],
+     "x": 172,
+     "y": 38,
+     "seed": 3
+    },
+    {
+     "id": "bc",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 12,
+     "max": 16,
+     "box": [
+      -24,
+      -44,
+      48,
+      66
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 5
+    },
+    {
+     "id": "l1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      -22,
+      50,
+      16,
+      70
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 8
+    },
+    {
+     "id": "l2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      6,
+      50,
+      16,
+      70
+     ],
+     "x": 172,
+     "y": 116,
+     "seed": 13
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "x": 178,
+     "y": 102,
+     "d": "M0 34C-54 -4 -44 -50 -16 -50C-6 -50 0 -42 0 -34C0 -42 6 -50 16 -50C44 -50 54 -4 0 34Z",
+     "color": "pink",
+     "s": 0.36
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 40V220",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "gb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 92H270Q278 92 278 100V118Q278 126 270 126H270Q262 126 262 118V100Q262 92 270 92Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "gm",
+     "shape": "ball",
+     "x": 270,
+     "y": 109,
+     "r": 10,
+     "color": "white"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 270,
+     "y": 24,
+     "text": "Pressure",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pressure is still low, and your heart is speeding up.",
+     "set": {
+      "bh": {
+       "n": 1
+      },
+      "bc": {
+       "n": 6
+      },
+      "l1": {
+       "n": 8
+      },
+      "l2": {
+       "n": 8
+      },
+      "gm": {
+       "y": 176
+      }
+     }
+    },
+    {
+     "md": "Tighter vessels push blood back up, and faster beats make up for smaller ones. Pressure is back in the green.",
+     "set": {
+      "bh": {
+       "n": 4
+      },
+      "bc": {
+       "n": 11
+      },
+      "l1": {
+       "n": 4
+      },
+      "l2": {
+       "n": 4
+      },
+      "gm": {
+       "y": 109
+      }
+     }
+    },
+    {
+     "md": "A change happened, and your body pushed back against it. That's called **negative feedback**.",
+     "ask": "What is negative about it?",
+     "more": "Only the direction. The answer always goes against the change: pressure falls, so push it up. Pressure rises, so let it down. A thermostat works the same way."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When a change sets off a response that pushes back against it, that's {{negative feedback}}.",
+   "distractors": [
+    "a reflex arc",
+    "osmosis"
+   ],
+   "explain": "You'll meet it again in blood sugar, water and temperature."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "You stand up. Put it in order.",
+   "items": [
+    "Blood sinks into your legs",
+    "Your pressure dips",
+    "Sensors in your neck stretch less",
+    "Your brain speeds up your heart",
+    "Your pressure comes back"
+   ],
+   "explain": "All of it takes a few seconds."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does your heart speed up when you stand?",
+   "options": [
+    "To hold your blood pressure up while each beat is smaller",
+    "Because standing is hard exercise",
+    "Because your blood gets thicker"
+   ],
+   "answer": 0,
+   "explain": "The speeding up isn't the problem. It's the fix.",
+   "feedback": [
+    null,
+    "Standing still takes little effort, but the heart speeds up anyway.",
+    "Nothing changes in the blood itself. It only moves."
+   ],
+   "label": "Back on your feet"
+  },
+  {
+   "id": "dizzy",
+   "type": "choice",
+   "prompt": "You jump out of bed and feel dizzy for a moment. What happened?",
+   "options": [
+    "Blood left your head before the fix kicked in",
+    "Too much blood rushed to your head",
+    "Your blood sugar dropped"
+   ],
+   "answer": 0,
+   "explain": "The dip came first and the fix a few seconds later.",
+   "feedback": [
+    null,
+    "Gravity pulls the other way.",
+    "Sugar doesn't change in two seconds."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bleeding",
+   "type": "choice",
+   "prompt": "Someone is bleeding. Their pulse is fast, but their blood pressure still looks normal. What does that tell you?",
+   "options": [
+    "Their body is working hard to hold the pressure up",
+    "They've lost no blood that matters",
+    "Their heart is failing"
+   ],
+   "answer": 0,
+   "explain": "The fast pulse is the fix at work. Pressure can look fine until the body runs out of room, and then drop suddenly.",
+   "feedback": [
+    null,
+    "If nothing were wrong, why the fast pulse?",
+    "A racing heart here is doing its job."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "beta",
+   "type": "choice",
+   "prompt": "A medicine stops the heart from speeding up. What might its user notice?",
+   "options": [
+    "Lightheadedness when they stand up",
+    "A racing heart when they stand up",
+    "Thirst"
+   ],
+   "answer": 0,
+   "explain": "The sensors still notice and the brain still calls, but the heart can't answer fully.",
+   "feedback": [
+    null,
+    "The medicine blocks exactly that.",
+    "That's for salty blood. This is about pressure."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "calves",
+   "type": "choice",
+   "prompt": "Guards who stand still for hours sometimes faint. Why does tensing their calves help?",
+   "options": [
+    "It squeezes blood back up to the heart",
+    "It uses up extra oxygen",
+    "It cools the legs"
+   ],
+   "answer": 0,
+   "explain": "Leg muscles act as a second pump. Stand still and it switches off.",
+   "feedback": [
+    null,
+    "Using oxygen wouldn't help the brain.",
+    "Heat can make it worse, but tensing doesn't cool."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dry",
+   "type": "choice",
+   "prompt": "After a hot day you're short of water, so you have less blood. What happens to your pulse when you stand?",
+   "options": [
+    "It jumps more than usual",
+    "It jumps less than usual",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "Less blood to start with means a bigger dip, and a bigger fix.",
+   "feedback": [
+    null,
+    "That would let your pressure fall.",
+    "There's less blood to work with, so the dip is bigger."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "thermostat",
+   "type": "truefalse",
+   "prompt": "A thermostat that turns the heat on when a room gets cold is negative feedback.",
+   "answer": true,
+   "explain": "The room cools, and the response pushes the other way.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bite",
+   "type": "scene",
+   "title": "One bite of bread, all the way",
+   "alt": "Light reaches a leaf, the leaf's sugar becomes bread, the bread reaches a cell, and the cell makes ATP.",
+   "items": [
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 50,
+     "y": 56,
+     "r": 24,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 80,
+     "y": 74,
+     "to": [
+      42,
+      30
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lf",
+     "shape": "path",
+     "x": 106,
+     "y": 74,
+     "d": "M40 150C70 70 200 50 300 96C250 190 120 214 40 150Z",
+     "color": "leaf",
+     "s": 0.34,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 212,
+     "y": 130,
+     "to": [
+      34,
+      18
+     ],
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "loaf",
+     "shape": "path",
+     "x": 244,
+     "y": 110,
+     "d": "M36 176V120C20 100 40 74 70 78C84 62 122 62 136 78C160 76 172 104 156 120V176Q156 184 148 184H44Q36 184 36 176Z",
+     "color": "sand",
+     "s": 0.5,
+     "o": 0
+    },
+    {
+     "id": "a3",
+     "shape": "arrow",
+     "x": 256,
+     "y": 204,
+     "to": [
+      -40,
+      8
+     ],
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "mi",
+     "shape": "path",
+     "x": 150,
+     "y": 214,
+     "d": "M-56 0C-56 -40 56 -40 56 0S-56 40 -56 0Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "a4",
+     "shape": "arrow",
+     "x": 88,
+     "y": 214,
+     "to": [
+      -28,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 32,
+     "y": 220,
+     "text": "ATP",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Energy arrives as **sunlight**. You can't eat it."
+    },
+    {
+     "md": "A leaf stores it in **sugar**, and wheat packs that sugar into starch.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "lf": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "You eat the **bread**. Enzymes cut the starch back into sugar.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "loaf": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Your **mitochondria** strip the sugar, send its electrons down the chain, and turn it into ATP.",
+     "set": {
+      "a3": {
+       "o": 1
+      },
+      "mi": {
+       "o": 1
+      },
+      "a4": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-o2",
+   "type": "choice",
+   "prompt": "Which of these can a cell still do with no oxygen at all?",
+   "options": [
+    "Split sugar for 2 ATP",
+    "Send electrons down the chain",
+    "Spin the ATP wheel"
+   ],
+   "answer": 0,
+   "explain": "Splitting needs no oxygen. The chain and the wheel stop without it.",
+   "feedback": [
+    null,
+    "The chain needs oxygen at its end to clear it.",
+    "The wheel needs the crowd of ions that the chain builds."
+   ]
+  },
+  {
+   "id": "full",
+   "type": "order",
+   "prompt": "Put the whole trip in order.",
+   "items": [
+    "Light hits a leaf",
+    "CO₂ is built into sugar",
+    "Enzymes cut the starch you ate",
+    "Sugar is split and stripped",
+    "Oxygen takes the used electrons"
+   ],
+   "explain": "From sunlight to a moving muscle."
+  },
+  {
+   "id": "sugars",
+   "type": "input",
+   "prompt": "One sugar with oxygen gives about **30 ATP**. How many ATP do **{=n} sugars** give?",
+   "answer": "=30*n",
+   "unit": "ATP",
+   "explain": "{=n} × 30 = {=30*n}.",
+   "vars": {
+    "n": [
+     3,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "That's splitting alone, without oxygen."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "altitude",
+   "type": "choice",
+   "prompt": "On a high mountain the air is thin, and even a slow walk leaves you with high lactate. Why?",
+   "options": [
+    "Too little oxygen reaches the chain, so cells dump electrons",
+    "Cold makes lactate",
+    "There's less sugar in your blood"
+   ],
+   "answer": 0,
+   "explain": "The chain can't clear itself fast enough, so your muscles fall back on splitting.",
+   "feedback": [
+    null,
+    "Cold alone doesn't. What is thin air short of?",
+    "Your sugar is fine. What is thin air short of?"
+   ]
+  },
+  {
+   "id": "shock",
+   "type": "choice",
+   "prompt": "A badly injured person has a very high lactate level. What does it suggest about their cells?",
+   "options": [
+    "They aren't getting enough oxygen",
+    "They're making too much ATP",
+    "They've eaten too much sugar"
+   ],
+   "answer": 0,
+   "explain": "Blood isn't reaching them well, so they split sugar and dump electrons. A falling level is a good sign.",
+   "feedback": [
+    null,
+    "It's the opposite. Splitting makes very little.",
+    "Lactate comes from sugar split without enough oxygen, not from eating more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "seed",
+   "type": "choice",
+   "prompt": "A seed sprouts in the dark, under the soil. What does it live on?",
+   "options": [
+    "Starch packed inside it",
+    "Sunlight",
+    "Sugar from the soil"
+   ],
+   "answer": 0,
+   "explain": "The parent plant packed its lunch. It has to reach light before that runs out.",
+   "feedback": [
+    null,
+    "There's none down there.",
+    "Soil has water and minerals, but hardly any sugar."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "poison",
+   "type": "choice",
+   "prompt": "A rat poison makes ions leak back across the membrane without using the wheel. What happens to the rat?",
+   "options": [
+    "It overheats and runs out of ATP",
+    "It gets cold and sleepy, with plenty of ATP",
+    "Nothing, the wheel still turns"
+   ],
+   "answer": 0,
+   "explain": "The energy escapes as heat instead of becoming ATP.",
+   "feedback": [
+    null,
+    "The energy still comes out. In what form, if not ATP?",
+    "Without a crowd of ions there's nothing to turn it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "breath",
+   "type": "truefalse",
+   "prompt": "The oxygen you breathe in is what you breathe out as CO₂.",
+   "answer": false,
+   "explain": "Your oxygen ends up as water. The CO₂ is carbon from your food.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "yogurt",
+   "type": "choice",
+   "prompt": "Bacteria turn milk into yogurt, with no air. The sour taste is lactic acid. Why do they make it?",
+   "options": [
+    "To empty their carriers and keep splitting sugar",
+    "To store energy",
+    "To use up oxygen"
+   ],
+   "answer": 0,
+   "explain": "It's the sprinter's trick, in a jar.",
+   "feedback": [
+    null,
+    "It's what's left over, not a store.",
+    "There's no oxygen in there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "antibiotic-cow",
+   "type": "choice",
+   "prompt": "A cow is given a strong drug that kills the microbes in its first stomach. What's the danger?",
+   "options": [
+    "It could starve while still eating grass",
+    "Its teeth would wear down",
+    "Its blood would turn salty"
+   ],
+   "answer": 0,
+   "explain": "Without its microbes, nothing in there can cut fiber.",
+   "feedback": [
+    null,
+    "The microbes don't touch its teeth.",
+    "Think about who cuts the fiber."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

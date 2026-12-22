@@ -1,0 +1,377 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pint",
+   "type": "scene",
+   "title": "You give a pint of blood",
+   "alt": "A person loses some blood. The heart speeds up, water moves in and thirst follows, and over weeks new red cells are made.",
+   "items": [
+    {
+     "id": "head",
+     "shape": "ball",
+     "x": 96,
+     "y": 38,
+     "r": 23,
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "body",
+     "shape": "path",
+     "x": 96,
+     "y": 116,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "o": 0.75
+    },
+    {
+     "id": "bh",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 4,
+     "max": 8,
+     "box": [
+      -14,
+      -14,
+      28,
+      28
+     ],
+     "x": 96,
+     "y": 38,
+     "seed": 3
+    },
+    {
+     "id": "bc",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 12,
+     "max": 16,
+     "box": [
+      -24,
+      -44,
+      48,
+      66
+     ],
+     "x": 96,
+     "y": 116,
+     "seed": 5
+    },
+    {
+     "id": "l1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      -22,
+      50,
+      16,
+      70
+     ],
+     "x": 96,
+     "y": 116,
+     "seed": 8
+    },
+    {
+     "id": "l2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 3,
+     "max": 12,
+     "box": [
+      6,
+      50,
+      16,
+      70
+     ],
+     "x": 96,
+     "y": 116,
+     "seed": 13
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "x": 102,
+     "y": 102,
+     "d": "M0 34C-54 -4 -44 -50 -16 -50C-6 -50 0 -42 0 -34C0 -42 6 -50 16 -50C44 -50 54 -4 0 34Z",
+     "color": "pink",
+     "s": 0.36
+    },
+    {
+     "id": "bag",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 40H258Q276 40 276 58V126Q276 144 258 144H214Q196 144 196 126V58Q196 40 214 40Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 236,
+     "y": 100,
+     "text": "1 pint",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 236,
+     "y": 190,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "w2",
+     "shape": "text",
+     "x": 236,
+     "y": 214,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your body holds about **10 pints**. You just gave away one of them.",
+     "set": {
+      "bag": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "bc": {
+       "n": 8
+      },
+      "bh": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "**In seconds** sensors notice the dip. Your heart speeds up and your vessels tighten.",
+     "set": {
+      "w": {
+       "text": "Seconds"
+      },
+      "w2": {
+       "text": "Faster heartbeat"
+      }
+     }
+    },
+    {
+     "md": "**In hours** hormones make you thirsty and tell your kidneys to hold on to water. The missing liquid is back in a day or two.",
+     "set": {
+      "w": {
+       "text": "Hours"
+      },
+      "w2": {
+       "text": "Water comes back"
+      },
+      "bc": {
+       "n": 11
+      },
+      "bh": {
+       "n": 4
+      }
+     }
+    },
+    {
+     "md": "**In weeks** a hormone from your kidneys makes your bone marrow build new red blood cells.",
+     "ask": "What tells the kidneys?",
+     "more": "They sense how much oxygen the blood brings. Fewer red cells means less oxygen, so they release a hormone called EPO. More red cells bring more oxygen, and the EPO drops again.",
+     "set": {
+      "w": {
+       "text": "Weeks"
+      },
+      "w2": {
+       "text": "New red cells"
+      },
+      "bc": {
+       "n": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "You just gave a pint of blood. Which fix comes first?",
+   "options": [
+    "A faster heartbeat",
+    "New red blood cells",
+    "Feeling thirsty"
+   ],
+   "answer": 0,
+   "explain": "Nerves act in seconds. Hormones take minutes to hours, and building cells takes weeks.",
+   "feedback": [
+    null,
+    "Those take weeks to build.",
+    "That comes after minutes to hours."
+   ]
+  },
+  {
+   "id": "pints",
+   "type": "input",
+   "prompt": "You have about **10 pints** of blood and give **1**. What percent did you give away?",
+   "answer": 10,
+   "unit": "percent",
+   "explain": "1 out of 10 is 10 percent. A healthy body covers for that easily.",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "That's the pints. What share of 10 is it?"
+    },
+    {
+     "answer": 90,
+     "feedback": "That's what you have left."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "water-not-salt",
+   "type": "choice",
+   "prompt": "After giving blood you drink plain water. What brings the saltiness of your blood back to normal?",
+   "options": [
+    "Your kidneys let out extra water or hold on to salt",
+    "Your cells burst",
+    "Your heart beats faster"
+   ],
+   "answer": 0,
+   "explain": "The kidneys fine-tune the mix of salt and water all day long.",
+   "feedback": [
+    null,
+    "A few glasses of water are easily handled.",
+    "That holds the pressure. It can't change what's in the blood."
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "order",
+   "prompt": "Put these messengers and fixes in order, from fastest to slowest.",
+   "items": [
+    "A nerve signal to the heart",
+    "Adrenaline in the blood",
+    "Building new red blood cells"
+   ],
+   "explain": "Thousandths of a second to seconds, then minutes, then weeks."
+  },
+  {
+   "id": "altitude",
+   "type": "choice",
+   "prompt": "People who live high in the mountains have more red blood cells. Why?",
+   "options": [
+    "Thin air brings less oxygen, so their kidneys ask for more",
+    "Cold makes blood thicker",
+    "They drink less water"
+   ],
+   "answer": 0,
+   "explain": "It's the same hormone that rebuilds your blood after you give some.",
+   "feedback": [
+    null,
+    "It isn't the cold. What is mountain air short of?",
+    "That could thicken blood for a day, but not add cells for life."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "salty-snack",
+   "type": "choice",
+   "prompt": "You eat a big bag of salty chips. What does your body do?",
+   "options": [
+    "Makes you thirsty and holds on to water",
+    "Makes you sweat",
+    "Lowers your blood sugar"
+   ],
+   "answer": 0,
+   "explain": "Your blood got saltier, so your body adds water until it matches again.",
+   "feedback": [
+    null,
+    "Sweating loses water, which would make it worse.",
+    "This one is about salt and water."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fast-pulse",
+   "type": "choice",
+   "prompt": "Three people have a fast pulse: one just stood up, one was just scared, one is bleeding. What do the last two have in common?",
+   "options": [
+    "Adrenaline",
+    "A fever",
+    "High blood sugar from food"
+   ],
+   "answer": 0,
+   "explain": "Fear and blood loss both set off adrenaline. Standing up is mostly nerves alone.",
+   "feedback": [
+    null,
+    "Nothing here raised their target.",
+    "Nobody mentioned eating."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "target-water",
+   "type": "truefalse",
+   "prompt": "Thirst is negative feedback.",
+   "answer": true,
+   "explain": "Your blood gets too salty, you drink, and that brings it back.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "no-insulin",
+   "type": "choice",
+   "prompt": "A sick child is very thirsty, pees all the time, and is losing weight. Which system is failing?",
+   "options": [
+    "Blood sugar control",
+    "Temperature control",
+    "The electric signal in nerves"
+   ],
+   "answer": 0,
+   "explain": "Without insulin, sugar spills into the urine and takes water along, while the cells go hungry. This needs a doctor the same day.",
+   "feedback": [
+    null,
+    "Thirst and weight loss point somewhere else. What pulls water out in urine?",
+    "Then you'd see weakness or numbness. What pulls water out in urine?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chills",
+   "type": "choice",
+   "prompt": "Someone shivers under three blankets with a temperature of 101° and rising. Where is their brain's target?",
+   "options": [
+    "Above 101°",
+    "Below 101°",
+    "Exactly 98.6°"
+   ],
+   "answer": 0,
+   "explain": "They're still climbing, so the target must be higher.",
+   "feedback": [
+    null,
+    "Then they'd be sweating.",
+    "At 101° that would make them sweat, not shiver."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

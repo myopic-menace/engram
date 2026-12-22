@@ -1,0 +1,932 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "soda",
+   "type": "scene",
+   "title": "A can of soda has 40 grams of sugar. Where does it go?",
+   "alt": "A soda can holds about eight times as much sugar as all of a person's blood.",
+   "items": [
+    {
+     "id": "can",
+     "shape": "path",
+     "x": 88,
+     "y": 128,
+     "d": "M-34 -62H34Q42 -62 42 -52V52Q42 62 34 62H-34Q-42 62 -42 52V-52Q-42 -62 -34 -62Z",
+     "color": "coral"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 88,
+     "y": 134,
+     "text": "Soda",
+     "size": 18
+    },
+    {
+     "id": "cg",
+     "shape": "text",
+     "x": 88,
+     "y": 218,
+     "text": "40 grams",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 100H296Q320 100 320 124V132Q320 156 296 156H214Q190 156 190 132V124Q190 100 214 100Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bs",
+     "shape": "dots",
+     "color": "amber",
+     "r": 5,
+     "n": 0,
+     "max": 10,
+     "box": [
+      200,
+      108,
+      110,
+      40
+     ],
+     "seed": 3
+    },
+    {
+     "id": "vt",
+     "shape": "text",
+     "x": 255,
+     "y": 82,
+     "text": "All your blood",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "vg",
+     "shape": "text",
+     "x": 255,
+     "y": 186,
+     "text": "5 grams",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "That's about ten teaspoons."
+    },
+    {
+     "md": "All the blood in your body normally carries only about **5 grams** of sugar. That's one teaspoon.",
+     "set": {
+      "ves": {
+       "o": 1
+      },
+      "vt": {
+       "o": 1
+      },
+      "vg": {
+       "o": 1
+      },
+      "bs": {
+       "n": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "input",
+   "prompt": "A soda has **40 grams** of sugar and your blood carries about **5 grams**. How many times your blood's sugar is that?",
+   "answer": 8,
+   "unit": "times",
+   "explain": "40 ÷ 5 = 8. If it all stayed in your blood at once, you'd be in the hospital.",
+   "mistakes": [
+    {
+     "answer": 35,
+     "feedback": "That's how much more. How many times does 5 go into 40?"
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "insulin",
+   "type": "scene",
+   "title": "Sugar goes up, insulin opens the doors",
+   "alt": "Sugar fills the blood. Insulin arrives, doors open on the cells, and the sugar moves in.",
+   "items": [
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 40H346Q350 40 350 44V100Q350 104 346 104H-6Q-10 104 -10 100V44Q-10 40 -6 40Z",
+     "color": "coral",
+     "o": 0.75
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 5,
+     "max": 30,
+     "box": [
+      14,
+      48,
+      312,
+      48
+     ],
+     "seed": 4
+    },
+    {
+     "id": "c1",
+     "shape": "cell",
+     "x": 70,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "c2",
+     "shape": "cell",
+     "x": 170,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "c3",
+     "shape": "cell",
+     "x": 270,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "d0",
+     "shape": "path",
+     "x": 70,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "d1",
+     "shape": "path",
+     "x": 170,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "d2",
+     "shape": "path",
+     "x": 270,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "i0",
+     "shape": "ball",
+     "x": 44,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "i1",
+     "shape": "ball",
+     "x": 144,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "i2",
+     "shape": "ball",
+     "x": 244,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "f0",
+     "shape": "flow",
+     "x": 70,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 170,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 270,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "il",
+     "shape": "text",
+     "x": 308,
+     "y": 130,
+     "text": "Insulin",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 304,
+     "y": 26,
+     "text": "Blood",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Between meals, a little sugar flows by and most muscle and fat cells keep their doors **shut**."
+    },
+    {
+     "md": "You drink the soda, and sugar pours into your blood.",
+     "set": {
+      "s": {
+       "n": 28
+      }
+     }
+    },
+    {
+     "md": "Your **pancreas** notices and releases **insulin**. Doors open, sugar moves in, and your blood returns to normal.",
+     "ask": "Do all cells need insulin?",
+     "more": "No. Your brain takes sugar in all day without it, which keeps you thinking between meals. Muscle and fat need the insulin signal. So does your liver, to start storing.",
+     "set": {
+      "d0": {
+       "x": 96,
+       "rot": 70,
+       "y": 160
+      },
+      "d1": {
+       "x": 196,
+       "rot": 70,
+       "y": 160
+      },
+      "d2": {
+       "x": 296,
+       "rot": 70,
+       "y": 160
+      },
+      "i0": {
+       "o": 1
+      },
+      "i1": {
+       "o": 1
+      },
+      "i2": {
+       "o": 1
+      },
+      "il": {
+       "o": 1
+      },
+      "f0": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "s": {
+       "n": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "insulin-does",
+   "type": "choice",
+   "prompt": "What does insulin do about high blood sugar?",
+   "options": [
+    "Opens the way for sugar to leave the blood",
+    "Destroys the sugar",
+    "Stops you from absorbing it"
+   ],
+   "answer": 0,
+   "explain": "The sugar isn't gone. It has moved into cells, where it's burned or stored.",
+   "pic": {
+    "scene": "insulin",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "s": {
+       "n": 8
+      }
+     },
+     "note": "Here the sugar vanishes and the cells below get nothing. That would waste a meal."
+    },
+    "2": {
+     "set": {},
+     "note": "It's in the blood already, so it was absorbed."
+    }
+   },
+   "after": {
+    "d0": {
+     "x": 96,
+     "rot": 70,
+     "y": 160
+    },
+    "d1": {
+     "x": 196,
+     "rot": 70,
+     "y": 160
+    },
+    "d2": {
+     "x": 296,
+     "rot": 70,
+     "y": 160
+    },
+    "i0": {
+     "o": 1
+    },
+    "i1": {
+     "o": 1
+    },
+    "i2": {
+     "o": 1
+    },
+    "il": {
+     "o": 1
+    },
+    "f0": {
+     "o": 1
+    },
+    "f1": {
+     "o": 1
+    },
+    "f2": {
+     "o": 1
+    },
+    "s": {
+     "n": 8
+    }
+   }
+  },
+  {
+   "id": "liver",
+   "type": "scene",
+   "title": "The liver keeps a store",
+   "alt": "The liver packs sugar into a store when blood sugar is high and releases it when blood sugar is low.",
+   "items": [
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 24H346Q350 24 350 28V64Q350 68 346 68H-6Q-10 68 -10 64V28Q-10 24 -6 24Z",
+     "color": "coral",
+     "o": 0.75
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "amber",
+     "r": 5,
+     "n": 24,
+     "max": 26,
+     "box": [
+      14,
+      30,
+      312,
+      32
+     ],
+     "seed": 4
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "x": 170,
+     "y": 164,
+     "d": "M-90 -20C-90 -62 -30 -62 20 -56C70 -52 100 -40 92 -14C80 20 10 20 -20 44C-50 64 -90 40 -90 -20Z",
+     "color": "pink"
+    },
+    {
+     "id": "st",
+     "shape": "dots",
+     "color": "amber",
+     "r": 5,
+     "n": 2,
+     "max": 20,
+     "box": [
+      106,
+      126,
+      124,
+      46
+     ],
+     "seed": 9
+    },
+    {
+     "id": "dn",
+     "shape": "flow",
+     "x": 120,
+     "y": 74,
+     "to": [
+      14,
+      44
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "up",
+     "shape": "flow",
+     "x": 222,
+     "y": 116,
+     "to": [
+      14,
+      -42
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "Liver",
+     "size": 15
+    },
+    {
+     "id": "ho",
+     "shape": "text",
+     "x": 60,
+     "y": 120,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "After the soda, insulin also tells your liver to pack sugar away for later.",
+     "set": {
+      "dn": {
+       "o": 1
+      },
+      "ho": {
+       "text": "Insulin"
+      },
+      "st": {
+       "n": 18
+      },
+      "s": {
+       "n": 10
+      }
+     }
+    },
+    {
+     "md": "Hours later your blood sugar starts to dip. The pancreas sends a second hormone, **glucagon**.",
+     "set": {
+      "dn": {
+       "o": 0
+      },
+      "s": {
+       "n": 4
+      },
+      "ho": {
+       "text": "Glucagon",
+       "x": 46,
+       "y": 100
+      }
+     }
+    },
+    {
+     "md": "Glucagon makes the liver let sugar back out. You can sleep all night without eating.",
+     "set": {
+      "up": {
+       "o": 1
+      },
+      "s": {
+       "n": 10
+      },
+      "st": {
+       "n": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "You haven't eaten for ten hours. What keeps your blood sugar steady?",
+   "options": [
+    "Glucagon, which gets your liver to release its store",
+    "Insulin, which opens more doors",
+    "Your stomach, which held some food back"
+   ],
+   "answer": 0,
+   "explain": "Low sugar brings glucagon, high sugar brings insulin. Two hormones pull in opposite directions.",
+   "feedback": [
+    null,
+    "That would take sugar **out** of your blood.",
+    "Your stomach emptied hours ago."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Insulin}} lowers blood sugar. {{Glucagon}} raises it. Both come from the {{pancreas}}.",
+   "distractors": [
+    "Adrenaline",
+    "liver"
+   ],
+   "explain": "It's negative feedback with two hands on the wheel."
+  },
+  {
+   "id": "diabetes",
+   "type": "scene",
+   "title": "When the doors stay shut",
+   "alt": "Sugar is stuck in the blood while the cells below stay empty.",
+   "items": [
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 40H346Q350 40 350 44V100Q350 104 346 104H-6Q-10 104 -10 100V44Q-10 40 -6 40Z",
+     "color": "coral",
+     "o": 0.75
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 5,
+     "max": 30,
+     "box": [
+      14,
+      48,
+      312,
+      48
+     ],
+     "seed": 4
+    },
+    {
+     "id": "c1",
+     "shape": "cell",
+     "x": 70,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "c2",
+     "shape": "cell",
+     "x": 170,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "c3",
+     "shape": "cell",
+     "x": 270,
+     "y": 210,
+     "r": 38,
+     "nucleus": false,
+     "color": "lav"
+    },
+    {
+     "id": "d0",
+     "shape": "path",
+     "x": 70,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "d1",
+     "shape": "path",
+     "x": 170,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "d2",
+     "shape": "path",
+     "x": 270,
+     "y": 170,
+     "d": "M-16 0H16",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "i0",
+     "shape": "ball",
+     "x": 44,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "i1",
+     "shape": "ball",
+     "x": 144,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "i2",
+     "shape": "ball",
+     "x": 244,
+     "y": 120,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "f0",
+     "shape": "flow",
+     "x": 70,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 170,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 270,
+     "y": 112,
+     "to": [
+      0,
+      64
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "il",
+     "shape": "text",
+     "x": 308,
+     "y": 130,
+     "text": "Insulin",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 304,
+     "y": 26,
+     "text": "Blood",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In **type 1** diabetes the body destroys the cells that make insulin. No insulin, no open doors.",
+     "set": {
+      "s": {
+       "n": 28
+      }
+     }
+    },
+    {
+     "md": "In **type 2**, insulin is there, but the doors barely answer it. In time the pancreas can't make enough.",
+     "set": {
+      "i0": {
+       "o": 1
+      },
+      "i1": {
+       "o": 1
+      },
+      "i2": {
+       "o": 1
+      },
+      "il": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Either way, sugar piles up in the blood while the cells go hungry.",
+     "set": {
+      "il": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where does a soda's sugar go?",
+   "options": [
+    "Into muscle, fat and liver cells, for now or for later",
+    "It stays in your blood until you exercise",
+    "Straight out in your urine"
+   ],
+   "answer": 0,
+   "explain": "Within two or three hours your blood is back to about 5 grams. When stores are full, the liver turns the extra into fat.",
+   "feedback": [
+    null,
+    "Then your sugar would be sky-high all day.",
+    "Healthy kidneys keep the sugar. It only spills over when blood sugar gets very high."
+   ],
+   "label": "Back to the soda"
+  },
+  {
+   "id": "thirst",
+   "type": "choice",
+   "prompt": "Very high blood sugar spills into the urine, and sugar pulls water with it. What does the person notice?",
+   "options": [
+    "They pee a lot and feel very thirsty",
+    "They stop needing water",
+    "They feel cold"
+   ],
+   "answer": 0,
+   "explain": "It's osmosis again: water follows the sugar out. Constant thirst is a classic early sign of diabetes.",
+   "feedback": [
+    null,
+    "Water is leaving, so they need more of it.",
+    "Think about where the water is going."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "shot",
+   "type": "choice",
+   "prompt": "A person with diabetes passes out from **low** blood sugar and can't swallow. A glucagon shot can help. How?",
+   "options": [
+    "It makes the liver release stored sugar",
+    "It is sugar, in a shot",
+    "It opens the cells' doors"
+   ],
+   "answer": 0,
+   "explain": "It uses the person's own store. If the store is empty, it won't work.",
+   "feedback": [
+    null,
+    "It's a hormone, with no sugar in it.",
+    "That's insulin, and it would make things worse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "marathon",
+   "type": "choice",
+   "prompt": "Around mile 20, some marathon runners suddenly feel empty and slow. What ran out?",
+   "options": [
+    "The sugar stored in liver and muscles",
+    "Their insulin",
+    "Their fat"
+   ],
+   "answer": 0,
+   "explain": "The store lasts about two hours of hard running. That's why runners eat along the way.",
+   "feedback": [
+    null,
+    "Insulin drops during exercise, and that's fine.",
+    "Even a thin runner has fat for days. It just burns more slowly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "type1",
+   "type": "choice",
+   "prompt": "Why can't someone with type 1 diabetes treat it just by never eating sugar?",
+   "options": [
+    "Their liver still releases sugar, and cells still can't take it in",
+    "They can, if they are strict",
+    "Sugar isn't involved in type 1"
+   ],
+   "answer": 0,
+   "explain": "Food is only one source. Without insulin the cells starve, so they need it every day.",
+   "feedback": [
+    null,
+    "Before insulin was discovered, people tried. It didn't save them.",
+    "It's exactly what piles up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "both",
+   "type": "truefalse",
+   "prompt": "Insulin and glucagon both make blood sugar go down.",
+   "answer": false,
+   "explain": "They pull in opposite directions. Insulin lowers it, glucagon raises it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "walk",
+   "type": "choice",
+   "prompt": "A walk after dinner lowers blood sugar, even in type 2 diabetes. Why?",
+   "options": [
+    "Working muscles take in sugar without waiting for insulin",
+    "Walking burns off insulin",
+    "It slows down the liver's store forever"
+   ],
+   "answer": 0,
+   "explain": "Working muscles open some doors on their own.",
+   "feedback": [
+    null,
+    "Less insulin would leave sugar higher.",
+    "The liver keeps working. Think about the muscles."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

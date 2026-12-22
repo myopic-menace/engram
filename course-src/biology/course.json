@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "ev.biology2",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Biology",
- "subtitle": "First lesson to try",
- "description": "Each lesson works out one real question with moving pictures. No background needed. **One lesson so far**, more to come.",
+ "subtitle": "How your body and the living world work",
+ "description": "Each lesson works out one real question with moving pictures.\n\n**Where it ends up:** given a real story, like a sick patient, a new virus or a dying forest, you can trace it from the whole body or landscape down to the cell and the gene, and explain why it happened.\n\n**Ready now:** how cells make energy, and how the body stays in balance.\n\n**Still to come:** fighting illness, genes and inheritance, evolution, the living world, and a last unit where you work through whole cases.",
  "author": "Claude",
  "icon": "🧬",
  "accent": "#9ABFDB",
@@ -17,9 +17,56 @@
  "draft": true,
  "units": [
   {
+   "id": "energy",
+   "title": "How cells make energy",
+   "description": "From sunlight to a moving muscle, and what oxygen is really for.",
+   "lessons": [
+    {
+     "id": "sprint",
+     "title": "Why your legs burn in a sprint",
+     "minutes": 8,
+     "icon": "🏃",
+     "description": "After this you can explain how a muscle makes ATP without oxygen, and what lactate is for.",
+     "src": "lessons/02-sprint.json"
+    },
+    {
+     "id": "oxygen",
+     "title": "Why you can't last long without air",
+     "minutes": 9,
+     "icon": "🌬️",
+     "description": "After this you can say exactly where a cell uses oxygen, and what stops without it.",
+     "src": "lessons/03-oxygen.json"
+    },
+    {
+     "id": "fiber",
+     "title": "Why a cow can live on grass",
+     "minutes": 8,
+     "icon": "🐄",
+     "description": "After this you can explain how an enzyme's shape decides what you can digest.",
+     "src": "lessons/04-fiber.json"
+    },
+    {
+     "id": "tree",
+     "title": "Where a tree's weight comes from",
+     "minutes": 8,
+     "icon": "🌳",
+     "description": "After this you can follow a carbon atom from the air, through a leaf, and back again.",
+     "src": "lessons/05-tree.json"
+    },
+    {
+     "id": "energy-mix",
+     "title": "One bite of bread, all the way",
+     "minutes": 7,
+     "icon": "🍞",
+     "description": "A mixed review. After this you can follow energy from sunlight to a moving muscle.",
+     "src": "lessons/06-energy-mix.json"
+    }
+   ]
+  },
+  {
    "id": "cells",
-   "title": "Your cells",
-   "description": "The tiny living parts you are made of.",
+   "title": "How the body stays in balance",
+   "description": "Water, blood pressure, nerves, hormones, sugar and heat.",
    "lessons": [
     {
      "id": "seawater",
@@ -28,11 +75,101 @@
      "icon": "🌊",
      "description": "After this you can say which way water moves in and out of a cell, and why salt decides it.",
      "src": "lessons/01-seawater.json"
+    },
+    {
+     "id": "standing",
+     "title": "Why your heart speeds up when you stand",
+     "minutes": 8,
+     "icon": "🫀",
+     "description": "After this you can explain how your body holds its blood pressure steady.",
+     "src": "lessons/07-standing.json"
+    },
+    {
+     "id": "botox",
+     "title": "How Botox smooths a forehead",
+     "minutes": 9,
+     "icon": "💉",
+     "description": "After this you can follow a message from a nerve, across a gap, into a muscle.",
+     "src": "lessons/08-botox.json"
+    },
+    {
+     "id": "near-miss",
+     "title": "Why your hands still shake after a scare",
+     "minutes": 8,
+     "icon": "🚗",
+     "description": "After this you can say what nerves do, what hormones do, and why one outlasts the other.",
+     "src": "lessons/09-near-miss.json"
+    },
+    {
+     "id": "soda",
+     "title": "Where the sugar in a soda goes",
+     "minutes": 8,
+     "icon": "🥤",
+     "description": "After this you can explain how the body holds blood sugar steady, and how that fails in diabetes.",
+     "src": "lessons/10-soda.json"
+    },
+    {
+     "id": "fever",
+     "title": "Why you shiver when you have a fever",
+     "minutes": 8,
+     "icon": "🌡️",
+     "description": "After this you can tell a fever from overheating, and say why they need different care.",
+     "src": "lessons/11-fever.json"
+    },
+    {
+     "id": "balance-mix",
+     "title": "You give a pint of blood. What next?",
+     "minutes": 7,
+     "icon": "🩸",
+     "description": "A mixed review. After this you can follow one upset through every system that fixes it.",
+     "src": "lessons/12-balance-mix.json"
     }
    ]
   }
  ],
  "cards": [
+  {
+   "id": "glycolysis",
+   "lesson": "sprint",
+   "front": "What does splitting sugar in two give a cell, and what does it need?",
+   "back": "**2 ATP**, very fast, with no oxygen. This is **glycolysis**."
+  },
+  {
+   "id": "lactate",
+   "lesson": "sprint",
+   "front": "Why do hard-working muscles make lactate?",
+   "back": "To empty their electron carriers, so they can keep splitting sugar."
+  },
+  {
+   "id": "oxygen-job",
+   "lesson": "oxygen",
+   "front": "What does oxygen actually do inside a cell?",
+   "back": "It takes the used electrons at the **end** of the electron chain and turns into water."
+  },
+  {
+   "id": "atp-wheel",
+   "lesson": "oxygen",
+   "front": "What spins the wheel that makes most of your ATP?",
+   "back": "Hydrogen ions rushing back across the mitochondrion's inner membrane."
+  },
+  {
+   "id": "enzyme-fit",
+   "lesson": "fiber",
+   "front": "Why can you digest starch but not fiber, when both are chains of glucose?",
+   "back": "The sugars are joined differently, and your enzymes only fit starch."
+  },
+  {
+   "id": "photosynthesis",
+   "lesson": "tree",
+   "front": "What goes into photosynthesis, and what comes out?",
+   "back": "CO₂, water and light go in. Sugar and oxygen come out."
+  },
+  {
+   "id": "tree-weight",
+   "lesson": "tree",
+   "front": "Where does most of a tree's dry weight come from?",
+   "back": "The air: carbon from CO₂."
+  },
   {
    "id": "osmosis",
    "lesson": "seawater",
@@ -44,6 +181,48 @@
    "lesson": "seawater",
    "front": "What happens inside your brain to make you feel thirsty?",
    "back": "Your blood gets saltier, so special cells there lose water and shrink. That sets off thirst."
+  },
+  {
+   "id": "standing-heart",
+   "lesson": "standing",
+   "front": "Why does your heart speed up when you stand?",
+   "back": "Blood sinks to your legs, so each beat pushes out less. Faster beats hold your blood pressure up."
+  },
+  {
+   "id": "neg-feedback",
+   "lesson": "standing",
+   "front": "What is negative feedback?",
+   "back": "A change sets off a response that pushes it back toward normal."
+  },
+  {
+   "id": "synapse",
+   "lesson": "botox",
+   "front": "How does a nerve signal cross the gap to the next cell?",
+   "back": "As a chemical. It is released, fits receptors on the other side, and is then cleared away."
+  },
+  {
+   "id": "nerve-hormone",
+   "lesson": "near-miss",
+   "front": "Nerves or hormones: which is fast and aimed, and which is slower and body-wide?",
+   "back": "Nerves are fast and aimed. Hormones travel in the blood and last longer."
+  },
+  {
+   "id": "receptor",
+   "lesson": "near-miss",
+   "front": "A hormone reaches every cell. Why do only some respond?",
+   "back": "Only cells with a matching **receptor** can pick it up."
+  },
+  {
+   "id": "glucagon",
+   "lesson": "soda",
+   "front": "Which hormones lower and raise blood sugar?",
+   "back": "**Insulin** lowers it. **Glucagon** raises it by making the liver release its store."
+  },
+  {
+   "id": "fever-target",
+   "lesson": "fever",
+   "front": "How is a fever different from overheating?",
+   "back": "In a fever the brain **raises its target**. In overheating the target is normal and the body can't keep up."
   }
  ]
 }

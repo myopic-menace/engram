@@ -1,0 +1,737 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "brake",
+   "type": "scene",
+   "title": "A deer jumps out. You brake in time. Why are your hands still shaking ten minutes later?",
+   "alt": "A car stops in front of a deer. Later, the deer is gone but the driver's heart is still racing.",
+   "items": [
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 196H340V260H0Z",
+     "color": "slate"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 226H70M110 226H170M210 226H270M306 226H340",
+     "color": "white",
+     "line": 4,
+     "o": 0.6
+    },
+    {
+     "id": "car",
+     "shape": "path",
+     "x": 90,
+     "y": 180,
+     "d": "M-46 12V-2Q-46 -10 -36 -12L-20 -30Q-16 -34 -8 -34H14Q22 -34 26 -28L36 -12Q48 -10 48 0V12Z",
+     "color": "sky"
+    },
+    {
+     "id": "wh1",
+     "shape": "ball",
+     "x": 64,
+     "y": 192,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "wh2",
+     "shape": "ball",
+     "x": 116,
+     "y": 192,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "wi1",
+     "shape": "ball",
+     "x": 64,
+     "y": 192,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "wi2",
+     "shape": "ball",
+     "x": 116,
+     "y": 192,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 196L240 150Q240 138 254 138H282L288 116Q290 106 300 108L314 114Q318 118 312 121L302 124L296 152Q294 162 286 162L288 196H280L276 164H252L244 196Z",
+     "color": "sand"
+    },
+    {
+     "id": "an",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 108L286 90M286 98L276 94M300 106L306 88M304 96L314 92",
+     "color": "sand",
+     "line": 3
+    },
+    {
+     "id": "tm",
+     "shape": "text",
+     "x": 90,
+     "y": 90,
+     "text": "0 seconds",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your foot hits the brake before you've even thought about it."
+    },
+    {
+     "md": "The deer is long gone. Your heart still pounds and your hands shake. Two different messengers did this.",
+     "set": {
+      "dr": {
+       "o": 0
+      },
+      "an": {
+       "o": 0
+      },
+      "tm": {
+       "text": "10 minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Two ways to send a message",
+   "alt": "On the left a nerve runs from brain to foot. On the right a gland releases a hormone into the blood, which spreads everywhere.",
+   "items": [
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 174,
+     "y": 58,
+     "r": 20,
+     "color": "lav",
+     "o": 0.6
+    },
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 174,
+     "y": 132,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.86,
+     "o": 0.6
+    },
+    {
+     "id": "nv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M174 58V120C174 150 160 160 160 228",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "sp",
+     "shape": "ball",
+     "x": 174,
+     "y": 58,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 174,
+     "y": 22,
+     "text": "Nerve",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 284,
+     "y": 58,
+     "r": 20,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 284,
+     "y": 132,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.86,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 284,
+     "y": 22,
+     "text": "Hormone",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "gd",
+     "shape": "ball",
+     "x": 284,
+     "y": 140,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "hm",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 0,
+     "max": 26,
+     "box": [
+      -22,
+      -40,
+      44,
+      130
+     ],
+     "x": 284,
+     "y": 132,
+     "seed": 3
+    },
+    {
+     "id": "hh",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 0,
+     "max": 5,
+     "box": [
+      -13,
+      -13,
+      26,
+      26
+     ],
+     "x": 284,
+     "y": 58,
+     "seed": 3
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Nerves** work like a phone call. One line, one place, and it's there in a fraction of a second.",
+     "set": {
+      "sp": {
+       "x": 160,
+       "y": 226
+      }
+     }
+    },
+    {
+     "md": "**Hormones** work like a message to everyone. A gland above your kidneys lets out **adrenaline**.",
+     "set": {
+      "bh": {
+       "o": 0.6
+      },
+      "bb": {
+       "o": 0.6
+      },
+      "t2": {
+       "o": 1
+      },
+      "gd": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Your blood carries it to every cell. That takes many seconds, and it stays for minutes.",
+     "set": {
+      "hm": {
+       "n": 26
+      },
+      "hh": {
+       "n": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "brake-by",
+   "type": "choice",
+   "prompt": "Which messenger got your foot to the brake?",
+   "options": [
+    "A nerve",
+    "Adrenaline",
+    "Both together"
+   ],
+   "answer": 0,
+   "explain": "Adrenaline was barely out of the gland when the car had stopped.",
+   "pic": {
+    "scene": "two",
+    "frame": 2,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "nv": {
+       "o": 0.2
+      },
+      "sp": {
+       "o": 0
+      }
+     },
+     "note": "This has to ride around in your blood first. That takes many seconds."
+    },
+    "2": {
+     "set": {},
+     "note": "Look at the timing. One is there in a fraction of a second, the other needs many seconds."
+    }
+   },
+   "after": {
+    "hm": {
+     "n": 0
+    },
+    "hh": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "id": "listen",
+   "type": "scene",
+   "title": "Who picks it up?",
+   "alt": "Adrenaline drifts past two cells. Only the one with matching receptors responds.",
+   "items": [
+    {
+     "id": "ac",
+     "shape": "cell",
+     "x": 92,
+     "y": 176,
+     "r": 42,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "ar0",
+     "shape": "path",
+     "x": 74,
+     "y": 130,
+     "d": "M-10 -9V3Q-10 10 0 10Q10 10 10 3V-9",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "ar1",
+     "shape": "path",
+     "x": 110,
+     "y": 130,
+     "d": "M-10 -9V3Q-10 10 0 10Q10 10 10 3V-9",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "bc",
+     "shape": "cell",
+     "x": 248,
+     "y": 176,
+     "r": 42,
+     "color": "sky",
+     "nucleus": false
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 40,
+     "y": 60,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 76,
+     "y": 44,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "h3",
+     "shape": "ball",
+     "x": 220,
+     "y": 48,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "h4",
+     "shape": "ball",
+     "x": 264,
+     "y": 62,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 92,
+     "y": 240,
+     "text": "Heart cell",
+     "size": 15
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 248,
+     "y": 240,
+     "text": "Other cell",
+     "size": 15
+    },
+    {
+     "id": "go",
+     "shape": "text",
+     "x": 92,
+     "y": 180,
+     "text": "Go!",
+     "size": 18,
+     "color": "white",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Adrenaline drifts past every cell. But a cell only hears it if it has the right **receptor**."
+    },
+    {
+     "md": "Heart cells do, so they beat harder and faster. A cell without one carries on as if nothing happened.",
+     "ask": "What else does adrenaline do?",
+     "more": "It opens the airways, makes the liver release sugar, sends blood to the muscles, and makes hands tremble. Each organ has its own receptors, so one hormone does many jobs.",
+     "set": {
+      "h1": {
+       "x": 74,
+       "y": 126
+      },
+      "h2": {
+       "x": 110,
+       "y": 126
+      },
+      "go": {
+       "o": 1
+      },
+      "h3": {
+       "x": 226,
+       "y": 96
+      },
+      "h4": {
+       "x": 276,
+       "y": 84
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "deaf",
+   "type": "choice",
+   "prompt": "Adrenaline reaches a cell that has no receptor for it. What happens?",
+   "options": [
+    "Nothing",
+    "The cell responds a little later",
+    "The cell is damaged"
+   ],
+   "answer": 0,
+   "explain": "No receptor, no message, however much hormone goes by.",
+   "feedback": [
+    null,
+    "Later wouldn't help. There's nothing there to catch it.",
+    "It drifts past without doing anything."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Nerves}} are fast and aimed at one place. {{Hormones}} travel in the {{blood}} and last longer.",
+   "distractors": [
+    "Enzymes",
+    "skin"
+   ],
+   "explain": "Both end the same way, with a chemical landing in a receptor."
+  },
+  {
+   "id": "fade",
+   "type": "scene",
+   "title": "Why it lasts",
+   "alt": "Four bars, each half as tall as the one before, showing adrenaline fading over six minutes.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 46H82Q90 46 90 54V198Q90 206 82 206H54Q46 206 46 198V54Q46 46 54 46Z",
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M122 126H150Q158 126 158 134V198Q158 206 150 206H122Q114 206 114 198V134Q114 126 122 126Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 166H218Q226 166 226 174V198Q226 206 218 206H190Q182 206 182 198V174Q182 166 190 166Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M258 186H286Q294 186 294 194V198Q294 206 286 206H258Q250 206 250 198V194Q250 186 258 186Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 68,
+     "y": 230,
+     "text": "0 min",
+     "size": 14
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 136,
+     "y": 230,
+     "text": "2 min",
+     "size": 14
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 204,
+     "y": 230,
+     "text": "4 min",
+     "size": 14
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 272,
+     "y": 230,
+     "text": "6 min",
+     "size": 14
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 220,
+     "y": 40,
+     "text": "Adrenaline in blood",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The nerve signal is over at once. Adrenaline has to be cleared from your blood, bit by bit."
+    },
+    {
+     "md": "About **half** goes every couple of minutes, but your glands keep adding more while you're still on edge.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "halves",
+   "type": "input",
+   "prompt": "Say adrenaline in your blood halves every **2 minutes**. It starts at **{=8*n}**. What is it after **6 minutes**?",
+   "answer": "=n",
+   "unit": "units",
+   "explain": "Three halvings: {=8*n}, {=4*n}, {=2*n}, {=n}.",
+   "vars": {
+    "n": [
+     10,
+     20,
+     50
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "That's after 4 minutes. Halve it once more."
+    },
+    {
+     "answer": "=4*n",
+     "feedback": "That's after 2 minutes. Halve it twice more."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why are you still shaking ten minutes later?",
+   "options": [
+    "Adrenaline is still in your blood",
+    "The nerves to your hands are damaged",
+    "Your brain hasn't noticed the danger is over"
+   ],
+   "answer": 0,
+   "explain": "The danger was over in two seconds. Your blood needs longer. A slow walk or slow breathing helps you stop adding more.",
+   "feedback": [
+    null,
+    "Nothing is hurt. The nerves are just busy.",
+    "You know it's over. Your blood hasn't caught up."
+   ],
+   "label": "Back by the road"
+  },
+  {
+   "id": "epipen",
+   "type": "choice",
+   "prompt": "An adrenaline shot goes into the thigh, and a swollen throat opens up. How does it get there?",
+   "options": [
+    "In the blood",
+    "Along a nerve",
+    "Through the skin"
+   ],
+   "answer": 0,
+   "explain": "A hormone goes everywhere, so it works from any muscle. The thigh has good blood flow, so it's quick.",
+   "feedback": [
+    null,
+    "A nerve carries a signal, not a dose of medicine.",
+    "The skin is a barrier. Think about what flows past the muscle."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "stove",
+   "type": "choice",
+   "prompt": "You touch a hot stove and your hand jerks away. Which messenger?",
+   "options": [
+    "Nerve",
+    "Hormone",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Only nerves are fast enough. The order comes from your spinal cord, before your brain feels the pain.",
+   "feedback": [
+    null,
+    "You'd have a burn before a hormone got there.",
+    "Muscles don't move without a message."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "grow",
+   "type": "choice",
+   "prompt": "A child grows taller over years. Which kind of messenger fits that job?",
+   "options": [
+    "Hormone",
+    "Nerve",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Slow, long-lasting, and heard by the whole body at once.",
+   "feedback": [
+    null,
+    "A nerve would have to call every bone, all day, for years.",
+    "Something has to tell all the bones to keep growing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stage",
+   "type": "choice",
+   "prompt": "Some performers take a medicine that sits in the heart's adrenaline receptors. What does it do?",
+   "options": [
+    "Their heart stays calm, though adrenaline is still there",
+    "Their glands stop making adrenaline",
+    "Their heart beats faster"
+   ],
+   "answer": 0,
+   "explain": "The message is sent, but the seat is taken.",
+   "feedback": [
+    null,
+    "The glands don't know about it. The block is at the heart.",
+    "It fills the seat without switching it on."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same",
+   "type": "truefalse",
+   "prompt": "Nerves and hormones both work by a chemical landing in a receptor.",
+   "answer": true,
+   "explain": "The difference is the trip: across a tiny gap, or around the whole body in the blood.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flea",
+   "type": "choice",
+   "prompt": "A dog's stress hormone is still high an hour after a visit to the vet. What does that tell you?",
+   "options": [
+    "Hormones fade slowly, so the feeling outlasts the visit",
+    "The dog's nerves are still firing from the needle",
+    "Dogs don't have receptors"
+   ],
+   "answer": 0,
+   "explain": "The visit is over, but the message is still going around.",
+   "feedback": [
+    null,
+    "That signal ended in a moment.",
+    "Without receptors the hormone would do nothing at all."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

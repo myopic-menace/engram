@@ -1,0 +1,1089 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sprint",
+   "type": "scene",
+   "title": "Why do your legs burn in a sprint?",
+   "alt": "A runner on a track, then a close look at one muscle cell.",
+   "items": [
+    {
+     "id": "track",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 214H340V260H0Z",
+     "color": "slate"
+    },
+    {
+     "id": "legs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 142L134 176L112 172M160 142L192 162L184 200",
+     "color": "lav",
+     "line": 13
+    },
+    {
+     "id": "body",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 142L172 92",
+     "color": "lav",
+     "line": 20
+    },
+    {
+     "id": "arms",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 98L142 116L126 100M170 98L196 118L216 104",
+     "color": "lav",
+     "line": 9
+    },
+    {
+     "id": "head",
+     "shape": "ball",
+     "x": 180,
+     "y": 66,
+     "r": 16,
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H96M48 122H88M62 154H92",
+     "color": "white",
+     "line": 3,
+     "o": 0.6
+    },
+    {
+     "id": "cell",
+     "shape": "cell",
+     "x": 164,
+     "y": 170,
+     "r": 80,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Thirty seconds flat out. Your thighs burn, then they slow down, however hard you push."
+    },
+    {
+     "md": "The answer is inside one muscle cell. Something in there is running short.",
+     "set": {
+      "track": {
+       "o": 0
+      },
+      "legs": {
+       "o": 0
+      },
+      "body": {
+       "o": 0
+      },
+      "arms": {
+       "o": 0
+      },
+      "head": {
+       "o": 0
+      },
+      "w1": {
+       "o": 0
+      },
+      "cell": {
+       "o": 1,
+       "s": 1,
+       "x": 170,
+       "y": 130
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "type": "scene",
+   "title": "Every pull costs a battery",
+   "alt": "A chain of three beads. The last bead snaps off and a muscle strand pulls.",
+   "items": [
+    {
+     "id": "rod",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M92 100H196",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "rod2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 100H230",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "base",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M58 100a26 26 0 1 0 52 0a26 26 0 1 0-52 0Z",
+     "color": "lav"
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 134,
+     "y": 100,
+     "r": 15,
+     "color": "amber"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 176,
+     "y": 100,
+     "r": 15,
+     "color": "amber"
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 218,
+     "y": 100,
+     "r": 15,
+     "color": "amber"
+    },
+    {
+     "id": "name",
+     "shape": "text",
+     "x": 150,
+     "y": 48,
+     "text": "ATP",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 182H160Q170 182 170 192V192Q170 202 160 202H50Q40 202 40 192V192Q40 182 50 182Z",
+     "color": "coral"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 210H290Q300 210 300 220V220Q300 230 290 230H180Q170 230 170 220V220Q170 210 180 210Z",
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A muscle runs on **ATP**, a tiny charged battery. The charge is in the last bead."
+    },
+    {
+     "md": "Snap that bead off and the muscle pulls. What's left is flat: **ADP**.",
+     "set": {
+      "rod2": {
+       "o": 0
+      },
+      "p3": {
+       "x": 290,
+       "y": 74
+      },
+      "name": {
+       "text": "ADP"
+      },
+      "m1": {
+       "x": 32
+      },
+      "m2": {
+       "x": -32
+      }
+     }
+    },
+    {
+     "md": "To recharge it, the cell has to push the bead back on. That takes fuel.",
+     "set": {
+      "rod2": {
+       "o": 1
+      },
+      "p3": {
+       "x": 218,
+       "y": 100
+      },
+      "name": {
+       "text": "ATP"
+      },
+      "m1": {
+       "x": 0
+      },
+      "m2": {
+       "x": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stores",
+   "type": "input",
+   "prompt": "A working muscle holds only about **3 seconds** of ATP. How many of those loads does a **{=3*n}-second** sprint use?",
+   "answer": "=n",
+   "unit": "loads",
+   "explain": "{=3*n} ÷ 3 = {=n}. So the cell must recharge its ATP the whole way.",
+   "vars": {
+    "n": [
+     5,
+     10,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=3*n",
+     "feedback": "That's the seconds. How many 3-second loads fit in it?"
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "split",
+   "type": "scene",
+   "title": "The fast way to recharge: split sugar",
+   "alt": "Six linked beads split into two threes. Two batteries are charged and a carrier picks up electrons.",
+   "items": [
+    {
+     "id": "bond",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 84H240",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "c0",
+     "shape": "ball",
+     "x": 100,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 128,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 156,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 184,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c4",
+     "shape": "ball",
+     "x": 212,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c5",
+     "shape": "ball",
+     "x": 240,
+     "y": 84,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "Sugar",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 98,
+     "y": 126,
+     "text": "+1 ATP",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 242,
+     "y": 126,
+     "text": "+1 ATP",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 170,
+     "y": 204,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 170,
+     "y": 116,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 186,
+     "y": 116,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "NAD⁺",
+     "size": 15,
+     "o": 0,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Blood sugar, or **glucose**, is a chain of six carbons."
+    },
+    {
+     "md": "The cell snaps it into two halves. That recharges **2 ATP**, very fast, and it needs no oxygen.",
+     "set": {
+      "bond": {
+       "o": 0
+      },
+      "g": {
+       "o": 0
+      },
+      "c0": {
+       "x": 70,
+       "y": 84
+      },
+      "c1": {
+       "x": 98,
+       "y": 84
+      },
+      "c2": {
+       "x": 126,
+       "y": 84
+      },
+      "c3": {
+       "x": 214,
+       "y": 84
+      },
+      "c4": {
+       "x": 242,
+       "y": 84
+      },
+      "c5": {
+       "x": 270,
+       "y": 84
+      },
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Splitting also strips off some electrons. A carrier called **NAD⁺** has to take them away.",
+     "ask": "What are electrons doing here?",
+     "more": "Electrons are tiny charged particles that hold atoms together. In sugar they carry a lot of energy. When NAD⁺ is loaded it's called NADH.",
+     "set": {
+      "tr": {
+       "o": 1
+      },
+      "n": {
+       "o": 1
+      },
+      "e1": {
+       "o": 1,
+       "x": 162,
+       "y": 200
+      },
+      "e2": {
+       "o": 1,
+       "x": 178,
+       "y": 200
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "glyco",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Splitting sugar in two is called {{glycolysis}}. It recharges {{2}} ATP and needs no {{oxygen}}.",
+   "distractors": [
+    "30",
+    "digestion"
+   ],
+   "explain": "Glyco means sugar, lysis means splitting."
+  },
+  {
+   "id": "carriers",
+   "type": "scene",
+   "title": "The carriers fill up",
+   "alt": "Three carriers fill with electrons and splitting stops. The electrons are dumped onto half-sugars and the carriers are empty again.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "path",
+     "x": 70,
+     "y": 178,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav"
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 170,
+     "y": 178,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 270,
+     "y": 178,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav"
+    },
+    {
+     "id": "e0a",
+     "shape": "ball",
+     "x": 62,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e0b",
+     "shape": "ball",
+     "x": 78,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e1a",
+     "shape": "ball",
+     "x": 162,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e1b",
+     "shape": "ball",
+     "x": 178,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e2a",
+     "shape": "ball",
+     "x": 262,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e2b",
+     "shape": "ball",
+     "x": 278,
+     "y": 174,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h00",
+     "shape": "ball",
+     "x": 50,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h01",
+     "shape": "ball",
+     "x": 70,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h02",
+     "shape": "ball",
+     "x": 90,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h10",
+     "shape": "ball",
+     "x": 150,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h11",
+     "shape": "ball",
+     "x": 170,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h12",
+     "shape": "ball",
+     "x": 190,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h20",
+     "shape": "ball",
+     "x": 250,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h21",
+     "shape": "ball",
+     "x": 270,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "h22",
+     "shape": "ball",
+     "x": 290,
+     "y": 70,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 238,
+     "y": 38,
+     "text": "Splitting: on",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 170,
+     "y": 218,
+     "text": "Empty carriers",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A cell has only a few carriers, and it uses them over and over. Normally **oxygen** helps empty them."
+    },
+    {
+     "md": "In a sprint they fill faster than oxygen can empty them. With no empty carrier, splitting stops.",
+     "set": {
+      "e0a": {
+       "o": 1
+      },
+      "e0b": {
+       "o": 1
+      },
+      "e1a": {
+       "o": 1
+      },
+      "e1b": {
+       "o": 1
+      },
+      "e2a": {
+       "o": 1
+      },
+      "e2b": {
+       "o": 1
+      },
+      "st": {
+       "text": "Splitting: stuck"
+      },
+      "cl": {
+       "text": "Full carriers"
+      }
+     }
+    },
+    {
+     "md": "So the cell dumps the electrons onto the half-sugars. That makes **lactate**, and the carriers are free again.",
+     "set": {
+      "e0a": {
+       "o": 1,
+       "x": 62,
+       "y": 92
+      },
+      "e0b": {
+       "o": 1,
+       "x": 78,
+       "y": 92
+      },
+      "e1a": {
+       "o": 1,
+       "x": 162,
+       "y": 92
+      },
+      "e1b": {
+       "o": 1,
+       "x": 178,
+       "y": 92
+      },
+      "e2a": {
+       "o": 1,
+       "x": 262,
+       "y": 92
+      },
+      "e2b": {
+       "o": 1,
+       "x": 278,
+       "y": 92
+      },
+      "h00": {
+       "o": 1
+      },
+      "h01": {
+       "o": 1
+      },
+      "h02": {
+       "o": 1
+      },
+      "h10": {
+       "o": 1
+      },
+      "h11": {
+       "o": 1
+      },
+      "h12": {
+       "o": 1
+      },
+      "h20": {
+       "o": 1
+      },
+      "h21": {
+       "o": 1
+      },
+      "h22": {
+       "o": 1
+      },
+      "st": {
+       "text": "Splitting: on"
+      },
+      "cl": {
+       "text": "Empty carriers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-lactate",
+   "type": "choice",
+   "prompt": "What does a muscle gain by making lactate?",
+   "options": [
+    "Empty carriers, so splitting can go on",
+    "Extra ATP from the lactate itself",
+    "More oxygen"
+   ],
+   "answer": 0,
+   "explain": "Lactate makes no ATP. It frees the carriers, and that keeps the 2 ATP per sugar coming.",
+   "pic": {
+    "scene": "carriers",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "Look at the carriers. They're still full, so nothing here can make ATP."
+    },
+    "2": {
+     "set": {},
+     "note": "Lactate brings no oxygen in. Look at what's stuck: the full carriers."
+    }
+   },
+   "after": {
+    "e0a": {
+     "o": 1,
+     "x": 62,
+     "y": 92
+    },
+    "e0b": {
+     "o": 1,
+     "x": 78,
+     "y": 92
+    },
+    "e1a": {
+     "o": 1,
+     "x": 162,
+     "y": 92
+    },
+    "e1b": {
+     "o": 1,
+     "x": 178,
+     "y": 92
+    },
+    "e2a": {
+     "o": 1,
+     "x": 262,
+     "y": 92
+    },
+    "e2b": {
+     "o": 1,
+     "x": 278,
+     "y": 92
+    },
+    "h00": {
+     "o": 1
+    },
+    "h01": {
+     "o": 1
+    },
+    "h02": {
+     "o": 1
+    },
+    "h10": {
+     "o": 1
+    },
+    "h11": {
+     "o": 1
+    },
+    "h12": {
+     "o": 1
+    },
+    "h20": {
+     "o": 1
+    },
+    "h21": {
+     "o": 1
+    },
+    "h22": {
+     "o": 1
+    },
+    "st": {
+     "text": "Splitting: on"
+    },
+    "cl": {
+     "text": "Empty carriers"
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "A sprint outruns your oxygen. Put the steps in order.",
+   "items": [
+    "Sugar is split in two",
+    "Electrons load onto the carriers",
+    "The carriers are all full",
+    "Electrons are dumped, making lactate",
+    "Splitting carries on"
+   ],
+   "explain": "Lactate comes from the fix, not from the failure."
+  },
+  {
+   "id": "after",
+   "type": "scene",
+   "title": "Then where does the lactate go?",
+   "alt": "Lactate moves from a muscle through the blood to the heart, which burns it.",
+   "items": [
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 112H244V150H96Z",
+     "color": "coral",
+     "o": 0.8
+    },
+    {
+     "id": "mus",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 130C20 84 104 84 104 130S20 176 20 130Z",
+     "color": "coral"
+    },
+    {
+     "id": "hrt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M276 176C222 138 232 92 260 92C270 92 276 100 276 108C276 100 282 92 292 92C320 92 330 138 276 176Z",
+     "color": "pink"
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 62,
+     "y": 74,
+     "text": "Muscle",
+     "size": 15
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 276,
+     "y": 74,
+     "text": "Heart",
+     "size": 15
+    },
+    {
+     "id": "lf",
+     "shape": "flow",
+     "x": 100,
+     "y": 131,
+     "to": [
+      122,
+      0
+     ],
+     "color": "sand",
+     "size": 6,
+     "dot": true,
+     "count": 4
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 170,
+     "y": 96,
+     "text": "Lactate",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "ok",
+     "shape": "text",
+     "x": 276,
+     "y": 206,
+     "text": "Burned as fuel",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lactate isn't waste. It leaves the muscle in your blood, and your heart picks it up."
+    },
+    {
+     "md": "The heart burns it as fuel. Your liver turns the rest back into sugar.",
+     "ask": "So what makes the burn?",
+     "more": "Acid. Very fast splitting leaves a muscle more acidic, and nerve endings there feel it. Lactate rises at the same time, so it got the blame. Why muscles tire is still being worked out, and acid is only part of it.",
+     "set": {
+      "ok": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what happens in your legs in a sprint?",
+   "options": [
+    "Sugar is split without waiting for oxygen, and acid builds up",
+    "Your muscles run out of sugar in seconds",
+    "Lactate cuts your muscle fibers"
+   ],
+   "answer": 0,
+   "explain": "Splitting is fast but gives little per sugar and makes the muscle acidic. You can only keep it up for a minute or two.",
+   "feedback": [
+    null,
+    "There's plenty of sugar stored in there. Speed is the problem.",
+    "Lactate does no harm. Your heart burns it as fuel."
+   ],
+   "label": "Back on the track"
+  },
+  {
+   "id": "yeast",
+   "type": "choice",
+   "prompt": "Yeast in bread dough has no oxygen, so it dumps its electrons and makes alcohol and gas. What does the yeast gain?",
+   "options": [
+    "Empty carriers, so it can keep splitting sugar",
+    "Oxygen",
+    "A way to store sugar"
+   ],
+   "answer": 0,
+   "explain": "Same trick as your muscles, with a different dumping ground. The gas makes the bread rise.",
+   "feedback": [
+    null,
+    "No oxygen comes out of this.",
+    "It's using the sugar up, not storing it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "redcell",
+   "type": "choice",
+   "prompt": "Red blood cells have no mitochondria. How do they get their ATP?",
+   "options": [
+    "By splitting sugar",
+    "By burning the oxygen they carry",
+    "They don't need any"
+   ],
+   "answer": 0,
+   "explain": "They live on splitting alone, so they never use the oxygen they deliver.",
+   "feedback": [
+    null,
+    "Burning with oxygen happens in mitochondria, and they have none.",
+    "Every living cell needs ATP."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tourniquet",
+   "type": "choice",
+   "prompt": "A tight tourniquet stops blood reaching an arm. What rises in that arm's muscles?",
+   "options": [
+    "Lactate",
+    "Oxygen",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "No blood means no fresh oxygen, so the cells split sugar and dump the electrons. Hospitals measure lactate to spot tissue that's short of oxygen.",
+   "feedback": [
+    null,
+    "Oxygen arrives in blood, and the blood is stopped.",
+    "No new sugar can arrive either, and it's being split fast."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sore",
+   "type": "truefalse",
+   "prompt": "Your legs ache two days after a hard run. That's leftover lactate.",
+   "answer": false,
+   "explain": "Lactate is gone within an hour or two. The later ache comes from tiny damage the muscle is repairing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "jog",
+   "type": "choice",
+   "prompt": "On an easy jog your lactate hardly rises. Why?",
+   "options": [
+    "Oxygen keeps up and empties the carriers",
+    "You aren't using sugar",
+    "Your muscles rest between steps"
+   ],
+   "answer": 0,
+   "explain": "When oxygen can keep pace, there's no need to dump electrons.",
+   "feedback": [
+    null,
+    "A jog uses sugar and fat, just more slowly.",
+    "They're working the whole way. Think about what empties the carriers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sixty",
+   "type": "input",
+   "prompt": "A cell gets **2 ATP** from each sugar it splits. How many sugars must it split for **{=2*n} ATP**?",
+   "answer": "=n",
+   "unit": "sugars",
+   "explain": "{=2*n} ÷ 2 = {=n}. Splitting burns through sugar quickly.",
+   "vars": {
+    "n": [
+     15,
+     30,
+     50
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "Divide instead. Each sugar already gives 2."
+    }
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

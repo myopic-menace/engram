@@ -1,0 +1,966 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "willow",
+   "type": "scene",
+   "title": "Where does a tree's weight come from?",
+   "alt": "A small willow in a pot grows into a big one while the soil barely changes.",
+   "items": [
+    {
+     "id": "trunk",
+     "shape": "path",
+     "x": 120,
+     "y": 178,
+     "d": "M-7 0C-5 -30 -4 -60 -3 -84H3C4 -60 5 -30 7 0Z",
+     "color": "sand",
+     "s": 0.55
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 120,
+     "y": 128,
+     "r": 16,
+     "color": "leaf"
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 106,
+     "y": 138,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 134,
+     "y": 138,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "pot",
+     "shape": "path",
+     "x": 120,
+     "y": 176,
+     "d": "M-52 0H52L40 52Q39 58 32 58H-32Q-39 58 -40 52Z",
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "text",
+     "x": 254,
+     "y": 84,
+     "text": "Tree",
+     "size": 15
+    },
+    {
+     "id": "w2",
+     "shape": "text",
+     "x": 254,
+     "y": 108,
+     "text": "+165 pounds",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 254,
+     "y": 172,
+     "text": "Soil",
+     "size": 15
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 254,
+     "y": 196,
+     "text": "−2 ounces",
+     "size": 17,
+     "color": "sand",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the 1600s a man planted a small willow in a tub of soil he had weighed. He gave it only water."
+    },
+    {
+     "md": "Five years later the tree had gained about **165 pounds**. The soil had lost about **2 ounces**.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "trunk": {
+       "s": 1.25
+      },
+      "c1": {
+       "r": 38,
+       "y": 62
+      },
+      "c2": {
+       "r": 28,
+       "x": 84,
+       "y": 86
+      },
+      "c3": {
+       "r": 28,
+       "x": 156,
+       "y": 86
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "leaf",
+   "type": "scene",
+   "title": "Inside a leaf",
+   "alt": "A leaf takes in carbon dioxide and water. Sunlight powers it to make sugar, and oxygen leaves.",
+   "items": [
+    {
+     "id": "lf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 150C70 70 200 50 300 96C250 190 120 214 40 150Z",
+     "color": "leaf",
+     "o": 0.8
+    },
+    {
+     "id": "vein",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 150C120 150 210 130 300 96",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "co",
+     "shape": "flow",
+     "x": 24,
+     "y": 52,
+     "to": [
+      72,
+      46
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "col",
+     "shape": "text",
+     "x": 42,
+     "y": 34,
+     "text": "CO₂",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "wa",
+     "shape": "flow",
+     "x": 60,
+     "y": 244,
+     "to": [
+      42,
+      -58
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "wal",
+     "shape": "text",
+     "x": 128,
+     "y": 244,
+     "text": "Water",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 296,
+     "y": 34,
+     "r": 20,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ray",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M276 50L236 84M286 58L262 98",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "flow",
+     "x": 236,
+     "y": 162,
+     "to": [
+      62,
+      50
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "oxl",
+     "shape": "text",
+     "x": 288,
+     "y": 238,
+     "text": "Oxygen",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "g0",
+     "shape": "ball",
+     "x": 128,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "ball",
+     "x": 146,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "ball",
+     "x": 164,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "ball",
+     "x": 182,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g4",
+     "shape": "ball",
+     "x": 200,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g5",
+     "shape": "ball",
+     "x": 218,
+     "y": 130,
+     "r": 9,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "sg",
+     "shape": "text",
+     "x": 173,
+     "y": 112,
+     "text": "Sugar",
+     "size": 15,
+     "o": 0,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Air slips into a leaf through tiny holes. The leaf keeps the **CO₂**.",
+     "set": {
+      "co": {
+       "o": 1
+      },
+      "col": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Water comes up from the roots.",
+     "set": {
+      "wa": {
+       "o": 1
+      },
+      "wal": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Sunlight splits the water. The leaf keeps the hydrogen and lets the **oxygen** go.",
+     "set": {
+      "sun": {
+       "o": 1
+      },
+      "ray": {
+       "o": 1
+      },
+      "ox": {
+       "o": 1
+      },
+      "oxl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then it joins the carbon from the air into **sugar**. This is **photosynthesis**.",
+     "set": {
+      "g0": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "g4": {
+       "o": 1
+      },
+      "g5": {
+       "o": 1
+      },
+      "sg": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "carbon",
+   "type": "choice",
+   "prompt": "Which of these gives the sugar its carbon?",
+   "options": [
+    "The air",
+    "The soil",
+    "The water"
+   ],
+   "answer": 0,
+   "explain": "Each CO₂ brings one carbon. The solid part of a tree is mostly built from thin air.",
+   "feedback": [
+    null,
+    "The soil lost 2 ounces in five years. It gives minerals, but almost no weight.",
+    "Water is hydrogen and oxygen. There's no carbon in it."
+   ],
+   "pic": {
+    "scene": "leaf",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "oxygen-from",
+   "type": "choice",
+   "prompt": "The oxygen a leaf gives off comes from what?",
+   "options": [
+    "Water that sunlight split",
+    "CO₂ that lost its carbon",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "It looks as if CO₂ should be the source, and scientists thought so for years. Marked atoms showed that it's the water.",
+   "feedback": [
+    null,
+    "A fair guess, and an old one. The carbon and oxygen in CO₂ stay on the leaf's side.",
+    "Sugar is what gets made, not what gets split."
+   ],
+   "pic": {
+    "scene": "leaf",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Photosynthesis}} takes CO₂ and {{water}}, uses {{light}}, and makes sugar and oxygen.",
+   "distractors": [
+    "soil",
+    "Glycolysis"
+   ],
+   "explain": "Run it backward and you have what your mitochondria do."
+  },
+  {
+   "id": "wood",
+   "type": "scene",
+   "title": "From sugar to wood",
+   "alt": "Single sugars link into long chains, and the chains stack into wood.",
+   "items": [
+    {
+     "id": "b00",
+     "shape": "ball",
+     "x": 46,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b01",
+     "shape": "ball",
+     "x": 96,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b02",
+     "shape": "ball",
+     "x": 146,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b03",
+     "shape": "ball",
+     "x": 196,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b04",
+     "shape": "ball",
+     "x": 246,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b05",
+     "shape": "ball",
+     "x": 296,
+     "y": 66,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b10",
+     "shape": "ball",
+     "x": 59,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b11",
+     "shape": "ball",
+     "x": 109,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b12",
+     "shape": "ball",
+     "x": 159,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b13",
+     "shape": "ball",
+     "x": 209,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b14",
+     "shape": "ball",
+     "x": 259,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b15",
+     "shape": "ball",
+     "x": 309,
+     "y": 120,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b20",
+     "shape": "ball",
+     "x": 72,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b21",
+     "shape": "ball",
+     "x": 122,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b22",
+     "shape": "ball",
+     "x": 172,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b23",
+     "shape": "ball",
+     "x": 222,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b24",
+     "shape": "ball",
+     "x": 272,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b25",
+     "shape": "ball",
+     "x": 322,
+     "y": 174,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 66H296",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 120H296",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 174H296",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "nm",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "Sugar",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The tree burns some of this sugar for energy, day and night, just as you would."
+    },
+    {
+     "md": "The rest it links into long chains: fiber. Stack enough and you have **wood**.",
+     "set": {
+      "b00": {
+       "x": 46,
+       "y": 66
+      },
+      "b01": {
+       "x": 96,
+       "y": 66
+      },
+      "b02": {
+       "x": 146,
+       "y": 66
+      },
+      "b03": {
+       "x": 196,
+       "y": 66
+      },
+      "b04": {
+       "x": 246,
+       "y": 66
+      },
+      "b05": {
+       "x": 296,
+       "y": 66
+      },
+      "b10": {
+       "x": 46,
+       "y": 120
+      },
+      "b11": {
+       "x": 96,
+       "y": 120
+      },
+      "b12": {
+       "x": 146,
+       "y": 120
+      },
+      "b13": {
+       "x": 196,
+       "y": 120
+      },
+      "b14": {
+       "x": 246,
+       "y": 120
+      },
+      "b15": {
+       "x": 296,
+       "y": 120
+      },
+      "b20": {
+       "x": 46,
+       "y": 174
+      },
+      "b21": {
+       "x": 96,
+       "y": 174
+      },
+      "b22": {
+       "x": 146,
+       "y": 174
+      },
+      "b23": {
+       "x": 196,
+       "y": 174
+      },
+      "b24": {
+       "x": 246,
+       "y": 174
+      },
+      "b25": {
+       "x": 296,
+       "y": 174
+      },
+      "l0": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "nm": {
+       "text": "Wood"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "type": "input",
+   "prompt": "About **half** the weight of dry wood is carbon. How many pounds of carbon are in a **{=2*n}-pound** dry log?",
+   "answer": "=n",
+   "unit": "pounds",
+   "explain": "Half of {=2*n} is {=n}. All of it was once CO₂ in the air.",
+   "vars": {
+    "n": [
+     20,
+     50,
+     100
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "That's double. You want half."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "You and the tree swap",
+   "alt": "A leaf and a person. The leaf gives sugar and oxygen, the person gives back carbon dioxide and water.",
+   "items": [
+    {
+     "id": "lf",
+     "shape": "path",
+     "x": -4,
+     "y": 64,
+     "d": "M40 150C70 70 200 50 300 96C250 190 120 214 40 150Z",
+     "color": "leaf",
+     "s": 0.42
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 272,
+     "y": 104,
+     "r": 17,
+     "color": "coral"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 176C240 134 252 124 272 124S304 134 304 176Z",
+     "color": "lav"
+    },
+    {
+     "id": "a",
+     "shape": "flow",
+     "x": 140,
+     "y": 96,
+     "to": [
+      86,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 180,
+     "y": 74,
+     "text": "Sugar, oxygen",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "flow",
+     "x": 226,
+     "y": 166,
+     "to": [
+      -86,
+      0
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 180,
+     "y": 198,
+     "text": "CO₂, water",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The leaf makes sugar and oxygen. You take in both."
+    },
+    {
+     "md": "Your mitochondria turn them back into CO₂ and water, and the leaf can start again.",
+     "ask": "What gets used up, then?",
+     "more": "Only the sunlight. The atoms go around and around. The energy comes in as light, passes through as sugar and ATP, and ends up as heat.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "journey",
+   "type": "order",
+   "prompt": "Follow one carbon atom.",
+   "items": [
+    "It floats in the air as CO₂",
+    "A leaf builds it into sugar",
+    "You eat it as bread",
+    "Your mitochondria strip it off",
+    "You breathe it out"
+   ],
+   "explain": "That atom could be back in a leaf next week."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where did the willow's 165 pounds come from?",
+   "options": [
+    "Air and water",
+    "Soil",
+    "Sunlight"
+   ],
+   "answer": 0,
+   "explain": "Air and water built it, and sunlight supplied the energy. Light powers the work but weighs nothing.",
+   "feedback": [
+    null,
+    "The soil was weighed. It had barely changed.",
+    "Light brings energy, not atoms."
+   ],
+   "label": "Back to the willow"
+  },
+  {
+   "id": "fire",
+   "type": "choice",
+   "prompt": "A log burns down to a handful of ash. Where did most of it go?",
+   "options": [
+    "Back into the air as CO₂ and water",
+    "Into heat",
+    "Into the ash"
+   ],
+   "answer": 0,
+   "explain": "Burning undoes what the leaf did. The heat you feel is old sunlight.",
+   "feedback": [
+    null,
+    "Heat isn't made of atoms. The wood's atoms had to go somewhere.",
+    "The ash is the small part that came from the soil."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "night",
+   "type": "truefalse",
+   "prompt": "Plants use oxygen too.",
+   "answer": true,
+   "explain": "Their cells have mitochondria and burn sugar day and night. In daylight they make far more oxygen than they use.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "closet",
+   "type": "choice",
+   "prompt": "A potted plant spends two weeks in a dark closet. Water aside, what happens to its weight?",
+   "options": [
+    "It drops",
+    "It rises",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "No light, no new sugar, but its cells keep burning what they have and breathing out CO₂.",
+   "feedback": [
+    null,
+    "Growing needs new sugar, and sugar needs light.",
+    "It's still alive, so it's still burning sugar."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tank",
+   "type": "choice",
+   "prompt": "Bubbles rise from an aquarium plant under a bright lamp. What's in them?",
+   "options": [
+    "Mostly oxygen",
+    "Mostly CO₂",
+    "Steam"
+   ],
+   "answer": 0,
+   "explain": "Light is splitting water inside the leaves.",
+   "feedback": [
+    null,
+    "The plant is taking CO₂ in while the light is on.",
+    "The water is nowhere near boiling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "steak",
+   "type": "choice",
+   "prompt": "You eat a steak. Where did its energy first come from?",
+   "options": [
+    "Sunlight",
+    "The soil",
+    "The cow"
+   ],
+   "answer": 0,
+   "explain": "Sun to grass, grass to cow, cow to you.",
+   "feedback": [
+    null,
+    "Soil gives minerals, not energy.",
+    "The cow got it from somewhere. Go one step further back."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "greenhouse",
+   "type": "choice",
+   "prompt": "Some growers pump extra CO₂ into a greenhouse. What does it give the plants?",
+   "options": [
+    "More carbon to build sugar with",
+    "More oxygen to breathe",
+    "Warmth at the roots"
+   ],
+   "answer": 0,
+   "explain": "With plenty of light and water, carbon can be what runs short.",
+   "feedback": [
+    null,
+    "CO₂ goes in. Oxygen comes out.",
+    "The pipe carries gas for the leaves."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
