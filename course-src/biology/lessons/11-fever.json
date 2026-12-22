@@ -1,0 +1,638 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "target",
+   "type": "scene",
+   "title": "You have a fever, so why do you feel cold?",
+   "alt": "A thermometer with a target arrow. Germs arrive, the target moves up, and the body warms until it reaches it.",
+   "items": [
+    {
+     "id": "tube",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M162 24H162Q177 24 177 39V209Q177 224 162 224H162Q147 224 147 209V39Q147 24 162 24Z",
+     "color": "slate"
+    },
+    {
+     "id": "me",
+     "shape": "path",
+     "x": 162,
+     "y": 140,
+     "d": "M0 0V170",
+     "color": "coral",
+     "line": 14
+    },
+    {
+     "id": "bulb",
+     "shape": "ball",
+     "x": 162,
+     "y": 234,
+     "r": 27,
+     "color": "coral"
+    },
+    {
+     "id": "tg",
+     "shape": "arrow",
+     "x": 220,
+     "y": 140,
+     "to": [
+      -34,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "Target",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tv",
+     "shape": "text",
+     "x": 272,
+     "y": 156,
+     "text": "98.6°",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "say",
+     "shape": "text",
+     "x": 272,
+     "y": 214,
+     "text": "Just right",
+     "size": 17
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 7,
+     "n": 0,
+     "max": 10,
+     "box": [
+      226,
+      24,
+      104,
+      60
+     ],
+     "seed": 5
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your brain has a **target** for your temperature, like a thermostat. Normally your body sits right on it."
+    },
+    {
+     "md": "Germs arrive. Signals from your immune system reach the brain, and it moves the target **up**.",
+     "set": {
+      "g": {
+       "n": 8
+      },
+      "tg": {
+       "y": 80
+      },
+      "tt": {
+       "y": 118,
+       "x": 272
+      },
+      "tv": {
+       "y": 138,
+       "text": "102°",
+       "x": 272
+      },
+      "say": {
+       "text": "Feels cold"
+      }
+     }
+    },
+    {
+     "md": "Your body hasn't changed yet, but now it's **below** target. You feel cold, turn pale and **shiver** to make heat."
+    },
+    {
+     "md": "Once you're up to the target, the shivering stops. You have a fever, and you feel just warm enough.",
+     "ask": "Is that good for anything?",
+     "more": "It seems to be. Many germs grow more slowly at 102°, and your immune cells work faster. That's why a mild fever often doesn't need treating.",
+     "set": {
+      "me": {
+       "y": 80
+      },
+      "say": {
+       "text": "Fever"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cold-why",
+   "type": "choice",
+   "prompt": "Your temperature is a normal 98.6°, but germs just made your brain set its target to 102°. What do you do?",
+   "options": [
+    "Shiver",
+    "Sweat",
+    "Feel fine"
+   ],
+   "answer": 0,
+   "explain": "What counts is the distance from the target. You're 3 degrees too cold for it.",
+   "pic": {
+    "scene": "target",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "me": {
+       "y": 170
+      }
+     },
+     "note": "Sweating cools you, and that takes you further from the target."
+    },
+    "2": {
+     "set": {
+      "tg": {
+       "y": 140
+      },
+      "tt": {
+       "x": 272,
+       "y": 136
+      },
+      "tv": {
+       "x": 272,
+       "y": 156,
+       "text": "98.6°"
+      },
+      "say": {
+       "text": "Just right"
+      }
+     },
+     "note": "That's what you'd feel with the target still at 98.6°."
+    }
+   },
+   "after": {
+    "me": {
+     "y": 80
+    },
+    "say": {
+     "text": "Fever"
+    }
+   }
+  },
+  {
+   "id": "break",
+   "type": "scene",
+   "title": "Then the fever breaks",
+   "alt": "The target drops back to normal. The body is now above target, so it sweats and cools.",
+   "items": [
+    {
+     "id": "tube",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M162 24H162Q177 24 177 39V209Q177 224 162 224H162Q147 224 147 209V39Q147 24 162 24Z",
+     "color": "slate"
+    },
+    {
+     "id": "me",
+     "shape": "path",
+     "x": 162,
+     "y": 140,
+     "d": "M0 0V170",
+     "color": "coral",
+     "line": 14
+    },
+    {
+     "id": "bulb",
+     "shape": "ball",
+     "x": 162,
+     "y": 234,
+     "r": 27,
+     "color": "coral"
+    },
+    {
+     "id": "tg",
+     "shape": "arrow",
+     "x": 220,
+     "y": 140,
+     "to": [
+      -34,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "Target",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tv",
+     "shape": "text",
+     "x": 272,
+     "y": 156,
+     "text": "98.6°",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "say",
+     "shape": "text",
+     "x": 272,
+     "y": 214,
+     "text": "Just right",
+     "size": 17
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 7,
+     "n": 0,
+     "max": 10,
+     "box": [
+      226,
+      24,
+      104,
+      60
+     ],
+     "seed": 5
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're at 102°, right on target.",
+     "set": {
+      "tg": {
+       "y": 80
+      },
+      "tt": {
+       "y": 76,
+       "x": 272
+      },
+      "tv": {
+       "y": 96,
+       "text": "102°",
+       "x": 272
+      },
+      "me": {
+       "y": 80
+      },
+      "say": {
+       "text": "Fever"
+      }
+     }
+    },
+    {
+     "md": "The germs are losing, or you took a fever medicine. The target drops back to 98.6°.",
+     "set": {
+      "tg": {
+       "y": 140
+      },
+      "tt": {
+       "y": 136
+      },
+      "tv": {
+       "y": 156,
+       "text": "98.6°"
+      },
+      "say": {
+       "text": "Feels hot"
+      }
+     }
+    },
+    {
+     "md": "Now you're **above** target. You throw off the blankets and sweat until you're back down.",
+     "set": {
+      "me": {
+       "y": 140
+      },
+      "say": {
+       "text": "Just right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "climb",
+   "type": "input",
+   "prompt": "Your brain sets a target of **102°**. You're at **{=102-n}°** and warm up **1 degree every 20 minutes**. How many minutes until the shivering stops?",
+   "answer": "=20*n",
+   "unit": "minutes",
+   "explain": "{=n} degrees to go, 20 minutes each: {=20*n} minutes.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     4
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n",
+     "feedback": "That's the degrees to go. Each one takes 20 minutes."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "From healthy to fever and back. Put it in order.",
+   "items": [
+    "Germs get in",
+    "The brain raises its target",
+    "You shiver and warm up",
+    "The target drops back",
+    "You sweat and cool down"
+   ],
+   "explain": "Shivering comes on the way up, sweating on the way down."
+  },
+  {
+   "id": "overheat",
+   "type": "scene",
+   "title": "Overheating is not a fever",
+   "alt": "The target stays at 98.6 degrees while the body temperature climbs far above it.",
+   "items": [
+    {
+     "id": "tube",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M162 24H162Q177 24 177 39V209Q177 224 162 224H162Q147 224 147 209V39Q147 24 162 24Z",
+     "color": "slate"
+    },
+    {
+     "id": "me",
+     "shape": "path",
+     "x": 162,
+     "y": 140,
+     "d": "M0 0V170",
+     "color": "coral",
+     "line": 14
+    },
+    {
+     "id": "bulb",
+     "shape": "ball",
+     "x": 162,
+     "y": 234,
+     "r": 27,
+     "color": "coral"
+    },
+    {
+     "id": "tg",
+     "shape": "arrow",
+     "x": 220,
+     "y": 140,
+     "to": [
+      -34,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "Target",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tv",
+     "shape": "text",
+     "x": 272,
+     "y": 156,
+     "text": "98.6°",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "say",
+     "shape": "text",
+     "x": 272,
+     "y": 214,
+     "text": "Just right",
+     "size": 17
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 7,
+     "n": 0,
+     "max": 10,
+     "box": [
+      226,
+      24,
+      104,
+      60
+     ],
+     "seed": 5
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now picture hard work on a very hot day. The target **stays** at 98.6°."
+    },
+    {
+     "md": "You sweat and flush, but heat comes in faster than it can leave. Your temperature climbs anyway.",
+     "set": {
+      "me": {
+       "y": 56
+      },
+      "say": {
+       "text": "Too hot"
+      }
+     }
+    },
+    {
+     "md": "Past about 104°, the brain and other organs start to fail. This is **heatstroke**, and it's an emergency.",
+     "set": {
+      "me": {
+       "y": 40
+      },
+      "say": {
+       "text": "Danger"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a fever the brain {{raises}} its target. In overheating the target stays {{normal}}.",
+   "distractors": [
+    "lowers",
+    "high"
+   ],
+   "explain": "Same thermometer reading, completely different problem."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do you shiver when you have a fever?",
+   "options": [
+    "Your brain raised its target, so your body is too cold for it",
+    "Germs cool your blood",
+    "Your body lost its heat"
+   ],
+   "answer": 0,
+   "explain": "Shivering is your body doing exactly what the new target asks.",
+   "feedback": [
+    null,
+    "Your blood is as warm as before, or warmer.",
+    "You haven't lost any. The goal moved."
+   ],
+   "label": "Back under the blankets"
+  },
+  {
+   "id": "heatstroke",
+   "type": "choice",
+   "prompt": "Someone collapses with heatstroke. Would a fever medicine help?",
+   "options": [
+    "No. It lowers the target, and the target is already normal",
+    "Yes. It cools the blood",
+    "Yes, but only a double dose"
+   ],
+   "answer": 0,
+   "explain": "They need cooling from outside, right away: cold water, shade, ice. And call 911.",
+   "feedback": [
+    null,
+    "It doesn't cool anything. It talks to the thermostat.",
+    "No dose helps, because the thermostat isn't the problem."
+   ],
+   "pic": {
+    "scene": "overheat",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "tg": {
+       "y": 170
+      },
+      "tt": {
+       "y": 166
+      },
+      "tv": {
+       "y": 186,
+       "text": "Lower"
+      }
+     },
+     "note": "All a fever medicine can move is the target. The body is still just as hot."
+    }
+   },
+   "after": {
+    "say": {
+     "text": "Cool them"
+    }
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "sweat-night",
+   "type": "choice",
+   "prompt": "You have the flu and wake up soaked in sweat, throwing off the blankets. What's happening?",
+   "options": [
+    "Your target just dropped",
+    "Your target just went up",
+    "You're getting a second infection"
+   ],
+   "answer": 0,
+   "explain": "You're now above target, so you cool down. The fever is breaking.",
+   "feedback": [
+    null,
+    "Then you'd be shivering and pulling blankets on.",
+    "Nothing here points to that. Think about what sweat does."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lizard",
+   "type": "truefalse",
+   "prompt": "Sick lizards sit in the sun longer than healthy ones. They are giving themselves a fever.",
+   "answer": true,
+   "explain": "They can't make much heat of their own, so they borrow it. In experiments, sick lizards kept from warming up died more often.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cooked",
+   "type": "choice",
+   "prompt": "Why is a body temperature near 107° so dangerous?",
+   "options": [
+    "Proteins start to lose their shape",
+    "Blood starts to boil",
+    "Germs grow much faster"
+   ],
+   "answer": 0,
+   "explain": "An enzyme without its shape has no pocket, so its work stops.",
+   "feedback": [
+    null,
+    "Blood boils at about 212°.",
+    "Most germs that infect us do worse in heat."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "A child with a 102° fever is put in a cold bath and starts to shiver hard. Why?",
+   "options": [
+    "Their target is still 102°, so their body fights the cold",
+    "The bath raised their target",
+    "The fever is over"
+   ],
+   "answer": 0,
+   "explain": "Cooling the skin doesn't change the target. It makes them miserable, and they warm right back up.",
+   "feedback": [
+    null,
+    "Cold water doesn't talk to the thermostat.",
+    "If it were over, their body would welcome the cooling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "feedback",
+   "type": "choice",
+   "prompt": "Too warm, so you sweat. Too cool, so you shiver. What is this called?",
+   "options": [
+    "Negative feedback",
+    "Osmosis",
+    "A fever"
+   ],
+   "answer": 0,
+   "explain": "The response pushes back against the change, just as your heart does when you stand up.",
+   "feedback": [
+    null,
+    "That's water moving toward the saltier side.",
+    "A fever is when the target itself moves."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

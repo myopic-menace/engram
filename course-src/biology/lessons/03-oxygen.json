@@ -1,0 +1,1438 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "limits",
+   "type": "scene",
+   "title": "How long can you last without it?",
+   "alt": "Three bars. Food lasts weeks, water lasts days, air lasts minutes.",
+   "items": [
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 50,
+     "y": 66,
+     "text": "Food",
+     "size": 15
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 46H310Q322 46 322 58V64Q322 76 310 76H108Q96 76 96 64V58Q96 46 108 46Z",
+     "color": "sand"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 208,
+     "y": 66,
+     "text": "Weeks",
+     "size": 15,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 50,
+     "y": 130,
+     "text": "Water",
+     "size": 15
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 110H174Q186 110 186 122V128Q186 140 174 140H108Q96 140 96 128V122Q96 110 108 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 50,
+     "y": 194,
+     "text": "Air",
+     "size": 15
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 174H106Q118 174 118 186V192Q118 204 106 204H108Q96 204 96 192V186Q96 174 108 174Z",
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 178,
+     "y": 194,
+     "text": "Minutes",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 222,
+     "y": 130,
+     "text": "Days",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "wk",
+     "shape": "text",
+     "x": 296,
+     "y": 96,
+     "text": "Weeks",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "mito",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-110 0C-110 -72 110 -72 110 0S-110 72 -110 0Z",
+     "color": "lav",
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You can go weeks without food and days without water. Without air, your brain is in trouble in about **four minutes**. Why so fast?"
+    },
+    {
+     "md": "Follow the oxygen. Nearly all of it ends up in your **mitochondria**, the parts of a cell that make most of its ATP.",
+     "set": {
+      "l1": {
+       "o": 0
+      },
+      "b1": {
+       "o": 0
+      },
+      "l2": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "l3": {
+       "o": 0
+      },
+      "b3": {
+       "o": 0
+      },
+      "m": {
+       "o": 0
+      },
+      "d": {
+       "o": 0
+      },
+      "wk": {
+       "o": 0
+      },
+      "mito": {
+       "o": 1,
+       "s": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "strip",
+   "type": "scene",
+   "title": "First, strip the sugar",
+   "alt": "Half a sugar enters a mitochondrion. Its carbons leave as carbon dioxide, and its electrons load onto carriers.",
+   "items": [
+    {
+     "id": "mito",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 130C20 36 320 36 320 130S20 224 20 130Z",
+     "color": "lav",
+     "o": 0.55
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 0,
+     "y": 130,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 22,
+     "y": 130,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 44,
+     "y": 130,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "co",
+     "shape": "text",
+     "x": 250,
+     "y": 32,
+     "text": "CO₂",
+     "size": 15,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 120,
+     "y": 178,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 210,
+     "y": 178,
+     "d": "M-24 -10V2Q-24 12 -14 12H14Q24 12 24 2V-10",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "e0",
+     "shape": "ball",
+     "x": 112,
+     "y": 130,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 128,
+     "y": 130,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 202,
+     "y": 130,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e3",
+     "shape": "ball",
+     "x": 218,
+     "y": 130,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "cy",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "Loaded carriers",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Splitting sugar left two halves. Each half now goes into a mitochondrion.",
+     "set": {
+      "c1": {
+       "x": 128
+      },
+      "c2": {
+       "x": 150
+      },
+      "c3": {
+       "x": 172
+      }
+     }
+    },
+    {
+     "md": "Its carbons are pulled off and leave as **CO₂**. That's what you breathe out.",
+     "ask": "What is this step called?",
+     "more": "The Krebs cycle, a loop of eight small reactions. It makes a little ATP, but its main job is loading carriers.",
+     "set": {
+      "c1": {
+       "x": 226,
+       "y": 54
+      },
+      "c2": {
+       "x": 260,
+       "y": 60
+      },
+      "c3": {
+       "x": 294,
+       "y": 68
+      },
+      "co": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "What's left is the prize: electrons full of energy, riding on carriers. **No oxygen has been used yet.**",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "cy": {
+       "o": 1
+      },
+      "e0": {
+       "o": 1,
+       "y": 174
+      },
+      "e1": {
+       "o": 1,
+       "y": 174
+      },
+      "e2": {
+       "o": 1,
+       "y": 174
+      },
+      "e3": {
+       "o": 1,
+       "y": 174
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "co2",
+   "type": "choice",
+   "prompt": "Where did the carbon in the CO₂ you breathe out come from?",
+   "options": [
+    "Your food",
+    "The oxygen you breathed in",
+    "Your blood cells"
+   ],
+   "answer": 0,
+   "explain": "You breathe out carbon that you ate. The oxygen you breathe in goes somewhere else.",
+   "feedback": [
+    null,
+    "Oxygen has no carbon in it. Look at what was being pulled apart.",
+    "Blood only carries it. It came from the sugar."
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "The electrons go down a chain",
+   "alt": "Electrons hop along pumps set in a membrane. Each hop pushes hydrogen ions up. At the end, oxygen takes the electrons and becomes water.",
+   "items": [
+    {
+     "id": "memb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 128H346Q350 128 350 132V160Q350 164 346 164H-6Q-10 164 -10 160V132Q-10 128 -6 128Z",
+     "color": "slate"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 56,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 126,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 196,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "stem",
+     "shape": "path",
+     "x": 290,
+     "y": 146,
+     "d": "M-1 -36H1Q13 -36 13 -24V24Q13 36 1 36H-1Q-13 36 -13 24V-24Q-13 -36 -1 -36Z",
+     "color": "leaf"
+    },
+    {
+     "id": "wheel",
+     "shape": "path",
+     "x": 290,
+     "y": 196,
+     "d": "M-6 -26Q0 -32 6 -26L8 -8L26 -6Q32 0 26 6L8 8L6 26Q0 32 -6 26L-8 8L-26 6Q-32 0 -26 -6L-8 -8Z",
+     "color": "leaf"
+    },
+    {
+     "id": "top",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 3,
+     "max": 18,
+     "box": [
+      20,
+      24,
+      240,
+      66
+     ],
+     "seed": 5
+    },
+    {
+     "id": "bot",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 15,
+     "max": 18,
+     "box": [
+      20,
+      200,
+      150,
+      46
+     ],
+     "seed": 9
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 56,
+     "y": 146,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "ball",
+     "x": 236,
+     "y": 186,
+     "r": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "oxl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Oxygen",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "u1",
+     "shape": "flow",
+     "x": 56,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u2",
+     "shape": "flow",
+     "x": 126,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u3",
+     "shape": "flow",
+     "x": 196,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "back",
+     "shape": "flow",
+     "x": 290,
+     "y": 58,
+     "to": [
+      0,
+      80
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 3,
+     "o": 0
+    },
+    {
+     "id": "atp",
+     "shape": "text",
+     "x": 290,
+     "y": 248,
+     "text": "ATP",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "wat",
+     "shape": "drop",
+     "x": 236,
+     "y": 186,
+     "r": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Water",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Inside a mitochondrion, pumps sit in a membrane. A carrier drops its electrons at the first one.",
+     "set": {
+      "e": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The electrons hop from pump to pump. Each hop powers a push: **hydrogen ions** get forced to the top side.",
+     "set": {
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      },
+      "u3": {
+       "o": 1
+      },
+      "e": {
+       "x": 196
+      },
+      "top": {
+       "n": 16
+      },
+      "bot": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "At the last pump, something has to take the used electrons away. **Oxygen** is waiting there.",
+     "set": {
+      "ox": {
+       "o": 1
+      },
+      "oxl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Oxygen catches them and turns into **water**. The chain is clear for the next electrons.",
+     "set": {
+      "e": {
+       "o": 0,
+       "x": 236,
+       "y": 186
+      },
+      "ox": {
+       "o": 0
+      },
+      "oxl": {
+       "o": 0
+      },
+      "wat": {
+       "o": 1
+      },
+      "wl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "catcher",
+   "type": "choice",
+   "prompt": "What takes the electrons at the end of the chain?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "Catching used electrons is the job of nearly all the oxygen you breathe.",
+   "pic": {
+    "scene": "chain",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "CO₂ left much earlier, when the sugar was stripped. The electrons are still stuck here."
+    },
+    "2": {
+     "set": {},
+     "note": "Sugar is where the electrons came **from**. They're still stuck here."
+    }
+   },
+   "after": {
+    "ox": {
+     "o": 1
+    },
+    "oxl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "wheel",
+   "type": "scene",
+   "title": "The crowd turns a wheel",
+   "alt": "Hydrogen ions crowded on the top side rush down through a gate and spin a wheel that makes ATP. Without oxygen, everything stops.",
+   "items": [
+    {
+     "id": "memb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 128H346Q350 128 350 132V160Q350 164 346 164H-6Q-10 164 -10 160V132Q-10 128 -6 128Z",
+     "color": "slate"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 56,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 126,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 196,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "stem",
+     "shape": "path",
+     "x": 290,
+     "y": 146,
+     "d": "M-1 -36H1Q13 -36 13 -24V24Q13 36 1 36H-1Q-13 36 -13 24V-24Q-13 -36 -1 -36Z",
+     "color": "leaf"
+    },
+    {
+     "id": "wheel",
+     "shape": "path",
+     "x": 290,
+     "y": 196,
+     "d": "M-6 -26Q0 -32 6 -26L8 -8L26 -6Q32 0 26 6L8 8L6 26Q0 32 -6 26L-8 8L-26 6Q-32 0 -26 -6L-8 -8Z",
+     "color": "leaf"
+    },
+    {
+     "id": "top",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 3,
+     "max": 18,
+     "box": [
+      20,
+      24,
+      240,
+      66
+     ],
+     "seed": 5
+    },
+    {
+     "id": "bot",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 15,
+     "max": 18,
+     "box": [
+      20,
+      200,
+      150,
+      46
+     ],
+     "seed": 9
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 56,
+     "y": 146,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "ball",
+     "x": 236,
+     "y": 186,
+     "r": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "oxl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Oxygen",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "u1",
+     "shape": "flow",
+     "x": 56,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u2",
+     "shape": "flow",
+     "x": 126,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u3",
+     "shape": "flow",
+     "x": 196,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "back",
+     "shape": "flow",
+     "x": 290,
+     "y": 58,
+     "to": [
+      0,
+      80
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 3,
+     "o": 0
+    },
+    {
+     "id": "atp",
+     "shape": "text",
+     "x": 290,
+     "y": 248,
+     "text": "ATP",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "wat",
+     "shape": "drop",
+     "x": 236,
+     "y": 186,
+     "r": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Water",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the top side is crowded. The ions want to spread out, but only one gate lets them back.",
+     "set": {
+      "top": {
+       "n": 16
+      },
+      "bot": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "They rush through and spin it, like water through a dam. The spinning gate makes **ATP**.",
+     "ask": "How much?",
+     "more": "One sugar gives about 30 ATP this way. Splitting it alone gave 2. The gate is called ATP synthase.",
+     "set": {
+      "back": {
+       "o": 1
+      },
+      "wheel": {
+       "rot": 300
+      },
+      "atp": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "input",
+   "prompt": "Splitting a sugar gives **2 ATP**. Sending it all the way through gives about **30**. How many times more is that?",
+   "answer": 15,
+   "unit": "times",
+   "explain": "30 ÷ 2 = 15. That's why you can jog for an hour but only sprint for a minute.",
+   "mistakes": [
+    {
+     "answer": 28,
+     "feedback": "That's how many extra. How many times does 2 go into 30?"
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "stop",
+   "type": "scene",
+   "title": "Now take the oxygen away",
+   "alt": "The last pump stays full, the pumping stops, the ions even out and the wheel stands still.",
+   "items": [
+    {
+     "id": "memb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 128H346Q350 128 350 132V160Q350 164 346 164H-6Q-10 164 -10 160V132Q-10 128 -6 128Z",
+     "color": "slate"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 56,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 126,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 196,
+     "y": 146,
+     "d": "M-4 -34H4Q20 -34 20 -18V18Q20 34 4 34H-4Q-20 34 -20 18V-18Q-20 -34 -4 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "stem",
+     "shape": "path",
+     "x": 290,
+     "y": 146,
+     "d": "M-1 -36H1Q13 -36 13 -24V24Q13 36 1 36H-1Q-13 36 -13 24V-24Q-13 -36 -1 -36Z",
+     "color": "leaf"
+    },
+    {
+     "id": "wheel",
+     "shape": "path",
+     "x": 290,
+     "y": 196,
+     "d": "M-6 -26Q0 -32 6 -26L8 -8L26 -6Q32 0 26 6L8 8L6 26Q0 32 -6 26L-8 8L-26 6Q-32 0 -26 -6L-8 -8Z",
+     "color": "leaf"
+    },
+    {
+     "id": "top",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 3,
+     "max": 18,
+     "box": [
+      20,
+      24,
+      240,
+      66
+     ],
+     "seed": 5
+    },
+    {
+     "id": "bot",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 15,
+     "max": 18,
+     "box": [
+      20,
+      200,
+      150,
+      46
+     ],
+     "seed": 9
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 56,
+     "y": 146,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "ball",
+     "x": 236,
+     "y": 186,
+     "r": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "oxl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Oxygen",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "u1",
+     "shape": "flow",
+     "x": 56,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u2",
+     "shape": "flow",
+     "x": 126,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "u3",
+     "shape": "flow",
+     "x": 196,
+     "y": 106,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "back",
+     "shape": "flow",
+     "x": 290,
+     "y": 58,
+     "to": [
+      0,
+      80
+     ],
+     "color": "white",
+     "size": 5,
+     "dot": true,
+     "count": 3,
+     "o": 0
+    },
+    {
+     "id": "atp",
+     "shape": "text",
+     "x": 290,
+     "y": 248,
+     "text": "ATP",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "wat",
+     "shape": "drop",
+     "x": 236,
+     "y": 186,
+     "r": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 236,
+     "y": 222,
+     "text": "Water",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everything is running. Then the oxygen runs out.",
+     "set": {
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      },
+      "u3": {
+       "o": 1
+      },
+      "e": {
+       "o": 1,
+       "x": 126
+      },
+      "top": {
+       "n": 16
+      },
+      "bot": {
+       "n": 3
+      },
+      "back": {
+       "o": 1
+      },
+      "atp": {
+       "o": 1
+      },
+      "ox": {
+       "o": 1
+      },
+      "oxl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Nothing takes the last electrons. They back up, like cars behind a closed exit, and every pump stops.",
+     "set": {
+      "u1": {
+       "o": 0
+      },
+      "u2": {
+       "o": 0
+      },
+      "u3": {
+       "o": 0
+      },
+      "ox": {
+       "o": 0
+      },
+      "oxl": {
+       "o": 0
+      },
+      "e": {
+       "x": 196
+      }
+     }
+    },
+    {
+     "md": "The crowd evens out, the wheel stands still, and the ATP stops.",
+     "set": {
+      "u1": {
+       "o": 0
+      },
+      "u2": {
+       "o": 0
+      },
+      "u3": {
+       "o": 0
+      },
+      "back": {
+       "o": 0
+      },
+      "atp": {
+       "o": 0
+      },
+      "wat": {
+       "o": 0
+      },
+      "wl": {
+       "o": 0
+      },
+      "ox": {
+       "o": 0
+      },
+      "oxl": {
+       "o": 0
+      },
+      "e": {
+       "o": 1,
+       "x": 196,
+       "y": 146
+      },
+      "top": {
+       "n": 9
+      },
+      "bot": {
+       "n": 9
+      },
+      "wheel": {
+       "rot": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Oxygen waits at the {{end}} of the chain. It catches {{electrons}} and turns into {{water}}.",
+   "distractors": [
+    "start",
+    "CO₂"
+   ],
+   "explain": "It isn't used in splitting sugar, or in stripping it."
+  },
+  {
+   "id": "line-up",
+   "type": "order",
+   "prompt": "Put the energy line in order.",
+   "items": [
+    "Sugar is split in two",
+    "Carbons leave as CO₂",
+    "Electrons hop down the chain",
+    "Ions crowd on one side",
+    "The wheel spins and makes ATP"
+   ],
+   "explain": "Oxygen comes in at the end of the hopping, to take the electrons away."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why only minutes without air?",
+   "options": [
+    "The chain jams, and brain cells use up their ATP almost at once",
+    "Your blood sugar runs out",
+    "CO₂ turns into poison in your cells"
+   ],
+   "answer": 0,
+   "explain": "A brain cell keeps almost no ATP in reserve. When the wheel stops, it has moments, not days.",
+   "feedback": [
+    null,
+    "There's sugar enough for hours. It just can't be sent down the chain.",
+    "CO₂ building up feels awful, but the jam is what kills cells."
+   ],
+   "label": "Back to the four minutes"
+  },
+  {
+   "id": "cyanide",
+   "type": "choice",
+   "prompt": "Cyanide blocks the last pump, so oxygen can't take the electrons. What happens?",
+   "options": [
+    "The whole chain backs up and ATP stops",
+    "Only the last step stops, the rest carries on",
+    "The cell makes extra water"
+   ],
+   "answer": 0,
+   "explain": "One blocked exit stops everything behind it. The blood can be full of oxygen that no cell can use.",
+   "pic": {
+    "scene": "chain",
+    "frame": 1,
+    "set": {
+     "u1": {
+      "o": 0
+     },
+     "u2": {
+      "o": 0
+     },
+     "u3": {
+      "o": 0
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      },
+      "u3": {
+       "o": 1
+      }
+     },
+     "note": "Here the pumps still run. They can't, because their electrons have nowhere to go."
+    },
+    "2": {
+     "set": {
+      "wat": {
+       "o": 1
+      },
+      "wl": {
+       "o": 1
+      }
+     },
+     "note": "Water only forms when oxygen catches the electrons. That's the blocked step."
+    }
+   },
+   "after": {
+    "u1": {
+     "o": 0
+    },
+    "u2": {
+     "o": 0
+    },
+    "u3": {
+     "o": 0
+    },
+    "back": {
+     "o": 0
+    },
+    "atp": {
+     "o": 0
+    },
+    "wat": {
+     "o": 0
+    },
+    "wl": {
+     "o": 0
+    },
+    "ox": {
+     "o": 0
+    },
+    "oxl": {
+     "o": 0
+    },
+    "e": {
+     "o": 1,
+     "x": 196,
+     "y": 146
+    },
+    "top": {
+     "n": 9
+    },
+    "bot": {
+     "n": 9
+    },
+    "wheel": {
+     "rot": 0
+    }
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "carbon-monoxide",
+   "type": "choice",
+   "prompt": "Carbon monoxide takes oxygen's seat on red blood cells. Which part of a cell notices first?",
+   "options": [
+    "The end of the electron chain",
+    "The place where sugar is split",
+    "The membrane"
+   ],
+   "answer": 0,
+   "explain": "Less oxygen arrives, so the chain jams at its end.",
+   "feedback": [
+    null,
+    "Splitting needs no oxygen. It speeds up instead.",
+    "The membrane depends on ATP, but that comes later."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold",
+   "type": "choice",
+   "prompt": "People have survived a long time under icy water. How does cold help?",
+   "options": [
+    "Cold cells use ATP far more slowly",
+    "Cold water has oxygen you can breathe",
+    "Ice keeps the lungs open"
+   ],
+   "answer": 0,
+   "explain": "The supply stops either way. Cold makes the last ATP go further.",
+   "feedback": [
+    null,
+    "Lungs can't pull enough oxygen out of water.",
+    "The lungs aren't getting air. Think about how fast ATP is spent."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "brown-fat",
+   "type": "choice",
+   "prompt": "Newborns have a special fat whose ions leak back **without** turning the wheel. What does the energy become?",
+   "options": [
+    "Heat",
+    "ATP",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "No wheel, no ATP. The energy comes out as warmth, which keeps a baby from getting cold.",
+   "feedback": [
+    null,
+    "ATP needs the wheel to turn, and these ions go around it.",
+    "Nothing here builds sugar."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "made-water",
+   "type": "truefalse",
+   "prompt": "Some of the water in your body was made inside your own cells.",
+   "answer": true,
+   "explain": "Oxygen turns into water at the end of the chain. It comes to about a cup a day.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weight",
+   "type": "choice",
+   "prompt": "Someone loses 10 pounds of fat. How does most of it leave the body?",
+   "options": [
+    "Breathed out as CO₂",
+    "In sweat",
+    "As heat"
+   ],
+   "answer": 0,
+   "explain": "Fat is stripped just like sugar. Its carbons leave with your breath.",
+   "feedback": [
+    null,
+    "Sweat is water and salt. Fat's carbon has to leave some other way.",
+    "Heat weighs nothing. The atoms have to go somewhere."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

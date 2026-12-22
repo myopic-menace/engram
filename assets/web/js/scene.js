@@ -46,7 +46,7 @@
       }
       case 'flow': { // drops travelling along a line, over a faint track that ends in an arrow, so the direction shows even when nothing moves
         var m = it.count || 3, out = draw({ shape: 'arrow', to: it.to, color: it.color }, st, fill).replace('stroke-width="4"', 'stroke-width="3" opacity=".5"');
-        for (var i = 0; i < m; i++) { var u = ((i + .3) / m + (t || 0)) % 1, e = Math.min(1, u * 5, (1 - u) * 5); out += '<g transform="translate(' + f1(it.to[0] * u) + ' ' + f1(it.to[1] * u) + ')" opacity="' + f1(e) + '"><path d="' + drop(it.size || 6) + '" fill="' + fill(it.color || 'mint') + '"/></g>'; }
+        for (var i = 0; i < m; i++) { var u = ((i + .3) / m + (t || 0)) % 1, e = Math.min(1, u * 5, (1 - u) * 5); out += '<g transform="translate(' + f1(it.to[0] * u) + ' ' + f1(it.to[1] * u) + ')" opacity="' + f1(e) + '">' + (it.dot ? '<circle r="' + (it.size || 6) + '"' : '<path d="' + drop(it.size || 6) + '"') + ' fill="' + fill(it.color || 'mint') + '"/></g>'; }
         return out;
       }
     }
