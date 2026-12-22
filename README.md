@@ -2,7 +2,7 @@
 
 Offline Duolingo/Brilliant-style learning app for any skill (package `com.ev.engram`): one .zip per course, FSRS spaced repetition, streaks, productivity score, rewards and collection, daily quests, language courses with text-to-speech and hanzi writing, KaTeX maths and chemistry, a widget and reminders. Native WebView shell around an HTML/JS app.
 
-**Latest release: 2.16.0 (versionCode 24).** Complete source.
+**Latest release: 2.17.0 (versionCode 25).** Complete source.
 
 Layout: `src/` Android shell; `assets/web/js/` the app (`logic.js`, `player.js`, `lang.js`, `rewards.js`, `goals.js` and more); `course-src/` built-in course sources; `test/`; `tools/` (`toolchain.sh` pinned toolchain, `preview.py` preview server). KaTeX 0.19.1 (MIT) is vendored in `assets/sdk/katex/` (the .woff/.ttf fallbacks are stripped from `katex.min.css`, since only .woff2 ships); `build.sh` refuses to build without it. Course authoring: [`ENGRAM-COURSE-GUIDE.md`](ENGRAM-COURSE-GUIDE.md) and `docs/`.
 
