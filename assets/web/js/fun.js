@@ -3,8 +3,8 @@
    a weekly league against your own past weeks, reward chests with cosmetic unlocks, and the course map trail. */
 (function () {
   'use strict';
-  var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, IC = window.ICON;
-  var esc = MD.esc, ui = E.ui, h = E.h, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS;
+  var E = window.Engram, MD = window.EngramMD, IC = window.ICON;
+  var esc = MD.esc, ui = E.ui, h = E.h, VIEWS = E.VIEWS, BIND = E.BIND;
   var F = E.Fun = {};
   function st() { return E.state(); }
   function C() { return E.courses(); }
