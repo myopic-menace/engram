@@ -193,4 +193,10 @@ t('typed numbers: correctly rounded answers count', () => {
   assert.ok(!L.checkInput({ answer: 0.004 }, '0.00'), 'not for tiny answers');
   assert.ok(L.checkInput({ answer: 12 }, '12') && !L.checkInput({ answer: 12 }, '12.4'));
 });
+t('a short formula keeps its punctuation; a long one can still wrap', () => {
+  global.katex = require('../assets/sdk/katex/katex.min.js');
+  assert.ok(/class="nb-m">.*<\/span>\.<\/span>/.test(MD.inline('derivative of $x^5$.')));
+  assert.ok(!/nb-m/.test(MD.inline('so $y = x + 1$.')) && !/nb-m/.test(MD.inline('`code`.')));
+  delete global.katex;
+});
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));

@@ -153,18 +153,18 @@
     {
       "id": "core-fraction",
       "type": "input",
-      "prompt": "Earth's radius is about 6,371 km and the inner core's radius is about 1,220 km. What fraction of Earth's radius is the inner core's radius? Give a decimal.",
-      "answer": 0.19,
-      "tolerance": 0.02,
+      "prompt": "Rounding a little, Earth's radius is 6,000 km and the inner core's radius is 1,200 km. What fraction of Earth's radius is the inner core's radius? Give a decimal.",
+      "answer": 0.2,
+      "tolerance": 0.01,
       "hint": "Divide the inner core's radius by Earth's radius.",
-      "explain": "$1220 / 6371 \\approx 0.19$. The inner core reaches about a fifth of the way out from the centre.",
+      "explain": "$1200 / 6000 = 0.2$. The inner core reaches about a fifth of the way out from the centre.",
       "mistakes": [
         {
-          "answer": 5.2,
+          "answer": 5,
           "feedback": "That's Earth's radius divided by the core's. Flip the fraction."
         },
         {
-          "answer": 0.81,
+          "answer": 0.8,
           "feedback": "That's the part that isn't inner core. The question asks for the core's share."
         }
       ]

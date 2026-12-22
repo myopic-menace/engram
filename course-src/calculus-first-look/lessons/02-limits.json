@@ -79,6 +79,11 @@
       }
     },
     {
+      "id": "hole-why",
+      "type": "text",
+      "md": "## Finding the limit without a graph\n\nTake $\\frac{x^2 - 16}{x - 4}$ as $x \\to 4$. Plugging in $4$ gives $\\tfrac{0}{0}$, which tells you nothing yet. So simplify first:\n\n1. **Split the top.** $x^2 - 16$ is $x^2 - 4^2$, and that always splits into $(x - 4)(x + 4)$.\n2. **Cancel.** Top and bottom share $(x - 4)$, so what's left is $x + 4$.\n3. **Now plug in.** As $x \\to 4$, $x + 4$ heads to $8$.\n\nThe limit is $8$, even though the function has a hole at $4$.\n\n> [!tip] The pattern\n> $x^2 - a^2 = (x - a)(x + a)$, for any number $a$."
+    },
+    {
       "id": "hole-limit",
       "type": "input",
       "prompt": "What is $\\displaystyle\\lim_{x \\to 1} \\frac{x^2-1}{x-1}$?",
