@@ -314,7 +314,7 @@
   F.todayCards = function () {
     if (!fun().chestInit || !fun().chestInit29) checkChests(true);
     applyShields();
-    var c = chests(), f = fun(), html = '', left = F.boostLeft();
+    var c = chests(), html = '', left = F.boostLeft();
     if (c.pending) html += '<div class="glass card tap chestcard" data-act="chest"><div class="chestmini">' + chestSvg() + '</div><div class="grow"><div style="font-weight:700">' + (c.pending > 1 ? c.pending + ' reward chests' : 'Reward chest') + ' ready</div><div class="muted small">Tap to open · ' + (ITEMS.length - ITEMS.filter(function (x) { return owned()[x.id]; }).length) + ' things left to collect</div></div>' + ic('chev', 18).replace('<svg', '<svg class="chevr"') + '</div>';
     if (left) html += '<div class="glass card boostcard"><span class="pv boostpv"><b>2×</b></span><div class="grow"><div style="font-weight:700">Double points</div><div class="muted small">' + Math.ceil(left / 60000) + ' min left · right answers and lessons count twice</div></div></div>';
     return html;
@@ -330,7 +330,7 @@
   /* ================= Settings: sound & celebration ================= */
   var settingsView = VIEWS.settings;
   VIEWS.settings = function () {
-    var html = settingsView.apply(this, arguments), s = st().settings, f = fun();
+    var html = settingsView.apply(this, arguments), s = st().settings;
     var card = '<div class="kicker">Sound & celebration</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Sounds</div><div>Soft chimes for answers and finished lessons</div></div><button class="toggle' + (s.sounds ? ' on' : '') + '" role="switch" aria-checked="' + !!s.sounds + '" data-tog="sounds" aria-label="Sounds"></button></div>' +
       (s.sounds ? '<div class="set"><div class="t"><div>Volume</div></div><div class="seg">' + [[0.5, 'Soft'], [1, 'Normal']].map(function (v) { return '<button data-set="soundLevel" data-v="' + v[0] + '" class="' + ((s.soundLevel || 0.5) === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div></div>' : '') +

@@ -560,7 +560,7 @@
     if (S.resume && S.resume.cid === cid) S.resume = null;
   }
   function checkCourse(cid) {
-    var m = COURSES[cid], base = m._base;
+    var m = COURSES[cid];
     ui.toast('Checking…');
     V.validate(m, {
       readJson: function (p) { return fetch(E.url(cid, p)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); },

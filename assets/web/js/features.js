@@ -1,7 +1,7 @@
 /* Engram 2.0 features: review-item intake, daily plan, rest days, weak spots, notebook, memory settings. */
 (function () {
   'use strict';
-  var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, IC = window.ICON, G = window.EngramGraph, V = window.EngramValidate;
+  var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, IC = window.ICON, G = window.EngramGraph;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc, h = E.h, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS;
   function st() { return E.state(); }
@@ -70,7 +70,7 @@
 
   /* ================= Weak spots ================= */
   function weakKeys() {
-    var s = st(), cs = C();
+    var s = st();
     return Object.keys(s.miss).filter(function (k) { return E.isLive(k.split('|')[0]) && s.miss[k] > 0; }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
   }
   E.weakKeys = weakKeys;

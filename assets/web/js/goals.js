@@ -3,7 +3,7 @@
    welcome back after a gap, course mastery runs, and a Monday recap of the week before. */
 (function () {
   'use strict';
-  var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, IC = window.ICON, F = E.Fun;
+  var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, F = E.Fun;
   var esc = MD.esc, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS, ic = F.ic;
   function st() { return E.state(); }
   function fun() { var S = st(); if (!S.fun) S.fun = {}; return S.fun; }
@@ -109,7 +109,7 @@
 
   /* ================= Year heatmap ================= */
   function heatmap() {
-    var S = st(), t = today(), end = F.parseDay(t), start = F.parseDay(F.weekOf(t)); start.setDate(start.getDate() - 7 * 52);
+    var S = st(), t = today(), start = F.parseDay(F.weekOf(t)); start.setDate(start.getDate() - 7 * 52);
     var cells = '', k = F.dayKey(start), days = 0, best = 0, bestK = null, months = '', lastM = -1, col = 0;
     while (k <= t) {
       var d = F.parseDay(k), dowi = (d.getDay() + 6) % 7, p = F.pointsOf(S.days[k]);

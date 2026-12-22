@@ -2,7 +2,7 @@
 
 Offline Duolingo/Brilliant-style learning app for any skill (package `com.ev.engram`): one .zip per course, FSRS spaced repetition, streaks, productivity score, rewards and collection, daily quests, language courses with text-to-speech and hanzi writing, KaTeX maths and chemistry, a widget and reminders. Native WebView shell around an HTML/JS app.
 
-**Latest release: 2.15.1 (versionCode 21).** Complete source.
+**Latest release: 2.15.2 (versionCode 22).** Complete source.
 
 Layout: `src/` Android shell; `assets/web/js/` the app (`logic.js`, `player.js`, `lang.js`, `rewards.js`, `goals.js` and more); `course-src/` built-in course sources; `test/`; `tools/` (`toolchain.sh` pinned toolchain, `preview.py` preview server). KaTeX 0.19.1 (MIT) is vendored in `assets/sdk/katex/` (the .woff/.ttf fallbacks are stripped from `katex.min.css`, since only .woff2 ships); `build.sh` refuses to build without it. Course authoring: [`ENGRAM-COURSE-GUIDE.md`](ENGRAM-COURSE-GUIDE.md) and `docs/`.
 
@@ -16,7 +16,7 @@ Not in this repository, on purpose. Every release must be signed with the same k
 
 ## Building
 
-Gradle-free, no Android SDK. Set up the toolchain described in [`docs/android-build-toolchain.md`](docs/android-build-toolchain.md) (dx, zipalign, android.jar, aapt2, apksig, all from GitHub/PyPI), restore the key, then run the build script as shown above. Conventions shared by all of Ev's apps (target device, versioning, look) are in [`docs/app-conventions.md`](docs/app-conventions.md); the look is Duskfall 2.0 (Ev's design standard, Dec 2026; the layer at the end of `assets/web/app.css`, Jost in `assets/sdk/fonts/` and `res/font/` under the SIL OFL). The older palette notes are in [`docs/noctilucent-zen-palette.md`](docs/noctilucent-zen-palette.md). `tools/widget-shots/shots.sh` draws the home-screen widget and its picker preview to PNGs without a phone; redraw `res/drawable-nodpi/widget_preview.png` from it whenever the widget layout changes.
+Gradle-free, no Android SDK. Set up the toolchain described in [`docs/android-build-toolchain.md`](docs/android-build-toolchain.md) (dx, zipalign, android.jar, aapt2, apksig, all from GitHub/PyPI), restore the key, then run the build script as shown above. Conventions shared by all of Ev's apps (target device, versioning, look) are in [`docs/app-conventions.md`](docs/app-conventions.md); the look is Duskfall 2.1 (Ev's design standard, Dec 2026; the layer at the end of `assets/web/app.css`, Jost in `assets/sdk/fonts/` and `res/font/` under the SIL OFL). `tools/widget-shots/shots.sh` draws the home-screen widget and its picker preview to PNGs without a phone; redraw `res/drawable-nodpi/widget_preview.png` from it whenever the widget layout changes.
 
 Target: Pixel 10 on GrapheneOS, sideloaded APK.
 

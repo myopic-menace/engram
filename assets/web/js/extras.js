@@ -276,7 +276,7 @@
       '<p class="muted small" style="margin:10px 0 0">Send the list to whoever builds the course (for example, paste it to Claude with the course zip). Remove a flag once the fixed course is imported.</p>';
     ui.sheet(html, function (el) {
       el.addEventListener('click', function (e) {
-        var d = e.target.closest('[data-del]'), a = e.target.closest('[data-a]'), S = st();
+        var d = e.target.closest('[data-del]'), a = e.target.closest('[data-a]');
         if (d) { unflag(function (f) { return f.k === d.dataset.del; }); d.closest('.set').remove(); E.haptic('tick'); if (!F.count(cid)) ui.closeSheet(); return; }
         if (!a) return;
         if (a.dataset.a === 'share') { share(F.report(cid)); return; }

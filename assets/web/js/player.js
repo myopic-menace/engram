@@ -902,7 +902,7 @@
 
   /* Balance a chemical equation with coefficient steppers and a live atom count. */
   R.balance = function (s, el, base) {
-    var species = s.reactants.concat(s.products), n = species.length, coefs = species.map(function () { return 1; }), max = s.max || 12;
+    var species = s.reactants.concat(s.products), coefs = species.map(function () { return 1; }), max = s.max || 12;
     var sol = s.answer || CH.solveBalance(s.reactants, s.products, max);
     function tex(f) { try { return window.katex.renderToString(CH.tex(f), { throwOnError: false }); } catch (e) { return esc(f); } }
     var html = '<div class="eq">';

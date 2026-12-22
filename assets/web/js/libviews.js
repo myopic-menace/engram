@@ -3,7 +3,7 @@
    compact (dense list with search and sort), journey (unit-by-unit progress per course). */
 (function () {
   'use strict';
-  var E = window.Engram, MD = window.EngramMD, IC = window.ICON, L = window.EngramLogic;
+  var E = window.Engram, MD = window.EngramMD, IC = window.ICON;
   var esc = MD.esc, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, h = E.h;
   var VIEWSET = [['classic', 'List', 'Folders with a row per course'], ['cards', 'Cards', 'Two big covers per row'], ['shelf', 'Shelf', 'Continue up top, a shelf per folder'],
     ['compact', 'Compact', 'Dense list with search and sort'], ['journey', 'Journey', 'Every unit of every course at a glance']];
@@ -153,5 +153,4 @@
     });
     return r;
   };
-  E.LIBVIEWS = VIEWSET;
 })();
