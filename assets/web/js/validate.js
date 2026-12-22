@@ -295,7 +295,7 @@
     }
     if (!isStr(m.id) || !ID_RE.test(m.id)) errs.push('course.json: "id" must be lowercase letters, digits, dots, dashes (e.g. "ev.calculus-intro")');
     if (!isStr(m.title)) errs.push('course.json: needs "title"');
-    if (!isStr(m.version)) warns.push('course.json: add a "version" like "1.0.0"');
+    if (!isStr(m.version) && m.deck !== true) warns.push('course.json: add a "version" like "1.0.0"');
     if (m.accent != null && !/^#[0-9a-fA-F]{6}$/.test(m.accent)) errs.push('course.json: "accent" must be a #RRGGBB color');
     else if (m.accent) { // red and rose mean "wrong" in Engram; the app shows such accents as violet
       var an = parseInt(m.accent.slice(1), 16), ar = (an >> 16) / 255, ag = (an >> 8 & 255) / 255, ab = (an & 255) / 255, amx = Math.max(ar, ag, ab), ad = amx - Math.min(ar, ag, ab), ah = 0;
@@ -303,7 +303,7 @@
       if (amx && ad / amx > 0.18 && (ah >= 315 || ah <= 35)) warns.push('course.json: "accent" ' + m.accent + ' is red/rose, which Engram keeps for wrong answers. Pick teal, aqua, periwinkle, lavender, violet or sky (the app shows it as violet)');
     }
     if (m.icon != null && /\.(png|jpe?g|webp|svg)$/i.test(m.icon)) ctx.files.push({ path: m.icon, where: 'course.json icon' });
-    if (!Array.isArray(m.units) || !m.units.length) errs.push('course.json: needs at least one unit in "units"');
+    if (m.deck === true) { if (!Array.isArray(m.cards) || !m.cards.length) errs.push('course.json: a deck needs "cards"'); } else if (!Array.isArray(m.units) || !m.units.length) errs.push('course.json: needs at least one unit in "units"');
     var seenL = {}, seenU = {}, jobs = [];
     (m.units || []).forEach(function (u, ui) {
       var uw = 'unit ' + (u && u.id || ui);
@@ -335,6 +335,12 @@
     (m.cards || []).forEach(function (c, i) {
       var cw = 'card ' + (c && c.id || i);
       if (c) { checkAudio(c.audio, cw, ctx, function (msg) { errs.push(cw + ': ' + msg); }, function (msg) { warns.push(cw + ': ' + msg); }); checkAudio(c.frontAudio, cw, ctx, function (msg) { errs.push(cw + ': ' + msg); }, function (msg) { warns.push(cw + ': ' + msg); }); }
+      if (m.deck === true) {
+        if (!c || [c.img, c.front, c.back].filter(isStr).length < 2) errs.push(cw + ': needs at least two of "front", "back" and "img"');
+        if (c && c.img && !/^img\/[A-Za-z0-9][A-Za-z0-9._-]*\.(webp|png|jpe?g|gif)$/.test(c.img)) errs.push(cw + ': "img" must look like "img/trilobite.jpg"');
+        else if (c && c.img) ctx.files.push({ path: c.img, where: cw });
+        return;
+      }
       if (!c || !isStr(c.id)) errs.push(cw + ': needs "id"');
       if (!c || !isStr(c.front) || !isStr(c.back)) errs.push(cw + ': needs "front" and "back"');
       if (c && c.lesson && !seenL[c.lesson]) jobs.push(Promise.resolve().then(function () { if (!seenL[c.lesson]) errs.push(cw + ': lesson "' + c.lesson + '" does not exist'); }));

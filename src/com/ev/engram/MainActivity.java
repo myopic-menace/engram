@@ -43,7 +43,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String ORIGIN = "https://" + HOST;
-    static final int REQ_COURSE = 11, REQ_EXPORT = 12, REQ_RESTORE = 13;
+    static final int REQ_COURSE = 11, REQ_EXPORT = 12, REQ_RESTORE = 13, REQ_DECK = 14, REQ_PICTURE = 15;
 
     private WebView web;
     private CourseStore store;
@@ -54,7 +54,8 @@ public class MainActivity extends Activity {
     private float density = 1f;
     private int insetTop, insetBottom, insetKb;
     private final Map<Integer, Integer> requestCb = new HashMap<>();
-    private String pendingBackupState;
+    private String pendingBackupState, pendingDeck;
+    private ValueCallback<Uri[]> pickCb;
     private volatile String pendingIntentResult;
     private OnBackInvokedCallback backCb;
     // text-to-speech for language courses (uses whatever TTS engine is installed; none is bundled)
@@ -110,6 +111,17 @@ public class MainActivity extends Activity {
                 if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR)
                     App.logError(MainActivity.this, "console: " + m.message() + " @ " + m.sourceId() + ":" + m.lineNumber());
                 return true;
+            }
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) { // pictures for flashcards
+                if (pickCb != null) pickCb.onReceiveValue(null);
+                pickCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+                try { startActivityForResult(i, REQ_PICTURE); return true; }
+                catch (Exception e) { pickCb = null; App.logError(MainActivity.this, "picture: " + e); return false; }
             }
         });
         setContentView(web);
@@ -226,6 +238,18 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int code, final Intent data) {
         super.onActivityResult(req, code, data);
+        if (req == REQ_PICTURE) {
+            ValueCallback<Uri[]> p = pickCb; pickCb = null;
+            if (p == null) return;
+            Uri[] got = null;
+            if (code == RESULT_OK && data != null) {
+                android.content.ClipData c = data.getClipData();
+                if (c != null && c.getItemCount() > 0) { got = new Uri[c.getItemCount()]; for (int i = 0; i < got.length; i++) got[i] = c.getItemAt(i).getUri(); }
+                else if (data.getData() != null) got = new Uri[]{ data.getData() };
+            }
+            p.onReceiveValue(got);
+            return;
+        }
         final Integer cb = requestCb.remove(req);
         final Uri uri = data != null ? data.getData() : null;
         if (cb == null) {
@@ -244,6 +268,15 @@ public class MainActivity extends Activity {
                         store.exportBackup(state, os);
                         callback(cb, "{\"ok\":true}");
                     } catch (Exception e) { callback(cb, err(e)); }
+                }
+            });
+        } else if (req == REQ_DECK) {
+            final String id = pendingDeck; pendingDeck = null;
+            io.execute(new Runnable() {
+                @Override public void run() {
+                    try (OutputStream os = getContentResolver().openOutputStream(uri, "wt")) { store.exportDeck(String.valueOf(id), os); }
+                    catch (Exception e) { callback(cb, err(e)); return; }
+                    callback(cb, "{\"ok\":true}");
                 }
             });
         } else if (req == REQ_RESTORE) {
@@ -420,6 +453,26 @@ public class MainActivity extends Activity {
             case "saveState": store.writeState(a.getString("state")); return "{\"ok\":true}";
             case "listCourses": o.put("courses", store.list()); return o.toString();
             case "deleteCourse": o.put("ok", store.delete(a.getString("id"))); return o.toString();
+            case "saveDeck": store.saveDeck(a.getString("deck")); return "{\"ok\":true}";
+            case "savePicture":
+                store.savePicture(a.getString("id"), a.getString("name"), android.util.Base64.decode(a.getString("data"), android.util.Base64.DEFAULT));
+                return "{\"ok\":true}";
+            case "exportDeck": {
+                final int cb = a.getInt("cb");
+                pendingDeck = a.getString("id");
+                final String name = a.optString("name", "deck.zip");
+                ui.post(new Runnable() {
+                    @Override public void run() {
+                        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                        i.addCategory(Intent.CATEGORY_OPENABLE);
+                        i.setType("application/zip");
+                        i.putExtra(Intent.EXTRA_TITLE, name);
+                        requestCb.put(REQ_DECK, cb);
+                        try { startActivityForResult(i, REQ_DECK); } catch (Exception e) { requestCb.remove(REQ_DECK); callback(cb, err(e)); }
+                    }
+                });
+                return "{\"pending\":true}";
+            }
             case "importCourse": {
                 final int cb = a.getInt("cb");
                 ui.post(new Runnable() {

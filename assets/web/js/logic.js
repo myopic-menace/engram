@@ -299,6 +299,59 @@
       return isDue(srs[k], today) && (!courseFilter || k.split('|')[0] === courseFilter);
     }).sort(function (a, b) { return srs[a].due < srs[b].due ? -1 : srs[a].due > srs[b].due ? 1 : 0; });
   }
+  /** A deck card can be studied once two of its three parts (picture, name, description) are there. */
+  function cardReady(c) { return [c.img, c.front, c.back].filter(function (x) { return x && String(x).trim(); }).length >= 2; }
+  /** A typed name against the card: 'right', 'close' (a small spelling slip) or 'no'. */
+  function typedName(want, got) {
+    function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\s*(the|a|an)\s+/, '').replace(/[^\p{L}\p{N}]/gu, ''); }
+    var a = norm(want), b = norm(got); if (!b) return 'no'; if (a === b) return 'right';
+    if (/\d/.test(a + b)) return 'no'; // 65 and 66 million are different answers
+    var room = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, prev = [], i, j;
+    if (Math.abs(a.length - b.length) > room) return 'no';
+    var two = null; for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var row = [i];
+      for (j = 1; j <= b.length; j++) {
+        row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (two && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], two[j - 2] + 1); // swapped letters
+      }
+      two = prev; prev = row;
+    }
+    return prev[b.length] <= room ? 'close' : 'no';
+  }
+  /** The description with the answer hidden, for asking "which word is this?". */
+  function hideName(text, name) {
+    var w = String(name || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!w) return text;
+    return String(text).replace(new RegExp('(^|[^\\p{L}\\p{N}])' + w + '(?=$|[^\\p{L}\\p{N}])', 'giu'), '$1____');
+  }
+  /** Before a test every card gets one more look in the last five days, the shakiest closest to the test.
+      items: { key: srs item }. Returns { key: earlier due day } for the ones that must move. */
+  function testPlan(items, today, test) {
+    var out = {}; if (!test || test <= today) return out;
+    var span = Math.min(5, daysBetween(today, test)), first = addDays(test, -span);
+    var keys = Object.keys(items).filter(function (k) { return !isNew(items[k]) && !items[k].suspended; }).sort(function (a, b) { return items[b].s - items[a].s; });
+    keys.forEach(function (k, i) {
+      var it = items[k], slot = addDays(first, Math.floor(i * span / keys.length));
+      if (it.last >= first || it.due <= slot) return; // already had its last look, or comes up sooner anyway
+      out[k] = slot;
+    });
+    return out;
+  }
+  /** Pasted notes, one card per line: "name - description", or tab-separated as Quizlet and Anki export them. */
+  function parseCards(text) {
+    var cards = [], skipped = [];
+    String(text || '').split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim(); if (!line || /^#(separator|html|tags|columns|deck|notetype|guid)\b/i.test(line)) return;
+      var m = /^([^\t]+)\t+(.+)$/.exec(line);
+      if (m) m[2] = m[2].replace(/\t+/g, ' ');
+      else {
+        line = line.replace(/^(?:[•*▪◦·‣]|[-–—](?=\s))\s*/, '').replace(/^\d{1,3}[.)]\s+/, '');
+        m = /^(.+?)(?:\s+[-–—=]+\s+|\s*[–—]\s*|:\s+)(.+)$/.exec(line);
+      }
+      if (m && m[1].trim() && m[2].trim()) cards.push({ front: m[1].trim(), back: m[2].trim() }); else skipped.push(line);
+    });
+    return { cards: cards, skipped: skipped };
+  }
   function shuffle(a, rnd) {
     rnd = rnd || Math.random; a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -535,7 +588,7 @@
     setParams: setParams, makeFsrs: makeFsrs,
     dayKey: dayKey, addDays: addDays, daysBetween: daysBetween, active: active, streak: streak,
     longestStreak: longestStreak, aliveUntil: aliveUntil, score: score, tier: tier,
-    fsrs: fsrs, newItem: newItem, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
+    fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
     migrateItem: migrateItem, isDue: isDue, dueKeys: dueKeys, shuffle: shuffle, seeded: seeded,
     variantCount: variantCount, resolveStep: resolveStep, fmtNum: fmtNum,
     mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum

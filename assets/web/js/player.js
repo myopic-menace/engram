@@ -165,6 +165,7 @@
   /* ---------- The ⋯ menu on review cards ---------- */
   P.cardMenu = function () {
     var en = cur && cur.queue[cur.index]; if (!en || !en.srsKey) return;
+    if (E.Decks && E.Decks.is(en.cid)) { E.Decks.playerMenu(en); return; }
     var flagged = E.Flags && E.Flags.has(en), hasEdits = !!(E.state().edits || {})[en.srsKey];
     E.ui.menu('This card', [
       { label: 'Edit card', icon: 'edit', go: function () { P.editCurrent(); } },
@@ -175,6 +176,7 @@
       { label: 'Delete card', icon: 'trash', danger: true, go: function () { P.removeCurrent(false); } }
     ]);
   };
+  P.rerender = function () { rerenderCurrent(); };
   function rerenderCurrent() {
     var en = cur.queue[cur.index]; if (!en) return;
     var fresh = en.src ? mkEntry(en.src, Object.assign({}, en, { vi: en.step ? en.step._vi || 0 : 0 })) : applyEdits(Object.assign({}, en, { card: en.cardSrc || en.card }));
@@ -1051,6 +1053,7 @@
   /* ---------- Flashcards ---------- */
   function renderCard(entry, wrap) {
     var card = entry.card, base = entry.base, S = E.state(), practice = cur.kind === 'practice';
+    if (E.Decks && E.Decks.is(entry.cid)) return E.Decks.renderCard(entry, wrap, { mode: cur.mode, footer: footer, record: record, advance: advance, touch: touch });
     var it = S.srs[entry.srsKey], plan = it && !practice && !entry.retry ? L.plan(it, E.today(), S.settings.retention) : null;
     function sub(g) { return plan ? '<small>' + (g === 1 ? 'today' : fmtIvl(plan[g].ivl)) + '</small>' : ''; }
     wrap.innerHTML = '<div class="qtype">' + esc(entry.retry ? 'Again · Flashcard' : (practice ? 'Weak spot · ' : 'Flashcard · ') + entry.courseTitle) + '</div><div class="flash"><div class="inner">' +
@@ -1092,7 +1095,7 @@
       if (S.resume && S.resume.cid === cur.cid && S.resume.lid === cur.lesson.id) S.resume = null;
       title = prev && prev.done ? 'Practice complete' : 'Lesson complete';
       sub = cur.lesson.title;
-    } else if (cur.kind === 'practice') { title = cur.mastery ? 'Mastery run complete' : 'Practice complete'; sub = cur.mastery ? 'Score 90% or more on first tries to raise your mastery.' : cur.quick ? 'Two minutes well spent.' : 'Weak spots get weaker every time you do this.'; }
+    } else if (cur.kind === 'practice') { title = cur.mastery ? 'Mastery run complete' : 'Practice complete'; sub = cur.deck ? 'Extra practice. The next review day stays the same.' : cur.mastery ? 'Score 90% or more on first tries to raise your mastery.' : cur.quick ? 'Two minutes well spent.' : 'Weak spots get weaker every time you do this.'; }
     else { title = 'Review complete'; sub = cur.queue.length ? 'Your memories just got a little stronger.' : ''; }
     var sc = L.score(d, S.settings), st = L.streak(S.days, E.today(), S.pauses);
     setTimeout(function () { if (E.Milestones) E.Milestones.check(); }, 900);
@@ -1160,6 +1163,7 @@
       }
       if (p[1] === 'card') {
         var card = (m.cards || []).filter(function (x) { return x.id === p.slice(2).join('|'); })[0];
+        if (card && m.deck && !L.cardReady(card)) return null; // still waiting for its words
         if (!card) { if (purge) { delete S.srs[k]; delete S.miss[k]; } return null; }
         return applyEdits({ card: card, base: base, cid: c, key: k, srsKey: k, courseTitle: m.title });
       }
@@ -1173,17 +1177,17 @@
       }).catch(function () { return null; });
     })).then(function (list) { return list.filter(Boolean); });
   }
-  P.startReview = function (cid) {
+  P.startReview = function (cid, mode) { // mode: how a flashcard deck asks (cards, type, quiz)
     var S = E.state(), today = E.today(), C = E.courses();
     var keys = L.dueKeys(S.srs, today, cid || null).filter(function (k) { return E.isLive(k.split('|')[0]); });
     // most at risk of being forgotten first
     keys.sort(function (a, b) { return L.retrievability(S.srs[a], today) - L.retrievability(S.srs[b], today); });
-    keys = keys.slice(0, S.settings.reviewBatch);
+    if (!(cid && C[cid] && C[cid].deck)) keys = keys.slice(0, S.settings.reviewBatch); // a deck is studied whole
     if (!keys.length) return E.ui.toast('Nothing due right now');
     entriesFor(keys, true).then(function (entries) {
       entries = L.shuffle(entries);
       if (!entries.length) { E.save(); E.refresh(); return E.ui.toast('Nothing due right now'); }
-      open({ kind: 'review', cid: cid, queue: entries, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: cid && C[cid] ? C[cid].accent : null });
+      open({ kind: 'review', cid: cid, mode: mode, queue: entries, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: cid && C[cid] ? C[cid].accent : null });
     });
   };
   /** "Just 2 minutes": 5 due reviews (most at risk first), or, with nothing due, 5 practice items that are fading. */
@@ -1214,12 +1218,12 @@
     });
   };
   /** Extra practice on the items missed most. Does not change the review schedule. */
-  P.startPractice = function (keys) {
+  P.startPractice = function (keys, deck, mode) {
     if (!keys || !keys.length) return E.ui.toast('No weak spots right now');
     entriesFor(keys, true).then(function (entries) {
       entries = L.shuffle(entries);
       if (!entries.length) { E.save(); E.refresh(); return E.ui.toast('No weak spots right now'); }
-      open({ kind: 'practice', queue: entries, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: '#C4BBE8' });
+      open({ kind: 'practice', deck: deck, mode: mode, queue: entries, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: '#C4BBE8' });
     });
   };
 })();

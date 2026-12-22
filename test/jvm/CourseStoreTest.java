@@ -87,6 +87,31 @@ public class CourseStoreTest {
         r = s.importZip(zip(tmp, "u4.zip", new String[][]{{"course.json", manifest("ev.builtin", "1.1.0")}}), true);
         check(r.optBoolean("ok") && r.optBoolean("replaced"), "onlyUpdate updates newer version: " + r);
         s.delete("ev.builtin");
+        // 12. flashcard decks
+        String dk = "{\"format\":1,\"id\":\"deck.a\",\"title\":\"Rocks\",\"deck\":true,\"units\":[],\"cards\":[{\"id\":\"c1\",\"front\":\"Basalt\",\"back\":\"Dark lava rock\",\"img\":\"img/b.webp\"}]}";
+        s.saveDeck(dk); s.savePicture("deck.a", "b.webp", new byte[]{1, 2, 3}); s.savePicture("deck.a", "unused.webp", new byte[]{9});
+        check(s.resolve("deck.a", "img/b.webp") != null, "deck picture saved");
+        for (String bad : new String[]{"../x.webp", "x.html", ".hid.png", "a/b.png"}) { boolean threw = false; try { s.savePicture("deck.a", bad, new byte[]{1}); } catch (IOException e) { threw = true; } check(threw, "picture name rejected: " + bad); }
+        boolean refused = false; try { s.saveDeck(dk.replace("deck.a", "ev.test")); } catch (IOException e) { refused = true; }
+        check(refused, "a deck can't overwrite a course");
+        refused = false; try { s.savePicture("ev.test", "x.png", new byte[]{1}); } catch (IOException e) { refused = true; }
+        check(refused, "pictures only go into decks");
+        CourseStore s4 = new CourseStore(root);
+        check(s4.resolve("deck.a", "img/b.webp") != null && s4.resolve("deck.a", "img/unused.webp") == null, "start-up clears only unused pictures");
+        File shared = new File(tmp, "deck.zip"); try (OutputStream o = new FileOutputStream(shared)) { s.exportDeck("deck.a", o); }
+        CourseStore other = new CourseStore(Files.createTempDirectory("cs3").toFile());
+        r = other.importZip(shared);
+        check(r.optBoolean("ok") && other.resolve("deck.a", "img/b.webp") != null, "a shared deck imports with its picture: " + r);
+        // a hand-made file without units or card ids; a newer copy keeps the cards added here
+        r = other.importZip(zip(tmp, "hand.zip", new String[][]{{"course.json", "{\"format\":1,\"id\":\"deck.a\",\"title\":\"Rocks 2\",\"deck\":true,\"cards\":[{\"front\":\"Granite!\",\"back\":\"x\"},{\"front\":\"Granite\",\"back\":\"y\",\"img\":\"img/b.webp\"}]}"}, {"img/b.webp", "new"}}));
+        JSONObject dm = new JSONObject(new String(Files.readAllBytes(other.resolve("deck.a", "course.json").toPath()), "UTF-8")); JSONArray dc = dm.getJSONArray("cards");
+        check(r.optBoolean("replaced") && dc.length() == 3 && dm.getJSONArray("units").length() == 0, "import merges own cards: " + dm);
+        check(dc.getJSONObject(0).getString("id").equals("granite") && dc.getJSONObject(1).getString("id").equals("granite-2"), "steady ids: " + dc);
+        check(dc.getJSONObject(2).getString("img").equals("img/2-b.webp") && other.resolve("deck.a", "img/2-b.webp") != null, "own picture kept beside a same-named one: " + dc);
+        File bk2 = new File(tmp, "backup2.zip"); try (OutputStream o = new FileOutputStream(bk2)) { s.exportBackup("{\"v\":4}", o); }
+        CourseStore s5 = new CourseStore(Files.createTempDirectory("cs4").toFile()); s5.importBackup(bk2);
+        check(s5.resolve("deck.a", "img/b.webp") != null && s5.resolve("deck.a", "course.json") != null, "backup carries decks and pictures");
+        s.delete("deck.a");
         // 8. delete
         check(s.delete("ev.nested") && s.list().length() == 1, "delete");
         check(!s.delete("../x"), "delete rejects bad id");
