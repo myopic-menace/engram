@@ -62,17 +62,17 @@ public class Shots {
                 if (i == 0) { dump.println("## " + name); tree(v, dump, ""); }
             }
         }
-        // The add-widget picker preview (previewLayout, and drawn again as the previewImage fallback).
-        for (int i = 0; i < SIZES.length; i++) {
-            View v = draw(app, new RemoteViews(app.getPackageName(), R.layout.widget_preview), SIZES[i], new File(out, "preview-" + SIZES[i] + ".png"));
-            if (i == 0) { dump.println("## preview"); tree(v, dump, ""); }
-        }
+        // The add-widget picker preview is a picture of the widget itself: res/drawable-nodpi/widget_preview.png is
+        // preview-180x190.png (the "active" fixture with the sample numbers) scaled to 2 px per dp.
+        Files.copy(new File(out, "active-180x190.png").toPath(), new File(out, "preview-180x190.png").toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         dump.close();
     }
 
     static View draw(Context app, RemoteViews rv, String size, File to) throws Exception {
         int wdp = Integer.parseInt(size.split("x")[0]), hdp = Integer.parseInt(size.split("x")[1]);
-        Context c = new ContextThemeWrapper(app, android.R.style.Theme_DeviceDefault);
+        // A launcher inflates another app's widget with a restricted context, which refuses the app's own fonts
+        // (res/font). Draw the same way, or a missing font would not show here.
+        Context c = new ContextThemeWrapper(app.createPackageContext(app.getPackageName(), Context.CONTEXT_RESTRICTED), android.R.style.Theme_DeviceDefault);
         float d = c.getResources().getDisplayMetrics().density;
         FrameLayout parent = new FrameLayout(c);
         View v = rv.apply(c, parent);
@@ -94,6 +94,7 @@ public class Shots {
         float d = v.getResources().getDisplayMetrics().density;
         String id = v.getId() > 0 ? safeName(v) : "";
         String t = v instanceof TextView ? " \"" + ((TextView) v).getText() + "\" " + Math.round(((TextView) v).getTextSize() / d) + "dp" + (((TextView) v).getLayout() != null && ((TextView) v).getLayout().getEllipsisCount(Math.max(0, ((TextView) v).getLineCount() - 1)) > 0 ? " ELLIPSIZED" : "") : "";
+        if (t.isEmpty() && v.getContentDescription() != null) t = " says \"" + v.getContentDescription() + "\"";
         p.println(ind + v.getClass().getSimpleName() + (id.isEmpty() ? "" : " #" + id) + " " + Math.round(v.getWidth() / d) + "x" + Math.round(v.getHeight() / d) + "dp" + t + (v.hasOnClickListeners() ? " TAP" : ""));
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) tree(((ViewGroup) v).getChildAt(i), p, ind + "  ");
     }
