@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.12.0';
+  E.version = '2.14.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -350,6 +350,7 @@
     v.className = 'view' + (anim ? ' enter ' + anim : '');
     v.scrollTop = anim ? (restoreTop || 0) : top;
     if (BIND[route.name]) BIND[route.name](v, route.arg);
+    placeSegs(v, !!anim);
     updateTabs();
   }
   /* The tab bar is built once; the highlight bubble slides between tabs. */
@@ -373,23 +374,35 @@
     });
     placeMarker(bar, on);
   }
-  /* Duskfall: a 20 × 3 gradient underline under the open tab. On a change it stretches toward the new tab
-     (240 ms) and then settles under it (240 ms); a quick second tap retargets from where it is. */
+  /* Duskfall 2.0: the gradient marker slides to the new choice at one length (320 ms); a quick second tap retargets it. */
+  function slideTo(ind, x, y, w, animate) {
+    ind.classList.toggle('go', animate && !motionOff());
+    ind.style.width = w + 'px'; ind.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
   function placeMarker(bar, on) {
     var pill = bar.querySelector('.pill');
     if (!pill || !on || !on.offsetWidth) return;
-    var w = 20, x = on.offsetLeft + (on.offsetWidth - w) / 2, y = on.offsetTop + on.offsetHeight - 5;
-    function move(a, width) { pill.style.width = width + 'px'; pill.style.transform = 'translate(' + a + 'px,' + y + 'px)'; }
-    clearTimeout(pill._t);
-    var animate = !!pill.style.width && !motionOff() && pill._x !== x;
-    pill.classList.toggle('go', animate);
-    if (animate) {
-      var start = new DOMMatrix(getComputedStyle(pill).transform).m41, left = Math.min(start, x);
-      move(left, Math.max(start + pill.offsetWidth, x + w) - left);
-      pill._t = setTimeout(function () { move(x, w); }, 240);
-    } else move(x, w);
-    pill._x = x; pill.style.opacity = 1;
+    slideTo(pill, on.offsetLeft + (on.offsetWidth - 20) / 2, on.offsetTop + on.offsetHeight - 5, 20, !!pill.style.width);
+    pill.style.opacity = 1;
   }
+  /* The same marker under a row of choices. A choice redraws the screen, so the last place is remembered per row. */
+  var segAt = {};
+  function placeSegs(root, still) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.seg'), function (g) {
+      var bs = Array.prototype.slice.call(g.querySelectorAll('button')), on = g.querySelector('button.on'), ind = g.querySelector('.ind');
+      if (!on || !on.offsetWidth) { if (ind) ind.remove(); return; }
+      var key = on.dataset.set || 'libSort', w = Math.min.apply(null, [42].concat(bs.map(function (b) { return b.offsetWidth - 8; })));
+      var x = on.offsetLeft + (on.offsetWidth - w) / 2, y = on.offsetTop + on.offsetHeight - 3, was = segAt[key];
+      if (!ind) {
+        ind = document.createElement('i'); ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); g.appendChild(ind);
+        if (was && !still) { slideTo(ind, was[0], was[1], w, false); void ind.offsetWidth; }
+      }
+      slideTo(ind, x, y, w, !still && !!was);
+      segAt[key] = [x, y];
+    });
+  }
+  window.addEventListener('resize', function () { placeSegs(null, true); var b = $('#tabs'), on = b && b.querySelector('button.on'), p = b && b.querySelector('.pill'); if (on && p) { p.style.width = ''; placeMarker(b, on); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeSegs(null, true); });
   /** Archived courses are hidden from Today, the library list, reviews and weak spots; nothing is deleted. */
   function isLive(cid) { return !!COURSES[cid] && !(S.meta[cid] && S.meta[cid].archived); }
   E.isLive = isLive;
@@ -696,7 +709,7 @@
     bindCommon(v);
     v.addEventListener('click', function (e) {
       var t;
-      if ((t = e.target.closest('[data-set]'))) { S.settings[t.dataset.set] = +t.dataset.v; haptic('tick'); applyTheme(); save(); var sg = t.parentNode.querySelector('.on'); if (sg) sg.classList.remove('on'); t.classList.add('on'); setTimeout(E.refresh, motionOff() ? 0 : 160); return; }
+      if ((t = e.target.closest('[data-set]'))) { S.settings[t.dataset.set] = +t.dataset.v; haptic('tick'); applyTheme(); save(); var sg = t.parentNode.querySelector('.on'); if (sg) sg.classList.remove('on'); t.classList.add('on'); placeSegs(t.closest('.view')); setTimeout(E.refresh, motionOff() ? 0 : 340); return; }
       if ((t = e.target.closest('[data-tog]'))) { var was = motionOff(); S.settings[t.dataset.tog] = !S.settings[t.dataset.tog]; t.classList.toggle('on'); haptic('tick'); applyTheme(); save(); setTimeout(E.refresh, was ? 0 : 200); return; }
       if ((t = e.target.closest('[data-accent]'))) { S.settings.accent = t.dataset.accent; haptic('tick'); applyTheme(); save(); E.refresh(); return; }
     });

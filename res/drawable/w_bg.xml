@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Duskfall raised surface for a widget: a widget cannot blur the wallpaper, so the standard's no-blur fill #0A0E18,
-     the neutral 145° sheen (white 7% to clear, light from the upper left) and a faint upper edge. 14dp corners
+     the neutral 145° sheen (white 7% to clear, light from the upper left) and a faint upper edge. 22dp corners (Duskfall 2.0)
      (the launcher may round them further). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
             <solid android:color="#FF0A0E18" />
-            <corners android:radius="14dp" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <gradient android:angle="315" android:startColor="#12FFFFFF" android:endColor="#00FFFFFF" />
-            <corners android:radius="14dp" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <stroke android:width="1dp" android:color="#14FFFFFF" />
-            <corners android:radius="14dp" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
 </layer-list>
