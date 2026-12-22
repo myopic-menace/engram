@@ -48,6 +48,7 @@
     bell: I('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'),
     trophy: I('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5"/>'),
     cap: I('<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3V11M21.5 9v5"/>'),
+    flameLine: I('<path d="M12 3c.8 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.8 1.2-4.5 2.8-6 .1 1.9.9 3 2 3.4C11 8.5 11.5 6 12 3z"/>'),
     flame: '<svg viewBox="0 0 64 64"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EFA8C8"/><stop offset=".55" stop-color="#B3A4E8"/><stop offset="1" stop-color="#A8E4F2"/></linearGradient></defs><path fill="url(#fg)" d="M32 4c2 9 13 15 13 30a13 13 0 0 1-26 0c0-7 3-11 7-15 0 5 2 8 5 9-1-9 1-17 1-24z"/><path fill="#F0F4FA" opacity=".55" d="M32 34c1 4 6 6 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/></svg>'
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -351,6 +351,7 @@
     v.scrollTop = anim ? (restoreTop || 0) : top;
     if (BIND[route.name]) BIND[route.name](v, route.arg);
     placeSegs(v, !!anim);
+    $('#bg').classList.toggle('under', route.name === 'today'); // the darker fade that meets the art
     updateTabs();
   }
   /* The tab bar is built once; the highlight bubble slides between tabs. */
@@ -444,7 +445,13 @@
     html += '<div class="kicker">This week</div><div class="glass card">' + weekBars() + '</div>';
     return html;
   };
-  BIND.today = function (v) { bindCommon(v); };
+  BIND.today = function (v) {
+    bindCommon(v);
+    Array.prototype.forEach.call(v.querySelectorAll('.sk-gnum'), E.glassNumber);
+    // frosted glass only over the art: the cards that start in its 520px, and the round buttons beside the title
+    Array.prototype.forEach.call(v.children, function (c) { if (c.classList.contains('glass') && c.offsetTop < 520) c.classList.add('frost'); });
+    Array.prototype.forEach.call(v.querySelectorAll('.hdr .iconbtn'), function (b) { b.classList.add('frost'); });
+  };
 
   VIEWS.library = function () {
     var html = '<div class="hdr"><h1>Library</h1><button class="iconbtn" data-act="newfolder" aria-label="New folder">' + IC.folderPlus + '</button><button class="iconbtn" data-act="import" aria-label="Import course" style="background:var(--acc);color:var(--ink);border:0">' + IC.plus + '</button></div>';
