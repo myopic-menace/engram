@@ -49,13 +49,16 @@ public class Shots {
             String name = f.getName().replace(".json", "");
             String raw = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).replace("__TODAY__", today).replace("__YESTERDAY__", yesterday);
             app.getSharedPreferences("widget", Context.MODE_PRIVATE).edit().putString("data", raw).commit();
-            for (int i = 0; i < SIZES.length; i++) {
-                RemoteViews rv = WidgetProvider.build(app);
+            // SIZES.length is the first size again, as a launcher that draws the glass card itself gets it (no background)
+            for (int i = 0; i <= SIZES.length; i++) {
+                boolean glass = i == SIZES.length;
+                String sz = SIZES[glass ? 0 : i];
+                RemoteViews rv = WidgetProvider.build(app, glass, Integer.parseInt(sz.split("x")[0]), Integer.parseInt(sz.split("x")[1]));
                 // A launcher gets the views through a parcel, so send them through one here too.
                 android.os.Parcel pc = android.os.Parcel.obtain();
                 rv.writeToParcel(pc, 0); pc.setDataPosition(0);
                 rv = RemoteViews.CREATOR.createFromParcel(pc); pc.recycle();
-                View v = draw(app, rv, SIZES[i], new File(out, name + "-" + SIZES[i] + ".png"));
+                View v = draw(app, rv, SIZES[glass ? 0 : i], new File(out, name + (glass ? "-glass-" : "-") + SIZES[glass ? 0 : i] + ".png"));
                 if (i == 0) { dump.println("## " + name); tree(v, dump, ""); }
             }
         }

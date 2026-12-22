@@ -205,11 +205,12 @@
       wl.map(function (w) { var info = E.lessonInfo(w.cid, w.lid); return '<button class="planrow" style="margin-top:10px" data-play="' + esc(w.cid) + '|' + esc(w.lid) + '"><span class="pnum">' + w.n + '</span><span class="grow"><b>Redo: ' + esc(info.lesson.title) + '</b><small>' + esc(cs[w.cid].title) + ' · most misses come from here</small></span>' + ic('play', 14) + '</button>'; }).join('') + '</div>';
     var cids = Object.keys(counts);
     if (cids.length > 1) {
-      html += '<div class="kicker">By course</div>';
+      html += '<div class="kicker">By course</div><div class="glass card rowlist">'; // 2.15: rows in one card
       cids.forEach(function (cid) {
         var m = cs[cid];
-        html += '<div class="glass course tap"' + h.accentStyle(m) + ' data-review="' + esc(cid) + '"><div class="cicon">' + h.courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + counts[cid] + ' due</div></div>' + ic('play', 20) + '</div>';
+        html += '<div class="course tap"' + h.accentStyle(m) + ' data-review="' + esc(cid) + '"><div class="cicon">' + h.courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + counts[cid] + ' due</div></div>' + ic('play', 20) + '</div>';
       });
+      html += '</div>';
     }
     return html;
   };

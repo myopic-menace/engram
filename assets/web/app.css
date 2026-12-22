@@ -1228,3 +1228,62 @@ html.flame-prism #player .ptop .combo svg, .flamepv.prism svg { animation: none;
 @media (prefers-reduced-transparency: reduce) { .glass.frost, .frost { background: #0E1424; -webkit-backdrop-filter: none; backdrop-filter: none; } .sk-gnum i { display: none; } }
 .reduce-motion .lead:active { transform: none; }
 .empty .btn svg { width: 20px; height: 20px; margin: 0; color: inherit; }
+
+/* ================= Duskfall 2.1 (2.15) =================
+   Ev's picks from the One look lab (Dec 22 2026), on top of 2.0. One card everywhere: the frost fill, a faint 1px line
+   inside the edge, the raised shadow, 22px corners, 20px inside. It is used on the art, below it, on every other
+   screen, inside sheets and for the bottom bar. Only what sits over the art blurs: with just the Dusk Fade behind,
+   the fill alone is right. Titles are mint, numbers light and white, colour stays on bars, titles and the main button.
+   Buttons are pills. Lists are rows in one card with thin lines. Standard: Duskfall-2.1.md. */
+:root {
+  --sk-card-line: rgba(var(--sk-fg), .13);
+  --sk-glass: var(--sk-frost);
+  --sk-shadow: -5px -6px 16px rgba(255, 255, 255, .09), 8px 11px 19px -3px rgba(0, 0, 0, .8), 2px 4px 6px rgba(0, 0, 0, .38);
+  --sk-frost-blur: blur(20px) saturate(1.3);
+  --sk-r-pill: 999px;
+}
+/* The one card. An outer box-shadow is never painted under its own box, so nothing shows through the glass. */
+.glass { background: var(--sk-frost); border: 1px solid var(--sk-card-line); border-radius: var(--sk-r); box-shadow: var(--sk-shadow); }
+.frost, .glass.frost { border: 1px solid var(--sk-card-line); box-shadow: var(--sk-shadow); background: var(--sk-frost); -webkit-backdrop-filter: var(--sk-frost-blur); backdrop-filter: var(--sk-frost-blur); }
+.frost::before { display: none; }
+.frost .muted, .frost small { color: var(--sk-muted-frost); }
+.node .disc, .opt, .lsearch, .search { border: 1px solid var(--sk-card-line); }
+.opt { border-width: 1.5px; }
+.opt.sel { border-color: var(--sk-a2); background: linear-gradient(145deg, rgba(214, 226, 255, .14), rgba(160, 170, 230, .04)), color-mix(in srgb, var(--sk-a2) 14%, rgba(9, 13, 27, .46)); }
+.opt.right { border-color: var(--sk-ok); background: linear-gradient(145deg, rgba(214, 226, 255, .14), rgba(160, 170, 230, .04)), color-mix(in srgb, var(--sk-ok) 12%, rgba(9, 13, 27, .46)); }
+.opt.wrong { border-color: var(--sk-low); background: linear-gradient(145deg, rgba(214, 226, 255, .14), rgba(160, 170, 230, .04)), color-mix(in srgb, var(--sk-low) 12%, rgba(9, 13, 27, .46)); }
+.chestcard, .comeback { border-color: var(--sk-card-line); }
+/* A raised thing on a raised thing looks muddy: a card or tile inside a card keeps the faint line only */
+.glass:not(.sheet) .glass, .glass:not(.sheet) .opt { box-shadow: none; }
+
+/* Titles: Jost 500, 12.5, wide capitals, mint. Page titles stay white. */
+.kicker, .frost .kicker { font: 500 12.5px/1.3 Jost, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--sk-soft); }
+/* Numbers: light, tabular, white. No colour on a number. */
+.boostpv b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--sk-text); font-weight: 300; }
+.stepper b { color: var(--sk-text); }
+.stat-big, .ring .val, .statgrid b, .done-stats b, .recapgrid b, .inv b, .ldueitem b { color: var(--sk-text); }
+
+/* Buttons: pills. The main one keeps the aurora blend and dark ink at 54 high. */
+.btn, .btn.small, #atoast .btn { border-radius: var(--sk-r-pill); }
+
+/* Bottom bar: the same card. No tint, no bright outline. It blurs, because pages scroll under it. */
+#tabs { background: var(--sk-frost); border: 1px solid var(--sk-card-line); box-shadow: var(--sk-shadow); border-radius: var(--sk-r);
+  -webkit-backdrop-filter: var(--sk-frost-blur); backdrop-filter: var(--sk-frost-blur); }
+#tabs::before { display: none; }
+
+/* Lists: rows in one card, 20px at the sides, 4px above and below, 1px lines of white at 10% */
+.llist, .rowlist { padding: 4px 20px; }
+.lrow { padding: 12px 0; }
+.rowlist .course { display: flex; gap: 14px; align-items: center; width: 100%; padding: 14px 0; margin: 0; text-align: left; }
+.rowlist .course + .course, .lrow + .lrow { border-top: 1px solid var(--sk-line); }
+.vocablist { padding: 4px 20px; }
+.plan { padding: 4px 20px 20px; } .plan .planrow { padding: 12px 0; } .plan .planrow + .planrow { border-top: 1px solid var(--sk-line); border-radius: 0; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass:not(.sheet), .glass.frost, .frost, .opt, .lsearch, .search, .node .disc, #tabs { background: #0E1424; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* The notebook is a reading page, and reading pages are left as they were in 2.0 */
+#nb .glass { background: linear-gradient(145deg, rgba(var(--sk-fg), .07), rgba(var(--sk-fg), 0)), rgba(var(--sk-panel), .38); border-color: transparent;
+  box-shadow: -5px -6px 16px rgba(255, 255, 255, .095), 8px 11px 19px -3px #000000cf, 2px 4px 6px #00000061, inset 1px 1px 1px #ffffff20, inset -1px -2px 3px #00000038; }
+#nb .glass .glass { box-shadow: none; }
+#nb .kicker { font: 600 11.5px/1.3 Jost, system-ui, sans-serif; color: var(--sk-muted); }
