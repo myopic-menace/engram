@@ -1,0 +1,1566 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "raft",
+   "type": "scene",
+   "title": "You're adrift at sea with nothing to drink. Would a few gulps of seawater help?",
+   "alt": "A person on a small raft in the middle of the sea.",
+   "items": [
+    {
+     "id": "sun",
+     "shape": "ball",
+     "color": "amber",
+     "x": 276,
+     "y": 54,
+     "r": 22
+    },
+    {
+     "id": "sea2",
+     "shape": "path",
+     "color": "sky",
+     "d": "M0 164C40 150 70 176 112 164S190 150 230 164S300 176 340 160V260H0Z"
+    },
+    {
+     "id": "head",
+     "shape": "ball",
+     "color": "coral",
+     "x": 160,
+     "y": 98,
+     "r": 14
+    },
+    {
+     "id": "body",
+     "shape": "path",
+     "color": "lav",
+     "d": "M142 152C140 126 148 114 160 114S182 126 180 152Z"
+    },
+    {
+     "id": "raft",
+     "shape": "path",
+     "color": "sand",
+     "d": "M92 150H232C240 150 240 166 232 166H92C84 166 84 150 92 150ZM100 164H224C231 164 231 178 224 178H100C93 178 93 164 100 164Z"
+    },
+    {
+     "id": "sea",
+     "shape": "path",
+     "color": "deep",
+     "d": "M0 184C36 170 66 194 108 182S186 168 226 182S300 194 340 178V260H0Z"
+    },
+    {
+     "id": "cell",
+     "shape": "cell",
+     "x": 160,
+     "y": 130,
+     "r": 78,
+     "s": 0.04,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water in every direction, and a very dry mouth. Sailors have known for centuries that drinking the sea makes it **worse**."
+    },
+    {
+     "md": "To see why, zoom in on one tiny piece of you.",
+     "set": {
+      "sun": {
+       "o": 0
+      },
+      "sea": {
+       "o": 0
+      },
+      "sea2": {
+       "o": 0
+      },
+      "raft": {
+       "o": 0
+      },
+      "head": {
+       "o": 0
+      },
+      "body": {
+       "o": 0
+      },
+      "cell": {
+       "o": 1,
+       "s": 1,
+       "x": 170,
+       "y": 132
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cell",
+   "type": "scene",
+   "title": "One of your cells",
+   "alt": "A round cell with a thin skin. Small drops of water pass through the skin, and grains of salt stay outside.",
+   "items": [
+    {
+     "id": "cell",
+     "shape": "cell",
+     "x": 170,
+     "y": 132,
+     "r": 74
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "color": "mint",
+     "o": 1,
+     "x": 170,
+     "y": 132,
+     "d": "M28 -44m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11zM42 -2m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11zM-8 -40m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11zM24 34m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11zM-44 -14m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11zM8 -8m0 -9c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11z"
+    },
+    {
+     "id": "line",
+     "shape": "path",
+     "line": 2,
+     "color": "white",
+     "o": 0,
+     "d": "M222 80L258 48"
+    },
+    {
+     "id": "mem",
+     "shape": "text",
+     "text": "Membrane",
+     "x": 282,
+     "y": 38,
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 40,
+     "y": 96,
+     "to": [
+      82,
+      16
+     ],
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 40,
+     "y": 176,
+     "to": [
+      84,
+      -16
+     ],
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "color": "white",
+     "r": 6,
+     "x": 318,
+     "y": 120,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "color": "white",
+     "r": 6,
+     "x": 322,
+     "y": 160,
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "color": "white",
+     "r": 6,
+     "x": 306,
+     "y": 200,
+     "o": 0
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "text": "Salt",
+     "color": "white",
+     "x": 296,
+     "y": 180,
+     "o": 0
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "text": "Water",
+     "color": "mint",
+     "x": 40,
+     "y": 140,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You are built from trillions of these. A **cell** is a tiny bag, and it is mostly water."
+    },
+    {
+     "md": "Its skin is called the **membrane**. It decides what gets in and out.",
+     "set": {
+      "line": {
+       "o": 1
+      },
+      "mem": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Water slips through easily. Salt gets stuck.",
+     "ask": "Why does salt get stuck?",
+     "more": "The membrane has tiny channels made just for water. Dissolved salt carries an electric charge, and the oily membrane keeps charged things out. A cell can pump salt across, but that costs it energy.",
+     "set": {
+      "line": {
+       "o": 0
+      },
+      "mem": {
+       "o": 0
+      },
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "wl": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1,
+       "x": 260,
+       "y": 112
+      },
+      "s2": {
+       "o": 1,
+       "x": 262,
+       "y": 142
+      },
+      "s3": {
+       "o": 1,
+       "x": 250,
+       "y": 176
+      },
+      "sl": {
+       "o": 1,
+       "x": 302,
+       "y": 150
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gets-through",
+   "type": "choice",
+   "review": false,
+   "pic": {
+    "scene": "cell",
+    "frame": 0,
+    "set": {
+     "line": {
+      "o": 0
+     },
+     "mem": {
+      "o": 0
+     },
+     "s1": {
+      "o": 1,
+      "x": 300,
+      "y": 100
+     },
+     "s2": {
+      "o": 1,
+      "x": 306,
+      "y": 140
+     },
+     "s3": {
+      "o": 1,
+      "x": 294,
+      "y": 180
+     }
+    }
+   },
+   "prompt": "Salt lands in the water outside this cell. What gets through the membrane easily?",
+   "options": [
+    "Only the water",
+    "Only the salt",
+    "Both of them"
+   ],
+   "answer": 0,
+   "shows": {
+    "1": {
+     "set": {
+      "s1": {
+       "x": 205,
+       "y": 110
+      },
+      "s2": {
+       "x": 212,
+       "y": 140
+      },
+      "s3": {
+       "x": 190,
+       "y": 166
+      }
+     },
+     "note": "Here the salt walks straight in. A real membrane stops it."
+    },
+    "2": {
+     "set": {
+      "s1": {
+       "x": 205,
+       "y": 110
+      },
+      "s2": {
+       "x": 212,
+       "y": 140
+      },
+      "s3": {
+       "x": 190,
+       "y": 166
+      },
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      }
+     },
+     "note": "Here the salt comes in along with the water. A real membrane stops the salt."
+    }
+   },
+   "after": {
+    "f1": {
+     "o": 1
+    },
+    "f2": {
+     "o": 1
+    },
+    "s1": {
+     "x": 260,
+     "y": 112
+    },
+    "s2": {
+     "x": 262,
+     "y": 142
+    },
+    "s3": {
+     "x": 250,
+     "y": 176
+    }
+   },
+   "explain": "Water passes. Salt stays on whichever side it started."
+  },
+  {
+   "id": "balance",
+   "type": "scene",
+   "title": "Which way does the water go?",
+   "alt": "A cell with salt inside and outside. Drops show water moving through its skin.",
+   "items": [
+    {
+     "id": "salt",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 6,
+     "max": 30,
+     "box": [
+      16,
+      34,
+      308,
+      210
+     ],
+     "avoid": [
+      170,
+      132,
+      86
+     ]
+    },
+    {
+     "id": "cell",
+     "shape": "cell",
+     "x": 170,
+     "y": 132,
+     "r": 62
+    },
+    {
+     "id": "in",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 6,
+     "max": 6,
+     "seed": 11,
+     "box": [
+      -40,
+      -40,
+      80,
+      80
+     ],
+     "avoid": [
+      -14,
+      12,
+      20
+     ],
+     "x": 170,
+     "y": 132
+    },
+    {
+     "id": "out1",
+     "shape": "flow",
+     "x": 212,
+     "y": 104,
+     "to": [
+      62,
+      -44
+     ],
+     "o": 0,
+     "size": 6
+    },
+    {
+     "id": "out2",
+     "shape": "flow",
+     "x": 212,
+     "y": 164,
+     "to": [
+      62,
+      40
+     ],
+     "o": 0,
+     "size": 6
+    },
+    {
+     "id": "in1",
+     "shape": "flow",
+     "x": 66,
+     "y": 60,
+     "to": [
+      56,
+      40
+     ],
+     "o": 0,
+     "size": 6
+    },
+    {
+     "id": "in2",
+     "shape": "flow",
+     "x": 66,
+     "y": 206,
+     "to": [
+      56,
+      -38
+     ],
+     "o": 0,
+     "size": 6
+    },
+    {
+     "id": "name",
+     "shape": "text",
+     "x": 170,
+     "y": 24,
+     "text": "",
+     "color": "mint",
+     "size": 17,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Same saltiness inside and out. Water moves both ways equally, so nothing changes.",
+     "set": {
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 1
+      },
+      "out2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now the outside gets saltier. More water leaves than comes back.",
+     "ask": "Why more?",
+     "more": "Salt holds on to water. On the salty side, fewer water molecules are free to wander through the membrane, so fewer come back.",
+     "set": {
+      "salt": {
+       "n": 26
+      },
+      "in1": {
+       "o": 0.25
+      },
+      "in2": {
+       "o": 0.25
+      }
+     }
+    },
+    {
+     "md": "The cell loses water and shrivels. Water moving toward the saltier side is called **osmosis**.",
+     "set": {
+      "cell": {
+       "r": 46,
+       "wr": 1
+      },
+      "in": {
+       "s": 0.72
+      },
+      "out1": {
+       "o": 1,
+       "x": 198,
+       "y": 108
+      },
+      "out2": {
+       "o": 1,
+       "x": 198,
+       "y": 158
+      },
+      "in1": {
+       "o": 0
+      },
+      "in2": {
+       "o": 0
+      },
+      "name": {
+       "o": 1,
+       "text": "Osmosis"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "plain-water",
+   "type": "choice",
+   "pic": {
+    "scene": "balance",
+    "frame": 0,
+    "set": {
+     "in1": {
+      "o": 0
+     },
+     "in2": {
+      "o": 0
+     },
+     "out1": {
+      "o": 0
+     },
+     "out2": {
+      "o": 0
+     },
+     "name": {
+      "o": 0
+     },
+     "salt": {
+      "n": 0
+     }
+    }
+   },
+   "prompt": "A cell is dropped into plain water. The only salt is **inside** the cell. What happens to it?",
+   "options": [
+    "It swells",
+    "It shrinks",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "shows": {
+    "1": {
+     "set": {
+      "cell": {
+       "r": 46,
+       "wr": 1
+      },
+      "in": {
+       "s": 0.72
+      },
+      "out1": {
+       "o": 1,
+       "x": 198,
+       "y": 108
+      },
+      "out2": {
+       "o": 1,
+       "x": 198,
+       "y": 158
+      },
+      "in1": {
+       "o": 0
+      },
+      "in2": {
+       "o": 0
+      }
+     },
+     "note": "This is shrinking. Water would have to move **away** from the salt to do that."
+    },
+    "2": {
+     "set": {
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 1
+      },
+      "out2": {
+       "o": 1
+      }
+     },
+     "note": "This is staying the same. That needs equal saltiness on both sides, and here the inside is saltier."
+    }
+   },
+   "after": {
+    "cell": {
+     "r": 78
+    },
+    "in": {
+     "s": 1.2
+    },
+    "in1": {
+     "o": 1
+    },
+    "in2": {
+     "o": 1
+    },
+    "out1": {
+     "o": 0
+    },
+    "out2": {
+     "o": 0
+    }
+   },
+   "explain": "The inside is the saltier side, so water moves in and the cell swells."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Water moves toward the {{saltier}} side. This is called {{osmosis}}.",
+   "distractors": [
+    "fresher",
+    "digestion"
+   ],
+   "explain": "It works for every cell you'll meet: find the saltier side, and that is where the water goes."
+  },
+  {
+   "id": "gulp",
+   "type": "scene",
+   "title": "Now swallow some seawater",
+   "alt": "A blood vessel runs between rows of cells. As the blood fills with salt, water leaves the cells and they shrink.",
+   "items": [
+    {
+     "id": "ves",
+     "shape": "path",
+     "color": "coral",
+     "d": "M-10 100C60 88 120 112 180 100S290 90 350 102V160C290 150 240 172 180 160S60 148 -10 160Z"
+    },
+    {
+     "id": "salt",
+     "shape": "dots",
+     "color": "white",
+     "r": 4.5,
+     "n": 4,
+     "max": 30,
+     "box": [
+      14,
+      112,
+      312,
+      36
+     ]
+    },
+    {
+     "id": "hi",
+     "shape": "ball",
+     "color": "amber",
+     "x": 170,
+     "y": 50,
+     "r": 36,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "cell",
+     "x": 60,
+     "y": 50,
+     "r": 30
+    },
+    {
+     "id": "b",
+     "shape": "cell",
+     "x": 170,
+     "y": 50,
+     "r": 30
+    },
+    {
+     "id": "c",
+     "shape": "cell",
+     "x": 280,
+     "y": 50,
+     "r": 30
+    },
+    {
+     "id": "d",
+     "shape": "cell",
+     "x": 60,
+     "y": 214,
+     "r": 30
+    },
+    {
+     "id": "e",
+     "shape": "cell",
+     "x": 170,
+     "y": 214,
+     "r": 30
+    },
+    {
+     "id": "f",
+     "shape": "cell",
+     "x": 280,
+     "y": 214,
+     "r": 30
+    },
+    {
+     "id": "g1",
+     "shape": "flow",
+     "x": 60,
+     "y": 72,
+     "to": [
+      0,
+      34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "flow",
+     "x": 170,
+     "y": 72,
+     "to": [
+      0,
+      34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "flow",
+     "x": 280,
+     "y": 72,
+     "to": [
+      0,
+      34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "g4",
+     "shape": "flow",
+     "x": 60,
+     "y": 192,
+     "to": [
+      0,
+      -34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "g5",
+     "shape": "flow",
+     "x": 170,
+     "y": 192,
+     "to": [
+      0,
+      -34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "g6",
+     "shape": "flow",
+     "x": 280,
+     "y": 192,
+     "to": [
+      0,
+      -34
+     ],
+     "size": 5,
+     "count": 2,
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "text": "Blood",
+     "x": 225,
+     "y": 90,
+     "size": 15,
+     "o": 1
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "text": "Thirsty!",
+     "color": "amber",
+     "x": 228,
+     "y": 26,
+     "size": 17,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your blood is a little salty. Normally it matches your cells, so water stays put."
+    },
+    {
+     "md": "Seawater is almost **four times** saltier than blood. Drink it, and that salt soaks into your blood.",
+     "set": {
+      "salt": {
+       "n": 26
+      }
+     }
+    },
+    {
+     "md": "Now blood is the saltier side. Water leaves your cells, and they shrink a little.",
+     "set": {
+      "a": {
+       "r": 22,
+       "wr": 1
+      },
+      "b": {
+       "r": 22,
+       "wr": 1
+      },
+      "c": {
+       "r": 22,
+       "wr": 1
+      },
+      "d": {
+       "r": 22,
+       "wr": 1
+      },
+      "e": {
+       "r": 22,
+       "wr": 1
+      },
+      "f": {
+       "r": 22,
+       "wr": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "g4": {
+       "o": 1
+      },
+      "g5": {
+       "o": 1
+      },
+      "g6": {
+       "o": 1
+      },
+      "bl": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "A few of those cells sit in your brain and keep watch. When they shrink, you feel **thirsty**.",
+     "set": {
+      "g1": {
+       "o": 0
+      },
+      "g2": {
+       "o": 0
+      },
+      "g3": {
+       "o": 0
+      },
+      "g4": {
+       "o": 0
+      },
+      "g5": {
+       "o": 0
+      },
+      "g6": {
+       "o": 0
+      },
+      "th": {
+       "o": 1
+      },
+      "a": {
+       "o": 0.35
+      },
+      "c": {
+       "o": 0.35
+      },
+      "d": {
+       "o": 0.35
+      },
+      "e": {
+       "o": 0.35
+      },
+      "f": {
+       "o": 0.35
+      },
+      "b": {
+       "r": 28
+      },
+      "hi": {
+       "o": 0.55
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "order",
+   "prompt": "You drink seawater. Put what happens in order.",
+   "items": [
+    "Salt soaks into your blood",
+    "Your blood is saltier than your cells",
+    "Water leaves your cells",
+    "Cells in your brain shrink",
+    "You feel thirstier"
+   ],
+   "explain": "The drink itself starts the thirst."
+  },
+  {
+   "id": "kidneys",
+   "type": "scene",
+   "title": "Can't you just pee the salt out?",
+   "alt": "One liter of seawater holds 35 grams of salt. Urine holds at most 20 grams in each liter, so almost two liters are needed to carry it away.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "color": "sky",
+     "x": 66,
+     "y": 0,
+     "d": "M-31 84H31V196C31 206 26 209 18 209H-18C-26 209 -31 206 -31 196Z"
+    },
+    {
+     "id": "s1",
+     "shape": "dots",
+     "color": "white",
+     "r": 4.5,
+     "n": 14,
+     "max": 20,
+     "x": 66,
+     "box": [
+      -22,
+      96,
+      44,
+      102
+     ]
+    },
+    {
+     "id": "j1",
+     "shape": "path",
+     "line": 3,
+     "color": "white",
+     "x": 66,
+     "y": 0,
+     "d": "M-34 72V196C-34 208 -28 212 -18 212H18C28 212 34 208 34 196V72"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "text": "1 liter of sea",
+     "x": 66,
+     "y": 52,
+     "size": 15
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "text": "35 g of salt",
+     "x": 66,
+     "y": 238,
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "color": "amber",
+     "x": 186,
+     "y": 0,
+     "d": "M-31 84H31V196C31 206 26 209 18 209H-18C-26 209 -31 206 -31 196Z",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "dots",
+     "color": "white",
+     "r": 4.5,
+     "n": 8,
+     "max": 20,
+     "x": 186,
+     "box": [
+      -22,
+      96,
+      44,
+      102
+     ],
+     "o": 0
+    },
+    {
+     "id": "j2",
+     "shape": "path",
+     "line": 3,
+     "color": "white",
+     "x": 186,
+     "y": 0,
+     "d": "M-34 72V196C-34 208 -28 212 -18 212H18C28 212 34 208 34 196V72",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "text": "20 g",
+     "x": 186,
+     "y": 238,
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "color": "amber",
+     "x": 278,
+     "y": 0,
+     "d": "M-31 115H31V196C31 206 26 209 18 209H-18C-26 209 -31 206 -31 196Z",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "dots",
+     "color": "white",
+     "r": 4.5,
+     "n": 6,
+     "max": 20,
+     "x": 278,
+     "box": [
+      -22,
+      126,
+      44,
+      72
+     ],
+     "o": 0
+    },
+    {
+     "id": "j3",
+     "shape": "path",
+     "line": 3,
+     "color": "white",
+     "x": 278,
+     "y": 0,
+     "d": "M-34 72V196C-34 208 -28 212 -18 212H18C28 212 34 208 34 196V72",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "text": "15 g",
+     "x": 278,
+     "y": 238,
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "text": "Urine",
+     "x": 232,
+     "y": 52,
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One liter of seawater carries about **35 grams** of salt. That's roughly two tablespoons."
+    },
+    {
+     "md": "Your kidneys flush salt out in urine. But a liter of urine can carry only about **20 grams**.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "j2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1,
+       "x": 186
+      }
+     }
+    },
+    {
+     "md": "So 1 liter in needs almost **2 liters** out. The extra water comes from you.",
+     "ask": "Show me the numbers",
+     "more": "35 grams ÷ 20 grams in each liter = 1¾ liters of urine. You drank 1 liter, so your body is ¾ of a liter short.",
+     "set": {
+      "w3": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "j3": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "t2": {
+       "x": 232
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flush",
+   "type": "input",
+   "vars": {
+    "n": [
+     2,
+     3,
+     4
+    ]
+   },
+   "prompt": "Salty rations put **{=20*n} grams** of salt in you. Each liter of urine carries away **20 grams**. How many liters does it take?",
+   "answer": "=n",
+   "unit": "liters",
+   "explain": "{=20*n} ÷ 20 = {=n}. Every liter takes 20 grams with it.",
+   "mistakes": [
+    {
+     "answer": "=20*n",
+     "feedback": "That's the grams of salt. How many lots of 20 are in it?"
+    },
+    {
+     "answer": 1,
+     "feedback": "One liter only takes the first 20 grams."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "label": "Back on the raft",
+   "prompt": "So why not drink the sea?",
+   "options": [
+    "Flushing out its salt takes more water than the drink gives you",
+    "Salt water can't get into your blood",
+    "It makes your cells swell up until you feel full"
+   ],
+   "answer": 0,
+   "feedback": [
+    null,
+    "It gets in easily. That's the trouble: the salt goes with it.",
+    "It's the other way round. Water leaves your cells, so they shrink."
+   ],
+   "explain": "You'd lose water on every gulp. Sailors catch rain instead."
+  },
+  {
+   "id": "cucumber",
+   "type": "choice",
+   "review": true,
+   "prompt": "Sprinkle salt on cucumber slices and they are soon sitting in a puddle. Where did the water come from?",
+   "options": [
+    "Out of the cucumber's cells",
+    "Out of the air",
+    "The salt melted into water"
+   ],
+   "answer": 0,
+   "feedback": [
+    null,
+    "Too slow for that. Look for the saltier side: it's on top of the slice.",
+    "Salt doesn't turn into water. It pulls water toward it."
+   ],
+   "explain": "The outside is now the saltier side, so water moves out of the cells.",
+   "pool": true
+  },
+  {
+   "id": "raisin",
+   "type": "choice",
+   "pic": {
+    "scene": "balance",
+    "frame": 0,
+    "set": {
+     "in1": {
+      "o": 0
+     },
+     "in2": {
+      "o": 0
+     },
+     "out1": {
+      "o": 0
+     },
+     "out2": {
+      "o": 0
+     },
+     "name": {
+      "o": 0
+     },
+     "salt": {
+      "n": 0
+     }
+    }
+   },
+   "prompt": "A raisin sits in plain water overnight. It's packed with sugar, and sugar pulls water just like salt does. What happens?",
+   "options": [
+    "It swells",
+    "It shrinks",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "shows": {
+    "1": {
+     "set": {
+      "cell": {
+       "r": 46,
+       "wr": 1
+      },
+      "in": {
+       "s": 0.72
+      },
+      "out1": {
+       "o": 1,
+       "x": 198,
+       "y": 108
+      },
+      "out2": {
+       "o": 1,
+       "x": 198,
+       "y": 158
+      },
+      "in1": {
+       "o": 0
+      },
+      "in2": {
+       "o": 0
+      }
+     },
+     "note": "This is shrinking. Water would have to move **away** from the salt to do that."
+    },
+    "2": {
+     "set": {
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 1
+      },
+      "out2": {
+       "o": 1
+      }
+     },
+     "note": "This is staying the same. That needs equal saltiness on both sides, and here the inside is saltier."
+    }
+   },
+   "after": {
+    "cell": {
+     "r": 78
+    },
+    "in": {
+     "s": 1.2
+    },
+    "in1": {
+     "o": 1
+    },
+    "in2": {
+     "o": 1
+    },
+    "out1": {
+     "o": 0
+    },
+    "out2": {
+     "o": 0
+    }
+   },
+   "explain": "The sugary side is inside the raisin, so water moves in and it plumps up.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drip",
+   "type": "choice",
+   "pic": {
+    "scene": "balance",
+    "frame": 0,
+    "set": {
+     "in1": {
+      "o": 0
+     },
+     "in2": {
+      "o": 0
+     },
+     "out1": {
+      "o": 0
+     },
+     "out2": {
+      "o": 0
+     },
+     "name": {
+      "o": 0
+     },
+     "salt": {
+      "n": 0
+     }
+    }
+   },
+   "prompt": "A hospital drip uses slightly salty water. What would plain water do to the blood cells it touched?",
+   "options": [
+    "They would swell and could burst",
+    "They would shrivel",
+    "Nothing"
+   ],
+   "answer": 0,
+   "shows": {
+    "1": {
+     "set": {
+      "cell": {
+       "r": 46,
+       "wr": 1
+      },
+      "in": {
+       "s": 0.72
+      },
+      "out1": {
+       "o": 1,
+       "x": 198,
+       "y": 108
+      },
+      "out2": {
+       "o": 1,
+       "x": 198,
+       "y": 158
+      },
+      "in1": {
+       "o": 0
+      },
+      "in2": {
+       "o": 0
+      }
+     },
+     "note": "This is shrivelling. That happens when the salt is **outside** the cell."
+    },
+    "2": {
+     "set": {
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 1
+      },
+      "out2": {
+       "o": 1
+      }
+     },
+     "note": "This is nothing changing. It needs equal saltiness, which is exactly why drips are salted."
+    }
+   },
+   "after": {
+    "cell": {
+     "r": 78
+    },
+    "in": {
+     "s": 1.2
+    },
+    "in1": {
+     "o": 1
+    },
+    "in2": {
+     "o": 1
+    },
+    "out1": {
+     "o": 0
+    },
+    "out2": {
+     "o": 0
+    }
+   },
+   "explain": "The cell would be the saltier side, so water would rush in. A matching drip keeps things level.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "plant",
+   "type": "choice",
+   "pic": {
+    "scene": "balance",
+    "frame": 1,
+    "set": {
+     "in1": {
+      "o": 0
+     },
+     "in2": {
+      "o": 0
+     },
+     "out1": {
+      "o": 0
+     },
+     "out2": {
+      "o": 0
+     },
+     "name": {
+      "o": 0
+     }
+    }
+   },
+   "prompt": "Too much fertilizer makes soil salty. The soil is wet, yet the plant wilts. Which way is water moving at its root cells?",
+   "options": [
+    "Out of the roots",
+    "Into the roots",
+    "It isn't moving"
+   ],
+   "answer": 0,
+   "shows": {
+    "1": {
+     "set": {
+      "cell": {
+       "r": 78
+      },
+      "in": {
+       "s": 1.2
+      },
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 0
+      },
+      "out2": {
+       "o": 0
+      }
+     },
+     "note": "This is water going in, away from the salty soil. Water goes **toward** the salt."
+    },
+    "2": {
+     "set": {
+      "in1": {
+       "o": 1
+      },
+      "in2": {
+       "o": 1
+      },
+      "out1": {
+       "o": 1
+      },
+      "out2": {
+       "o": 1
+      }
+     },
+     "note": "This is even on both sides, but the soil is saltier."
+    }
+   },
+   "after": {
+    "cell": {
+     "r": 46,
+     "wr": 1
+    },
+    "in": {
+     "s": 0.72
+    },
+    "out1": {
+     "o": 1,
+     "x": 198,
+     "y": 108
+    },
+    "out2": {
+     "o": 1,
+     "x": 198,
+     "y": 158
+    },
+    "in1": {
+     "o": 0
+    },
+    "in2": {
+     "o": 0
+    }
+   },
+   "explain": "The soil is the saltier side, so it pulls water out of the roots.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ham",
+   "type": "choice",
+   "prompt": "Salted ham keeps for months. What does the salt do to germs that land on it?",
+   "options": [
+    "It pulls the water out of them",
+    "It fills them with water",
+    "It blocks their air"
+   ],
+   "answer": 0,
+   "feedback": [
+    null,
+    "Look for the saltier side. It's the ham, not the germ.",
+    "Germs don't breathe like we do. Think about their water."
+   ],
+   "explain": "A germ is a single cell. On salty ham it dries out and can't grow.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fish",
+   "type": "truefalse",
+   "prompt": "A river fish's blood is saltier than the river. So water is always soaking **into** the fish.",
+   "answer": true,
+   "explain": "The fish is the saltier side. River fish pee almost all the time to get rid of it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

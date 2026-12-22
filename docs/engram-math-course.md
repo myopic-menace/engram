@@ -1,5 +1,7 @@
 # Engram course · Mathematics (ev.mathematics)
 
+> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. Give the new course a new id, `ev.mathematics2`.
+
 One Engram course for Ev's whole Traveler Path math track (Protocols.html § 9.1). Ev chose **one giant zip**.
 
 ## Status

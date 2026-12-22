@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
-  var TYPES = ['text', 'choice', 'truefalse', 'input', 'match', 'order', 'build', 'cloze', 'explain', 'graph', 'page', 'words', 'label', 'balance', 'element', 'write'];
+  var TYPES = ['text', 'choice', 'truefalse', 'input', 'match', 'order', 'build', 'cloze', 'explain', 'graph', 'page', 'words', 'label', 'balance', 'element', 'write', 'scene'];
   var GRADED = ['choice', 'truefalse', 'input', 'match', 'order', 'build', 'cloze', 'explain', 'label', 'balance', 'element'];
   var ID_RE = /^[a-z0-9][a-z0-9._-]{1,79}$/;
   function graded(s) { return !!s && GRADED.indexOf(s.type) >= 0 && !(s.type === 'element' && s.answer == null); }
@@ -103,6 +103,7 @@
         if (Array.isArray(s.points) && s.points.length > 5) W('more than 5 points is a lot to self-check; keep the 2–4 that matter');
         break;
       case 'graph': checkGraph(s, E, W); break;
+      case 'scene': checkScene(s, E, W); break;
       case 'words':
         if (!Array.isArray(s.ids) || !s.ids.length) E('words step needs "ids" (vocabulary ids)');
         else s.ids.forEach(function (id) { if (!ctx.vocab[id]) E('word "' + id + '" is not in the course "vocab"'); });
@@ -181,13 +182,22 @@
       }
       if (s.type === 'choice' && Array.isArray(s.options) && s.options.length < 3) W('use 3–4 options; with 2, use truefalse or add plausible wrong answers');
       if (s.figure != null) { if (typeof s.figure !== 'object') E('"figure" must be a graph object'); else checkGraph(s.figure, function (m) { E('figure: ' + m); }, W); }
+      if (s.pic != null) {
+        var ps = s.pic.items ? s.pic : (ctx.lessonSteps || []).filter(function (x) { return x && x.id === s.pic.scene; })[0];
+        if (!ps || !Array.isArray(ps.items)) E('"pic" must name a scene step in this lesson ({ "scene": "id", "frame": 1 }) or carry its own "items"');
+        else {
+          if (s.pic.items) checkItems(s.pic, E);
+          checkSet(s.pic.set, ps, E, 'pic'); checkSet(s.after, ps, E, 'after');
+          Object.keys(s.shows || {}).forEach(function (k) { if (!isStr(s.shows[k].note)) E('"shows" ' + k + ' needs a "note"'); checkSet(s.shows[k].set, ps, E, 'shows ' + k); });
+        }
+      } else if (s.shows || s.after) E('"shows" and "after" need a "pic" to act on');
       if (s.ref != null) {
         var target = (ctx.lessonSteps || []).filter(function (x) { return x && x.id === s.ref; })[0];
         if (!target) E('"ref" points to "' + s.ref + '", which is not a step in this lesson');
         else if (target.type !== 'graph' && target.type !== 'text') E('"ref" must point to a graph or text step');
       }
       var p = String(s.prompt || s.text || '');
-      if (!s.ref && !s.figure && /\b(above|previous|earlier|as you saw|last (graph|step)|the (graph|chart|plot|diagram|slider|readout))\b/i.test(p))
+      if (!s.ref && !s.figure && !s.pic && /\b(above|previous|earlier|as you saw|last (graph|step)|the (graph|chart|plot|diagram|slider|readout))\b/i.test(p))
         W('the question seems to rely on something shown earlier — add "ref" (or "figure") so it makes sense on its own, including in reviews');
     }
     checkAudio(s.audio, where, ctx, E, W);
@@ -208,6 +218,38 @@
       if (/^(https?:|\/\/)/i.test(m[1])) ctx.errs.push(where + ': image "' + m[1] + '" is online — put the file inside the zip');
       else if (!/^data:/.test(m[1])) ctx.files.push({ path: m[1].replace(/^\.?\//, ''), where: where });
     }
+  }
+  /* A moving picture: "items" are the things in it, "frames" the steps. Each frame says a little and changes a little. */
+  var SHAPES = ['ball', 'drop', 'cell', 'path', 'dots', 'text', 'arrow', 'flow'], COLORS = ['mint', 'lav', 'white', 'sky', 'deep', 'sand', 'amber', 'coral', 'leaf', 'slate', 'pink'], PROPS = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'text'];
+  function checkItems(s, E) {
+    var ids = {};
+    if (!Array.isArray(s.items) || !s.items.length) return E('scene needs "items"');
+    if (!isStr(s.alt)) E('scene needs "alt": one sentence saying what the picture shows');
+    s.items.forEach(function (it, i) {
+      if (!it || !isStr(it.id)) return E('scene item ' + i + ' needs "id"');
+      if (ids[it.id]) E('scene item "' + it.id + '" is there twice'); ids[it.id] = 1;
+      if (SHAPES.indexOf(it.shape) < 0) E('scene item "' + it.id + '": unknown shape "' + it.shape + '" (use one of ' + SHAPES.join(', ') + ')');
+      if (it.color != null && COLORS.indexOf(it.color) < 0) E('scene item "' + it.id + '": unknown colour "' + it.color + '" (use one of ' + COLORS.join(', ') + ')');
+      if (it.shape === 'path' && !isStr(it.d)) E('scene item "' + it.id + '" needs a path "d"');
+      if ((it.shape === 'arrow' || it.shape === 'flow') && !(Array.isArray(it.to) && it.to.length === 2 && it.to.every(isNum))) E('scene item "' + it.id + '" needs "to": [dx, dy]');
+    });
+  }
+  function checkSet(set, scene, E, at) {
+    Object.keys(set || {}).forEach(function (id) {
+      if (!scene.items.some(function (it) { return it.id === id; })) return E(at + ' changes "' + id + '", which is not in the picture');
+      Object.keys(set[id]).forEach(function (p) { if (PROPS.indexOf(p) < 0) E(at + ': "' + p + '" can\'t change (use ' + PROPS.join(', ') + ')'); });
+    });
+  }
+  function checkScene(s, E, W) {
+    checkItems(s, E);
+    if (!Array.isArray(s.items) || !Array.isArray(s.frames) || !s.frames.length) return E('scene needs "frames"');
+    s.frames.forEach(function (f, i) {
+      if (!f || !isStr(f.md)) return E('frame ' + (i + 1) + ' needs "md"');
+      checkSet(f.set, s, E, 'frame ' + (i + 1));
+      var words = f.md.split(/\s+/).filter(Boolean).length;
+      if (words > 45) W('frame ' + (i + 1) + ' has ' + words + ' words; keep it under 45 and put the rest in "more"');
+    });
+    if (s.frames.length > 6) W('more than 6 frames in one picture; split it with a question');
   }
   function checkGraph(s, E, W) {
     var X = root.EngramExpr || (typeof require !== 'undefined' ? require('./expr.js') : null);
@@ -238,11 +280,11 @@
 
   /* Learning-design checks (warnings only). See "How to design for learning" in the guide. */
   function lintLesson(steps, lw, warns, cards, lid) {
-    steps = steps.filter(Boolean);
+    steps = steps.filter(function (s) { return s && !s.pool; }); // extra questions are only asked when needed
     var qs = steps.filter(graded);
-    var active = steps.filter(function (s) { return GRADED.indexOf(s.type) >= 0 || s.type === 'graph' || s.type === 'page'; });
+    var active = steps.filter(function (s) { return GRADED.indexOf(s.type) >= 0 || s.type === 'graph' || s.type === 'page' || s.type === 'scene'; });
     if (!qs.length) warns.push(lw + ': no questions — every lesson needs retrieval practice');
-    if (steps.length > 18) warns.push(lw + ': ' + steps.length + ' steps — split it into two lessons (aim for 14–18)');
+    if (steps.length > 18) warns.push(lw + ': ' + steps.length + ' steps — split it into two lessons (aim for 10–14)');
     if (active.length * 2 < steps.length) warns.push(lw + ': more reading than doing — at least half the steps should be questions or interactives');
     var run = 0, flagged = false;
     steps.forEach(function (s, i) {
@@ -325,6 +367,7 @@
             if (s && s.id) { if (ids[s.id]) errs.push(sw + ': duplicate step id'); ids[s.id] = 1; }
             checkStep(s, sw, errs, warns, ctx);
           });
+          if (steps.some(function (s) { return s && s.pool; }) && !(body.finish && body.finish.inARow > 0)) errs.push(lw + ': questions with "pool": true need "finish": { "inARow": 3 } on the lesson');
           lintLesson(steps, lw, warns, m.cards, l.id);
         }));
       });

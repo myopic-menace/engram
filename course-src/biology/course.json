@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "id": "ev.biology2",
+ "version": "0.1.0",
+ "title": "Biology",
+ "subtitle": "First lesson to try",
+ "description": "Each lesson works out one real question with moving pictures. No background needed. **One lesson so far**, more to come.",
+ "author": "Claude",
+ "icon": "🧬",
+ "accent": "#9ABFDB",
+ "suggestedFolder": "Fundamentals",
+ "tags": [
+  "biology"
+ ],
+ "subject": "Biology",
+ "sequential": false,
+ "draft": true,
+ "units": [
+  {
+   "id": "cells",
+   "title": "Your cells",
+   "description": "The tiny living parts you are made of.",
+   "lessons": [
+    {
+     "id": "seawater",
+     "title": "Why seawater makes you thirstier",
+     "minutes": 8,
+     "icon": "🌊",
+     "description": "After this you can say which way water moves in and out of a cell, and why salt decides it.",
+     "src": "lessons/01-seawater.json"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "osmosis",
+   "lesson": "seawater",
+   "front": "Salt can't cross a membrane, but water can. Which way does the water go?",
+   "back": "Toward the saltier side. This is called **osmosis**."
+  },
+  {
+   "id": "thirst",
+   "lesson": "seawater",
+   "front": "What happens inside your brain to make you feel thirsty?",
+   "back": "Your blood gets saltier, so special cells there lose water and shrink. That sets off thirst."
+  }
+ ]
+}

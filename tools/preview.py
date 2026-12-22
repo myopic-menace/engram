@@ -19,6 +19,7 @@ if not APP:
     sys.exit('Cannot find the app files (expected an "app" folder with web/ and sdk/ next to preview.py).')
 WORK = tempfile.mkdtemp(prefix='engram-preview-')
 COURSES = {}  # id -> folder
+BIN = {}
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9._-]{1,79}$')
 
 
@@ -147,6 +148,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                 with open(os.path.join(img, name), 'wb') as f:
                     f.write(data)
                 return self.send_json({'ok': True})
+            if u.path in ('/api/bin', '/api/unbin'):
+                cid = q.get('id', [''])[0]
+                src, dst = (COURSES, BIN) if u.path == '/api/bin' else (BIN, COURSES)
+                if cid in src:
+                    dst[cid] = src.pop(cid)
+                return self.send_json({'ok': cid in dst})
             if u.path == '/api/delete':
                 COURSES.pop(q.get('id', [''])[0], None)
                 return self.send_json({'ok': True})
