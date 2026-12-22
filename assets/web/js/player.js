@@ -1053,7 +1053,7 @@
   /* ---------- Flashcards ---------- */
   function renderCard(entry, wrap) {
     var card = entry.card, base = entry.base, S = E.state(), practice = cur.kind === 'practice';
-    if (E.Decks && E.Decks.is(entry.cid)) return E.Decks.renderCard(entry, wrap, { mode: cur.mode, footer: footer, record: record, advance: advance, touch: touch });
+    if (E.Decks && E.Decks.is(entry.cid)) return E.Decks.renderCard(entry, wrap, { mode: cur.mode, session: cur, footer: footer, record: record, advance: advance, touch: touch });
     var it = S.srs[entry.srsKey], plan = it && !practice && !entry.retry ? L.plan(it, E.today(), S.settings.retention) : null;
     function sub(g) { return plan ? '<small>' + (g === 1 ? 'today' : fmtIvl(plan[g].ivl)) + '</small>' : ''; }
     wrap.innerHTML = '<div class="qtype">' + esc(entry.retry ? 'Again · Flashcard' : (practice ? 'Weak spot · ' : 'Flashcard · ') + entry.courseTitle) + '</div><div class="flash"><div class="inner">' +
@@ -1107,6 +1107,7 @@
     body.innerHTML = '<div class="done-wrap step"><div class="burst">' + sparks + '<div class="core">' + IC.check + '</div></div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p>' +
       '<div class="done-stats"><div class="glass"><b>' + Math.round(acc * 100) + '%</b><span>accuracy</span></div><div class="glass"><b>' + Math.max(1, Math.round(cur.ms / 60000)) + 'm</b><span>focused</span></div><div class="glass"><b>' + st + '</b><span>day streak</span></div></div>' +
       '<div class="glass card" style="width:100%;max-width:420px;margin-top:12px;display:flex;align-items:center;gap:16px"><div class="ring" style="width:64px;height:64px;flex:none">' + E.ui.ring(sc.total / 100, 64, 7) + '<div class="val" style="font-size:18px">' + sc.total + '</div></div><div style="text-align:left"><div style="font-weight:700">Today\'s score · ' + L.tier(sc.total) + '</div><div class="muted small">' + (sc.total >= 100 ? 'Peak day. Outstanding.' : 'Keep going to raise it') + '</div></div></div></div>';
+    if (E.Decks && E.Decks.finished) E.Decks.finished(cur, body);
     $('#player .ptop .bar > i').style.width = '100%';
     $('#player .pcount').textContent = '';
     $('#player [data-lb]').style.visibility = 'hidden'; var fl0 = $('#player [data-flag]'); if (fl0) fl0.style.visibility = 'hidden';

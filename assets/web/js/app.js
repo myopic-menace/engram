@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.15.1';
+  E.version = '2.16.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -309,7 +309,7 @@
   var history = [];
   function isTab(n) { return TABS.some(function (t) { return t[0] === n; }); }
   function tabIndex(n) { for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === n) return i; return -1; }
-  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' ? 'library' : n === 'settings' ? 'today' : n; }
+  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' ? 'library' : n === 'settings' ? 'today' : n; }
   function motionOff() { return !!S.settings.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   E.go = function (name, arg, opts) {
     var v = $('#view');

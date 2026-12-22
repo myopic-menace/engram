@@ -16,6 +16,7 @@
   D.is = function (cid) { return !!(C()[cid] && C()[cid].deck); };
   D.list = function () { return Object.keys(C()).filter(D.is).sort(function (a, b) { return ((S().meta[b] || {}).last || 0) - ((S().meta[a] || {}).last || 0) || C()[a].title.localeCompare(C()[b].title); }); };
   function find(cid, id) { return (C()[cid].cards || []).filter(function (c) { return c.id === id; })[0]; }
+  function names(cid) { var seen = {}; return ready(cid).map(function (c) { return c.front; }).filter(function (f) { var k = (f || '').toLowerCase(); if (!k || seen[k]) return false; return (seen[k] = 1); }); }
   function ready(cid) { return (C()[cid].cards || []).filter(L.cardReady); }
   function write(cid) {
     var m = Object.assign({}, C()[cid]); delete m._base;
@@ -31,6 +32,7 @@
   /** With a test date, cards that would come back too late are moved up to the last days before it. */
   D.plan = function (only) {
     (only ? [only] : D.list()).forEach(function (cid) {
+      ready(cid).forEach(function (c) { var k = key(cid, c.id); if (!S().srs[k]) S().srs[k] = L.newItem(E.today()); });
       var t = C()[cid].test, its = {}; if (!t || t <= E.today()) return;
       ready(cid).forEach(function (c) { var it = S().srs[key(cid, c.id)]; if (it) its[key(cid, c.id)] = it; });
       var moved = L.testPlan(its, E.today(), t); Object.keys(moved).forEach(function (k) { S().srs[k].due = moved[k]; });
@@ -136,41 +138,44 @@
     if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Deck not found</h1></div>';
     var due = E.dueCount(cid), ok = ready(cid).length, cards = m.cards;
     var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>' + esc(m.title) + '</h1><button class="iconbtn" data-dmenu aria-label="Deck options">' + IC.more + '</button></div>';
-    if (!cards.length) return html + '<div class="glass card dways">' + ways() + '</div>';
+    if (!cards.length) return html + '<div class="glass card empty">' + IC.cards + '<div class="small">Paste your class notes, write cards one at a time, or start from pictures.</div><button class="btn primary" style="margin-top:16px" data-add>' + ic('plus', 18) + 'Add cards</button></div>';
     if (m.test && m.test >= E.today()) {
       var left = daysTo(m.test), sl = solid(cid);
       html += '<div class="glass card dtest"><div class="row"><div class="grow"><b>' + (left ? n(left, 'day') : 'Today') + '</b><span>' + (left ? 'until the test' : 'is the test') + '</span></div><div><b>' + sl + '</b><span>of ' + ok + ' solid</span></div></div><div class="bar"><i style="width:' + (ok ? Math.round(sl / ok * 100) : 0) + '%"></i></div></div>';
     }
-    html += '<div class="kicker">' + (due ? 'Study · ' + due + ' due' : ok ? 'Practice · nothing due' : 'Name your cards first') + '</div><div class="glass card dways">' +
-      MODES.map(function (w) { return '<button class="mopt" data-study="' + w[0] + '"' + (ok ? '' : ' disabled') + '>' + IC[w[1]] + '<span class="grow">' + w[2] + '<small>' + w[3] + '</small></span></button>'; }).join('') + '</div>';
+    var md = mode();
+    html += '<div class="glass card dstudy"><button class="btn primary block" data-study' + (ok ? '' : ' disabled') + '>' + ic('play', 18) + (due ? 'Study ' + n(due, 'card') : ok ? 'Practice ' + (ok === 1 ? '1 card' : 'all ' + ok) : 'Name your cards first') + '</button>' +
+      '<div class="dmodes" role="group" aria-label="Study with">' + MODES.map(function (w) { return '<button data-mode="' + w[0] + '" aria-pressed="' + (md === w[0]) + '" class="' + (md === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div></div>';
     return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div><div class="glass card rowlist">' + cards.map(function (c) {
       return '<button class="course tap dcard" data-card="' + esc(c.id) + '">' + pic(cid, c, 'dthumb') + '<div class="grow"><div>' + (esc(c.front) || '<span class="muted">No name yet</span>') + '</div>' + (c.back ? '<div class="meta dclip">' + esc(c.back) + '</div>' : c.front ? '<div class="meta">No description yet</div>' : '') + '</div></button>';
     }).join('') + '</div>';
   };
-  var MODES = [['cards', 'cards', 'Cards', 'Flip, then say if you knew it'], ['type', 'edit', 'Type it', 'Read the description, type the word'], ['quiz', 'checkCircle', 'Quiz', 'Pick or type the word']];
-  function ways() {
-    return [['one', 'edit', 'Write a card'], ['pics', 'grid', 'Start from pictures'], ['list', 'cards', 'Paste a list']].map(function (w) {
-      return '<button class="mopt" data-way="' + w[0] + '">' + IC[w[1]] + '<span class="grow">' + w[2] + '</span></button>';
-    }).join('');
-  }
-  function way(cid, w) { if (w === 'one') E.go('card', cid + '|'); else if (w === 'pics') addPictures(cid); else pasteList(cid); }
+  var MODES = [['cards', 'Cards'], ['type', 'Type'], ['quiz', 'Quiz'], ['game', 'Game']];
+  /** The way used last is the one the Study button starts. */
+  function mode() { var m = S().deckMode; return MODES.some(function (w) { return w[0] === m; }) ? m : 'cards'; }
   BIND.deck = function (v, cid) {
     h.bindCommon(v); if (!C()[cid]) return;
     if (S().meta[cid]) S().meta[cid].last = Date.now();
     D.plan(cid); E.save();
     v.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-way],[data-study],[data-add],[data-card],[data-dmenu]'); if (!t) return;
+      var t = e.target.closest('[data-mode],[data-study],[data-add],[data-card],[data-dmenu]'); if (!t) return;
       E.haptic('tap'); var d = t.dataset;
-      if (d.way) way(cid, d.way);
+      if (d.mode) { S().deckMode = d.mode; E.save(); v.querySelectorAll('[data-mode]').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
       else if (d.card) E.go('card', cid + '|' + d.card);
-      else if (d.study) study(cid, d.study);
+      else if (d.study != null) study(cid, mode());
       else if (d.dmenu != null) menu(cid);
-      else ui.sheet('<h3>Add cards</h3>' + ways(), function (el) {
-        el.addEventListener('click', function (ev) { var b = ev.target.closest('[data-way]'); if (b) { ui.closeSheet(); way(cid, b.dataset.way); } }); // no delay: opening the picture picker needs the tap itself
-      });
+      else E.go('cardlist', cid);
     });
   };
   function study(cid, mode) {
+    if (mode === 'game') {
+      if (names(cid).length < 3) { ui.toast('Games need at least 3 named cards'); return; }
+      ui.menu('Game', [
+        { label: 'Fossil dig', icon: 'search', go: function () { study(cid, 'dig'); } },
+        { label: 'Falling rocks', icon: 'down', go: function () { study(cid, 'rocks'); } }
+      ]);
+      return;
+    }
     if (E.dueCount(cid)) E.Player.startReview(cid, mode);
     else E.Player.startPractice(ready(cid).map(function (c) { return key(cid, c.id); }), cid, mode);
   }
@@ -208,25 +213,36 @@
   }
 
   /* ---------- Paste a list ---------- */
-  function pasteList(cid) {
-    ui.sheet('<h3>Paste a list</h3><p class="muted small">One card per line: name - description</p><textarea class="field ta" rows="8" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts"></textarea><p class="muted small dcount" aria-live="polite"></p><div class="btnrow"><button class="btn" data-a="0">Cancel</button><button class="btn primary" data-a="1" disabled>Add</button></div>', function (el) {
-      var ta = el.querySelector('textarea'), note = el.querySelector('.dcount'), go = el.querySelector('[data-a="1"]'), got = L.parseCards('');
-      ta.addEventListener('input', function () {
-        got = L.parseCards(ta.value); go.disabled = !got.cards.length; go.textContent = got.cards.length ? 'Add ' + n(got.cards.length, 'card') : 'Add';
-        note.textContent = got.skipped.length ? 'Needs a dash after the name: ' + got.skipped.slice(0, 2).map(function (s) { return '“' + s.slice(0, 40) + '”'; }).join(', ') + (got.skipped.length > 2 ? ' and ' + (got.skipped.length - 2) + ' more' : '') : '';
-      });
-      setTimeout(function () { ta.focus(); }, 350);
-      el.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-a]'); if (!b) return;
-        if (b.dataset.a === '1') {
-          got.cards.forEach(function (c) { C()[cid].cards.push({ id: rid(), front: c.front, back: c.back }); });
-          if (!write(cid)) return;
-          schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
-        }
-        ui.closeSheet(); E.refresh();
-      });
+  var listText = ''; // kept while switching to one card and back
+  function addTabs(cid, one) {
+    return '<div class="dmodes dadd">' + [['cardlist', 'List', !one], ['card', 'One card', one]].map(function (t) { return '<button data-tabto="' + t[0] + '" aria-pressed="' + t[2] + '" class="' + (t[2] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  }
+  function bindTabs(v, cid) {
+    v.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tabto]'); if (t && !t.classList.contains('on')) { E.haptic('tick'); E.go(t.dataset.tabto, t.dataset.tabto === 'card' ? cid + '|' : cid, { replace: true }); }
+      if (e.target.closest('[data-pics]')) addPictures(cid);
     });
   }
+  VIEWS.cardlist = function (cid) {
+    var head = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Add cards</h1></div>';
+    if (!C()[cid]) return head;
+    return head + addTabs(cid, false) + '<div class="dform"><p class="muted small" style="margin:0">One card per line: name - description</p><textarea class="field ta dlist" rows="9" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts">' + esc(listText) + '</textarea><p class="muted small dcount" aria-live="polite"></p><button class="btn primary block" data-make disabled>Add</button><button class="btn ghost block" data-pics>Start from pictures</button></div>';
+  };
+  BIND.cardlist = function (v, cid) {
+    h.bindCommon(v); if (!C()[cid]) return; bindTabs(v, cid);
+    var ta = v.querySelector('textarea'), note = v.querySelector('.dcount'), go = v.querySelector('[data-make]'), got;
+    function look() {
+      listText = ta.value; got = L.parseCards(ta.value); go.disabled = !got.cards.length; go.textContent = got.cards.length ? 'Add ' + n(got.cards.length, 'card') : 'Add';
+      note.textContent = got.skipped.length ? 'Needs a dash after the name: ' + got.skipped.slice(0, 2).map(function (s) { return '“' + s.slice(0, 40) + '”'; }).join(', ') + (got.skipped.length > 2 ? ' and ' + (got.skipped.length - 2) + ' more' : '') : '';
+    }
+    ta.addEventListener('input', look); look();
+    go.onclick = function () {
+      got.cards.forEach(function (c) { C()[cid].cards.push({ id: rid(), front: c.front, back: c.back, at: Date.now() }); });
+      if (!write(cid)) return;
+      listText = got.skipped.join('\n'); schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
+      if (listText) E.refresh(); else E.back(); // lines that weren't cards stay, ready to be fixed
+    };
+  };
 
   /* ---------- Write or change one card ---------- */
   function form(cid, c) {
@@ -260,11 +276,11 @@
   var draft = null, redraw = false; // the new card on screen, kept while its picture is added
   VIEWS.card = function (arg) {
     var cid = arg.split('|')[0], id = arg.slice(cid.length + 1), m = C()[cid], c = m && (id ? find(cid, id) : (draft = draft && draft.cid === cid ? draft : { cid: cid, c: { id: rid(), front: '', back: '' } }).c);
-    var head = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>' + (id ? 'Card' : 'New card') + '</h1>';
+    var head = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>' + (id ? 'Card' : 'Add cards') + '</h1>';
     if (!c) return head + '</div><div class="muted">This card is gone.</div>';
     var left = id ? waiting(cid, id).length : 0;
-    return head + (id ? '<button class="iconbtn" data-del aria-label="Delete card">' + IC.trash + '</button>' : '') + '</div><div class="dform">' + form(cid, c) +
-      '<button class="btn primary block" data-next>' + (left ? 'Next · ' + left + ' left to name' : id ? 'Done' : 'Add and keep going') + '</button></div>';
+    return head + (id ? '<button class="iconbtn" data-del aria-label="Delete card">' + IC.trash + '</button>' : '') + '</div>' + (id ? '' : addTabs(cid, true)) + '<div class="dform">' + form(cid, c) +
+      '<button class="btn primary block" data-next>' + (left ? 'Next · ' + left + ' left to name' : id ? 'Done' : 'Add and keep going') + '</button>' + (id ? '' : '<button class="btn ghost block" data-pics>Start from pictures</button>') + '</div>';
   };
   BIND.card = function (v, arg) {
     h.bindCommon(v);
@@ -290,6 +306,7 @@
       ed.gone = true; cards.splice(at, 1); delete S().srs[k]; delete S().miss[k]; write(cid); E.save(); E.haptic('tick'); E.back();
       ui.actionToast('Card deleted', 'Undo', function () { if (!C()[cid]) return; cards.splice(at, 0, c); if (it) S().srs[k] = it; write(cid); schedule(cid); E.refresh(); });
     };
+    if (!id) bindTabs(v, cid);
     if (!id && !c.front && !c.img) v.querySelector('[data-f="front"]').focus({ preventScroll: true });
   };
 
@@ -310,13 +327,16 @@
   function ask(cid, c, wrap, entry, p) {
     var it = S().srs[key(cid, c.id)], names = {}, others = [];
     ready(cid).forEach(function (x) { var k = (x.front || '').toLowerCase(); if (x.front && k !== c.front.toLowerCase() && !names[k]) { names[k] = 1; others.push(x.front); } });
-    var known = it && (it.reps || 0) >= 2 && it.s >= 4, pick = p.mode === 'quiz' && others.length && !known; // words already known well get typed
+    var game = p.mode === 'dig' || p.mode === 'rocks', known = it && (it.reps || 0) >= 1 && it.s >= 1.2, pick = others.length && (game || p.mode === 'quiz' && !known); // the quiz lets you pick a new word, and has you type one you got before
     var opts = pick ? L.shuffle(L.shuffle(others).slice(0, 3).concat(c.front)) : [], done = false;
-    wrap.innerHTML = '<div class="glass card dask">' + (c.back ? '<div>' + esc(L.hideName(c.back, c.front)) + '</div>' : pic(cid, c, 'dimg')) + '</div>' +
-      (pick ? '<div class="opts">' + opts.map(function (o, i) { return '<button class="opt" data-o="' + i + '"><span class="key">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' : '<input class="field dtype" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">') + '<div class="dfb" aria-live="polite"></div>';
+    var text = c.back ? L.hideName(c.back, c.front) : '', scene = game && pick ? E.Games.scene(p.mode, p.session, text) : '';
+    wrap.innerHTML = (scene || '') + (scene && p.mode === 'rocks' && text ? '' : '<div class="glass card dask">' + (c.back ? '<div>' + esc(L.hideName(c.back, c.front)) + '</div>' : pic(cid, c, 'dimg')) + '</div>') +
+      (pick ? '<div class="opts' + (scene ? ' dpair' : '') + '">' + opts.map(function (o, i) { return '<button class="opt" data-o="' + i + '"><span class="key">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' : '<input class="field dtype" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">') + '<div class="dfb" aria-live="polite"></div>';
     function settle(verdict, said) {
       if (done) return; done = true;
       var ok = verdict !== 'no';
+      if (scene) E.Games.answered(p.mode, p.session, entry.key, ok, wrap);
+      if (scene && ok) { E.haptic('success'); wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { if (wrap.isConnected) { p.record(entry, true, 2); p.advance(); } }, 700); return; }
       wrap.querySelector('.dfb').innerHTML = '<div class="glass card dres ' + (ok ? 'ok' : 'no') + '">' + (c.back ? pic(cid, c, 'dthumb') : '') + '<div class="grow"><b>' + (verdict === 'right' ? 'Right' : verdict === 'close' ? 'Right, spelled ' + esc(c.front) : esc(c.front)) + '</b>' + (!ok && said ? '<small>You ' + (pick ? 'picked ' : 'typed ') + esc(said) + '</small>' : '') + '</div>' + (!ok && !pick && said ? '<button class="btn small" data-knew>I was right</button>' : '') + '</div>';
       var grade = ok ? (pick || verdict === 'close' ? 2 : 3) : 1; // picking from a list is easier than recalling, so it counts for a little less
       var kn = wrap.querySelector('[data-knew]'); if (kn) kn.onclick = function () { grade = 3; next(); };
@@ -326,6 +346,7 @@
     }
     if (pick) {
       p.footer('', false, null, true);
+      if (scene) E.Games.run(p.mode, p.session, wrap, function () { wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; if (opts[+x.dataset.o] === c.front) x.classList.add('right'); }); settle('no', ''); });
       wrap.querySelector('.opts').addEventListener('click', function (e) {
         var b = e.target.closest('[data-o]'); if (!b || done) return;
         var said = opts[+b.dataset.o], ok = said === c.front;
@@ -344,7 +365,7 @@
   }
   D.renderCard = function (entry, wrap, p) {
     var c = find(entry.cid, entry.card.id) || entry.card, cid = entry.cid, at = 0;
-    if ((p.mode === 'type' || p.mode === 'quiz') && c.front) { ask(cid, c, wrap, entry, p); return { graded: false, custom: true }; }
+    if (p.mode && p.mode !== 'cards' && c.front) { ask(cid, c, wrap, entry, p); return { graded: false, custom: true }; }
     wrap.innerHTML = '<div class="flash deckflash"><div class="inner"><div class="face front glass">' + side(cid, c, D.firstSide(c, C()[cid].ask), true) + '</div><div class="face back glass">' + side(cid, c, { img: 1, name: 1, text: 1 }) + '</div></div></div>' +
       '<div class="grades g2" style="display:none"><button class="btn g1" data-g="1">Not yet</button><button class="btn g5" data-g="3">Got it</button></div>';
     var flash = wrap.querySelector('.flash'), grades = wrap.querySelector('.grades');
@@ -352,6 +373,15 @@
       if (flash.classList.contains('flipped')) return;
       flash.classList.add('flipped'); E.haptic('tick'); grades.style.display = ''; p.footer('', false, null, true); p.touch(); at = Date.now();
     }
+    // once flipped, the card can also be swiped: left is Not yet, right is Got it
+    var x0 = null, dx = 0;
+    flash.addEventListener('pointerdown', function (e) { if (flash.classList.contains('flipped')) { x0 = e.clientX; dx = 0; } });
+    flash.addEventListener('pointermove', function (e) {
+      if (x0 === null) return; dx = e.clientX - x0;
+      if (Math.abs(dx) > 8) { if (!flash.hasPointerCapture(e.pointerId)) flash.setPointerCapture(e.pointerId); flash.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 26 + 'deg)'; }
+    });
+    function let_go(e) { if (x0 === null) return; x0 = null; var far = e.type === 'pointerup' && Math.abs(dx) > 90; if (far) grades.querySelector(dx > 0 ? '[data-g="3"]' : '[data-g="1"]').click(); if (!far || flash.isConnected) flash.style.transform = ''; }
+    flash.addEventListener('pointerup', let_go); flash.addEventListener('pointercancel', let_go);
     flash.onclick = flip; p.footer('Show answer', true, flip);
     grades.addEventListener('click', function (e) {
       var b = e.target.closest('[data-g]'); if (!b || Date.now() - at < 300) return;
@@ -360,6 +390,7 @@
     });
     return { graded: false, custom: true };
   };
+  D.finished = function (session, body) { if (session.mode === 'dig') E.Games.found(session, body); };
   D.playerMenu = function (en) {
     ui.menu('This card', [
       { label: 'Edit card', icon: 'edit', go: function () { editSheet(en.cid, en.card.id); } },
