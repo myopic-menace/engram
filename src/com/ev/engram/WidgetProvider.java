@@ -6,7 +6,15 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.os.Bundle;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -83,27 +91,72 @@ public class WidgetProvider extends AppWidgetProvider {
                 course = o.optString("course", "");
             }
         } catch (Exception ignored) { }
-        v.setTextViewText(R.id.w_streak, String.valueOf(streak));
-        v.setTextViewText(R.id.w_streak_label, streak == 1 ? "day streak" : "day streak");
         v.setImageViewResource(R.id.w_flame, activeToday ? R.drawable.w_flame : R.drawable.w_flame_cold);
-        v.setTextViewText(R.id.w_score, score + " · " + tier);
         String line;
         if (due > 0) line = due + (due == 1 ? " review due" : " reviews due");
         else if (!next.isEmpty()) line = "Next: " + next;
         else line = activeToday ? "All done today" : "Tap to learn";
-        v.setTextViewText(R.id.w_line, line);
         // 20dp of room on every side leaves less for the words, so a small widget drops lines from the bottom up
         // (the whole widget needs 164dp of height), then the title, then shrinks the number; a narrow one drops "day streak".
         boolean tall = hdp == 0 || hdp >= 164, mid = hdp == 0 || hdp >= 144, title = hdp == 0 || hdp >= 117;
         v.setViewVisibility(R.id.w_line, tall ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_score, mid ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.w_title, title ? View.VISIBLE : View.GONE);
-        v.setTextViewTextSize(R.id.w_streak, TypedValue.COMPLEX_UNIT_SP, hdp == 0 || hdp >= 94 ? 37 : 26);
         int need = 32 + 21 * String.valueOf(streak).length() + 61;
-        v.setViewVisibility(R.id.w_streak_label, wdp == 0 || wdp - 40 >= need ? View.VISIBLE : View.GONE);
+        boolean label = wdp == 0 || wdp - 40 >= need;
+        // The words are drawn here, in Jost, and handed over as pictures: a launcher builds a widget's views with a
+        // restricted context, which refuses the app's own fonts, so a TextView would fall back to the phone's letters.
+        // Each picture carries its words as its description, for TalkBack.
+        int room = (wdp == 0 ? 240 : wdp) - 40;
+        String n = String.valueOf(streak);
+        words(c, v, R.id.w_title, "Engram", words(c, "ENGRAM", R.font.jost_medium, 12.5f, 0xFFD6F6F2, .16f, room, 1));
+        words(c, v, R.id.w_streak, n + " day streak", streakRow(c, n, label ? "day streak" : null, hdp == 0 || hdp >= 94 ? 37 : 26));
+        words(c, v, R.id.w_score, score + ", " + tier, words(c, score + " · " + tier, R.font.jost_medium, 14, 0xFFF4F6FA, 0, room, 1));
+        words(c, v, R.id.w_line, line, words(c, line, R.font.jost_regular, 13, 0xFFAEB6CC, 0, room, 2));
         Intent i = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pi = PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         v.setOnClickPendingIntent(android.R.id.background, pi);
         return v;
+    }
+
+    static void words(Context c, RemoteViews v, int id, String says, Bitmap b) {
+        v.setImageViewBitmap(id, b);
+        v.setContentDescription(id, says);
+    }
+
+    static TextPaint paint(Context c, int font, float sp, int color, float tracking) {
+        TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
+        try { p.setTypeface(c.getResources().getFont(font)); } catch (Exception ignored) { }
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, c.getResources().getDisplayMetrics()));
+        p.setColor(color);
+        p.setLetterSpacing(tracking);
+        p.setFontFeatureSettings("tnum");
+        return p;
+    }
+
+    /** One piece of text as a picture, at the screen's own density: at most maxWdp wide and maxLines tall, cut with "…". */
+    static Bitmap words(Context c, String t, int font, float sp, int color, float tracking, int maxWdp, int maxLines) {
+        DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        TextPaint p = paint(c, font, sp, color, tracking);
+        int max = Math.max(1, Math.round(maxWdp * dm.density));
+        int w = Math.max(1, Math.min(max, (int) Math.ceil(Layout.getDesiredWidth(t, p)) + 1));
+        StaticLayout l = StaticLayout.Builder.obtain(t, 0, t.length(), p, w).setIncludePad(false).setMaxLines(maxLines)
+            .setEllipsize(TextUtils.TruncateAt.END).build();
+        Bitmap b = Bitmap.createBitmap(dm, w, Math.max(1, l.getHeight()), Bitmap.Config.ARGB_8888);
+        l.draw(new Canvas(b));
+        return b;
+    }
+
+    /** The streak number, light, with "day streak" beside it on the same baseline (label null: the number alone). */
+    static Bitmap streakRow(Context c, String n, String label, float sp) {
+        DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        TextPaint big = paint(c, R.font.jost_light, sp, 0xFFF4F6FA, 0), small = paint(c, R.font.jost_regular, 13, 0xFFAEB6CC, 0);
+        Paint.FontMetrics fm = big.getFontMetrics();
+        float nw = big.measureText(n), gap = 6 * dm.density, lw = label == null ? 0 : gap + small.measureText(label);
+        Bitmap b = Bitmap.createBitmap(dm, Math.max(1, (int) Math.ceil(nw + lw) + 1), Math.max(1, (int) Math.ceil(fm.descent - fm.ascent)), Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(b);
+        cv.drawText(n, 0, -fm.ascent, big);
+        if (label != null) cv.drawText(label, nw + gap, -fm.ascent, small);
+        return b;
     }
 }
