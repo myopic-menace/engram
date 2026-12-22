@@ -225,6 +225,7 @@
     var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
     // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
     html += '<div class="kicker">Look</div><div class="glass card">' +
+      '<div class="set"><div class="t"><div>Open to</div></div>' + seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; }) + '</div>' +
       '<div class="set"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
     html += '<div class="kicker">Goals & score</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +

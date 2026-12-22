@@ -130,6 +130,23 @@ class H(http.server.SimpleHTTPRequestHandler):
         try:
             if u.path == '/api/import':
                 return self.send_json(add_zip(data))
+            if u.path == '/api/deck':  # flashcard decks made in the app live in the preview's own folder
+                m = json.loads(data)
+                if not ID_RE.match(m.get('id', '')):
+                    raise ValueError('Bad deck id')
+                root = COURSES.setdefault(m['id'], tempfile.mkdtemp(dir=WORK))
+                with open(os.path.join(root, 'course.json'), 'w', encoding='utf-8') as f:
+                    json.dump(m, f)
+                return self.send_json({'ok': True})
+            if u.path == '/api/picture':
+                name = q['name'][0]
+                if not re.match(r'^[A-Za-z0-9][A-Za-z0-9._-]*$', name):
+                    raise ValueError('Bad picture name')
+                img = os.path.join(COURSES[q['id'][0]], 'img')
+                os.makedirs(img, exist_ok=True)
+                with open(os.path.join(img, name), 'wb') as f:
+                    f.write(data)
+                return self.send_json({'ok': True})
             if u.path == '/api/delete':
                 COURSES.pop(q.get('id', [''])[0], None)
                 return self.send_json({'ok': True})

@@ -34,8 +34,8 @@
     return '<div class="lcover' + (big ? ' big' : '') + '" style="--ca:' + a + '"><span class="lglyph">' + h.courseIcon(x.m) + '</span></div>';
   }
   function folderName(fid) { var f = st().folders.filter(function (x) { return x.id === fid; })[0]; return f ? f.name : ''; }
-  function liveIds() { return Object.keys(C()).filter(E.isLive); }
-  function archivedIds() { return Object.keys(C()).filter(function (id) { return !E.isLive(id); }); }
+  function liveIds() { return Object.keys(C()).filter(function (id) { return E.isLive(id) && !C()[id].deck; }); }
+  function archivedIds() { return Object.keys(C()).filter(function (id) { return !E.isLive(id) && !C()[id].deck; }); }
   function filtered() {
     var f = set().libFolder || 'all';
     if (f === '_arch') return archivedIds();

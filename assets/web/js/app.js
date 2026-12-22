@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.15.1';
+  E.version = '2.16.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -52,6 +52,12 @@
     importBackup: function () {
       return pickFile('.json').then(function (f) { return f ? f.text().then(function (t) { return { ok: true, state: t }; }) : { ok: false, cancelled: true }; });
     },
+    saveDeck: function (a) { var x = new XMLHttpRequest(); x.open('POST', '/api/deck', false); x.send(a.deck); return JSON.parse(x.responseText); },
+    savePicture: function (a) {
+      var b = atob(a.data), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      var x = new XMLHttpRequest(); x.open('POST', '/api/picture?id=' + encodeURIComponent(a.id) + '&name=' + encodeURIComponent(a.name), false); x.send(new Blob([u])); return JSON.parse(x.responseText);
+    },
+    exportDeck: function () { return { ok: false, error: 'only on the phone' }; },
     haptic: function () { return null; }, updateWidget: function () { return null; },
     diag: function () { return { crash: null, errors: '', version: E.version + ' (preview)' }; }, clearDiag: function () { return null; },
     logError: function (a) { console.warn('[engram]', a.msg); return null; },
@@ -67,7 +73,7 @@
 
   /* ================= State ================= */
   var S; // persisted state
-  var DEFAULTS = { accent: '#A8E4F2', dayStart: 0, dailyLessons: 2, focusMinutes: 15, reviewBatch: 20, haptics: true, reduceMotion: false, retention: 0.9, newPerDay: 20, checkpointEvery: 0, textScale: 1, remind: false, remindAt: '19:00', sounds: true, soundLevel: 0.5 };
+  var DEFAULTS = { accent: '#A8E4F2', dayStart: 0, dailyLessons: 2, focusMinutes: 15, reviewBatch: 20, haptics: true, reduceMotion: false, retention: 0.9, newPerDay: 20, checkpointEvery: 0, textScale: 1, openTo: 0, remind: false, remindAt: '19:00', sounds: true, soundLevel: 0.5 };
   function freshState() {
     return { v: 2, settings: Object.assign({}, DEFAULTS), folders: [], meta: {}, progress: {}, srs: {}, days: {}, pages: {}, intro: {}, miss: {}, pauses: {}, revlog: [], cstats: {}, flags: [], msEarned: {}, msLog: [], resume: null, lastCourse: null, created: Date.now() };
   }
@@ -303,7 +309,7 @@
   var history = [];
   function isTab(n) { return TABS.some(function (t) { return t[0] === n; }); }
   function tabIndex(n) { for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === n) return i; return -1; }
-  function tabOf(n) { return n === 'course' || n === 'notebook' ? 'library' : n === 'settings' ? 'today' : n; }
+  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' ? 'library' : n === 'settings' ? 'today' : n; }
   function motionOff() { return !!S.settings.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   E.go = function (name, arg, opts) {
     var v = $('#view');
@@ -455,7 +461,7 @@
 
   VIEWS.library = function () {
     var html = '<div class="hdr"><h1>Library</h1><button class="iconbtn" data-act="newfolder" aria-label="New folder">' + IC.folderPlus + '</button><button class="iconbtn" data-act="import" aria-label="Import course" style="background:var(--acc);color:var(--ink);border:0">' + IC.plus + '</button></div>';
-    var all = Object.keys(COURSES), ids = all.filter(isLive), archived = all.filter(function (id) { return !isLive(id); });
+    var all = Object.keys(COURSES).filter(function (id) { return !COURSES[id].deck; }), ids = all.filter(isLive), archived = all.filter(function (id) { return !isLive(id); });
     if (!all.length) return html + '<div class="glass card empty">' + IC.library + '<div style="font-weight:650;color:var(--text);margin-bottom:6px">Your library is empty</div><div class="small">Tap + to import a course .zip. Each zip is one full course.</div></div>';
     var byFolder = {};
     ids.forEach(function (id) { var f = S.meta[id].folder; if (!S.folders.some(function (x) { return x.id === f; })) f = '_'; (byFolder[f] = byFolder[f] || []).push(id); });
@@ -683,7 +689,7 @@
       cells.push('<i title="' + key + ': ' + s2 + '" style="' + (s2 ? 'background:rgba(180,192,255,' + (0.15 + s2 / 100 * 0.75).toFixed(2) + ')' : '') + (key === today ? ';outline:2px solid var(--text);outline-offset:1px' : '') + '"></i>');
     }
     html += '<div class="kicker">Last 5 weeks</div><div class="glass card"><div class="heat">' + cells.join('') + '</div></div>';
-    html += '<div class="kicker">Courses</div><div class="statgrid"><div class="glass"><b>' + Object.keys(COURSES).length + '</b><span>installed</span></div><div class="glass"><b>' + completed + '</b><span>completed</span></div><div class="glass"><b>' + S.folders.length + '</b><span>folders</span></div></div>';
+    html += '<div class="kicker">Courses</div><div class="statgrid"><div class="glass"><b>' + Object.keys(COURSES).filter(function (c) { return !COURSES[c].deck; }).length + '</b><span>installed</span></div><div class="glass"><b>' + completed + '</b><span>completed</span></div><div class="glass"><b>' + S.folders.length + '</b><span>folders</span></div></div>';
     return html;
   };
   function fmtTime(ms) { var m = Math.round(ms / 60000); return m < 60 ? m + 'm' : (m / 60).toFixed(m < 600 ? 1 : 0) + 'h'; }
@@ -753,6 +759,7 @@
     haptic('success');
     var m = COURSES[r.id];
     if (!m) { E.refresh(); return; }
+    if (m.deck) { E.Decks.imported(r); return; }
     ui.toast((r.replaced ? 'Updated ' : 'Imported ') + m.title + (r.replaced && r.prevVersion ? ' (' + r.prevVersion + ' → ' + (m.version || '?') + ')' : ''));
     if (isNew) {
       var sug = m.suggestedFolder, match = sug && S.folders.filter(function (f) { return f.name.toLowerCase() === sug.toLowerCase(); })[0];
@@ -811,7 +818,7 @@
     if (!Bridge.native) return;
     var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), lastActive = null;
     Object.keys(S.days).forEach(function (k) { if (L.active(S.days[k]) && (!lastActive || k > lastActive)) lastActive = k; });
-    var cid = S.lastCourse && isLive(S.lastCourse) ? S.lastCourse : Object.keys(COURSES).filter(isLive)[0], nx = cid ? nextLesson(cid) : null;
+    var cid = S.lastCourse && isLive(S.lastCourse) ? S.lastCourse : Object.keys(COURSES).filter(function (c) { return isLive(c) && !COURSES[c].deck; })[0], nx = cid ? nextLesson(cid) : null;
     Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueCount(), next: nx ? nx.lesson.title : '', course: cid && COURSES[cid] ? COURSES[cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
   }
 
@@ -858,11 +865,16 @@
     $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) { haptic('tick'); E.go(b.dataset.tab); } });
     window.addEventListener('resize', function () { var pl = $('#tabs .pill'); if (pl) { pl.style.width = ''; pl._x = null; updateTabs(); } });
     $('#scrim').addEventListener('click', function () { ui.closeSheet(); });
+    if (S.settings.openTo) { // where this person wants to land: 1 lessons, 2 flashcards
+      route = { name: 'library', arg: null };
+      var dk = S.settings.openTo === 2 && E.Decks.list()[0]; if (dk) { history = [route]; route = { name: 'deck', arg: dk }; }
+    }
+    if (E.Decks) E.Decks.plan();
     render(true);
     E.handleIntent();
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { save(true); return; } // never lose the last answer if the app is killed in the background
-      E.day(); if (!(E.Player && E.Player.isOpen())) E.refresh();
+      E.Decks.plan(); E.day(); if (!(E.Player && E.Player.isOpen())) E.refresh();
     });
   }
   window.__engramBoot = boot;

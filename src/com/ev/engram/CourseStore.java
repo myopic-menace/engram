@@ -24,6 +24,7 @@ public final class CourseStore {
         this.courses = new File(root, "courses");
         recover();
         courses.mkdirs();
+        sweepDecks();
     }
 
     /** Cleans up after an import or restore that was interrupted (app killed mid-way). */
@@ -133,7 +134,9 @@ public final class CourseStore {
                 if (!ID_RE.matcher(id).matches()) throw new UserError("course.json \"id\" must be lowercase letters, digits, dots or dashes.");
                 if (m.optString("title", "").trim().isEmpty()) throw new UserError("course.json needs a \"title\".");
                 JSONArray units = m.optJSONArray("units");
-                if (units == null || units.length() == 0) throw new UserError("course.json needs at least one unit.");
+                boolean deck = m.optBoolean("deck", false);
+                if (deck) tidyDeck(m);
+                else if (units == null || units.length() == 0) throw new UserError("course.json needs at least one unit.");
                 if (onlyUpdate) {
                     File cur = new File(new File(courses, id), "course.json");
                     String have = null;
@@ -166,6 +169,10 @@ public final class CourseStore {
                     }
                 }
                 File dest = new File(courses, id);
+                if (deck) {
+                    if (dest.exists()) keepOwnCards(dest, m, tmp);
+                    writeFile(new File(tmp, "course.json"), m.toString().getBytes(StandardCharsets.UTF_8));
+                }
                 String prevVersion = null;
                 boolean replaced = dest.exists();
                 if (replaced) {
@@ -196,6 +203,113 @@ public final class CourseStore {
             if (tmp != null) deleteTree(tmp);
         }
         return res;
+    }
+
+    /* ---------------- Flashcard decks ----------------
+       A deck is a course folder with "deck": true, cards and no lessons, so reviews, backups and restore treat it like any course. */
+    static final Pattern PIC_RE = Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\\.(webp|png|jpe?g|gif)$");
+    static final int MAX_PICTURE = 12 * 1024 * 1024;
+
+    private static JSONObject readManifest(File dir) throws IOException, JSONException {
+        return new JSONObject(new String(readAll(new FileInputStream(new File(dir, "course.json"))), StandardCharsets.UTF_8));
+    }
+
+    private static void writeFile(File f, byte[] data) throws IOException {
+        File tmp = new File(f.getParentFile(), "." + f.getName() + ".tmp");
+        try (FileOutputStream o = new FileOutputStream(tmp)) { o.write(data); o.getFD().sync(); }
+        if (!tmp.renameTo(f)) { tmp.delete(); throw new IOException("Could not save " + f.getName()); }
+    }
+
+    private boolean isDeck(File dir) {
+        try { return readManifest(dir).optBoolean("deck", false); } catch (Exception e) { return false; }
+    }
+
+    /** Creates a deck or saves its title and cards. Never touches a folder that holds a real course. */
+    public synchronized void saveDeck(String json) throws IOException, JSONException {
+        JSONObject m = new JSONObject(json);
+        String id = m.optString("id", "");
+        if (!ID_RE.matcher(id).matches() || !m.optBoolean("deck", false)) throw new UserError("That isn't a deck.");
+        File d = new File(courses, id);
+        if (d.exists() && !isDeck(d)) throw new UserError("A course already uses that name.");
+        d.mkdirs();
+        writeFile(new File(d, "course.json"), json.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public synchronized void savePicture(String id, String name, byte[] data) throws IOException {
+        if (!ID_RE.matcher(id).matches() || !PIC_RE.matcher(name).matches()) throw new UserError("That picture can't be saved.");
+        File d = new File(courses, id);
+        if (!isDeck(d)) throw new UserError("That deck is gone.");
+        if (data.length == 0 || data.length > MAX_PICTURE) throw new UserError("That picture is too large.");
+        File img = new File(d, "img");
+        img.mkdirs();
+        writeFile(new File(img, name), data);
+    }
+
+    /** One deck as a zip that another phone can import. */
+    public void exportDeck(String id, OutputStream os) throws IOException {
+        File d = new File(courses, id);
+        if (!ID_RE.matcher(id).matches() || !isDeck(d)) throw new UserError("That deck is gone.");
+        try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(os))) { addTree(z, d, ""); }
+    }
+
+    /** Pictures no card uses any more. Only done at start-up, so Undo can always bring a deleted card back whole. */
+    private void sweepDecks() {
+        File[] ds = courses.listFiles();
+        if (ds != null) for (File d : ds) {
+            File[] pics = new File(d, "img").listFiles();
+            if (pics == null || pics.length == 0) continue;
+            try {
+                JSONObject m = readManifest(d);
+                if (!m.optBoolean("deck", false)) continue;
+                Set<String> used = new HashSet<>();
+                used.add(m.optString("icon"));
+                JSONArray cs = m.optJSONArray("cards");
+                if (cs == null) continue;
+                for (int i = 0; i < cs.length(); i++) used.add(cs.getJSONObject(i).optString("img"));
+                for (File p : pics) if (!used.contains("img/" + p.getName())) p.delete();
+            } catch (Exception ignored) { }
+        }
+    }
+
+    /** Fills in what a hand-made deck file may leave out: units, and a steady id for every card. */
+    static void tidyDeck(JSONObject m) throws IOException, JSONException {
+        m.put("units", new JSONArray());
+        JSONArray cs = m.optJSONArray("cards");
+        if (cs == null) throw new UserError("This deck has no cards.");
+        Set<String> seen = new HashSet<>();
+        for (int i = 0; i < cs.length(); i++) {
+            JSONObject c = cs.optJSONObject(i);
+            if (c == null) throw new UserError("Card " + (i + 1) + " in this deck isn't readable.");
+            String id = c.optString("id", "").replace("|", "-").trim();
+            if (id.isEmpty()) id = (c.optString("front", "").trim().isEmpty() ? c.optString("img", "") : c.optString("front")).toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", "-").replaceAll("^-|-$", "");
+            if (id.isEmpty()) id = "card";
+            String base = id;
+            for (int n = 2; !seen.add(id); n++) id = base + "-" + n;
+            c.put("id", id);
+        }
+    }
+
+    /** Importing a newer copy of a deck adds to it: cards that only exist on this phone stay, with their pictures. */
+    private void keepOwnCards(File old, JSONObject m, File tmp) throws IOException {
+        try {
+            JSONObject o = readManifest(old);
+            JSONArray mine = o.optJSONArray("cards"), cs = m.getJSONArray("cards");
+            if (!o.optBoolean("deck", false) || mine == null) return;
+            Set<String> have = new HashSet<>();
+            for (int i = 0; i < cs.length(); i++) have.add(cs.getJSONObject(i).getString("id"));
+            for (int i = 0; i < mine.length(); i++) {
+                JSONObject c = mine.getJSONObject(i);
+                if (have.contains(c.optString("id"))) continue;
+                String img = c.optString("img", "");
+                if (img.startsWith("img/") && PIC_RE.matcher(img.substring(4)).matches()) {
+                    File from = new File(old, img);
+                    String name = img.substring(4);
+                    for (int n = 2; new File(tmp, "img/" + name).exists(); n++) name = n + "-" + img.substring(4);
+                    if (from.isFile()) { new File(tmp, "img").mkdirs(); writeFile(new File(tmp, "img/" + name), readAll(new FileInputStream(from))); c.put("img", "img/" + name); }
+                }
+                cs.put(c);
+            }
+        } catch (JSONException e) { throw new IOException("the deck already here can't be read"); }
     }
 
     /** The course id inside a zip, or null. */

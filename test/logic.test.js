@@ -199,4 +199,32 @@ t('a short formula keeps its punctuation; a long one can still wrap', () => {
   assert.ok(!/nb-m/.test(MD.inline('so $y = x + 1$.')) && !/nb-m/.test(MD.inline('`code`.')));
   delete global.katex;
 });
+t('decks: a card needs two of its three parts', () => {
+  assert.ok(L.cardReady({ front: 'a', back: 'b' }) && L.cardReady({ img: 'img/a.webp', front: 'a' }));
+  assert.ok(!L.cardReady({ img: 'img/a.webp', front: ' ' }) && !L.cardReady({ front: 'a' }));
+});
+t('decks: pasted notes become cards', () => {
+  const r = L.parseCards('Trilobite - Sea animal\n2. Mantle: hot rock\n\n• K-T boundary – thin clay layer\nPangaea\tOne continent\tx\n#separator:tab\njust words\nT. rex = big theropod\nwell-known - a - b');
+  assert.deepEqual(r.cards.map(c => c.front), ['Trilobite', 'Mantle', 'K-T boundary', 'Pangaea', 'T. rex', 'well-known']);
+  assert.equal(r.cards[5].back, 'a - b'); assert.equal(r.cards[3].back, 'One continent x'); assert.deepEqual(r.skipped, ['just words']);
+});
+t('decks: typed names forgive small slips, not other words', () => {
+  assert.equal(L.typedName('Sedimentary rock', 'the sedimentary  Rock'), 'right');
+  assert.equal(L.typedName('Mantle', 'mantel'), 'close'); assert.equal(L.typedName('Trilobite', 'trilobyte'), 'close');
+  assert.equal(L.typedName('Magma', 'lava'), 'no'); assert.equal(L.typedName('Core', 'cope'), 'no'); assert.equal(L.typedName('65 million', '66 million'), 'no');
+  assert.equal(L.typedName('Mantle', ''), 'no');
+});
+t('decks: the description never gives the word away', () => {
+  assert.equal(L.hideName('A fault is a crack; faults move.', 'Fault'), 'A ____ is a crack; faults move.');
+  assert.equal(L.hideName('T. rex was a T. rex', 'T. rex'), '____ was a ____');
+});
+t('decks: every card is seen again in the days before a test', () => {
+  const it = (s, due, last) => ({ s, d: 5, due, last });
+  const items = { strong: it(60, '2027-04-01', '2027-01-20'), weak: it(8, '2027-03-01', '2027-01-20'), soon: it(3, '2027-02-02', '2027-01-30'), done: it(9, '2027-03-01', '2027-02-08'), fresh: { due: '2027-02-01', new: 1 } };
+  const p = L.testPlan(items, '2027-02-01', '2027-02-10');
+  assert.deepEqual(Object.keys(p).sort(), ['strong', 'weak']);
+  assert.ok(p.strong < p.weak && p.strong >= '2027-02-05' && p.weak < '2027-02-10');
+  assert.deepEqual(L.testPlan(items, '2027-02-10', '2027-02-10'), {});
+  const eve = L.testPlan({ a: it(9, '2027-03-01', '2027-01-01') }, '2027-02-09', '2027-02-10'); assert.equal(eve.a, '2027-02-09');
+});
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));
