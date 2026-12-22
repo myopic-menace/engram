@@ -103,6 +103,7 @@
         }
       });
       // plots
+      var lines = [], labels = [], dots = [];
       (step.plots || []).forEach(function (p, pi) {
         if (p.hidden) return;
         var c = col(p.color, ['#BAF8F0', '#FFB0C8', '#E4C0F4', '#9FFFE6'][pi % 4]);
@@ -110,21 +111,25 @@
         ctx.setLineDash(p.dashed ? [8, 7] : []);
         ctx.shadowColor = rgba(c, .55); ctx.shadowBlur = p.dashed ? 0 : 10;
         ctx.beginPath();
-        var n = Math.max(200, W), pen = false, prevY = null;
+        var n = Math.max(200, W), pen = false, prevY = null, line = [];
         for (var i = 0; i <= n; i++) {
           var x = xr[0] + (xr[1] - xr[0]) * i / n, y = ev(p.expr, { x: x });
           if (p.domain) { var d0 = ev(p.domain[0]), d1 = ev(p.domain[1]); if (x < d0 || x > d1) { pen = false; continue; } }
           if (!isFinite(y) || (prevY != null && Math.abs(py(y) - py(prevY)) > H * 1.5)) { pen = false; prevY = isFinite(y) ? y : null; continue; }
           var Y = Math.max(-H, Math.min(2 * H, py(y)));
           if (pen) ctx.lineTo(px(x), Y); else ctx.moveTo(px(x), Y);
-          pen = true; prevY = y;
+          line.push([px(x), Y, pen]); pen = true; prevY = y;
         }
+        lines.push(line);
         ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-        if (p.label) { ctx.fillStyle = c; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-          var lx = p.labelAt != null ? p.labelAt : xr[0] + (xr[1] - xr[0]) * 0.78, ly = ev(p.expr, { x: lx }); if (isFinite(ly)) ctx.fillText(p.label, px(lx) + 6, Math.max(14, Math.min(H - 4, py(ly) - 6))); }
+        if (p.label) {
+          var spots = [], at = p.labelAt != null ? [p.labelAt] : [.78, .9, .66, .54, .42, .3, .18, .06].map(function (f) { return xr[0] + (xr[1] - xr[0]) * f; });
+          at.forEach(function (lx) { var ly = ev(p.expr, { x: lx }); if (isFinite(ly)) [[10, -14], [-10, -14, 1], [10, 16], [-10, 16, 1]].forEach(function (o) { spots.push([px(lx) + o[0], py(ly) + o[1], o[2]]); }); });
+          labels.push({ id: 'f' + pi, text: p.label, color: c, spots: spots });
+        }
       });
       // points
-      (step.points || []).forEach(function (pt) {
+      (step.points || []).forEach(function (pt, qi) {
         var x = ev(pt.x), y = ev(pt.y), c = col(pt.color, '#F4F6FA');
         if (!isFinite(x) || !isFinite(y)) return;
         if (pt.guides) { ctx.setLineDash([4, 5]); ctx.strokeStyle = rgba(c, .5); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px(x), py(y)); ctx.lineTo(px(x), py(0)); ctx.moveTo(px(x), py(y)); ctx.lineTo(px(0), py(y)); ctx.stroke(); ctx.setLineDash([]); }
@@ -132,7 +137,39 @@
         if (pt.hollow) { ctx.fillStyle = '#0A0E18'; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.stroke(); }
         else { ctx.fillStyle = pt.drag ? rgba(c, .25) : c; ctx.fill(); }
         if (pt.drag) { ctx.beginPath(); ctx.arc(px(x), py(y), 6.5, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = 'rgba(6,10,20,.9)'; ctx.lineWidth = 2; ctx.stroke(); }
-        if (pt.label) { ctx.fillStyle = c; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(pt.label, px(x) + 12, py(y) - 8); }
+        var X = px(x), Y = py(y); dots.push([X, Y, pt.drag ? 11 : 7]);
+        if (pt.label) labels.push({ id: 'p' + qi, text: pt.label, color: c, spots: [[16, -16], [-16, -16, 1], [16, 18], [-16, 18, 1], [20, 0], [-20, 0, 1], [18, -34], [-18, -34, 1], [18, 36], [-18, 36, 1]].map(function (o) { return [X + o[0], Y + o[1], o[2]]; }) });
+      });
+      drawLabels(labels, lines, dots, W, H);
+    }
+
+    /** Names go on last, each in the first spot clear of every line, point and other name. A name stays in its spot while that spot is clear, so it doesn't jump about during a drag. */
+    var spotOf = {};
+    function drawLabels(labels, lines, dots, W, H) {
+      ctx.font = '600 14px Jost, system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      var taken = [];
+      labels.forEach(function (l) {
+        var w = ctx.measureText(l.text).width, best = null, bestCost = Infinity;
+        function box(s) { var x = s[2] ? s[0] - w : s[0]; x = Math.max(6, Math.min(W - w - 6, x)); var y = Math.max(12, Math.min(H - 12, s[1])); return [x, y - 9, x + w, y + 9]; }
+        function cost(b) {
+          var n = 0;
+          lines.forEach(function (ln) {
+            for (var i = 1; i < ln.length; i++) {
+              var a = ln[i - 1], c = ln[i]; if (!c[2] || c[0] < b[0] - 3 || a[0] > b[2] + 3) continue;
+              if (Math.max(a[1], c[1]) >= b[1] - 2 && Math.min(a[1], c[1]) <= b[3] + 2) n++;
+            }
+          });
+          dots.forEach(function (d) { if (d[0] + d[2] > b[0] && d[0] - d[2] < b[2] && d[1] + d[2] > b[1] && d[1] - d[2] < b[3]) n += 40; });
+          taken.forEach(function (t) { if (t[2] > b[0] - 4 && t[0] < b[2] + 4 && t[3] > b[1] && t[1] < b[3]) n += 200; });
+          return n;
+        }
+        var order = l.spots.map(function (_, i) { return i; }), last = spotOf[l.id];
+        if (last != null && last < order.length) order.unshift(last);
+        for (var i = 0; i < order.length && bestCost > 0; i++) { var b = box(l.spots[order[i]]), n = cost(b); if (n < bestCost) { bestCost = n; best = b; spotOf[l.id] = order[i]; } }
+        if (!best) return;
+        taken.push(best); ctx.textAlign = 'left';
+        ctx.strokeStyle = 'rgba(14,20,36,.85)'; ctx.lineWidth = 4; ctx.strokeText(l.text, best[0], (best[1] + best[3]) / 2);
+        ctx.fillStyle = l.color; ctx.fillText(l.text, best[0], (best[1] + best[3]) / 2);
       });
     }
 

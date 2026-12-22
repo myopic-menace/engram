@@ -41,6 +41,8 @@
     s = s.replace(/(^|[\s(])_([^_\s][^_]*?)_(?=[\s).,!?:;]|$)/g, '$1<em>$2</em>');
     s = s.replace(/==([^=]+)==/g, '<mark>$1</mark>');
     s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    // a formula keeps the punctuation after it on its own line: "x⁵." never leaves the full stop behind (one-piece formulas only: long ones must still wrap)
+    s = s.replace(/\u0000(\d+)\u0000([.,;:!?)]+)/g, function (m, i, p) { return /^<span class="katex"/.test(slots[+i]) && slots[+i].split('class="katex-base"').length === 2 ? '<span class="nb-m">' + slots[+i] + p + '</span>' : m; });
     s = s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return slots[+i]; });
     return s;
   }
