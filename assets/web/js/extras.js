@@ -40,6 +40,7 @@
     REVIEWS.forEach(function (n) { if (reviews >= n) out.push({ id: 'reviews:' + n, icon: 'review', title: n.toLocaleString() + ' reviews', sub: 'Each one makes the memory last longer.' }); });
     Object.keys(C()).forEach(function (cid) {
       var m = C()[cid], c = credit(cid), pct = Math.round(c.pct * 100);
+      if (m.draft) return; // still being written: finishing what exists isn't finishing the course
       [25, 50, 75, 100].forEach(function (q) {
         if (pct < q) return;
         var t = q === 100 ? 'Finished ' + m.title : q === 50 ? 'Halfway through ' + m.title : q + '% of ' + m.title;

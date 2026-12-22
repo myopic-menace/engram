@@ -111,7 +111,23 @@ public class CourseStoreTest {
         File bk2 = new File(tmp, "backup2.zip"); try (OutputStream o = new FileOutputStream(bk2)) { s.exportBackup("{\"v\":4}", o); }
         CourseStore s5 = new CourseStore(Files.createTempDirectory("cs4").toFile()); s5.importBackup(bk2);
         check(s5.resolve("deck.a", "img/b.webp") != null && s5.resolve("deck.a", "course.json") != null, "backup carries decks and pictures");
-        s.delete("deck.a");
+        // 13. the bin: removing keeps the course and its progress for 30 days
+        check(s.toBin("deck.a", "{\"p\":1}") && s.resolve("deck.a", "course.json") == null && s.listBin().length() == 1, "removed deck waits in the bin");
+        JSONObject bi = s.listBin().getJSONObject(0);
+        check(bi.getString("id").equals("deck.a") && bi.getString("title").equals("Rocks") && bi.getInt("cards") == 1, "bin entry: " + bi);
+        CourseStore s6 = new CourseStore(root); check(s6.listBin().length() == 1, "bin survives a restart");
+        s.saveDeck(dk); boolean blocked = false; try { s.fromBin(bi.getString("key")); } catch (IOException e) { blocked = true; }
+        check(blocked && s.listBin().length() == 1, "bringing back never overwrites a newer copy"); s.delete("deck.a");
+        check(s.fromBin(bi.getString("key")).equals("{\"p\":1}") && s.resolve("deck.a", "img/b.webp") != null && s.resolve("deck.a", ".bin-info.json") == null && s.listBin().length() == 0, "brought back whole");
+        blocked = false; try { s.fromBin("1_../x"); } catch (IOException e) { blocked = true; } check(blocked, "bad bin key refused");
+        s.toBin("deck.a", null); s.sweepBin(System.currentTimeMillis() + 29L * 86400000); check(s.listBin().length() == 1, "kept on day 29");
+        s.sweepBin(System.currentTimeMillis() + 31L * 86400000); check(s.listBin().length() == 0, "gone after day 30");
+        s5.saveDeck(dk.replace("deck.a", "deck.mine")); s5.importBackup(bk2);
+        check(s5.resolve("deck.mine", "course.json") == null && s5.listBin().length() == 1 && s5.listBin().getJSONObject(0).getString("id").equals("deck.mine"), "restore bins what the backup lacks");
+        // 14. automatic backups: which ones go
+        java.util.List<String> bn = java.util.Arrays.asList("engram-auto-2026-10-02.zip", "engram-auto-2026-10-30.zip", "engram-auto-2026-11-20.zip", "engram-auto-2026-12-01.zip", "engram-auto-2026-12-02.zip", "engram-auto-2026-12-03.zip", "engram-auto-2026-12-04.zip", "engram-auto-2026-09-09.zip");
+        check(CourseStore.oldBackups(bn, java.util.Arrays.asList(1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L)).toString().equals("[3, 0, 7]"), "old backups: " + CourseStore.oldBackups(bn, java.util.Arrays.asList(1L, 1L, 1L, 1L, 1L, 1L, 1L, 1L)));
+        check(!CourseStore.oldBackups(bn, java.util.Arrays.asList(1L, 1L, 1L, 1L, 1L, 1L, 1L, 9L)).contains(7), "the biggest backup is never dropped");
         // 8. delete
         check(s.delete("ev.nested") && s.list().length() == 1, "delete");
         check(!s.delete("../x"), "delete rejects bad id");

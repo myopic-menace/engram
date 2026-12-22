@@ -190,12 +190,7 @@
         E.Bridge.async('exportDeck', { id: cid, name: (m.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'deck') + '.zip' }).then(function (r) { if (r && r.ok) ui.toast('Deck saved'); else if (r && !r.cancelled) ui.toast('Couldn\'t save: ' + (r.error || '')); });
       } } : null,
       { label: 'Delete deck', icon: 'trash', danger: true, go: function () {
-        ui.confirm('Delete ' + m.title + '?', 'Its ' + n(m.cards.length, 'card') + ' and pictures are gone for good.', 'Delete', true).then(function (ok) {
-          if (!ok) return;
-          E.Bridge.call('deleteCourse', { id: cid }); delete C()[cid]; delete S().meta[cid];
-          ['srs', 'miss', 'edits'].forEach(function (b) { Object.keys(S()[b] || {}).forEach(function (k) { if (k.split('|')[0] === cid) delete S()[b][k]; }); });
-          E.save(true); E.go('library'); ui.toast('Deck deleted');
-        });
+        ui.confirm('Delete ' + m.title + '?', 'Its ' + n(m.cards.length, 'card') + ' wait in Settings → Recently removed for 30 days.', 'Delete', true).then(function (ok) { if (ok) E.toBin(cid); });
       } }
     ]);
   }

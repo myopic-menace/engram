@@ -297,6 +297,25 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** A full backup in Download/Engram, where it outlives the app itself. Needs no permission: Android lets an app add its own downloads. */
+    private void autoBackup(String state, String name) throws Exception {
+        if (!name.matches("engram-auto-[0-9-]+\\.zip")) throw new java.io.IOException("Bad backup name");
+        android.content.ContentResolver cr = getContentResolver();
+        Uri base = android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+        android.content.ContentValues v = new android.content.ContentValues();
+        v.put("_display_name", name); v.put("mime_type", "application/zip"); v.put("relative_path", "Download/Engram"); v.put("is_pending", 1);
+        Uri u = cr.insert(base, v);
+        if (u == null) throw new java.io.IOException("Android refused the file");
+        try (OutputStream os = cr.openOutputStream(u, "w")) { store.exportBackup(state, os); }
+        catch (Exception e) { cr.delete(u, null, null); throw e; }
+        v.clear(); v.put("is_pending", 0); cr.update(u, v, null, null);
+        java.util.List<Long> ids = new java.util.ArrayList<>(), sizes = new java.util.ArrayList<>(); java.util.List<String> names = new java.util.ArrayList<>();
+        try (android.database.Cursor c = cr.query(base, new String[]{"_id", "_display_name", "_size"}, "_display_name LIKE 'engram-auto-%' AND owner_package_name = ?", new String[]{getPackageName()}, null)) {
+            while (c != null && c.moveToNext()) { ids.add(c.getLong(0)); names.add(c.getString(1)); sizes.add(c.getLong(2)); }
+        }
+        for (int i : CourseStore.oldBackups(names, sizes)) cr.delete(android.content.ContentUris.withAppendedId(base, ids.get(i)), null, null);
+    }
+
     private static String err(Exception e) {
         JSONObject o = new JSONObject();
         try { o.put("ok", false); o.put("error", e.getMessage() != null ? e.getMessage() : e.toString()); } catch (Exception ignored) { }
@@ -453,6 +472,21 @@ public class MainActivity extends Activity {
             case "saveState": store.writeState(a.getString("state")); return "{\"ok\":true}";
             case "listCourses": o.put("courses", store.list()); return o.toString();
             case "deleteCourse": o.put("ok", store.delete(a.getString("id"))); return o.toString();
+            case "binCourse": o.put("ok", store.toBin(a.getString("id"), a.optString("info", "{}"))); return o.toString();
+            case "listBin": o.put("items", store.listBin()); return o.toString();
+            case "unbin":
+                try { o.put("info", store.fromBin(a.getString("key"))); o.put("ok", true); return o.toString(); }
+                catch (java.io.IOException e) { return err(e); }
+            case "autoBackup": {
+                final int cb = a.getInt("cb");
+                final String state = a.getString("state"), name = a.getString("name");
+                io.execute(new Runnable() {
+                    @Override public void run() {
+                        try { autoBackup(state, name); callback(cb, "{\"ok\":true}"); } catch (Exception e) { App.logError(MainActivity.this, "backup: " + e); callback(cb, err(e)); }
+                    }
+                });
+                return "{\"pending\":true}";
+            }
             case "saveDeck": store.saveDeck(a.getString("deck")); return "{\"ok\":true}";
             case "savePicture":
                 store.savePicture(a.getString("id"), a.getString("name"), android.util.Base64.decode(a.getString("data"), android.util.Base64.DEFAULT));

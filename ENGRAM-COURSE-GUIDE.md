@@ -2,22 +2,27 @@
 
 Engram is Ev's offline Android learning app: Duolingo-style drills combined with Brilliant-style interactive explanations. **One course is one `.zip` file.** A course can be a single short intro or a whole multi-unit suite. Ev imports the zip on his phone, and the app tracks progress, streaks, a daily productivity score and spaced-repetition reviews.
 
-This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It includes Ev's house style from building math, chemistry and biology courses (deep lessons that assume no prior knowledge, a picture on every screen, analogies and real-world stories, no "in your own words" steps, no check-ins).
+This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It was rewritten in December 2026, when Ev started his courses fresh: the older rules asked for 6–10 reading screens a lesson, and that made lessons dull. **Lessons now teach by showing and doing, with very little reading.** `course-src/biology` is the model lesson.
 
 ---
 
 ## 1. Ev's preferences (read first)
 
 - **Write for someone seeing every idea for the first time.** Lessons that feel "barebones" fail. Assume the learner has never met any term, symbol or idea in the lesson, doesn't remember school maths or science, and won't look anything up. A screen that makes sense to someone who already knows the topic is not good enough; it must make sense to someone who doesn't. Understanding on first read matters even more than retention. Section 2.7 is the standard.
-- **Depth over brevity.** A content lesson has **6–10 teaching screens** (not 3–4), each one idea of about 120–200 words, with a check question after every one or two screens: about **14–18 steps and 12–18 minutes**. More lessons are better than overloaded ones; split a topic rather than compress it.
+- **One real problem per lesson.** The whole lesson works out one question a curious adult would actually ask ("Would seawater help if you were dying of thirst?"). It opens with that question and ends by answering it. Every screen in between is a step toward the answer. *(Ev's pick.)*
+- **Show, don't lecture.** Depth comes from a chain of small, clear steps, not from long text. Each step of a picture has **one or two short sentences, under 45 words**. Anything extra goes behind a "Why?" he can open. *(Suggestion he has not confirmed: "a little reading".)*
+- **Always doing something.** No more than one picture (of up to four or five steps) before a question. A lesson takes about **8 minutes**.
+- **Done when he's got it.** The lesson ends with fresh everyday questions, until he gets three in a row right. *(Suggestion.)*
 - **Simple explanations, adult tone.** Short sentences, plain words, one step at a time, a concrete everyday example before the general rule. Define every technical term when it first appears. But write for an adult: use the real names (function, inverse, vector, orbital), and **no childish framing** ("number machine" as a cartoon, "mystery box", "treasure map", cartoon characters). Adult analogies are wanted (hotel floors for electron shells, a hydroelectric dam for respiration, a cookbook for DNA, a find-and-replace for CRISPR); kids' metaphors are not. If a sentence needs re-reading, rewrite it.
-- **Analogies, stories and real life.** Every lesson needs at least one **"picture it"** analogy for its main idea and at least one **"how we know" story** (the experiment or discovery behind it) or **real-world** screen (medicine, the body, the kitchen, money, technology, weather). These are what make ideas stick and make sense.
-- **A visual on every screen.** Pictures help most. Every teaching (`text`) screen gets its own diagram right under the heading (a flow, cycle, comparison, chart, number line, plotted graph, annotated formula, structure, Punnett square…), and it must show something the text says. A question gets a diagram of its givens (the triangle with the missing side, the strand to pair), never one that shows the answer; other questions get a small topical banner. Section 2.6 has the details.
+- **Analogies, stories and real life.** The lesson's problem is the real-world hook, and the closing questions carry the idea to other places (the kitchen, medicine, the garden, money, weather). Add an analogy or a "how we know" story when it makes the idea clearer, never as a duty.
+- **Pictures that explain themselves, step by step.** Teaching happens in `scene` steps (section 5): soft, rounded shapes on a dark card, where each tap on Next changes one thing in the picture and the words under it say what changed. *(Ev's picks: soft and rounded, step by step.)* **Name only what matters now**: one or two labels at a time. *(Suggestion.)* Section 2.6 has the details.
+- **A wrong answer gets shown, not just corrected.** Where a question has a picture, a wrong choice plays out in it ("Your answer"), then the picture shows what really happens. *(Suggestion.)*
 - **Teach before you ask.** Never ask a question about something the lesson (or an earlier lesson) hasn't already shown him how to do. Each new kind of question comes **after** a worked example of exactly that kind, with every step shown. Don't use "guess first" hooks (`"predict": true`).
+- **American spelling and units he uses** (liters are fine; write "color", "fertilizer", "gray").
 - **Numbers he can do in his head.** No calculator. Pick friendly numbers: small whole numbers, halves, 10%, perfect squares, 3-4-5 triangles, and angles like 0°, 30°, 90° and 180° whose values the lesson has given him in a table. If the realistic version needs a calculator, change the numbers rather than the idea. (Teaching screens may quote real-world numbers; questions must not need them.)
 - **Currency:** never put a dollar amount inside math. Write `\$5` in plain text (`"\\$5"` in JSON), or the word "dollars", not `$\$5$`, which renders as red error text.
 - **The goal is real learning.** He wants to understand the material, keep it for years and be able to use it. Optimize for that, never for looking impressive.
-- **Very interactive and beautiful.** Plenty of questions, and **never more than two teaching screens in a row** without a question between them.
+- **Very interactive and beautiful.** Something to do on nearly every screen.
 - **No "in your own words" steps.** They aren't wanted: never write `explain` steps. Check understanding with questions instead.
 - **No mid-lesson check-ins.** Pause screens break the flow. Never add `"checkpoint": true` (the app's own check-ins are off by default).
 - **Concrete, sequenced and honest.** Real-world examples, plain language, the "why" behind things. Every fact and every answer key must be correct: work out each numeric answer yourself, and leave out anything you aren't sure of. Mark contested or simplified points as such ("researchers have linked…", "roughly").
@@ -72,7 +77,7 @@ These rules come from the best-supported findings in learning research, adjusted
 5. **Teach before you ask.** Every question must be answerable from what he has already been shown. Open with a concrete situation (a `text` step), not a question. Don't use `"predict": true`.
 6. **Show a worked example, then fade the help.** For any procedure: first a fully worked example in a `text` step, then one where he puts the steps in order or fills gaps (`order`, `cloze`, `build`), then one he does alone (`input`) that looks just like the example, and only then a slightly different one.
 7. **One new idea per screen.** Working memory is small. One concept per lesson, one new point per card. Define every term before using it.
-8. **Words plus pictures.** Pair each explanation with a visual that carries meaning: a diagram, a table, a graph, an interactive. Put labels on the figure itself. Leave out decoration.
+8. **Words plus pictures.** Pair each explanation with a visual that carries meaning, moving in step with the words: a `scene`, a graph, a table. Put labels on the figure itself. Leave out decoration.
 9. **Concrete first, then abstract.** Start from a specific, familiar case, then name the general rule. Give two or three examples that look different on the surface, so he learns the idea rather than the example.
 10. **Connect it.** Tie new ideas to things he already knows and to his own world with an analogy, and ask "why" questions (a `choice` whose options are reasons) where you might otherwise ask him to explain. Don't use `explain` steps.
 11. **Easy enough to build confidence, hard enough to matter.** Aim for questions he gets right about 85–95% of the time on the first try. Never require a calculator or long arithmetic. Don't write trick questions.
@@ -82,28 +87,34 @@ These rules come from the best-supported findings in learning research, adjusted
 
 ### 2.2 The shape of a lesson
 
-Give every lesson one objective, written in its `description` as "After this you can …". Then build it from these parts, **14–18 steps** in all:
+Give every lesson one objective, written in its `description` as "After this you can …", and one real problem as its `title` ("Why seawater makes you thirstier"). About **10–14 steps**, plus the closing questions:
 
 | # | Part | What it does | Step types |
 |---|---|---|---|
-| 1 | **Warm-up** (lesson 2 onward) | One easy recall question from an earlier lesson | any question, `"review": false`, `"label": "Warm-up · from an earlier lesson"` |
-| 2 | **Why this matters / the puzzle** | A familiar situation or a question the lesson will answer. Never open with a bare definition | `text` |
-| 3 | **Teach → check**, three to five times | Each new idea: plain-words explanation, a picture, a concrete example, then a question just like the example | `text`, then a question |
-| 4 | **Picture it** | An adult analogy or everyday comparison for the abstract idea (hotel floors for shells, a bus for Hund's rule, a dam for respiration) | `text` |
-| 5 | **How we know / where you meet it** | The experiment or story behind the idea (Mendel's peas, Snow's pump, Lucy), or where it turns up in real life | `text` |
-| 6 | **Worked example, step by step** | Every procedure gets a fully worked example with numbered steps, every calculation shown, and a check at the end | `text` (often a table), then `order` / `input` |
-| 7 | **A closer look** | A second worked example, a harder case, or the common mistake | `text`, id `deep` |
-| 8 | **Check** | A question on the closer look | id `deep-q` |
-| 9 | **Key points** | 3–6 bullets, with a diagram | `text`, id `key` |
-| 10 | **Transfer** | The idea in a new everyday context; the last step | any question, `"label": "Apply it somewhere new"` |
+| 1 | **The problem** | A situation and a question, in one picture. No definitions yet | `scene`, 1–2 frames |
+| 2 | **Show → ask**, three to five times | One idea per picture, 2–4 frames. Then a question that uses it straight away, on the same picture | `scene`, then a question with `pic` |
+| 3 | **Say the rule** | The idea in one sentence, with its real name, which he completes himself | `cloze` |
+| 4 | **Put it together** | The chain of cause and effect, or a small calculation with friendly numbers | `order`, `input` |
+| 5 | **Back to the problem** | He answers the question the lesson opened with | `choice` with per-option `feedback` |
+| 6 | **Until he's got it** | 5–7 questions in new everyday places, asked until three in a row are right | questions with `"pool": true` |
 
-Parts 4, 5 and 6 can be combined with teaching screens when they fit naturally, but **every lesson needs at least one analogy and at least one story or real-world screen**. Never put more than **two** teaching screens in a row without a question. Step ids `deep`, `deep-q` and `key` are reserved. End with a question, not a summary.
+- **Procedures** (math, balancing, unit conversions) use a scene or `graph` as the worked example, one line of working per frame, then the same kind of question with different numbers.
+- **Later lessons may open with one easy warm-up** from an earlier lesson (`"review": false`, `"label": "Warm-up"`).
+- Use `text` steps rarely: a short table, a formula, a quote. Under 60 words.
+
+The closing questions need this on the lesson itself, next to `steps`:
+
+```json
+{ "finish": { "inARow": 3, "max": 9 }, "steps": [ …, { "id": "cucumber", "type": "choice", "pool": true, … } ] }
+```
+They are asked in order, a miss starts the count again, and after `max` questions the lesson ends anyway. Write at least five so three in a row means something. Give most of them `"review": false`.
 
 ### 2.3 The shape of a course
 
 - **Units of 3–8 lessons**, each unit on one theme.
 - **Foundations first.** If later lessons will lean on basic skills, start the course with short foundation lessons that teach them from zero.
 - **On-ramps for hard topics** (section 2.7, item 8): give known stumbling blocks their own lesson or a run of extra screens before the formal treatment.
+- **Leave `"draft": true` in `course.json` while a course is unfinished**, so finishing the lessons that exist doesn't announce the whole course as done.
 - **End every unit with a mixed review lesson**: questions only, drawn from across the unit and from earlier units, in shuffled order. Mark its questions `"review": false` if they repeat ones already in the review queue.
 - **End the course with a capstone lesson** that combines ideas from several units in realistic problems with friendly numbers. Start it with a short `text` reminding him how to pick a tool.
 - Put the most important ideas early and return to them often. An idea met once will be forgotten. When a topic returns at a higher level, bridge back to the earlier picture (2.7, item 9).
@@ -136,15 +147,13 @@ Flashcards (`cards`, section 7):
 
 ### 2.6 Pictures
 
-- **Every teaching screen** has its own diagram, placed right under the heading. The diagram must say something the text says; check its numbers against the lesson. Good choices: a flow for a sequence of steps, cards for a comparison, bars for numbers, a plotted curve for any function, a number line, a timeline for a "how we know" story, an area grid for multiplying brackets.
-- **Key points** gets a summary diagram (or reuses the lesson's first one).
-- **A question with givens** (a shape, two points, a strand, a circuit) gets a diagram of the givens. Never a diagram that gives away the answer.
-- **Every other question** gets a topical banner: three small illustrations related to the lesson (flask, flame, test tubes; cell, DNA, leaf; symbol tiles for math). Use two banners per lesson, alternating; warm-ups use the previous lesson's banners.
-- All pictures are generated SVG in the palette above, 360 px wide, no text smaller than 10 px, nothing photographic or downloaded.
-- **Render and look at every diagram** before delivering (a contact sheet of PNGs works well). Check labels don't overlap or truncate, numbers match the text, and nothing is clipped.
-- File names: `img/<lesson-id>-<step-id>.svg` for diagrams, `img/art-<a>-<b>-<c>.svg` for banners.
-- Pictures with parts he should know (anatomy, cells, glassware, molecules, maps) are good `label` questions (section 5).
-- **For `label` steps, check the tap areas visually:** draw each target's region over the picture (semi-transparent shapes) and confirm every part is fully covered, including thin rings, edges and outlines.
+- **Teach with `scene` steps.** One picture stays on screen while it changes, so he always knows where he is. Change one thing per frame, and let the sentence under it name that change.
+- **Soft and rounded, and simple.** Few objects, large, with space around them. Flat text labels, at most two or three showing at once, each beside its object and never across another one.
+- **Same thing, same look, everywhere in a course.** Water is `mint` drops, salt is `white` dots, a cell is a `lav` cell. Pick the colors for a course once and keep them.
+- **Reuse the lesson's own picture in its questions** (`pic`). Hide whatever gives the answer away (`set` it to `"o": 0`), then let `after` show it.
+- `graph` is for anything with a curve. `label` is for real pictures with parts he should know (anatomy, maps). Drawn SVG files are for what the scene shapes can't do.
+- **Look at every frame** in the preview at phone size before delivering, both the right answer and each wrong one. Check nothing overlaps, numbers match the words, and the picture never shows something false on the way.
+- **For `label` steps, check the tap areas visually:** draw each target's region over the picture and confirm every part is covered, including thin rings and edges.
 
 ### 2.7 The first-time-learner standard
 
@@ -154,12 +163,12 @@ Before calling a lesson finished, read every screen pretending you have never st
 2. **Every symbol and piece of notation is read aloud once**: what each part means ("$2p^4$: shell 2, p subshell, 4 electrons"; "$f(3)$ is said 'f of 3' and is not f times 3"), how to say it, and a worked example of reading one.
 3. **No hidden prerequisites.** If a screen uses negatives, fractions, percentages, order of operations, logs, negative exponents, scientific notation, rearranging a formula or a unit conversion, either an earlier lesson taught it or this screen re-teaches it in a few lines with a table.
 4. **No idea arrives without its "why".** State the reason a rule is true, or where it comes from, before or right after the rule. Show a pattern table where a rule would otherwise seem arbitrary (why $2^0 = 1$; why a negative times a negative is positive; why subtracting a negative adds).
-5. **Abstract ideas get a picture and an analogy.** Orbitals, entropy, equilibrium, logarithms, limits, natural selection, gene expression, osmosis: each gets an adult everyday comparison and a diagram.
+5. **Abstract ideas get a picture first.** Orbitals, entropy, equilibrium, logarithms, limits, natural selection, gene expression: show the thing happening before naming it, and add an everyday comparison if it helps.
 6. **Procedures are taught as numbered steps with a worked example and a check at the end**, then practised: worked example → order the steps → do one alone → a slightly different one.
 7. **Every number in an example is shown being calculated.** No "so the answer is 35.5" without the arithmetic. Keep running totals in tables where there are many steps.
 8. **Hard topics get an on-ramp.** Anything known to trip learners up gets its own lesson or a run of extra screens, built from the simplest case upward, before the formal version. Known ones so far: orbitals and electron configurations, hybridization, moles, logs and pH, Lewis structures, molecular orbitals, d-orbital splitting, meiosis and chromosome counting, cellular respiration, osmosis, Hardy–Weinberg, transcription/translation, Punnett squares, limits and derivatives from first principles, ε–δ definitions, and proofs.
 9. **Later units bridge back.** When a topic returns at a higher level (orbitals in C1 → quantum numbers in C9 → MO theory → crystal fields), the first new screen restates the earlier picture in a sentence or two and shows how the new idea extends it.
-10. **Real-world anchors.** At least one screen per lesson connects the idea to something Ev has seen: cooking, medicine, the body, cars, phones, weather, shopping.
+10. **Real-world anchors.** The lesson's problem and its closing questions come from things Ev has seen: cooking, medicine, the body, cars, phones, weather, shopping.
 11. **Forward references are labelled.** If a screen must mention something taught later, say so ("you'll meet this in C4.3") and give a one-line meaning.
 12. **Common mistakes are named and disarmed.** Where learners usually slip ($(x + 3)^2 \ne x^2 + 9$; $\tfrac12 + \tfrac13 \ne \tfrac25$; P(A|B) vs P(B|A)), show the mistake, why it's tempting, and a quick check that catches it.
 13. **Questions only ask what the screens taught**, and every question makes sense if read on its own days later.
@@ -302,7 +311,39 @@ The callout kinds are `note`, `tip`, `info`, `key`, `example`, `question`, `warn
 ```json
 { "id": "intro", "type": "text", "md": "## Heading\n\nParagraph with $E = mc^2$.\n\n> [!tip] Remember\n> Short and punchy." }
 ```
-One idea, in plain words, with its diagram under the heading: about 120–200 words, enough to explain fully (a worked example or table can take it to ~210). Use numbered steps for procedures and tables for comparisons and running totals. Never put three in a row.
+Use it rarely, for what a `scene` can't show: a short table, a formula, a quote. Under 60 words, never two in a row.
+
+### `scene`: a picture that explains itself, step by step
+```json
+{ "id": "balance", "type": "scene", "title": "Which way does the water go?",
+  "alt": "A cell with salt inside and outside. Drops show water moving through its skin.",
+  "items": [
+    { "id": "salt", "shape": "dots", "color": "white", "r": 5, "n": 6, "max": 30, "box": [16, 34, 308, 210], "avoid": [170, 132, 86] },
+    { "id": "cell", "shape": "cell", "x": 170, "y": 132, "r": 62 },
+    { "id": "out", "shape": "flow", "x": 212, "y": 104, "to": [62, -44], "o": 0 } ],
+  "frames": [
+    { "md": "Same saltiness inside and out. Nothing changes." },
+    { "md": "Now the outside gets saltier. Water leaves.", "set": { "salt": { "n": 26 }, "out": { "o": 1 } },
+      "ask": "Why?", "more": "Salt holds on to water, so fewer water molecules are free to come back." },
+    { "md": "The cell shrivels. This is called **osmosis**.", "set": { "cell": { "r": 46, "wr": 1 } } } ] }
+```
+- The canvas is 340 × 260 (`w`, `h` to change it). **`items`** are drawn in order, the last on top. **`frames`** are the taps: each says a little (`md`, under 45 words) and lists only what changes (`set`). Changes stay until a later frame changes them again, and the app moves everything smoothly.
+- What can change: `x`, `y` (position), `s` (scale), `o` (opacity, 0 hides), `r` (radius), `rot` (degrees), `n` (number of dots), `wr` (how shriveled a cell is, 0–1), `text`.
+- Shapes: `ball` (`r`), `drop` (`r`), `cell` (`r`, `wr`, `"nucleus": false`), `dots` (`n`, `max`, `box` [x, y, w, h], `avoid` [x, y, r], `seed`), `path` (`d`, or `"line": 3` for an outline), `text` (`text`, `size`, `anchor`), `arrow` (`to` [dx, dy]), `flow` (drops traveling along `to`; `count`, `size`).
+- Colors: `mint`, `lav`, `white`, `sky`, `deep`, `sand`, `amber`, `coral`, `leaf`, `slate`, `pink`. Shading is automatic.
+- `more` is optional reading behind a tappable line; `ask` is what that line says ("Why?" by default). `alt` describes the picture for someone who can't see it.
+
+**A scene under a question** (`choice`, `truefalse` and the rest):
+```json
+{ "id": "plain-water", "type": "choice", "prompt": "A cell is dropped into plain water. What happens to it?",
+  "options": ["It swells", "It shrinks", "It stays the same"], "answer": 0,
+  "pic": { "scene": "balance", "frame": 0, "set": { "salt": { "n": 0 } } },
+  "shows": { "1": { "set": { "cell": { "r": 46, "wr": 1 } }, "note": "This is shrinking. Water would have to move **away** from the salt." } },
+  "after": { "cell": { "r": 78 } },
+  "explain": "The inside is the saltier side, so water moves in." }
+```
+- `pic` shows a frame of an earlier scene in the same lesson, with changes in `set`. It also works in reviews. A one-off picture can carry its own `items` and `alt` instead.
+- `shows` plays out a wrong answer, by option index (`"true"` / `"false"` for `truefalse`), with a `note` saying what he is looking at. `after` is what really happens, shown after any answer.
 
 ### `choice`: multiple choice
 ```json
@@ -571,9 +612,9 @@ python3 add-strokes.py path/to/course-folder           # Chinese write steps onl
 
 - The validator checks structure, ids, answers, expressions, missing files (including stroke data) and online links. **Fix every ✗ error.**
 - It also checks learning design: lessons with no questions, too much reading, long cards, questions with no `explain` field (the explanation shown after answering), only multiple choice, questions that depend on something not attached, and too many review items. **Fix every ⚠ warning too**, or have a specific reason not to.
-- Since Engram 2.6 the validator's limits match this guide: it warns above 18 steps per lesson and above 8 review items.
+- It warns above 18 steps per lesson (closing questions don't count), above 8 review items, and above 45 words in one frame of a scene.
 - Every variant is checked, and questions with `vars` are sampled many times: a draw that divides by zero, leaves a placeholder unfilled or makes two options identical is reported with the numbers that caused it.
-- The validator can't judge sections 1 and 2.7 (first-time understandability, analogies, visuals, teach-first, mental math). Check those yourself, lesson by lesson: **re-read every screen as a first-time learner**.
+- The validator can't judge sections 1 and 2.7 (first-time understandability, analogies, visuals, teach-first, mental math). Check those yourself, frame by frame: **re-read every screen as a first-time learner**.
 - The preview runs the real Engram UI in a browser. Play every lesson once, and check custom pages and diagrams at a phone-sized window.
 - It warns about Ev's house rules too: `explain` steps, `"checkpoint": true`, cards over ~210 words, label points too close together.
 - If you can't run tools, check carefully against this guide. Ev can also tap **⋯ → Check course** in the app after importing.
@@ -610,20 +651,20 @@ First-time learner (section 2.7)
 - [ ] Every screen re-read as someone who has never seen the subject: every term defined, notation read aloud, no hidden prerequisites, a "why" for every rule
 - [ ] Foundation lessons cover any basics the course leans on
 - [ ] Hard topics have their own on-ramp lesson or screens; later units bridge back to earlier pictures
-- [ ] Every lesson has at least one analogy ("picture it") and one "how we know" or real-world screen
+- [ ] Every lesson opens with one real problem and answers it at the end
 - [ ] Every procedure has a numbered, fully worked example with all arithmetic shown and a check at the end
 - [ ] Common mistakes are shown and disarmed
 
 Ev's preferences
 - [ ] Explanations are simple but adult: plain words, real terms defined on first use, everyday adult examples and analogies, no childish framing
-- [ ] Every teaching screen has its own diagram (rendered and looked at); questions have a diagram of their givens or a topical banner
+- [ ] Teaching is in `scene` (or `graph`) steps, one or two short sentences a frame, extra reading behind "Why?"
+- [ ] Every frame, every right answer and every wrong answer's picture has been looked at; American spelling throughout
 - [ ] No question comes before the teaching it needs; no `"predict": true` steps
 - [ ] Every new kind of question follows a worked example of that kind
 - [ ] Every answer can be worked out in his head; any trig value, root or power needed has already been given
 
 Learning
-- [ ] Each lesson has one objective ("After this you can …"), 6–10 teaching screens and 14–18 steps, never more than two teaching screens in a row without a question
-- [ ] Lessons after the first open with an easy warm-up from an earlier lesson
+- [ ] Each lesson has one objective ("After this you can …"), about 10–14 steps and 8 minutes, a question after every picture, and at least five closing questions with `"finish": { "inARow": 3 }`
 - [ ] New procedures go worked example → partly completed → on his own
 - [ ] Each lesson has questions where he produces the answer, not only multiple choice
 - [ ] Each lesson ends with a question in a new everyday context
@@ -643,4 +684,4 @@ Learning
 
 ## 10. Prompt template for building a course
 
-> Build an Engram course (format 1) on **[TOPIC]** for Ev. Follow the attached ENGRAM-COURSE-GUIDE.md exactly, especially sections 1, 2 and 2.7: assume he has never seen any of this before and must understand it on first read; simple explanations in an adult tone; 6–10 teaching screens per lesson (14–18 steps), each with its own diagram; an analogy and a "how we know" or real-world screen in every lesson; a fully worked example before asking anything; never more than two teaching screens in a row without a question; no "in your own words" steps and no check-ins; numbers he can do in his head. Start with foundation lessons for any basics the course needs, and give hard topics their own on-ramp lessons. Scope: **[e.g. 3 units × 5 lessons plus a mixed review lesson per unit and a capstone; beginner]**. First give me the outline: units, lessons, each lesson's one-line objective, and which topics get foundations or on-ramps. After I approve it, build the course. Run the validator, fix every error and warning, check every answer key, render and look at every diagram, re-read every screen as a first-time learner, and give me the finished `.zip`.
+> Build an Engram course (format 1) on **[TOPIC]** for Ev. Follow the attached ENGRAM-COURSE-GUIDE.md exactly, especially sections 1, 2 and 2.7: assume he has never seen any of this before and must understand it on first read; each lesson works out one real problem; teach with `scene` steps, one or two short sentences a frame; a question after every picture; wrong answers shown in the picture; closing questions until three in a row are right; about 8 minutes a lesson; no "in your own words" steps and no check-ins; numbers he can do in his head. Start with foundation lessons for any basics the course needs, and give hard topics their own on-ramp lessons. Scope: **[e.g. 3 units × 5 lessons plus a mixed review lesson per unit and a capstone; beginner]**. First give me the outline: units, lessons, each lesson's one-line objective, and which topics get foundations or on-ramps. After I approve it, build the course. Run the validator, fix every error and warning, check every answer key, render and look at every diagram, re-read every screen as a first-time learner, and give me the finished `.zip`.

@@ -1,5 +1,7 @@
 # Engram courses · house style for Ev's courses (learner-first + fully illustrated)
 
+> **Out of date since December 2026.** This was the reading-heavy style. `ENGRAM-COURSE-GUIDE.md` replaces it and wins wherever the two differ. Kept for the history of what Ev asked for.
+
 Addendum to `claude/engram-course-guide.md`. Since 2026-11-17 the guide itself carries the learner-first standard (section 2.7), the 14–18-step lesson shape and the analogy/story requirement; this note keeps the course-specific history. Where the two differ, **this note wins** for Ev's courses.
 
 ## Current versions (2026-11-17)

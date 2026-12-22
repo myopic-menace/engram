@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.17.0';
+  E.version = '2.18.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -45,6 +45,10 @@
       });
     },
     deleteCourse: function (a) { var x = new XMLHttpRequest(); x.open('POST', '/api/delete?id=' + encodeURIComponent(a.id), false); x.send(); return { ok: true }; },
+    binCourse: function (a) { var b = JSON.parse(localStorage['engram-bin'] || '[]'), m = COURSES[a.id]; b.unshift({ key: Date.now() + '_' + a.id, id: a.id, title: m.title, deck: !!m.deck, cards: (m.cards || []).length, at: Date.now(), info: a.info }); localStorage['engram-bin'] = JSON.stringify(b); return pvCall('/api/bin?id=' + encodeURIComponent(a.id)); },
+    listBin: function () { return { items: JSON.parse(localStorage['engram-bin'] || '[]') }; },
+    unbin: function (a) { var b = JSON.parse(localStorage['engram-bin'] || '[]'), x = b.filter(function (i) { return i.key === a.key; })[0]; localStorage['engram-bin'] = JSON.stringify(b.filter(function (i) { return i !== x; })); pvCall('/api/unbin?id=' + encodeURIComponent(x.id)); return { ok: true, info: x.info }; },
+    autoBackup: function () { return { ok: true }; },
     exportBackup: function (a) {
       var blob = new Blob([a.state], { type: 'application/json' }), u = URL.createObjectURL(blob), l = document.createElement('a');
       l.href = u; l.download = a.name.replace(/\.zip$/, '.json'); l.click(); return { ok: true, note: 'Preview saves progress only' };
@@ -63,6 +67,7 @@
     logError: function (a) { console.warn('[engram]', a.msg); return null; },
     installSample: function () { return { ok: true, results: [] }; }, exit: function () { return null; }, pendingIntent: function () { return null; }
   };
+  function pvCall(url) { var x = new XMLHttpRequest(); x.open('POST', url, false); x.send(); return JSON.parse(x.responseText); }
   function pickFile(accept) {
     return new Promise(function (res) {
       var i = document.createElement('input'); i.type = 'file'; i.accept = accept;
@@ -546,20 +551,70 @@
       { label: 'Check course', icon: 'shield', go: function () { checkCourse(cid); } },
       { label: 'Reset progress', icon: 'reset', go: function () {
         ui.confirm('Reset progress?', 'Clears finished lessons and reviews for ' + m.title + '. The course stays installed.', 'Reset', true).then(function (ok) {
-          if (!ok) return; delete S.progress[cid]; dropSrs(cid); save(); E.refresh(); ui.toast('Progress reset');
+          if (!ok) return; var had = courseInfo(cid); delete S.progress[cid]; dropSrs(cid); save(); E.refresh();
+          ui.actionToast('Progress reset', 'Undo', function () { putInfo(cid, had); save(true); E.refresh(); });
         });
       } },
       { label: 'Remove course', icon: 'trash', danger: true, go: function () {
-        ui.confirm('Remove ' + m.title + '?', 'Uninstalls the course and its progress. You can import the zip again any time.', 'Remove', true).then(function (ok) {
-          if (!ok) return;
-          Bridge.call('deleteCourse', { id: cid });
-          delete S.progress[cid]; delete S.meta[cid]; dropSrs(cid);
-          if (S.lastCourse === cid) S.lastCourse = null;
-          refreshCourses(); save(); if (route.name === 'course') E.go('library', null, { replace: true }); else E.refresh(); ui.toast('Removed');
-        });
+        ui.confirm('Remove ' + m.title + '?', 'It waits in Settings → Recently removed for 30 days, with your progress.', 'Remove', true).then(function (ok) { if (ok) E.toBin(cid); });
       } }
     ]);
   }
+  /* Everything the app remembers about one course, so removing it can be undone. */
+  var PER_KEY = ['srs', 'miss', 'edits'], PER_COURSE = ['progress', 'meta', 'cstats'];
+  function courseInfo(cid) {
+    var o = {};
+    PER_KEY.forEach(function (b) { o[b] = {}; Object.keys(S[b] || {}).forEach(function (k) { if (k.split('|')[0] === cid) o[b][k] = S[b][k]; }); });
+    PER_COURSE.forEach(function (b) { if (S[b] && S[b][cid]) o[b] = S[b][cid]; });
+    return JSON.parse(JSON.stringify(o));
+  }
+  function putInfo(cid, o) {
+    PER_KEY.forEach(function (b) { S[b] = Object.assign(S[b] || {}, o[b] || {}); });
+    PER_COURSE.forEach(function (b) { if (o[b]) { S[b] = S[b] || {}; S[b][cid] = o[b]; } });
+    if (S.meta[cid] && S.meta[cid].folder && !S.folders.some(function (f) { return f.id === S.meta[cid].folder; })) S.meta[cid].folder = null;
+  }
+  E.toBin = function (cid) {
+    var r = Bridge.call('binCourse', { id: cid, info: JSON.stringify(courseInfo(cid)) });
+    if (!r || !r.ok) { ui.toast('Couldn\'t remove it'); return; }
+    PER_COURSE.forEach(function (b) { if (S[b]) delete S[b][cid]; }); dropSrs(cid);
+    Object.keys(S.edits || {}).forEach(function (k) { if (k.split('|')[0] === cid) delete S.edits[k]; });
+    if (S.lastCourse === cid) S.lastCourse = null;
+    refreshCourses(); save(true);
+    if (route.name === 'course' || route.name === 'deck') E.go('library', null, { replace: true }); else E.refresh();
+    ui.actionToast('Removed', 'Undo', function () { var x = E.bin().filter(function (i) { return i.id === cid; })[0]; if (x) unbin(x.key, cid); });
+  };
+  E.bin = function () { var r = Bridge.call('listBin'); return (r && r.items) || []; };
+  function hideUndo() { var t = $('#atoast'); if (t) t.classList.remove('on'); }
+  function unbin(key, cid) {
+    var r = Bridge.call('unbin', { key: key });
+    if (!r || !r.ok) { ui.toast((r && r.error) || 'Couldn\'t bring it back'); return false; }
+    var o = {}; try { o = JSON.parse(r.info); } catch (e) {}
+    putInfo(cid, o); Object.keys(lessonCache).forEach(function (k) { if (k.split('|')[0] === cid) delete lessonCache[k]; });
+    refreshCourses(); save(true); E.refresh(); hideUndo(); ui.toast('It\'s back in your Library'); return true;
+  }
+  E.binSheet = function () {
+    hideUndo();
+    var list = E.bin(), now = Date.now();
+    ui.sheet('<h3>Recently removed</h3>' + (list.length ? '<div class="binlist">' + list.map(function (x) {
+      var left = Math.max(1, 30 - Math.floor((now - x.at) / 864e5));
+      return '<div class="set"><div class="t"><div>' + esc(x.title) + '</div><div>' + (x.deck ? x.cards + (x.cards === 1 ? ' card · ' : ' cards · ') : '') + left + (left === 1 ? ' day' : ' days') + ' left</div></div><button class="btn small" data-key="' + esc(x.key) + '" data-id="' + esc(x.id) + '">Bring back</button></div>';
+    }).join('') + '</div>' : '<p class="muted">Nothing here. Courses and decks you remove wait here for 30 days.</p>') + '<div class="btnrow"><button class="btn" data-x>Close</button></div>', function (el) {
+      el.addEventListener('click', function (e) { var b = e.target.closest('[data-key]'); if (e.target.closest('[data-x]')) ui.closeSheet(); else if (b && unbin(b.dataset.key, b.dataset.id)) ui.closeSheet(); });
+    });
+  };
+  /* One full backup a day, saved to Download/Engram, so it is still there if the app is removed. Only when something changed. */
+  E.autoBackup = function (now) {
+    if (S.settings.autoBackup === false && !now) return Promise.resolve();
+    var decks = Object.keys(COURSES).some(function (c) { return COURSES[c].deck; });
+    if (!decks && !Object.keys(S.progress).length) return Promise.resolve(); // nothing of the learner's own yet
+    var mark = [Object.keys(COURSES).sort().join(), Object.keys(S.srs).length, S.revlog.length, JSON.stringify(S.progress).length, Object.keys(COURSES).reduce(function (n, c) { return n + (COURSES[c].deck ? JSON.stringify(COURSES[c].cards).length : 0); }, 0)].join('/');
+    if (!now && (S.autoAt === E.today() || S.autoMark === mark)) return Promise.resolve();
+    var stamp = E.today() + (now ? '-' + Date.now() : '');
+    return Bridge.async('autoBackup', { state: JSON.stringify(S), name: 'engram-auto-' + stamp + '.zip' }).then(function (r) {
+      if (r && r.ok) { S.autoAt = E.today(); S.autoMark = mark; S.autoErr = null; } else S.autoErr = (r && r.error) || 'failed';
+      save();
+    });
+  };
   function dropSrs(cid) {
     Object.keys(S.srs).forEach(function (k) { if (k.split('|')[0] === cid) delete S.srs[k]; });
     Object.keys(S.miss).forEach(function (k) { if (k.split('|')[0] === cid) delete S.miss[k]; });
@@ -775,10 +830,14 @@
       if (r && r.ok) ui.toast('Backup saved' + (r.note ? ' — ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
     });
   };
+  ACTIONS.bin = function () { E.binSheet(); };
+  ACTIONS.autobackup = function () { var g = S.settings; g.autoBackup = g.autoBackup === false; haptic('tick'); save(); E.refresh(); };
+  setTimeout(function () { if (S) E.autoBackup(); }, 9000);
+  document.addEventListener('visibilitychange', function () { if (S && COURSES && document.hidden) E.autoBackup(); });
   ACTIONS.restore = function () {
-    ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this phone with the backup.', 'Choose file', true).then(function (ok) {
+    ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this phone with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
       if (!ok) return;
-      Bridge.async('importBackup').then(function (r) {
+      E.autoBackup(true).then(function () { return Bridge.async('importBackup'); }).then(function (r) { // a copy of how things are now comes first
         if (!r || r.cancelled) return;
         if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
         try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }

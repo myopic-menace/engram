@@ -25,6 +25,7 @@ public final class CourseStore {
         recover();
         courses.mkdirs();
         sweepDecks();
+        sweepBin(System.currentTimeMillis());
     }
 
     /** Cleans up after an import or restore that was interrupted (app killed mid-way). */
@@ -99,6 +100,80 @@ public final class CourseStore {
         if (!ID_RE.matcher(id).matches()) return false;
         File d = new File(courses, id);
         return d.exists() && deleteTree(d);
+    }
+
+    /* ---------------- Bin: removed courses and decks wait here for 30 days ---------------- */
+    static final long BIN_KEEP = 30L * 24 * 3600 * 1000;
+
+    /** Moves a course to the bin. info: whatever the app needs to bring its progress back (JSON, kept as it is). */
+    public synchronized boolean toBin(String id, String info) throws IOException {
+        if (id == null || !ID_RE.matcher(id).matches()) return false;
+        File d = new File(courses, id);
+        return d.isDirectory() && binDir(d, info);
+    }
+
+    private boolean binDir(File d, String info) throws IOException {
+        File bin = new File(root, "bin");
+        bin.mkdirs();
+        long at = System.currentTimeMillis();
+        File to = new File(bin, at + "_" + d.getName());
+        while (to.exists()) to = new File(bin, (++at) + "_" + d.getName());
+        writeFile(new File(d, ".bin-info.json"), (info == null ? "{}" : info).getBytes(StandardCharsets.UTF_8));
+        return d.renameTo(to);
+    }
+
+    /** What is in the bin, newest first: key, id, title, deck, cards, at. */
+    public JSONArray listBin() {
+        java.util.TreeMap<String, JSONObject> out = new java.util.TreeMap<>(Collections.reverseOrder());
+        File[] fs = new File(root, "bin").listFiles();
+        if (fs != null) for (File f : fs) {
+            try {
+                int u = f.getName().indexOf('_');
+                JSONObject m = new JSONObject(new String(readAll(new FileInputStream(new File(f, "course.json"))), StandardCharsets.UTF_8)), o = new JSONObject();
+                o.put("key", f.getName()).put("id", f.getName().substring(u + 1)).put("at", Long.parseLong(f.getName().substring(0, u)));
+                o.put("title", m.optString("title")).put("deck", m.optBoolean("deck")).put("cards", m.optJSONArray("cards") == null ? 0 : m.optJSONArray("cards").length());
+                out.put(f.getName(), o);
+            } catch (Exception ignored) { }
+        }
+        return new JSONArray(out.values());
+    }
+
+    /** Puts a course back and returns the info saved with it. */
+    public synchronized String fromBin(String key) throws IOException {
+        if (key == null || !key.matches("[0-9]+_[a-z0-9][a-z0-9._-]{1,79}")) throw new UserError("That isn't in the bin any more.");
+        File f = new File(new File(root, "bin"), key), dest = new File(courses, key.substring(key.indexOf('_') + 1)), info = new File(f, ".bin-info.json");
+        if (!f.isDirectory()) throw new UserError("That isn't in the bin any more.");
+        if (dest.exists()) throw new UserError("You have a newer copy in your Library. Remove that one first.");
+        String s = info.isFile() ? new String(readAll(new FileInputStream(info)), StandardCharsets.UTF_8) : "{}";
+        if (!f.renameTo(dest)) throw new IOException("Could not put it back.");
+        new File(dest, ".bin-info.json").delete();
+        return s;
+    }
+
+    public void sweepBin(long now) {
+        File[] fs = new File(root, "bin").listFiles();
+        if (fs != null) for (File f : fs) {
+            try { if (now - Long.parseLong(f.getName().substring(0, f.getName().indexOf('_'))) > BIN_KEEP) deleteTree(f); } catch (RuntimeException ignored) { }
+        }
+    }
+
+    /** Which automatic backups to delete. Kept: the newest three, the newest of each of the two months before, and the biggest one,
+        so a day when something went missing can never push out the last good copy. names look like engram-auto-2026-12-22.zip. */
+    public static java.util.List<Integer> oldBackups(final java.util.List<String> names, java.util.List<Long> sizes) {
+        java.util.List<Integer> order = new java.util.ArrayList<>(), drop = new java.util.ArrayList<>();
+        for (int i = 0; i < names.size(); i++) order.add(i);
+        Collections.sort(order, new java.util.Comparator<Integer>() { @Override public int compare(Integer a, Integer b) { return names.get(b).compareTo(names.get(a)); } });
+        int biggest = -1;
+        for (int i : order) if (biggest < 0 || sizes.get(i) > sizes.get(biggest)) biggest = i;
+        java.util.Set<String> months = new java.util.LinkedHashSet<>();
+        for (int n = 0; n < order.size(); n++) {
+            int i = order.get(n);
+            String name = names.get(i), month = name.length() >= 19 ? name.substring(12, 19) : name;
+            boolean first = months.add(month);
+            if (n < 3 || i == biggest || (first && months.size() <= 3)) continue;
+            drop.add(i);
+        }
+        return drop;
     }
 
     /** Returns the file for a course-relative path, or null if it is outside the course or missing. */
@@ -398,6 +473,8 @@ public final class CourseStore {
             File old = new File(root, ".oldcourses-" + Long.toHexString(rnd.nextLong()));
             if (courses.exists() && !courses.renameTo(old)) throw new IOException("Could not replace courses.");
             if (!stage.renameTo(courses)) { old.renameTo(courses); throw new IOException("Could not restore courses."); }
+            File[] had = old.listFiles(); // courses the backup doesn't have go to the bin, not away
+            if (had != null) for (File f : had) if (f.isDirectory() && ID_RE.matcher(f.getName()).matches() && !new File(courses, f.getName()).exists()) binDir(f, null);
             deleteTree(old);
             writeState(state);
             return state;

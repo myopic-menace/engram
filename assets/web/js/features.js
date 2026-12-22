@@ -47,7 +47,7 @@
     first = first || {};
     (lesson.steps || []).forEach(function (step) {
       var reviewable = !step.predict && (E.Player.isGraded(step) ? step.review !== false : (step.type === 'page' && step.graded && step.review === true));
-      if (!reviewable) return;
+      if (!reviewable || (step.pool && !first[step._key])) return; // extra questions that weren't needed stay out
       var k = cid + '|' + lesson.id + '|' + step._key;
       if (s.srs[k]) return;
       var day = introDay(today); claim(day);
@@ -242,7 +242,9 @@
       '<div class="set"><div class="t"><div>Checkpoints</div><div>A pause point every few screens</div></div>' + seg('checkpointEvery', [0, 3, 4, 5], function (v) { return v || 'Off'; }) + '</div></div>';
     html += '<div class="kicker">Streak</div><div class="glass card" style="padding:6px 18px">' + act('pause', 'moon', 'Rest days', rest.length ? 'Paused: ' + rest.map(fmtDay).join(', ') : 'Pause the streak for drill weekends or days off') + '</div>';
     html += '<div class="kicker">Data</div><div class="glass card" style="padding:6px 18px">' +
-      act('export', 'download', 'Export backup', 'Progress, folders and courses in one file') + act('restore', 'upload', 'Restore backup', 'Replaces everything on this phone') + act('sample', 'book', 'Reinstall sample courses', 'Calculus: A First Look · Engram Sampler') + '</div>';
+      act('export', 'download', 'Export backup', 'Progress, folders and courses in one file') + act('restore', 'upload', 'Restore backup', 'Replaces everything on this phone') +
+      '<div class="set"><div class="t"><div>Automatic backup</div><div>' + (s.autoBackup === false ? 'Off' : st().autoErr ? 'The last one didn\'t save: ' + esc(st().autoErr) : 'Once a day, to Download/Engram' + (st().autoAt ? ' · last ' + fmtDay(st().autoAt) : '')) + '</div></div><button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button></div>' +
+      act('bin', 'trash', 'Recently removed', 'Courses and decks, kept for 30 days') + act('sample', 'book', 'Reinstall sample courses', 'Biology · Calculus: A First Look · Engram Sampler') + '</div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
       '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
     return html;
@@ -301,6 +303,7 @@
         var les = lessons[i] || { steps: [] }, parts = [];
         (les.steps || []).forEach(function (s) {
           if (s.type === 'text') parts.push({ t: 'md', md: s.md });
+          else if (s.type === 'scene') parts.push({ t: 'md', md: (s.title ? '### ' + s.title + '\n\n' : '') + s.frames.map(function (f) { return f.md + (f.more ? '\n\n' + f.more : ''); }).join('\n\n') });
           else if (s.type === 'graph') parts.push({ t: 'graph', spec: s, md: s.md || '' });
           else if (s.type === 'explain') parts.push({ t: 'qa', q: s.prompt, a: s.model });
           else if (s.type === 'words') parts.push({ t: 'words', step: s, md: (s.ids || []).map(function (id) { var v = E.Vocab.get(cid, id); return v ? v.word + ' ' + (v.reading || '') + ' ' + v.meaning + ' ' + (v.example || '') : ''; }).join(' ') });
