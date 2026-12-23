@@ -1,0 +1,813 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fuel",
+   "type": "scene",
+   "title": "The power is out",
+   "alt": "A generator's fuel tank holding 12 gallons, drawn as six blocks of 2 gallons each.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M130 26H210Q222 26 222 38V164Q222 176 210 176H130Q118 176 118 164V38Q118 26 130 26Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M131 148H209Q214 148 214 153V163Q214 168 209 168H131Q126 168 126 163V153Q126 148 131 148Z",
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M131 125H209Q214 125 214 130V140Q214 145 209 145H131Q126 145 126 140V130Q126 125 131 125Z",
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M131 102H209Q214 102 214 107V117Q214 122 209 122H131Q126 122 126 117V107Q126 102 131 102Z",
+     "color": "mint"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M131 79H209Q214 79 214 84V94Q214 99 209 99H131Q126 99 126 94V84Q126 79 131 79Z",
+     "color": "mint"
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "d": "M131 56H209Q214 56 214 61V71Q214 76 209 76H131Q126 76 126 71V61Q126 56 131 56Z",
+     "color": "mint"
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "d": "M131 33H209Q214 33 214 38V48Q214 53 209 53H131Q126 53 126 48V38Q126 33 131 33Z",
+     "color": "mint"
+    },
+    {
+     "id": "cap",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "12 gallons",
+     "size": 19
+    },
+    {
+     "id": "rate",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "burns 2 gallons an hour",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The power is out. Your generator has **12 gallons** of fuel and burns **2 gallons every hour**."
+    },
+    {
+     "md": "An hour in, 10 gallons are left. How long until it runs dry? And what does running out look like on a graph?",
+     "set": {
+      "b5": {
+       "o": 0
+      },
+      "cap": {
+       "text": "10 gallons after 1 hour"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "A line that goes down",
+   "alt": "A graph of fuel against hours. The line starts at 12 gallons and falls 2 gallons every hour, reaching zero at 6 hours.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M89.4 220V16M128.9 220V16M168.3 220V16M207.7 220V16M247.1 220V16M286.6 220V16M326 220V16M50 190.9H326M50 161.7H326M50 132.6H326M50 103.4H326M50 74.3H326M50 45.1H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 89.4,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 128.9,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 168.3,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 207.7,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 247.1,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 286.6,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax7",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "7",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 195.1,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 165.9,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 136.8,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 107.6,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 78.5,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 43,
+     "y": 49.3,
+     "text": "12",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay7",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "14",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "gallons",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 45.1L286.6 220",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 50,
+     "y": 45.1,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 89.4,
+     "y": 74.3,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 128.9,
+     "y": 103.4,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M89.4 74.3H128.9V103.4",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 109.1,
+     "y": 66.3,
+     "text": "1",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 136.9,
+     "y": 93.9,
+     "text": "−2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 322.1,
+     "y": 43.7,
+     "text": "",
+     "size": 20,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "xi",
+     "shape": "ball",
+     "x": 286.6,
+     "y": 220,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "xt",
+     "shape": "text",
+     "x": 286.6,
+     "y": 182.1,
+     "text": "empty",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot the fuel. At 0 hours: 12 gallons. After 1 hour: 10. After 2 hours: 8."
+    },
+    {
+     "md": "Join the points. For each hour along, the line goes **down** 2. A drop is a negative rise, so the slope is **−2**.",
+     "set": {
+      "ln": {
+       "o": 1
+      },
+      "st": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It starts at 12, so b = 12. The line is **y = −2x + 12**. A negative slope means the amount is shrinking.",
+     "set": {
+      "r": {
+       "text": "y = −2x + 12"
+      }
+     }
+    },
+    {
+     "md": "The tank is empty where the line reaches the x-axis: where y = 0. Solve 12 − 2x = 0, and x = **6 hours**. That crossing is the **x-intercept**.",
+     "set": {
+      "xi": {
+       "o": 1
+      },
+      "xt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "falls",
+   "type": "choice",
+   "prompt": "Which line falls as you go to the right?",
+   "options": [
+    "y = −3x + 9",
+    "y = 3x − 9",
+    "y = 9 + 3x"
+   ],
+   "answer": 0,
+   "explain": "A line falls when its slope, the number multiplying x, is negative.",
+   "feedback": [
+    null,
+    "Its slope is 3, which is positive. The − 9 only moves where it starts.",
+    "That's y = 3x + 9 in a different order. Its slope is 3."
+   ],
+   "review": false
+  },
+  {
+   "id": "candle-m",
+   "type": "input",
+   "prompt": "A candle is 20 cm tall and burns down 4 cm an hour, so its height is 20 − 4h. What is the slope of that line?",
+   "answer": -4,
+   "explain": "The height drops 4 for every hour along, so the slope is −4.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "It's getting shorter, so the slope is negative: −4."
+    },
+    {
+     "answer": 20,
+     "feedback": "20 is where it starts: the y-intercept. The slope is the number multiplying h."
+    }
+   ]
+  },
+  {
+   "id": "candle-0",
+   "type": "input",
+   "prompt": "A candle is 20 cm tall and burns down 4 cm an hour: height = 20 − 4h. After how many hours has it burned out?",
+   "answer": 5,
+   "explain": "It's gone when the height is 0. Solve 20 − 4h = 0: 4h = 20, so h = 5.",
+   "unit": "hours",
+   "mistakes": [
+    {
+     "answer": 16,
+     "feedback": "That's the height after 1 hour. Solve 20 − 4h = 0."
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "type": "graph",
+   "md": "The outage could last 8 hours. Turn the generator down so it sips its fuel more slowly. **Slide the burn rate until 12 gallons last exactly 8 hours.**",
+   "x": [
+    -0.9,
+    10.5
+   ],
+   "y": [
+    -1.6,
+    14.5
+   ],
+   "gridX": 1,
+   "gridY": 2,
+   "yLabel": "gallons",
+   "params": [
+    {
+     "name": "r",
+     "label": "burn rate",
+     "min": 1,
+     "max": 4,
+     "value": 2
+    }
+   ],
+   "plots": [
+    {
+     "expr": "12 - r*x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "12/r"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "8",
+     "y": "0",
+     "color": "#FFD98F",
+     "hollow": true,
+     "label": "8 hours"
+    },
+    {
+     "x": "12/r",
+     "y": "0",
+     "color": "#9FE9DC"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "runs dry after",
+     "expr": "12/r",
+     "digits": 1,
+     "unit": "hours"
+    }
+   ],
+   "goal": {
+    "expr": "12/r",
+    "equals": 8,
+    "tolerance": 0.05,
+    "text": "Make the fuel last 8 hours"
+   },
+   "explain": "At 1.5 gallons an hour, 12 gallons last 12 ÷ 1.5 = 8 hours. A flatter line takes longer to reach zero."
+  },
+  {
+   "id": "kinds",
+   "type": "scene",
+   "title": "Three kinds of slope",
+   "alt": "Three small graphs: a rising line with a positive slope, a flat line with zero slope, and a falling line with a negative slope.",
+   "items": [
+    {
+     "id": "ax0",
+     "shape": "path",
+     "d": "M24 62V150H108",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ln0",
+     "shape": "path",
+     "d": "M32 136L100 80",
+     "color": "mint",
+     "line": 4.5
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 66,
+     "y": 182,
+     "text": "positive",
+     "size": 16
+    },
+    {
+     "id": "w0",
+     "shape": "text",
+     "x": 66,
+     "y": 206,
+     "text": "growing",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ax1",
+     "shape": "path",
+     "d": "M128 62V150H212",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "ln1",
+     "shape": "path",
+     "d": "M136 108L204 108",
+     "color": "sky",
+     "line": 4.5,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 182,
+     "text": "zero",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "w1",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "steady",
+     "size": 13,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ax2",
+     "shape": "path",
+     "d": "M232 62V150H316",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "ln2",
+     "shape": "path",
+     "d": "M240 80L308 136",
+     "color": "coral",
+     "line": 4.5,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 274,
+     "y": 182,
+     "text": "negative",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "text",
+     "x": 274,
+     "y": 206,
+     "text": "shrinking",
+     "size": 13,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Rising to the right: a **positive** slope. Something is growing, like savings or a plant."
+    },
+    {
+     "md": "Flat: a slope of **zero**. Nothing changes as x grows, like a flat monthly fee.",
+     "set": {
+      "ax1": {
+       "o": 1
+      },
+      "ln1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "w1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Falling to the right: a **negative** slope. Something is being used up, like fuel or a candle.",
+     "set": {
+      "ax2": {
+       "o": 1
+      },
+      "ln2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kinds-q",
+   "type": "match",
+   "prompt": "Match each situation to the slope of its line.",
+   "pairs": [
+    [
+     "Savings growing by \\$50 a week",
+     "slope 50"
+    ],
+    [
+     "A battery losing 10% an hour",
+     "slope −10"
+    ],
+    [
+     "A flat \\$60 fee, however much you use",
+     "slope 0"
+    ]
+   ],
+   "explain": "Growing is positive, shrinking is negative, and no change is zero."
+  },
+  {
+   "id": "book",
+   "type": "input",
+   "prompt": "A book has 300 pages and you read 25 a night: pages left = 300 − 25n. After how many nights is it finished?",
+   "answer": 12,
+   "explain": "It's finished when the pages left reach 0. Solve 300 − 25n = 0: 25n = 300, so n = 12.",
+   "unit": "nights"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A line that falls to the right has a {{negative}} slope. A {{flat}} line has slope 0. The x-intercept is where {{y}} = 0.",
+   "distractors": [
+    "positive",
+    "x"
+   ],
+   "explain": "Down means negative, and running out means y has reached 0.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "12 gallons, burning 2 gallons an hour. When does the generator run dry?",
+   "options": [
+    "After 6 hours",
+    "After 10 hours",
+    "After 24 hours"
+   ],
+   "answer": 0,
+   "explain": "Solve 12 − 2x = 0: 2x = 12, so x = 6.",
+   "feedback": [
+    null,
+    "That's 12 − 2. Each hour takes 2 gallons, so divide.",
+    "That multiplies. Divide the 12 gallons by 2 an hour."
+   ],
+   "review": false,
+   "label": "Back to the generator"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is the slope of the line y = 30 − 5x?",
+   "answer": -5,
+   "explain": "The number multiplying x is −5.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "The 5x is being subtracted, so the slope is −5."
+    },
+    {
+     "answer": 30,
+     "feedback": "30 is the y-intercept. The slope multiplies x."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Where does the line y = 30 − 5x reach the x-axis? Solve 30 − 5x = 0.",
+   "answer": 6,
+   "explain": "5x = 30, so x = 6.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A pool holds 600 gallons and drains 50 gallons a minute. Which formula gives the water left after t minutes?",
+   "options": [
+    "600 − 50t",
+    "50 − 600t",
+    "600 + 50t"
+   ],
+   "answer": 0,
+   "explain": "It starts at 600 and loses 50 each minute.",
+   "feedback": [
+    null,
+    "That starts at 50 and loses 600 a minute.",
+    "That pool would be filling, not draining."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A line with a slope of 0 is flat.",
+   "answer": true,
+   "explain": "It rises 0 for every 1 along.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A line passes through (0, 8) and (4, 0). What is its slope?",
+   "options": [
+    "−2",
+    "2",
+    "−0.5"
+   ],
+   "answer": 0,
+   "explain": "The y drops by 8 while x grows by 4: −8 ÷ 4 = −2.",
+   "feedback": [
+    null,
+    "It falls from left to right, so the slope is negative.",
+    "That's run ÷ rise. Slope is rise ÷ run: −8 ÷ 4."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A phone is at 80% and loses 10% an hour. After how many hours is it at 0%?",
+   "answer": 8,
+   "explain": "Solve 80 − 10h = 0: h = 8.",
+   "pool": true,
+   "review": false,
+   "unit": "hours"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "The temperature outside is plotted against time, and the line slopes down. What is happening?",
+   "options": [
+    "It's getting colder",
+    "It's getting warmer",
+    "The temperature is holding steady"
+   ],
+   "answer": 0,
+   "explain": "A falling line means the y-value, here the temperature, is shrinking.",
+   "feedback": [
+    null,
+    "A warming day would be a rising line.",
+    "A steady temperature would be a flat line."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

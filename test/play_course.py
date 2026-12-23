@@ -6,7 +6,8 @@
 Every question must come back as correct, closing ("pool") questions included: the copy it plays asks all of them.
 The page must raise no errors and every lesson must reach its end. Exits 1 otherwise.
 SHOTS=<folder> also saves a phone-sized picture of every screen (use it with one or two lesson ids).
-It knows scene, text, choice, truefalse, input, match, order, build and cloze steps, and graphs without a goal.
+It knows scene, text, choice, truefalse, input, match, order, build, cloze and graph steps. A graph's goal is met the way
+a finger would: it works out where the sliders have to be, then moves them (snapping included) and presses Check.
 Needs Python Playwright and Chrome (set CHROME to its path if Playwright has no browser of its own)."""
 import json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from playwright.sync_api import sync_playwright
@@ -30,6 +31,19 @@ STATE = '''() => { const c = Engram.Player._cur(); if (!c) return null; if (docu
   const e = c.queue[c.index]; if (!e) return { done: true }; const s = e.step;
   return { id: s.id, type: s.type, answer: s.answer, frames: (s.frames || []).length, pairs: (s.pairs || []).length, items: (s.items || []).length,
            blanks: (String(s.text || '').match(/\\{\\{/g) || []).length, index: c.index, btn: (document.querySelector('#player .pfoot .btn') || {}).textContent, goal: s.goal || null, params: s.params || null }; }'''
+# where do the sliders have to be for the goal? scan their ranges, then move them like a finger would
+SOLVE = '''() => { const c = Engram.Player._cur(), s = c.queue[c.index].step, g = s.goal, defs = {};
+  (s.plots || []).forEach(p => { if (p.name) defs[p.name] = p.expr; });
+  const f = new EngramExpr.Scope(defs).compile(String(g.expr)), P = s.params || [], N = P.length > 1 ? 240 : 4800;
+  const miss = v => { const y = f(v); if (typeof y !== 'number' || !isFinite(y)) return Infinity;
+    if (g.equals != null) return Math.abs(y - g.equals);
+    return g.below != null && g.above != null ? Math.abs(y - (g.below + g.above) / 2) : g.below != null ? y : -y; };
+  let best = null, least = Infinity;
+  (function scan(i, v) { if (i === P.length) { const m = miss(v); if (m < least) { least = m; best = Object.assign({}, v); } return; }
+    for (let k = 0; k <= N; k++) { v[P[i].name] = +(P[i].min + (P[i].max - P[i].min) * k / N).toFixed(6); scan(i + 1, v); } })(0, {});
+  if (!best) return { ready: false, why: 'no slider setting gets near the goal' };
+  P.forEach((p, i) => { const sl = document.querySelector('#player [data-p="' + i + '"]'); sl.value = best[p.name]; sl.dispatchEvent(new Event('input', { bubbles: true })); });
+  return { set: best, ready: !!(c.ctl && c.ctl.ready && c.ctl.ready()) }; }'''
 bad = []
 try:
     for _ in range(100):
@@ -57,14 +71,15 @@ try:
                 if t in ('scene', 'text'):
                     snap('a'); pg.click(foot); pg.wait_for_timeout(120 if not SHOTS else 200)
                     continue
+                if t == 'graph' and not s.get('goal'):
+                    snap('a'); pg.wait_for_timeout(200); pg.click(foot); pg.wait_for_timeout(200); continue
+                asked += 1
                 if t == 'graph':
                     snap('a')
-                    if s.get('goal'):
-                        ok = pg.evaluate('''() => { const c = Engram.Player._cur(), e = c.queue[c.index]; return !!(c.ctl && c.ctl.solve && (c.ctl.solve(), true)); }''')
-                        if not ok: wrong.append(s['id'] + ' (graph goal: no way to solve it from the test)'); break
-                    pg.wait_for_timeout(200); pg.click(foot); pg.wait_for_timeout(200); continue
-                asked += 1
-                if t == 'choice':
+                    got = pg.evaluate(SOLVE); pg.wait_for_timeout(150)
+                    if os.environ.get('DBG'): print('      goal:', got)
+                    if not got.get('ready'): wrong.append('%s (graph goal not met with the sliders at %s) %s' % (s['id'], got.get('set'), got.get('why', ''))); break
+                elif t == 'choice':
                     for a in (s['answer'] if isinstance(s['answer'], list) else [s['answer']]): pg.click('#player .opt[data-o="%d"]' % a)
                 elif t == 'truefalse': pg.click('#player .opt[data-v="%d"]' % (1 if s['answer'] else 0))
                 elif t == 'input':

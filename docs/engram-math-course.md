@@ -2,7 +2,7 @@
 
 The math track of Ev's Traveler Path, rebuilt in December 2026 in the same style as `ev.biology2` and `ev.chemistry2`: each lesson works out one real question with moving pictures, a question after every picture, closing questions until three in a row are right, and numbers he can do in his head. `ENGRAM-COURSE-GUIDE.md` is the standard.
 
-**Status: 1.0.0 (Engram 2.26.0), `"draft": true`.** Units 1 to 3 are built: 19 lessons, 32 cards. Folder Fundamentals, accent `#BFD2FF`, icon 📐, `subject: "Mathematics"`, `sequential: false`. Take `draft` out of `tools/mathcourse/build.py` only when the last unit is in.
+**Status: 1.0.0 (Engram 2.26.0), `"draft": true`.** Units 1 to 5 are built: 32 lessons, 54 cards, about four and a half hours. Folder Fundamentals, accent `#BFD2FF`, icon 📐, `subject: "Mathematics"`, `sequential: false`. Take `draft` out of `tools/mathcourse/build.py` only when the last unit is in.
 
 ## Units
 
@@ -13,13 +13,13 @@ Built (ids are permanent):
 | `numbers` · Below zero and in between | `below-zero`, `debts`, `two-negatives`, `third-pound`, `leftovers`, `recipe`, `numbers-mix` |
 | `percents` · Percents and ratios | `tip`, `sale`, `back-to-even`, `better-buy`, `dressing`, `percents-mix` |
 | `powers` · Order and powers | `calculators`, `folding`, `pizza-size`, `sunlight`, `tiny`, `powers-mix` |
+| `letters` · Letters for numbers | `plumber`, `number-trick`, `solve-bill`, `two-plans`, `fahrenheit`, `budget`, `letters-mix` |
+| `lines` · Straight lines | `formula-picture`, `ramp`, `line-equation`, `tank`, `crossing`, `lines-mix` |
 
 Planned, in this order. The questions are suggestions to start from, not decisions:
 
 | Unit | Covers | Possible lesson questions |
 |---|---|---|
-| `letters` · Letters for numbers | Formulas, simplifying, equations, rearranging, inequalities | How a plumber's quote works for any job. Why a “think of a number” trick always works. The bill was \$210: how long was he there? When the pricier gym becomes the cheaper one. Celsius to Fahrenheit and back. How many people can you feed on \$100? |
-| `lines` · Straight lines | Coordinates, slope, y = mx + b, intercepts, two lines crossing | What a graph really shows. How steep a wheelchair ramp can be. The two numbers behind any straight line. When the tank runs dry. Gas car or electric: when does the pricier one win? |
 | `curves` · Curves | Functions, quadratics, exponentials, logs, sequences | How high a thrown ball goes. The biggest garden from one roll of fence. How long money takes to double. What “ten times louder” means. When coffee wears off. |
 | `angles` · Triangles and waves | Pythagoras, similar triangles, sine and cosine, radians, waves | How big a 65-inch TV really is. Measuring a tree by its shadow. Roof pitch. Where you are on a Ferris wheel. Why a note has a pitch. |
 | `change` · How fast? | Limits, derivatives, rules, maxima and minima, e | What a speedometer measures. The slope of a curve. The price that earns the most. Why e turns up in growth. |
@@ -31,18 +31,23 @@ Planned, in this order. The questions are suggestions to start from, not decisio
 
 ## How it's built
 
-- **Source:** `tools/mathcourse/` (`u1.py`, `u2.py`, `u3.py`, one per unit, and the helpers in `kit.py`). `python3 tools/mathcourse/build.py` writes `course-src/mathematics`; `--check` confirms the JSON still matches the sources. Edit the Python and rebuild. A fix made straight in the JSON has to be made in the Python too.
-- **A new unit:** add `u4.py` with a `build(C)` like the others, import it in `build.py`, bump `HEAD["version"]`, and update the “So far” line of the description and the tables above. Never rename a unit, lesson, step or card id.
-- **Checks, in this order:** the kit's own asserts (frame length, review items, closing questions, a question he has to produce); `node assets/web/js/validate.js course-src/mathematics` (0 errors, 0 warnings); `python3 tools/frames/shoot.py course-src/mathematics <folder>` and look at every sheet; `python3 test/play_course.py course-src/mathematics` (plays every lesson in the real app and answers from the key); then re-read every question and work out each answer again by hand.
+- **Source:** `tools/mathcourse/` (`u1.py` to `u5.py`, one per unit, and the helpers in `kit.py`). `python3 tools/mathcourse/build.py` writes `course-src/mathematics`; `--check` confirms the JSON still matches the sources. Edit the Python and rebuild. A fix made straight in the JSON has to be made in the Python too.
+- **A new unit:** add `u6.py` with a `build(C)` like the others, import it in `build.py`, bump `HEAD["version"]` once 1.0.0 has shipped, and update the “So far” line of the description and the tables above. Never rename a unit, lesson, step or card id.
+- **Checks, in this order:** the kit's own asserts (frame length, review items, closing questions, a question he has to produce); `node assets/web/js/validate.js course-src/mathematics` (0 errors, 0 warnings); `python3 tools/frames/shoot.py course-src/mathematics <folder>` and look at every sheet; `python3 test/play_course.py course-src/mathematics` (plays every lesson in the real app and answers from the key, and meets each graph's goal by moving its sliders); `SHOTS=<folder> python3 test/play_course.py course-src/mathematics <lesson>` and look at the `graph` steps, which the frame sheets don't draw; then `python3 tools/mathcourse/dump.py <unit>` and work out every answer on that sheet again by hand.
 
 ## Look and conventions
 
 - **Colors mean the same thing everywhere:** mint is the amount being followed (filled parts, a marker, the answer); an outline is an empty part; sand is an everyday object (pizza, paper, a jar, a receipt); sky is a second amount being compared; amber is something to notice; coral is a debt or what was taken off (never “wrong”).
 - **Pictures from the kit:** `numline` (number line, zero in amber, hops with `hop`), `bar` and `pie` (parts as outlines, filled parts solid), `cells` (area grids), `dots` on a 10 × 10 grid for percents, `chip` (a card with a word), `frac` (a stacked fraction), `eqlines` (working lined up on its equals signs) and `rich` (words with real raised exponents: write `"10^-1 ÷ 10^-4"`). `rich` places each piece from measured character widths (`jost500.json`, made by `measure.py`), because the raised digits that the font and its fallback supply don't match.
+- **Algebra pictures:** a box is the unknown and dots are ones (`number-trick`); `Scale` is a balance whose pans carry boxes and dots and can tip (`solve-bill`, `two-plans`); working is written with `eqlines`, with the step taken noted in amber beside it.
+- **Graphs:** `axes` draws a plane that looks like the app's own `graph` step: faint grid, axis names in mint, numbers every grid line or every other. Teaching happens in scenes, one thing added a frame (points, then the line, then a reading). One `graph` step a lesson lets him steer: drag a point, tilt a line, match a dashed line with m and b, change a rate. Give it a goal, round snap points (the slider's range decides them) and an `explain`. The line being followed is mint and a second line is sky in both: `u5.py` has the matching hex colours for graph steps.
+- **A question about a graph carries its picture:** `pic=pic("plot", 2)` for a frame of an earlier scene, or `pic=own(scene)` for one made for the question (`small()` in `u5.py` draws a plain 0-to-10 grid). Put the points to be read on grid crossings.
 - **Fractions and powers in prose** are KaTeX: `F(3, 4)`, `P(10, -3)`. In answer options, fractions are set at full size. A fraction answer is asked for as one part (“it's ?/8: give the top number”).
-- **Words:** “top number” and “bottom number” for fractions (numerator and denominator are not used yet); “brackets, also called parentheses”; a minus sign is `−`, never a hyphen; dollar amounts are `\\$40` in prose and plain `$40` inside a picture.
+- **Equations are plain text**, not KaTeX: `2x + 3 = 11`, `y = −2x + 12`. A number answer is asked for as one number (“the answer is ?n: give the number”). One typed formula at most a lesson (`math=True`, as in `line-equation`).
+- **Words:** “a letter that stands for a number” first, then “variable”; “multiply out” a bracket; “like terms”; “slope = rise ÷ run”, then “the rate”; “y-intercept” and “x-intercept”; “where two lines cross”, then “system”. “top number” and “bottom number” for fractions (numerator and denominator are not used yet); “brackets, also called parentheses”; a minus sign is `−`, never a hyphen; dollar amounts are `\\$40` in prose and plain `$40` inside a picture.
 - **Each lesson:** the problem (one scene, two frames), three or four show-then-ask rounds, the rule as a cloze, one question that puts it together, back to the problem, then 6 or 7 closing questions from other everyday places. Each unit ends with a mixed review told as one story. Two cards a lesson. Most closing questions are `"review": false`.
-- **Later lessons lean on earlier ones on purpose:** `tiny` uses “subtracting a negative adds” from `debts`; `powers-mix` uses the order of operations with a power.
+- **Later lessons lean on earlier ones on purpose:** `tiny` uses “subtracting a negative adds” from `debts`; `powers-mix` uses the order of operations with a power; the plumber's cost = 50 + 40h runs from `plumber` through `solve-bill` to `formula-picture`, `ramp` and `line-equation`; `crossing` is `two-plans` again, this time as two lines; `budget` flips an inequality using the number line from `below-zero`.
+- **Facts checked:** the A&W third-pound story (`third-pound`); sunlight's 93,000,000 miles at 186,000 miles a second (`sunlight`); the ADA's limit of 1 inch of rise for every 12 inches of ramp, with up to 30 inches of rise in one run (`ramp`, 2010 ADA Standards 405.2 and 405.6). The espresso machine's prices in `crossing` are round numbers for the sum, not a quote.
 
 ## The earlier course (`ev.mathematics`, lost in December 2026)
 

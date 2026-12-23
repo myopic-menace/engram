@@ -54,7 +54,7 @@ def calculators(C):
     for i, (t_, sz) in enumerate([("10 − 4 + 2", 26), ("= 6 + 2", 22), ("= 8", 24)]):
         l.text("a%d" % i, 170, 82 + i * 50, t_, sz)
     for i, t_ in enumerate(["1 · brackets", "2 · powers, like 3²", "3 · × and ÷, left to right", "4 · + and −, left to right"]):
-        l.rect("c%d" % i, 40, 26 + i * 54, 260, 42, "slate", r=10, o=0)
+        l.rect("c%d" % i, 40, 26 + i * 54, 260, 42, "slate", r=10, o=0, line=2.5)
         l.text("t%d" % i, 58, 53 + i * 54, t_, 17, anchor="start", o=0)
     l.frame("Adding and subtracting have the same rank, so do them **left to right**: 10 − 4 + 2 is 6 + 2 = **8**. Multiplying and dividing work the same way.")
     l.frame("Here's the whole order, top to bottom. Powers are the next lesson: 3² means 3 × 3. Many people remember the order as **PEMDAS**.",

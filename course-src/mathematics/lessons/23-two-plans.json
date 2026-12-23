@@ -1,0 +1,753 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gyms",
+   "type": "scene",
+   "title": "Two gyms",
+   "alt": "Gym A: 90 dollars to join and 30 a month. Gym B: no joining fee and 45 a month.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M42 56H146Q160 56 160 70V152Q160 166 146 166H42Q28 166 28 152V70Q28 56 42 56Z",
+     "color": "sand"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 94,
+     "y": 88,
+     "text": "Gym A",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 94,
+     "y": 120,
+     "text": "$90 to join",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 94,
+     "y": 144,
+     "text": "$30 a month",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M194 56H298Q312 56 312 70V152Q312 166 298 166H194Q180 166 180 152V70Q180 56 194 56Z",
+     "color": "sky"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 246,
+     "y": 88,
+     "text": "Gym B",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 246,
+     "y": 120,
+     "text": "no joining fee",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 246,
+     "y": 144,
+     "text": "$45 a month",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Gym A costs **\\$90 to join**, then **\\$30 a month**. Gym B has no joining fee, but costs **\\$45 a month**."
+    },
+    {
+     "md": "At first B is cheaper. Stay long enough and A wins. In which month have you paid exactly the **same** at both?",
+     "set": {
+      "r": {
+       "text": "the same total, in which month?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "Try some months",
+   "alt": "A table of total cost at each gym after 2, 4 and 6 months. They match at 6 months: 270 dollars.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 70,
+     "y": 44,
+     "text": "months",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "Gym A",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 270,
+     "y": 44,
+     "text": "Gym B",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "v00",
+     "shape": "text",
+     "x": 70,
+     "y": 88,
+     "text": "2",
+     "size": 20
+    },
+    {
+     "id": "v01",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "$150",
+     "size": 20
+    },
+    {
+     "id": "v02",
+     "shape": "text",
+     "x": 270,
+     "y": 88,
+     "text": "$90",
+     "size": 20
+    },
+    {
+     "id": "v10",
+     "shape": "text",
+     "x": 70,
+     "y": 130,
+     "text": "4",
+     "size": 20
+    },
+    {
+     "id": "v11",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "$210",
+     "size": 20
+    },
+    {
+     "id": "v12",
+     "shape": "text",
+     "x": 270,
+     "y": 130,
+     "text": "$180",
+     "size": 20
+    },
+    {
+     "id": "v20",
+     "shape": "text",
+     "x": 70,
+     "y": 172,
+     "text": "6",
+     "size": 20,
+     "o": 0
+    },
+    {
+     "id": "v21",
+     "shape": "text",
+     "x": 170,
+     "y": 172,
+     "text": "$270",
+     "size": 20,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v22",
+     "shape": "text",
+     "x": 270,
+     "y": 172,
+     "text": "$270",
+     "size": 20,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 20,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Try some months. A starts out behind because of its \\$90 fee, but B's total climbs faster."
+    },
+    {
+     "md": "At month 6 they are level: \\$270 each. Trial and error works, but it's slow. Instead, set the two costs **equal**: 90 + 30m = 45m.",
+     "set": {
+      "v20": {
+       "o": 1
+      },
+      "v21": {
+       "o": 1
+      },
+      "v22": {
+       "o": 1
+      },
+      "r": {
+       "text": "90 + 30m = 45m"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "type": "scene",
+   "title": "A letter on both sides",
+   "alt": "A balance with two boxes and six ones on the left and five boxes on the right.",
+   "items": [
+    {
+     "id": "scst",
+     "shape": "path",
+     "d": "M144 176L196 176L175 58L165 58Z",
+     "color": "slate"
+    },
+    {
+     "id": "scbm",
+     "shape": "path",
+     "x": 170,
+     "y": 58,
+     "d": "M-96 0H96",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "scLh",
+     "shape": "path",
+     "x": 74,
+     "y": 58,
+     "d": "M0 0L-44.0 42M0 0L44.0 42",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scLp",
+     "shape": "path",
+     "x": 74,
+     "y": 58,
+     "d": "M-46.5 42H46.5Q50 42 50 45.5V45.5Q50 49 46.5 49H-46.5Q-50 49 -50 45.5V45.5Q-50 42 -46.5 42Z",
+     "color": "slate"
+    },
+    {
+     "id": "scRh",
+     "shape": "path",
+     "x": 266,
+     "y": 58,
+     "d": "M0 0L-44.0 42M0 0L44.0 42",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scRp",
+     "shape": "path",
+     "x": 266,
+     "y": 58,
+     "d": "M-46.5 42H46.5Q50 42 50 45.5V45.5Q50 49 46.5 49H-46.5Q-50 49 -50 45.5V45.5Q-50 42 -46.5 42Z",
+     "color": "slate"
+    },
+    {
+     "id": "scpv",
+     "shape": "ball",
+     "x": 170,
+     "y": 58,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 36,
+     "y": 100
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 55,
+     "y": 100
+    },
+    {
+     "id": "ld",
+     "shape": "dots",
+     "at": [
+      [
+       8,
+       -7
+      ],
+      [
+       22,
+       -7
+      ],
+      [
+       36,
+       -7
+      ],
+      [
+       8,
+       -20
+      ],
+      [
+       22,
+       -20
+      ],
+      [
+       36,
+       -20
+      ]
+     ],
+     "n": 6,
+     "r": 6,
+     "color": "mint",
+     "x": 74,
+     "y": 100
+    },
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 228,
+     "y": 100
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 247,
+     "y": 100
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 266,
+     "y": 100
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 285,
+     "y": 100
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "d": "M-4 -22H4Q8 -22 8 -18V-4Q8 0 4 0H-4Q-8 0 -8 -4V-18Q-8 -22 -4 -22Z",
+     "color": "amber",
+     "x": 304,
+     "y": 100
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "2x + 6 = 5x",
+     "size": 22
+    }
+   ],
+   "frames": [
+    {
+     "md": "A letter on both sides is still a balance. Two boxes and 6 weigh the same as five boxes: 2x + 6 = 5x."
+    },
+    {
+     "md": "Take **two boxes off each side**. It stays level, and now the boxes are all on one side: 6 = 3x.",
+     "set": {
+      "l0": {
+       "o": 0
+      },
+      "l1": {
+       "o": 0
+      },
+      "r3": {
+       "o": 0
+      },
+      "r4": {
+       "o": 0
+      },
+      "r": {
+       "text": "6 = 3x"
+      }
+     }
+    },
+    {
+     "md": "Three boxes weigh 6, so one box weighs 2. **x = 2**. Check: 2 × 2 + 6 = 10, and 5 × 2 = 10.",
+     "set": {
+      "r1": {
+       "o": 0
+      },
+      "r2": {
+       "o": 0
+      },
+      "ld": {
+       "n": 2
+      },
+      "r": {
+       "text": "2 = x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "both1",
+   "type": "input",
+   "prompt": "Solve **5x = 2x + 12**.",
+   "answer": 4,
+   "explain": "Take 2x from both sides: 3x = 12. Divide by 3: x = 4.",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "After taking 2x from both sides you have 3x = 12. Divide by 3."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "To solve 7x = 3x + 20, what is a good first step?",
+   "options": [
+    "Subtract 3x from both sides",
+    "Subtract 7x from the left side only",
+    "Divide 20 by 7"
+   ],
+   "answer": 0,
+   "explain": "That leaves the letter on one side only: 4x = 20.",
+   "feedback": [
+    null,
+    "Whatever you do, do it to both sides.",
+    "The 7 multiplies x, not the 20. Collect the x terms first."
+   ],
+   "review": false
+  },
+  {
+   "id": "gym-solve",
+   "type": "scene",
+   "title": "Back to the gyms",
+   "alt": "The gym equation solved: 90 + 30m = 45m becomes 90 = 15m, so m = 6.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 47.1,
+     "y": 74,
+     "text": "90 + 30m",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 157.4,
+     "y": 74,
+     "text": "= 45m",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 121.5,
+     "y": 126,
+     "text": "90",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 157.4,
+     "y": 126,
+     "text": "= 15m",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 135.9,
+     "y": 178,
+     "text": "6",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 157.4,
+     "y": 178,
+     "text": "= m",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 232,
+     "y": 100,
+     "text": "subtract 30m",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 232,
+     "y": 152,
+     "text": "divide by 15",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The gyms cost the same when 90 + 30m = 45m."
+    },
+    {
+     "md": "Subtract 30m from both sides. On the right, 45m − 30m = 15m. So **90 = 15m**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Divide both sides by 15: **m = 6**. They cost the same at 6 months. Before that B is cheaper, and after it A is.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "both2",
+   "type": "input",
+   "prompt": "Solve **4x + 3 = x + 15**.",
+   "answer": 4,
+   "explain": "Take x from both sides: 3x + 3 = 15. Subtract 3: 3x = 12. Divide by 3: x = 4.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "There's an x on the right too. Take x from both sides first: 3x + 3 = 15."
+    }
+   ]
+  },
+  {
+   "id": "year",
+   "type": "choice",
+   "prompt": "You plan to stay **12 months**. Which gym costs less in total?",
+   "options": [
+    "Gym A: \\$450 against \\$540",
+    "Gym B: \\$540 against \\$450",
+    "They cost the same"
+   ],
+   "answer": 0,
+   "explain": "A: 90 + 30 × 12 = 450. B: 45 × 12 = 540. Past the 6-month mark, A is ahead.",
+   "feedback": [
+    null,
+    "\\$540 is B's total, and it's the higher one.",
+    "They only match at 6 months."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "When the letter is on both sides, first {{subtract}} the smaller letter term from both sides. Then solve as usual. The answer is where the two sides are {{equal}}.",
+   "distractors": [
+    "add",
+    "different"
+   ],
+   "explain": "Get the letter onto one side, then undo what's left.",
+   "label": "The rule"
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the steps for solving **6x = 2x + 20** in order.",
+   "items": [
+    "Subtract 2x from both sides: 4x = 20",
+    "Divide both sides by 4: x = 5",
+    "Check: 6 × 5 = 30, and 2 × 5 + 20 = 30"
+   ],
+   "explain": "Collect the x terms, divide, then check both sides."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Gym A: \\$90 to join and \\$30 a month. Gym B: \\$45 a month. When have you paid the same at both?",
+   "options": [
+    "After 6 months",
+    "After 2 months",
+    "After 3 months"
+   ],
+   "answer": 0,
+   "explain": "90 + 30m = 45m, so 90 = 15m and m = 6.",
+   "feedback": [
+    null,
+    "That's 90 ÷ 45. B gains on A by only \\$15 a month, not \\$45.",
+    "That's 90 ÷ 30. The gap closes by \\$15 a month: 45 − 30."
+   ],
+   "review": false,
+   "label": "Back to the gyms"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Solve **3x + 10 = 5x**.",
+   "answer": 5,
+   "explain": "Take 3x from both sides: 10 = 2x. Divide by 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Car rental A costs \\$40 plus \\$1 a mile. Rental B costs \\$3 a mile. At how many miles do they cost the same? Solve 40 + m = 3m.",
+   "answer": 20,
+   "explain": "Take m from both sides: 40 = 2m. Divide by 2: m = 20.",
+   "pool": true,
+   "review": false,
+   "unit": "miles"
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Phone plan A is \\$20 plus \\$5 per gigabyte. Plan B is \\$10 per gigabyte. They cost the same at 4 gigabytes. When is A cheaper?",
+   "options": [
+    "When you use more than 4 gigabytes",
+    "When you use less than 4 gigabytes",
+    "Never"
+   ],
+   "answer": 0,
+   "explain": "A climbs more slowly, so past the crossing point it stays cheaper.",
+   "feedback": [
+    null,
+    "Below 4 gigabytes, A's \\$20 fee still outweighs its lower rate.",
+    "A's lower rate wins once you pass 4 gigabytes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "Solve **8x − 5 = 3x + 20**.",
+   "answer": 5,
+   "explain": "Take 3x from both sides: 5x − 5 = 20. Add 5: 5x = 25. Divide by 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If 5x = 2x + 12, then 3x = 12.",
+   "answer": true,
+   "explain": "Subtract 2x from both sides.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "You have \\$100 and save \\$20 a week. A friend has \\$20 and saves \\$30 a week. After how many weeks do you have the same? Solve 100 + 20w = 20 + 30w.",
+   "answer": 8,
+   "explain": "Take 20w from both sides: 100 = 20 + 10w. Subtract 20: 80 = 10w. Divide by 10.",
+   "pool": true,
+   "review": false,
+   "unit": "weeks"
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Solve **2x + 9 = 5x**.",
+   "answer": 3,
+   "explain": "Take 2x from both sides: 9 = 3x.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

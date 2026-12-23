@@ -217,6 +217,28 @@ class Scene:
             out.append(a + b)
         return out
 
+    def axes(s, p, xr, yr, xt, yt, x0=50, x1=326, y0=220, y1=16, xfmt=None, yfmt=None, xname=None, yname=None, size=12, xl=None, yl=None):
+        """Axes that meet at the bottom left, with a faint grid, drawn to look like the app's own graphs.
+
+        xr, yr: the ranges (both start at 0). xt, yt: where the grid lines go. xl, yl: which of those get a number (default: all).
+        xname sits under the numbers; yname runs up the left edge. Items: p+'gd', p+'ax', p+'x<i>', p+'y<i>', p+'xn', p+'yn'.
+        Returns X(v), Y(v)."""
+        fm = lambda v: ("−" + str(abs(f1(v))) if v < 0 else "{:,}".format(f1(v)))
+        xfmt, yfmt = xfmt or fm, yfmt or fm
+        X = lambda v: x0 + (x1 - x0) * (v - xr[0]) / (xr[1] - xr[0])
+        Y = lambda v: y0 - (y0 - y1) * (v - yr[0]) / (yr[1] - yr[0])
+        grid = "".join("M{} {}V{}".format(f1(X(v)), y0, y1) for v in xt if v != xr[0]) + "".join("M{} {}H{}".format(x0, f1(Y(v)), x1) for v in yt if v != yr[0])
+        s.path(p + "gd", grid, "slate", line=1, o=.45)
+        s.path(p + "ax", "M{} {}V{}H{}".format(x0, y1 - 6, y0, x1 + 6), "white", line=2)
+        for i, v in enumerate(xt):
+            if xl is None or v in xl: s.text("%sx%d" % (p, i), X(v), y0 + 16, xfmt(v), size)
+        for i, v in enumerate(yt):
+            if v == yr[0] == 0 and xr[0] == 0: continue          # one 0 at the corner is enough
+            if yl is None or v in yl: s.text("%sy%d" % (p, i), x0 - 7, Y(v) + size * .35, yfmt(v), size, anchor="end")
+        if xname: s.text(p + "xn", (x0 + x1) / 2, y0 + 34, xname, size + 1, "mint")
+        if yname: s.add(p + "yn", "text", x=13, y=(y0 + y1) / 2, text=yname, size=size + 1, color="mint", rot=-90)
+        return X, Y
+
     # ---- frames
     def frame(s, md, set=None, ask=None, more=None):
         assert words(md) <= 45, "frame too long (%d words): %s" % (words(md), md)

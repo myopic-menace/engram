@@ -5,16 +5,17 @@
    python3 tools/mathcourse/build.py --check    build to a temporary folder and compare; exits 1 if they differ
 
 The lessons are written in u1.py, u2.py, … with the helpers in kit.py (number lines, fraction bars, pie slices,
-grids, working lined up on its equals signs, raised exponents). Edit those and rebuild. If you fix something
-straight in the JSON, make the same fix here, or --check will show the two have drifted apart.
+grids, working lined up on its equals signs, raised exponents, a balance, graph axes). Edit those and rebuild.
+If you fix something straight in the JSON, make the same fix here, or --check will show the two have drifted apart.
 After building: node assets/web/js/validate.js course-src/mathematics, then tools/frames/shoot.py and
-test/play_course.py (see ENGRAM-COURSE-GUIDE.md, section 8). Step, lesson, unit and card ids are permanent."""
+test/play_course.py (see ENGRAM-COURSE-GUIDE.md, section 8), and read tools/mathcourse/dump.py's answer key line
+by line. Step, lesson, unit and card ids are permanent."""
 import filecmp, os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from kit import Course  # noqa: E402
-import u1, u2, u3  # noqa: E402
+import u1, u2, u3, u4, u5  # noqa: E402
 
 HEAD = {
     "format": 1,
@@ -24,7 +25,7 @@ HEAD = {
     "subtitle": "From everyday numbers to calculus, chance and proof",
     "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n"
                    "**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n"
-                   "**So far:** three units, on negative numbers and fractions, percents and ratios, and powers. Algebra and straight lines come next.",
+                   "**So far:** five units, on negative numbers and fractions, percents and ratios, powers, algebra, and straight lines. Curves come next.",
     "author": "Claude",
     "icon": "📐",
     "accent": "#BFD2FF",
@@ -39,7 +40,7 @@ HEAD = {
 def build(out):
     if os.path.isdir(out): shutil.rmtree(out)
     c = Course(out)
-    for u in (u1, u2, u3): u.build(c)
+    for u in (u1, u2, u3, u4, u5): u.build(c)
     c.write(HEAD)
     return c
 

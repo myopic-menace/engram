@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "title": "Mathematics",
  "subtitle": "From everyday numbers to calculus, chance and proof",
- "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n**So far:** three units, on negative numbers and fractions, percents and ratios, and powers. Algebra and straight lines come next.",
+ "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n**So far:** five units, on negative numbers and fractions, percents and ratios, powers, algebra, and straight lines. Curves come next.",
  "author": "Claude",
  "icon": "📐",
  "accent": "#BFD2FF",
@@ -186,6 +186,124 @@
      "icon": "🔭",
      "description": "A mixed review. After this you can use the order of operations, powers, roots and powers of ten together.",
      "src": "lessons/19-powers-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "letters",
+   "title": "Letters for numbers",
+   "description": "Formulas, equations and inequalities: how a letter lets you work with a number you don't know yet.",
+   "lessons": [
+    {
+     "id": "plumber",
+     "title": "What a plumber's quote is really saying",
+     "minutes": 8,
+     "icon": "🔧",
+     "description": "After this you can read a formula with a letter in it, write one from a description, and work it out for any number.",
+     "src": "lessons/20-plumber.json"
+    },
+    {
+     "id": "number-trick",
+     "title": "Why a number trick always works",
+     "minutes": 9,
+     "icon": "🎩",
+     "description": "After this you can simplify an expression: collect like terms and multiply out brackets.",
+     "src": "lessons/21-number-trick.json"
+    },
+    {
+     "id": "solve-bill",
+     "title": "How long was the plumber there?",
+     "minutes": 9,
+     "icon": "⚖️",
+     "description": "After this you can solve an equation by undoing it step by step, and check your answer.",
+     "src": "lessons/22-solve-bill.json"
+    },
+    {
+     "id": "two-plans",
+     "title": "When the pricier gym becomes the cheaper one",
+     "minutes": 9,
+     "icon": "🏋️",
+     "description": "After this you can solve an equation with the letter on both sides, and say what the answer means.",
+     "src": "lessons/23-two-plans.json"
+    },
+    {
+     "id": "fahrenheit",
+     "title": "Celsius to Fahrenheit, and back again",
+     "minutes": 9,
+     "icon": "🌡️",
+     "description": "After this you can rearrange a formula to find a different letter.",
+     "src": "lessons/24-fahrenheit.json"
+    },
+    {
+     "id": "budget",
+     "title": "How many can you afford?",
+     "minutes": 9,
+     "icon": "🎉",
+     "description": "After this you can write and solve an inequality, and say when its sign flips.",
+     "src": "lessons/25-budget.json"
+    },
+    {
+     "id": "letters-mix",
+     "title": "Moving day",
+     "minutes": 7,
+     "icon": "🚚",
+     "description": "A mixed review. After this you can use formulas, equations and inequalities together on one real day.",
+     "src": "lessons/26-letters-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "Straight lines",
+   "description": "Graphs, slope and y = mx + b: how a formula becomes a picture, and what the picture tells you.",
+   "lessons": [
+    {
+     "id": "formula-picture",
+     "title": "What does a formula look like?",
+     "minutes": 9,
+     "icon": "📍",
+     "description": "After this you can plot points, read a value off a graph, and say what the graph of a formula is.",
+     "src": "lessons/27-formula-picture.json"
+    },
+    {
+     "id": "ramp",
+     "title": "How long does a wheelchair ramp have to be?",
+     "minutes": 9,
+     "icon": "⛰️",
+     "description": "After this you can work out a slope from a rise and a run, or from two points on a line, and say what it means.",
+     "src": "lessons/28-ramp.json"
+    },
+    {
+     "id": "line-equation",
+     "title": "What deal is this line hiding?",
+     "minutes": 9,
+     "icon": "📈",
+     "description": "After this you can read a line's equation off its graph, and write y = mx + b from a description or a table.",
+     "src": "lessons/29-line-equation.json"
+    },
+    {
+     "id": "tank",
+     "title": "When will the tank run dry?",
+     "minutes": 9,
+     "icon": "⛽",
+     "description": "After this you can read a falling line, give its negative slope, and find where it reaches zero.",
+     "src": "lessons/30-tank.json"
+    },
+    {
+     "id": "crossing",
+     "title": "When has the espresso machine paid for itself?",
+     "minutes": 9,
+     "icon": "☕",
+     "description": "After this you can find where two lines cross, on a graph and with algebra, and say what the crossing means.",
+     "src": "lessons/31-crossing.json"
+    },
+    {
+     "id": "lines-mix",
+     "title": "One road trip",
+     "minutes": 7,
+     "icon": "🚗",
+     "description": "A mixed review. After this you can use points, slopes, line equations and crossings together on one trip.",
+     "src": "lessons/32-lines-mix.json"
     }
    ]
   }
@@ -382,6 +500,138 @@
    "lesson": "tiny",
    "front": "What is 10⁰, and why?",
    "back": "**1.** Each step down the powers of ten divides by 10: 100, 10, then 1."
+  },
+  {
+   "id": "variable",
+   "lesson": "plumber",
+   "front": "What is a variable?",
+   "back": "A **letter that stands for a number**, often one that can change, like h for hours."
+  },
+  {
+   "id": "next-to",
+   "lesson": "plumber",
+   "front": "What does 40h mean?",
+   "back": "**40 times h.** A number written next to a letter is multiplied by it."
+  },
+  {
+   "id": "like-terms",
+   "lesson": "number-trick",
+   "front": "Why can 3n + 2n be simplified but 2n + 3 can't?",
+   "back": "3n and 2n are **like terms**: both count n's, so they make 5n. A plain 3 isn't a number of n's."
+  },
+  {
+   "id": "expand",
+   "lesson": "number-trick",
+   "front": "How do you multiply out 3(n + 2)?",
+   "back": "Multiply **every** term inside by 3: 3n + 6."
+  },
+  {
+   "id": "both-sides",
+   "lesson": "solve-bill",
+   "front": "What keeps an equation true while you change it?",
+   "back": "Doing the **same thing to both sides**, like keeping a scale level."
+  },
+  {
+   "id": "solve-order",
+   "lesson": "solve-bill",
+   "front": "To solve 2x + 5 = 17, which do you undo first?",
+   "back": "The **+ 5** (subtract 5), then the × 2 (divide by 2): x = 6. Undo in reverse order."
+  },
+  {
+   "id": "letter-both-sides",
+   "lesson": "two-plans",
+   "front": "How do you start solving 5x = 2x + 12?",
+   "back": "**Subtract 2x from both sides**, so the letter is on one side only: 3x = 12."
+  },
+  {
+   "id": "break-even",
+   "lesson": "two-plans",
+   "front": "Two costs are 90 + 30m and 45m. What does solving 90 + 30m = 45m tell you?",
+   "back": "The month where they cost the **same**: m = 6. Before it one is cheaper, after it the other."
+  },
+  {
+   "id": "rearrange",
+   "lesson": "fahrenheit",
+   "front": "How do you turn a formula around to find a different letter?",
+   "back": "Undo its steps in **reverse order**, on both sides. F = 1.8C + 32 becomes C = (F − 32) ÷ 1.8."
+  },
+  {
+   "id": "c-to-f",
+   "lesson": "fahrenheit",
+   "front": "How do you turn Celsius into Fahrenheit?",
+   "back": "Multiply by 1.8, then add 32. 20 °C is 36 + 32 = **68 °F**."
+  },
+  {
+   "id": "inequality-signs",
+   "lesson": "budget",
+   "front": "What do ≤ and ≥ mean?",
+   "back": "≤ is “at most”: less than or equal to. ≥ is “at least”: greater than or equal to."
+  },
+  {
+   "id": "flip",
+   "lesson": "budget",
+   "front": "When does an inequality sign flip?",
+   "back": "When you multiply or divide both sides by a **negative** number: −2x < 6 becomes x > −3."
+  },
+  {
+   "id": "coordinates",
+   "lesson": "formula-picture",
+   "front": "What does (3, 2) mean on a graph?",
+   "back": "**3 across, then 2 up**, starting from the origin (0, 0). The x comes first, the y second."
+  },
+  {
+   "id": "graph-of-formula",
+   "lesson": "formula-picture",
+   "front": "What is the graph of a formula?",
+   "back": "Every pair of numbers that fits the formula, drawn as points. For a formula like 50 + 40h they make a **straight line**."
+  },
+  {
+   "id": "slope",
+   "lesson": "ramp",
+   "front": "What is slope?",
+   "back": "**Rise ÷ run**: how far a line goes up for each 1 it goes along. The steeper the line, the bigger the slope."
+  },
+  {
+   "id": "slope-two-points",
+   "lesson": "ramp",
+   "front": "How do you find the slope of a line from two points on it?",
+   "back": "Divide the change in y by the change in x. From (1, 90) to (3, 170): 80 ÷ 2 = **40**."
+  },
+  {
+   "id": "y-mx-b",
+   "lesson": "line-equation",
+   "front": "In y = mx + b, what are m and b?",
+   "back": "**m** is the slope: how much y rises for each 1 of x. **b** is the y-intercept: the value of y when x = 0."
+  },
+  {
+   "id": "y-intercept",
+   "lesson": "line-equation",
+   "front": "What is a line's y-intercept?",
+   "back": "Where it crosses the y-axis: the value of y when x = 0. In a price, it's the **fixed fee**."
+  },
+  {
+   "id": "negative-slope",
+   "lesson": "tank",
+   "front": "What does a negative slope mean?",
+   "back": "The line **falls** as you go right: y shrinks as x grows. Fuel burning down, a candle getting shorter."
+  },
+  {
+   "id": "x-intercept",
+   "lesson": "tank",
+   "front": "How do you find where a line crosses the x-axis?",
+   "back": "Set **y = 0** and solve. For y = 12 − 2x: 2x = 12, so x = 6."
+  },
+  {
+   "id": "crossing",
+   "lesson": "crossing",
+   "front": "What does the point where two lines cross tell you?",
+   "back": "The one pair (x, y) that fits **both** formulas. For two costs, it's the break-even point."
+  },
+  {
+   "id": "parallel",
+   "lesson": "crossing",
+   "front": "When do two lines never cross?",
+   "back": "When they have the **same slope** and start at different heights. They're **parallel**."
   }
  ]
 }

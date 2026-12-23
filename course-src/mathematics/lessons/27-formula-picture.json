@@ -1,0 +1,1606 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "list",
+   "type": "scene",
+   "title": "A list of prices",
+   "alt": "Four jobs and their prices: 1 hour is 90 dollars, 2 hours 130, 3 hours 170 and 4 hours 210.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 102.1,
+     "y": 54,
+     "text": "1 hour",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 164.4,
+     "y": 54,
+     "text": "→ $90",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 91,
+     "y": 91,
+     "text": "2 hours",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 164.4,
+     "y": 91,
+     "text": "→ $130",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 91.5,
+     "y": 128,
+     "text": "3 hours",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 164.4,
+     "y": 128,
+     "text": "→ $170",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 90.5,
+     "y": 165,
+     "text": "4 hours",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 164.4,
+     "y": 165,
+     "text": "→ $210",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "cost = 50 + 40h",
+     "size": 20,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The plumber's formula, cost = 50 + 40h, gives a price for every job. Here are four of them."
+    },
+    {
+     "md": "A list of numbers hides the pattern. Is there a way to **see** the whole formula at once, every job in one picture?",
+     "set": {
+      "r": {
+       "text": "what does it look like?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "type": "scene",
+   "title": "Two numbers, one point",
+   "alt": "A grid with an x-axis across and a y-axis up. The point (3, 2) is three across and two up. The point (2, 3) is somewhere else.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M122.4 222V30M160.8 222V30M199.2 222V30M237.6 222V30M276 222V30M84 183.6H276M84 145.2H276M84 106.8H276M84 68.4H276M84 30H276",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M84 24V222H282",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 84,
+     "y": 238,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 122.4,
+     "y": 238,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.8,
+     "y": 238,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 199.2,
+     "y": 238,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 237.6,
+     "y": 238,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 276,
+     "y": 238,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 77,
+     "y": 187.8,
+     "text": "1",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 77,
+     "y": 149.4,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 77,
+     "y": 111,
+     "text": "3",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 77,
+     "y": 72.6,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 77,
+     "y": 34.2,
+     "text": "5",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "xn",
+     "shape": "text",
+     "x": 294,
+     "y": 227,
+     "text": "x",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "yn",
+     "shape": "text",
+     "x": 84,
+     "y": 17,
+     "text": "y",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "og",
+     "shape": "ball",
+     "x": 84,
+     "y": 222,
+     "r": 6.5,
+     "color": "amber"
+    },
+    {
+     "id": "ot",
+     "shape": "text",
+     "x": 71,
+     "y": 227,
+     "text": "origin",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "ag",
+     "shape": "path",
+     "d": "M84 222H199.2V145.2",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 141.6,
+     "y": 213,
+     "text": "3 across",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 208.2,
+     "y": 188.6,
+     "text": "2 up",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ap",
+     "shape": "ball",
+     "x": 199.2,
+     "y": 145.2,
+     "r": 7,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 210.2,
+     "y": 135.2,
+     "text": "(3, 2)",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "bg",
+     "shape": "path",
+     "d": "M160.8 222V106.8",
+     "color": "sky",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "bp",
+     "shape": "ball",
+     "x": 160.8,
+     "y": 106.8,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 149.8,
+     "y": 96.8,
+     "text": "(2, 3)",
+     "size": 15,
+     "color": "sky",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Draw two number lines that cross at zero. The one going across is the **x-axis**. The one going up is the **y-axis**. Where they cross is the **origin**."
+    },
+    {
+     "md": "Any point can be named with two numbers. Go 3 across, then 2 up: this is the point **(3, 2)**. The two numbers are its **coordinates**.",
+     "set": {
+      "ag": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "ap": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "ot": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "The order matters: **across first, then up**. So (2, 3) is a different point from (3, 2).",
+     "set": {
+      "bg": {
+       "o": 1
+      },
+      "bp": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "a1": {
+       "o": 0
+      },
+      "a2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which point is marked?",
+   "options": [
+    "(4, 1)",
+    "(1, 4)",
+    "(4, 4)"
+   ],
+   "answer": 0,
+   "explain": "It's 4 across, then 1 up: (4, 1).",
+   "feedback": [
+    null,
+    "That would be 1 across and 4 up. Across comes first.",
+    "It is 4 across, but only 1 up."
+   ],
+   "pic": {
+    "items": [
+     {
+      "id": "agd",
+      "shape": "path",
+      "d": "M122.4 222V30M160.8 222V30M199.2 222V30M237.6 222V30M276 222V30M84 183.6H276M84 145.2H276M84 106.8H276M84 68.4H276M84 30H276",
+      "color": "slate",
+      "line": 1,
+      "o": 0.5
+     },
+     {
+      "id": "aax",
+      "shape": "path",
+      "d": "M84 24V222H282",
+      "color": "white",
+      "line": 2
+     },
+     {
+      "id": "ax0",
+      "shape": "text",
+      "x": 84,
+      "y": 238,
+      "text": "0",
+      "size": 12
+     },
+     {
+      "id": "ax1",
+      "shape": "text",
+      "x": 122.4,
+      "y": 238,
+      "text": "1",
+      "size": 12
+     },
+     {
+      "id": "ax2",
+      "shape": "text",
+      "x": 160.8,
+      "y": 238,
+      "text": "2",
+      "size": 12
+     },
+     {
+      "id": "ax3",
+      "shape": "text",
+      "x": 199.2,
+      "y": 238,
+      "text": "3",
+      "size": 12
+     },
+     {
+      "id": "ax4",
+      "shape": "text",
+      "x": 237.6,
+      "y": 238,
+      "text": "4",
+      "size": 12
+     },
+     {
+      "id": "ax5",
+      "shape": "text",
+      "x": 276,
+      "y": 238,
+      "text": "5",
+      "size": 12
+     },
+     {
+      "id": "ay1",
+      "shape": "text",
+      "x": 77,
+      "y": 187.8,
+      "text": "1",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay2",
+      "shape": "text",
+      "x": 77,
+      "y": 149.4,
+      "text": "2",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay3",
+      "shape": "text",
+      "x": 77,
+      "y": 111,
+      "text": "3",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay4",
+      "shape": "text",
+      "x": 77,
+      "y": 72.6,
+      "text": "4",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay5",
+      "shape": "text",
+      "x": 77,
+      "y": 34.2,
+      "text": "5",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "xn",
+      "shape": "text",
+      "x": 294,
+      "y": 227,
+      "text": "x",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "yn",
+      "shape": "text",
+      "x": 84,
+      "y": 17,
+      "text": "y",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "wk",
+      "shape": "path",
+      "d": "M84 222H237.6V183.6",
+      "color": "amber",
+      "line": 3,
+      "o": 0
+     },
+     {
+      "id": "wa",
+      "shape": "text",
+      "x": 160.8,
+      "y": 213,
+      "text": "4 across",
+      "size": 13,
+      "color": "amber",
+      "o": 0
+     },
+     {
+      "id": "wu",
+      "shape": "text",
+      "x": 246.6,
+      "y": 207.8,
+      "text": "1 up",
+      "size": 13,
+      "color": "amber",
+      "anchor": "start",
+      "o": 0
+     },
+     {
+      "id": "pt",
+      "shape": "ball",
+      "x": 237.6,
+      "y": 183.6,
+      "r": 7,
+      "color": "mint"
+     }
+    ],
+    "alt": "A grid with one point marked, four across and one up."
+   },
+   "after": {
+    "wk": {
+     "o": 1
+    },
+    "wa": {
+     "o": 1
+    },
+    "wu": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "how",
+   "type": "choice",
+   "prompt": "To plot the point (2, 5), you go…",
+   "options": [
+    "2 across, then 5 up",
+    "5 across, then 2 up",
+    "2 across, then 5 down"
+   ],
+   "answer": 0,
+   "explain": "The first number is how far across. The second is how far up.",
+   "feedback": [
+    null,
+    "That lands on (5, 2). The first number is the across one.",
+    "A positive second number means up."
+   ]
+  },
+  {
+   "id": "plot",
+   "type": "scene",
+   "title": "From a list to a picture",
+   "alt": "A graph with hours across and cost up. The four jobs are points in a straight line. The line meets the cost axis at 50 dollars.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M96 220V16M142 220V16M188 220V16M234 220V16M280 220V16M326 220V16M50 186H326M50 152H326M50 118H326M50 84H326M50 50H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 96,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 142,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 234,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 280,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 190.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 156.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "150",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 88.2,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 54.2,
+     "text": "250",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "300",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "cost in dollars",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 186L326 22.8",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 96,
+     "y": 158.8,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 142,
+     "y": 131.6,
+     "r": 6.5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 188,
+     "y": 104.4,
+     "r": 6.5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 234,
+     "y": 77.2,
+     "r": 6.5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 107,
+     "y": 175.8,
+     "text": "(1, 90)",
+     "size": 13,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "rg",
+     "shape": "path",
+     "d": "M165 220V118H50",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "rd",
+     "shape": "ball",
+     "x": 165,
+     "y": 118,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 176,
+     "y": 136,
+     "text": "(2.5, 150)",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ic",
+     "shape": "ball",
+     "x": 50,
+     "y": 186,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "it",
+     "shape": "text",
+     "x": 62,
+     "y": 207,
+     "text": "starts at $50",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "qg",
+     "shape": "path",
+     "d": "M280 220V50H50",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "qd",
+     "shape": "ball",
+     "x": 280,
+     "y": 50,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "qt",
+     "shape": "text",
+     "x": 270,
+     "y": 40,
+     "text": "(5, 250)",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "w4",
+     "shape": "path",
+     "d": "M234 220V77.2H50",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "w4t",
+     "shape": "text",
+     "x": 142,
+     "y": 70.2,
+     "text": "$210",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "w6",
+     "shape": "path",
+     "d": "M326 220V22.8H50",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "w6t",
+     "shape": "text",
+     "x": 188,
+     "y": 15.8,
+     "text": "$290",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the plumber. Put **hours** across and **cost** up. A 1-hour job costs \\$90, so it gets a point at (1, 90)."
+    },
+    {
+     "md": "Add the 2-, 3- and 4-hour jobs: (2, 130), (3, 170) and (4, 210).",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "d3": {
+       "o": 1
+      },
+      "t0": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "The points line up. Join them, and every job in between is on the line too: half hours, quarter hours, all of them. This picture is the **graph** of the formula.",
+     "set": {
+      "ln": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Read it like a map. From 2.5 hours, go up to the line, then across to the cost axis: **\\$150**. No arithmetic needed.",
+     "set": {
+      "rg": {
+       "o": 1
+      },
+      "rd": {
+       "o": 1
+      },
+      "rt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Follow the line back to 0 hours. It meets the y-axis at **\\$50**: the call-out fee, owed before any work is done.",
+     "set": {
+      "rg": {
+       "o": 0
+      },
+      "rd": {
+       "o": 0
+      },
+      "rt": {
+       "o": 0
+      },
+      "ic": {
+       "o": 1
+      },
+      "it": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "Use the graph. Which job costs \\$250?",
+   "options": [
+    "5 hours",
+    "4 hours",
+    "6 hours"
+   ],
+   "answer": 0,
+   "explain": "From \\$250 on the cost axis, go across to the line, then down: 5 hours. Check: 50 + 40 × 5 = 250.",
+   "feedback": [
+    null,
+    "At 4 hours the line is at \\$210.",
+    "At 6 hours the line is at \\$290."
+   ],
+   "pic": {
+    "scene": "plot",
+    "frame": 2,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "w4": {
+       "o": 1
+      },
+      "w4t": {
+       "o": 1
+      }
+     },
+     "note": "From 4 hours, the line only reaches **\\$210**."
+    },
+    "2": {
+     "set": {
+      "w6": {
+       "o": 1
+      },
+      "w6t": {
+       "o": 1
+      }
+     },
+     "note": "From 6 hours, the line is up at **\\$290**."
+    }
+   },
+   "after": {
+    "w4": {
+     "o": 0
+    },
+    "w4t": {
+     "o": 0
+    },
+    "w6": {
+     "o": 0
+    },
+    "w6t": {
+     "o": 0
+    },
+    "qg": {
+     "o": 1
+    },
+    "qd": {
+     "o": 1
+    },
+    "qt": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "start",
+   "type": "choice",
+   "prompt": "The plumber's line passes through the point (0, 50). What does that point say?",
+   "options": [
+    "For 0 hours of work, you already owe \\$50",
+    "After 50 hours, the job is free",
+    "The plumber charges \\$50 an hour"
+   ],
+   "answer": 0,
+   "explain": "x = 0 means no hours yet, and y = 50 is the cost: the call-out fee.",
+   "feedback": [
+    null,
+    "The first number is the hours, and it's 0.",
+    "The hourly rate is how fast the line climbs, not where it starts."
+   ]
+  },
+  {
+   "id": "drag",
+   "type": "graph",
+   "md": "Here is the same line, live. Drag the dot along it, or use the slider, and watch the cost change. **Find the job that costs \\$190.**",
+   "x": [
+    -0.8,
+    6.4
+   ],
+   "y": [
+    -40,
+    320
+   ],
+   "gridX": 1,
+   "gridY": 50,
+   "xLabel": "hours",
+   "yLabel": "dollars",
+   "params": [
+    {
+     "name": "h",
+     "label": "hours",
+     "min": 0,
+     "max": 6,
+     "value": 1
+    }
+   ],
+   "plots": [
+    {
+     "name": "c",
+     "expr": "50 + 40x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "6.4"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "h",
+     "y": "c(h)",
+     "color": "#FFD98F",
+     "drag": "h",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "cost",
+     "expr": "c(h)",
+     "digits": 0,
+     "unit": "dollars"
+    }
+   ],
+   "goal": {
+    "expr": "c(h)",
+    "equals": 190,
+    "tolerance": 0.5,
+    "text": "Land on the \\$190 job"
+   },
+   "explain": "It takes 3.5 hours. Check with the formula: 50 + 40 × 3.5 = 190."
+  },
+  {
+   "id": "solve",
+   "type": "input",
+   "prompt": "Cost = 50 + 40h. Reading a graph and solving an equation are the same question. Solve **50 + 40h = 190**.",
+   "answer": 3.5,
+   "explain": "Subtract 50: 40h = 140. Divide by 40: h = 3.5. The graph and the algebra agree.",
+   "review": false,
+   "unit": "hours",
+   "mistakes": [
+    {
+     "answer": 4.75,
+     "feedback": "Take off the 50 before dividing by 40."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A point is written (x, y): how far {{across}}, then how far {{up}}. A formula's graph is every point that fits it. For 50 + 40h, those points make a straight {{line}}.",
+   "distractors": [
+    "down",
+    "curve"
+   ],
+   "explain": "Across first, then up. And a formula with a fixed fee and a steady rate always draws a straight line.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What does the formula cost = 50 + 40h look like as a picture?",
+   "options": [
+    "A straight line that starts at \\$50 and climbs steadily",
+    "A single point",
+    "A curve that gets steeper and steeper"
+   ],
+   "answer": 0,
+   "explain": "Every job is a point, and together they make one straight line.",
+   "feedback": [
+    null,
+    "Each job is one point, but the formula covers every job.",
+    "Each extra hour adds the same \\$40, so the climb never gets steeper."
+   ],
+   "review": false,
+   "label": "Back to the plumber"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which point is marked?",
+   "options": [
+    "(2, 4)",
+    "(4, 2)",
+    "(2, 2)"
+   ],
+   "answer": 0,
+   "explain": "2 across, then 4 up.",
+   "feedback": [
+    null,
+    "That would be 4 across and 2 up.",
+    "It is 2 across, but 4 up."
+   ],
+   "pool": true,
+   "review": false,
+   "pic": {
+    "items": [
+     {
+      "id": "agd",
+      "shape": "path",
+      "d": "M122.4 222V30M160.8 222V30M199.2 222V30M237.6 222V30M276 222V30M84 183.6H276M84 145.2H276M84 106.8H276M84 68.4H276M84 30H276",
+      "color": "slate",
+      "line": 1,
+      "o": 0.5
+     },
+     {
+      "id": "aax",
+      "shape": "path",
+      "d": "M84 24V222H282",
+      "color": "white",
+      "line": 2
+     },
+     {
+      "id": "ax0",
+      "shape": "text",
+      "x": 84,
+      "y": 238,
+      "text": "0",
+      "size": 12
+     },
+     {
+      "id": "ax1",
+      "shape": "text",
+      "x": 122.4,
+      "y": 238,
+      "text": "1",
+      "size": 12
+     },
+     {
+      "id": "ax2",
+      "shape": "text",
+      "x": 160.8,
+      "y": 238,
+      "text": "2",
+      "size": 12
+     },
+     {
+      "id": "ax3",
+      "shape": "text",
+      "x": 199.2,
+      "y": 238,
+      "text": "3",
+      "size": 12
+     },
+     {
+      "id": "ax4",
+      "shape": "text",
+      "x": 237.6,
+      "y": 238,
+      "text": "4",
+      "size": 12
+     },
+     {
+      "id": "ax5",
+      "shape": "text",
+      "x": 276,
+      "y": 238,
+      "text": "5",
+      "size": 12
+     },
+     {
+      "id": "ay1",
+      "shape": "text",
+      "x": 77,
+      "y": 187.8,
+      "text": "1",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay2",
+      "shape": "text",
+      "x": 77,
+      "y": 149.4,
+      "text": "2",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay3",
+      "shape": "text",
+      "x": 77,
+      "y": 111,
+      "text": "3",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay4",
+      "shape": "text",
+      "x": 77,
+      "y": 72.6,
+      "text": "4",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay5",
+      "shape": "text",
+      "x": 77,
+      "y": 34.2,
+      "text": "5",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "xn",
+      "shape": "text",
+      "x": 294,
+      "y": 227,
+      "text": "x",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "yn",
+      "shape": "text",
+      "x": 84,
+      "y": 17,
+      "text": "y",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "wk",
+      "shape": "path",
+      "d": "M84 222H160.8V68.4",
+      "color": "amber",
+      "line": 3,
+      "o": 0
+     },
+     {
+      "id": "wa",
+      "shape": "text",
+      "x": 122.4,
+      "y": 213,
+      "text": "2 across",
+      "size": 13,
+      "color": "amber",
+      "o": 0
+     },
+     {
+      "id": "wu",
+      "shape": "text",
+      "x": 169.8,
+      "y": 150.2,
+      "text": "4 up",
+      "size": 13,
+      "color": "amber",
+      "anchor": "start",
+      "o": 0
+     },
+     {
+      "id": "pt",
+      "shape": "ball",
+      "x": 160.8,
+      "y": 68.4,
+      "r": 7,
+      "color": "mint"
+     }
+    ],
+    "alt": "A grid with one point marked, two across and four up."
+   },
+   "after": {
+    "wk": {
+     "o": 1
+    },
+    "wa": {
+     "o": 1
+    },
+    "wu": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Where is the origin?",
+   "options": [
+    "At (0, 0), where the two axes cross",
+    "At (1, 1)",
+    "At the top of the y-axis"
+   ],
+   "answer": 0,
+   "explain": "The origin is the starting corner: 0 across and 0 up.",
+   "feedback": [
+    null,
+    "(1, 1) is one step across and one up from it.",
+    "The origin is where both axes read 0."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A taxi fare is 3 + 2m dollars for m miles. Its graph passes through the point (4, ?).",
+   "answer": 11,
+   "explain": "Put m = 4 into the formula: 3 + 2 × 4 = 11. So (4, 11) is on the graph.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "(2, 5) and (5, 2) are the same point.",
+   "answer": false,
+   "explain": "(2, 5) is 2 across and 5 up. (5, 2) is 5 across and 2 up.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Pay = 15h. On that formula's graph, what is the y-value of the point where h = 2?",
+   "answer": 30,
+   "explain": "15 × 2 = 30, so the point is (2, 30).",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Use the graph. What is y when x = 3?",
+   "answer": 6,
+   "explain": "From 3 on the x-axis, go up to the line, then across: 6.",
+   "pool": true,
+   "review": false,
+   "pic": {
+    "items": [
+     {
+      "id": "agd",
+      "shape": "path",
+      "d": "M103.2 222V30M122.4 222V30M141.6 222V30M160.8 222V30M180 222V30M199.2 222V30M218.4 222V30M237.6 222V30M256.8 222V30M276 222V30M84 202.8H276M84 183.6H276M84 164.4H276M84 145.2H276M84 126H276M84 106.8H276M84 87.6H276M84 68.4H276M84 49.2H276M84 30H276",
+      "color": "slate",
+      "line": 1,
+      "o": 0.5
+     },
+     {
+      "id": "aax",
+      "shape": "path",
+      "d": "M84 24V222H282",
+      "color": "white",
+      "line": 2
+     },
+     {
+      "id": "ax0",
+      "shape": "text",
+      "x": 84,
+      "y": 238,
+      "text": "0",
+      "size": 12
+     },
+     {
+      "id": "ax2",
+      "shape": "text",
+      "x": 122.4,
+      "y": 238,
+      "text": "2",
+      "size": 12
+     },
+     {
+      "id": "ax4",
+      "shape": "text",
+      "x": 160.8,
+      "y": 238,
+      "text": "4",
+      "size": 12
+     },
+     {
+      "id": "ax6",
+      "shape": "text",
+      "x": 199.2,
+      "y": 238,
+      "text": "6",
+      "size": 12
+     },
+     {
+      "id": "ax8",
+      "shape": "text",
+      "x": 237.6,
+      "y": 238,
+      "text": "8",
+      "size": 12
+     },
+     {
+      "id": "ax10",
+      "shape": "text",
+      "x": 276,
+      "y": 238,
+      "text": "10",
+      "size": 12
+     },
+     {
+      "id": "ay2",
+      "shape": "text",
+      "x": 77,
+      "y": 187.8,
+      "text": "2",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay4",
+      "shape": "text",
+      "x": 77,
+      "y": 149.4,
+      "text": "4",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay6",
+      "shape": "text",
+      "x": 77,
+      "y": 111,
+      "text": "6",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay8",
+      "shape": "text",
+      "x": 77,
+      "y": 72.6,
+      "text": "8",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay10",
+      "shape": "text",
+      "x": 77,
+      "y": 34.2,
+      "text": "10",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "xn",
+      "shape": "text",
+      "x": 294,
+      "y": 227,
+      "text": "x",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "yn",
+      "shape": "text",
+      "x": 84,
+      "y": 17,
+      "text": "y",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "ln",
+      "shape": "path",
+      "d": "M84 222L180 30",
+      "color": "mint",
+      "line": 3.5
+     },
+     {
+      "id": "rg",
+      "shape": "path",
+      "d": "M141.6 222V106.8H84",
+      "color": "amber",
+      "line": 2,
+      "o": 0
+     },
+     {
+      "id": "rd",
+      "shape": "ball",
+      "x": 141.6,
+      "y": 106.8,
+      "r": 6,
+      "color": "amber",
+      "o": 0
+     }
+    ],
+    "alt": "A straight line from the corner of a grid, passing through (1, 2), (2, 4), (3, 6) and (4, 8)."
+   },
+   "after": {
+    "rg": {
+     "o": 1
+    },
+    "rd": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A gym's cost after m months is a line through the point (0, 20). What does that tell you?",
+   "options": [
+    "It costs \\$20 before the first month: a joining fee",
+    "Each month costs \\$20",
+    "After 20 months it's free"
+   ],
+   "answer": 0,
+   "explain": "At 0 months the cost is already \\$20.",
+   "feedback": [
+    null,
+    "The monthly cost is how fast the line climbs.",
+    "The first number is the months, and it's 0."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

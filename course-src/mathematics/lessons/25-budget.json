@@ -1,0 +1,850 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "party",
+   "type": "scene",
+   "title": "A party on a budget",
+   "alt": "A 100 dollar budget, 20 dollars already spent on drinks, and pizzas at 10 dollars each.",
+   "items": [
+    {
+     "id": "bud",
+     "shape": "path",
+     "d": "M50 40H290Q300 40 300 50V76Q300 86 290 86H50Q40 86 40 76V50Q40 40 50 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "budt",
+     "shape": "text",
+     "x": 170,
+     "y": 69.5,
+     "text": "$100 to spend",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M50 104H140Q150 104 150 114V138Q150 148 140 148H50Q40 148 40 138V114Q40 104 50 104Z",
+     "color": "coral"
+    },
+    {
+     "id": "drt",
+     "shape": "text",
+     "x": 95,
+     "y": 131.4,
+     "text": "drinks $20",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "z0",
+     "shape": "ball",
+     "x": 182,
+     "y": 126,
+     "r": 15,
+     "color": "sand"
+    },
+    {
+     "id": "z1",
+     "shape": "ball",
+     "x": 218,
+     "y": 126,
+     "r": 15,
+     "color": "sand"
+    },
+    {
+     "id": "z2",
+     "shape": "ball",
+     "x": 254,
+     "y": 126,
+     "r": 15,
+     "color": "sand"
+    },
+    {
+     "id": "z3",
+     "shape": "ball",
+     "x": 290,
+     "y": 126,
+     "r": 15,
+     "color": "sand"
+    },
+    {
+     "id": "zl",
+     "shape": "text",
+     "x": 236,
+     "y": 170,
+     "text": "pizzas, $10 each",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "how many pizzas?",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "You have **\\$100** for a party. Drinks have already cost **\\$20**, and pizzas are **\\$10** each."
+    },
+    {
+     "md": "You don't have to spend exactly \\$100. You have to spend **no more than** \\$100. That isn't an equation. It's an **inequality**.",
+     "set": {
+      "r": {
+       "text": "no more than $100"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "signs",
+   "type": "scene",
+   "title": "Four signs",
+   "alt": "The signs less than, more than, at most and at least, then a number line shaded up to 8.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 96,
+     "y": 62,
+     "text": "3 < 5",
+     "size": 30
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 244,
+     "y": 62,
+     "text": "5 > 3",
+     "size": 30
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 96,
+     "y": 112,
+     "text": "≤  at most",
+     "size": 19,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 244,
+     "y": 112,
+     "text": "≥  at least",
+     "size": 19,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 196H324",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 189V203M50 189V203M74 189V203M98 189V203M122 189V203M146 189V203M170 189V203M194 189V203M218 189V203M242 189V203M266 189V203M290 189V203M314 189V203",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 225,
+     "text": "0",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 74,
+     "y": 225,
+     "text": "2",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 122,
+     "y": 225,
+     "text": "4",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 170,
+     "y": 225,
+     "text": "6",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 218,
+     "y": 225,
+     "text": "8",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 266,
+     "y": 225,
+     "text": "10",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "nl12",
+     "shape": "text",
+     "x": 314,
+     "y": 225,
+     "text": "12",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "ray",
+     "shape": "path",
+     "d": "M26 196H218",
+     "color": "mint",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "dot",
+     "shape": "ball",
+     "x": 218,
+     "y": 196,
+     "r": 9,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 122,
+     "y": 170,
+     "text": "p ≤ 8",
+     "size": 18,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**<** means “less than” and **>** means “more than”. The open side always faces the bigger number: 3 < 5."
+    },
+    {
+     "md": "A line under the sign adds “or equal to”. **≤** is “at most”. **≥** is “at least”.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "An equation usually has one answer. An inequality has many: p ≤ 8 means 8 or anything below it, every point on this stretch of the line.",
+     "set": {
+      "ray": {
+       "o": 1
+      },
+      "dot": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "nax": {
+       "o": 1
+      },
+      "ntk": {
+       "o": 1
+      },
+      "nl0": {
+       "o": 1
+      },
+      "nl2": {
+       "o": 1
+      },
+      "nl4": {
+       "o": 1
+      },
+      "nl6": {
+       "o": 1
+      },
+      "nl8": {
+       "o": 1
+      },
+      "nl10": {
+       "o": 1
+      },
+      "nl12": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "at-least",
+   "type": "choice",
+   "prompt": "“You must be **at least** 21 to enter.” Which inequality says that?",
+   "options": [
+    "age ≥ 21",
+    "age > 21",
+    "age ≤ 21"
+   ],
+   "answer": 0,
+   "explain": "At least 21 means 21 or more.",
+   "feedback": [
+    null,
+    "That shuts out someone who is exactly 21.",
+    "That's “at most 21”."
+   ]
+  },
+  {
+   "id": "true-one",
+   "type": "choice",
+   "prompt": "Which of these is true?",
+   "options": [
+    "−5 < 2",
+    "−5 > 2",
+    "2 < −5"
+   ],
+   "answer": 0,
+   "explain": "−5 is to the left of 2 on the number line, so it's less.",
+   "feedback": [
+    null,
+    "The open side has to face the bigger number, and 2 is bigger.",
+    "That says 2 is less than −5."
+   ],
+   "review": false
+  },
+  {
+   "id": "solve",
+   "type": "scene",
+   "title": "Solve it like an equation",
+   "alt": "The budget inequality solved: 20 + 10p at most 100, then 10p at most 80, then p at most 8.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 50.4,
+     "y": 74,
+     "text": "20 + 10p",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 74,
+     "text": "≤ 100",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 107.2,
+     "y": 126,
+     "text": "10p",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 126,
+     "text": "≤ 80",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 132.5,
+     "y": 178,
+     "text": "p",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 178,
+     "text": "≤ 8",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 232,
+     "y": 100,
+     "text": "subtract 20",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 232,
+     "y": 152,
+     "text": "divide by 10",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Write the budget as an inequality: 20 + 10p ≤ 100. Then solve it exactly like an equation, doing the same to both sides."
+    },
+    {
+     "md": "Subtract 20: 10p ≤ 80. Divide by 10: **p ≤ 8**. You can afford up to 8 pizzas.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "solve1",
+   "type": "input",
+   "prompt": "Solve **x + 4 ≤ 10**. The answer is x ≤ ?",
+   "answer": 6,
+   "explain": "Subtract 4 from both sides.",
+   "review": false
+  },
+  {
+   "id": "solve2",
+   "type": "input",
+   "prompt": "Solve **3x > 12**. The answer is x > ?",
+   "answer": 4,
+   "explain": "Divide both sides by 3."
+  },
+  {
+   "id": "rides",
+   "type": "input",
+   "prompt": "You have \\$60 at the fair. Parking is \\$10 and each ride ticket is \\$5, so 10 + 5t ≤ 60. What is the most tickets you can buy?",
+   "answer": 10,
+   "explain": "Subtract 10: 5t ≤ 50. Divide by 5: t ≤ 10.",
+   "unit": "tickets",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "Take off the \\$10 for parking before dividing by 5."
+    }
+   ]
+  },
+  {
+   "id": "flip",
+   "type": "scene",
+   "title": "One trap",
+   "alt": "A number line. Markers at 2 and 5 move to negative 2 and negative 5, and their order swaps.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 170H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 163V177M50 163V177M74 163V177M98 163V177M122 163V177M146 163V177M170 163V177M194 163V177M218 163V177M242 163V177M266 163V177M290 163V177M314 163V177",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 199,
+     "text": "−6",
+     "size": 12
+    },
+    {
+     "id": "nl1",
+     "shape": "text",
+     "x": 50,
+     "y": 199,
+     "text": "−5",
+     "size": 12
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 74,
+     "y": 199,
+     "text": "−4",
+     "size": 12
+    },
+    {
+     "id": "nl3",
+     "shape": "text",
+     "x": 98,
+     "y": 199,
+     "text": "−3",
+     "size": 12
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 122,
+     "y": 199,
+     "text": "−2",
+     "size": 12
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 146,
+     "y": 199,
+     "text": "−1",
+     "size": 12
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 170,
+     "y": 199,
+     "text": "0",
+     "size": 12,
+     "color": "amber"
+    },
+    {
+     "id": "nl7",
+     "shape": "text",
+     "x": 194,
+     "y": 199,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 218,
+     "y": 199,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "nl9",
+     "shape": "text",
+     "x": 242,
+     "y": 199,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 266,
+     "y": 199,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "nl11",
+     "shape": "text",
+     "x": 290,
+     "y": 199,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "nl12",
+     "shape": "text",
+     "x": 314,
+     "y": 199,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 218,
+     "y": 170,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 290,
+     "y": 170,
+     "r": 10,
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 218,
+     "y": 144,
+     "text": "2",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 290,
+     "y": 144,
+     "text": "5",
+     "size": 17,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 62,
+     "text": "2 < 5",
+     "size": 28
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with something true: 2 < 5. Now multiply both sides by −1."
+    },
+    {
+     "md": "You get −2 and −5. On the line, −2 is to the **right** of −5. The order has swapped: −2 > −5.",
+     "set": {
+      "a": {
+       "x": 122.0
+      },
+      "b": {
+       "x": 50.0
+      },
+      "at": {
+       "x": 122.0,
+       "text": "−2"
+      },
+      "bt": {
+       "x": 50.0,
+       "text": "−5"
+      },
+      "r": {
+       "text": "−2 > −5"
+      }
+     }
+    },
+    {
+     "md": "So when you multiply or divide both sides by a **negative** number, **flip the sign**. To solve −2x < 6, divide by −2 and flip: x > −3.",
+     "set": {
+      "r": {
+       "text": "−2x < 6  gives  x > −3"
+      }
+     },
+     "more": "Try x = 0, which is more than −3. Then −2 × 0 = 0, and 0 < 6 is true. Try x = −5, which isn't: −2 × (−5) = 10, and 10 < 6 is false. The flipped answer holds up.",
+     "ask": "Is that right? Check a number."
+    }
+   ]
+  },
+  {
+   "id": "flip-q",
+   "type": "choice",
+   "prompt": "Solve −3x > 12.",
+   "options": [
+    "x < −4",
+    "x > −4",
+    "x < 4"
+   ],
+   "answer": 0,
+   "explain": "Divide by −3 and flip the sign: x < −4.",
+   "feedback": [
+    null,
+    "Dividing by a negative flips the sign.",
+    "12 ÷ (−3) is −4, not 4."
+   ]
+  },
+  {
+   "id": "no-flip",
+   "type": "truefalse",
+   "prompt": "When you subtract 5 from both sides of an inequality, the sign flips.",
+   "answer": false,
+   "explain": "Adding and subtracting never flip it. Only multiplying or dividing by a negative does.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Solve an inequality like an equation. But if you multiply or divide both sides by a {{negative}} number, {{flip}} the sign. ≤ means “at {{most}}”.",
+   "distractors": [
+    "positive",
+    "least"
+   ],
+   "explain": "Same steps as an equation, with one trap.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "You have \\$100, drinks cost \\$20, and pizzas are \\$10 each. How many pizzas can you buy?",
+   "options": [
+    "Up to 8",
+    "Exactly 10",
+    "Up to 12"
+   ],
+   "answer": 0,
+   "explain": "20 + 10p ≤ 100, so 10p ≤ 80 and p ≤ 8.",
+   "feedback": [
+    null,
+    "That spends the whole \\$100 on pizza and forgets the drinks.",
+    "That adds the drinks money on instead of taking it off."
+   ],
+   "review": false,
+   "label": "Back to the party"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "An elevator holds at most 1,000 pounds, and each box weighs 50 pounds: 50b ≤ 1,000. What is the most boxes it can carry?",
+   "answer": 20,
+   "explain": "Divide both sides by 50.",
+   "pool": true,
+   "review": false,
+   "unit": "boxes"
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A sign says “Speed limit 65”. For your speed s, that means…",
+   "options": [
+    "s ≤ 65",
+    "s ≥ 65",
+    "s < 65"
+   ],
+   "answer": 0,
+   "explain": "At most 65, and exactly 65 is allowed.",
+   "feedback": [
+    null,
+    "That's “at least 65”.",
+    "That would make exactly 65 illegal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Solve **2x + 1 < 9**. The answer is x < ?",
+   "answer": 4,
+   "explain": "Subtract 1: 2x < 8. Divide by 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Solve −x ≥ 3.",
+   "options": [
+    "x ≤ −3",
+    "x ≥ −3",
+    "x ≥ 3"
+   ],
+   "answer": 0,
+   "explain": "Multiply both sides by −1 and flip the sign.",
+   "feedback": [
+    null,
+    "The sign flips when you multiply by a negative.",
+    "Both the number and the sign change: x ≤ −3."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "−10 > −3",
+   "answer": false,
+   "explain": "−10 is further left on the line, so it's less.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "You need at least \\$500 for a trip. You have \\$200 and save \\$50 a week: 200 + 50w ≥ 500. What is the fewest weeks you must save?",
+   "answer": 6,
+   "explain": "Subtract 200: 50w ≥ 300. Divide by 50: w ≥ 6.",
+   "pool": true,
+   "review": false,
+   "unit": "weeks"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which numbers all make x > 2 true?",
+   "options": [
+    "3, 4 and 10",
+    "2, 3 and 4",
+    "0, 1 and 2"
+   ],
+   "answer": 0,
+   "explain": "Each of them is more than 2.",
+   "feedback": [
+    null,
+    "2 itself isn't more than 2.",
+    "None of those is more than 2."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
