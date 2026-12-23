@@ -1,0 +1,317 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "vanilla",
+   "type": "scene",
+   "title": "The molecule in vanilla",
+   "alt": "A hexagon ring with three groups: a double-bonded O on top, OH at the bottom, and an O with one more carbon at the side.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 80L205 100M172 89L196 103M205 100L205 140M205 140L170 160M196 137L172 151M170 160L135 140M135 140L135 100M142 134L142 106M135 100L170 80",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 80L170 46M170 46L204 28M179 49L202 37",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ao",
+     "shape": "text",
+     "x": 220,
+     "y": 30,
+     "text": "O",
+     "size": 20,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 160L170 186",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "bo",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "OH",
+     "size": 20,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M205 140L234 158",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "co",
+     "shape": "text",
+     "x": 246,
+     "y": 170,
+     "text": "O",
+     "size": 20,
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M256 164L284 148",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 70,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "This is **vanillin**, the smell of vanilla. You've never seen this drawing before, yet you can read most of it."
+    },
+    {
+     "md": "A ring, a few lines, three oxygens. Let's see how far you get."
+    }
+   ]
+  },
+  {
+   "id": "vc",
+   "type": "input",
+   "prompt": "Count the carbons: every corner and every end without a letter.",
+   "answer": 8,
+   "unit": "",
+   "explain": "6 in the ring, 1 at the top and 1 at the side.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "Don't forget the carbon above the ring and the end at the side."
+    },
+    {
+     "answer": 7,
+     "feedback": "One more: the end of the line past the side O."
+    }
+   ],
+   "pic": {
+    "scene": "vanilla",
+    "frame": 0
+   },
+   "review": false
+  },
+  {
+   "id": "oh-v",
+   "type": "choice",
+   "prompt": "What does the OH at the bottom do for it?",
+   "options": [
+    "Lets it hydrogen-bond with water",
+    "Makes it float on top of water",
+    "Turns it into a strong acid"
+   ],
+   "answer": 0,
+   "explain": "That's why some of it dissolves in milk and in your spit.",
+   "feedback": [
+    null,
+    "OH's hold on to water.",
+    "On a ring it's a very weak acid."
+   ],
+   "pic": {
+    "scene": "vanilla",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "smell-v",
+   "type": "choice",
+   "prompt": "It has a ring and only 8 carbons. Why does that matter for a smell?",
+   "options": [
+    "It's small enough to fly to your nose",
+    "It's heavy enough to stay on the spoon",
+    "It's long enough to take in blue light"
+   ],
+   "answer": 0,
+   "explain": "Bigger molecules cling to each other and don't get airborne.",
+   "feedback": [
+    null,
+    "Then you'd smell nothing.",
+    "It has no color to speak of."
+   ],
+   "review": false
+  },
+  {
+   "id": "white",
+   "type": "choice",
+   "prompt": "Pure vanillin is white. Why isn't it orange, like carotene?",
+   "options": [
+    "Its stretch of double bonds is short",
+    "It has too few hydrogens in its ring",
+    "It has no oxygen to give it a color"
+   ],
+   "answer": 0,
+   "explain": "Four or so in a row take in only ultraviolet.",
+   "feedback": [
+    null,
+    "Hydrogens don't set color.",
+    "It has three, and carotene none."
+   ],
+   "review": false
+  },
+  {
+   "id": "chi-v",
+   "type": "choice",
+   "prompt": "Does vanillin have a left and a right hand?",
+   "options": [
+    "No, no carbon has 4 different groups",
+    "Yes, every ring comes in two hands",
+    "Yes, since it has three oxygens"
+   ],
+   "answer": 0,
+   "explain": "The ring is flat, so its mirror image is the same thing.",
+   "feedback": [
+    null,
+    "A flat ring matches its mirror image.",
+    "Counting oxygens doesn't tell you."
+   ],
+   "review": false
+  },
+  {
+   "id": "air-v",
+   "type": "choice",
+   "prompt": "In air the C=O end slowly becomes COOH. What is that, and what does it do to the smell?",
+   "options": [
+    "Oxidation, the smell fades",
+    "Reduction, the smell grows",
+    "Hydrolysis, it smells of fruit"
+   ],
+   "answer": 0,
+   "explain": "The same step as wine to vinegar. Keep the bottle closed.",
+   "feedback": [
+    null,
+    "It gains oxygen.",
+    "No water is splitting anything."
+   ],
+   "review": false
+  },
+  {
+   "id": "fake",
+   "type": "choice",
+   "prompt": "Lab-made vanillin and vanillin from beans are the same molecule. What's the difference?",
+   "options": [
+    "The bean brings other flavors along",
+    "The lab one has a different formula",
+    "The bean one is the other mirror hand"
+   ],
+   "answer": 0,
+   "explain": "Same molecule, same smell. Real vanilla has a couple of hundred others with it.",
+   "feedback": [
+    null,
+    "It's identical.",
+    "It has no hands."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alk",
+   "type": "choice",
+   "prompt": "What would the ring part be like with nothing on it?",
+   "options": [
+    "Oily, and it wouldn't mix with water",
+    "Sour, and it would give off lots of H⁺",
+    "Salty, and it would conduct a current"
+   ],
+   "answer": 0,
+   "explain": "That's benzene: only C and H.",
+   "feedback": [
+    null,
+    "No acid group left.",
+    "No ions."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ester-v",
+   "type": "choice",
+   "prompt": "A chemist joins vinegar to the OH. What kind of link is that?",
+   "options": [
+    "An ester",
+    "An alkane",
+    "A salt"
+   ],
+   "answer": 0,
+   "explain": "Acid plus OH, water drops out. It smells weaker, and is used to let the scent out slowly.",
+   "feedback": [
+    null,
+    "Those have no oxygen.",
+    "No ions are involved."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cotton",
+   "type": "choice",
+   "prompt": "Vanillin can be made from lignin, the stuff that makes wood stiff. What is lignin?",
+   "options": [
+    "A polymer with rings in it",
+    "A metal found in old trees",
+    "A long, saturated fat"
+   ],
+   "answer": 0,
+   "explain": "Break it down and small ring molecules come out. That's why old books smell faintly of vanilla.",
+   "feedback": [
+    null,
+    "Trees have only traces of metal.",
+    "Fat doesn't make things stiff."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mw",
+   "type": "input",
+   "prompt": "Vanillin is C₈H₈O₃. With C = 12, H = 1 and O = 16, what does a mole weigh?",
+   "answer": 152,
+   "unit": "grams",
+   "explain": "96 + 8 + 48 = 152.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "read",
+   "type": "truefalse",
+   "prompt": "A corner with no letter in a line drawing is a carbon.",
+   "answer": true,
+   "explain": "And it has enough H to make four bonds.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

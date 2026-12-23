@@ -1,0 +1,801 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bag",
+   "type": "scene",
+   "title": "How do you turn gas into a plastic bag?",
+   "alt": "A cloud of gas and a plastic bag.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 20,
+     "y": 60,
+     "bw": 120,
+     "bh": 130,
+     "n": 12,
+     "max": 12,
+     "color": "mint",
+     "v": 0.9,
+     "r": 8
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 152,
+     "y": 126,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 90V60Q220 50 228 50T236 60V90H284V60Q284 50 292 50T300 60V90L308 210H212Z",
+     "color": "white"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 80,
+     "y": 220,
+     "text": "Ethylene, a gas",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 260,
+     "y": 236,
+     "text": "A bag",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ethylene is a gas. Ripe bananas breathe it out. You could blow a balloon up with it."
+    },
+    {
+     "md": "A grocery bag is made of ethylene and **nothing else**. No glue, nothing left over. How does a gas become a sheet you can carry milk in?"
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "type": "scene",
+   "title": "Open one bond, hold the next hand",
+   "alt": "Three ethylene molecules side by side; their double bonds open and they join up.",
+   "items": [
+    {
+     "id": "e0",
+     "shape": "mol",
+     "x": 64,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       -22,
+       0
+      ],
+      [
+       "C",
+       22,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "e1",
+     "shape": "mol",
+     "x": 170,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       -22,
+       0
+      ],
+      [
+       "C",
+       22,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "shape": "mol",
+     "x": 276,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       -22,
+       0
+      ],
+      [
+       "C",
+       22,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "p",
+     "shape": "mol",
+     "x": 170,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       -114.0,
+       0
+      ],
+      [
+       "C",
+       -68.4,
+       0
+      ],
+      [
+       "C",
+       -22.799999999999997,
+       0
+      ],
+      [
+       "C",
+       22.80000000000001,
+       0
+      ],
+      [
+       "C",
+       68.4,
+       0
+      ],
+      [
+       "C",
+       114.0,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "en",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 110H20M300 110H320",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "3 × C₂H₄",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ethylene has two carbons and a **double bond**: one more bond between them than they need."
+    },
+    {
+     "md": "Open the second bond, and each end has a free hand. It grabs the next one, which opens and grabs the next, and so on.",
+     "set": {
+      "e0": {
+       "o": 0
+      },
+      "e1": {
+       "o": 0
+      },
+      "e2": {
+       "o": 0
+      },
+      "p": {
+       "o": 1
+      },
+      "en": {
+       "o": 1
+      },
+      "l": {
+       "text": "One chain, no double bonds left"
+      }
+     }
+    },
+    {
+     "md": "That's a **polymer**, “many parts”. In a bag the chains are 10,000 carbons and longer. Remember wax, with 25? Same thing, just far longer.",
+     "set": {
+      "l": {
+       "text": "–CH₂–CH₂–CH₂–CH₂–"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "needs",
+   "type": "choice",
+   "prompt": "What must a small molecule have to join up like ethylene?",
+   "options": [
+    "A double bond that can open",
+    "A charge at each of its ends",
+    "A ring made of six carbons"
+   ],
+   "answer": 0,
+   "explain": "Without it there's no free hand. That's why ethane, C₂H₆, never turns to plastic.",
+   "feedback": [
+    null,
+    "Ethylene has none.",
+    "Rings aren't needed."
+   ],
+   "pic": {
+    "scene": "open",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "e0": {
+     "o": 0
+    },
+    "e1": {
+     "o": 0
+    },
+    "e2": {
+     "o": 0
+    },
+    "p": {
+     "o": 1
+    },
+    "en": {
+     "o": 1
+    },
+    "l": {
+     "text": "One chain, no double bonds left"
+    }
+   }
+  },
+  {
+   "id": "n-e",
+   "type": "input",
+   "prompt": "A chain is made from **{=500*n}** ethylenes. How many carbons does it have?",
+   "answer": "=1000*n",
+   "unit": "",
+   "explain": "2 for each: 2 × {=500*n}.",
+   "vars": {
+    "n": [
+     1,
+     4,
+     10
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "tangle",
+   "type": "scene",
+   "title": "Shape decides again",
+   "alt": "Chains lying side by side, then a branched tangle, then chains linked together.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 70L51 64M51 64L62 70M62 70L73 64M73 64L84 70M84 70L95 64M95 64L106 70M106 70L117 64M117 64L128 70M128 70L139 64M139 64L150 70M150 70L161 64M161 64L172 70M172 70L183 64M183 64L194 70M194 70L205 64M205 64L216 70M216 70L227 64M227 64L238 70M238 70L249 64M249 64L260 70M260 70L271 64M271 64L282 70M282 70L293 64",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 94L51 88M51 88L62 94M62 94L73 88M73 88L84 94M84 94L95 88M95 88L106 94M106 94L117 88M117 88L128 94M128 94L139 88M139 88L150 94M150 94L161 88M161 88L172 94M172 94L183 88M183 88L194 94M194 94L205 88M205 88L216 94M216 94L227 88M227 88L238 94M238 94L249 88M249 88L260 94M260 94L271 88M271 88L282 94M282 94L293 88",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 118L51 112M51 112L62 118M62 118L73 112M73 112L84 118M84 118L95 112M95 112L106 118M106 118L117 112M117 112L128 118M128 118L139 112M139 112L150 118M150 118L161 112M161 112L172 118M172 118L183 112M183 112L194 118M194 118L205 112M205 112L216 118M216 118L227 112M227 112L238 118M238 118L249 112M249 112L260 118M260 118L271 112M271 112L282 118M282 118L293 112",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 142L51 136M51 136L62 142M62 142L73 136M73 136L84 142M84 142L95 136M95 136L106 142M106 142L117 136M117 136L128 142M128 142L139 136M139 136L150 142M150 142L161 136M161 136L172 142M172 142L183 136M183 136L194 142M194 142L205 136M205 136L216 142M216 142L227 136M227 136L238 142M238 142L249 136M249 136L260 142M260 142L271 136M271 136L282 142M282 142L293 136",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 166L51 160M51 160L62 166M62 166L73 160M73 160L84 166M84 166L95 160M95 160L106 166M106 166L117 160M117 160L128 166M128 166L139 160M139 160L150 166M150 166L161 160M161 160L172 166M172 166L183 160M183 160L194 166M194 166L205 160M205 160L216 166M216 166L227 160M227 160L238 166M238 166L249 160M249 160L260 166M260 166L271 160M271 160L282 166M282 166L293 160",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "x0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 68L76 86",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 92L142 110",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M202 116L208 134",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M268 140L274 158",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "Straight: stiff, a milk jug",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Straight chains pack tightly: **HDPE**, stiff, for milk jugs. Chains with branches can't: **LDPE**, soft, for bags. The recycling numbers 2 and 4 tell them apart."
+    },
+    {
+     "md": "Tie chains to each other with **cross-links** and they can't slide any more. That's rubber and epoxy. They won't melt, so they can't be remolded.",
+     "set": {
+      "x0": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "x3": {
+       "o": 1
+      },
+      "l": {
+       "text": "Tied together: rubber"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stiff",
+   "type": "choice",
+   "prompt": "Why is a milk jug stiffer than a bag of the same stuff?",
+   "options": [
+    "Its chains are straighter and pack",
+    "Its chains are made of more metal",
+    "Its chains hold a lot more water"
+   ],
+   "answer": 0,
+   "explain": "More contact, more grip. The same reason butter is solid.",
+   "feedback": [
+    null,
+    "There's no metal in either.",
+    "Neither takes up water."
+   ],
+   "pic": {
+    "scene": "tangle",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "bio",
+   "type": "scene",
+   "title": "You are made of polymers, too",
+   "alt": "Beads joining with water dropping out.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 50,
+     "y": 110,
+     "r": 18,
+     "color": "lav"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 98,
+     "y": 110,
+     "r": 18,
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 146,
+     "y": 110,
+     "r": 18,
+     "color": "amber"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 194,
+     "y": 110,
+     "r": 18,
+     "color": "sky"
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 242,
+     "y": 110,
+     "r": 18,
+     "color": "coral"
+    },
+    {
+     "id": "b5",
+     "shape": "ball",
+     "x": 290,
+     "y": 110,
+     "r": 18,
+     "color": "leaf"
+    },
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M68 110H80M116 110H128M164 110H176M212 110H224M260 110H272",
+     "color": "white",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "w0",
+     "shape": "drop",
+     "x": 74,
+     "y": 160,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w1",
+     "shape": "drop",
+     "x": 122,
+     "y": 160,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "drop",
+     "x": 170,
+     "y": 160,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w3",
+     "shape": "drop",
+     "x": 218,
+     "y": 160,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w4",
+     "shape": "drop",
+     "x": 266,
+     "y": 160,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "Amino acids",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nature had the idea first. Amino acids make protein, sugars make starch and wood, nucleotides make DNA."
+    },
+    {
+     "md": "Each link lets go of a **water**, just like an ester. So your gut can undo them with water, one link at a time. Polyethylene has no such link, and nothing can grip it.",
+     "ask": "Are there plastics like that?",
+     "more": "Yes. Polyester (PET bottles, fleece) and nylon are linked by letting go of small molecules. That's why PET can be taken apart again by chemistry or by certain enzymes, and a polyethylene bag can't.",
+     "set": {
+      "j": {
+       "o": 1
+      },
+      "w0": {
+       "o": 1
+      },
+      "w1": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      },
+      "w3": {
+       "o": 1
+      },
+      "w4": {
+       "o": 1
+      },
+      "l": {
+       "text": "One protein, 5 waters out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "water-p",
+   "type": "input",
+   "prompt": "A protein is made of **{=100*n}** amino acids. How many waters came out?",
+   "answer": "=100*n-1",
+   "unit": "",
+   "explain": "One for each link, and there's one link fewer than beads.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=100*n",
+     "feedback": "Count the links between the beads, not the beads."
+    }
+   ]
+  },
+  {
+   "id": "compost",
+   "type": "choice",
+   "prompt": "Why does a cotton shirt rot, but not a plastic bag?",
+   "options": [
+    "Microbes can split cotton's links",
+    "Cotton is much thinner than plastic",
+    "Plastic bags are far too cold to rot"
+   ],
+   "answer": 0,
+   "explain": "Cotton is sugar units joined by losing water. Enzymes for that have existed for ages.",
+   "feedback": [
+    null,
+    "A bag is thinner.",
+    "Temperature isn't the point."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{polymer}} is many small molecules joined in a chain. Straight chains pack and are {{stiff}}. {{Cross-linked}} chains can't melt.",
+   "distractors": [
+    "catalyst",
+    "soft",
+    "Saturated"
+   ],
+   "explain": "Bags, tires, wood and you."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does a gas become a bag?",
+   "options": [
+    "Its molecules join into huge chains",
+    "It is frozen solid and then rolled out",
+    "It is mixed with glue and then dried"
+   ],
+   "answer": 0,
+   "explain": "Tiny molecules fly. Chains of 10,000 carbons are stuck where they are.",
+   "feedback": [
+    null,
+    "Frozen ethylene would be gone at room temperature.",
+    "There's nothing in there but ethylene."
+   ],
+   "label": "Back to the store"
+  },
+  {
+   "id": "egg-p",
+   "type": "choice",
+   "prompt": "A tire can't be melted into a new tire, but a milk jug can become a new jug. Why?",
+   "options": [
+    "The tire's chains are tied together",
+    "The tire's chains are too short",
+    "The jug's chains have no carbon"
+   ],
+   "answer": 0,
+   "explain": "Heat lets free chains slide. Tied ones hold until they burn.",
+   "feedback": [
+    null,
+    "They're very long.",
+    "It's nearly all carbon."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "superglue",
+   "type": "choice",
+   "prompt": "Superglue is a liquid of small molecules. Why does it set in seconds on your skin?",
+   "options": [
+    "Dampness starts the chains growing",
+    "Your skin's heat dries up the glue",
+    "The air blows its molecules away"
+   ],
+   "answer": 0,
+   "explain": "Water traces open the double bonds, and in a moment there are long, tangled chains.",
+   "feedback": [
+    null,
+    "It has no water to dry off.",
+    "Then nothing would be left."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ripe",
+   "type": "choice",
+   "prompt": "Why do bananas ripen faster in a closed bag?",
+   "options": [
+    "Their own ethylene builds up",
+    "They can't lose their water",
+    "It's much darker in the bag"
+   ],
+   "answer": 0,
+   "explain": "The gas is also a plant hormone. One ripe banana hurries the others.",
+   "feedback": [
+    null,
+    "That keeps them moist, but isn't the signal.",
+    "Light matters little."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weigh-e",
+   "type": "choice",
+   "prompt": "Turning 100 pounds of ethylene into polyethylene gives how much plastic, if all reacts?",
+   "options": [
+    "100 pounds",
+    "50 pounds",
+    "200 pounds"
+   ],
+   "answer": 0,
+   "explain": "Nothing is lost and nothing added.",
+   "feedback": [
+    null,
+    "No atom leaves.",
+    "No atom is added."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "micro",
+   "type": "choice",
+   "prompt": "Sunlight makes an old plastic chair chalky and brittle. What is happening?",
+   "options": [
+    "Its long chains get cut short",
+    "Its chains turn back to a gas",
+    "Its chains soak up the water"
+   ],
+   "answer": 0,
+   "explain": "UV light breaks bonds here and there. Shorter chains hold together poorly, and it crumbles to microplastic.",
+   "feedback": [
+    null,
+    "Hardly any.",
+    "It doesn't take up water."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "natural",
+   "type": "truefalse",
+   "prompt": "Wood, silk and hair are polymers.",
+   "answer": true,
+   "explain": "Sugars in wood, amino acids in silk and hair.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

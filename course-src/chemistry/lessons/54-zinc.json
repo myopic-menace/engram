@@ -1,0 +1,625 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ship",
+   "type": "scene",
+   "title": "Why do ships carry blocks of zinc?",
+   "alt": "The back of a ship under water, with gray blocks bolted to the steel.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 70H339Q340 70 340 71V259Q340 260 339 260H1Q0 260 0 259V71Q0 70 1 70Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 60H280L250 170H10Z",
+     "color": "sand"
+    },
+    {
+     "id": "z1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M65 120H105Q110 120 110 125V137Q110 142 105 142H65Q60 142 60 137V125Q60 120 65 120Z",
+     "color": "mint"
+    },
+    {
+     "id": "z2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M145 120H185Q190 120 190 125V137Q190 142 185 142H145Q140 142 140 137V125Q140 120 145 120Z",
+     "color": "mint"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 120V200M262 160H310",
+     "color": "amber",
+     "line": 7
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Divers bolt big blocks of zinc to a ship's steel hull. They're not for weight, and they hold nothing together."
+    },
+    {
+     "md": "After a year the zinc is half eaten away and the steel is like new. Who decided that the zinc should go first?",
+     "set": {
+      "z1": {
+       "s": 0.8,
+       "x": 17,
+       "y": 26
+      },
+      "z2": {
+       "s": 0.7,
+       "x": 50,
+       "y": 39
+      },
+      "l": {
+       "text": "Zinc eaten, steel fine"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "type": "scene",
+   "title": "The pecking order of metals",
+   "alt": "A ladder of metals: magnesium, zinc, iron, copper, silver, gold.",
+   "items": [
+    {
+     "id": "m0",
+     "shape": "ball",
+     "x": 120,
+     "y": 34,
+     "r": 17,
+     "color": "mint",
+     "text": "Mg",
+     "size": 13
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 120,
+     "y": 72,
+     "r": 17,
+     "color": "mint",
+     "text": "Zn",
+     "size": 13
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 120,
+     "y": 110,
+     "r": 17,
+     "color": "sand",
+     "text": "Fe",
+     "size": 13
+    },
+    {
+     "id": "m3",
+     "shape": "ball",
+     "x": 120,
+     "y": 148,
+     "r": 17,
+     "color": "coral",
+     "text": "Cu",
+     "size": 13
+    },
+    {
+     "id": "m4",
+     "shape": "ball",
+     "x": 120,
+     "y": 186,
+     "r": 17,
+     "color": "white",
+     "text": "Ag",
+     "size": 13
+    },
+    {
+     "id": "m5",
+     "shape": "ball",
+     "x": 120,
+     "y": 224,
+     "r": 17,
+     "color": "amber",
+     "text": "Au",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 40,
+     "y": 220,
+     "to": [
+      0,
+      -190
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 56,
+     "y": 14,
+     "text": "Gives more easily",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 160,
+     "y": 78,
+     "text": "gives first",
+     "size": 15,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 160,
+     "y": 116,
+     "text": "is spared",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Line up the metals by how easily they give up electrons, and you get the **activity series**."
+    },
+    {
+     "md": "Let two of them touch in salt water, and the **higher one gives**. The lower one is left alone.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pair",
+   "type": "choice",
+   "prompt": "A steel screw holds a copper gutter. It rains for years. What rusts away?",
+   "options": [
+    "The steel screw",
+    "The copper gutter",
+    "Neither of them"
+   ],
+   "answer": 0,
+   "explain": "Iron is higher than copper, so iron pays. Roofers use copper nails for that reason.",
+   "feedback": [
+    null,
+    "Copper is lower on the ladder, so it's spared.",
+    "Water and two metals: one of them will pay."
+   ],
+   "pic": {
+    "scene": "series",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "sacrifice",
+   "type": "scene",
+   "title": "Zinc pays so iron doesn't",
+   "alt": "Oxygen takes electrons from zinc through the steel.",
+   "items": [
+    {
+     "id": "fe",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 120H212Q220 120 220 128V172Q220 180 212 180H28Q20 180 20 172V128Q20 120 28 120Z",
+     "color": "sand"
+    },
+    {
+     "id": "zn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M228 120H302Q310 120 310 128V172Q310 180 302 180H228Q220 180 220 172V128Q220 120 228 120Z",
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 120,
+     "y": 204,
+     "text": "Steel",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 265,
+     "y": 204,
+     "text": "Zinc",
+     "size": 15
+    },
+    {
+     "id": "e",
+     "shape": "flow",
+     "x": 250,
+     "y": 104,
+     "to": [
+      -150,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 70,
+     "y": 56,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Oxygen lands on the steel and wants electrons. Without help it would take them from the iron."
+    },
+    {
+     "md": "With zinc touching, electrons stream out of the zinc and through the steel to the oxygen. The iron never loses any.",
+     "ask": "Does the zinc have to cover the steel?",
+     "more": "No, only touch it, with water around both. That's why a scratch on a galvanized (zinc-coated) bucket doesn't rust: the zinc next to it still pays.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "o": {
+       "y": 96
+      },
+      "l": {
+       "text": "Zinc dissolves, iron stays"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tin",
+   "type": "choice",
+   "prompt": "Tin is **lower** than iron. A tin can gets scratched down to the steel. What happens?",
+   "options": [
+    "The steel rusts faster than ever",
+    "The tin protects the steel anyway",
+    "The tin around it dissolves first"
+   ],
+   "answer": 0,
+   "explain": "Now iron is the higher one, so it pays for the tin. Zinc protects even when scratched. Tin only works as a wrapper.",
+   "feedback": [
+    null,
+    "Only a metal higher than iron can.",
+    "The higher one goes first, and that's iron."
+   ]
+  },
+  {
+   "id": "swap",
+   "type": "scene",
+   "title": "A metal can push another out",
+   "alt": "An iron nail in blue copper solution grows a copper coat.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 50V208Q100 220 112 220H228Q240 220 240 208V50",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "q",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 76H240V208Q240 220 228 220H112Q100 220 100 208Z",
+     "color": "sky",
+     "o": 0.8
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M165 30H175Q180 30 180 35V175Q180 180 175 180H165Q160 180 160 175V35Q160 30 165 30Z",
+     "color": "slate"
+    },
+    {
+     "id": "cu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M162 80H178Q184 80 184 86V176Q184 182 178 182H162Q156 182 156 176V86Q156 80 162 80Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 10,
+     "max": 10,
+     "box": [
+      116,
+      90,
+      30,
+      110
+     ]
+    },
+    {
+     "id": "f",
+     "shape": "dots",
+     "color": "sand",
+     "r": 5,
+     "n": 8,
+     "max": 8,
+     "box": [
+      196,
+      90,
+      30,
+      110
+     ],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Put an iron nail in a solution of **copper** ions. Iron is higher on the ladder."
+    },
+    {
+     "md": "Iron gives, copper takes. Copper metal grows on the nail, and iron slips into the water. The higher metal always pushes out the lower one.",
+     "set": {
+      "cu": {
+       "o": 1
+      },
+      "f": {
+       "o": 1
+      },
+      "d": {
+       "n": 3
+      },
+      "l": {
+       "text": "Fe + Cu²⁺ → Fe²⁺ + Cu"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "agcu",
+   "type": "choice",
+   "prompt": "You hang a copper wire in silver solution. What happens?",
+   "options": [
+    "Silver grows on the wire",
+    "Copper grows on the wire",
+    "Nothing happens at all"
+   ],
+   "answer": 0,
+   "explain": "Copper is higher than silver, so it gives and silver takes.",
+   "feedback": [
+    null,
+    "Copper leaves the wire.",
+    "That would be so with a gold wire."
+   ]
+  },
+  {
+   "id": "zn-n",
+   "type": "input",
+   "prompt": "Each zinc atom gives **2** electrons. How many zinc atoms does it take to supply **{=20*n}** electrons?",
+   "answer": "=10*n",
+   "unit": "",
+   "explain": "{=20*n} ÷ 2 = {=10*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When two metals touch in water, the one {{higher}} in the activity series gives electrons and {{dissolves}}. The other is {{protected}}.",
+   "distractors": [
+    "lower",
+    "melted"
+   ],
+   "explain": "Zinc pays, iron is spared."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why bolt zinc to a ship?",
+   "options": [
+    "It gives its electrons before the steel does",
+    "It is harder than steel and takes the knocks",
+    "It keeps the salt water away from the steel"
+   ],
+   "answer": 0,
+   "explain": "It's called a sacrificial anode. New blocks are cheaper than a new ship.",
+   "feedback": [
+    null,
+    "Zinc is softer than steel.",
+    "It covers only a few spots."
+   ],
+   "label": "Back to the harbor"
+  },
+  {
+   "id": "heater",
+   "type": "choice",
+   "prompt": "Home water heaters have a magnesium rod inside. What's it for?",
+   "options": [
+    "It dissolves instead of the tank",
+    "It heats the water more evenly",
+    "It adds minerals for your health"
+   ],
+   "answer": 0,
+   "explain": "Magnesium is even higher than zinc. Change the rod every few years and the tank lasts much longer.",
+   "feedback": [
+    null,
+    "Another part does that.",
+    "A little gets in, but that's not why."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "foil",
+   "type": "choice",
+   "prompt": "A bite on foil hurts if you have a silver filling. What's going on?",
+   "options": [
+    "Aluminum gives electrons through your tooth",
+    "The foil is colder than the filling is",
+    "The filling melts a little where it's touched"
+   ],
+   "answer": 0,
+   "explain": "Two metals with salty spit between them make a tiny battery, and your nerve feels the current.",
+   "feedback": [
+    null,
+    "It hurts with warm foil as well.",
+    "That takes far more heat."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "gold-plate",
+   "type": "choice",
+   "prompt": "A cheap ring is steel plated with gold. It gets a scratch. What next?",
+   "options": [
+    "The steel under it rusts quickly",
+    "The gold around it starts to rust",
+    "The gold grows and closes the gap"
+   ],
+   "answer": 0,
+   "explain": "Gold is at the bottom, so iron pays.",
+   "feedback": [
+    null,
+    "Gold never gives.",
+    "Metals don't heal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mine",
+   "type": "choice",
+   "prompt": "Copper water runs out of an old mine. They let it flow over scrap iron. Why?",
+   "options": [
+    "Copper metal comes out on the iron",
+    "The iron makes the water less salty",
+    "The iron turns into copper ore again"
+   ],
+   "answer": 0,
+   "explain": "Iron goes into the water, copper comes out: cheap copper from waste.",
+   "feedback": [
+    null,
+    "Salt isn't the issue.",
+    "Elements don't change."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ladder",
+   "type": "order",
+   "prompt": "Gives electrons most easily first.",
+   "items": [
+    "Magnesium",
+    "Zinc",
+    "Iron",
+    "Copper",
+    "Gold"
+   ],
+   "explain": "The activity series.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "paint",
+   "type": "truefalse",
+   "prompt": "A zinc block protects a hull only where it covers it.",
+   "answer": false,
+   "explain": "It only has to touch the steel. The electrons travel through the metal.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

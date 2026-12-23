@@ -1,0 +1,523 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "carrot",
+   "type": "scene",
+   "title": "Why are carrots orange?",
+   "alt": "A carrot with orange light leaving it and blue light going in.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 80C150 60 190 60 196 90C190 150 170 200 150 236C130 200 110 140 120 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "lf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 74C130 50 140 30 128 14M158 70C160 46 156 28 164 10M168 72C184 52 184 36 200 24",
+     "color": "leaf",
+     "line": 8
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 270,
+     "y": 150,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flamingo, an autumn leaf, a tomato, an egg yolk and a carrot. All get their color from the same trick."
+    },
+    {
+     "md": "Pure carbon and hydrogen is usually colorless: gasoline, wax, plastic. What does a carrot's molecule have that they don't?"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "type": "scene",
+   "title": "Color is what's left",
+   "alt": "White light with all its colors hits the carrot. Blue is taken, orange comes back.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 34,
+     "color": "coral"
+    },
+    {
+     "id": "i0",
+     "shape": "arrow",
+     "x": 30,
+     "y": 64,
+     "to": [
+      100,
+      46
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "i1",
+     "shape": "arrow",
+     "x": 30,
+     "y": 88,
+     "to": [
+      100,
+      32
+     ],
+     "color": "leaf"
+    },
+    {
+     "id": "i2",
+     "shape": "arrow",
+     "x": 30,
+     "y": 112,
+     "to": [
+      100,
+      18
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "i3",
+     "shape": "arrow",
+     "x": 30,
+     "y": 136,
+     "to": [
+      100,
+      4
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "o1",
+     "shape": "arrow",
+     "x": 206,
+     "y": 120,
+     "to": [
+      90,
+      -40
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "o2",
+     "shape": "arrow",
+     "x": 206,
+     "y": 140,
+     "to": [
+      90,
+      10
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "White light is all colors at once. A thing has color when it **swallows** some of them."
+    },
+    {
+     "md": "A carrot takes in blue. What's left and bounces to your eye looks orange. **You see what it didn't take.**",
+     "set": {
+      "i0": {
+       "o": 0.25
+      },
+      "o1": {
+       "o": 1
+      },
+      "o2": {
+       "o": 1
+      },
+      "l": {
+       "text": "Blue stays in, orange comes back"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "type": "choice",
+   "prompt": "A leaf looks green. What has it done with green light?",
+   "options": [
+    "Sent it back",
+    "Taken it in",
+    "Made it itself"
+   ],
+   "answer": 0,
+   "explain": "It takes in red and blue for its work, and green is what's left over.",
+   "feedback": [
+    null,
+    "Then it would look anything but green.",
+    "It shines only when light falls on it."
+   ],
+   "pic": {
+    "scene": "light",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "antenna",
+   "type": "scene",
+   "title": "The longer the chain, the lower the note",
+   "alt": "Chains of alternating double bonds: short absorbs invisible ultraviolet, long absorbs blue.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 60L77 47M58 52L70 44M77 47L94 60M94 60L111 47M92 52L104 44",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 120L77 107M58 112L70 104M77 107L94 120M94 120L111 107M92 112L104 104M111 107L128 120M128 120L145 107M126 112L138 104M145 107L162 120M162 120L179 107M160 112L172 104",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 190L43 177M27 183L36 174M43 177L56 190M56 190L68 177M53 183L61 174M68 177L81 190M81 190L94 177M78 183L87 174M94 177L107 190M107 190L120 177M104 183L113 174M120 177L132 190M132 190L145 177M129 183L138 174M145 177L158 190M158 190L171 177M155 183L164 174M171 177L184 190M184 190L196 177M181 183L189 174M196 177L209 190M209 190L222 177M206 183L215 174M222 177L235 190M235 190L248 177M232 183L241 174M248 177L260 190M260 190L273 177M257 183L266 174M273 177L286 190M286 190L299 177M283 183L292 174",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 240,
+     "y": 60,
+     "text": "takes in UV: no color",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 270,
+     "y": 120,
+     "text": "UV, nearly violet",
+     "size": 14
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "takes in blue: orange",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Where double and single bonds **alternate**, electrons aren't stuck to one bond. They spread over the whole stretch."
+    },
+    {
+     "md": "It's like a guitar string: the longer, the lower the note. Two double bonds take in ultraviolet, which you can't see. Eight or more reach **visible** light."
+    },
+    {
+     "md": "The carrot's molecule, **beta-carotene**, has **11** in a row. That's just long enough for blue.",
+     "ask": "And the next step?",
+     "more": "A few more, or groups that push electrons along, and it takes in green too, which leaves red. Tomatoes and cooked lobsters are on that end. The dyes in blue jeans take in orange and red light and leave blue."
+    }
+   ]
+  },
+  {
+   "id": "which-c",
+   "type": "choice",
+   "prompt": "Which has color you can see?",
+   "options": [
+    "A chain with 11 alternating double bonds",
+    "A chain with 11 single bonds in a row",
+    "A chain with 1 double bond in the middle"
+   ],
+   "answer": 0,
+   "explain": "Only a long alternating stretch reaches visible light.",
+   "feedback": [
+    null,
+    "That's a plain alkane, like gasoline.",
+    "That takes in only ultraviolet."
+   ],
+   "pic": {
+    "scene": "antenna",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "alt",
+   "type": "choice",
+   "prompt": "Why must the double bonds **alternate** with single ones?",
+   "options": [
+    "So electrons can spread along them",
+    "So the chain can curl up in a ball",
+    "So the chain has room for oxygen"
+   ],
+   "answer": 0,
+   "explain": "Two single bonds in a row cut the string in half.",
+   "feedback": [
+    null,
+    "It stays stiff and straight.",
+    "There's none in it."
+   ]
+  },
+  {
+   "id": "eye",
+   "type": "scene",
+   "title": "And how you see it",
+   "alt": "A bent chain in the eye that snaps straight when light hits it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 140L104 126M87 144L104 134M104 126L128 140M128 140L152 126M135 144L152 134M152 126L176 140M176 140L186 166M171 147L178 164M186 166L212 176",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 140L104 126M87 144L104 134M104 126L128 140M128 140L152 126M135 144L152 134M152 126L176 140M176 140L200 126M183 144L200 134M200 126L224 140",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "li",
+     "shape": "arrow",
+     "x": 40,
+     "y": 60,
+     "to": [
+      56,
+      40
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 60,
+     "y": 44,
+     "text": "Light",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Bent",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cut beta-carotene in half and you get **vitamin A**. Your eye makes a light catcher from it, bent at one double bond."
+    },
+    {
+     "md": "One speck of light opens that double bond for a moment, and the chain snaps **straight**. That jerk is what sets off a nerve. It's the first step of seeing.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "l": {
+       "text": "Straight: you saw it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nightblind",
+   "type": "choice",
+   "prompt": "Too little vitamin A. What goes first?",
+   "options": [
+    "Seeing in the dark",
+    "Seeing far away",
+    "Seeing with one eye"
+   ],
+   "answer": 0,
+   "explain": "The dim-light cells run short of their light catcher. Extra carrots won't sharpen healthy eyes, though.",
+   "feedback": [
+    null,
+    "That's the shape of the eyeball.",
+    "Both eyes share one supply."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Molecules with a long stretch of {{alternating}} double bonds take in visible light. You see the colors that are {{left}}. Break the stretch and the color is {{gone}}.",
+   "distractors": [
+    "single",
+    "absorbed",
+    "brighter"
+   ],
+   "explain": "Bleach, sunlight and heat all do it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why are carrots orange?",
+   "options": [
+    "Their long chain takes in blue light",
+    "Their long chain gives off orange light",
+    "Their long chain is dyed by the soil"
+   ],
+   "answer": 0,
+   "explain": "Eleven double bonds, tuned to blue. What's left is orange.",
+   "feedback": [
+    null,
+    "In a dark room a carrot is black.",
+    "They're orange in white sand, too."
+   ],
+   "label": "Back to the garden"
+  },
+  {
+   "id": "flamingo",
+   "type": "choice",
+   "prompt": "Flamingos in a zoo turn white on plain feed. Why?",
+   "options": [
+    "Their color comes from their food",
+    "They need the sun to stay pink",
+    "They lose color as they grow old"
+   ],
+   "answer": 0,
+   "explain": "The pink is carotene from algae and shrimp. Zoos add it to the feed.",
+   "feedback": [
+    null,
+    "Wild ones are pink in the shade.",
+    "Old wild ones are pink."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fade",
+   "type": "choice",
+   "prompt": "A red poster by the window fades to pale blue in a year. What did the sun do?",
+   "options": [
+    "Broke the red dye's double bonds",
+    "Pushed the red dye into the wall",
+    "Heated the paper until it was white"
+   ],
+   "answer": 0,
+   "explain": "UV light breaks some dyes sooner than others, red ones often first.",
+   "feedback": [
+    null,
+    "It hasn't moved.",
+    "It never got that hot."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fall",
+   "type": "choice",
+   "prompt": "Leaves turn yellow in the fall. Where does the yellow come from?",
+   "options": [
+    "It was there all along, under the green",
+    "It's made fresh from the last sunshine",
+    "It's the green rusting in the cold air"
+   ],
+   "answer": 0,
+   "explain": "The green chlorophyll is broken down first, and the carotene shows.",
+   "feedback": [
+    null,
+    "Some reds are made fresh, but not the yellow.",
+    "Chlorophyll has magnesium, and it doesn't rust."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ind",
+   "type": "choice",
+   "prompt": "Titration dye is clear in acid and pink in base. What must losing H⁺ do to it?",
+   "options": [
+    "Lengthen its alternating stretch",
+    "Cut its alternating stretch short",
+    "Take all its electrons away"
+   ],
+   "answer": 0,
+   "explain": "Longer string, visible light, color.",
+   "feedback": [
+    null,
+    "Then the color would go, not come.",
+    "It has more to spread, not none."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "black",
+   "type": "choice",
+   "prompt": "Why do black car seats get so hot in the sun?",
+   "options": [
+    "They take in light of every color",
+    "They're made of heavier material",
+    "They send back all of the light"
+   ],
+   "answer": 0,
+   "explain": "All that light ends up as heat.",
+   "feedback": [
+    null,
+    "White ones of the same stuff stay cooler.",
+    "That's white."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "carot",
+   "type": "input",
+   "prompt": "Beta-carotene is C₄₀H₅₆. Split it evenly into two vitamin A pieces. How many carbons in each?",
+   "answer": 20,
+   "unit": "",
+   "explain": "40 ÷ 2.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

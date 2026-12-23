@@ -1,0 +1,804 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pellet",
+   "type": "scene",
+   "title": "A pellet against a ton of coal",
+   "alt": "A tiny pellet next to a big heap of coal.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 210Q160 70 226 60Q296 70 326 210Z",
+     "color": "slate"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 186H66Q70 186 70 190V206Q70 210 66 210H54Q50 210 50 206V190Q50 186 54 186Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 236,
+     "text": "7 grams",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 228,
+     "y": 236,
+     "text": "1 ton of coal",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "This pellet is as big as the tip of your finger. In a power plant it gives about as much energy as a **ton of coal**."
+    },
+    {
+     "md": "Burning only shuffles electrons. To get over 100,000 times as much from a gram, you have to go where the real force is: the **nucleus**."
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "type": "scene",
+   "title": "One splits, and sets off more",
+   "alt": "A neutron hits a big uranium nucleus, which breaks into two and three neutrons fly out.",
+   "items": [
+    {
+     "id": "un",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8,
+     "n": 28,
+     "max": 28,
+     "at": [
+      [
+       170,
+       110
+      ],
+      [
+       163.5,
+       98.7
+      ],
+      [
+       183.0,
+       110.0
+      ],
+      [
+       163.5,
+       121.3
+      ],
+      [
+       157.0,
+       110.0
+      ],
+      [
+       170.0,
+       87.5
+      ],
+      [
+       189.5,
+       121.3
+      ],
+      [
+       170.0,
+       132.5
+      ],
+      [
+       157.0,
+       87.5
+      ],
+      [
+       196.0,
+       110.0
+      ],
+      [
+       183.0,
+       132.5
+      ],
+      [
+       144.0,
+       110.0
+      ],
+      [
+       144.0,
+       87.5
+      ],
+      [
+       163.5,
+       76.2
+      ],
+      [
+       196.0,
+       87.5
+      ],
+      [
+       202.5,
+       121.3
+      ],
+      [
+       196.0,
+       132.5
+      ],
+      [
+       163.5,
+       143.8
+      ],
+      [
+       137.5,
+       121.3
+      ],
+      [
+       150.5,
+       76.2
+      ],
+      [
+       209.0,
+       110.0
+      ],
+      [
+       150.5,
+       143.8
+      ],
+      [
+       131.0,
+       110.0
+      ],
+      [
+       170.0,
+       65.0
+      ],
+      [
+       209.0,
+       132.5
+      ],
+      [
+       170.0,
+       155.0
+      ],
+      [
+       124.5,
+       98.7
+      ],
+      [
+       157.0,
+       65.0
+      ]
+     ]
+    },
+    {
+     "id": "up",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8,
+     "n": 19,
+     "max": 19,
+     "at": [
+      [
+       176.5,
+       98.7
+      ],
+      [
+       176.5,
+       121.3
+      ],
+      [
+       150.5,
+       98.7
+      ],
+      [
+       189.5,
+       98.7
+      ],
+      [
+       150.5,
+       121.3
+      ],
+      [
+       183.0,
+       87.5
+      ],
+      [
+       157.0,
+       132.5
+      ],
+      [
+       137.5,
+       98.7
+      ],
+      [
+       176.5,
+       76.2
+      ],
+      [
+       202.5,
+       98.7
+      ],
+      [
+       176.5,
+       143.8
+      ],
+      [
+       144.0,
+       132.5
+      ],
+      [
+       189.5,
+       76.2
+      ],
+      [
+       189.5,
+       143.8
+      ],
+      [
+       131.0,
+       87.5
+      ],
+      [
+       209.0,
+       87.5
+      ],
+      [
+       131.0,
+       132.5
+      ],
+      [
+       137.5,
+       76.2
+      ],
+      [
+       183.0,
+       65.0
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "n",
+     "shape": "ball",
+     "x": 40,
+     "y": 110,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "U-235",
+     "size": 15
+    },
+    {
+     "id": "ba",
+     "shape": "ball",
+     "x": 100,
+     "y": 110,
+     "r": 34,
+     "color": "coral",
+     "text": "Ba",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "kr",
+     "shape": "ball",
+     "x": 240,
+     "y": 110,
+     "r": 27,
+     "color": "sky",
+     "text": "Kr",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "m0",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 8,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 8,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 8,
+     "color": "slate",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The nucleus of uranium-235 is so big it's barely held together. Let one slow **neutron** drift in …"
+    },
+    {
+     "md": "… and it wobbles and splits: barium, krypton and **three neutrons**. That's **fission**. The halves fly apart at 3% of the speed of light. That's the heat.",
+     "set": {
+      "un": {
+       "o": 0
+      },
+      "up": {
+       "o": 0
+      },
+      "n": {
+       "o": 0
+      },
+      "ba": {
+       "o": 1,
+       "x": 80
+      },
+      "kr": {
+       "o": 1,
+       "x": 260
+      },
+      "m0": {
+       "o": 1,
+       "y": 40
+      },
+      "m1": {
+       "o": 1,
+       "x": 200,
+       "y": 180
+      },
+      "m2": {
+       "o": 1,
+       "x": 140,
+       "y": 176
+      },
+      "l": {
+       "text": "Splits, and 3 neutrons fly out"
+      }
+     }
+    },
+    {
+     "md": "Those three can each split another. 1, 3, 9, 27: a **chain reaction**. A reactor lets exactly one of them carry on, and soaks up the rest.",
+     "ask": "Could a reactor blow up like a bomb?",
+     "more": "No. A bomb needs uranium with around 90% U-235. A reactor's has 3 to 5%. What can go wrong is the heat: at Chernobyl a steam explosion and a fire, at Fukushima a loss of cooling."
+    }
+   ]
+  },
+  {
+   "id": "bal-n",
+   "type": "input",
+   "prompt": "U-235 swallows 1 neutron and splits into Ba-141, Kr-92 and some neutrons. How many? (The top numbers must add up.)",
+   "answer": 3,
+   "unit": "",
+   "explain": "235 + 1 = 236. 141 + 92 = 233. Three are left over.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "Don't forget the neutron that went in: 235 + 1."
+    }
+   ]
+  },
+  {
+   "id": "chain-n",
+   "type": "input",
+   "prompt": "Each split sets off **2** more. After the first one, how many splits happen in round **{=n+1}**?",
+   "answer": "=2^n",
+   "unit": "",
+   "explain": "1, 2, 4, 8, 16 … doubling each round. After about 80 rounds that's every atom in a kilogram of it.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "rods",
+   "type": "choice",
+   "prompt": "Control rods soak up neutrons. What happens when they drop in?",
+   "options": [
+    "The chain reaction stops",
+    "The uranium cools and splits",
+    "The rods turn into uranium"
+   ],
+   "answer": 0,
+   "explain": "No neutrons, no more splits. Some heat still comes from the leftovers, so cooling must go on.",
+   "feedback": [
+    null,
+    "Splitting doesn't come from cold.",
+    "They only catch neutrons."
+   ],
+   "pic": {
+    "scene": "split",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "mass",
+   "type": "scene",
+   "title": "The missing gram",
+   "alt": "A scale: before 1000 grams, after 999 grams.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 60,
+     "text": "Before",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 60,
+     "text": "After",
+     "size": 16
+    },
+    {
+     "id": "ra",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 80H128Q140 80 140 92V138Q140 150 128 150H52Q40 150 40 138V92Q40 80 52 80Z",
+     "color": "sand"
+    },
+    {
+     "id": "rb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212 80H288Q300 80 300 92V138Q300 150 288 150H212Q200 150 200 138V92Q200 80 212 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 90,
+     "y": 180,
+     "text": "1,000 g",
+     "size": 20
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 250,
+     "y": 180,
+     "text": "999 g",
+     "size": 20
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 24,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Weigh everything afterward, down to the last neutron, and a **thousandth** is missing."
+    },
+    {
+     "md": "It has become energy. **E = mc²**: a little mass times the speed of light, twice. One gram would run about **2,400** American homes for a year.",
+     "ask": "Does it happen in ordinary reactions?",
+     "more": "Yes, but too little to weigh. Burning a ton of coal makes the products lighter by about a quarter of a milligram.",
+     "set": {
+      "e": {
+       "text": "E = mc²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where-e",
+   "type": "choice",
+   "prompt": "Where does the energy of fission come from?",
+   "options": [
+    "A bit of mass that disappears",
+    "The electrons moving closer in",
+    "Oxygen joining with the uranium"
+   ],
+   "answer": 0,
+   "explain": "The pieces are bound more tightly and weigh slightly less.",
+   "feedback": [
+    null,
+    "That's chemistry, a million times weaker.",
+    "Nothing burns in a reactor."
+   ]
+  },
+  {
+   "id": "fusion",
+   "type": "scene",
+   "title": "The other way: squeeze small ones together",
+   "alt": "Four protons become one helium nucleus.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "ball",
+     "x": 80,
+     "y": 70,
+     "r": 12,
+     "color": "coral",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 260,
+     "y": 70,
+     "r": 12,
+     "color": "coral",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 80,
+     "y": 160,
+     "r": 12,
+     "color": "coral",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 260,
+     "y": 160,
+     "r": 12,
+     "color": "coral",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "hen",
+     "shape": "dots",
+     "color": "slate",
+     "r": 10,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       170,
+       115
+      ],
+      [
+       178.0,
+       101.1
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "hep",
+     "shape": "dots",
+     "color": "coral",
+     "r": 10,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       162.0,
+       101.1
+      ],
+      [
+       186.0,
+       115.0
+      ]
+     ],
+     "text": "+",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "4 hydrogens",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The sun does the opposite. It presses small nuclei together: four hydrogens become one helium. That's **fusion**."
+    },
+    {
+     "md": "It gives even more per gram, and leaves no long-lived fuel waste. But protons push each other away, so you need over 100 million degrees on Earth. People are still working on it.",
+     "set": {
+      "p0": {
+       "o": 0
+      },
+      "p1": {
+       "o": 0
+      },
+      "p2": {
+       "o": 0
+      },
+      "p3": {
+       "o": 0
+      },
+      "hen": {
+       "o": 1
+      },
+      "hep": {
+       "o": 1
+      },
+      "l": {
+       "text": "1 helium, and a lot of heat"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fus",
+   "type": "choice",
+   "prompt": "What powers the sun?",
+   "options": [
+    "Hydrogen fusing to helium",
+    "Uranium splitting to barium",
+    "Hydrogen burning to water"
+   ],
+   "answer": 0,
+   "explain": "About 4 million tons of its mass turn to light every second. It has enough for another 5 billion years.",
+   "feedback": [
+    null,
+    "It has next to no uranium.",
+    "There's hardly any oxygen, and it would have burned out long ago."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Fission}} splits a big nucleus, {{fusion}} joins small ones. Either way a little {{mass}} turns into energy.",
+   "distractors": [
+    "Combustion",
+    "electricity",
+    "charge"
+   ],
+   "explain": "E = mc²."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does a pellet beat a ton of coal?",
+   "options": [
+    "It changes nuclei, not just electrons",
+    "It's packed far more tightly than coal",
+    "It burns much hotter than coal can"
+   ],
+   "answer": 0,
+   "explain": "The force inside the nucleus is millions of times stronger than a chemical bond.",
+   "feedback": [
+    null,
+    "It's dense, but not a hundred thousand times.",
+    "It doesn't burn."
+   ],
+   "label": "Back to the pellet"
+  },
+  {
+   "id": "rad",
+   "type": "choice",
+   "prompt": "A burned-out rod is more dangerous than a new one. Why?",
+   "options": [
+    "Its pieces are unstable and decay",
+    "It still holds a lot of loose heat",
+    "It turned into pure uranium inside"
+   ],
+   "answer": 0,
+   "explain": "Barium, krypton and the rest have too many neutrons, and shoot out radiation until they're steady.",
+   "feedback": [
+    null,
+    "The heat comes from that decay.",
+    "It's used some of it up."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "iodine",
+   "type": "choice",
+   "prompt": "After a reactor accident, people nearby are given ordinary iodine tablets. Why?",
+   "options": [
+    "To fill the thyroid before the bad iodine does",
+    "To kill the germs that radiation lets grow",
+    "To make the radiation pass through the body"
+   ],
+   "answer": 0,
+   "explain": "Radioactive iodine-131 acts just like normal iodine. Same electrons, same chemistry.",
+   "feedback": [
+    null,
+    "Germs aren't the problem.",
+    "Nothing can do that."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "iod-n",
+   "type": "input",
+   "prompt": "Iodine-131 has a half-life of **8 days**. What percent is left after **24 days**?",
+   "answer": 12.5,
+   "unit": "%",
+   "explain": "Three half-lives: 50, 25, 12.5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alch",
+   "type": "choice",
+   "prompt": "In lesson one, gold couldn't be made from lead in a flask. Could a reactor make gold?",
+   "options": [
+    "Yes, by changing nuclei, at a huge cost",
+    "No, nothing in the world can change nuclei",
+    "Yes, and most gold today is made that way"
+   ],
+   "answer": 0,
+   "explain": "Only a handful of atoms at a time, and most of it radioactive.",
+   "feedback": [
+    null,
+    "Fission does it every second.",
+    "It comes from mines."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "smoke-d",
+   "type": "choice",
+   "prompt": "Many smoke detectors hold a speck of americium. What does it do in there?",
+   "options": [
+    "Its rays let a tiny current flow",
+    "Its heat burns up the first smoke",
+    "Its glow lights up the dust in air"
+   ],
+   "answer": 0,
+   "explain": "Its rays knock electrons off the air. Smoke catches those ions, the current drops, and the alarm goes.",
+   "feedback": [
+    null,
+    "There's far too little.",
+    "It doesn't glow."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "coal-m",
+   "type": "truefalse",
+   "prompt": "Burning coal turns about a tenth of it into energy, by E = mc².",
+   "answer": false,
+   "explain": "Less than a billionth. In fission it's a thousandth.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

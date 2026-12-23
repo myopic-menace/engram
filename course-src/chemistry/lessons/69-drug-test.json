@@ -1,0 +1,626 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cup",
+   "type": "scene",
+   "title": "Can a poppy seed bagel fail a drug test?",
+   "alt": "A bagel with black seeds and a sample cup.",
+   "items": [
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 96,
+     "y": 120,
+     "d": "M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0",
+     "color": "sand",
+     "line": 36
+    },
+    {
+     "id": "sd",
+     "shape": "dots",
+     "color": "slate",
+     "r": 3,
+     "n": 20,
+     "max": 20,
+     "box": [
+      56,
+      80,
+      80,
+      80
+     ],
+     "avoid": [
+      96,
+      120,
+      22
+     ]
+    },
+    {
+     "id": "cp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 70H300L290 190H220Z",
+     "color": "white",
+     "o": 0.35
+    },
+    {
+     "id": "li",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 116H296L290 190H220Z",
+     "color": "amber",
+     "o": 0.8
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 58H300Q306 58 306 64V68Q306 74 300 74H210Q204 74 204 68V64Q204 58 210 58Z",
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 96,
+     "y": 220,
+     "text": "Breakfast",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 255,
+     "y": 220,
+     "text": "Lab",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone swears they only had a poppy seed bagel. The quick test strip says **opiates**. It costs them the job, unless the lab can tell the truth."
+    },
+    {
+     "md": "Urine holds thousands of different molecules. How do you find one of them, in a billionth of a gram, and be sure?"
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "type": "scene",
+   "title": "Step 1: a race through a tube",
+   "alt": "Three kinds of molecules enter a tube together and come out one after another.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M42 90H298Q310 90 310 102V128Q310 140 298 140H42Q30 140 30 128V102Q30 90 42 90Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 6,
+     "max": 6,
+     "box": [
+      44,
+      98,
+      30,
+      34
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "sky",
+     "r": 6,
+     "n": 6,
+     "max": 6,
+     "box": [
+      44,
+      98,
+      30,
+      34
+     ],
+     "seed": 3
+    },
+    {
+     "id": "c",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 6,
+     "max": 6,
+     "box": [
+      44,
+      98,
+      30,
+      34
+     ],
+     "seed": 9
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 40,
+     "y": 66,
+     "to": [
+      60,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 120,
+     "y": 71,
+     "text": "Flow",
+     "size": 15,
+     "anchor": "start",
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Push the mix through a long, thin tube packed with something slightly sticky. Everyone starts together."
+    },
+    {
+     "md": "Molecules that cling to the packing fall behind. Those that prefer the flowing liquid run ahead. They come out **one at a time**. That's **chromatography**.",
+     "ask": "Can I see it at home?",
+     "more": "Yes. Put a dot of black marker on a coffee filter and let water creep up through it. The black splits into blue, pink and yellow.",
+     "set": {
+      "a": {
+       "x": 220
+      },
+      "b": {
+       "x": 130
+      },
+      "c": {
+       "x": 40
+      },
+      "l": {
+       "text": "Sorted by how much they cling"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "Which molecule comes out of the tube first?",
+   "options": [
+    "The one that clings the least",
+    "The one that clings the most",
+    "The one that weighs the most"
+   ],
+   "answer": 0,
+   "explain": "It spends its time in the flow, not on the packing.",
+   "feedback": [
+    null,
+    "It keeps stopping, so it's last.",
+    "Weight matters little here. Stickiness does."
+   ],
+   "pic": {
+    "scene": "race",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "x": 220
+    },
+    "b": {
+     "x": 130
+    },
+    "c": {
+     "x": 40
+    }
+   }
+  },
+  {
+   "id": "weigh",
+   "type": "scene",
+   "title": "Step 2: throw it and see how it bends",
+   "alt": "A charged molecule flies past a magnet; light ones bend more, heavy ones less.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 30H212Q220 30 220 38V52Q220 60 212 60H128Q120 60 120 52V38Q120 30 128 30Z",
+     "color": "slate"
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "Magnet",
+     "size": 14
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 150H130Q200 146 240 90",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 150H130Q230 148 300 120",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 30,
+     "y": 150,
+     "r": 12,
+     "color": "white",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 250,
+     "y": 76,
+     "text": "Light",
+     "size": 15,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 300,
+     "y": 148,
+     "text": "Heavy",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "As each one comes out, it's given a charge and shot past a magnet or an electric field."
+    },
+    {
+     "md": "A light one bends a lot, a heavy one hardly. Where it lands tells its **weight**, to a fraction of one hydrogen. That's **mass spectrometry**.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then it's smashed, and the **pieces** are weighed too. Two molecules may weigh the same, but they almost never break the same way. It's a fingerprint.",
+     "set": {
+      "l": {
+       "text": "Weight + pieces = fingerprint"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mz",
+   "type": "input",
+   "prompt": "Morphine weighs **285**. Codeine is the same with one H swapped for a CH₃. C is 12, H is 1. What does codeine weigh?",
+   "answer": 299,
+   "unit": "",
+   "explain": "285 − 1 + 15 = 299.",
+   "mistakes": [
+    {
+     "answer": 300,
+     "feedback": "One H goes away as the CH₃ comes in."
+    },
+    {
+     "answer": 297,
+     "feedback": "CH₃ has 12 + 3 = 15."
+    }
+   ]
+  },
+  {
+   "id": "both-t",
+   "type": "choice",
+   "prompt": "Why use both machines, one after the other?",
+   "options": [
+    "First separate, then identify",
+    "First identify, then separate",
+    "The second one repeats the first"
+   ],
+   "answer": 0,
+   "explain": "Weighing a thousand things at once gives a mess. One at a time, each gets a clean fingerprint.",
+   "feedback": [
+    null,
+    "In a mix nothing can be identified cleanly.",
+    "They measure two different things."
+   ]
+  },
+  {
+   "id": "peaks",
+   "type": "scene",
+   "title": "What the lab sees",
+   "alt": "Three peaks: morphine, codeine and a third that only heroin leaves.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 190H310",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 188Q78 188 84 70Q90 188 108 188",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M140 188Q156 188 162 120Q168 188 186 188",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M234 188Q250 188 256 90Q262 188 280 188",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 84,
+     "y": 56,
+     "text": "Morphine",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 162,
+     "y": 106,
+     "text": "Codeine",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 256,
+     "y": 76,
+     "text": "6-MAM",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Poppy seeds really do carry traces of **morphine** and **codeine**, so the quick strip wasn't lying."
+    },
+    {
+     "md": "But heroin leaves one more: **6-MAM**, morphine with one vinegar part still on. No seed can make it. If that peak is missing, the bagel story holds.",
+     "set": {
+      "p3": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "l": {
+       "text": "Only heroin leaves this one"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "strip-w",
+   "type": "choice",
+   "prompt": "The quick strip is an antibody that grabs molecules shaped like morphine. What's its weakness?",
+   "options": [
+    "It also grabs lookalikes",
+    "It only works on seeds",
+    "It takes a week to show"
+   ],
+   "answer": 0,
+   "explain": "Good for a fast first look, never as proof.",
+   "feedback": [
+    null,
+    "It works on urine.",
+    "It takes minutes."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Chromatography}} separates a mix by how much each part {{clings}}. {{Mass spectrometry}} weighs the parts and their pieces.",
+   "distractors": [
+    "glows",
+    "Titration"
+   ],
+   "explain": "Sort first, then weigh."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So can a bagel fail a drug test?",
+   "options": [
+    "The quick one yes, the careful one no",
+    "Both of them, there's no difference",
+    "Neither, since seeds hold no morphine"
+   ],
+   "answer": 0,
+   "explain": "The lab looks for what only heroin leaves behind, and at the amounts.",
+   "feedback": [
+    null,
+    "The lab can tell them apart.",
+    "They hold traces."
+   ],
+   "label": "Back to breakfast"
+  },
+  {
+   "id": "ink",
+   "type": "choice",
+   "prompt": "A forger added a zero to a check with another black pen. How could you show it?",
+   "options": [
+    "Let both inks run up wet paper",
+    "Weigh the check before and after",
+    "Heat the check until the ink melts"
+   ],
+   "answer": 0,
+   "explain": "Two blacks, two sets of dyes, two patterns.",
+   "feedback": [
+    null,
+    "A line of ink weighs next to nothing.",
+    "You'd destroy the evidence."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "airport",
+   "type": "choice",
+   "prompt": "A guard wipes your bag with a cloth and puts it in a machine. What is it doing?",
+   "options": [
+    "Weighing molecules from the cloth",
+    "Counting germs left on the cloth",
+    "Measuring how dirty the cloth is"
+   ],
+   "answer": 0,
+   "explain": "Ions of explosives fly through a tube, and their speed gives them away. Seconds, no lab needed.",
+   "feedback": [
+    null,
+    "Germs take days to grow.",
+    "Dirt isn't what they look for."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "newborn",
+   "type": "choice",
+   "prompt": "One drop of a newborn's blood is checked for some 30 rare diseases at once. Which tool can do that?",
+   "options": [
+    "A mass spectrometer",
+    "A pH test strip",
+    "A titration tube"
+   ],
+   "answer": 0,
+   "explain": "Each disease leaves its own molecule piling up, and each has its own weight.",
+   "feedback": [
+    null,
+    "That only sees H⁺.",
+    "That counts one thing at a time."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "co-n2",
+   "type": "input",
+   "prompt": "CO weighs 28 and N₂ weighs 28. Very exactly, they're 27.995 and 28.006. What's the difference?",
+   "answer": 0.011,
+   "unit": "",
+   "explain": "A good machine sees it easily, so it can tell the two apart.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "frag",
+   "type": "choice",
+   "prompt": "Two molecules both weigh 60. How does the machine still tell them apart?",
+   "options": [
+    "By the pieces they break into",
+    "By the color that they glow in",
+    "By the sound that they give off"
+   ],
+   "answer": 0,
+   "explain": "Break propanol and acetic acid and you get different scraps.",
+   "feedback": [
+    null,
+    "No color involved.",
+    "It's silent."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "strip-proof",
+   "type": "truefalse",
+   "prompt": "A positive quick test proves the drug was taken.",
+   "answer": false,
+   "explain": "It's a reason to test properly. Cold medicine, for one, can fool some strips.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

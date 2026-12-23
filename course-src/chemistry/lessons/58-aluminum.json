@@ -1,0 +1,615 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "banquet",
+   "type": "scene",
+   "title": "Why was aluminum once worth more than gold?",
+   "alt": "A banquet table with a silver colored plate beside a gold one.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 170H314Q320 170 320 176V184Q320 190 314 190H26Q20 190 20 184V176Q20 170 26 170Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 160C50 146 140 146 140 160C140 172 50 172 50 160Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 160C200 146 290 146 290 160C290 172 200 172 200 160Z",
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 95,
+     "y": 130,
+     "text": "Aluminum",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 245,
+     "y": 130,
+     "text": "Gold",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Paris, 1850s",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Emperor Napoleon III is said to have given his most honored guests **aluminum** forks. The rest made do with gold."
+    },
+    {
+     "md": "Today it's a soda can. Yet it's the most common metal in the ground beneath you. What was so hard?",
+     "set": {
+      "l": {
+       "text": "Today: a dollar or two a pound"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ore",
+   "type": "scene",
+   "title": "Locked up in the ground",
+   "alt": "An aluminum ion surrounded by oxygens.",
+   "items": [
+    {
+     "id": "al",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 28,
+     "color": "slate",
+     "text": "Al³⁺",
+     "size": 16
+    },
+    {
+     "id": "o0",
+     "shape": "ball",
+     "x": 226.0,
+     "y": 110.0,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "o1",
+     "shape": "ball",
+     "x": 198.0,
+     "y": 158.49742261192856,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "o2",
+     "shape": "ball",
+     "x": 142.0,
+     "y": 158.49742261192858,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "o3",
+     "shape": "ball",
+     "x": 114.0,
+     "y": 110.0,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "o4",
+     "shape": "ball",
+     "x": 141.99999999999997,
+     "y": 61.50257738807145,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "o5",
+     "shape": "ball",
+     "x": 198.0,
+     "y": 61.50257738807144,
+     "r": 24,
+     "color": "coral",
+     "text": "O²⁻",
+     "size": 13
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the ground, aluminum has long since lost its electrons to oxygen. To get the metal, you must **give them back**: three to every ion."
+    },
+    {
+     "md": "With iron that's easy. Carbon in a hot furnace hands electrons over. But aluminum is higher up the ladder than carbon can reach.",
+     "set": {
+      "l": {
+       "text": "Carbon can't give it electrons"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "give-back",
+   "type": "choice",
+   "prompt": "What do you have to do to get a metal out of its ore?",
+   "options": [
+    "Give its ions electrons",
+    "Take its electrons away",
+    "Give it extra protons"
+   ],
+   "answer": 0,
+   "explain": "It lost them to oxygen long ago. Getting them back is reduction.",
+   "feedback": [
+    null,
+    "It has already lost them.",
+    "That would change the element."
+   ]
+  },
+  {
+   "id": "cell",
+   "type": "scene",
+   "title": "Force them back with a current",
+   "alt": "A tank of melted ore. Electricity pushes electrons onto aluminum, which sinks to the bottom, and CO2 bubbles at the carbon rods.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M62 80H278Q290 80 290 92V208Q290 220 278 220H62Q50 220 50 208V92Q50 80 62 80Z",
+     "color": "slate"
+    },
+    {
+     "id": "ml",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M72 90H268Q276 90 276 98V200Q276 208 268 208H72Q64 208 64 200V98Q64 90 72 90Z",
+     "color": "amber",
+     "o": 0.85
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M115 40H131Q136 40 136 45V135Q136 140 131 140H115Q110 140 110 135V45Q110 40 115 40Z",
+     "color": "deep"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M209 40H225Q230 40 230 45V135Q230 140 225 140H209Q204 140 204 135V45Q204 40 209 40Z",
+     "color": "deep"
+    },
+    {
+     "id": "i",
+     "shape": "dots",
+     "color": "slate",
+     "r": 7,
+     "n": 10,
+     "max": 10,
+     "box": [
+      80,
+      120,
+      180,
+      50
+     ]
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 184H270Q276 184 276 190V202Q276 208 270 208H70Q64 208 64 202V190Q64 184 70 184Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "flow",
+     "x": 30,
+     "y": 60,
+     "to": [
+      0,
+      130
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "+",
+     "size": 22
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 310,
+     "y": 205,
+     "text": "−",
+     "size": 24
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 70,
+     "y": 10,
+     "bw": 200,
+     "bh": 30,
+     "n": 0,
+     "max": 6,
+     "color": "coral",
+     "v": 0.6,
+     "r": 5
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1886 two 22-year-olds, one in Ohio and one in France, cracked it in the same year: melt the ore and send **electricity** through it."
+    },
+    {
+     "md": "The current pushes electrons onto Al³⁺. Liquid aluminum gathers at the bottom. It's called **electrolysis**: a battery run in reverse.",
+     "ask": "Why does the ore melt so easily?",
+     "more": "It doesn't: pure aluminum oxide melts at 3,760 °F. The trick was to dissolve it in another mineral, cryolite, that is liquid at about 1,750 °F.",
+     "set": {
+      "al": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      },
+      "i": {
+       "n": 3
+      },
+      "g": {
+       "n": 6
+      },
+      "l": {
+       "text": "Al³⁺ + 3 electrons → Al"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "elec",
+   "type": "choice",
+   "prompt": "What is electrolysis?",
+   "options": [
+    "Forcing a reaction with a current",
+    "Getting a current from a reaction",
+    "Cutting metal with an electric arc"
+   ],
+   "answer": 0,
+   "explain": "The opposite of a battery: electricity in, chemistry out.",
+   "feedback": [
+    null,
+    "That's a battery.",
+    "That's welding."
+   ],
+   "pic": {
+    "scene": "cell",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "al": {
+     "o": 1
+    },
+    "e": {
+     "o": 1
+    },
+    "i": {
+     "n": 3
+    },
+    "g": {
+     "n": 6
+    },
+    "l": {
+     "text": "Al³⁺ + 3 electrons → Al"
+    }
+   }
+  },
+  {
+   "id": "al-e",
+   "type": "input",
+   "prompt": "Al³⁺ + 3 electrons → Al. How many moles of electrons make **{=2*n} moles** of aluminum?",
+   "answer": "=6*n",
+   "unit": "moles",
+   "explain": "3 for each: 3 × {=2*n} = {=6*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "na-al",
+   "type": "choice",
+   "prompt": "Same current, same time. Which gives you more **atoms**: silver from Ag⁺ or aluminum from Al³⁺?",
+   "options": [
+    "Silver, it needs fewer each",
+    "Aluminum, it's a lighter atom",
+    "Both give the same number"
+   ],
+   "answer": 0,
+   "explain": "One electron an atom against three.",
+   "feedback": [
+    null,
+    "The electrons are counted, not the weight.",
+    "Three times the electrons per atom, a third of the atoms."
+   ]
+  },
+  {
+   "id": "recycle",
+   "type": "scene",
+   "title": "Why your can matters",
+   "alt": "A tall bar for new aluminum and a tiny one for recycled.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 206H280",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M98 46H142Q150 46 150 54V196Q150 204 142 204H98Q90 204 90 196V54Q90 46 98 46Z",
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M203 196H257Q260 196 260 199V201Q260 204 257 204H203Q200 204 200 201V199Q200 196 203 196Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 120,
+     "y": 232,
+     "text": "From ore",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 230,
+     "y": 232,
+     "text": "Recycled",
+     "size": 15
+    },
+    {
+     "id": "av",
+     "shape": "text",
+     "x": 120,
+     "y": 34,
+     "text": "100%",
+     "size": 17
+    },
+    {
+     "id": "bv",
+     "shape": "text",
+     "x": 230,
+     "y": 184,
+     "text": "5%",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three electrons for every single atom adds up. Making aluminum takes some **3 to 4%** of the world's electricity."
+    },
+    {
+     "md": "But once it's metal, it already **has** its electrons. Melting an old can takes only about **5%** of the energy. The hard part is done.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bv": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Electrolysis}} uses a current to push electrons where they don't want to go. Each Al³⁺ needs {{three}} of them, so aluminum is costly in {{electricity}}.",
+   "distractors": [
+    "one",
+    "gold",
+    "Combustion"
+   ],
+   "explain": "That's why smelters stand beside dams."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why was aluminum so precious in 1850?",
+   "options": [
+    "No one could cheaply return its electrons",
+    "There was hardly any of it in the ground",
+    "It rusted away before it could be used"
+   ],
+   "answer": 0,
+   "explain": "Within a few years of 1886 the price had crashed. The metal had always been there, underfoot.",
+   "feedback": [
+    null,
+    "It's the most common metal in the crust.",
+    "Its oxide skin protects it."
+   ],
+   "label": "Back to the banquet"
+  },
+  {
+   "id": "plate",
+   "type": "choice",
+   "prompt": "A spoon is silver-plated by electrolysis. Where must the spoon be?",
+   "options": [
+    "Where electrons are pushed in",
+    "Where electrons are pulled out",
+    "Outside the liquid, kept dry"
+   ],
+   "answer": 0,
+   "explain": "Ag⁺ picks up electrons on the spoon and turns to silver right there.",
+   "feedback": [
+    null,
+    "There silver would dissolve.",
+    "It has to be in the silver solution."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "water-e",
+   "type": "choice",
+   "prompt": "You run a current through water. You get twice as much of one gas as of the other. Which one?",
+   "options": [
+    "Hydrogen",
+    "Oxygen",
+    "Steam"
+   ],
+   "answer": 0,
+   "explain": "2 H₂O → 2 H₂ + O₂. With clean power that's how “green” hydrogen is made.",
+   "feedback": [
+    null,
+    "There's half as much.",
+    "It's splitting, not boiling."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "salt-e",
+   "type": "choice",
+   "prompt": "A current through melted table salt gives a soft metal and a green gas. Which?",
+   "options": [
+    "Sodium and chlorine",
+    "Salt and pure oxygen",
+    "Potassium and neon"
+   ],
+   "answer": 0,
+   "explain": "Na⁺ gets its electron, Cl⁻ gives one up. Salt's making, undone.",
+   "feedback": [
+    null,
+    "There's no oxygen in NaCl.",
+    "Neither is in salt."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "iron-c",
+   "type": "choice",
+   "prompt": "Iron has been made for over 3,000 years, aluminum for under 200. Why?",
+   "options": [
+    "Charcoal can give iron its electrons",
+    "Iron ore is far easier to find",
+    "Aluminum is harder to shape cold"
+   ],
+   "answer": 0,
+   "explain": "Charcoal and heat were enough. Aluminum had to wait for the dynamo.",
+   "feedback": [
+    null,
+    "Aluminum ore is common too.",
+    "It's softer than iron."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "cans",
+   "type": "input",
+   "prompt": "Recycling a can saves **95%** of the energy. New aluminum costs **200** units. How many does a recycled can cost?",
+   "answer": 10,
+   "unit": "units",
+   "explain": "5% of 200 = 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rev",
+   "type": "truefalse",
+   "prompt": "A battery and electrolysis are the same idea, run in opposite directions.",
+   "answer": true,
+   "explain": "In one the reaction pushes electrons. In the other, electrons push the reaction.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
