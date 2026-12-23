@@ -1,0 +1,601 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "crash",
+   "type": "scene",
+   "title": "How does an airbag fill in a blink?",
+   "alt": "A steering wheel with a small folded bag that turns into a big cushion.",
+   "items": [
+    {
+     "id": "wh",
+     "shape": "path",
+     "x": 120,
+     "y": 130,
+     "d": "M-64 0a64 64 0 1 0 128 0a64 64 0 1 0 -128 0",
+     "color": "slate",
+     "line": 12
+    },
+    {
+     "id": "hub",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 108H136Q144 108 144 116V144Q144 152 136 152H104Q96 152 96 144V116Q96 108 104 108Z",
+     "color": "slate"
+    },
+    {
+     "id": "bag",
+     "shape": "path",
+     "x": 150,
+     "y": 130,
+     "d": "M0 -88C70 -88 84 -40 84 0C84 40 70 88 0 88C-30 60 -30 -60 0 -88Z",
+     "color": "white",
+     "s": 0.12,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 270,
+     "y": 230,
+     "text": "0 seconds",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A car hits a wall. The bag has to be full before your head gets there. That's about **0.03 seconds**, a tenth of a blink."
+    },
+    {
+     "md": "No pump is that fast. A chemist's answer: carry the gas as a **solid**, and let a reaction set it free.",
+     "set": {
+      "bag": {
+       "s": 1,
+       "o": 1
+      },
+      "l": {
+       "text": "0.03 seconds"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same-room",
+   "type": "scene",
+   "title": "Any gas, same room",
+   "alt": "Three equal boxes with the same number of helium, nitrogen and carbon dioxide particles.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 56H100Q108 56 108 64V132Q108 140 100 140H32Q24 140 24 132V64Q24 56 32 56Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "g1",
+     "shape": "gas",
+     "x": 24,
+     "y": 56,
+     "bw": 84,
+     "bh": 84,
+     "n": 7,
+     "max": 7,
+     "color": "white",
+     "v": 0.8,
+     "r": 7
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 56H204Q212 56 212 64V132Q212 140 204 140H136Q128 140 128 132V64Q128 56 136 56Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "g2",
+     "shape": "gas",
+     "x": 128,
+     "y": 56,
+     "bw": 84,
+     "bh": 84,
+     "n": 7,
+     "max": 7,
+     "color": "sky",
+     "v": 0.8,
+     "r": 7
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 56H308Q316 56 316 64V132Q316 140 308 140H240Q232 140 232 132V64Q232 56 240 56Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "g3",
+     "shape": "gas",
+     "x": 232,
+     "y": 56,
+     "bw": 84,
+     "bh": 84,
+     "n": 7,
+     "max": 7,
+     "color": "coral",
+     "v": 0.8,
+     "r": 7
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 166,
+     "text": "Helium",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 166,
+     "text": "Nitrogen",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 274,
+     "y": 166,
+     "text": "CO₂",
+     "size": 15
+    },
+    {
+     "id": "wa",
+     "shape": "text",
+     "x": 66,
+     "y": 190,
+     "text": "4 g",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "wb",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "28 g",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "wc",
+     "shape": "text",
+     "x": 274,
+     "y": 190,
+     "text": "44 g",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Gas molecules are so far apart that their size barely matters. Only their **number** does."
+    },
+    {
+     "md": "So a mole of **any** gas takes up the same room: about **24 liters** at room temperature. That's a big kitchen trash bag half full.",
+     "ask": "Is it always 24?",
+     "more": "At room temperature and normal pressure, yes, close to it. At freezing it's 22.4 liters, a number you'll see in older books. Hotter or lower pressure means more room.",
+     "set": {
+      "wa": {
+       "o": 1
+      },
+      "wb": {
+       "o": 1
+      },
+      "wc": {
+       "o": 1
+      },
+      "l": {
+       "text": "1 mole each: 24 liters each"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "biggest",
+   "type": "choice",
+   "prompt": "One mole of helium and one mole of CO₂, same temperature and pressure. Which takes more room?",
+   "options": [
+    "Both the same",
+    "The CO₂, it's heavier",
+    "The helium, it's lighter"
+   ],
+   "answer": 0,
+   "explain": "Same number of molecules, same room.",
+   "feedback": [
+    null,
+    "Heavy molecules move slower but hit harder. It evens out.",
+    "Light molecules move faster but hit softer. It evens out."
+   ],
+   "pic": {
+    "scene": "same-room",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "l": {
+     "text": "1 mole each: 24 liters each"
+    }
+   }
+  },
+  {
+   "id": "liters",
+   "type": "input",
+   "prompt": "How many liters does **{=n} moles** of gas fill at room temperature? One mole is 24 liters.",
+   "answer": "=24*n",
+   "unit": "liters",
+   "explain": "{=n} × 24 = {=24*n}.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "id": "azide",
+   "type": "scene",
+   "title": "A pellet turns into gas",
+   "alt": "A small pellet turns into nitrogen gas and sodium.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 76,
+     "y": 120,
+     "d": "M-20 -16H20Q30 -16 30 -6V6Q30 16 20 16H-20Q-30 16 -30 6V-6Q-30 -16 -20 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 76,
+     "y": 170,
+     "text": "2 NaN₃",
+     "size": 15
+    },
+    {
+     "id": "pm",
+     "shape": "text",
+     "x": 76,
+     "y": 192,
+     "text": "130 g, a handful",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 124,
+     "y": 120,
+     "to": [
+      36,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 40H310Q320 40 320 50V180Q320 190 310 190H190Q180 190 180 180V50Q180 40 190 40Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 180,
+     "y": 40,
+     "bw": 140,
+     "bh": 150,
+     "n": 0,
+     "max": 21,
+     "color": "sky",
+     "v": 1.3,
+     "r": 8
+    },
+    {
+     "id": "gl",
+     "shape": "text",
+     "x": 250,
+     "y": 216,
+     "text": "3 N₂",
+     "size": 15,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "gm",
+     "shape": "text",
+     "x": 250,
+     "y": 238,
+     "text": "72 liters",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Early airbags held **sodium azide**, NaN₃. A spark sets it off: 2 NaN₃ → 2 Na + 3 N₂."
+    },
+    {
+     "md": "Two moles of the solid, a handful, make **3 moles** of nitrogen. That's 3 × 24 = **72 liters** of gas.",
+     "ask": "What about the sodium?",
+     "more": "Sodium metal is dangerous, so other powders in the pack turn it into a harmless kind of glass. Newer airbags use other solids that make nitrogen too, because sodium azide itself is a poison.",
+     "set": {
+      "g": {
+       "n": 21
+      },
+      "p": {
+       "o": 0.25
+      },
+      "gl": {
+       "o": 1
+      },
+      "gm": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "azide-n",
+   "type": "input",
+   "prompt": "2 NaN₃ → 2 Na + 3 N₂. How many moles of N₂ come from **4 moles** of NaN₃?",
+   "answer": 6,
+   "unit": "moles",
+   "explain": "Twice the recipe: 2 × 3 = 6.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "The recipe gives 3 N₂ for every 2 NaN₃."
+    },
+    {
+     "answer": 3,
+     "feedback": "That's from 2 moles. You have 4."
+    }
+   ]
+  },
+  {
+   "id": "bagfill",
+   "type": "input",
+   "prompt": "A driver's airbag needs about **48 liters**. How many moles of gas is that?",
+   "answer": 2,
+   "unit": "moles",
+   "explain": "48 ÷ 24 = 2.",
+   "hint": "How many 24s are in 48?",
+   "review": false
+  },
+  {
+   "id": "law",
+   "type": "scene",
+   "title": "Put it all in one line",
+   "alt": "The gas law: pressure times volume goes with moles times temperature.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 96,
+     "text": "P × V = n × R × T",
+     "size": 26,
+     "color": "mint"
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 62,
+     "y": 156,
+     "text": "Pressure",
+     "size": 14
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 130,
+     "y": 186,
+     "text": "Volume",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 186,
+     "y": 156,
+     "text": "Moles",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 226,
+     "y": 186,
+     "text": "A fixed number",
+     "size": 14
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 288,
+     "y": 156,
+     "text": "Kelvin",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everything so far fits in one line, the **ideal gas law**. More gas (n) or more heat (T) means more pressure or more volume."
+    },
+    {
+     "md": "You already know its pieces: squeeze V and P goes up. Raise T and P goes up. Add n and either one goes up. R just makes the units work."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "Same tank, same temperature. You pump in **twice** the moles. What does P × V = n × R × T say about the pressure?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "V, R and T are fixed, so P follows n.",
+   "feedback": [
+    null,
+    "More molecules mean more hits.",
+    "The left side has to match the right, and n just doubled."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A mole of any gas fills about {{24}} liters at room temperature. What counts is the {{number}} of molecules, not their weight.",
+   "distractors": [
+    "6",
+    "color"
+   ],
+   "explain": "So liters of gas are another way to count moles."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how can a handful of powder fill a whole airbag?",
+   "options": [
+    "Its gas molecules spread very far apart",
+    "The powder swells up like popcorn",
+    "It heats the air already in the bag"
+   ],
+   "answer": 0,
+   "explain": "A solid packs molecules side by side. As a gas they take up roughly a thousand times the room.",
+   "feedback": [
+    null,
+    "The powder is used up. New gas forms.",
+    "The bag starts out folded flat, with no air."
+   ],
+   "label": "Back to the crash"
+  },
+  {
+   "id": "dry-ice",
+   "type": "choice",
+   "prompt": "A block of dry ice is sealed in a bottle and left to warm. What happens?",
+   "options": [
+    "The pressure builds until it bursts",
+    "The bottle shrinks as it gets colder",
+    "It melts into a pool of liquid"
+   ],
+   "answer": 0,
+   "explain": "44 grams becomes 24 liters of gas. Never seal dry ice in anything.",
+   "feedback": [
+    null,
+    "At first it's cold, but the gas soon wins.",
+    "At normal pressure it skips the liquid."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "h2o2",
+   "type": "input",
+   "prompt": "A cleaning reaction gives off **half a mole** of oxygen. How many liters is that?",
+   "answer": 12,
+   "unit": "liters",
+   "explain": "Half of 24.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heavy",
+   "type": "choice",
+   "prompt": "CO₂ sinks to the floor in still air, and helium rises. Same volume, so why?",
+   "options": [
+    "A liter of CO₂ weighs more",
+    "CO₂ molecules are sticky",
+    "Helium has negative weight"
+   ],
+   "answer": 0,
+   "explain": "The same number of heavier molecules. That's why CO₂ can pool in cellars and brewery tanks.",
+   "feedback": [
+    null,
+    "They don't stick. They're just heavier.",
+    "It weighs little, but more than nothing."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "balloon-heat",
+   "type": "choice",
+   "prompt": "A hot-air balloon's burner heats the air. Pressure stays the same because the bottom is open. What happens to the air inside?",
+   "options": [
+    "It spreads out, and some leaves",
+    "It gets heavier and sinks",
+    "It turns into helium"
+   ],
+   "answer": 0,
+   "explain": "Higher T, same P, so each liter holds fewer molecules and weighs less. The balloon floats.",
+   "feedback": [
+    null,
+    "Fewer molecules per liter means lighter.",
+    "Heat can't change an element."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "yeast",
+   "type": "input",
+   "prompt": "Yeast makes **2 moles** of CO₂ in a big batch of dough. How many liters of bubbles is that at room temperature?",
+   "answer": 48,
+   "unit": "liters",
+   "explain": "2 × 24 = 48. In a hot oven they swell even more.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ideal",
+   "type": "truefalse",
+   "prompt": "At a fixed volume and temperature, more gas always means more pressure.",
+   "answer": true,
+   "explain": "More molecules, more hits.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,927 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "stove",
+   "type": "scene",
+   "title": "What makes a gas flame blue or yellow?",
+   "alt": "Two burners: one with a blue flame and one with a yellow sooty flame.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M48 180H132Q140 180 140 188V188Q140 196 132 196H48Q40 196 40 188V188Q40 180 48 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M208 180H292Q300 180 300 188V188Q300 196 292 196H208Q200 196 200 188V188Q200 180 208 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 62,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 90,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 118,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "y0",
+     "shape": "path",
+     "x": 222,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber",
+     "s": 1.15
+    },
+    {
+     "id": "y1",
+     "shape": "path",
+     "x": 250,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber",
+     "s": 1.15
+    },
+    {
+     "id": "y2",
+     "shape": "path",
+     "x": 278,
+     "y": 178,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber",
+     "s": 1.15
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4,
+     "n": 12,
+     "max": 12,
+     "box": [
+      210,
+      34,
+      84,
+      60
+     ]
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 226,
+     "text": "Plenty of air",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "Too little air",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A good gas flame is blue. A yellow, sooty one means something is wrong, and it can kill you."
+    },
+    {
+     "md": "The difference is oxygen. To know how much a flame needs, chemists write the reaction down and count."
+    }
+   ]
+  },
+  {
+   "id": "count-up",
+   "type": "scene",
+   "title": "Make both sides match",
+   "alt": "Methane plus oxygen gives carbon dioxide plus water, balanced step by step.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "mol",
+     "x": 46,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "H",
+       0,
+       -26
+      ],
+      [
+       "H",
+       26,
+       0
+      ],
+      [
+       "H",
+       0,
+       26
+      ],
+      [
+       "H",
+       -26,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "s": 0.9
+    },
+    {
+     "id": "o0",
+     "shape": "mol",
+     "x": 116,
+     "y": 74,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.85,
+     "o": 1
+    },
+    {
+     "id": "o1",
+     "shape": "mol",
+     "x": 116,
+     "y": 130,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.85,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 104,
+     "to": [
+      34,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 228,
+     "y": 104,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 0.75
+    },
+    {
+     "id": "w0",
+     "shape": "mol",
+     "x": 306,
+     "y": 76,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.85,
+     "o": 1
+    },
+    {
+     "id": "w1",
+     "shape": "mol",
+     "x": 306,
+     "y": 134,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.85,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "CH₄ + O₂ → CO₂ + H₂O",
+     "size": 17
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "H: 4 → 2",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "O: 2 → 3",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's methane burning. Count: 4 hydrogens go in, only 2 come out. Atoms can't vanish, so this isn't finished."
+    },
+    {
+     "md": "Two waters fix the hydrogen: 4 and 4. But now 4 oxygens come out and only 2 went in.",
+     "set": {
+      "w1": {
+       "o": 1
+      },
+      "e": {
+       "text": "CH₄ + O₂ → CO₂ + 2 H₂O"
+      },
+      "h": {
+       "text": "H: 4 → 4 ✓"
+      },
+      "o": {
+       "text": "O: 2 → 4"
+      }
+     }
+    },
+    {
+     "md": "Two O₂ fix that. Every atom has a match. The equation is **balanced**.",
+     "ask": "Why not just change H₂O to H₄O?",
+     "more": "Because the small numbers say **what the molecule is**. Change them and it's another substance. You may only change how many molecules there are: the big numbers in front.",
+     "set": {
+      "o1": {
+       "o": 1
+      },
+      "e": {
+       "text": "CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+      },
+      "o": {
+       "text": "O: 4 → 4 ✓"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "may",
+   "type": "choice",
+   "prompt": "You want 6 oxygens instead of 2. Which change is allowed?",
+   "options": [
+    "O₂ → 3 O₂",
+    "O₂ → O₆",
+    "O₂ → 6 O"
+   ],
+   "answer": 0,
+   "explain": "More molecules is fine. Changing the molecule isn't.",
+   "feedback": [
+    null,
+    "O₆ isn't the oxygen in air. The small number is part of what it is.",
+    "Air holds pairs, not single atoms."
+   ]
+  },
+  {
+   "id": "oxy",
+   "type": "input",
+   "prompt": "How many oxygen **atoms** are in 3 CO₂?",
+   "answer": 6,
+   "unit": "atoms",
+   "explain": "3 molecules × 2 atoms each.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "That's the molecules. Each holds two oxygens."
+    },
+    {
+     "answer": 5,
+     "feedback": "Multiply the big number by the small one."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "water",
+   "type": "balance",
+   "prompt": "Balance the making of water.",
+   "reactants": [
+    "H2",
+    "O2"
+   ],
+   "products": [
+    "H2O"
+   ],
+   "explain": "2 H₂ + O₂ → 2 H₂O. Two oxygens come in, so two waters come out, and they need four hydrogens."
+  },
+  {
+   "id": "propane",
+   "type": "balance",
+   "prompt": "Now a barbecue: balance propane. Do carbon first, then hydrogen, and oxygen last.",
+   "reactants": [
+    "C3H8",
+    "O2"
+   ],
+   "products": [
+    "CO2",
+    "H2O"
+   ],
+   "explain": "3 carbons make 3 CO₂, 8 hydrogens make 4 H₂O. That uses 6 + 4 = 10 oxygens, so 5 O₂.",
+   "hint": "Start with 3 CO₂, because propane has 3 carbons."
+  },
+  {
+   "id": "short",
+   "type": "scene",
+   "title": "What if there isn't enough?",
+   "alt": "Methane with too little oxygen gives carbon monoxide.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "mol",
+     "x": 60,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "H",
+       0,
+       -26
+      ],
+      [
+       "H",
+       26,
+       0
+      ],
+      [
+       "H",
+       0,
+       26
+      ],
+      [
+       "H",
+       -26,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "o0",
+     "shape": "mol",
+     "x": 140,
+     "y": 80,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "o1",
+     "shape": "mol",
+     "x": 140,
+     "y": 140,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 176,
+     "y": 110,
+     "to": [
+      32,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 250,
+     "y": 80,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 0.9
+    },
+    {
+     "id": "co",
+     "shape": "mol",
+     "x": 250,
+     "y": 80,
+     "atoms": [
+      [
+       "C",
+       -15,
+       0
+      ],
+      [
+       "O",
+       15,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       3
+      ]
+     ],
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "w0",
+     "shape": "mol",
+     "x": 226,
+     "y": 154,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "w1",
+     "shape": "mol",
+     "x": 292,
+     "y": 154,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "hh",
+     "shape": "mol",
+     "x": 292,
+     "y": 154,
+     "atoms": [
+      [
+       "H",
+       -13,
+       0
+      ],
+      [
+       "H",
+       13,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 0.9,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Enough oxygen: CO₂",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "With two O₂ per methane, each carbon gets its two oxygens."
+    },
+    {
+     "md": "Short on oxygen, carbon gets only one. That's **carbon monoxide**, CO. It has no smell, and it takes oxygen's place in your blood.",
+     "set": {
+      "o1": {
+       "o": 0.2
+      },
+      "c": {
+       "o": 0
+      },
+      "co": {
+       "o": 1
+      },
+      "w1": {
+       "o": 0
+      },
+      "hh": {
+       "o": 1
+      },
+      "l": {
+       "text": "Too little oxygen: CO"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "To balance, change only the {{big}} numbers in front. The {{small}} ones say what each molecule is.",
+   "distractors": [
+    "outer",
+    "last"
+   ],
+   "explain": "Same atoms on both sides, every kind."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A furnace vent is blocked and the flame turns yellow. What is the danger?",
+   "options": [
+    "Carbon monoxide builds up",
+    "The gas burns too hot",
+    "CO₂ becomes explosive"
+   ],
+   "answer": 0,
+   "explain": "Too little oxygen per methane. You can't smell CO, so a detector is the only warning.",
+   "feedback": [
+    null,
+    "A starved flame is cooler.",
+    "CO₂ can't burn at all. It puts fires out."
+   ],
+   "label": "Back to the stove"
+  },
+  {
+   "id": "ammonia",
+   "type": "balance",
+   "prompt": "Balance the making of ammonia, used for fertilizer.",
+   "reactants": [
+    "N2",
+    "H2"
+   ],
+   "products": [
+    "NH3"
+   ],
+   "explain": "N₂ + 3 H₂ → 2 NH₃. Two nitrogens make two ammonias, and those need six hydrogens.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "rust",
+   "type": "balance",
+   "prompt": "Balance the rusting of iron.",
+   "reactants": [
+    "Fe",
+    "O2"
+   ],
+   "products": [
+    "Fe2O3"
+   ],
+   "explain": "4 Fe + 3 O₂ → 2 Fe₂O₃. Oxygen comes in twos and leaves in threes, so aim for 6.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "campstove",
+   "type": "input",
+   "prompt": "Propane needs **5** O₂ for each C₃H₈. How many O₂ do **{=n}** propanes need?",
+   "answer": "=5*n",
+   "unit": "O₂",
+   "explain": "{=n} × 5 = {=5*n}.",
+   "vars": {
+    "n": [
+     4,
+     6,
+     20
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mean",
+   "type": "choice",
+   "prompt": "What does the 2 in **2 H₂O** tell you?",
+   "options": [
+    "There are two water molecules",
+    "Each water has two oxygens",
+    "The water is twice as strong"
+   ],
+   "answer": 0,
+   "explain": "The big number counts whole molecules.",
+   "feedback": [
+    null,
+    "The small 2 belongs to H, and there's one O.",
+    "Chemistry numbers count things."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "peroxide",
+   "type": "balance",
+   "prompt": "Hydrogen peroxide on a cut fizzes. Balance it.",
+   "reactants": [
+    "H2O2"
+   ],
+   "products": [
+    "H2O",
+    "O2"
+   ],
+   "explain": "2 H₂O₂ → 2 H₂O + O₂. The bubbles are oxygen.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "char",
+   "type": "choice",
+   "prompt": "Why must you never use a charcoal grill indoors, even when it's just glowing?",
+   "options": [
+    "It makes carbon monoxide",
+    "It uses up the room's CO₂",
+    "It gives off chlorine"
+   ],
+   "answer": 0,
+   "explain": "Glowing coals are starved of oxygen, so they give off lots of CO. People die from this every winter.",
+   "feedback": [
+    null,
+    "It makes CO₂ as well. It doesn't use it.",
+    "There's no chlorine in charcoal."
+   ],
+   "pool": true,
+   "review": true
+  }
+ ]
+}

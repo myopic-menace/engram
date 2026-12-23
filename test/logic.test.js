@@ -228,3 +228,13 @@ t('decks: every card is seen again in the days before a test', () => {
   const eve = L.testPlan({ a: it(9, '2027-03-01', '2027-01-01') }, '2027-02-09', '2027-02-10'); assert.equal(eve.a, '2027-02-09');
 });
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));
+
+// The validator answers later, so its checks run after the count above.
+{
+  const V = require('../assets/web/js/validate.js');
+  const errs = item => V.validate({ format: 1, id: 'ev.t', title: 'T', units: [{ id: 'u', title: 'U', lessons: [{ id: 'l', title: 'L', steps: [{ id: 's', type: 'scene', alt: 'x', items: [item], frames: [{ md: 'Hi', set: { m: { v: 1, bw: 40 } } }] }] }] }] },
+    { readJson: () => Promise.resolve(null), exists: () => Promise.resolve(true) }).then(r => r.errors.length);
+  Promise.all([{ id: 'm', shape: 'mol', atoms: [['O', 0, 0], ['H', 9, 9]], bonds: [[0, 1]] }, { id: 'm', shape: 'gas', n: 5 }, { id: 'm', shape: 'mol', atoms: [['O', 0, 0]], bonds: [[0, 1]] }, { id: 'm', shape: 'mol' }].map(errs))
+    .then(r => { assert.deepEqual(r, [0, 0, 1, 1]); console.log('scene checks: molecules and gas passed'); })
+    .catch(e => { process.exitCode = 1; console.log('FAIL validator: molecules and gas in a scene', e.message); });
+}

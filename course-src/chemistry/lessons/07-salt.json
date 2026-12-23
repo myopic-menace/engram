@@ -1,0 +1,674 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "Warm-up: sodium has **one** electron in its outer shell. What does it tend to do with it?",
+   "options": [
+    "Give it away",
+    "Hold it tight",
+    "Split it"
+   ],
+   "answer": 0,
+   "explain": "First column of the table: one outer electron, given up easily.",
+   "feedback": [
+    null,
+    "Potassium and sodium barely hold on to theirs.",
+    "Electrons can't be split."
+   ],
+   "label": "Warm-up",
+   "review": false
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "How do a poison and an explosive make your salt?",
+   "alt": "A lump of sodium metal, a flask of green chlorine gas, and a salt shaker.",
+   "items": [
+    {
+     "id": "na",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 150C28 116 60 100 82 106C112 104 116 140 106 152Z",
+     "color": "white"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 70,
+     "y": 184,
+     "text": "Sodium",
+     "size": 15
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 70,
+     "y": 206,
+     "text": "Explodes in water",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M152 84H188V112L214 158Q218 170 206 170H134Q122 170 126 158L152 112Z",
+     "color": "leaf",
+     "o": 0.75
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "Chlorine",
+     "size": 15
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 170,
+     "y": 218,
+     "text": "Poison gas",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 170V112Q250 90 274 90Q298 90 298 112V170Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 274,
+     "y": 196,
+     "text": "Table salt",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 222,
+     "y": 132,
+     "to": [
+      18,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sodium is a metal that explodes in water. Chlorine is a green gas once used as a weapon."
+    },
+    {
+     "md": "Put them together and you get the white stuff on your fries. How can that be safe?",
+     "set": {
+      "sh": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "type": "scene",
+   "title": "One has a spare, one has a gap",
+   "alt": "A sodium atom hands its outer electron to a chlorine atom. They become Na plus and Cl minus.",
+   "items": [
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 92,
+     "y": 120,
+     "d": "M-56 0a56 56 0 1 0 112 0a56 56 0 1 0 -112 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "an",
+     "shape": "ball",
+     "x": 92,
+     "y": 120,
+     "r": 26,
+     "color": "lav",
+     "text": "Na",
+     "size": 14
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 240,
+     "y": 120,
+     "d": "M-56 0a56 56 0 1 0 112 0a56 56 0 1 0 -112 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "bn",
+     "shape": "ball",
+     "x": 240,
+     "y": 120,
+     "r": 26,
+     "color": "leaf",
+     "text": "Cl",
+     "size": 14
+    },
+    {
+     "id": "be",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 7,
+     "max": 7,
+     "at": [
+      [
+       240,
+       64
+      ],
+      [
+       240,
+       176
+      ],
+      [
+       296,
+       120
+      ],
+      [
+       200,
+       80
+      ],
+      [
+       200,
+       160
+      ],
+      [
+       280,
+       80
+      ],
+      [
+       280,
+       160
+      ]
+     ]
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 148,
+     "y": 120,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 92,
+     "y": 212,
+     "text": "1 to spare",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 212,
+     "text": "7, needs 1",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sodium has one electron in its outer shell. Chlorine has seven and room for one more."
+    },
+    {
+     "md": "So sodium hands its electron over. Now both have full shells.",
+     "set": {
+      "e": {
+       "x": 184
+      },
+      "ar": {
+       "o": 0
+      },
+      "ta": {
+       "text": "Shell gone"
+      },
+      "tb": {
+       "text": "8, full"
+      }
+     }
+    },
+    {
+     "md": "Sodium lost a −, so it's now **Na⁺**. Chlorine gained one, so it's **Cl⁻**. Charged atoms like these are called **ions**.",
+     "ask": "Why does losing one make it plus?",
+     "more": "Sodium still has 11 protons (+) but only 10 electrons (−). One plus is left over. The little sign at the top of a symbol tells you the charge.",
+     "set": {
+      "an": {
+       "text": "Na⁺"
+      },
+      "bn": {
+       "text": "Cl⁻"
+      },
+      "ta": {
+       "text": "11 +, 10 −"
+      },
+      "tb": {
+       "text": "17 +, 18 −"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "charge",
+   "type": "choice",
+   "prompt": "A magnesium atom gives away **two** electrons. What ion does it become?",
+   "options": [
+    "Mg²⁺",
+    "Mg²⁻",
+    "Mg⁺"
+   ],
+   "answer": 0,
+   "explain": "It lost two minuses, so two pluses are left over.",
+   "feedback": [
+    null,
+    "Losing minus charge leaves you more plus, not more minus.",
+    "That would be one electron lost."
+   ]
+  },
+  {
+   "id": "chloride",
+   "type": "input",
+   "prompt": "A chloride ion has **17** protons and **18** electrons. What is its charge?",
+   "answer": -1,
+   "unit": "",
+   "explain": "17 plus and 18 minus leaves one extra minus: −1.",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "There's one more electron than protons, and electrons are minus."
+    },
+    {
+     "answer": 35,
+     "feedback": "Compare them: 17 plus against 18 minus."
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "type": "scene",
+   "title": "Opposites pull into a crystal",
+   "alt": "A neat grid where every sodium ion has chloride ions as neighbors.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 17,
+     "n": 1,
+     "max": 15,
+     "at": [
+      [
+       188,
+       116
+      ],
+      [
+       152,
+       80
+      ],
+      [
+       116,
+       116
+      ],
+      [
+       152,
+       152
+      ],
+      [
+       188,
+       44
+      ],
+      [
+       224,
+       80
+      ],
+      [
+       260,
+       116
+      ],
+      [
+       224,
+       152
+      ],
+      [
+       188,
+       188
+      ],
+      [
+       116,
+       44
+      ],
+      [
+       80,
+       80
+      ],
+      [
+       80,
+       152
+      ],
+      [
+       116,
+       188
+      ],
+      [
+       260,
+       44
+      ],
+      [
+       260,
+       188
+      ]
+     ],
+     "text": "−"
+    },
+    {
+     "id": "na",
+     "shape": "dots",
+     "color": "lav",
+     "r": 13,
+     "n": 1,
+     "max": 15,
+     "at": [
+      [
+       152,
+       116
+      ],
+      [
+       188,
+       80
+      ],
+      [
+       224,
+       116
+      ],
+      [
+       188,
+       152
+      ],
+      [
+       152,
+       44
+      ],
+      [
+       116,
+       80
+      ],
+      [
+       80,
+       116
+      ],
+      [
+       116,
+       152
+      ],
+      [
+       152,
+       188
+      ],
+      [
+       224,
+       44
+      ],
+      [
+       260,
+       80
+      ],
+      [
+       260,
+       152
+      ],
+      [
+       224,
+       188
+      ],
+      [
+       80,
+       44
+      ],
+      [
+       80,
+       188
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "One pair",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plus and minus pull on each other. That pull is an **ionic bond**."
+    },
+    {
+     "md": "It doesn't stop at two. Every + gathers − around it, and every − gathers +. A **crystal** grows.",
+     "ask": "How big does it get?",
+     "more": "A grain of table salt has about a quintillion of each, that's a 1 with 18 zeros. The neat grid inside is why the grains are little cubes.",
+     "set": {
+      "cl": {
+       "n": 15
+      },
+      "na": {
+       "n": 15
+      },
+      "l": {
+       "text": "A salt crystal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "type": "choice",
+   "prompt": "In a salt crystal, what sits right next to each Na⁺?",
+   "options": [
+    "Cl⁻ on every side",
+    "Other Na⁺",
+    "One Cl⁻ and nothing else"
+   ],
+   "answer": 0,
+   "explain": "Opposite charges pull together, and same charges push apart. So the grid alternates.",
+   "pic": {
+    "scene": "crystal",
+    "frame": 1,
+    "set": {
+     "na": {
+      "n": 15
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "Look at the grid. Two pluses side by side would push apart."
+    },
+    "2": {
+     "set": {
+      "cl": {
+       "n": 1
+      },
+      "na": {
+       "n": 1
+      }
+     },
+     "note": "A lone pair still pulls on others, so more keep joining."
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "An atom that loses or gains electrons is an {{ion}}. Opposite charges {{attract}} and build a {{crystal}}.",
+   "distractors": [
+    "repel",
+    "isotope"
+   ],
+   "explain": "Metals on the left of the table lose electrons. Elements near the right gain them."
+  },
+  {
+   "id": "calcium",
+   "type": "input",
+   "prompt": "Calcium makes **Ca²⁺**. Chlorine makes **Cl⁻**. How many Cl⁻ does one Ca²⁺ need to cancel its charge?",
+   "answer": 2,
+   "unit": "",
+   "explain": "Two minuses cancel 2+. The formula is CaCl₂, the salt used on icy sidewalks.",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "One Cl⁻ cancels only one of the two pluses."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why isn't table salt poisonous or explosive?",
+   "options": [
+    "Its ions have full shells already",
+    "The poison evaporates as it dries",
+    "There's too little of each to matter"
+   ],
+   "answer": 0,
+   "explain": "Sodium's danger was its loose electron. Chlorine's was its gap. The handover settled both.",
+   "feedback": [
+    null,
+    "All the chlorine is still in there, as Cl⁻.",
+    "Salt is about 60% chlorine by weight. It's just in a calm form."
+   ],
+   "label": "Back to the shaker"
+  },
+  {
+   "id": "sweat",
+   "type": "choice",
+   "prompt": "Your nerves run on Na⁺ and K⁺ ions. What does the ⁺ tell you?",
+   "options": [
+    "Each atom has lost an electron",
+    "Each atom has gained a proton",
+    "They're extra healthy"
+   ],
+   "answer": 0,
+   "explain": "Protons never change in chemistry. A plus means a missing electron.",
+   "feedback": [
+    null,
+    "That would turn it into another element.",
+    "It's a charge, not a grade."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "snap",
+   "type": "choice",
+   "prompt": "Hit a salt crystal and it snaps cleanly instead of bending. Why?",
+   "options": [
+    "A shifted layer puts + next to +",
+    "The ions are glued with something brittle",
+    "Salt is full of tiny air gaps"
+   ],
+   "answer": 0,
+   "explain": "One small slide lines up like charges, and that whole face pushes off.",
+   "feedback": [
+    null,
+    "There's no glue. The pull of opposite charges is all there is.",
+    "The grid is packed tightly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "aluminum",
+   "type": "input",
+   "prompt": "Aluminum makes **Al³⁺** and fluorine makes **F⁻**. How many F⁻ go with each Al³⁺?",
+   "answer": 3,
+   "unit": "",
+   "explain": "Three minuses cancel 3+, so it's AlF₃.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "melt",
+   "type": "choice",
+   "prompt": "Table salt melts at about 1,470 °F, and ice at 32 °F. What does that say about ionic bonds?",
+   "options": [
+    "Ions pull hard on each other",
+    "Ions are very heavy things",
+    "Salt has no water in it"
+   ],
+   "answer": 0,
+   "explain": "Melting means shaking the ions loose from their neighbors. That takes a lot of heat.",
+   "feedback": [
+    null,
+    "Weight isn't what holds a solid together.",
+    "Dry or not, the grid has to break."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "who",
+   "type": "choice",
+   "prompt": "Which pair would you expect to make an ionic crystal?",
+   "options": [
+    "Potassium and bromine",
+    "Neon and argon",
+    "Oxygen and nitrogen"
+   ],
+   "answer": 0,
+   "explain": "One gives an electron easily, the other is one short. Metal on the left, nonmetal on the right.",
+   "feedback": [
+    null,
+    "Both have full shells and hardly react.",
+    "Both are short of electrons, so neither gives them up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "na-cl",
+   "type": "truefalse",
+   "prompt": "A pinch of salt contains green chlorine gas trapped inside.",
+   "answer": false,
+   "explain": "It contains Cl⁻ ions, which behave nothing like chlorine gas.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

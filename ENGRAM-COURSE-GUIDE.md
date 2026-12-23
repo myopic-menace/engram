@@ -2,7 +2,7 @@
 
 Engram is Ev's offline Android learning app: Duolingo-style drills combined with Brilliant-style interactive explanations. **One course is one `.zip` file.** A course can be a single short intro or a whole multi-unit suite. Ev imports the zip on his phone, and the app tracks progress, streaks, a daily productivity score and spaced-repetition reviews.
 
-This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It was rewritten in December 2026, when Ev started his courses fresh: the older rules asked for 6–10 reading screens a lesson, and that made lessons dull. **Lessons now teach by showing and doing, with very little reading.** `course-src/biology` is the model lesson.
+This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It was rewritten in December 2026, when Ev started his courses fresh: the older rules asked for 6–10 reading screens a lesson, and that made lessons dull. **Lessons now teach by showing and doing, with very little reading.** `course-src/biology` and `course-src/chemistry` are the models.
 
 ---
 
@@ -328,8 +328,9 @@ Use it rarely, for what a `scene` can't show: a short table, a formula, a quote.
     { "md": "The cell shrivels. This is called **osmosis**.", "set": { "cell": { "r": 46, "wr": 1 } } } ] }
 ```
 - The canvas is 340 × 260 (`w`, `h` to change it). **`items`** are drawn in order, the last on top. **`frames`** are the taps: each says a little (`md`, under 45 words) and lists only what changes (`set`). Changes stay until a later frame changes them again, and the app moves everything smoothly.
-- What can change: `x`, `y` (position), `s` (scale), `o` (opacity, 0 hides), `r` (radius), `rot` (degrees), `n` (number of dots), `wr` (how shriveled a cell is, 0–1), `text`.
+- What can change: `x`, `y` (position), `s` (scale), `o` (opacity, 0 hides), `r` (radius), `rot` (degrees), `n` (number of dots), `wr` (how shriveled a cell is, 0–1), `text`, and for `gas` also `v`, `bw`, `bh`.
 - Shapes: `ball` (`r`), `drop` (`r`), `cell` (`r`, `wr`, `"nucleus": false`), `dots` (`n`, `max`, `box` [x, y, w, h], `avoid` [x, y, r], `seed`), `path` (`d`, or `"line": 3` for an outline), `text` (`text`, `size`, `anchor`), `arrow` (`to` [dx, dy]), `flow` (drops traveling along `to`; `count`, `size`, `"dot": true` for round beads instead of drops).
+- For chemistry: `mol` is a molecule that moves and turns as one thing (`"atoms": [["O", 0, -5], ["H", -19, 12]]`, each optionally with a color and radius, and `"bonds": [[0, 1, 2]]` for a double bond, 0 for a weak dotted one); each kind of atom has its own color everywhere. `gas` is `n` particles bouncing in a box `bw` × `bh` (its corner is `x`, `y`) at speed `v`, 1 being room temperature. `ball` takes a `text`, such as an ion's name. `dots` take `at` (fixed places, [[x, y], …], for crystals and electron shells), `text` (a letter on every dot) and, like `gas`, `unit` (a molecule drawn at each place, scaled by `us`).
 - Colors: `mint`, `lav`, `white`, `sky`, `deep`, `sand`, `amber`, `coral`, `leaf`, `slate`, `pink`. Shading is automatic.
 - `more` is optional reading behind a tappable line; `ask` is what that line says ("Why?" by default). `alt` describes the picture for someone who can't see it.
 

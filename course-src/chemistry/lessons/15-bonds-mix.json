@@ -1,0 +1,333 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shelf",
+   "type": "scene",
+   "title": "Four white powders",
+   "alt": "Four jars of white powder with letters A to D.",
+   "items": [
+    {
+     "id": "j0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M38 80H74Q84 80 84 90V150Q84 160 74 160H38Q28 160 28 150V90Q28 80 38 80Z",
+     "color": "sky",
+     "o": 0.45
+    },
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 112H72Q80 112 80 120V148Q80 156 72 156H40Q32 156 32 148V120Q32 112 40 112Z",
+     "color": "white"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 56,
+     "y": 186,
+     "text": "A",
+     "size": 20
+    },
+    {
+     "id": "j1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M114 80H150Q160 80 160 90V150Q160 160 150 160H114Q104 160 104 150V90Q104 80 114 80Z",
+     "color": "sky",
+     "o": 0.45
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 112H148Q156 112 156 120V148Q156 156 148 156H116Q108 156 108 148V120Q108 112 116 112Z",
+     "color": "white"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 132,
+     "y": 186,
+     "text": "B",
+     "size": 20
+    },
+    {
+     "id": "j2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 80H226Q236 80 236 90V150Q236 160 226 160H190Q180 160 180 150V90Q180 80 190 80Z",
+     "color": "sky",
+     "o": 0.45
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M192 112H224Q232 112 232 120V148Q232 156 224 156H192Q184 156 184 148V120Q184 112 192 112Z",
+     "color": "white"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 208,
+     "y": 186,
+     "text": "C",
+     "size": 20
+    },
+    {
+     "id": "j3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M266 80H302Q312 80 312 90V150Q312 160 302 160H266Q256 160 256 150V90Q256 80 266 80Z",
+     "color": "sky",
+     "o": 0.45
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M268 112H300Q308 112 308 120V148Q308 156 300 156H268Q260 156 260 148V120Q260 112 268 112Z",
+     "color": "white"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 284,
+     "y": 186,
+     "text": "D",
+     "size": 20
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The labels fell off four jars: **salt, sugar, wax flakes and quartz sand**. All white. No tasting."
+    },
+    {
+     "md": "You have water, a hot plate and a battery with a small lamp. That's enough, because how atoms are held decides what a thing does."
+    }
+   ]
+  },
+  {
+   "id": "wax",
+   "type": "choice",
+   "prompt": "Jar A melts at the first bit of heat and floats on water without mixing. What is it?",
+   "options": [
+    "Wax",
+    "Salt",
+    "Quartz sand"
+   ],
+   "answer": 0,
+   "explain": "Weakly held molecules melt easily, and wax is carbon and hydrogen, so water leaves it out.",
+   "feedback": [
+    null,
+    "Ions need about 1,470 °F to melt.",
+    "A giant network barely softens."
+   ],
+   "review": false
+  },
+  {
+   "id": "quartz",
+   "type": "choice",
+   "prompt": "Jar B won't dissolve, won't melt and scratches glass. What is it?",
+   "options": [
+    "Quartz sand",
+    "Sugar",
+    "Salt"
+   ],
+   "answer": 0,
+   "explain": "Strong bonds in every direction, like diamond.",
+   "feedback": [
+    null,
+    "Sugar dissolves easily.",
+    "Salt dissolves in water."
+   ],
+   "review": false
+  },
+  {
+   "id": "salt",
+   "type": "choice",
+   "prompt": "Jars C and D both dissolve. The lamp lights in water from C, not from D. What is C?",
+   "options": [
+    "Salt",
+    "Sugar",
+    "You can't tell"
+   ],
+   "answer": 0,
+   "explain": "Salt splits into Na⁺ and Cl⁻, which carry current. Sugar dissolves as whole molecules with no charge.",
+   "feedback": [
+    null,
+    "Sugar's molecules stay whole and have no charge.",
+    "The lamp just told you."
+   ],
+   "review": false
+  },
+  {
+   "id": "how",
+   "type": "match",
+   "prompt": "Match each one to what holds it together.",
+   "pairs": [
+    [
+     "Salt",
+     "Opposite charges"
+    ],
+    [
+     "Quartz",
+     "A network of shared electrons"
+    ],
+    [
+     "Wax",
+     "Weak pulls between molecules"
+    ],
+    [
+     "Copper",
+     "A sea of electrons"
+    ]
+   ],
+   "explain": "The glue explains the behavior.",
+   "review": false
+  },
+  {
+   "id": "mgcl",
+   "type": "input",
+   "prompt": "One jar's old label reads **MgCl?**. Magnesium is Mg²⁺ and chloride is Cl⁻. What number is missing?",
+   "answer": 2,
+   "unit": "",
+   "explain": "2+ needs two 1−.",
+   "review": false
+  },
+  {
+   "id": "sugar",
+   "type": "choice",
+   "prompt": "Why does sugar dissolve but wax doesn't, if both are separate molecules?",
+   "options": [
+    "Sugar has polar O–H groups",
+    "Sugar molecules are lighter",
+    "Wax is a metal"
+   ],
+   "answer": 0,
+   "explain": "Like dissolves like. Water can hydrogen-bond with sugar.",
+   "feedback": [
+    null,
+    "Weight isn't what water checks.",
+    "Wax is carbon and hydrogen."
+   ],
+   "review": false
+  },
+  {
+   "id": "pf",
+   "type": "choice",
+   "prompt": "A new solid melts at 1,800 °F, shatters when hit, and conducts only when melted. What kind is it?",
+   "options": [
+    "Ionic",
+    "Metal",
+    "Separate molecules"
+   ],
+   "answer": 0,
+   "explain": "High melting, brittle, and its charges can move only once it's liquid.",
+   "feedback": [
+    null,
+    "A metal would conduct as a solid and bend.",
+    "Those melt at low temperatures."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "geckos",
+   "type": "choice",
+   "prompt": "Which bond is broken when ice melts?",
+   "options": [
+    "Bonds between molecules",
+    "Bonds inside molecules",
+    "Ionic bonds"
+   ],
+   "answer": 0,
+   "explain": "Melting and boiling separate molecules. They don't tear them apart.",
+   "feedback": [
+    null,
+    "Then you'd get hydrogen and oxygen gas.",
+    "Ice has no ions."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cf",
+   "type": "input",
+   "prompt": "Chlorine has 1 gap and carbon has 4. How many chlorines go on one carbon?",
+   "answer": 4,
+   "unit": "chlorines",
+   "explain": "CCl₄, carbon tetrachloride.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "name",
+   "type": "choice",
+   "prompt": "What is **K₂CO₃** called?",
+   "options": [
+    "Potassium carbonate",
+    "Potassium carbide",
+    "Dipotassium carbon"
+   ],
+   "answer": 0,
+   "explain": "K is potassium. CO₃ is the carbonate team.",
+   "feedback": [
+    null,
+    "-ide would mean no oxygen.",
+    "With ions you don't count in the name."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nh3",
+   "type": "choice",
+   "prompt": "Ammonia, NH₃, dissolves in water extremely well. Why?",
+   "options": [
+    "It makes hydrogen bonds with water",
+    "It's a gas, and gases always dissolve",
+    "It's ionic, just like table salt"
+   ],
+   "answer": 0,
+   "explain": "N–H works like O–H: the N end is slightly minus, the H ends slightly plus.",
+   "feedback": [
+    null,
+    "Oxygen is a gas too, and it dissolves poorly.",
+    "It's made of shared-electron molecules."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shape",
+   "type": "truefalse",
+   "prompt": "If a molecule has polar bonds, the whole molecule must be polar.",
+   "answer": false,
+   "explain": "In CO₂ the two pulls cancel because it's straight. Shape matters.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

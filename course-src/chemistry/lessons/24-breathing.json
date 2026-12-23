@@ -1,0 +1,551 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "breath",
+   "type": "scene",
+   "title": "What really pulls air into your lungs?",
+   "alt": "A chest with lungs and a muscle below them.",
+   "items": [
+    {
+     "id": "rib",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 60C96 40 244 40 244 60V176H96Z",
+     "color": "slate",
+     "o": 0.45
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 112,
+     "y": 56,
+     "bw": 116,
+     "bh": 90,
+     "n": 14,
+     "max": 30,
+     "color": "sky",
+     "v": 0.8,
+     "r": 6
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 14V52",
+     "color": "sky",
+     "line": 14
+    },
+    {
+     "id": "dia",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-67 0H67Q74 0 74 7V7Q74 14 67 14H-67Q-74 14 -74 7V7Q-74 0 -67 0Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 290,
+     "y": 164,
+     "text": "Diaphragm",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your lungs have no muscles. They're more like two wet sponges. So how do you breathe in?"
+    },
+    {
+     "md": "Under them lies a sheet of muscle, the **diaphragm**. All it does is move down. Air rushes in by itself.",
+     "set": {
+      "dia": {
+       "y": 180
+      },
+      "g": {
+       "bh": 120,
+       "n": 24
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "squeeze",
+   "type": "scene",
+   "title": "Less room, more hits",
+   "alt": "A closed syringe. Pushing the plunger halfway makes the gas twice as crowded.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 80H270Q280 80 280 90V160Q280 170 270 170H70Q60 170 60 160V90Q60 80 70 80Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 60,
+     "y": 80,
+     "bw": 220,
+     "bh": 90,
+     "n": 14,
+     "max": 14,
+     "color": "sky",
+     "v": 0.9,
+     "r": 7
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 280,
+     "y": 80,
+     "d": "M4 0H10Q14 0 14 4V86Q14 90 10 90H4Q0 90 0 86V4Q0 0 4 0Z",
+     "color": "coral"
+    },
+    {
+     "id": "rod",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M299 118H329Q334 118 334 123V127Q334 132 329 132H299Q294 132 294 127V123Q294 118 299 118Z",
+     "color": "coral"
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "Volume 4",
+     "size": 17
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "Pressure 1",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Trap some air in a syringe and block the end."
+    },
+    {
+     "md": "Squeeze it to **half** the space. The same molecules now hit the walls twice as often: **double** the pressure.",
+     "set": {
+      "g": {
+       "bw": 110
+      },
+      "bx": {
+       "o": 0.55
+      },
+      "pl": {
+       "x": 170
+      },
+      "rod": {
+       "x": -110
+      },
+      "v": {
+       "text": "Volume 2"
+      },
+      "p": {
+       "text": "Pressure 2"
+      }
+     }
+    },
+    {
+     "md": "Half again, double again. Volume × pressure always gives the same number: 4 × 1, 2 × 2, 1 × 4. That's **Boyle's law**.",
+     "set": {
+      "g": {
+       "bw": 55
+      },
+      "pl": {
+       "x": 115
+      },
+      "rod": {
+       "x": -165
+      },
+      "v": {
+       "text": "Volume 1"
+      },
+      "p": {
+       "text": "Pressure 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "You squeeze a sealed bag of air to **a third** of its size. What happens to the pressure?",
+   "options": [
+    "It triples",
+    "It drops to a third",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "A third of the room, three times the hits.",
+   "feedback": [
+    null,
+    "Less room means more crowding, not less.",
+    "The amount of air is the same, but it's packed tighter."
+   ],
+   "pic": {
+    "scene": "squeeze",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "g": {
+     "bw": 73
+    },
+    "pl": {
+     "x": 133
+    },
+    "rod": {
+     "x": -147
+    },
+    "v": {
+     "text": "A third of the room"
+    },
+    "p": {
+     "text": "Pressure 3"
+    }
+   }
+  },
+  {
+   "id": "boyle",
+   "type": "input",
+   "prompt": "A gas has volume **{=2*n}** and pressure **3**. You let it expand to volume **{=6*n}**. What's the pressure?",
+   "answer": 1,
+   "unit": "",
+   "explain": "Three times the room, a third of the pressure. {=2*n} × 3 = {=6*n} × 1.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 9,
+     "feedback": "More room means fewer hits."
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "type": "scene",
+   "title": "Pull down, air falls in",
+   "alt": "The diaphragm drops, the pressure inside drops below the outside, and air flows in.",
+   "items": [
+    {
+     "id": "rib",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 60C96 40 244 40 244 60V176H96Z",
+     "color": "slate",
+     "o": 0.45
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 112,
+     "y": 56,
+     "bw": 116,
+     "bh": 90,
+     "n": 14,
+     "max": 30,
+     "color": "sky",
+     "v": 0.8,
+     "r": 6
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 14V52",
+     "color": "sky",
+     "line": 14
+    },
+    {
+     "id": "dia",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-67 0H67Q74 0 74 7V7Q74 14 67 14H-67Q-74 14 -74 7V7Q-74 0 -67 0Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 290,
+     "y": 164,
+     "text": "Diaphragm",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 70,
+     "y": 28,
+     "text": "Outside: 760",
+     "size": 14,
+     "anchor": "middle"
+    },
+    {
+     "id": "i",
+     "shape": "text",
+     "x": 290,
+     "y": 96,
+     "text": "Inside: 760",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 170,
+     "y": 10,
+     "to": [
+      0,
+      56
+     ],
+     "color": "sky",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Between breaths, the push inside your lungs matches the air outside. Nothing moves."
+    },
+    {
+     "md": "The diaphragm drops. More room, so the pressure inside falls a hair below the outside.",
+     "set": {
+      "dia": {
+       "y": 180
+      },
+      "g": {
+       "bh": 120
+      },
+      "i": {
+       "text": "Inside: 757"
+      }
+     }
+    },
+    {
+     "md": "Now the outside air pushes harder than the inside, and it flows in. **You don't suck air in. The atmosphere pushes it.**",
+     "ask": "How do you breathe out?",
+     "more": "The diaphragm relaxes and rises. Less room, more pressure inside, so air flows out. The numbers are in mmHg, the same unit as blood pressure.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "g": {
+       "n": 26
+      },
+      "i": {
+       "text": "Inside: 760"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "How does a breath go in? Put the steps in order.",
+   "items": [
+    "The diaphragm moves down",
+    "The lungs get more room",
+    "Pressure inside drops",
+    "Outside air pushes in"
+   ],
+   "explain": "Muscle, room, pressure, air."
+  },
+  {
+   "id": "pneumo",
+   "type": "choice",
+   "prompt": "A stab wound lets air into the space around a lung, and the lung collapses. Why can't it fill?",
+   "options": [
+    "The chest can no longer lower the pressure around it",
+    "The lung has lost the muscle that opens it",
+    "The air outside has become too thin to push in"
+   ],
+   "answer": 0,
+   "explain": "When the diaphragm drops, air comes in through the hole instead of the mouth. That's why the wound gets a seal.",
+   "feedback": [
+    null,
+    "Lungs never had a muscle of their own.",
+    "The air outside is the same as before."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "At a steady temperature, half the volume means {{double}} the pressure. Gas flows from {{high}} pressure to low.",
+   "distractors": [
+    "half",
+    "warm"
+   ],
+   "explain": "Boyle's law, and the reason you can breathe."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what pulls air into your lungs?",
+   "options": [
+    "Nothing pulls, the outside air pushes",
+    "Tiny muscles inside the lungs",
+    "The oxygen in it wants in"
+   ],
+   "answer": 0,
+   "explain": "Make a low-pressure space and the atmosphere does the rest.",
+   "feedback": [
+    null,
+    "They have none that can do it.",
+    "Oxygen moves into the **blood** that way, but not the air into the lungs."
+   ],
+   "label": "Back to your next breath"
+  },
+  {
+   "id": "chips",
+   "type": "choice",
+   "prompt": "A bag of chips puffs up when a plane climbs. Why?",
+   "options": [
+    "The air outside pushes less",
+    "The chips let out gas",
+    "The bag gets warmer"
+   ],
+   "answer": 0,
+   "explain": "The cabin's pressure drops to that of about 7,000 feet. The gas inside pushes the bag out.",
+   "feedback": [
+    null,
+    "They're just as stale as before.",
+    "The cabin temperature hardly changes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "straw",
+   "type": "choice",
+   "prompt": "What makes a drink rise in a straw?",
+   "options": [
+    "Air pushing on the drink's surface",
+    "Your mouth pulling on the liquid",
+    "The straw soaking the liquid up"
+   ],
+   "answer": 0,
+   "explain": "You lower the pressure in your mouth, and the outside air pushes the drink up. In space a straw needs a sealed pouch.",
+   "feedback": [
+    null,
+    "Liquids can't be pulled like a rope from above.",
+    "Plastic straws don't soak."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "diver",
+   "type": "input",
+   "prompt": "At **30 feet** deep the pressure is about twice that at the surface. A balloon of **{=2*n}** liters goes down there. What's its volume?",
+   "answer": "=n",
+   "unit": "liters",
+   "explain": "Double pressure, half the volume.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ascend",
+   "type": "choice",
+   "prompt": "A diver holds a full breath while rising from 30 feet. What's the danger?",
+   "options": [
+    "The air expands and can tear the lungs",
+    "The air shrinks and the lungs collapse",
+    "The air runs out of its oxygen at once"
+   ],
+   "answer": 0,
+   "explain": "Pressure halves on the way up, so the volume wants to double. The first rule of diving: never hold your breath.",
+   "feedback": [
+    null,
+    "Less pressure outside means more volume, not less.",
+    "Oxygen lasts longer than that."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "needle",
+   "type": "choice",
+   "prompt": "You pull back a syringe's plunger with the tip in a vial. Why does the drug flow in?",
+   "options": [
+    "The pressure in the syringe drops",
+    "The needle sucks like a pump",
+    "The drug is lighter than air"
+   ],
+   "answer": 0,
+   "explain": "More room, lower pressure, and the higher pressure in the vial pushes liquid across.",
+   "feedback": [
+    null,
+    "The needle is only a tube.",
+    "It's a liquid, far heavier than air."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "suction",
+   "type": "truefalse",
+   "prompt": "A vacuum cleaner pulls dirt in with a pulling force from inside.",
+   "answer": false,
+   "explain": "It lowers the pressure, and the air of the room pushes the dirt in.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

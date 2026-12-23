@@ -1,0 +1,884 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "Warm-up: which end of a water molecule is slightly **minus**?",
+   "options": [
+    "The oxygen end",
+    "The hydrogen ends",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Oxygen pulls the shared electrons toward itself.",
+   "feedback": [
+    null,
+    "Those are left slightly plus.",
+    "Water is polar, so it has two different ends."
+   ],
+   "label": "Warm-up",
+   "review": false
+  },
+  {
+   "id": "bug",
+   "type": "scene",
+   "title": "How does a bug stand on water?",
+   "alt": "A water strider with long legs standing on a pond.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 150H340V260H0Z",
+     "color": "deep"
+    },
+    {
+     "id": "legs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 118L96 100L60 150M170 118L244 100L280 150M170 118L130 104L116 150M170 118L210 104L224 150",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M140 118C140 104 200 104 200 118S140 132 140 118Z",
+     "color": "sand"
+    },
+    {
+     "id": "dm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M36 150Q60 162 84 150M256 150Q280 162 304 150M100 150Q116 160 132 150M208 150Q224 160 240 150",
+     "color": "sky",
+     "line": 4
+    }
+   ],
+   "frames": [
+    {
+     "md": "A water strider stands on a pond as if it were a trampoline. It isn't floating. Its legs dent the surface but don't break it."
+    },
+    {
+     "md": "Water acts as if it has a **skin**. Where does a liquid get a skin?"
+    }
+   ]
+  },
+  {
+   "id": "hbond",
+   "type": "scene",
+   "title": "Water sticks to water",
+   "alt": "Two water molecules. A hydrogen of one lines up with the oxygen of the other, joined by a dotted line.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "mol",
+     "x": 92,
+     "y": 96,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.5,
+     "rot": -30
+    },
+    {
+     "id": "b",
+     "shape": "mol",
+     "x": 248,
+     "y": 140,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.5,
+     "rot": 20
+    },
+    {
+     "id": "hb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 104L222 124",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 164,
+     "y": 72,
+     "text": "+",
+     "size": 22,
+     "color": "sky"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 236,
+     "y": 92,
+     "text": "−",
+     "size": 22,
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water has plus ends and a minus end. So one molecule's hydrogen is pulled to the next one's oxygen."
+    },
+    {
+     "md": "That pull is a **hydrogen bond**. It's much weaker than the bonds inside a molecule, but every water molecule can make up to four.",
+     "ask": "How weak?",
+     "more": "About a twentieth as strong as the O–H bond inside the molecule. In liquid water each one lasts about a trillionth of a second before it swaps partners.",
+     "set": {
+      "hb": {
+       "o": 1
+      },
+      "l": {
+       "text": "Hydrogen bond"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where exactly is a hydrogen bond?",
+   "options": [
+    "Between one molecule's H and another's O",
+    "Between the H and O inside one molecule",
+    "Between the hydrogens of two molecules"
+   ],
+   "answer": 0,
+   "explain": "It links neighbors. The bonds inside the molecule are covalent and far stronger.",
+   "feedback": [
+    null,
+    "That's the covalent bond, where electrons are shared.",
+    "Both are slightly plus, so they push apart."
+   ],
+   "pic": {
+    "scene": "hbond",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "hb": {
+     "o": 1
+    },
+    "l": {
+     "text": "Hydrogen bond"
+    }
+   }
+  },
+  {
+   "id": "surface",
+   "type": "scene",
+   "title": "The top row has nobody above",
+   "alt": "Three rows of water molecules. Inner ones are pulled from all sides, top ones only sideways and down.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 96H78M106 96H130M158 96H182M210 96H234M262 96H286M54 146H78M106 146H130M158 146H182M210 146H234M262 146H286M54 196H78M106 196H130M158 196H182M210 196H234M262 196H286M40 110V132M92 110V132M144 110V132M196 110V132M248 110V132M300 110V132M40 160V182M92 160V182M144 160V182M196 160V182M248 160V182M300 160V182",
+     "color": "mint",
+     "line": 2,
+     "o": 0.55
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "sky",
+     "r": 13,
+     "n": 18,
+     "max": 18,
+     "at": [
+      [
+       40,
+       96
+      ],
+      [
+       92,
+       96
+      ],
+      [
+       144,
+       96
+      ],
+      [
+       196,
+       96
+      ],
+      [
+       248,
+       96
+      ],
+      [
+       300,
+       96
+      ],
+      [
+       40,
+       146
+      ],
+      [
+       92,
+       146
+      ],
+      [
+       144,
+       146
+      ],
+      [
+       196,
+       146
+      ],
+      [
+       248,
+       146
+      ],
+      [
+       300,
+       146
+      ],
+      [
+       40,
+       196
+      ],
+      [
+       92,
+       196
+      ],
+      [
+       144,
+       196
+      ],
+      [
+       196,
+       196
+      ],
+      [
+       248,
+       196
+      ],
+      [
+       300,
+       196
+      ]
+     ]
+    },
+    {
+     "id": "mid",
+     "shape": "ball",
+     "x": 144,
+     "y": 146,
+     "r": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "top",
+     "shape": "ball",
+     "x": 196,
+     "y": 96,
+     "r": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 144,
+     "y": 130,
+     "to": [
+      0,
+      -22
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "arrow",
+     "x": 144,
+     "y": 162,
+     "to": [
+      0,
+      22
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lft",
+     "shape": "arrow",
+     "x": 128,
+     "y": 146,
+     "to": [
+      -22,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "rt",
+     "shape": "arrow",
+     "x": 160,
+     "y": 146,
+     "to": [
+      22,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "arrow",
+     "x": 196,
+     "y": 112,
+     "to": [
+      0,
+      22
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "arrow",
+     "x": 180,
+     "y": 96,
+     "to": [
+      -22,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "arrow",
+     "x": 212,
+     "y": 96,
+     "to": [
+      22,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Deep in the water, a molecule is pulled equally from every side.",
+     "set": {
+      "mid": {
+       "o": 1
+      },
+      "u": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "lft": {
+       "o": 1
+      },
+      "rt": {
+       "o": 1
+      },
+      "l": {
+       "text": "Pulled every way"
+      }
+     }
+    },
+    {
+     "md": "At the top, nothing pulls upward. So the top row is pulled sideways and in, tight like a stretched sheet. That's **surface tension**.",
+     "set": {
+      "mid": {
+       "o": 0
+      },
+      "u": {
+       "o": 0
+      },
+      "d": {
+       "o": 0
+      },
+      "lft": {
+       "o": 0
+      },
+      "rt": {
+       "o": 0
+      },
+      "top": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "l": {
+       "text": "No pull from above"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-skin",
+   "type": "choice",
+   "prompt": "Why does water have a “skin”?",
+   "options": [
+    "Top molecules get no pull from above",
+    "The top layer is slightly frozen",
+    "Dust and pollen collect on top"
+   ],
+   "answer": 0,
+   "explain": "With no pull from above, the surface shrinks tight and resists being stretched.",
+   "pic": {
+    "scene": "surface",
+    "frame": 0,
+    "set": {
+     "mid": {
+      "o": 0
+     },
+     "u": {
+      "o": 0
+     },
+     "d": {
+      "o": 0
+     },
+     "lft": {
+      "o": 0
+     },
+     "rt": {
+      "o": 0
+     },
+     "l": {
+      "text": ""
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "It's all liquid. The molecules at the top keep swapping with the ones below."
+    },
+    "2": {
+     "set": {},
+     "note": "Clean water has it too."
+    }
+   },
+   "after": {
+    "top": {
+     "o": 1
+    },
+    "d2": {
+     "o": 1
+    },
+    "l2": {
+     "o": 1
+    },
+    "r2": {
+     "o": 1
+    },
+    "l": {
+     "text": "No pull from above"
+    }
+   }
+  },
+  {
+   "id": "ice",
+   "type": "scene",
+   "title": "The same pull makes ice float",
+   "alt": "Water molecules crowded in a liquid, then spread into open six-sided rings.",
+   "items": [
+    {
+     "id": "liq",
+     "shape": "dots",
+     "color": "sky",
+     "r": 12,
+     "n": 13,
+     "max": 13,
+     "at": [
+      [
+       132,
+       100
+      ],
+      [
+       157,
+       100
+      ],
+      [
+       182,
+       100
+      ],
+      [
+       207,
+       100
+      ],
+      [
+       120,
+       123
+      ],
+      [
+       145,
+       123
+      ],
+      [
+       170,
+       123
+      ],
+      [
+       195,
+       123
+      ],
+      [
+       220,
+       123
+      ],
+      [
+       132,
+       146
+      ],
+      [
+       157,
+       146
+      ],
+      [
+       182,
+       146
+      ],
+      [
+       207,
+       146
+      ]
+     ]
+    },
+    {
+     "id": "ice",
+     "shape": "dots",
+     "color": "sky",
+     "r": 12,
+     "n": 13,
+     "max": 13,
+     "at": [
+      [
+       170.0,
+       32.0
+      ],
+      [
+       209.8,
+       55.0
+      ],
+      [
+       209.8,
+       101.0
+      ],
+      [
+       170.0,
+       124.0
+      ],
+      [
+       130.2,
+       101.0
+      ],
+      [
+       130.2,
+       55.0
+      ],
+      [
+       169.8,
+       169.0
+      ],
+      [
+       130.0,
+       192.0
+      ],
+      [
+       90.2,
+       169.0
+      ],
+      [
+       90.2,
+       123.0
+      ],
+      [
+       249.8,
+       123.0
+      ],
+      [
+       249.8,
+       169.0
+      ],
+      [
+       210.0,
+       192.0
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "Liquid: packed close",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In liquid water, molecules jostle and pack closely."
+    },
+    {
+     "md": "When water freezes, each one locks into hydrogen bonds at set angles. That makes rings with **empty space** in the middle, so ice is lighter than water and floats.",
+     "ask": "Why does that matter?",
+     "more": "Lakes freeze from the top down. The ice floats and keeps the water below it liquid, so fish survive the winter. Nearly every other substance sinks when it freezes.",
+     "set": {
+      "liq": {
+       "o": 0
+      },
+      "ice": {
+       "o": 1
+      },
+      "l": {
+       "text": "Ice: open rings"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "type": "choice",
+   "prompt": "Why can a frozen water pipe burst?",
+   "options": [
+    "Its open rings take up more room",
+    "Ice weighs more than the water did",
+    "Cold makes the pipe's metal melt"
+   ],
+   "answer": 0,
+   "explain": "Water grows by about 9% when it freezes, and it pushes hard.",
+   "feedback": [
+    null,
+    "The weight is the same. The space it needs is not.",
+    "Cold shrinks metal a little. The push comes from inside."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{hydrogen}} bond is the pull between one molecule's hydrogen and the next one's {{oxygen}}. It gives water its skin and makes ice {{float}}.",
+   "distractors": [
+    "ionic",
+    "sink"
+   ],
+   "explain": "Weak one by one, strong in a crowd."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what holds the water strider up?",
+   "options": [
+    "Water pulling on itself",
+    "Air trapped in its feet",
+    "Being lighter than water"
+   ],
+   "answer": 0,
+   "explain": "Its weight is spread over six long, water-hating legs, so it never pushes hard enough at one spot to break through.",
+   "feedback": [
+    null,
+    "Tiny hairs with air help its legs stay dry, but the surface does the holding.",
+    "It isn't floating. Push it under and it's a different story."
+   ],
+   "label": "Back to the pond"
+  },
+  {
+   "id": "needle",
+   "type": "choice",
+   "prompt": "A steel needle can lie on water. Add one drop of dish soap and it sinks. What did the soap do?",
+   "options": [
+    "Loosened the skin of the water",
+    "Made the needle a little heavier",
+    "Began to dissolve the steel"
+   ],
+   "answer": 0,
+   "explain": "Soap squeezes in between water molecules at the top and loosens the skin.",
+   "feedback": [
+    null,
+    "Nothing was added to the needle.",
+    "Steel doesn't dissolve in soap."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tree",
+   "type": "choice",
+   "prompt": "Water is pulled up a tall tree in thin threads without breaking. What holds the thread together?",
+   "options": [
+    "Hydrogen bonds",
+    "Covalent bonds between molecules",
+    "Air pressure alone"
+   ],
+   "answer": 0,
+   "explain": "Each molecule tugs the next one up. The leaf only has to pull the top one.",
+   "feedback": [
+    null,
+    "Covalent bonds are inside each molecule.",
+    "Air pressure can lift water only about 34 feet."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "alcohol",
+   "type": "choice",
+   "prompt": "Rubbing alcohol makes flatter drops than water and dries much faster. What does that suggest?",
+   "options": [
+    "Its molecules hold on less tightly",
+    "It weighs much more than water",
+    "It isn't made of molecules"
+   ],
+   "answer": 0,
+   "explain": "Each alcohol molecule can make fewer hydrogen bonds, so they let go of each other more easily.",
+   "feedback": [
+    null,
+    "It's actually lighter.",
+    "Everything around you is made of atoms, and most of it of molecules."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "methane",
+   "type": "choice",
+   "prompt": "Methane, CH₄, is about as heavy as water but is a gas at room temperature. Why is water a liquid?",
+   "options": [
+    "Hydrogen bonds hold its molecules together",
+    "The bonds inside it are much stronger",
+    "Its molecules are many times bigger"
+   ],
+   "answer": 0,
+   "explain": "Without hydrogen bonds, water would boil far below freezing and there would be no oceans.",
+   "feedback": [
+    null,
+    "Boiling doesn't break the molecules, it only separates them.",
+    "They're close in size."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "boil-break",
+   "type": "truefalse",
+   "prompt": "When water boils, its molecules split into hydrogen and oxygen.",
+   "answer": false,
+   "explain": "Only the hydrogen bonds between molecules let go. The steam is still H₂O.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cat",
+   "type": "choice",
+   "prompt": "How does a paper towel pull up a spill?",
+   "options": [
+    "Water clings to it and drags more along",
+    "The paper sucks in air, then water",
+    "Gravity pushes the spill upward"
+   ],
+   "answer": 0,
+   "explain": "Paper is covered in O–H groups, which hydrogen-bond with water. Then water drags water.",
+   "feedback": [
+    null,
+    "No suction needed. It works in one drop of water.",
+    "Gravity pulls down."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

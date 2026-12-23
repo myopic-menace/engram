@@ -1,0 +1,1055 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "Warm-up: what makes an atom carbon?",
+   "options": [
+    "It has 6 protons",
+    "It has 6 neutrons",
+    "It's black"
+   ],
+   "answer": 0,
+   "explain": "Only the proton number decides.",
+   "feedback": [
+    null,
+    "Neutrons can vary. Protons can't.",
+    "Diamond is carbon too, and it's clear."
+   ],
+   "label": "Warm-up",
+   "review": false
+  },
+  {
+   "id": "bone",
+   "type": "scene",
+   "title": "How can a bone tell you its age?",
+   "alt": "A bone in the ground with a question mark.",
+   "items": [
+    {
+     "id": "soil",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 150H340V260H0Z",
+     "color": "slate"
+    },
+    {
+     "id": "bn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 176C84 164 66 176 74 190C62 198 72 218 90 210L238 202C250 216 270 208 264 194C276 184 262 166 248 176Z",
+     "color": "white"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 110,
+     "text": "How old?",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone digs up a bone. No coins, no writing, nothing beside it. A lab says it's **11,400 years** old."
+    },
+    {
+     "md": "There's a clock inside the bone itself. To read it, you need to know that not all carbon is the same."
+    }
+   ]
+  },
+  {
+   "id": "isotopes",
+   "type": "scene",
+   "title": "Two kinds of carbon",
+   "alt": "Two carbon nuclei. Both have 6 protons. One has 6 neutrons, the other 8.",
+   "items": [
+    {
+     "id": "an",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8.5,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       92,
+       118
+      ],
+      [
+       99.5,
+       105.0
+      ],
+      [
+       99.5,
+       131.0
+      ],
+      [
+       77.0,
+       118.0
+      ],
+      [
+       92.0,
+       92.0
+      ],
+      [
+       114.5,
+       131.0
+      ]
+     ]
+    },
+    {
+     "id": "ap",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       84.5,
+       105.0
+      ],
+      [
+       107.0,
+       118.0
+      ],
+      [
+       84.5,
+       131.0
+      ],
+      [
+       69.5,
+       105.0
+      ],
+      [
+       114.5,
+       105.0
+      ],
+      [
+       92.0,
+       144.0
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "bn",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8.5,
+     "n": 8,
+     "max": 8,
+     "at": [
+      [
+       248,
+       118
+      ],
+      [
+       240.5,
+       105.0
+      ],
+      [
+       263.0,
+       118.0
+      ],
+      [
+       240.5,
+       131.0
+      ],
+      [
+       225.5,
+       105.0
+      ],
+      [
+       248.0,
+       92.0
+      ],
+      [
+       270.5,
+       131.0
+      ],
+      [
+       225.5,
+       131.0
+      ]
+     ]
+    },
+    {
+     "id": "bp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       255.5,
+       105.0
+      ],
+      [
+       255.5,
+       131.0
+      ],
+      [
+       233.0,
+       118.0
+      ],
+      [
+       270.5,
+       105.0
+      ],
+      [
+       248.0,
+       144.0
+      ],
+      [
+       233.0,
+       92.0
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 92,
+     "y": 190,
+     "text": "Carbon-12",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 248,
+     "y": 190,
+     "text": "Carbon-14",
+     "size": 15
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 92,
+     "y": 214,
+     "text": "6 + 6",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 248,
+     "y": 214,
+     "text": "6 + 8",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both of these have 6 protons, so both are carbon. Count the gray neutrons."
+    },
+    {
+     "md": "The name says the total: 6 protons + 6 neutrons is **carbon-12**. 6 + 8 is **carbon-14**. They're called **isotopes**.",
+     "ask": "Do they behave differently?",
+     "more": "Not to your body. Chemistry depends on electrons, and both have six. So plants and animals take in both kinds without noticing.",
+     "set": {
+      "na": {
+       "o": 1
+      },
+      "nb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "neutrons",
+   "type": "input",
+   "prompt": "Carbon-**13** also exists. It has 6 protons. How many neutrons does it have?",
+   "answer": 7,
+   "unit": "neutrons",
+   "explain": "13 is the total. 13 − 6 = 7.",
+   "mistakes": [
+    {
+     "answer": 13,
+     "feedback": "That's the protons and neutrons together."
+    },
+    {
+     "answer": 19,
+     "feedback": "Subtract: the name already includes the protons."
+    }
+   ]
+  },
+  {
+   "id": "decay",
+   "type": "scene",
+   "title": "One of them doesn't last",
+   "alt": "A carbon-14 nucleus gives off an electron and becomes nitrogen-14.",
+   "items": [
+    {
+     "id": "bn",
+     "shape": "dots",
+     "color": "slate",
+     "r": 10,
+     "n": 8,
+     "max": 8,
+     "at": [
+      [
+       150,
+       130
+      ],
+      [
+       141.5,
+       115.3
+      ],
+      [
+       167.0,
+       130.0
+      ],
+      [
+       141.5,
+       144.7
+      ],
+      [
+       124.5,
+       115.3
+      ],
+      [
+       150.0,
+       100.6
+      ],
+      [
+       175.5,
+       144.7
+      ],
+      [
+       124.5,
+       144.7
+      ]
+     ]
+    },
+    {
+     "id": "bp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 10,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       158.5,
+       115.3
+      ],
+      [
+       158.5,
+       144.7
+      ],
+      [
+       133.0,
+       130.0
+      ],
+      [
+       175.5,
+       115.3
+      ],
+      [
+       150.0,
+       159.4
+      ],
+      [
+       133.0,
+       100.6
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "ch",
+     "shape": "ball",
+     "x": 141.5,
+     "y": 115.3,
+     "r": 10,
+     "color": "coral",
+     "text": "+",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 168,
+     "y": 130,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 150,
+     "y": 214,
+     "text": "Carbon-14: 6 protons",
+     "size": 15
+    },
+    {
+     "id": "te",
+     "shape": "text",
+     "x": 286,
+     "y": 72,
+     "text": "Electron",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Carbon-12 lasts forever. Carbon-14 has too many neutrons, so its nucleus is unstable. We call that **radioactive**."
+    },
+    {
+     "md": "One day a neutron turns into a proton and throws out an electron. Now there are 7 protons. It's **nitrogen**, and it drifts away.",
+     "ask": "When exactly?",
+     "more": "For one atom, nobody can say. But in a big crowd, the same share goes every year, as reliably as a clock. It's like popcorn: you can't pick the next kernel, but you know when the bag will be half done.",
+     "set": {
+      "e": {
+       "o": 1,
+       "x": 286,
+       "y": 96
+      },
+      "te": {
+       "o": 1
+      },
+      "tb": {
+       "text": "Nitrogen-14: 7 protons"
+      },
+      "ch": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "becomes",
+   "type": "choice",
+   "prompt": "Carbon-14 turns a neutron into a proton. Why does that stop it being carbon?",
+   "options": [
+    "It now has 7 protons",
+    "It lost weight",
+    "It has fewer neutrons"
+   ],
+   "answer": 0,
+   "explain": "Seven protons is nitrogen. Neutrons alone never decide the element.",
+   "feedback": [
+    null,
+    "The total is still 14, so the weight barely changes.",
+    "True, but that alone would just make another kind of carbon. Look at the protons."
+   ],
+   "pic": {
+    "scene": "decay",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "e": {
+     "o": 1,
+     "x": 286,
+     "y": 96
+    },
+    "te": {
+     "o": 1
+    },
+    "tb": {
+     "text": "Nitrogen-14: 7 protons"
+    },
+    "ch": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "halves",
+   "type": "scene",
+   "title": "Half, then half again",
+   "alt": "Forty dots. After each step half of the remaining bright dots are left: 40, 20, 10.",
+   "items": [
+    {
+     "id": "bg",
+     "shape": "dots",
+     "color": "slate",
+     "r": 7,
+     "n": 40,
+     "max": 40,
+     "at": [
+      [
+       50,
+       60
+      ],
+      [
+       77,
+       60
+      ],
+      [
+       104,
+       60
+      ],
+      [
+       131,
+       60
+      ],
+      [
+       158,
+       60
+      ],
+      [
+       185,
+       60
+      ],
+      [
+       212,
+       60
+      ],
+      [
+       239,
+       60
+      ],
+      [
+       266,
+       60
+      ],
+      [
+       293,
+       60
+      ],
+      [
+       50,
+       87
+      ],
+      [
+       77,
+       87
+      ],
+      [
+       104,
+       87
+      ],
+      [
+       131,
+       87
+      ],
+      [
+       158,
+       87
+      ],
+      [
+       185,
+       87
+      ],
+      [
+       212,
+       87
+      ],
+      [
+       239,
+       87
+      ],
+      [
+       266,
+       87
+      ],
+      [
+       293,
+       87
+      ],
+      [
+       50,
+       114
+      ],
+      [
+       77,
+       114
+      ],
+      [
+       104,
+       114
+      ],
+      [
+       131,
+       114
+      ],
+      [
+       158,
+       114
+      ],
+      [
+       185,
+       114
+      ],
+      [
+       212,
+       114
+      ],
+      [
+       239,
+       114
+      ],
+      [
+       266,
+       114
+      ],
+      [
+       293,
+       114
+      ],
+      [
+       50,
+       141
+      ],
+      [
+       77,
+       141
+      ],
+      [
+       104,
+       141
+      ],
+      [
+       131,
+       141
+      ],
+      [
+       158,
+       141
+      ],
+      [
+       185,
+       141
+      ],
+      [
+       212,
+       141
+      ],
+      [
+       239,
+       141
+      ],
+      [
+       266,
+       141
+      ],
+      [
+       293,
+       141
+      ]
+     ],
+     "o": 0.45
+    },
+    {
+     "id": "c",
+     "shape": "dots",
+     "color": "mint",
+     "r": 9,
+     "n": 40,
+     "max": 40,
+     "at": [
+      [
+       266,
+       114
+      ],
+      [
+       239,
+       114
+      ],
+      [
+       212,
+       114
+      ],
+      [
+       293,
+       141
+      ],
+      [
+       131,
+       114
+      ],
+      [
+       266,
+       141
+      ],
+      [
+       104,
+       114
+      ],
+      [
+       158,
+       87
+      ],
+      [
+       104,
+       60
+      ],
+      [
+       266,
+       87
+      ],
+      [
+       77,
+       114
+      ],
+      [
+       104,
+       141
+      ],
+      [
+       185,
+       141
+      ],
+      [
+       50,
+       87
+      ],
+      [
+       131,
+       87
+      ],
+      [
+       50,
+       60
+      ],
+      [
+       239,
+       141
+      ],
+      [
+       50,
+       114
+      ],
+      [
+       131,
+       60
+      ],
+      [
+       131,
+       141
+      ],
+      [
+       266,
+       60
+      ],
+      [
+       77,
+       87
+      ],
+      [
+       293,
+       114
+      ],
+      [
+       212,
+       87
+      ],
+      [
+       239,
+       60
+      ],
+      [
+       77,
+       141
+      ],
+      [
+       158,
+       114
+      ],
+      [
+       212,
+       141
+      ],
+      [
+       158,
+       141
+      ],
+      [
+       239,
+       87
+      ],
+      [
+       104,
+       87
+      ],
+      [
+       77,
+       60
+      ],
+      [
+       158,
+       60
+      ],
+      [
+       185,
+       60
+      ],
+      [
+       293,
+       60
+      ],
+      [
+       50,
+       141
+      ],
+      [
+       185,
+       114
+      ],
+      [
+       212,
+       60
+      ],
+      [
+       293,
+       87
+      ],
+      [
+       185,
+       87
+      ]
+     ]
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "The day it died",
+     "size": 18
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "All of it left",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "While an animal lives, eating keeps topping up its carbon-14. When it dies, the topping up stops and the clock starts."
+    },
+    {
+     "md": "After about **5,700 years**, half the carbon-14 is gone. That time is the **half-life**.",
+     "set": {
+      "c": {
+       "n": 20
+      },
+      "y": {
+       "text": "5,700 years"
+      },
+      "s": {
+       "text": "1/2 left"
+      }
+     }
+    },
+    {
+     "md": "Another 5,700 years takes half of what's **left**, not the rest. So a quarter remains.",
+     "set": {
+      "c": {
+       "n": 10
+      },
+      "y": {
+       "text": "11,400 years"
+      },
+      "s": {
+       "text": "1/4 left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "choice",
+   "prompt": "After three half-lives, how much of the carbon-14 is left?",
+   "options": [
+    "1/8",
+    "1/6",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "1/2, then 1/4, then 1/8. Each step halves what is left.",
+   "pic": {
+    "scene": "halves",
+    "frame": 2,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "c": {
+       "n": 7
+      }
+     },
+     "note": "Three halvings multiply: 2 × 2 × 2 is 8, so an eighth."
+    },
+    "2": {
+     "set": {
+      "c": {
+       "n": 0
+      }
+     },
+     "note": "This would mean the last quarter vanished all at once. Only half of it goes."
+    }
+   },
+   "after": {
+    "c": {
+     "n": 5
+    },
+    "y": {
+     "text": "17,100 years"
+    },
+    "s": {
+     "text": "1/8 left"
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Atoms of one element with different numbers of neutrons are {{isotopes}}. The time for half of a radioactive one to change is its {{half-life}}.",
+   "distractors": [
+    "elements",
+    "shelf life"
+   ],
+   "explain": "Same protons, different neutrons. And always half of what's left."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The bone has a quarter of the carbon-14 a living animal has. How does the lab get 11,400 years?",
+   "options": [
+    "Two halvings, 5,700 years each",
+    "A quarter of 5,700 years",
+    "5,700 years, plus a guess"
+   ],
+   "answer": 0,
+   "explain": "1 → 1/2 → 1/4 is two half-lives, and 2 × 5,700 = 11,400.",
+   "feedback": [
+    null,
+    "A quarter **left** means more time has passed, not less.",
+    "No guess needed. Count the halvings."
+   ],
+   "label": "Back to the bone"
+  },
+  {
+   "id": "dino",
+   "type": "choice",
+   "prompt": "Dinosaurs died out 66 million years ago. Why can't carbon-14 date them?",
+   "options": [
+    "Too little of it is left by now",
+    "Dinosaurs had no carbon in them",
+    "The rock blocks the carbon clock"
+   ],
+   "answer": 0,
+   "explain": "After about 50,000 years there's too little to measure. Dinosaur rocks are dated with slower clocks, like uranium, which take billions of years to halve.",
+   "feedback": [
+    null,
+    "Everything alive is built from carbon.",
+    "Rock doesn't stop a nucleus from changing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tech",
+   "type": "input",
+   "prompt": "A hospital tracer has a half-life of **6 hours**. A patient gets **{=8*n} units**. How many units are left after **12 hours**?",
+   "answer": "=2*n",
+   "unit": "units",
+   "explain": "12 hours is two half-lives. {=8*n} → {=4*n} → {=2*n}.",
+   "vars": {
+    "n": [
+     5,
+     10,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "That's after one half-life, 6 hours."
+    },
+    {
+     "answer": 0,
+     "feedback": "Two half-lives don't take it all. Halve, then halve again."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "heavy",
+   "type": "choice",
+   "prompt": "Heavy water is made with hydrogen that has an extra neutron. Is it still hydrogen?",
+   "options": [
+    "Yes, it still has one proton",
+    "No, the extra neutron makes it helium",
+    "Only while it's in water"
+   ],
+   "answer": 0,
+   "explain": "Hydrogen-2 has one proton and one neutron. It's an isotope of hydrogen.",
+   "feedback": [
+    null,
+    "Helium needs two protons.",
+    "What it's joined to doesn't change the nucleus."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "old-tree",
+   "type": "choice",
+   "prompt": "A living 2,000-year-old tree has fresh leaves. How much carbon-14 do the new leaves have?",
+   "options": [
+    "The normal living amount",
+    "Much less, because the tree is old",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "The leaves are built from today's air. The clock starts only when a part stops taking in carbon.",
+   "feedback": [
+    null,
+    "The old wood in the center has less. New leaves are made of new carbon.",
+    "All living things take it in."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "uranium",
+   "type": "input",
+   "prompt": "A rock crystal holds uranium with a half-life of about **4.5 billion** years. Half of it has changed. How old is the crystal, in billions of years?",
+   "answer": 4.5,
+   "unit": "billion years",
+   "explain": "One half gone is one half-life. That's how we know the Earth's age: about 4.5 billion years.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same-taste",
+   "type": "truefalse",
+   "prompt": "Your body can tell carbon-12 from carbon-14 and only keeps carbon-12.",
+   "answer": false,
+   "explain": "Both have six electrons, so they react the same way. You take in both.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

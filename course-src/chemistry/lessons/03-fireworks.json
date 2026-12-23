@@ -1,0 +1,758 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sky",
+   "type": "scene",
+   "title": "Why are fireworks different colors?",
+   "alt": "Three bursts: red, green and yellow.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 80,
+     "y": 90,
+     "d": "M19.8 0.0L44.0 0.0M16.0 11.6L35.6 25.9M6.1 18.8L13.6 41.8M-6.1 18.8L-13.6 41.8M-16.0 11.6L-35.6 25.9M-19.8 0.0L-44.0 0.0M-16.0 -11.6L-35.6 -25.9M-6.1 -18.8L-13.6 -41.8M6.1 -18.8L13.6 -41.8M16.0 -11.6L35.6 -25.9",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 178,
+     "y": 64,
+     "d": "M17.1 0.0L38.0 0.0M13.8 10.1L30.7 22.3M5.3 16.3L11.7 36.1M-5.3 16.3L-11.7 36.1M-13.8 10.1L-30.7 22.3M-17.1 0.0L-38.0 0.0M-13.8 -10.1L-30.7 -22.3M-5.3 -16.3L-11.7 -36.1M5.3 -16.3L11.7 -36.1M13.8 -10.1L30.7 -22.3",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 264,
+     "y": 104,
+     "d": "M19.8 0.0L44.0 0.0M16.0 11.6L35.6 25.9M6.1 18.8L13.6 41.8M-6.1 18.8L-13.6 41.8M-16.0 11.6L-35.6 25.9M-19.8 0.0L-44.0 0.0M-16.0 -11.6L-35.6 -25.9M-6.1 -18.8L-13.6 -41.8M6.1 -18.8L13.6 -41.8M16.0 -11.6L35.6 -25.9",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 236H340",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 80,
+     "y": 166,
+     "text": "Strontium",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 178,
+     "y": 134,
+     "text": "Barium",
+     "size": 15,
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "text",
+     "x": 264,
+     "y": 180,
+     "text": "Sodium",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The same black powder drives every firework. So where do red, green and yellow come from?"
+    },
+    {
+     "md": "Each color comes from a different metal mixed into the powder. The secret is in how electrons sit in an atom.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "floors",
+   "type": "scene",
+   "title": "Electrons live on floors",
+   "alt": "An atom with three rings. The first holds 2 electrons, the second 8, and the third has 1.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 170,
+     "y": 134,
+     "d": "M-50 0a50 50 0 1 0 100 0a50 50 0 1 0 -100 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 170,
+     "y": 134,
+     "d": "M-80 0a80 80 0 1 0 160 0a80 80 0 1 0 -160 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 170,
+     "y": 134,
+     "d": "M-108 0a108 108 0 1 0 216 0a108 108 0 1 0 -216 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "nu",
+     "shape": "ball",
+     "x": 170,
+     "y": 134,
+     "r": 22,
+     "color": "lav",
+     "text": "Na",
+     "size": 16
+    },
+    {
+     "id": "e1",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 0,
+     "max": 2,
+     "at": [
+      [
+       170.0,
+       84.0
+      ],
+      [
+       170.0,
+       184.0
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 0,
+     "max": 8,
+     "at": [
+      [
+       170.0,
+       54.0
+      ],
+      [
+       170.0,
+       214.0
+      ],
+      [
+       250.0,
+       134.0
+      ],
+      [
+       90.0,
+       134.0
+      ],
+      [
+       226.6,
+       77.4
+      ],
+      [
+       113.4,
+       190.6
+      ],
+      [
+       226.6,
+       190.6
+      ],
+      [
+       113.4,
+       77.4
+      ]
+     ]
+    },
+    {
+     "id": "e3",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 0,
+     "max": 1,
+     "at": [
+      [
+       278,
+       134
+      ]
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 22,
+     "text": "Sodium: 11 electrons",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electrons can't be just anywhere. They have set levels, called **shells**, like floors in a hotel."
+    },
+    {
+     "md": "They fill from the bottom. The first shell holds **2**.",
+     "set": {
+      "e1": {
+       "n": 2
+      }
+     }
+    },
+    {
+     "md": "The second holds **8**. That's 10 so far. Sodium's last electron, number 11, goes in the third shell alone.",
+     "ask": "Why floors?",
+     "more": "It turns out that very small things can only have certain amounts of energy, with nothing in between. The study of this is called quantum mechanics. You can stand on floor 1 or 2, but never on floor 1½.",
+     "set": {
+      "e2": {
+       "n": 8
+      },
+      "e3": {
+       "n": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mg",
+   "type": "input",
+   "prompt": "Magnesium has **12** electrons. The first shell takes 2 and the second takes 8. How many are left for the third?",
+   "answer": 2,
+   "unit": "electrons",
+   "explain": "12 − 2 − 8 = 2.",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's how many are in the first two shells together."
+    }
+   ]
+  },
+  {
+   "id": "fill",
+   "type": "choice",
+   "prompt": "An atom has 6 electrons. How do they fill the shells?",
+   "options": [
+    "2 in the first, 4 in the second",
+    "3 in the first, 3 in the second",
+    "All 6 in the first shell"
+   ],
+   "answer": 0,
+   "explain": "The first shell is full at 2, so the other 4 go up to the second. That atom is carbon.",
+   "feedback": [
+    null,
+    "They don't share out evenly. The lowest shell fills first.",
+    "The first shell only has room for 2."
+   ],
+   "pic": {
+    "scene": "floors",
+    "frame": 0,
+    "set": {
+     "l": {
+      "text": "Carbon: 6 electrons"
+     },
+     "nu": {
+      "text": "C"
+     },
+     "r2": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "e1": {
+     "n": 2
+    },
+    "e2": {
+     "n": 4
+    }
+   }
+  },
+  {
+   "id": "jump",
+   "type": "scene",
+   "title": "Up with heat, down with light",
+   "alt": "An electron is heated and jumps to a higher ring, then falls back and gives off a flash of light.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 60,
+     "y": 134,
+     "d": "M-60 0a60 60 0 1 0 120 0a60 60 0 1 0 -120 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 60,
+     "y": 134,
+     "d": "M-112 0a112 112 0 1 0 224 0a112 112 0 1 0 -224 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 60,
+     "y": 134,
+     "d": "M-170 0a170 170 0 1 0 340 0a170 170 0 1 0 -340 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "nu",
+     "shape": "ball",
+     "x": 60,
+     "y": 134,
+     "r": 24,
+     "color": "lav",
+     "text": "Na",
+     "size": 16
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 172,
+     "y": 134,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "h",
+     "shape": "flow",
+     "x": 250,
+     "y": 226,
+     "to": [
+      -62,
+      -68
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 272,
+     "y": 248,
+     "text": "Heat",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "li",
+     "shape": "flow",
+     "x": 190,
+     "y": 110,
+     "to": [
+      110,
+      -60
+     ],
+     "color": "amber",
+     "size": 5,
+     "dot": true,
+     "count": 5,
+     "o": 0
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 276,
+     "y": 26,
+     "text": "Light",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat from the explosion hits the atom. The electron takes the energy and jumps to a higher shell.",
+     "set": {
+      "e": {
+       "x": 230
+      },
+      "h": {
+       "o": 1
+      },
+      "hl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It can't stay up there. It drops back and hands off the exact same energy as a flash of **light**.",
+     "set": {
+      "h": {
+       "o": 0
+      },
+      "hl": {
+       "o": 0
+      },
+      "e": {
+       "x": 172
+      },
+      "li": {
+       "o": 1
+      },
+      "ll": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "order",
+   "prompt": "How does a firework make its color? Put the steps in order.",
+   "items": [
+    "The powder explodes and gets hot",
+    "An electron jumps to a higher shell",
+    "The electron falls back down",
+    "Light comes out"
+   ],
+   "explain": "The light comes from the fall, not from the jump."
+  },
+  {
+   "id": "drops",
+   "type": "scene",
+   "title": "The size of the drop is the color",
+   "alt": "Two pairs of levels. A small drop gives red light, a big drop gives blue light.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 210H140",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 150H140",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 210H310",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 70H310",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "da",
+     "shape": "arrow",
+     "x": 85,
+     "y": 158,
+     "to": [
+      0,
+      44
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "db",
+     "shape": "arrow",
+     "x": 255,
+     "y": 80,
+     "to": [
+      0,
+      122
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 85,
+     "y": 240,
+     "text": "Small drop",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 255,
+     "y": 240,
+     "text": "Big drop",
+     "size": 15
+    },
+    {
+     "id": "ca",
+     "shape": "text",
+     "x": 85,
+     "y": 122,
+     "text": "Red",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "cb",
+     "shape": "text",
+     "x": 255,
+     "y": 42,
+     "text": "Blue",
+     "size": 15,
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Different atoms have their floors at different heights."
+    },
+    {
+     "md": "A small drop gives low-energy light, which we see as **red**.",
+     "set": {
+      "da": {
+       "o": 1
+      },
+      "ca": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A big drop gives high-energy light, which we see as **blue**. Orange, yellow and green lie in between.",
+     "ask": "What about colors we can't see?",
+     "more": "Smaller drops give infrared, which you feel as warmth. Bigger drops give ultraviolet, the light that burns skin.",
+     "set": {
+      "db": {
+       "o": 1
+      },
+      "cb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bigger",
+   "type": "choice",
+   "prompt": "Two metals glow in a flame. One is red, the other violet. Which has the bigger electron drop?",
+   "options": [
+    "The violet one",
+    "The red one",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "Violet light carries more energy than red, so its electrons fell further.",
+   "pic": {
+    "scene": "drops",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "da": {
+       "o": 1
+      },
+      "ca": {
+       "o": 1
+      }
+     },
+     "note": "Red is the small drop."
+    },
+    "2": {
+     "set": {},
+     "note": "The same drop would give the same color."
+    }
+   },
+   "after": {
+    "db": {
+     "o": 1
+    },
+    "cb": {
+     "o": 1,
+     "text": "Violet"
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Electrons sit in {{shells}}. When one falls to a lower shell, the atom gives off {{light}}. A bigger fall means more {{energy}}.",
+   "distractors": [
+    "protons",
+    "heat"
+   ],
+   "explain": "Each element has its own set of falls, so its own set of colors."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is a firework with strontium red and one with barium green?",
+   "options": [
+    "Their electron shells are spaced differently",
+    "Strontium burns much hotter than barium",
+    "The powder is mixed with colored dye"
+   ],
+   "answer": 0,
+   "explain": "Different spacing gives different drops, and different drops give different colors.",
+   "feedback": [
+    null,
+    "The heat comes from the same powder. It only lifts the electrons.",
+    "A dye would burn up at once. The glow comes from the atoms themselves."
+   ],
+   "label": "Back to the sky"
+  },
+  {
+   "id": "salt-pot",
+   "type": "choice",
+   "prompt": "Salty water boils over onto a gas stove and the flame flashes yellow. Why?",
+   "options": [
+    "Sodium's falling electrons give yellow light",
+    "Water burns with a yellow flame",
+    "Salt cools the flame until it turns yellow"
+   ],
+   "answer": 0,
+   "explain": "The same yellow as an old street light, which is a tube of glowing sodium.",
+   "feedback": [
+    null,
+    "Water doesn't burn. It's already been burned, as you'll see later.",
+    "A cooler flame wouldn't give that sharp, bright yellow."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "star",
+   "type": "choice",
+   "prompt": "How can we know what a star is made of without going there?",
+   "options": [
+    "Each element gives its own colors",
+    "All stars are made of the same thing",
+    "By how bright the star looks"
+   ],
+   "answer": 0,
+   "explain": "Spread starlight into a rainbow and each element shows up as its own lines. Helium was found in the Sun before anyone found it on Earth.",
+   "feedback": [
+    null,
+    "They differ a lot, and their light shows it.",
+    "Brightness mostly tells you size, heat and distance."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "neon",
+   "type": "choice",
+   "prompt": "A neon sign glows orange-red as long as it's plugged in. What does the electricity do?",
+   "options": [
+    "Keeps lifting electrons so they can fall",
+    "Sets the gas on fire",
+    "Turns the neon into another element"
+   ],
+   "answer": 0,
+   "explain": "Up with electricity, down with light, billions of times a second.",
+   "feedback": [
+    null,
+    "Neon doesn't burn at all, and nothing is used up.",
+    "That would need its protons to change."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chlorine",
+   "type": "input",
+   "prompt": "Chlorine has **17** electrons. How many are in its third shell?",
+   "answer": 7,
+   "unit": "electrons",
+   "explain": "17 − 2 − 8 = 7.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "between",
+   "type": "truefalse",
+   "prompt": "An electron can rest halfway between two shells.",
+   "answer": false,
+   "explain": "Only the set levels are allowed. That's why the colors are sharp and always the same.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "glow-stick",
+   "type": "choice",
+   "prompt": "Which light carries the most energy per flash?",
+   "options": [
+    "Blue",
+    "Green",
+    "Red"
+   ],
+   "answer": 0,
+   "explain": "Red is lowest, then orange, yellow, green, blue, violet.",
+   "feedback": [
+    null,
+    "Green is in the middle.",
+    "Red is the lowest of the ones you can see."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

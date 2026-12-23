@@ -220,7 +220,7 @@
     }
   }
   /* A moving picture: "items" are the things in it, "frames" the steps. Each frame says a little and changes a little. */
-  var SHAPES = ['ball', 'drop', 'cell', 'path', 'dots', 'text', 'arrow', 'flow'], COLORS = ['mint', 'lav', 'white', 'sky', 'deep', 'sand', 'amber', 'coral', 'leaf', 'slate', 'pink'], PROPS = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'text'];
+  var SHAPES = ['ball', 'drop', 'cell', 'path', 'dots', 'text', 'arrow', 'flow', 'mol', 'gas'], COLORS = ['mint', 'lav', 'white', 'sky', 'deep', 'sand', 'amber', 'coral', 'leaf', 'slate', 'pink'], PROPS = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'text', 'v', 'bw', 'bh'];
   function checkItems(s, E) {
     var ids = {};
     if (!Array.isArray(s.items) || !s.items.length) return E('scene needs "items"');
@@ -230,6 +230,11 @@
       if (ids[it.id]) E('scene item "' + it.id + '" is there twice'); ids[it.id] = 1;
       if (SHAPES.indexOf(it.shape) < 0) E('scene item "' + it.id + '": unknown shape "' + it.shape + '" (use one of ' + SHAPES.join(', ') + ')');
       if (it.color != null && COLORS.indexOf(it.color) < 0) E('scene item "' + it.id + '": unknown colour "' + it.color + '" (use one of ' + COLORS.join(', ') + ')');
+      if (it.shape === 'mol' || it.unit) {
+        var mo = it.shape === 'mol' ? it : it.unit, na = Array.isArray(mo.atoms) ? mo.atoms.length : 0;
+        if (!na || !mo.atoms.every(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && isNum(a[1]) && isNum(a[2]) && (a[3] == null || COLORS.indexOf(a[3]) >= 0); })) E('scene item "' + it.id + '" needs "atoms": [[symbol, x, y], …]');
+        if (!(mo.bonds || []).every(function (b) { return Array.isArray(b) && b[0] >= 0 && b[1] >= 0 && b[0] < na && b[1] < na && b[0] !== b[1]; })) E('scene item "' + it.id + '": a bond joins an atom that isn\'t there');
+      }
       if (it.shape === 'path' && !isStr(it.d)) E('scene item "' + it.id + '" needs a path "d"');
       if ((it.shape === 'arrow' || it.shape === 'flow') && !(Array.isArray(it.to) && it.to.length === 2 && it.to.every(isNum))) E('scene item "' + it.id + '" needs "to": [dx, dy]');
     });

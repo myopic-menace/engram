@@ -1,0 +1,828 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Why H₂O and never HO?",
+   "alt": "A water molecule with one oxygen and two hydrogens.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 170,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 2
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "H₂O",
+     "size": 26,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everybody knows water is **H₂O**: two hydrogens, one oxygen. The small 2 belongs to the H before it."
+    },
+    {
+     "md": "But why two? Why not one, or five? Oxygen's outer shell gives the answer."
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "type": "scene",
+   "title": "Sharing instead of handing over",
+   "alt": "Two hydrogen atoms move together until their shells overlap and both electrons sit in the middle.",
+   "items": [
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 92,
+     "y": 120,
+     "d": "M-50 0a50 50 0 1 0 100 0a50 50 0 1 0 -100 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "an",
+     "shape": "ball",
+     "x": 92,
+     "y": 120,
+     "r": 20,
+     "color": "white",
+     "text": "H",
+     "size": 14
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 248,
+     "y": 120,
+     "d": "M-50 0a50 50 0 1 0 100 0a50 50 0 1 0 -100 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "bn",
+     "shape": "ball",
+     "x": 248,
+     "y": 120,
+     "r": 20,
+     "color": "white",
+     "text": "H",
+     "size": 14
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 92,
+     "y": 70,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 248,
+     "y": 170,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "Each has 1, each needs 2",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two hydrogen atoms meet. Each has one electron and needs two. Neither will give its one away."
+    },
+    {
+     "md": "So they **share**. The pair sits between them and counts for both. That's a **covalent bond**.",
+     "ask": "What does the bond feel like to the atoms?",
+     "more": "Both nuclei are plus, and both are pulled toward the shared minus between them. That holds them together.",
+     "set": {
+      "ar": {
+       "x": 134
+      },
+      "an": {
+       "x": 134
+      },
+      "br": {
+       "x": 206
+      },
+      "bn": {
+       "x": 206
+      },
+      "e1": {
+       "x": 170,
+       "y": 112
+      },
+      "e2": {
+       "x": 170,
+       "y": 128
+      },
+      "l": {
+       "text": "Both have 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "differ",
+   "type": "choice",
+   "prompt": "How is this bond different from the one in salt?",
+   "options": [
+    "Electrons are shared, not handed over",
+    "There are no electrons in the bond",
+    "Both atoms end up fully charged"
+   ],
+   "answer": 0,
+   "explain": "Salt: one gives, one takes. Here nobody gives up an electron, so they share.",
+   "feedback": [
+    null,
+    "The two shared electrons **are** the bond.",
+    "No one lost or gained, so nobody has a full charge."
+   ],
+   "pic": {
+    "scene": "share",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "oxygen",
+   "type": "scene",
+   "title": "Count oxygen's gaps",
+   "alt": "An oxygen atom with six outer electrons gains two hydrogens and fills its shell.",
+   "items": [
+    {
+     "id": "or",
+     "shape": "path",
+     "x": 170,
+     "y": 118,
+     "d": "M-54 0a54 54 0 1 0 108 0a54 54 0 1 0 -108 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "on",
+     "shape": "ball",
+     "x": 170,
+     "y": 118,
+     "r": 26,
+     "color": "coral",
+     "text": "O",
+     "size": 18
+    },
+    {
+     "id": "lone",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 4,
+     "max": 4,
+     "at": [
+      [
+       162,
+       64
+      ],
+      [
+       178,
+       64
+      ],
+      [
+       208,
+       80
+      ],
+      [
+       218,
+       92
+      ]
+     ]
+    },
+    {
+     "id": "un",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       116,
+       118
+      ],
+      [
+       170,
+       172
+      ]
+     ]
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 50,
+     "y": 118,
+     "r": 18,
+     "color": "white",
+     "text": "H",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 170,
+     "y": 240,
+     "r": 18,
+     "color": "white",
+     "text": "H",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 72,
+     "y": 118,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 170,
+     "y": 218,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 262,
+     "y": 176,
+     "text": "6 of 8",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Oxygen has 6 electrons in its outer shell. A full one is 8, so it's **2 short**."
+    },
+    {
+     "md": "One hydrogen comes and shares its electron. That makes 7. Still one short.",
+     "set": {
+      "h1": {
+       "o": 1,
+       "x": 78
+      },
+      "e1": {
+       "o": 1,
+       "x": 102
+      },
+      "l": {
+       "text": "7 of 8"
+      }
+     }
+    },
+    {
+     "md": "A second hydrogen brings it to 8. Everyone's shell is full, and the building stops. **H₂O**.",
+     "ask": "What about the other four?",
+     "more": "They're paired up already, so they don't need partners. They're called **lone pairs**, and they turn out to matter a lot. You'll meet them again two lessons from now.",
+     "set": {
+      "h2": {
+       "o": 1,
+       "x": 170,
+       "y": 210
+      },
+      "e2": {
+       "o": 1,
+       "x": 170,
+       "y": 187
+      },
+      "l": {
+       "text": "8 of 8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ho",
+   "type": "choice",
+   "prompt": "What would happen to a lone **HO**, with just one hydrogen?",
+   "options": [
+    "It would grab another atom fast",
+    "It would sit there happily",
+    "It would fall apart into light"
+   ],
+   "answer": 0,
+   "explain": "One gap is still open. HO is called a hydroxyl radical, and it attacks almost anything it touches.",
+   "pic": {
+    "scene": "oxygen",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "Count again: 7 of 8. There's still a gap."
+    },
+    "2": {
+     "set": {},
+     "note": "The one bond it has is strong. The trouble is the open gap."
+    }
+   },
+   "after": {
+    "h2": {
+     "o": 1,
+     "x": 170,
+     "y": 210
+    },
+    "e2": {
+     "o": 1,
+     "x": 170,
+     "y": 187
+    },
+    "l": {
+     "text": "8 of 8"
+    }
+   }
+  },
+  {
+   "id": "hands",
+   "type": "scene",
+   "title": "Gaps are like free hands",
+   "alt": "Four atoms with 1, 2, 3 and 4 bonds: hydrogen, oxygen, nitrogen and carbon.",
+   "items": [
+    {
+     "id": "b00",
+     "shape": "path",
+     "x": 44,
+     "y": 110,
+     "d": "M0 0L0.0 -38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b10",
+     "shape": "path",
+     "x": 122,
+     "y": 110,
+     "d": "M0 0L0.0 -38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b11",
+     "shape": "path",
+     "x": 122,
+     "y": 110,
+     "d": "M0 0L0.0 38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b20",
+     "shape": "path",
+     "x": 206,
+     "y": 110,
+     "d": "M0 0L0.0 -38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b21",
+     "shape": "path",
+     "x": 206,
+     "y": 110,
+     "d": "M0 0L32.9 19.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b22",
+     "shape": "path",
+     "x": 206,
+     "y": 110,
+     "d": "M0 0L-32.9 19.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b30",
+     "shape": "path",
+     "x": 290,
+     "y": 110,
+     "d": "M0 0L0.0 -38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b31",
+     "shape": "path",
+     "x": 290,
+     "y": 110,
+     "d": "M0 0L38.0 0.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b32",
+     "shape": "path",
+     "x": 290,
+     "y": 110,
+     "d": "M0 0L0.0 38.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "b33",
+     "shape": "path",
+     "x": 290,
+     "y": 110,
+     "d": "M0 0L-38.0 0.0",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "a0",
+     "shape": "ball",
+     "x": 44,
+     "y": 110,
+     "r": 20,
+     "color": "white",
+     "text": "H",
+     "size": 16
+    },
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 122,
+     "y": 110,
+     "r": 20,
+     "color": "coral",
+     "text": "O",
+     "size": 16
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 206,
+     "y": 110,
+     "r": 20,
+     "color": "sky",
+     "text": "N",
+     "size": 16
+    },
+    {
+     "id": "a3",
+     "shape": "ball",
+     "x": 290,
+     "y": 110,
+     "r": 20,
+     "color": "slate",
+     "text": "C",
+     "size": 16
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 44,
+     "y": 196,
+     "text": "1",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 122,
+     "y": 196,
+     "text": "2",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 206,
+     "y": 196,
+     "text": "3",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 290,
+     "y": 196,
+     "text": "4",
+     "size": 22,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The number of gaps tells you how many bonds an atom makes. Hydrogen 1, oxygen 2, nitrogen 3, carbon 4."
+    },
+    {
+     "md": "Now you can predict molecules. Nitrogen with hydrogen? Three gaps, three hydrogens: **NH₃**, ammonia."
+    }
+   ]
+  },
+  {
+   "id": "methane",
+   "type": "input",
+   "prompt": "Natural gas is carbon joined to hydrogen. Carbon has **4** gaps and hydrogen has 1. How many hydrogens go on one carbon?",
+   "answer": 4,
+   "unit": "hydrogens",
+   "explain": "Four gaps, four hydrogens: CH₄, methane."
+  },
+  {
+   "id": "double",
+   "type": "scene",
+   "title": "Two hands, one partner",
+   "alt": "Two oxygen atoms joined by a double bond, then two nitrogen atoms joined by a triple bond.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 100,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 1.9
+    },
+    {
+     "id": "n",
+     "shape": "mol",
+     "x": 250,
+     "y": 110,
+     "atoms": [
+      [
+       "N",
+       -16,
+       0
+      ],
+      [
+       "N",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       3
+      ]
+     ],
+     "s": 1.7,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 100,
+     "y": 180,
+     "text": "O₂: 2 bonds",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 180,
+     "text": "N₂: 3 bonds",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two oxygens can use both gaps on each other. That's a **double bond**, and it's the oxygen you breathe."
+    },
+    {
+     "md": "Two nitrogens share three pairs, a **triple bond**. It's so strong that most of the air just ignores you.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Atoms that share a pair of electrons have a {{covalent}} bond. Oxygen has {{2}} gaps, so it makes that many bonds.",
+   "distractors": [
+    "ionic",
+    "6"
+   ],
+   "explain": "Gaps in the outer shell = number of bonds."
+  },
+  {
+   "id": "bonds",
+   "type": "match",
+   "prompt": "How many bonds does each atom usually make?",
+   "pairs": [
+    [
+     "Hydrogen",
+     "1"
+    ],
+    [
+     "Oxygen",
+     "2"
+    ],
+    [
+     "Nitrogen",
+     "3"
+    ],
+    [
+     "Carbon",
+     "4"
+    ]
+   ],
+   "explain": "Hydrogen needs 1 more electron, oxygen 2, nitrogen 3, carbon 4."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is water H₂O?",
+   "options": [
+    "Oxygen has two gaps, one per hydrogen",
+    "Two hydrogens weigh as much as one oxygen",
+    "It's only the recipe chemists agreed on"
+   ],
+   "answer": 0,
+   "explain": "Two gaps, two hydrogens, all shells full.",
+   "feedback": [
+    null,
+    "Oxygen weighs about 16 times as much as hydrogen. Weight has nothing to do with it.",
+    "The gaps set the recipe. It's the same on every planet."
+   ],
+   "label": "Back to the glass"
+  },
+  {
+   "id": "peroxide",
+   "type": "choice",
+   "prompt": "Hydrogen peroxide is **H₂O₂**: H–O–O–H. How many bonds does each oxygen make?",
+   "options": [
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "One to its hydrogen, one to the other oxygen. The rule still holds.",
+   "feedback": [
+    null,
+    "Count both sides of each O.",
+    "Oxygen has only two gaps."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "co2",
+   "type": "choice",
+   "prompt": "In carbon dioxide, carbon (4 gaps) sits between two oxygens (2 gaps each). What kind of bonds?",
+   "options": [
+    "Two double bonds",
+    "Two single bonds",
+    "One single, one triple"
+   ],
+   "answer": 0,
+   "explain": "O=C=O. Carbon uses all four, and each oxygen uses its two.",
+   "feedback": [
+    null,
+    "Then carbon would have two gaps left, and each oxygen one.",
+    "Then one oxygen would have too many and the other too few."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "nf",
+   "type": "input",
+   "prompt": "Fluorine has **1** gap and nitrogen has **3**. How many fluorines go on one nitrogen?",
+   "answer": 3,
+   "unit": "fluorines",
+   "explain": "NF₃. Same logic as ammonia.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "argon",
+   "type": "choice",
+   "prompt": "Why do you never see a molecule of argon and hydrogen in a bottle?",
+   "options": [
+    "Argon has no gaps",
+    "Argon is too heavy",
+    "Hydrogen is too rare"
+   ],
+   "answer": 0,
+   "explain": "A full shell has nothing to share.",
+   "feedback": [
+    null,
+    "Much heavier atoms make molecules all the time.",
+    "It's the most common element in the universe."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "h2s",
+   "type": "choice",
+   "prompt": "Sulfur is right below oxygen in the table. What does it make with hydrogen?",
+   "options": [
+    "H₂S",
+    "HS₂",
+    "H₄S"
+   ],
+   "answer": 0,
+   "explain": "Same column, same two gaps. H₂S is the smell of rotten eggs.",
+   "feedback": [
+    null,
+    "That's one hydrogen and two sulfurs. Sulfur has the two gaps.",
+    "Four gaps would be carbon."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "same",
+   "type": "truefalse",
+   "prompt": "A water molecule from a glacier and one from your kettle have different shapes and sizes.",
+   "answer": false,
+   "explain": "Every H₂O molecule is built the same way. They are interchangeable.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,573 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dive",
+   "type": "scene",
+   "title": "Why can't a diver just swim to the surface?",
+   "alt": "A diver deep under water with a line up to a boat.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 60H339Q340 60 340 61V259Q340 260 339 260H1Q0 260 0 259V61Q0 60 1 60Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 60H220L206 40H134Z",
+     "color": "white"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 60V210",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 196,
+     "y": 196,
+     "r": 10,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M213 188H251Q260 188 260 197V197Q260 206 251 206H213Q204 206 204 197V197Q204 188 213 188Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 290,
+     "y": 240,
+     "text": "100 feet",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 0,
+     "max": 10,
+     "box": [
+      180,
+      90,
+      40,
+      90
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "md": "After an hour at 100 feet, a diver must come up slowly and stop on the way, sometimes for a long time."
+    },
+    {
+     "md": "Rush it and you may end up in agony or paralyzed. It's called **the bends**. The clue is in a bottle of soda.",
+     "set": {
+      "b": {
+       "n": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bottle",
+   "type": "scene",
+   "title": "Pressure pushes gas into liquid",
+   "alt": "A sealed soda bottle with gas on top and gas dissolved in the liquid. Opening it lets bubbles out.",
+   "items": [
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 90Q128 70 150 62V28H190V62Q212 70 212 90V220Q212 232 200 232H140Q128 232 128 220Z",
+     "color": "leaf",
+     "o": 0.5
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 148,
+     "y": 30,
+     "bw": 44,
+     "bh": 60,
+     "n": 14,
+     "max": 14,
+     "color": "white",
+     "v": 0.8,
+     "r": 4
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 26,
+     "max": 30,
+     "box": [
+      136,
+      100,
+      68,
+      124
+     ]
+    },
+    {
+     "id": "cap",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 16H190Q194 16 194 20V26Q194 30 190 30H150Q146 30 146 26V20Q146 16 150 16Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 268,
+     "y": 130,
+     "text": "High pressure",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 268,
+     "y": 152,
+     "text": "Much gas dissolved",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "A soda bottle is sealed under pressure. Gas molecules hit the surface so often that a lot of them stay **dissolved**."
+    },
+    {
+     "md": "Open the cap. The pressure drops, few hit the surface, and the dissolved gas comes out as **bubbles**.",
+     "ask": "The rule",
+     "more": "Double the pressure of a gas and twice as much dissolves. That's **Henry's law**.",
+     "set": {
+      "cap": {
+       "y": -30,
+       "x": 46,
+       "rot": 20
+      },
+      "g": {
+       "n": 3
+      },
+      "d": {
+       "n": 10,
+       "r": 7
+      },
+      "l": {
+       "text": "Low pressure"
+      },
+      "l2": {
+       "text": "Gas comes out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "type": "choice",
+   "prompt": "Why does soda fizz only once you open it?",
+   "options": [
+    "The pressure drops, so gas comes out",
+    "Air rushes in and makes the bubbles",
+    "Light from outside starts a reaction"
+   ],
+   "answer": 0,
+   "explain": "The gas was there all along, held in by the pressure.",
+   "feedback": [
+    null,
+    "Gas leaves the bottle. You hear it hiss **out**.",
+    "It fizzes in the dark, too."
+   ],
+   "pic": {
+    "scene": "bottle",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "cap": {
+     "y": -30,
+     "x": 46,
+     "rot": 20
+    },
+    "g": {
+     "n": 3
+    },
+    "d": {
+     "n": 10,
+     "r": 7
+    },
+    "l": {
+     "text": "Low pressure"
+    },
+    "l2": {
+     "text": "Gas comes out"
+    }
+   }
+  },
+  {
+   "id": "nitrogen",
+   "type": "scene",
+   "title": "The diver is the bottle",
+   "alt": "A blood vessel. At depth it holds many dissolved nitrogen dots. Rising fast turns them into bubbles.",
+   "items": [
+    {
+     "id": "v",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 80H290Q320 80 320 110V150Q320 180 290 180H50Q20 180 20 150V110Q20 80 50 80Z",
+     "color": "coral",
+     "o": 0.7
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "color": "sky",
+     "r": 4,
+     "n": 6,
+     "max": 34,
+     "box": [
+      40,
+      92,
+      260,
+      76
+     ]
+    },
+    {
+     "id": "bub",
+     "shape": "dots",
+     "color": "white",
+     "r": 13,
+     "n": 0,
+     "max": 7,
+     "box": [
+      50,
+      98,
+      240,
+      64
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "At the surface",
+     "size": 18
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "A little nitrogen dissolved",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Air is mostly nitrogen. Your body doesn't use it, but some always dissolves in your blood."
+    },
+    {
+     "md": "At 100 feet the pressure is 4 times higher, so in time 4 times as much dissolves. You don't feel a thing.",
+     "set": {
+      "n": {
+       "n": 24
+      },
+      "l": {
+       "text": "100 feet down"
+      },
+      "m": {
+       "text": "4 times as much"
+      }
+     }
+    },
+    {
+     "md": "Shoot up, and it comes out all at once, as **bubbles** in your blood and joints. Rise slowly, and your lungs breathe it out in time.",
+     "set": {
+      "n": {
+       "n": 6
+      },
+      "bub": {
+       "n": 7
+      },
+      "l": {
+       "text": "Up too fast"
+      },
+      "m": {
+       "text": "Bubbles block the blood"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "input",
+   "prompt": "At the surface the pressure is 1 and a certain amount of N₂ is dissolved. At **66 feet** the pressure is **3**. After a long time there, how many times as much N₂ is dissolved?",
+   "answer": 3,
+   "unit": "times",
+   "explain": "Dissolved gas follows the pressure, step for step."
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "Why does coming up slowly help?",
+   "options": [
+    "The extra nitrogen leaves through the lungs",
+    "The nitrogen gets used up as body fuel",
+    "The nitrogen turns into harmless oxygen"
+   ],
+   "answer": 0,
+   "explain": "A little at a time comes out in the lungs, and you breathe it away with no bubbles.",
+   "feedback": [
+    null,
+    "The body can't use N₂.",
+    "One element never turns into another in the body."
+   ]
+  },
+  {
+   "id": "temp",
+   "type": "scene",
+   "title": "Warm liquid holds less gas",
+   "alt": "A cold glass with much dissolved gas and a warm glass where it leaves.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 60H140Q150 60 150 70V190Q150 200 140 200H60Q50 200 50 190V70Q50 60 60 60Z",
+     "color": "deep"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 60H280Q290 60 290 70V190Q290 200 280 200H200Q190 200 190 190V70Q190 60 200 60Z",
+     "color": "coral",
+     "o": 0.5
+    },
+    {
+     "id": "da",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 22,
+     "max": 22,
+     "box": [
+      60,
+      72,
+      80,
+      118
+     ]
+    },
+    {
+     "id": "db",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 7,
+     "max": 8,
+     "box": [
+      200,
+      72,
+      80,
+      118
+     ]
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "Cold",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 226,
+     "text": "Warm",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Temperature matters as well. Warm molecules move fast and escape, so **warm** liquid holds **less** gas."
+    },
+    {
+     "md": "That's why warm soda goes flat, and why fish can suffocate in a pond during a heat wave: the oxygen has left the water."
+    }
+   ]
+  },
+  {
+   "id": "trout",
+   "type": "choice",
+   "prompt": "Trout need a lot of oxygen. Which water suits them?",
+   "options": [
+    "Cold, fast streams",
+    "Warm, still ponds",
+    "Warm, deep lakes"
+   ],
+   "answer": 0,
+   "explain": "Cold water holds more oxygen, and splashing brings more in.",
+   "feedback": [
+    null,
+    "Warm water holds the least.",
+    "Still too warm to hold much."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "More gas dissolves at {{high}} pressure and in {{cold}} liquid. Drop the pressure and it comes out as {{bubbles}}.",
+   "distractors": [
+    "low",
+    "warm"
+   ],
+   "explain": "Soda, divers and fish ponds all follow it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what happens to a diver who shoots up?",
+   "options": [
+    "Nitrogen bubbles form in the body",
+    "The lungs fill up with sea water",
+    "The blood runs out of oxygen"
+   ],
+   "answer": 0,
+   "explain": "The diver has become an opened soda bottle. Treatment is a pressure chamber: dissolve it again, then let it out slowly.",
+   "feedback": [
+    null,
+    "That's drowning, a different danger.",
+    "Oxygen isn't the trouble. The nitrogen is."
+   ],
+   "label": "Back to the boat"
+  },
+  {
+   "id": "chamber",
+   "type": "choice",
+   "prompt": "In a pressure chamber a patient breathes pure oxygen at 2 to 3 times normal pressure. What does that do?",
+   "options": [
+    "Dissolves extra oxygen right in the blood",
+    "Squeezes the red blood cells flat",
+    "Makes the body need less oxygen"
+   ],
+   "answer": 0,
+   "explain": "It dissolves in the plasma itself, so tissue gets oxygen even if the red cells can't carry it.",
+   "feedback": [
+    null,
+    "Pressure from all sides doesn't harm them.",
+    "The need is the same."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "How do you keep an open bottle of soda fizzy the longest?",
+   "options": [
+    "Cap it tight and keep it cold",
+    "Shake it and leave it open",
+    "Warm it up and then cap it"
+   ],
+   "answer": 0,
+   "explain": "Pressure and cold both hold gas in.",
+   "feedback": [
+    null,
+    "Shaking makes bubbles start everywhere.",
+    "Warm liquid lets go of its gas."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fly",
+   "type": "choice",
+   "prompt": "Why shouldn't you fly the day after deep diving?",
+   "options": [
+    "Cabin pressure is lower than at sea level",
+    "Planes have too much oxygen on board",
+    "The cold up there thickens your blood"
+   ],
+   "answer": 0,
+   "explain": "The leftover nitrogen can bubble out up there. Divers wait about 18 to 24 hours.",
+   "feedback": [
+    null,
+    "The air on board has the same share of oxygen.",
+    "The cabin is warm."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tap",
+   "type": "choice",
+   "prompt": "A glass of cold tap water left on the counter grows tiny bubbles on its walls. What are they?",
+   "options": [
+    "Air leaving as the water warms",
+    "Water that has begun to boil",
+    "Chlorine being made in the glass"
+   ],
+   "answer": 0,
+   "explain": "Cold water held more air than warm water can.",
+   "feedback": [
+    null,
+    "It's nowhere near boiling.",
+    "Nothing new forms."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "co2-soda",
+   "type": "input",
+   "prompt": "A soda is sealed with CO₂ at **4** times normal pressure. How many times as much CO₂ dissolves compared to 1?",
+   "answer": 4,
+   "unit": "times",
+   "explain": "It goes step for step with the pressure.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sugar",
+   "type": "truefalse",
+   "prompt": "Like gases, sugar dissolves better in cold water.",
+   "answer": false,
+   "explain": "Most solids do the opposite: hot tea takes far more sugar than iced tea.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

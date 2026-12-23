@@ -1,0 +1,285 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "mystery",
+   "type": "scene",
+   "title": "A lab gets an unknown metal",
+   "alt": "A gray lump on a dish with four clue cards.",
+   "items": [
+    {
+     "id": "dish",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 170H280Q270 204 240 204H100Q70 204 60 170Z",
+     "color": "slate"
+    },
+    {
+     "id": "lump",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 170C120 130 150 112 176 118C210 112 228 140 216 170Z",
+     "color": "white"
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 70,
+     "y": 50,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 250,
+     "y": 50,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "c3",
+     "shape": "text",
+     "x": 170,
+     "y": 90,
+     "text": "",
+     "size": 15,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A lab is sent a soft gray lump with no label. Use what you know to work out what it is."
+    },
+    {
+     "md": "**Clue 1:** each atom has **19 protons**. **Clue 2:** it gives a **violet** flame. **Clue 3:** it fizzes and catches fire in water.",
+     "set": {
+      "c1": {
+       "text": "19 protons"
+      },
+      "c2": {
+       "text": "Violet flame"
+      },
+      "c3": {
+       "text": "Flames in water"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "element",
+   "prompt": "19 protons. Tap the element.",
+   "answer": "K",
+   "explain": "Potassium, symbol K. That one clue is enough, because the proton number decides.",
+   "hideDetails": true,
+   "focus": "Ca",
+   "review": false
+  },
+  {
+   "id": "others",
+   "type": "choice",
+   "prompt": "If proton number settles it, what do the other two clues do?",
+   "options": [
+    "Double-check the answer",
+    "Nothing useful at all",
+    "Tell you how old it is"
+   ],
+   "answer": 0,
+   "explain": "A good lab never trusts one test. Potassium's flame is violet, and it does burst into flame in water.",
+   "feedback": [
+    null,
+    "They could catch a mistake in the first test.",
+    "Age needs a radioactive isotope and its half-life."
+   ],
+   "review": false
+  },
+  {
+   "id": "shells",
+   "type": "input",
+   "prompt": "Potassium has 19 electrons. The first three shells hold 2, 8 and 8. How many are left on the outside?",
+   "answer": 1,
+   "unit": "electron",
+   "explain": "2 + 8 + 8 = 18, and 19 − 18 = 1. That loose electron explains the fire in water.",
+   "review": false
+  },
+  {
+   "id": "flame",
+   "type": "choice",
+   "prompt": "What does the violet flame tell you about its electrons?",
+   "options": [
+    "They fall a long way and give high-energy light",
+    "They fall a short way and give low-energy light",
+    "They leave the atom for good"
+   ],
+   "answer": 0,
+   "explain": "Violet is at the high-energy end of the colors we can see.",
+   "feedback": [
+    null,
+    "That would look red.",
+    "Then they couldn't fall back and make light."
+   ],
+   "review": false
+  },
+  {
+   "id": "isotope",
+   "type": "input",
+   "prompt": "The lump has some potassium-**40**. With 19 protons, how many neutrons is that?",
+   "answer": 21,
+   "unit": "neutrons",
+   "explain": "40 − 19 = 21.",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "40 counts protons and neutrons together."
+    },
+    {
+     "answer": 59,
+     "feedback": "Subtract the protons, don't add them."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "words",
+   "type": "match",
+   "prompt": "Match the word to its meaning.",
+   "pairs": [
+    [
+     "Element",
+     "Atoms with one proton number"
+    ],
+    [
+     "Isotope",
+     "Same protons, other neutrons"
+    ],
+    [
+     "Half-life",
+     "Time for half to change"
+    ],
+    [
+     "Shell",
+     "A level where electrons sit"
+    ]
+   ],
+   "explain": "Four words that carry the whole unit.",
+   "review": false
+  },
+  {
+   "id": "banana",
+   "type": "choice",
+   "prompt": "Bananas contain a tiny bit of radioactive potassium-40. Its half-life is over a billion years. Does eating it turn you into anything else?",
+   "options": [
+    "No, hardly any of it changes in a lifetime",
+    "Yes, you slowly turn into calcium",
+    "Yes, but only if you eat bananas daily"
+   ],
+   "answer": 0,
+   "explain": "With such a long half-life, hardly any change each second, and your body keeps its potassium level steady.",
+   "feedback": [
+    null,
+    "A few atoms do become calcium, but far too few to matter.",
+    "Your body gets rid of the extra."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "store",
+   "type": "choice",
+   "prompt": "Potassium metal is stored under oil. What is the oil keeping out?",
+   "options": [
+    "Water and oxygen",
+    "Light",
+    "Electrons"
+   ],
+   "answer": 0,
+   "explain": "Its one outer electron is looking for a taker, and both water and oxygen take it.",
+   "feedback": [
+    null,
+    "Light isn't the danger. Think of what it reacts with.",
+    "Electrons are inside the metal already."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "neighbor",
+   "type": "choice",
+   "prompt": "Which would act most like potassium?",
+   "options": [
+    "Rubidium, below it",
+    "Calcium, beside it",
+    "Argon, just before it"
+   ],
+   "answer": 0,
+   "explain": "Same column, same single outer electron.",
+   "feedback": [
+    null,
+    "One column over: 2 outer electrons, and calmer.",
+    "Argon's shell is full. It hardly reacts."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "halflife",
+   "type": "input",
+   "prompt": "A tracer's half-life is 3 days. You start with **{=8*n}** units. How many are left after **9 days**?",
+   "answer": "=n",
+   "unit": "units",
+   "explain": "Three half-lives: {=8*n} → {=4*n} → {=2*n} → {=n}.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "That's after 6 days. Halve once more."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bone-salt",
+   "type": "choice",
+   "prompt": "A salt substitute is sprinkled in a flame and the flame turns violet. What does the packet contain?",
+   "options": [
+    "Potassium",
+    "Sodium",
+    "Strontium"
+   ],
+   "answer": 0,
+   "explain": "Salt substitute is potassium chloride. Ordinary salt would burn yellow.",
+   "feedback": [
+    null,
+    "Sodium gives yellow.",
+    "Strontium gives red."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chem",
+   "type": "truefalse",
+   "prompt": "If you burned the lump completely, its potassium atoms would be gone.",
+   "answer": false,
+   "explain": "They'd be joined to oxygen, still with 19 protons each.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

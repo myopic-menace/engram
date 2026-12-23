@@ -1,0 +1,922 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "spoon",
+   "type": "scene",
+   "title": "Why does metal bend when salt shatters?",
+   "alt": "A hammer over a spoon and a salt crystal.",
+   "items": [
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 108C54 92 96 92 96 108C96 122 88 124 84 124L150 134V142L82 130C64 128 54 122 54 108Z",
+     "color": "white"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M224 100H272Q276 100 276 104V144Q276 148 272 148H224Q220 148 220 144V104Q220 100 224 100Z",
+     "color": "lav"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 100,
+     "y": 188,
+     "text": "Metal bends",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 248,
+     "y": 188,
+     "text": "Salt shatters",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 214,
+     "y": 148,
+     "d": "M0 0L24 -8L20 18Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 262,
+     "y": 140,
+     "d": "M0 0L26 6L10 24Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 238,
+     "y": 116,
+     "d": "M0 0L18 -16L28 6Z",
+     "color": "lav",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a hammer to a spoon and to a salt crystal. The spoon bends."
+    },
+    {
+     "md": "The crystal breaks into bits. Metal also carries electricity and feels cold. One idea explains all of it.",
+     "set": {
+      "cr": {
+       "o": 0
+      },
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "type": "scene",
+   "title": "A sea of electrons",
+   "alt": "A grid of plus-charged metal atoms with electrons moving freely between them.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "slate",
+     "r": 15,
+     "n": 24,
+     "max": 24,
+     "at": [
+      [
+       58,
+       72
+      ],
+      [
+       103,
+       72
+      ],
+      [
+       148,
+       72
+      ],
+      [
+       193,
+       72
+      ],
+      [
+       238,
+       72
+      ],
+      [
+       283,
+       72
+      ],
+      [
+       58,
+       114
+      ],
+      [
+       103,
+       114
+      ],
+      [
+       148,
+       114
+      ],
+      [
+       193,
+       114
+      ],
+      [
+       238,
+       114
+      ],
+      [
+       283,
+       114
+      ],
+      [
+       58,
+       156
+      ],
+      [
+       103,
+       156
+      ],
+      [
+       148,
+       156
+      ],
+      [
+       193,
+       156
+      ],
+      [
+       238,
+       156
+      ],
+      [
+       283,
+       156
+      ],
+      [
+       58,
+       198
+      ],
+      [
+       103,
+       198
+      ],
+      [
+       148,
+       198
+      ],
+      [
+       193,
+       198
+      ],
+      [
+       238,
+       198
+      ],
+      [
+       283,
+       198
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "e",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 0,
+     "max": 18,
+     "at": [
+      [
+       80,
+       92
+      ],
+      [
+       126,
+       60
+      ],
+      [
+       104,
+       136
+      ],
+      [
+       150,
+       112
+      ],
+      [
+       196,
+       90
+      ],
+      [
+       172,
+       158
+      ],
+      [
+       238,
+       132
+      ],
+      [
+       216,
+       176
+      ],
+      [
+       262,
+       76
+      ],
+      [
+       284,
+       152
+      ],
+      [
+       60,
+       176
+      ],
+      [
+       128,
+       186
+      ],
+      [
+       240,
+       48
+      ],
+      [
+       304,
+       108
+      ],
+      [
+       36,
+       120
+      ],
+      [
+       184,
+       40
+      ],
+      [
+       92,
+       36
+      ],
+      [
+       280,
+       196
+      ]
+     ]
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 20,
+     "y": 93,
+     "to": [
+      300,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "count": 6,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 20,
+     "y": 135,
+     "to": [
+      300,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "count": 6,
+     "o": 0
+    },
+    {
+     "id": "f3",
+     "shape": "flow",
+     "x": 20,
+     "y": 177,
+     "to": [
+      300,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "count": 6,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "Metal atoms",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Metals hold their outer electrons loosely. Pack many metal atoms together and those electrons stop belonging to anyone."
+    },
+    {
+     "md": "They wander through the whole piece, a **sea** of electrons. The sea's minus charge holds all the plus atoms together.",
+     "set": {
+      "e": {
+       "n": 18
+      },
+      "l": {
+       "text": "A shared sea of electrons"
+      }
+     }
+    },
+    {
+     "md": "Push from one side with a battery and the sea flows. That flow is **electric current**.",
+     "set": {
+      "e": {
+       "n": 0
+      },
+      "l": {
+       "text": "Current"
+      },
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "f3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "type": "choice",
+   "prompt": "Copper wire carries current. What actually moves along the wire?",
+   "options": [
+    "Loose electrons",
+    "Copper atoms",
+    "Protons"
+   ],
+   "answer": 0,
+   "explain": "The atoms stay put. The sea of electrons drifts between them.",
+   "feedback": [
+    null,
+    "Then your wires would wear away at one end.",
+    "They're locked in the nuclei."
+   ]
+  },
+  {
+   "id": "slide",
+   "type": "scene",
+   "title": "Slide a layer: metal",
+   "alt": "A metal grid. The top layer slides over and still sticks.",
+   "items": [
+    {
+     "id": "r1",
+     "shape": "dots",
+     "color": "slate",
+     "r": 16,
+     "n": 5,
+     "max": 5,
+     "at": [
+      [
+       76,
+       80
+      ],
+      [
+       114,
+       80
+      ],
+      [
+       152,
+       80
+      ],
+      [
+       190,
+       80
+      ],
+      [
+       228,
+       80
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "r2",
+     "shape": "dots",
+     "color": "slate",
+     "r": 16,
+     "n": 5,
+     "max": 5,
+     "at": [
+      [
+       76,
+       118
+      ],
+      [
+       114,
+       118
+      ],
+      [
+       152,
+       118
+      ],
+      [
+       190,
+       118
+      ],
+      [
+       228,
+       118
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "r3",
+     "shape": "dots",
+     "color": "slate",
+     "r": 16,
+     "n": 5,
+     "max": 5,
+     "at": [
+      [
+       76,
+       156
+      ],
+      [
+       114,
+       156
+      ],
+      [
+       152,
+       156
+      ],
+      [
+       190,
+       156
+      ],
+      [
+       228,
+       156
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "h",
+     "shape": "arrow",
+     "x": 16,
+     "y": 80,
+     "to": [
+      34,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "Metal",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hit a metal and a layer of atoms slides over."
+    },
+    {
+     "md": "The sea of electrons is still there on every side, so the layer holds in its new spot. The metal **bends**.",
+     "set": {
+      "r1": {
+       "x": 38
+      },
+      "h": {
+       "o": 1
+      },
+      "l": {
+       "text": "Still held: it bends"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "slide-salt",
+   "type": "scene",
+   "title": "Slide a layer: salt",
+   "alt": "A salt grid. When the top layer slides, like charges line up and it splits off.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "dots",
+     "color": "lav",
+     "r": 14,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       76,
+       80
+      ],
+      [
+       152,
+       80
+      ],
+      [
+       228,
+       80
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "n0",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 16,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       114,
+       80
+      ],
+      [
+       190,
+       80
+      ]
+     ],
+     "text": "−"
+    },
+    {
+     "id": "p1",
+     "shape": "dots",
+     "color": "lav",
+     "r": 14,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       114,
+       118
+      ],
+      [
+       190,
+       118
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "n1",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 16,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       76,
+       118
+      ],
+      [
+       152,
+       118
+      ],
+      [
+       228,
+       118
+      ]
+     ],
+     "text": "−"
+    },
+    {
+     "id": "p2",
+     "shape": "dots",
+     "color": "lav",
+     "r": 14,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       76,
+       156
+      ],
+      [
+       152,
+       156
+      ],
+      [
+       228,
+       156
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "n2",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 16,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       114,
+       156
+      ],
+      [
+       190,
+       156
+      ]
+     ],
+     "text": "−"
+    },
+    {
+     "id": "h",
+     "shape": "arrow",
+     "x": 16,
+     "y": 80,
+     "to": [
+      34,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "Salt",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now hit salt. Its grid goes plus, minus, plus, minus."
+    },
+    {
+     "md": "One step over, and plus sits on plus.",
+     "set": {
+      "p0": {
+       "x": 38
+      },
+      "n0": {
+       "x": 38
+      },
+      "h": {
+       "o": 1
+      },
+      "l": {
+       "text": "Plus on plus"
+      }
+     }
+    },
+    {
+     "md": "They shove each other away, and the crystal **splits**.",
+     "set": {
+      "p0": {
+       "x": 50,
+       "y": -34
+      },
+      "n0": {
+       "x": 50,
+       "y": -34
+      },
+      "l": {
+       "text": "It shatters"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-split",
+   "type": "choice",
+   "prompt": "Why doesn't a metal split the way salt does?",
+   "options": [
+    "Its electrons can go anywhere",
+    "Its atoms carry no charge at all",
+    "It's softer all the way through"
+   ],
+   "answer": 0,
+   "explain": "In salt the charges have fixed places. In metal the minus part is a sea that fills in around any new arrangement.",
+   "feedback": [
+    null,
+    "They are plus, with a sea of minus around them.",
+    "Steel is harder than salt, and it still bends."
+   ],
+   "pic": {
+    "scene": "slide",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "r1": {
+     "x": 38
+    },
+    "h": {
+     "o": 1
+    },
+    "l": {
+     "text": "Still held: it bends"
+    }
+   }
+  },
+  {
+   "id": "types",
+   "type": "match",
+   "prompt": "Match each solid to what holds it together.",
+   "pairs": [
+    [
+     "Copper",
+     "A sea of shared electrons"
+    ],
+    [
+     "Table salt",
+     "Opposite charges in a grid"
+    ],
+    [
+     "Ice",
+     "Hydrogen bonds between molecules"
+    ]
+   ],
+   "explain": "Three kinds of glue, three kinds of behavior."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a metal, the {{outer}} electrons roam freely. That lets it carry {{electricity}} and {{bend}} without breaking.",
+   "distractors": [
+    "shatter",
+    "inner"
+   ],
+   "explain": "The same loose electrons also carry heat quickly."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does a spoon bend when salt shatters?",
+   "options": [
+    "Its layers slide and still hold",
+    "Its atoms are rubbery inside",
+    "It's thinner than a crystal"
+   ],
+   "answer": 0,
+   "explain": "Slide a metal layer and the electron sea still holds it. Slide a salt layer and plus meets plus.",
+   "feedback": [
+    null,
+    "Atoms aren't stretchy. It's the arrangement that gives.",
+    "A thin sheet of salt would still crack."
+   ],
+   "label": "Back to the hammer"
+  },
+  {
+   "id": "cold",
+   "type": "choice",
+   "prompt": "A metal railing feels colder than a wooden one at the same temperature. Why?",
+   "options": [
+    "It carries your heat away faster",
+    "It's always colder than the air",
+    "The wood is making its own heat"
+   ],
+   "answer": 0,
+   "explain": "The loose electrons carry heat as well as current. Your hand feels how fast it's losing heat.",
+   "feedback": [
+    null,
+    "Both are at the same temperature as the air around them.",
+    "Dead wood makes no heat."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "steel",
+   "type": "choice",
+   "prompt": "Pure iron is fairly soft. Add a little carbon and you get hard steel. What do the small carbon atoms do?",
+   "options": [
+    "Get in the way of layers sliding",
+    "Add more electrons to the sea",
+    "Make it lighter"
+   ],
+   "answer": 0,
+   "explain": "A mixture of metals or metal and carbon is an **alloy**. The odd-sized atoms jam the layers.",
+   "feedback": [
+    null,
+    "That wouldn't stop the layers. Think about what bending is.",
+    "Hardly, and weight isn't hardness."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "salt-water",
+   "type": "choice",
+   "prompt": "Dry salt doesn't carry current. Salty water does. What changed?",
+   "options": [
+    "The ions are free to move",
+    "The salt became a metal",
+    "Water made new electrons"
+   ],
+   "answer": 0,
+   "explain": "Current needs charges that can move. Dissolving sets the ions free.",
+   "feedback": [
+    null,
+    "It's still Na⁺ and Cl⁻.",
+    "No electrons are made. The ions carry the charge."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "foil",
+   "type": "choice",
+   "prompt": "Gold can be hammered so thin that light shines through it. Which property is that?",
+   "options": [
+    "Its layers slide easily",
+    "It melts at low heat",
+    "It's a very light metal"
+   ],
+   "answer": 0,
+   "explain": "One ounce can cover about 100 square feet.",
+   "feedback": [
+    null,
+    "It melts at almost 2,000 °F.",
+    "It's one of the heaviest metals."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "handle",
+   "type": "choice",
+   "prompt": "Why do pans have metal bottoms and plastic or wooden handles?",
+   "options": [
+    "Metal spreads heat, the handle doesn't",
+    "Metal is cheaper to make than plastic",
+    "Plastic looks better on a stove"
+   ],
+   "answer": 0,
+   "explain": "Use the electron sea where you want heat to move, and avoid it where you don't.",
+   "feedback": [
+    null,
+    "Price isn't why your hand stays safe.",
+    "Looks don't protect your fingers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shine",
+   "type": "truefalse",
+   "prompt": "Metal shines because its loose electrons bounce light straight back.",
+   "answer": true,
+   "explain": "The sea at the surface answers to almost any color of light and sends it back. Rust and tarnish have no sea, so they're dull.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

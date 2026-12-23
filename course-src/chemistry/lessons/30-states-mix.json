@@ -1,0 +1,250 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "camp",
+   "type": "scene",
+   "title": "A night at 10,000 feet",
+   "alt": "A tent on a mountain with a small stove.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 260L120 90L190 170L240 110L350 260Z",
+     "color": "slate"
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 226L200 156L250 226Z",
+     "color": "coral"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 110,
+     "y": 226,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber",
+     "s": 0.6
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 280,
+     "y": 50,
+     "text": "10,000 ft",
+     "size": 18
+    },
+    {
+     "id": "mo",
+     "shape": "ball",
+     "x": 60,
+     "y": 50,
+     "r": 16,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You camp at 10,000 feet. The air pressure there is about 70% of what it is at the beach."
+    },
+    {
+     "md": "All night odd things happen: the pillow puffs up, the coffee is weak, the ears pop. One idea at a time explains them all."
+    }
+   ]
+  },
+  {
+   "id": "mattress",
+   "type": "choice",
+   "prompt": "The air mattress you filled at home got tighter on the drive up. Why?",
+   "options": [
+    "The air outside pushes less",
+    "More air leaked into it",
+    "The air inside got heavier"
+   ],
+   "answer": 0,
+   "explain": "Less push from outside, so the gas inside spreads out.",
+   "feedback": [
+    null,
+    "Air leaks out, not in.",
+    "Same air, same weight."
+   ],
+   "review": false
+  },
+  {
+   "id": "coffee",
+   "type": "choice",
+   "prompt": "Your coffee turns out weak, though the water boiled hard. Why?",
+   "options": [
+    "It boiled at only about 194 °F",
+    "The water had no air in it",
+    "The beans froze on the way"
+   ],
+   "answer": 0,
+   "explain": "Less pressure on top, so it boils cooler and pulls less out of the coffee.",
+   "feedback": [
+    null,
+    "That hardly matters for taste.",
+    "Beans don't care."
+   ],
+   "review": false
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "By morning the mattress is soft, with no leak. What happened?",
+   "options": [
+    "The cold slowed the air molecules",
+    "The air turned to liquid in the cold",
+    "The air soaked into the ground"
+   ],
+   "answer": 0,
+   "explain": "Slower molecules, softer hits, less pressure.",
+   "feedback": [
+    null,
+    "Air needs about −300 °F for that.",
+    "It's sealed in."
+   ],
+   "review": false
+  },
+  {
+   "id": "temp",
+   "type": "input",
+   "prompt": "The mattress air was at **300 K**. At night it fell to **270 K**. What percent of its pressure is left, if the size stays the same?",
+   "answer": 90,
+   "unit": "%",
+   "explain": "270 is 90% of 300.",
+   "review": false
+  },
+  {
+   "id": "bottle",
+   "type": "choice",
+   "prompt": "Your water bottle has a slushy layer of ice, but the sports drink beside it is still liquid. Why?",
+   "options": [
+    "Dissolved sugar and salt lower its freezing point",
+    "The sports drink bottle is made of warmer plastic",
+    "The color keeps the sports drink from freezing"
+   ],
+   "answer": 0,
+   "explain": "More particles in the way, so it needs to be colder.",
+   "feedback": [
+    null,
+    "Both bottles are as cold as the night.",
+    "The dye is far too little to matter."
+   ],
+   "review": false
+  },
+  {
+   "id": "wet",
+   "type": "choice",
+   "prompt": "Your wet socks by the tent feel far colder than your dry ones. Why?",
+   "options": [
+    "Evaporating water takes their heat",
+    "Water is always colder than air",
+    "Dry socks make their own heat"
+   ],
+   "answer": 0,
+   "explain": "The fastest molecules leave and take heat with them.",
+   "feedback": [
+    null,
+    "Both started the night at the same temperature.",
+    "They only keep yours in."
+   ],
+   "review": false
+  },
+  {
+   "id": "soda-high",
+   "type": "choice",
+   "prompt": "You open a soda at the summit and it sprays far more than at home. Why?",
+   "options": [
+    "The air presses less on it",
+    "The can was made too full",
+    "The gas froze and melted"
+   ],
+   "answer": 0,
+   "explain": "A bigger drop in pressure lets more gas out at once.",
+   "feedback": [
+    null,
+    "Same can as at home.",
+    "CO₂ freezes at −109 °F."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vol",
+   "type": "input",
+   "prompt": "A bag holds **7 liters** of air at the summit, where the pressure is 70% (0.7). What volume does it have at the beach, where it's 1?",
+   "answer": 4.9,
+   "unit": "liters",
+   "explain": "7 × 0.7 = 4.9 × 1. Volume × pressure stays the same.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gas-l",
+   "type": "input",
+   "prompt": "A small can of fuel makes **3 moles** of CO₂. How many liters is that at 24 liters per mole?",
+   "answer": 72,
+   "unit": "liters",
+   "explain": "3 × 24 = 72.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ears",
+   "type": "choice",
+   "prompt": "Why do your ears pop on the way up?",
+   "options": [
+    "Trapped air behind the eardrum pushes out",
+    "Your eardrum shrinks in the thin air",
+    "Cold air blows in through your ears"
+   ],
+   "answer": 0,
+   "explain": "The pop is that air escaping into your throat, so both sides match again.",
+   "feedback": [
+    null,
+    "It's stretched by a pressure difference, not shrunk.",
+    "It happens with your ears covered, too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cook",
+   "type": "choice",
+   "prompt": "What would cook your beans faster up there?",
+   "options": [
+    "A pressure cooker",
+    "A bigger flame",
+    "A wider pot"
+   ],
+   "answer": 0,
+   "explain": "It brings the pressure back up, so the water gets hotter.",
+   "feedback": [
+    null,
+    "The water stays at its boiling point.",
+    "More steam, same temperature."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "frost",
+   "type": "truefalse",
+   "prompt": "Snow can disappear on a freezing, sunny day without ever melting.",
+   "answer": true,
+   "explain": "Molecules leave the ice straight into the air. It's called sublimation, and it's how dry ice vanishes.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
