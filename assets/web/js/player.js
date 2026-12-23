@@ -31,8 +31,9 @@
     var note = ed.note ? '\n\n> [!note] Your note\n> ' + String(ed.note).replace(/\n/g, '\n> ') : '';
     if (e.step) {
       var v = (ed.byVi || {})[e.step._vi || 0] || {}, st2 = Object.assign({}, e.step);
-      if (v.prompt != null) { if (st2.type === 'cloze') st2.text = v.prompt; else st2.prompt = v.prompt; }
-      if (v.explain != null) st2.explain = v.explain;
+      var put = function (t) { return e.step._vals ? L.fill(t, e.step._vals) : t; }; // a question with changing numbers is edited as written, {=a} and all
+      if (v.prompt != null) { if (st2.type === 'cloze') st2.text = put(v.prompt); else st2.prompt = put(v.prompt); }
+      if (v.explain != null) st2.explain = put(v.explain);
       if (note) st2.explain = (st2.explain || '') + note;
       e.step = st2;
     } else if (e.card) {
@@ -56,7 +57,9 @@
 
   /* ---------- Session plumbing ---------- */
   function open(session) {
-    cur = session;
+    if (cur && Date.now() - cur.openedAt < 1000) return; // a double tap on Start opens one session, not two
+    if (cur) leave();
+    cur = session; session.openedAt = Date.now();
     var el = $('#player');
     el.innerHTML = '<div class="ptop"><button class="iconbtn" data-x aria-label="Close">' + IC.close + '</button><button class="iconbtn" data-prev aria-label="Previous screen" style="visibility:hidden">' + IC.back + '</button><div class="bar"><i style="width:0"></i></div><div class="pcount muted small" style="width:44px;flex:none;text-align:right"></div><button class="iconbtn lookback" data-lb aria-label="Look back" style="visibility:hidden">' + IC.book + '</button><button class="iconbtn flagbtn" data-flag aria-label="Flag this question" style="visibility:hidden">' + IC.flag + '</button></div>' +
       '<div class="pbody"></div><div class="pfoot"><button class="btn primary" disabled>Check</button></div><div class="fb"></div>';
@@ -90,12 +93,16 @@
     if (cur.ms % 15000 === 0) { saveResume(); E.save(); }
   }
   var closeTimer = null;
-  function close() {
-    if (!cur) return;
+  function leave() {
     clearInterval(cur.timer);
     if (cur.ctl && cur.ctl.destroy) cur.ctl.destroy();
     window.removeEventListener('message', onPageMessage);
+    E.Audio.stop(); E.closeGloss();
     cur = null;
+  }
+  function close() {
+    if (!cur) return;
+    leave();
     var el = $('#player');
     $('#tabs').classList.remove('hide');
     E.save(); E.refresh();
@@ -132,7 +139,7 @@
     if (!canUndo()) return false;
     var u = cur.undo, S = E.state();
     E.Audio.stop(); E.closeGloss();
-    if (u.key) { if (u.item) S.srs[u.key] = u.item; else delete S.srs[u.key]; }
+    if (u.key) { if (u.item) S.srs[u.key] = keepOut(u.item, S.srs[u.key]); else delete S.srs[u.key]; }
     if (u.day) S.days[u.dayKey] = u.day; else delete S.days[u.dayKey];
     if (S.cstats && u.cid) { if (u.cs) S.cstats[u.cid] = u.cs; else delete S.cstats[u.cid]; }
     if (S.revlog) S.revlog.length = Math.min(S.revlog.length, u.revlen);
@@ -144,6 +151,23 @@
     return true;
   };
   P.canUndo = canUndo;
+  /* Held by a flag, or removed: that was decided after the answer, so changing or undoing the answer doesn't change it. */
+  function keepOut(it, now) {
+    if (now) ['suspended', 'flagHeld', 'removed'].forEach(function (f) { if (now[f]) it[f] = now[f]; else delete it[f]; });
+    return it;
+  }
+  /* A card that was skipped or removed comes back (Undo). Still on the next card: show it again at once. Further on: it comes after the one on screen. */
+  function bringBack(idx, en, later) {
+    en.gone = false;
+    if (cur.index === idx + 1 && !cur.checking) {
+      later.forEach(function (p) { cur.queue.splice(p[0], 0, p[1]); });
+      cur.index = idx; cur.snapNow = null; cur.goingBack = true; showNext(); return;
+    }
+    var back = [mkEntry(en.src, Object.assign({}, en, { vi: en.step ? en.step._vi || 0 : 0, card: en.cardSrc || en.card }))].concat(later.map(function (p) { return p[1]; }));
+    Array.prototype.splice.apply(cur.queue, [cur.index + 1, 0].concat(back));
+    [cur.undo, cur.snapNow].forEach(function (u) { if (u) u.qlen += back.length; });
+    setProgress();
+  }
   /* ---------- Remove the current card from reviews for good (restorable in Settings) ---------- */
   P.removeCurrent = function (flag) {
     if (!cur) return;
@@ -153,21 +177,20 @@
     for (var i = cur.queue.length - 1; i > idx; i--) if (cur.queue[i].srsKey === k) later.unshift([i, cur.queue.splice(i, 1)[0]]);
     var before = { suspended: it.suspended, removed: it.removed };
     it.suspended = true; it.removed = E.today();
-    if (shown && en._prev) { en._prev.suspended = true; en._prev.removed = it.removed; } // Unsure / Got it / Easy starts from this one
     if (E.Removed) E.Removed.add(en, k);
     if (flag && E.Flags && E.Flags.quick) E.Flags.quick(en, cur, 'unclear', 'Removed from reviews');
-    if (!shown) { cur.index++; cur.snapNow = null; }
+    if (!shown) { en.gone = true; cur.index++; cur.snapNow = null; }
     E.haptic('tick'); E.save(); if (!shown) showNext(); else setProgress();
     var session = cur;
     E.ui.actionToast(flag ? 'Removed and flagged' : 'Removed from reviews', 'Undo', function () {
-      [S.srs[k], en._prev].forEach(function (x) {
-        if (!x) return;
+      var x = S.srs[k];
+      if (x) {
         if (before.suspended) x.suspended = before.suspended; else delete x.suspended;
         if (before.removed) x.removed = before.removed; else delete x.removed;
-      });
+      }
       if (E.Removed) E.Removed.drop(k);
       if (flag && E.Flags && E.Flags.unquick) E.Flags.unquick(en);
-      if (cur === session && !cur.finished) { later.forEach(function (p) { cur.queue.splice(p[0], 0, p[1]); }); if (shown) setProgress(); else { cur.index = idx; cur.goingBack = true; showNext(); } }
+      if (cur === session && !cur.finished) { if (shown) { later.forEach(function (p) { cur.queue.splice(Math.max(p[0], cur.index + 1), 0, p[1]); }); setProgress(); } else bringBack(idx, en, later); }
       E.save(); E.refresh && E.refresh();
     });
   };
@@ -196,11 +219,11 @@
   P.editCurrent = function () {
     var en = cur && cur.queue[cur.index]; if (!en || !en.srsKey) return;
     var S = E.state(); S.edits = S.edits || {}; var ed = S.edits[en.srsKey] || {}, vi = en.step ? en.step._vi || 0 : 0, v = (ed.byVi || {})[vi] || {};
-    var src = en.src ? L.resolveStep(en.src, vi) : null, card = en.cardSrc || en.card;
+    var src = en.src ? L.resolveStep(en.src, vi, null, true) : null, vals = en.step && en.step._vals, card = en.cardSrc || en.card;
     function field(id, label, val, rows, hint) { return '<label class="edf"><span>' + label + '</span><textarea data-ed="' + id + '" rows="' + rows + '">' + MD.esc(val == null ? '' : val) + '</textarea>' + (/[$\\*_]/.test(val || '') || id === 'prompt' || id === 'front' ? '<div class="edprev md" data-pv="' + id + '"></div>' : '') + (hint ? '<small class="muted">' + hint + '</small>' : '') + '</label>'; }
     var html = '<h3>Edit card</h3><p class="muted small" style="margin:0 0 12px">Your changes only affect your copy. Answers stay as they are; flag the card if an answer is wrong.</p>';
     if (src) {
-      html += field('prompt', src.type === 'cloze' ? 'Sentence ({{blanks}} are the answers)' : 'Question', v.prompt != null ? v.prompt : (src.type === 'cloze' ? src.text : src.prompt), 3, L.variantCount(en.src) > 1 ? 'This card has several versions; this edits the one showing now.' : '');
+      html += field('prompt', src.type === 'cloze' ? 'Sentence ({{blanks}} are the answers)' : 'Question', v.prompt != null ? v.prompt : (src.type === 'cloze' ? src.text : src.prompt), 3, vals ? 'The numbers change every time. Keep the {=…} parts where a number belongs.' : L.variantCount(en.src) > 1 ? 'This card has several versions; this edits the one showing now.' : '');
       html += field('explain', 'Explanation after answering', v.explain != null ? v.explain : src.explain, 4);
     } else {
       html += field('front', 'Front', ed.front != null ? ed.front : card.front, 3);
@@ -209,7 +232,7 @@
     html += field('note', 'Your note', ed.note || '', 3, 'Shown after you answer, every time. A memory hook, a tip, anything.');
     html += '<div class="btnrow"><button class="btn" data-a="x">Cancel</button><button class="btn primary" data-a="save">Save</button></div>';
     E.ui.sheet(html, function (el) {
-      function pv(t) { var box = el.querySelector('[data-pv="' + t.dataset.ed + '"]'); if (!box) return; try { box.innerHTML = '<small>Preview</small>' + MD.render(t.value.replace(/\{\{([^}]+)\}\}/g, '==$1=='), en.base); } catch (e) { box.textContent = t.value; } }
+      function pv(t) { var box = el.querySelector('[data-pv="' + t.dataset.ed + '"]'); if (!box) return; try { box.innerHTML = '<small>Preview</small>' + MD.render((vals ? L.fill(t.value, vals) : t.value).replace(/\{\{([^}]+)\}\}/g, '==$1=='), en.base); } catch (e) { box.textContent = t.value; } }
       el.querySelectorAll('textarea[data-ed]').forEach(function (t) { pv(t); t.addEventListener('input', function () { pv(t); }); });
       el.addEventListener('click', function (e) {
         var b = e.target.closest('[data-a]'); if (!b) return;
@@ -246,12 +269,13 @@
     var S = E.state(), en = cur.queue[cur.index], k = en && en.srsKey, it = k && S.srs[k]; if (!it) return;
     var idx = cur.index, later = [], oldDue = it.due;
     for (var i = cur.queue.length - 1; i > idx; i--) if (cur.queue[i].srsKey === k) later.unshift([i, cur.queue.splice(i, 1)[0]]);
-    it.due = L.addDays(E.today(), 1);
-    cur.index++; cur.snapNow = null; E.haptic('tick'); E.save(); showNext();
+    var tomorrow = L.addDays(E.today(), 1);
+    if (it.due < tomorrow) it.due = tomorrow; // extra practice can show a card that is due much later: that date stays
+    en.gone = true; cur.index++; cur.snapNow = null; E.haptic('tick'); E.save(); showNext();
     var session = cur;
     E.ui.actionToast('Skipped until tomorrow', 'Undo', function () {
-      it.due = oldDue;
-      if (cur === session && !cur.finished) { later.forEach(function (p) { cur.queue.splice(p[0], 0, p[1]); }); cur.index = idx; cur.goingBack = true; showNext(); }
+      if (S.srs[k] === it) it.due = oldDue;
+      if (cur === session && !cur.finished) bringBack(idx, en, later);
       E.save();
     });
   };
@@ -325,6 +349,7 @@
 
   function showNext() {
     cur.shownAt = Date.now();
+    while (cur.queue[cur.index] && cur.queue[cur.index].gone) cur.index++; // skipped or removed, and then an earlier answer was undone
     var oldStop = $('#player .cpstop'); if (oldStop) oldStop.remove();
     cur.hintUsed = false;
     setProgress();
@@ -425,7 +450,7 @@
     if (grade === 1) { bumpMiss(entry, 1); cur.queue.push(again(entry, { tries: 1 })); }
   }
   function applyGrade(entry, grade) {
-    var S = E.state(), it = L.review(entry._prev, grade, E.today(), S.settings.retention);
+    var S = E.state(), it = keepOut(L.review(entry._prev, grade, E.today(), S.settings.retention), S.srs[entry.srsKey]);
     if (entry.step && entry.step._vi != null) it.v = entry.step._vi;
     S.srs[entry.srsKey] = it; entry._grade = grade;
     if (entry._logi != null && S.revlog[entry._logi]) S.revlog[entry._logi][2] = grade;
@@ -467,11 +492,11 @@
     fb.className = 'fb' + (s.predict && !r.correct ? ' neutral' : r.correct ? '' : ' bad');
     requestAnimationFrame(function () { fb.classList.add('on'); });
     $('#player .pfoot').style.visibility = 'hidden';
-    if (chips) fb.addEventListener('click', function (e) {
+    fb.onclick = !chips ? null : function (e) { // one handler at a time: the panel is shared by every question
       var b = e.target.closest('[data-conf]'); if (!b) return;
       applyGrade(entry, +b.dataset.conf); E.haptic('tick'); E.save();
       fb.querySelectorAll('[data-conf]').forEach(function (x) { x.classList.toggle('on', x === b); });
-    });
+    };
     var fbAt = Date.now();
     $('.btn.primary', fb).onclick = function () {
       if (Date.now() - fbAt < 300) return;
@@ -751,7 +776,8 @@
     var c = ctl(true), selL = null, selR = null, matched = 0, mistakes = 0;
     c.custom = true;
     footer('Match all pairs', false);
-    function clear() { el.querySelectorAll('.opt.sel').forEach(function (x) { x.classList.remove('sel'); }); selL = selR = null; }
+    // two pairs can share a side ("warm" twice): either tile is right
+    function same(i, j) { var a = s.pairs[i], b = s.pairs[j]; return i === j || a[0] === b[0] || a[1] === b[1]; }
     el.addEventListener('click', function (e) {
       var b = e.target.closest('.opt'); if (!b || b.classList.contains('right') || cur.checking) return;
       E.haptic('tick');
@@ -759,10 +785,11 @@
       b.classList.add('sel');
       if (selL && selR) {
         var a = selL, z = selR;
-        if (a.dataset.l === z.dataset.r) {
+        selL = selR = null;
+        if (same(+a.dataset.l, +z.dataset.r)) {
           a.classList.remove('sel'); z.classList.remove('sel'); a.classList.add('right'); z.classList.add('right');
           setTimeout(function () { a.classList.add('gone'); z.classList.add('gone'); }, 10);
-          matched++; E.haptic('success'); selL = selR = null;
+          matched++; E.haptic('success');
           if (matched === s.pairs.length) {
             var ok = mistakes === 0;
             cur.checking = true;
@@ -771,7 +798,7 @@
         } else {
           mistakes++; E.haptic('error');
           a.classList.add('wrong', 'shake'); z.classList.add('wrong', 'shake');
-          setTimeout(function () { a.classList.remove('wrong', 'shake'); z.classList.remove('wrong', 'shake'); clear(); }, 420);
+          setTimeout(function () { [a, z].forEach(function (x) { x.classList.remove('wrong', 'shake'); if (x !== selL && x !== selR) x.classList.remove('sel'); }); }, 420);
         }
       }
     });
@@ -903,11 +930,13 @@
     var mode = s.mode === 'name' ? 'name' : 'tap', targets = s.targets.map(function (t, i) { return Object.assign({ i: i }, t, L.labelPin(t)); });
     var ask = mode === 'tap' ? L.shuffle(targets).slice(0, s.ask || targets.length) : targets;
     el.innerHTML = '<div class="lbl-q"></div><div class="lblimg glass"><img src="' + esc(E.url(entry.cid, s.image)) + '" alt="" draggable="false"><div class="pins"></div></div>' + (mode === 'name' ? '<div class="chips bank"></div>' : '');
-    var box = $('.lblimg', el), pins = $('.pins', el), q = $('.lbl-q', el), c = ctl(true), mistakes = 0, k = 0;
+    var box = $('.lblimg', el), pins = $('.pins', el), q = $('.lbl-q', el), c = ctl(true), mistakes = 0, k = 0, busy = false;
     function pinHtml(t, cls, text) { return '<span class="pin ' + (cls || '') + '" data-t="' + t.i + '" style="left:' + t.x + '%;top:' + t.y + '%">' + (text != null ? '<b>' + text + '</b>' : '') + '</span>'; }
     if (mode === 'tap') {
       c.custom = true; footer('Tap the picture', false);
       var next = function () {
+        if (k && (!cur || cur.ctl !== c)) return; // left this screen meanwhile
+        busy = false;
         if (k >= ask.length) {
           cur.checking = true;
           // one slip in four or more parts still counts (as Hard); more than that is a miss
@@ -918,7 +947,8 @@
         q.innerHTML = '<div class="lbl-ask">Tap: <b>' + MD.inline(ask[k].label, base) + '</b><span class="muted small"> · ' + (k + 1) + ' of ' + ask.length + '</span></div>';
       };
       box.addEventListener('click', function (e) {
-        if (cur.checking || k >= ask.length) return;
+        if (busy || cur.checking || k >= ask.length) return; // until the next part is named, a tap has nothing to answer
+        busy = true;
         var r = box.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 100, py = (e.clientY - r.top) / r.height * 100;
         var want = ask[k], ok = L.labelHit(targets, want.i, px, py, r.height / r.width);
         if (ok) { pins.insertAdjacentHTML('beforeend', pinHtml(want, 'right', MD.inline(want.label, base))); E.haptic('success'); }
@@ -999,8 +1029,7 @@
       var note = null;
       if (r.balanced && !r.lowest) note = 'Balanced, but not with the smallest whole numbers. Divide every coefficient by the same number.';
       else if (!r.balanced) note = 'Not balanced yet: ' + r.unbalanced.join(', ') + (r.unbalanced.length > 1 ? ' differ' : ' differs') + ' between the two sides.';
-      var ans = sol ? species.map(function (f, i) { return (sol[i] > 1 ? sol[i] + ' ' : '') + tex(f); }).join(' ') : null;
-      if (ans) ans = ans.replace(new RegExp('(' + tex(species[s.reactants.length]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')'), '→ $1');
+      var ans = sol ? species.map(function (f, i) { return (i === 0 ? '' : i === s.reactants.length ? ' → ' : ' + ') + (sol[i] > 1 ? sol[i] + ' ' : '') + tex(f); }).join('') : null;
       return { correct: ok, answer: ok ? null : ans, note: ok ? null : note };
     };
     return c;
@@ -1128,7 +1157,7 @@
         ? '<button class="btn g1" data-g="1">Missed it</button><button class="btn g5" data-g="3">Got it</button>'
         : '<button class="btn g1" data-g="1">Again' + sub(1) + '</button><button class="btn g3" data-g="2">Hard' + sub(2) + '</button><button class="btn g4" data-g="3">Good' + sub(3) + '</button><button class="btn g5" data-g="4">Easy' + sub(4) + '</button>') + '</div>';
     var flash = $('.flash', wrap), grades = $('.grades', wrap), c = { graded: false, custom: true }, flippedAt = 0;
-    if (card.frontAudio) setTimeout(function () { E.Audio.play(card.frontAudio, entry.cid); }, 350);
+    if (card.frontAudio) setTimeout(function () { if (cur && cur.queue[cur.index] === entry && !flash.classList.contains('flipped')) E.Audio.play(card.frontAudio, entry.cid); }, 350);
     function flip() {
       if (flash.classList.contains('flipped')) return;
       if (card.audio) E.Audio.play(card.audio, entry.cid);
@@ -1229,7 +1258,7 @@
       if (p[1] === 'vocab') {
         var v = E.Vocab.get(c, p[2]), step = v ? E.Vocab.step(c, v, p[3]) : null;
         if (!v) { if (purge) { delete S.srs[k]; delete S.miss[k]; } return null; }
-        if (!step) return applyEdits({ card: { front: '<span class="vw">' + MD.esc(v.word) + '</span>', back: '**' + v.meaning + '**' + (v.reading ? '\n\n' + v.reading : ''), audio: E.Vocab.audioOf(c, v) }, base: base, cid: c, key: k, srsKey: k, courseTitle: m.title });
+        if (!step) return applyEdits({ card: { front: v.word, back: '**' + v.meaning + '**' + (v.reading ? '\n\n' + v.reading : ''), audio: E.Vocab.audioOf(c, v) }, base: base, cid: c, key: k, srsKey: k, courseTitle: m.title });
         return mkEntry(step, { base: base, cid: c, key: k, srsKey: k, courseTitle: m.title, requeue: false });
       }
       if (p[1] === 'card') {

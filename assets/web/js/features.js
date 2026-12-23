@@ -291,10 +291,11 @@
 
   /* ================= Course notebook ================= */
   // Everything a course has taught, to reread and search: explanations, live graphs, model answers and key facts.
-  var nbQuery = '';
+  var nbQuery = '', nbFor = null; // what was searched for, and in which course
   VIEWS.notebook = function (cid) {
     var m = C()[cid];
     if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    if (nbFor !== cid) { nbFor = cid; nbQuery = ''; }
     return '<div' + h.accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"><h1 style="font-size:24px">Notebook</h1><div class="sub ellipsis">' + esc(m.title) + '</div></div></div>' +
       '<div class="search glass">' + ic('search', 20) + '<input type="search" placeholder="Search this course" value="' + esc(nbQuery) + '" autocomplete="off" autocapitalize="off"></div><div id="nb"><div class="muted center" style="padding:30px">Loading…</div></div></div>';
   };

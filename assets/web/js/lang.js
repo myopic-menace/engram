@@ -210,7 +210,7 @@
       return '<div class="wcard glass"><div class="row"><div class="grow">' + wordHtml(v, true) + '<div class="vm">' + esc(v.meaning) + '</div></div>' + A.html(VO.audioOf(cid, v), cid) + '</div>' +
         (v.example ? '<div class="vex"><div>' + esc(v.example) + '</div>' + (v.exampleMeaning ? '<div class="muted">' + esc(v.exampleMeaning) + '</div>' : '') + '</div>' : '') + '</div>';
     }).join('') + '</div>';
-    if (s.autoplay !== false && items[0]) setTimeout(function () { A.play(VO.audioOf(cid, items[0]), cid); }, 400);
+    if (s.autoplay !== false && items[0]) setTimeout(function () { if (el.isConnected && E.Player.isOpen()) A.play(VO.audioOf(cid, items[0]), cid); }, 400);
   };
 
   /* ---------- Tap-to-gloss ---------- */

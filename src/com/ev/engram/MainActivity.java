@@ -149,7 +149,8 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCb);
         }
 
-        handleIntent(getIntent());
+        // reopened from Recents or after Android closed it: that file was imported the first time, and importing it again could undo later changes
+        if (saved == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handleIntent(getIntent());
         web.loadUrl(ORIGIN + "/app/index.html");
     }
 
@@ -609,8 +610,13 @@ public class MainActivity extends Activity {
                 if (seeded && p.getInt("builtinCode", 0) == BuildConfig.CODE) { o.put("results", new org.json.JSONArray()); return o.toString(); }
                 // first launch: install all; after an app update: refresh built-in courses that are still installed,
                 // and install built-in courses this app has never offered before (removed ones stay removed)
-                o.put("results", installBuiltins(seeded));
-                p.edit().putBoolean("seeded", true).putInt("builtinCode", BuildConfig.CODE).apply();
+                org.json.JSONArray rs = installBuiltins(seeded);
+                o.put("results", rs);
+                boolean all = true;
+                for (int i = 0; i < rs.length(); i++) { JSONObject r = rs.getJSONObject(i); if (!r.optBoolean("ok") && !r.optBoolean("skipped")) all = false; }
+                SharedPreferences.Editor e = p.edit().putBoolean("seeded", true);
+                if (all) e.putInt("builtinCode", BuildConfig.CODE); // else the next start tries again
+                e.apply();
                 return o.toString();
             }
             case "installSample": {
@@ -807,8 +813,9 @@ public class MainActivity extends Activity {
             }
             String id = CourseStore.peekId(tmp);
             boolean isNew = id != null && !offered.contains(id);
-            out.put(store.importZip(tmp, onlyUpdate && !isNew));
-            if (id != null) offered.add(id);
+            JSONObject r = store.importZip(tmp, onlyUpdate && !isNew);
+            out.put(r);
+            if (id != null && (r.optBoolean("ok") || r.optBoolean("skipped"))) offered.add(id); // one that failed (a full phone) is tried again
             tmp.delete();
         }
         prefs.edit().putStringSet("offered", offered).apply();
