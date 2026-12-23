@@ -167,7 +167,7 @@
     var S = st(), d = F.parseDay(E.today()), miss = [], saved = false;
     for (var i = 1; i <= 8; i++) {
       d.setDate(d.getDate() - 1); var k = F.dayKey(d), r = S.days[k];
-      if ((r && (r.lessons || r.reviews || r.answered)) || S.pauses[k]) { saved = true; break; }
+      if (L.active(r) || S.pauses[k]) { saved = true; break; }
       miss.push(k);
     }
     if (!saved || !miss.length || miss.length > f.shields) return;

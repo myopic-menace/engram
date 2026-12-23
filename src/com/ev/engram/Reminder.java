@@ -58,7 +58,7 @@ public class Reminder extends BroadcastReceiver {
                 }
                 String alive = o.optString("aliveUntil", "");
                 streak = (!alive.isEmpty() && today.compareTo(alive) <= 0) ? o.optInt("streak", 0) : 0;
-                due = o.optInt("due", 0); next = o.optString("next", ""); course = o.optString("course", "");
+                due = ReminderTime.due(o, today); next = o.optString("next", ""); course = o.optString("course", "");
             }
         } catch (Exception ignored) { }
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);

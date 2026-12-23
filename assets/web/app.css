@@ -1197,3 +1197,19 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
 .inrow { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; color: var(--sk-soft); font-size: 14.5px; } .inrow span { margin-right: 6px; } .inrow i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--sk-muted); } .inrow i.on { background: var(--sk-ok); border-color: var(--sk-ok); }
 .fbx[hidden] { display: none; }
 .binlist { max-height: 50vh; overflow-y: auto; margin: 6px 0 14px; } .binlist .btn { flex: none; }
+/* 2.19.1 audit: nothing runs off a narrow screen, messages never cover a button, small targets are easier to hit */
+.statgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sheet > h3, .sheet > p { margin-left: auto !important; margin-right: auto !important; } /* in line with what is under them in a wide window */
+#toast { width: max-content; max-width: calc(100vw - 40px); }
+#player.on:not(.out) ~ #toast, #player.on:not(.out) ~ #atoast { top: calc(var(--st) + 66px); bottom: auto; }
+.dres .grow { min-width: 0; overflow-wrap: anywhere; } .dres .btn { flex: none; }
+.dres:has([data-knew]) { flex-wrap: wrap; } .dres:has([data-knew]) .grow { flex: 1 1 130px; }
+.dpair .opt { hyphens: auto; }
+.ldue, .hintbtn, .lrow .lmore, .ljour .lmore, .folder-h > .row { position: relative; }
+.ldue::after, .hintbtn::after, .lrow .lmore::after, .ljour .lmore::after, .folder-h > .row::after { content: ""; position: absolute; inset: -9px -4px; }
+.folder-h > .row::after { inset: -12px 0; }
+.hdr h1.longname { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .statgrid { gap: 8px; } .statgrid .glass { padding: 14px 4px; } .statgrid span { letter-spacing: .06em; }
+  .btnrow { gap: 8px; } .btnrow .btn { min-width: 0; padding-left: 12px; padding-right: 12px; letter-spacing: .08em; }
+}

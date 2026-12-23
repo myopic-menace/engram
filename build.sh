@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Engram build: Gradle-free. Tests must pass before the APK is packaged.
 set -euo pipefail
-VERSION="${VERSION:-2.19.0}"
-CODE="${CODE:-27}"
+VERSION="${VERSION:-2.19.1}"
+CODE="${CODE:-28}"
 TC=${TC:-/root/tc}
 AJ=$TC/aj/android-36/android.jar
 AJRES=$TC/aj/android-34/android.jar  # this aapt2 cannot read the API 35+ resource table
@@ -50,8 +50,8 @@ test -f $B/classes/com/ev/engram/MainActivity.class
 echo "▸ JVM tests"
 javac -nowarn -d $B/test-classes -cp $TC/json-classes src/com/ev/engram/CourseStore.java test/jvm/CourseStoreTest.java 2>&1 | grep -v JAVA_TOOL || true
 java -cp $TC/json-classes:$B/test-classes CourseStoreTest 2>&1 | grep -v JAVA_TOOL
-javac -nowarn -d $B/test-classes src/com/ev/engram/ReminderTime.java test/jvm/ReminderTest.java 2>&1 | grep -v JAVA_TOOL || true
-java -cp $B/test-classes com.ev.engram.ReminderTest 2>&1 | grep -v JAVA_TOOL
+javac -nowarn -d $B/test-classes -cp $TC/json-classes src/com/ev/engram/ReminderTime.java test/jvm/ReminderTest.java 2>&1 | grep -v JAVA_TOOL || true
+java -cp $TC/json-classes:$B/test-classes com.ev.engram.ReminderTest 2>&1 | grep -v JAVA_TOOL
 
 echo "▸ Dex + package"
 java -jar $DX --dex --min-sdk-version=26 --output=$B/classes.dex $B/classes 2>&1 | grep -v JAVA_TOOL || true

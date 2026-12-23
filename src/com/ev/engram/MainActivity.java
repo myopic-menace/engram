@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
     private final java.util.Map<String, TextToSpeech> others = new java.util.concurrent.ConcurrentHashMap<>();
     private final java.util.Map<String, Integer> otherState = new java.util.concurrent.ConcurrentHashMap<>();
     private TextToSpeech lastUsed;
-    private String[] pendingSpeech;
+    private volatile String[] pendingSpeech;
 
     @Override
     protected void onResume() {
@@ -77,6 +77,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (saved != null) pendingDeck = saved.getString("deck");
         store = new CourseStore(getFilesDir());
         density = getResources().getDisplayMetrics().density;
 
@@ -155,7 +156,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() { handleBack(); }
 
     private void handleBack() {
-        if (!booted) { finish(); return; }
+        if (!booted || web == null) { finish(); return; }
         web.evaluateJavascript("(function(){try{return Engram.back()}catch(e){return false}})()", new ValueCallback<String>() {
             @Override public void onReceiveValue(String v) { if (!"true".equals(v)) finish(); }
         });
@@ -173,6 +174,13 @@ public class MainActivity extends Activity {
         WidgetProvider.updateAll(this);
     }
 
+    /** Android may close the app while the file picker is open: remember which deck was being saved. */
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("deck", pendingDeck);
+    }
+
     @Override
     protected void onDestroy() {
         if (Build.VERSION.SDK_INT >= 33 && backCb != null) getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCb);
@@ -185,7 +193,7 @@ public class MainActivity extends Activity {
     }
 
     private void pushInsets() {
-        if (!booted) return;
+        if (!booted || web == null) return;
         web.evaluateJavascript("Engram.insets(" + insetTop + "," + insetBottom + "," + insetKb + ")", null);
     }
 
@@ -255,13 +263,14 @@ public class MainActivity extends Activity {
         if (cb == null) {
             if (req == REQ_COURSE && code == RESULT_OK && uri != null)
                 io.execute(new Runnable() { @Override public void run() { deliverImport(importFromUri(uri).toString()); } });
-            return;
+            // the app was closed behind the picker: the empty file it made still gets its contents
+            if ((req != REQ_EXPORT && req != REQ_DECK) || code != RESULT_OK || uri == null) return;
         }
         if (code != RESULT_OK || uri == null) { callback(cb, "{\"ok\":false,\"cancelled\":true}"); return; }
         if (req == REQ_COURSE) {
             io.execute(new Runnable() { @Override public void run() { callback(cb, importFromUri(uri).toString()); } });
         } else if (req == REQ_EXPORT) {
-            final String state = pendingBackupState; pendingBackupState = null;
+            final String state = pendingBackupState != null ? pendingBackupState : store.readState(); pendingBackupState = null;
             io.execute(new Runnable() {
                 @Override public void run() {
                     try (OutputStream os = getContentResolver().openOutputStream(uri, "wt")) {
@@ -322,7 +331,8 @@ public class MainActivity extends Activity {
         return o.toString();
     }
 
-    private void callback(final int id, final String json) {
+    private void callback(final Integer id, final String json) {
+        if (id == null) return; // the page that asked is gone
         final String js = "window.__engramCb(" + id + "," + json + ")";
         ui.post(new Runnable() { @Override public void run() { if (web != null) web.evaluateJavascript(js, null); } });
     }
@@ -706,7 +716,7 @@ public class MainActivity extends Activity {
                 o.put("allowed", Build.VERSION.SDK_INT < 33 || checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED);
                 return o.toString();
             }
-            case "stopSpeech": if (tts != null) tts.stop(); for (TextToSpeech x : others.values()) { try { x.stop(); } catch (Exception ignored) { } } return null;
+            case "stopSpeech": pendingSpeech = null; if (tts != null) tts.stop(); for (TextToSpeech x : others.values()) { try { x.stop(); } catch (Exception ignored) { } } return null;
             case "exit": ui.post(new Runnable() { @Override public void run() { finish(); } }); return null;
         }
         throw new IllegalArgumentException("Unknown method " + method);

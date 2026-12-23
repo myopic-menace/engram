@@ -215,7 +215,7 @@ t('decks: typed names forgive small slips, not other words', () => {
   assert.equal(L.typedName('Mantle', ''), 'no');
 });
 t('decks: the description never gives the word away', () => {
-  assert.equal(L.hideName('A fault is a crack; faults move.', 'Fault'), 'A ____ is a crack; faults move.');
+  assert.equal(L.hideName('A fault is a crack; faults move.', 'Fault'), 'A ____ is a crack; ____ move.');
   assert.equal(L.hideName('T. rex was a T. rex', 'T. rex'), '____ was a ____');
 });
 t('decks: every card is seen again in the days before a test', () => {

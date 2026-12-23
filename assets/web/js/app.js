@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.19.0';
+  E.version = '2.19.1';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -21,7 +21,10 @@
     return new Promise(function (res) {
       var id = ++self.n;
       self.pending[id] = res;
-      if (self.native) self.call(method, Object.assign({ cb: id }, args || {}));
+      if (self.native) {
+        var r = self.call(method, Object.assign({ cb: id }, args || {}));
+        if (r && r.ok === false) { delete self.pending[id]; res(r); } // refused on the spot: no answer will follow
+      }
       else Promise.resolve(Preview[method](args || {})).then(function (r) { window.__engramCb(id, JSON.stringify(r)); });
     });
   };
@@ -418,7 +421,27 @@
   /** Archived courses are hidden from Today, the library list, reviews and weak spots; nothing is deleted. */
   function isLive(cid) { return !!COURSES[cid] && !(S.meta[cid] && S.meta[cid].archived); }
   E.isLive = isLive;
-  function dueCount(cid) { return L.dueKeys(S.srs, E.today(), cid).filter(function (k) { return isLive(k.split('|')[0]); }).length; }
+  /** A test for review keys: is there still something to show for it? Not for archived or removed courses, lessons and cards, or deck cards waiting for their words. */
+  function inUse() {
+    var by = {};
+    return function (k) {
+      var p = k.split('|'), cid = p[0], c = by[cid];
+      if (!c) {
+        c = by[cid] = { live: isLive(cid), lesson: {}, card: {}, vocab: {} };
+        if (c.live) {
+          allLessons(COURSES[cid]).forEach(function (x) { c.lesson[x.lesson.id] = 1; });
+          (COURSES[cid].cards || []).forEach(function (x) { if (!COURSES[cid].deck || L.cardReady(x)) c.card[x.id] = 1; });
+          (COURSES[cid].vocab || []).forEach(function (x) { c.vocab[x.id] = 1; });
+        }
+      }
+      if (!c.live) return false;
+      return !!(p[1] === 'card' ? c.card[p.slice(2).join('|')] : p[1] === 'vocab' ? c.vocab[p[2]] : c.lesson[p[1]]);
+    };
+  }
+  E.inUse = inUse;
+  /** What a review would really ask today. */
+  E.dueKeys = function (cid) { return L.dueKeys(S.srs, E.today(), cid || null).filter(inUse()); };
+  function dueCount(cid) { return E.dueKeys(cid).length; }
   E.dueCount = dueCount;
 
   /* ================= Views ================= */
@@ -467,6 +490,7 @@
   VIEWS.library = function () {
     var html = '<div class="hdr"><h1>Library</h1><button class="iconbtn" data-act="newfolder" aria-label="New folder">' + IC.folderPlus + '</button><button class="iconbtn" data-act="import" aria-label="Import course" style="background:var(--acc);color:var(--ink);border:0">' + IC.plus + '</button></div>';
     var all = Object.keys(COURSES).filter(function (id) { return !COURSES[id].deck; }), ids = all.filter(isLive), archived = all.filter(function (id) { return !isLive(id); });
+    if (!all.length && E.Decks && E.Decks.list().length) return html + '<div class="muted small" style="padding:0 8px">None yet. Tap + to import one.</div>';
     if (!all.length) return html + '<div class="glass card empty">' + IC.library + '<div style="font-weight:650;color:var(--text);margin-bottom:6px">Your library is empty</div><div class="small">Tap + to import a course .zip. Each zip is one full course.</div></div>';
     var byFolder = {};
     ids.forEach(function (id) { var f = S.meta[id].folder; if (!S.folders.some(function (x) { return x.id === f; })) f = '_'; (byFolder[f] = byFolder[f] || []).push(id); });
@@ -612,7 +636,7 @@
     var stamp = E.today() + (now ? '-' + Date.now() : '');
     return Bridge.async('autoBackup', { state: JSON.stringify(S), name: 'engram-auto-' + stamp + '.zip' }).then(function (r) {
       if (r && r.ok) { S.autoAt = E.today(); S.autoMark = mark; S.autoErr = null; } else S.autoErr = (r && r.error) || 'failed';
-      save();
+      save(); return r;
     });
   };
   function dropSrs(cid) {
@@ -837,11 +861,13 @@
   ACTIONS.restore = function () {
     ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this phone with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
       if (!ok) return;
-      E.autoBackup(true).then(function () { return Bridge.async('importBackup'); }).then(function (r) { // a copy of how things are now comes first
+      E.autoBackup(true).then(function (b) { // a copy of how things are now comes first
+        return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
+      }).then(function (go) { return go ? Bridge.async('importBackup') : null; }).then(function (r) {
         if (!r || r.cancelled) return;
         if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
         try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
-        lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); ui.toast('Backup restored');
+        lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); E.refresh(); if (E.afterRestore) E.afterRestore(); ui.toast('Backup restored');
       });
     });
   };
@@ -877,8 +903,10 @@
     if (!Bridge.native) return;
     var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), lastActive = null;
     Object.keys(S.days).forEach(function (k) { if (L.active(S.days[k]) && (!lastActive || k > lastActive)) lastActive = k; });
-    var cid = S.lastCourse && isLive(S.lastCourse) ? S.lastCourse : Object.keys(COURSES).filter(function (c) { return isLive(c) && !COURSES[c].deck; })[0], nx = cid ? nextLesson(cid) : null;
-    Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueCount(), next: nx ? nx.lesson.title : '', course: cid && COURSES[cid] ? COURSES[cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
+    var nx = E.target ? E.target() : null, used = inUse(), dueOn = {}; // reviews due by each of the next days, so the widget and the reminder stay right while the app is closed
+    for (var i = 0; i < 15; i++) dueOn[L.addDays(today, i)] = 0;
+    Object.keys(S.srs).forEach(function (k) { var it = S.srs[k]; if (!it.suspended && used(k)) Object.keys(dueOn).forEach(function (d2) { if (it.due <= d2) dueOn[d2]++; }); });
+    Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueOn[today], dueOn: dueOn, next: nx ? nx.lesson.title : '', course: nx ? COURSES[nx.cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
   }
 
   E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
@@ -933,7 +961,10 @@
     E.handleIntent();
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { save(true); return; } // never lose the last answer if the app is killed in the background
-      E.Decks.plan(); E.day(); if (!(E.Player && E.Player.isOpen())) E.refresh();
+      E.Decks.plan(); E.day();
+      // someone writing keeps their words, cursor and picture: the picture picker also counts as leaving the app
+      var at = document.activeElement, writing = route.name === 'card' || route.name === 'cardlist' || (at && at.closest('#view') && at.matches('input,textarea'));
+      if (!writing && !(E.Player && E.Player.isOpen())) E.refresh();
     });
   }
   window.__engramBoot = boot;
