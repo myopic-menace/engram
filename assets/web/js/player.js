@@ -297,6 +297,7 @@
       done: answeredCount(), answered: cur.answered, correct: cur.correct, ms: cur.ms, first: cur.first };
     if (cur.pool) E.state().resume.pool = { row: cur.pool.row, n: cur.pool.n };
   }
+  P.keepPlace = saveResume;
   function setProgress() {
     var ahead = Math.max(cur.index, cur.maxIndex || 0), left = cur.queue.length - ahead, total = cur.done + left + (poolOpen() ? Math.max(0, cur.pool.need - cur.pool.row - (inPool() ? 1 : 0)) : 0);
     var at = cur.done - (ahead - cur.index); // when looking back, the bar steps back too
@@ -791,7 +792,7 @@
     el.addEventListener('click', function (e) {
       if (cur.checking) return;
       var b = e.target.closest('[data-b]'), p = e.target.closest('[data-p]');
-      if (b) { placed.push(+b.dataset.b); E.haptic('tick'); draw(); }
+      if (b) { if (placed.indexOf(+b.dataset.b) >= 0) return; placed.push(+b.dataset.b); E.haptic('tick'); draw(); }
       else if (p) { placed.splice(+p.dataset.p, 1); E.haptic('tick'); draw(); }
     });
     c.ready = function () { return vertical ? placed.length === items.length : placed.length > 0; };
@@ -829,6 +830,7 @@
       var b = e.target.closest('[data-b]'), k = e.target.closest('.blank');
       if (k) { var n = +k.dataset.k; if (fill[n] != null) fill[n] = null; focus = n; E.haptic('tick'); draw(); return; }
       if (b) {
+        if (fill.indexOf(+b.dataset.b) >= 0) return;
         if (focus == null || fill[focus] != null) focus = fill.indexOf(null);
         if (focus < 0) return;
         fill[focus] = +b.dataset.b; E.haptic('tick');
@@ -946,6 +948,7 @@
       var p = e.target.closest('.pin'), b = e.target.closest('[data-b]');
       if (p) { var ti = +p.dataset.t; if (fill[ti] != null) delete fill[ti]; focus = ti; E.haptic('tick'); draw(); return; }
       if (b) {
+        if (b.classList.contains('used')) return;
         if (focus == null || fill[focus] != null) { var free = targets.filter(function (t) { return fill[t.i] == null; })[0]; focus = free ? free.i : null; }
         if (focus == null) return;
         fill[focus] = +b.dataset.b; E.haptic('tick');

@@ -126,6 +126,8 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        web.setDefaultFocusHighlightEnabled(false); // the page shows its own focus
+        web.requestFocus(); // keys work before the first click
         w.setDecorFitsSystemWindows(false);
         web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
@@ -171,6 +173,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (booted && web != null) web.evaluateJavascript("window.Engram && Engram.leaving && Engram.leaving()", null); // closing a window can end the app before the page hears of it
         WidgetProvider.updateAll(this);
     }
 
@@ -179,6 +182,14 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putString("deck", pendingDeck);
+    }
+
+    /** A window can move to a screen with another scale. */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        density = getResources().getDisplayMetrics().density;
+        if (web != null) web.requestApplyInsets();
     }
 
     @Override
