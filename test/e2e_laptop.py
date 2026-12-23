@@ -232,6 +232,18 @@ def skies_are_small_pictures(pg):
 
 
 @check
+def big_windows_center_the_page(pg):
+    d = deck(pg)
+    for w, want in ((1920, 1120), (1600, 1120), (1161, 1120), (1159, 1119), (800, 760), (390, 350)):
+        pg.set_viewport_size({'width': w, 'height': 800})
+        for name, arg in (('today', None), ('library', None), ('review', None), ('stats', None), ('settings', None), ('deck', d)):
+            go(pg, name, arg)
+            box = pg.evaluate("""() => { const v = document.querySelector('#view'), c = getComputedStyle(v), l = parseFloat(c.paddingLeft), r = parseFloat(c.paddingRight), b = v.getBoundingClientRect();
+              return { l, r, b: [b.left, b.width], inner: v.clientWidth - l - r, over: v.scrollWidth - v.clientWidth, art: (document.querySelector('#view > .art') || v).getBoundingClientRect().width } }""")
+            assert abs(box['inner'] - want) < 1.5 and abs(box['l'] - box['r']) < 1 and box['b'] == [0, w] and box['over'] <= 0 and box['art'] == w, [w, name, box]
+
+
+@check
 def answer_lines_up_with_its_question(pg):
     step(pg, 'choice', CALC); pg.keyboard.press('1'); pg.wait_for_timeout(300); pg.keyboard.press('Enter'); pg.wait_for_timeout(700)
     a, b = pg.locator('.fb.on .btn.primary').bounding_box(), pg.locator('#player .opt').first.bounding_box()
