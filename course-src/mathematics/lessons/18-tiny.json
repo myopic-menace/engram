@@ -1,0 +1,806 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hair",
+   "type": "scene",
+   "title": "A hair and a virus",
+   "alt": "A large circle for a hair seen end-on and a tiny dot for a virus. Not to scale.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 118,
+     "y": 122,
+     "r": 78,
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "ball",
+     "x": 262,
+     "y": 122,
+     "r": 4,
+     "color": "lav"
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 118,
+     "y": 226,
+     "text": "a hair: 0.1 mm across",
+     "size": 14
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 262,
+     "y": 150,
+     "text": "a virus:",
+     "size": 14
+    },
+    {
+     "id": "vl2",
+     "shape": "text",
+     "x": 262,
+     "y": 170,
+     "text": "0.0001 mm",
+     "size": 14
+    },
+    {
+     "id": "nt",
+     "shape": "text",
+     "x": 262,
+     "y": 60,
+     "text": "not to scale",
+     "size": 12,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A human hair is about **0.1 millimeters** across. A flu virus is about **0.0001 millimeters** across."
+    },
+    {
+     "md": "How many viruses could line up across one hair? You need a way to handle numbers this small without losing count of the zeros."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "Keep going down",
+   "alt": "Powers of ten from 100 down to one thousandth. Each step divides by ten.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 101.5,
+     "y": 44,
+     "text": "10",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 124.1,
+     "y": 36,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 44,
+     "text": "= 100",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 103.1,
+     "y": 77,
+     "text": "10",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 125.7,
+     "y": 69,
+     "text": "1",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 77,
+     "text": "= 10",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 101.3,
+     "y": 110,
+     "text": "10",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 123.9,
+     "y": 102,
+     "text": "0",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 110,
+     "text": "= 1",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 95.8,
+     "y": 143,
+     "text": "10",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 118.4,
+     "y": 135,
+     "text": "−1",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 143,
+     "text": "= 0.1",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 94.2,
+     "y": 176,
+     "text": "10",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l1",
+     "shape": "text",
+     "x": 116.8,
+     "y": 168,
+     "text": "−2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 176,
+     "text": "= 0.01",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5l0",
+     "shape": "text",
+     "x": 94.6,
+     "y": 209,
+     "text": "10",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5l1",
+     "shape": "text",
+     "x": 117.1,
+     "y": 201,
+     "text": "−3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5r0",
+     "shape": "text",
+     "x": 138.4,
+     "y": 209,
+     "text": "= 0.001",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 270,
+     "y": 60,
+     "text": "÷ 10",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 270,
+     "y": 80,
+     "text": "each step",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Walk down the powers of ten. Each step **divides by 10**: 100, then 10."
+    },
+    {
+     "md": "One more step: 10 ÷ 10 = 1. So $10^{0}$ **= 1**. The exponent went from 1 to 0, and the pattern didn't break.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2l1": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Keep dividing. A tenth is $10^{-1}$, a hundredth is $10^{-2}$. A **negative exponent** doesn't make a negative number. It makes a small one.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l4l0": {
+       "o": 1
+      },
+      "l4l1": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      },
+      "l5l0": {
+       "o": 1
+      },
+      "l5l1": {
+       "o": 1
+      },
+      "l5r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hundredth",
+   "type": "choice",
+   "prompt": "Which is $10^{-2}$?",
+   "options": [
+    "0.01",
+    "−100",
+    "−20"
+   ],
+   "answer": 0,
+   "explain": "Two steps below 1: a hundredth.",
+   "feedback": [
+    null,
+    "A negative exponent means divide. The number stays positive, just small.",
+    "That's 10 × (−2). A power isn't an ordinary times."
+   ]
+  },
+  {
+   "id": "zero",
+   "type": "input",
+   "prompt": "What is $10^{0}$?",
+   "answer": 1,
+   "explain": "Follow the pattern down: 100, 10, then 1.",
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "The exponent is 0, but the number isn't. One step below 10 is 10 ÷ 10 = 1."
+    },
+    {
+     "answer": 10,
+     "feedback": "That's $10^{1}$. One more step down divides by 10 again."
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "type": "scene",
+   "title": "Count the places",
+   "alt": "Decimals from one tenth to one ten-thousandth, each beside its power of ten.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 110.4,
+     "y": 62,
+     "text": "0.1",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.7,
+     "y": 62,
+     "text": "= 10",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 189.7,
+     "y": 53.6,
+     "text": "−1",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 97.3,
+     "y": 104,
+     "text": "0.01",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.7,
+     "y": 104,
+     "text": "= 10",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 189.7,
+     "y": 95.6,
+     "text": "−2",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 84.2,
+     "y": 146,
+     "text": "0.001",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.7,
+     "y": 146,
+     "text": "= 10",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r1",
+     "shape": "text",
+     "x": 189.7,
+     "y": 137.6,
+     "text": "−3",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 71.1,
+     "y": 188,
+     "text": "0.0001",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 146.7,
+     "y": 188,
+     "text": "= 10",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l3r1",
+     "shape": "text",
+     "x": 189.7,
+     "y": 179.6,
+     "text": "−4",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 234,
+     "y": 62,
+     "text": "the hair",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 234,
+     "y": 188,
+     "text": "the virus",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The exponent tells you which decimal place the 1 sits in. 0.0001 has its 1 in the **fourth** place, so it is $10^{-4}$."
+    },
+    {
+     "md": "The hair is $10^{-1}$ mm across. The virus is $10^{-4}$ mm. Two awkward decimals have turned into −1 and −4.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "v": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "type": "input",
+   "prompt": "0.001 is 10 to what power? Include the minus sign.",
+   "answer": -3,
+   "explain": "The 1 is in the third decimal place: $10^{-3}$.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "It's a small number, so the exponent is negative: −3."
+    },
+    {
+     "answer": -2,
+     "feedback": "Count the places after the point up to the 1: there are three."
+    }
+   ]
+  },
+  {
+   "id": "sci-small",
+   "type": "choice",
+   "prompt": "Which is 0.0005 in scientific notation?",
+   "options": [
+    "5 × $10^{-4}$",
+    "5 × $10^{-3}$",
+    "5 × $10^{4}$"
+   ],
+   "answer": 0,
+   "explain": "The 5 is in the fourth decimal place.",
+   "feedback": [
+    null,
+    "That's 0.005.",
+    "That's 50,000. A small number needs a negative exponent."
+   ]
+  },
+  {
+   "id": "divide",
+   "type": "scene",
+   "title": "How many fit?",
+   "alt": "Ten to the minus 1 divided by ten to the minus 4, worked out as ten cubed.",
+   "items": [
+    {
+     "id": "a00",
+     "shape": "text",
+     "x": 100.8,
+     "y": 66,
+     "text": "10",
+     "size": 28,
+     "anchor": "start"
+    },
+    {
+     "id": "a01",
+     "shape": "text",
+     "x": 132.4,
+     "y": 54.8,
+     "text": "−1",
+     "size": 17.4,
+     "anchor": "start"
+    },
+    {
+     "id": "a02",
+     "shape": "text",
+     "x": 159.8,
+     "y": 66,
+     "text": "÷ 10",
+     "size": 28,
+     "anchor": "start"
+    },
+    {
+     "id": "a03",
+     "shape": "text",
+     "x": 217.5,
+     "y": 54.8,
+     "text": "−4",
+     "size": 17.4,
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 124,
+     "text": "exponent: −1 − (−4) = 3",
+     "size": 20,
+     "o": 0
+    },
+    {
+     "id": "a20",
+     "shape": "text",
+     "x": 81.7,
+     "y": 184,
+     "text": "= 10",
+     "size": 28,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "a21",
+     "shape": "text",
+     "x": 139,
+     "y": 172.8,
+     "text": "3",
+     "size": 17.4,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "a22",
+     "shape": "text",
+     "x": 158,
+     "y": 184,
+     "text": "= 1,000",
+     "size": 28,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "How many viruses fit across the hair? Divide the widths: $10^{-1}$ ÷ $10^{-4}$. Dividing powers means **subtracting** the exponents."
+    },
+    {
+     "md": "−1 − (−4). Subtracting a negative is adding, so that's −1 + 4 = **3**. The answer is $10^{3}$: a thousand viruses, side by side.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "a20": {
+       "o": 1
+      },
+      "a21": {
+       "o": 1
+      },
+      "a22": {
+       "o": 1
+      }
+     },
+     "more": "Yes. 0.0001 × 1,000 = 0.1: slide the decimal point three places to the right.",
+     "ask": "Does that match the decimals?"
+    }
+   ]
+  },
+  {
+   "id": "mult-neg",
+   "type": "input",
+   "prompt": "$10^{-2}$ × $10^{5}$ = 10 to what power?",
+   "answer": 3,
+   "explain": "−2 + 5 = 3. A hundredth of 100,000 is 1,000.",
+   "mistakes": [
+    {
+     "answer": 7,
+     "feedback": "The first exponent is −2, so add −2 and 5."
+    }
+   ]
+  },
+  {
+   "id": "div-neg",
+   "type": "input",
+   "prompt": "$10^{2}$ ÷ $10^{-1}$ = 10 to what power?",
+   "answer": 3,
+   "explain": "2 − (−1) = 3. A thousand tenths fit into 100.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "Subtracting −1 adds 1: 2 + 1 = 3."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A negative exponent means {{divide}} by ten that many times. $10^{-3}$ is a {{thousandth}}: small, but not {{negative}}.",
+   "distractors": [
+    "multiply",
+    "thousand"
+   ],
+   "explain": "Below $10^{0}$ = 1, the powers of ten keep shrinking.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A hair is $10^{-1}$ mm across and a virus is $10^{-4}$ mm across. How many viruses fit across the hair?",
+   "options": [
+    "About 1,000",
+    "About 4",
+    "About 100,000"
+   ],
+   "answer": 0,
+   "explain": "$10^{-1}$ ÷ $10^{-4}$ = $10^{3}$.",
+   "feedback": [
+    null,
+    "4 is one of the exponents. Subtract them: −1 − (−4) = 3, which means $10^{3}$.",
+    "That would be $10^{5}$. The exponents subtract to 3."
+   ],
+   "review": false,
+   "label": "Back to the hair"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Write $10^{-1}$ as a decimal.",
+   "answer": 0.1,
+   "explain": "One step below 1: a tenth.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A red blood cell is about 0.008 mm across. Which is that in scientific notation?",
+   "options": [
+    "8 × $10^{-3}$ mm",
+    "8 × $10^{-2}$ mm",
+    "8 × $10^{3}$ mm"
+   ],
+   "answer": 0,
+   "explain": "The 8 is in the third decimal place.",
+   "feedback": [
+    null,
+    "That's 0.08.",
+    "That's 8,000."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "$10^{-5}$ is a negative number.",
+   "answer": false,
+   "explain": "It's 0.00001: tiny, but above zero.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "What is $10^{-3}$ × $10^{3}$, as an ordinary number?",
+   "answer": 1,
+   "explain": "−3 + 3 = 0, and $10^{0}$ = 1. A thousandth of a thousand is one.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which is smaller: $10^{-6}$ or $10^{-9}$?",
+   "options": [
+    "$10^{-9}$",
+    "$10^{-6}$",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "A billionth is smaller than a millionth.",
+   "feedback": [
+    null,
+    "−6 is the bigger exponent, so that's the bigger number.",
+    "They differ by a factor of a thousand."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "0.00001 is 10 to what power? Include the minus sign.",
+   "answer": -5,
+   "explain": "The 1 is in the fifth decimal place.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A bacterium is about $10^{-3}$ mm long and a virus about $10^{-4}$ mm. How many times longer is the bacterium?",
+   "options": [
+    "10 times",
+    "100 times",
+    "They're the same length"
+   ],
+   "answer": 0,
+   "explain": "−3 − (−4) = 1, and $10^{1}$ = 10.",
+   "feedback": [
+    null,
+    "The exponents differ by 1, not 2.",
+    "−3 is the bigger exponent, so the bacterium is bigger."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

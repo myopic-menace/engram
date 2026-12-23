@@ -1,0 +1,245 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "camp",
+   "type": "scene",
+   "title": "One freezing camping trip",
+   "alt": "A tent under a moon on a cold night.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M30 196H310",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M104 196L170 104L236 196Z",
+     "color": "sand"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M158 196L170 150L182 196Z",
+     "color": "slate"
+    },
+    {
+     "id": "mo",
+     "shape": "ball",
+     "x": 268,
+     "y": 62,
+     "r": 20,
+     "color": "white"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 30,
+     "y": 60,
+     "text": "−12 °F tonight",
+     "size": 19,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A January camping trip for four: cold nights, a part-full gas tank and a recipe to cut down."
+    },
+    {
+     "md": "Everything you need is in this unit: numbers below zero, and fractions. Take it one question at a time.",
+     "set": {
+      "r": {
+       "text": "one question at a time"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "swing",
+   "type": "input",
+   "prompt": "The forecast low is **−12 °F** and the high is **15 °F**. How many degrees apart are they?",
+   "answer": 27,
+   "explain": "12 up to zero, then 15 more: 27.",
+   "unit": "degrees",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "They're on opposite sides of zero, so the distances add."
+    }
+   ]
+  },
+  {
+   "id": "bags",
+   "type": "choice",
+   "prompt": "Your sleeping bag is rated to **−5 °F**. Your friend's is rated to **−20 °F**. Whose bag handles colder nights?",
+   "options": [
+    "Your friend's",
+    "Yours",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "−20 is further left on the line: colder.",
+   "feedback": [
+    null,
+    "−5 is warmer than −20.",
+    "They're 15 degrees apart."
+   ],
+   "review": false
+  },
+  {
+   "id": "tank",
+   "type": "input",
+   "prompt": "The tank is $\\frac{3}{4}$ full. The drive up burns $\\frac{1}{2}$ a tank. Now it's $\\frac{?}{4}$ full: give the top number.",
+   "answer": 1,
+   "explain": "$\\frac{1}{2}$ = $\\frac{2}{4}$. Then 3 − 2 = 1 quarter."
+  },
+  {
+   "id": "beans",
+   "type": "input",
+   "prompt": "The chili recipe serves 8 and takes $\\frac{2}{3}$ cup of beans. For 4 people you need half of that: $\\frac{1}{2}$ × $\\frac{2}{3}$ = $\\frac{1}{?}$. Give the bottom number.",
+   "answer": 3,
+   "explain": "Tops: 1 × 2 = 2. Bottoms: 2 × 3 = 6. $\\frac{2}{6}$ is $\\frac{1}{3}$.",
+   "review": false
+  },
+  {
+   "id": "wood",
+   "type": "input",
+   "prompt": "You packed **3** bundles of firewood. Each night's fire burns $\\frac{3}{4}$ of a bundle. How many nights will the wood last?",
+   "answer": 4,
+   "explain": "3 ÷ $\\frac{3}{4}$ = 3 × $\\frac{4}{3}$ = 4.",
+   "unit": "nights"
+  },
+  {
+   "id": "falling",
+   "type": "choice",
+   "prompt": "After dark the temperature changes by **−4 degrees an hour**. It's **0 °F** at midnight. What was it at 9 pm, three hours before midnight?",
+   "options": [
+    "12 °F",
+    "−12 °F",
+    "4 °F"
+   ],
+   "answer": 0,
+   "explain": "(−3) × (−4) = 12. Three hours earlier it was 12 degrees warmer.",
+   "feedback": [
+    null,
+    "That's three hours after midnight. Earlier, it hadn't cooled yet.",
+    "It cools 4 degrees every hour, for three hours."
+   ]
+  },
+  {
+   "id": "noon",
+   "type": "input",
+   "prompt": "At dawn it's **−9 °F**. By noon it's **20 degrees** warmer. What's the temperature at noon?",
+   "answer": 11,
+   "explain": "9 degrees get you up to zero. The other 11 land on 11.",
+   "review": false,
+   "unit": "°F"
+  },
+  {
+   "id": "sort",
+   "type": "order",
+   "prompt": "Put these in order, smallest first.",
+   "items": [
+    "$\\frac{1}{4}$",
+    "$\\frac{1}{2}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{3}{4}$"
+   ],
+   "explain": "In twelfths they are 3, 6, 8 and 9.",
+   "review": false
+  },
+  {
+   "id": "five",
+   "type": "input",
+   "prompt": "What is **5 − (−5)**?",
+   "answer": 10,
+   "explain": "Subtracting −5 adds 5.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "That's 5 − 5. The second minus sign turns it into adding."
+    }
+   ]
+  },
+  {
+   "id": "prod",
+   "type": "input",
+   "prompt": "What is **(−3) × (−4)**?",
+   "answer": 12,
+   "explain": "3 × 4 = 12, and same signs give a positive.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "eighths",
+   "type": "input",
+   "prompt": "$\\frac{1}{2}$ + $\\frac{1}{8}$ = $\\frac{?}{8}$. What is the top number?",
+   "answer": 5,
+   "explain": "$\\frac{1}{2}$ = $\\frac{4}{8}$. Then 4 + 1 = 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bigger",
+   "type": "choice",
+   "prompt": "Which is bigger: $\\frac{2}{3}$ or $\\frac{3}{5}$?",
+   "options": [
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{3}{5}$",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "In fifteenths: $\\frac{10}{15}$ against $\\frac{9}{15}$.",
+   "feedback": [
+    null,
+    "Rename both in fifteenths and compare the tops.",
+    "They differ by one fifteenth."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "forgiven",
+   "type": "input",
+   "prompt": "You're worth **−40** dollars. A debt of **25** is forgiven. What are you worth now?",
+   "answer": -15,
+   "explain": "−40 − (−25) = −40 + 25 = −15.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": -65,
+     "feedback": "A forgiven debt moves you right, toward zero."
+    }
+   ]
+  },
+  {
+   "id": "patties",
+   "type": "input",
+   "prompt": "How many quarter-pound burgers can you make from **2 pounds** of beef?",
+   "answer": 8,
+   "explain": "2 ÷ $\\frac{1}{4}$ = 2 × 4 = 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "third",
+   "type": "truefalse",
+   "prompt": "$\\frac{1}{3}$ of a pound is more than $\\frac{1}{4}$ of a pound.",
+   "answer": true,
+   "explain": "Fewer parts, bigger parts.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

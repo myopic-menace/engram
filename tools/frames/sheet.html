@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/sdk/katex/katex.min.css">
+<link rel="stylesheet" href="/web/app.css">
+<style>
+html, body { height: auto; overflow: visible; background: #070B18; }
+body { padding: 8px; user-select: text; }
+#grid { display: grid; grid-template-columns: repeat(4, 262px); gap: 6px; }
+.cell { width: 262px; height: 250px; overflow: hidden; }
+.cell .t { font: 600 10.5px Jost, sans-serif; color: #BAF8F0; height: 14px; white-space: nowrap; overflow: hidden; }
+.cell .t.q { color: #FFD98F; } .cell .t.w { color: #F6AFC4; }
+.cell .scene { margin: 0 0 2px; } .cell .scene svg { max-height: none; }
+.cell .c { font: 400 9.5px/1.25 Jost, sans-serif; color: #CAD4E5; max-height: 36px; overflow: hidden; }
+.cell .c p { margin: 0; } .cell .sctag { font-size: 10px; padding: 2px 8px; left: 6px; top: 6px; }
+#hidden { position: absolute; left: -9999px; top: 0; width: 360px; }
+</style></head><body>
+<div id="grid"></div><div id="hidden"></div>
+<script src="/sdk/katex/katex.min.js"></script>
+<script>window.Engram = { motionOff: function () { return true; } };</script>
+<script src="/web/js/md.js"></script>
+<script src="/web/js/scene.js"></script>
+<script>
+(async function () {
+  var q = new URLSearchParams(location.search), per = +(q.get('per') || 20), page = +(q.get('page') || 0);
+  var L = await (await fetch('/course/' + q.get('lesson'))).json();
+  var MD = window.EngramMD, S = window.Engram.Scene, grid = document.getElementById('grid'), cells = [];
+  function cell(title, cls, caption) {
+    var c = document.createElement('div'); c.className = 'cell';
+    c.innerHTML = '<div class="t ' + (cls || '') + '"></div><div class="h"></div><div class="c"></div>';
+    c.querySelector('.t').textContent = title; c.querySelector('.c').innerHTML = MD.render(caption || '');
+    grid.appendChild(c); cells.push({ el: c, title: title }); return c.querySelector('.h');
+  }
+  var byId = {}; L.steps.forEach(function (s) { byId[s.id] = s; });
+  L.steps.forEach(function (s) {
+    if (s.type === 'scene') s.frames.forEach(function (f, k) { S.mount(cell(s.id + ' · ' + (k + 1) + '/' + s.frames.length, '', f.md), JSON.parse(JSON.stringify(s)), { frame: k }); });
+    if (s.pic) {
+      var ps = s.pic.items ? s.pic : byId[s.pic.scene];
+      var mk = function () { return JSON.parse(JSON.stringify(ps)); };
+      S.mount(cell('Q ' + s.id + (s.pool ? ' (pool)' : ''), 'q', s.prompt || s.text || ''), mk(), { frame: s.pic.frame || 0, set: s.pic.set });
+      Object.keys(s.shows || {}).forEach(function (k) {
+        var m = S.mount(cell('Q ' + s.id + ' · picked ' + k + ': ' + (s.options ? s.options[k] : k), 'w', s.shows[k].note), mk(), { frame: s.pic.frame || 0, set: s.pic.set });
+        m.show(s.shows[k].set, 'Your answer', 'mine');
+      });
+      if (s.after) { var m2 = S.mount(cell('Q ' + s.id + ' · after', 'q', s.explain || ''), mk(), { frame: s.pic.frame || 0, set: s.pic.set }); m2.show(s.after, 'What really happens', ''); }
+    }
+  });
+  // every piece of text, rendered once, to catch maths that fails to render
+  var hid = document.getElementById('hidden'), texts = [];
+  L.steps.forEach(function (s) {
+    var add = function (k, v) { if (typeof v === 'string') texts.push([s.id + '.' + k, v]); };
+    ['prompt', 'explain', 'hint', 'text', 'md', 'title', 'label'].forEach(function (k) { add(k, s[k]); });
+    (s.options || []).forEach(function (o, i) { add('option' + i, o); });
+    (s.feedback || []).forEach(function (o, i) { add('feedback' + i, o); });
+    (s.items || []).forEach(function (o, i) { if (s.type === 'order') add('item' + i, o); });
+    (s.pairs || []).forEach(function (p, i) { add('pair' + i + 'a', p[0]); add('pair' + i + 'b', p[1]); });
+    (s.mistakes || []).forEach(function (m, i) { add('mistake' + i, m.feedback); });
+    (s.frames || []).forEach(function (f, i) { add('frame' + i, f.md); add('more' + i, f.more); add('ask' + i, f.ask); });
+    Object.keys(s.shows || {}).forEach(function (k) { add('shows' + k, s.shows[k].note); });
+    (s.variants || []).forEach(function (v, i) { ['prompt', 'explain'].forEach(function (k) { add('variant' + i + '.' + k, v[k]); }); (v.options || []).forEach(function (o, j) { add('variant' + i + '.option' + j, o); }); });
+  });
+  var katexErr = [], raw = [];
+  texts.forEach(function (t) {
+    var d = document.createElement('div'); d.innerHTML = MD.render(t[1]); hid.appendChild(d);
+    if (d.querySelector('.katex-error')) katexErr.push(t[0] + ': ' + t[1]);
+    var plain = d.textContent;
+    if (/\$/.test(plain.replace(/\{=[^}]*\}/g, '')) && !/\\\$/.test(t[1])) raw.push(t[0] + ': ' + t[1]);
+    if (/\\[a-zA-Z]+/.test(plain) && !d.querySelector('.katex')) raw.push(t[0] + ' (stray backslash): ' + t[1]);
+  });
+  await document.fonts.ready; await new Promise(function (r) { setTimeout(r, 150); });
+  // words in a picture that run off the edge or sit on top of each other
+  var overlaps = [], oob = [];
+  cells.forEach(function (c) {
+    var svg = c.el.querySelector('svg'); if (!svg) return;
+    var sb = svg.getBoundingClientRect(), ts = [];
+    svg.querySelectorAll('g').forEach(function (g) {
+      if (g.parentNode !== svg || +g.getAttribute('opacity') < 0.05) return;
+      g.querySelectorAll('text').forEach(function (t) { if (!t.textContent) return; var b = t.getBoundingClientRect(); if (b.width) ts.push({ s: t.textContent, b: b, fs: parseFloat(t.style.fontSize) || 16 }); });
+    });
+    ts.forEach(function (a, i) {
+      if (a.b.left < sb.left - .5 || a.b.right > sb.right + .5 || a.b.top < sb.top - .5 || a.b.bottom > sb.bottom + .5) oob.push(c.title + ': "' + a.s + '"');
+      for (var j = i + 1; j < ts.length; j++) { var b = ts[j];
+        var ox = Math.min(a.b.right, b.b.right) - Math.max(a.b.left, b.b.left), oy = Math.min(a.b.bottom, b.b.bottom) - Math.max(a.b.top, b.b.top);
+        var raised = Math.min(a.fs, b.fs) / Math.max(a.fs, b.fs) < .7 && ox < 4; // an exponent tucked against its base
+        if (ox > 1.5 && oy > 3 && !raised) overlaps.push(c.title + ': "' + a.s + '" × "' + b.s + '"'); }
+    });
+  });
+  cells.forEach(function (c, i) { if (i < page * per || i >= (page + 1) * per) c.el.style.display = 'none'; });
+  window.__report = { cells: cells.length, pages: Math.ceil(cells.length / per), katex: katexErr, raw: raw, overlaps: overlaps, oob: oob };
+})().catch(function (e) { window.__report = { error: String(e && e.stack || e) }; });
+</script></body></html>

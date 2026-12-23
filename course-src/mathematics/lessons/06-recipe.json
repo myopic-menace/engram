@@ -1,0 +1,676 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "milk",
+   "type": "scene",
+   "title": "Half a batch",
+   "alt": "A measuring cup shown as a bar, three quarters full.",
+   "items": [
+    {
+     "id": "Mb",
+     "shape": "path",
+     "d": "M56 97H101.8Q106.8 97 106.8 102V154Q106.8 159 101.8 159H56Q51 159 51 154V102Q51 97 56 97ZM116.8 97H162.5Q167.5 97 167.5 102V154Q167.5 159 162.5 159H116.8Q111.8 159 111.8 154V102Q111.8 97 116.8 97ZM177.5 97H223.2Q228.2 97 228.2 102V154Q228.2 159 223.2 159H177.5Q172.5 159 172.5 154V102Q172.5 97 177.5 97ZM238.2 97H284Q289 97 289 102V154Q289 159 284 159H238.2Q233.2 159 233.2 154V102Q233.2 97 238.2 97Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0.8
+    },
+    {
+     "id": "Mf",
+     "shape": "path",
+     "d": "M55 96H102.8Q107.8 96 107.8 101V155Q107.8 160 102.8 160H55Q50 160 50 155V101Q50 96 55 96ZM115.8 96H163.5Q168.5 96 168.5 101V155Q168.5 160 163.5 160H115.8Q110.8 160 110.8 155V101Q110.8 96 115.8 96ZM176.5 96H224.2Q229.2 96 229.2 101V155Q229.2 160 224.2 160H176.5Q171.5 160 171.5 155V101Q171.5 96 176.5 96Z",
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 82,
+     "text": "one cup",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "the recipe: three quarters of a cup",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "A pancake recipe needs $\\frac{3}{4}$ cup of milk. You only want **half** a batch."
+    },
+    {
+     "md": "So you need half **of** three quarters. In math, “of” means **times**: $\\frac{1}{2}$ × $\\frac{3}{4}$.",
+     "set": {
+      "r": {
+       "text": "half of three quarters = ?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "type": "scene",
+   "title": "Cut it the other way",
+   "alt": "A cup cut into 4 columns with 3 full, then cut across into 8 pieces with 3 kept.",
+   "items": [
+    {
+     "id": "c4",
+     "shape": "path",
+     "d": "M55 40H102.8Q107.8 40 107.8 45V185Q107.8 190 102.8 190H55Q50 190 50 185V45Q50 40 55 40ZM115.8 40H163.5Q168.5 40 168.5 45V185Q168.5 190 163.5 190H115.8Q110.8 190 110.8 185V45Q110.8 40 115.8 40ZM176.5 40H224.2Q229.2 40 229.2 45V185Q229.2 190 224.2 190H176.5Q171.5 190 171.5 185V45Q171.5 40 176.5 40ZM237.2 40H285Q290 40 290 45V185Q290 190 285 190H237.2Q232.2 190 232.2 185V45Q232.2 40 237.2 40Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0.8
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "d": "M55 40H102.8Q107.8 40 107.8 45V185Q107.8 190 102.8 190H55Q50 190 50 185V45Q50 40 55 40ZM115.8 40H163.5Q168.5 40 168.5 45V185Q168.5 190 163.5 190H115.8Q110.8 190 110.8 185V45Q110.8 40 115.8 40ZM176.5 40H224.2Q229.2 40 229.2 45V185Q229.2 190 224.2 190H176.5Q171.5 190 171.5 185V45Q171.5 40 176.5 40Z",
+     "color": "sky"
+    },
+    {
+     "id": "c8",
+     "shape": "path",
+     "d": "M55 40H102.8Q107.8 40 107.8 45V108.5Q107.8 113.5 102.8 113.5H55Q50 113.5 50 108.5V45Q50 40 55 40ZM115.8 40H163.5Q168.5 40 168.5 45V108.5Q168.5 113.5 163.5 113.5H115.8Q110.8 113.5 110.8 108.5V45Q110.8 40 115.8 40ZM176.5 40H224.2Q229.2 40 229.2 45V108.5Q229.2 113.5 224.2 113.5H176.5Q171.5 113.5 171.5 108.5V45Q171.5 40 176.5 40ZM237.2 40H285Q290 40 290 45V108.5Q290 113.5 285 113.5H237.2Q232.2 113.5 232.2 108.5V45Q232.2 40 237.2 40ZM55 116.5H102.8Q107.8 116.5 107.8 121.5V185Q107.8 190 102.8 190H55Q50 190 50 185V121.5Q50 116.5 55 116.5ZM115.8 116.5H163.5Q168.5 116.5 168.5 121.5V185Q168.5 190 163.5 190H115.8Q110.8 190 110.8 185V121.5Q110.8 116.5 115.8 116.5ZM176.5 116.5H224.2Q229.2 116.5 229.2 121.5V185Q229.2 190 224.2 190H176.5Q171.5 190 171.5 185V121.5Q171.5 116.5 176.5 116.5ZM237.2 116.5H285Q290 116.5 290 121.5V185Q290 190 285 190H237.2Q232.2 190 232.2 185V121.5Q232.2 116.5 237.2 116.5Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "m8",
+     "shape": "path",
+     "d": "M55 40H102.8Q107.8 40 107.8 45V108.5Q107.8 113.5 102.8 113.5H55Q50 113.5 50 108.5V45Q50 40 55 40ZM115.8 40H163.5Q168.5 40 168.5 45V108.5Q168.5 113.5 163.5 113.5H115.8Q110.8 113.5 110.8 108.5V45Q110.8 40 115.8 40ZM176.5 40H224.2Q229.2 40 229.2 45V108.5Q229.2 113.5 224.2 113.5H176.5Q171.5 113.5 171.5 108.5V45Q171.5 40 176.5 40ZM55 116.5H102.8Q107.8 116.5 107.8 121.5V185Q107.8 190 102.8 190H55Q50 190 50 185V121.5Q50 116.5 55 116.5ZM115.8 116.5H163.5Q168.5 116.5 168.5 121.5V185Q168.5 190 163.5 190H115.8Q110.8 190 110.8 185V121.5Q110.8 116.5 115.8 116.5ZM176.5 116.5H224.2Q229.2 116.5 229.2 121.5V185Q229.2 190 224.2 190H176.5Q171.5 190 171.5 185V121.5Q171.5 116.5 176.5 116.5Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "hf",
+     "shape": "path",
+     "d": "M55 40H102.8Q107.8 40 107.8 45V108.5Q107.8 113.5 102.8 113.5H55Q50 113.5 50 108.5V45Q50 40 55 40ZM115.8 40H163.5Q168.5 40 168.5 45V108.5Q168.5 113.5 163.5 113.5H115.8Q110.8 113.5 110.8 108.5V45Q110.8 40 115.8 40ZM176.5 40H224.2Q229.2 40 229.2 45V108.5Q229.2 113.5 224.2 113.5H176.5Q171.5 113.5 171.5 108.5V45Q171.5 40 176.5 40Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "3 of 4 columns",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's the milk: 3 of the 4 columns are full. That's $\\frac{3}{4}$ of the cup."
+    },
+    {
+     "md": "To take half, cut straight across. The cup is now in **8** equal pieces.",
+     "set": {
+      "c4": {
+       "o": 0
+      },
+      "m4": {
+       "o": 0
+      },
+      "c8": {
+       "o": 0.8
+      },
+      "m8": {
+       "o": 1
+      },
+      "r": {
+       "text": "8 equal pieces"
+      }
+     }
+    },
+    {
+     "md": "Half of the milk is **3** of those pieces. $\\frac{1}{2}$ × $\\frac{3}{4}$ = $\\frac{3}{8}$.",
+     "set": {
+      "hf": {
+       "o": 1
+      },
+      "r": {
+       "text": "3 of 8 pieces"
+      }
+     }
+    },
+    {
+     "md": "Look at the numbers. Tops multiplied: 1 × 3 = 3. Bottoms multiplied: 2 × 4 = 8. That's the whole rule.",
+     "set": {
+      "r": {
+       "text": "1 × 3 = 3,  2 × 4 = 8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half-third",
+   "type": "input",
+   "prompt": "What is half of $\\frac{1}{3}$? It's $\\frac{1}{?}$: give the bottom number.",
+   "answer": 6,
+   "explain": "$\\frac{1}{2}$ × $\\frac{1}{3}$: tops 1 × 1 = 1, bottoms 2 × 3 = 6.",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "Multiply the bottoms. Don't add them."
+    }
+   ]
+  },
+  {
+   "id": "two-thirds",
+   "type": "input",
+   "prompt": "$\\frac{2}{3}$ × $\\frac{1}{2}$ = $\\frac{?}{6}$. What is the top number?",
+   "answer": 2,
+   "explain": "Tops: 2 × 1 = 2. Bottoms: 3 × 2 = 6. And $\\frac{2}{6}$ is the same as $\\frac{1}{3}$.",
+   "review": false
+  },
+  {
+   "id": "smaller",
+   "type": "scene",
+   "title": "Times can make it smaller",
+   "alt": "Twenty dots in four columns. Three of the columns are filled: 15 dots.",
+   "items": [
+    {
+     "id": "all",
+     "shape": "dots",
+     "at": [
+      [
+       74,
+       52
+      ],
+      [
+       74,
+       86
+      ],
+      [
+       74,
+       120
+      ],
+      [
+       74,
+       154
+      ],
+      [
+       74,
+       188
+      ],
+      [
+       138,
+       52
+      ],
+      [
+       138,
+       86
+      ],
+      [
+       138,
+       120
+      ],
+      [
+       138,
+       154
+      ],
+      [
+       138,
+       188
+      ],
+      [
+       202,
+       52
+      ],
+      [
+       202,
+       86
+      ],
+      [
+       202,
+       120
+      ],
+      [
+       202,
+       154
+      ],
+      [
+       202,
+       188
+      ],
+      [
+       266,
+       52
+      ],
+      [
+       266,
+       86
+      ],
+      [
+       266,
+       120
+      ],
+      [
+       266,
+       154
+      ],
+      [
+       266,
+       188
+      ]
+     ],
+     "n": 20,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "k",
+     "shape": "dots",
+     "at": [
+      [
+       74,
+       52
+      ],
+      [
+       74,
+       86
+      ],
+      [
+       74,
+       120
+      ],
+      [
+       74,
+       154
+      ],
+      [
+       74,
+       188
+      ],
+      [
+       138,
+       52
+      ],
+      [
+       138,
+       86
+      ],
+      [
+       138,
+       120
+      ],
+      [
+       138,
+       154
+      ],
+      [
+       138,
+       188
+      ],
+      [
+       202,
+       52
+      ],
+      [
+       202,
+       86
+      ],
+      [
+       202,
+       120
+      ],
+      [
+       202,
+       154
+      ],
+      [
+       202,
+       188
+      ],
+      [
+       266,
+       52
+      ],
+      [
+       266,
+       86
+      ],
+      [
+       266,
+       120
+      ],
+      [
+       266,
+       154
+      ],
+      [
+       266,
+       188
+      ]
+     ],
+     "n": 0,
+     "r": 11,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "20, in 4 equal groups",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Multiplying doesn't always make things bigger. $\\frac{3}{4}$ of 20 means: split 20 into 4 equal groups, then take 3 of them."
+    },
+    {
+     "md": "Each group is 5, so three groups are **15**. Multiply by a fraction less than 1 and you end up with **less** than you started with.",
+     "set": {
+      "k": {
+       "n": 15
+      },
+      "r": {
+       "text": "3 groups of 5 = 15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "of20",
+   "type": "input",
+   "prompt": "What is $\\frac{3}{4}$ of **{=4*n}**?",
+   "answer": "=3*n",
+   "explain": "A quarter of {=4*n} is {=n}. Three quarters is 3 × {=n} = {=3*n}.",
+   "vars": {
+    "n": [
+     3,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n",
+     "feedback": "That's one quarter. You want three of them."
+    }
+   ]
+  },
+  {
+   "id": "fit",
+   "type": "scene",
+   "title": "How many fit?",
+   "alt": "Three cups in a row, cut into twelve quarters, then grouped in threes to make four batches.",
+   "items": [
+    {
+     "id": "cups",
+     "shape": "path",
+     "d": "M32 78H106Q112 78 112 84V136Q112 142 106 142H32Q26 142 26 136V84Q26 78 32 78ZM132 78H206Q212 78 212 84V136Q212 142 206 142H132Q126 142 126 136V84Q126 78 132 78ZM232 78H306Q312 78 312 84V136Q312 142 306 142H232Q226 142 226 136V84Q226 78 232 78Z",
+     "color": "sky"
+    },
+    {
+     "id": "all",
+     "shape": "path",
+     "d": "M30 78H42Q46 78 46 82V138Q46 142 42 142H30Q26 142 26 138V82Q26 78 30 78ZM52 78H64Q68 78 68 82V138Q68 142 64 142H52Q48 142 48 138V82Q48 78 52 78ZM74 78H86Q90 78 90 82V138Q90 142 86 142H74Q70 142 70 138V82Q70 78 74 78ZM96 78H108Q112 78 112 82V138Q112 142 108 142H96Q92 142 92 138V82Q92 78 96 78ZM130 78H142Q146 78 146 82V138Q146 142 142 142H130Q126 142 126 138V82Q126 78 130 78ZM152 78H164Q168 78 168 82V138Q168 142 164 142H152Q148 142 148 138V82Q148 78 152 78ZM174 78H186Q190 78 190 82V138Q190 142 186 142H174Q170 142 170 138V82Q170 78 174 78ZM196 78H208Q212 78 212 82V138Q212 142 208 142H196Q192 142 192 138V82Q192 78 196 78ZM230 78H242Q246 78 246 82V138Q246 142 242 142H230Q226 142 226 138V82Q226 78 230 78ZM252 78H264Q268 78 268 82V138Q268 142 264 142H252Q248 142 248 138V82Q248 78 252 78ZM274 78H286Q290 78 290 82V138Q290 142 286 142H274Q270 142 270 138V82Q270 78 274 78ZM296 78H308Q312 78 312 82V138Q312 142 308 142H296Q292 142 292 138V82Q292 78 296 78Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M30 78H42Q46 78 46 82V138Q46 142 42 142H30Q26 142 26 138V82Q26 78 30 78ZM52 78H64Q68 78 68 82V138Q68 142 64 142H52Q48 142 48 138V82Q48 78 52 78ZM74 78H86Q90 78 90 82V138Q90 142 86 142H74Q70 142 70 138V82Q70 78 74 78Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M96 78H108Q112 78 112 82V138Q112 142 108 142H96Q92 142 92 138V82Q92 78 96 78ZM130 78H142Q146 78 146 82V138Q146 142 142 142H130Q126 142 126 138V82Q126 78 130 78ZM152 78H164Q168 78 168 82V138Q168 142 164 142H152Q148 142 148 138V82Q148 78 152 78Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "d": "M174 78H186Q190 78 190 82V138Q190 142 186 142H174Q170 142 170 138V82Q170 78 174 78ZM196 78H208Q212 78 212 82V138Q212 142 208 142H196Q192 142 192 138V82Q192 78 196 78ZM230 78H242Q246 78 246 82V138Q246 142 242 142H230Q226 142 226 138V82Q226 78 230 78Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "d": "M252 78H264Q268 78 268 82V138Q268 142 264 142H252Q248 142 248 138V82Q248 78 252 78ZM274 78H286Q290 78 290 82V138Q290 142 286 142H274Q270 142 270 138V82Q270 78 274 78ZM296 78H308Q312 78 312 82V138Q312 142 308 142H296Q292 142 292 138V82Q292 78 296 78Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 69,
+     "y": 64,
+     "text": "cup 1",
+     "size": 14
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 169,
+     "y": 64,
+     "text": "cup 2",
+     "size": 14
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 269,
+     "y": 64,
+     "text": "cup 3",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "3 cups of milk",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Dividing by a fraction asks **how many fit**. You have 3 cups of milk, and a batch takes $\\frac{3}{4}$ cup. How many batches?"
+    },
+    {
+     "md": "Cut the 3 cups into quarters: 12 of them. Each batch uses 3 quarters, so 12 ÷ 3 = **4** batches.",
+     "set": {
+      "g0": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "cups": {
+       "o": 0
+      },
+      "r": {
+       "text": "12 quarters ÷ 3 = 4 batches"
+      }
+     }
+    },
+    {
+     "md": "The shortcut: **flip** the fraction and multiply. 3 ÷ $\\frac{3}{4}$ = 3 × $\\frac{4}{3}$ = $\\frac{12}{3}$ = 4.",
+     "set": {
+      "r": {
+       "text": "flip, then multiply"
+      }
+     },
+     "more": "Multiplying by 4 counts how many quarters you have. Dividing by 3 puts them in groups of three. “Times 4, divided by 3” is the same as times $\\frac{4}{3}$.",
+     "ask": "Why does flipping work?"
+    }
+   ]
+  },
+  {
+   "id": "servings",
+   "type": "input",
+   "prompt": "How many $\\frac{1}{2}$-cup servings are in **4 cups**?",
+   "answer": 8,
+   "explain": "4 ÷ $\\frac{1}{2}$ = 4 × 2 = 8. Two halves fit in every cup.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That's 4 × $\\frac{1}{2}$. Dividing asks how many halves fit, and two fit in each cup."
+    }
+   ]
+  },
+  {
+   "id": "six",
+   "type": "choice",
+   "prompt": "What is 6 ÷ $\\frac{2}{3}$?",
+   "options": [
+    "9",
+    "4",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "Flip and multiply: 6 × $\\frac{3}{2}$ = $\\frac{18}{2}$ = 9.",
+   "feedback": [
+    null,
+    "That's 6 × $\\frac{2}{3}$. Dividing by a fraction less than 1 gives more, not less.",
+    "Flip the fraction to $\\frac{3}{2}$, then multiply by 6."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "To multiply fractions, multiply the {{tops}} and multiply the {{bottoms}}. To divide by a fraction, {{flip}} it and multiply.",
+   "distractors": [
+    "add",
+    "halve"
+   ],
+   "explain": "“Of” means times. Dividing asks how many fit.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The recipe needs $\\frac{3}{4}$ cup of milk and you're making half a batch. How much milk?",
+   "options": [
+    "$\\dfrac{3}{8}$ cup",
+    "$\\dfrac{3}{2}$ cups",
+    "$\\dfrac{1}{4}$ cup"
+   ],
+   "answer": 0,
+   "explain": "$\\frac{1}{2}$ × $\\frac{3}{4}$ = $\\frac{3}{8}$. In the kitchen that's 6 tablespoons, since a cup holds 16.",
+   "feedback": [
+    null,
+    "That's double the recipe. Half a batch needs less than $\\frac{3}{4}$.",
+    "Half of three quarters is one and a half quarters, a little more than this."
+   ],
+   "review": false,
+   "label": "Back to the pancakes"
+  },
+  {
+   "id": "tour",
+   "type": "input",
+   "prompt": "A third of the **24** people on a tour are under 18. How many people is that?",
+   "answer": 8,
+   "explain": "24 ÷ 3 = 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "half-half",
+   "type": "input",
+   "prompt": "What is $\\frac{1}{2}$ × $\\frac{1}{2}$? It's $\\frac{1}{?}$: give the bottom number.",
+   "answer": 4,
+   "explain": "Half of a half is a quarter: 2 × 2 = 4.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "Half of a half is smaller than a half. Multiply the bottoms: 2 × 2."
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "type": "choice",
+   "prompt": "A board is **6 feet** long. How many $\\frac{3}{4}$-foot pieces can you cut from it?",
+   "options": [
+    "8",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "6 ÷ $\\frac{3}{4}$ = 6 × $\\frac{4}{3}$ = $\\frac{24}{3}$ = 8.",
+   "feedback": [
+    null,
+    "Each piece is shorter than a foot, so you get more than 6 of them.",
+    "Each piece is shorter than a foot, so you get more pieces than feet."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "div-half",
+   "type": "truefalse",
+   "prompt": "Dividing by $\\frac{1}{2}$ gives the same answer as multiplying by 2.",
+   "answer": true,
+   "explain": "Flip $\\frac{1}{2}$ and you get 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fifth",
+   "type": "input",
+   "prompt": "You leave a tip of $\\frac{1}{5}$ of a **\\$40** bill. How many dollars is that?",
+   "answer": 8,
+   "explain": "40 ÷ 5 = 8.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "prod",
+   "type": "choice",
+   "prompt": "What is $\\frac{2}{3}$ × $\\frac{3}{4}$?",
+   "options": [
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{5}{7}$",
+    "$\\dfrac{6}{7}$"
+   ],
+   "answer": 0,
+   "explain": "Tops: 2 × 3 = 6. Bottoms: 3 × 4 = 12. $\\frac{6}{12}$ is $\\frac{1}{2}$.",
+   "feedback": [
+    null,
+    "That adds the tops and adds the bottoms. Multiply them.",
+    "The top is right, but the bottoms multiply to 12."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "quarters",
+   "type": "input",
+   "prompt": "How many quarter-hours are there in **2 hours**?",
+   "answer": 8,
+   "explain": "2 ÷ $\\frac{1}{4}$ = 2 × 4 = 8.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

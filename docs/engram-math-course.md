@@ -1,10 +1,56 @@
-# Engram course · Mathematics (ev.mathematics)
+# Engram course · Mathematics (`ev.mathematics2`)
 
-> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. Give the new course a new id, `ev.mathematics2`.
+The math track of Ev's Traveler Path, rebuilt in December 2026 in the same style as `ev.biology2` and `ev.chemistry2`: each lesson works out one real question with moving pictures, a question after every picture, closing questions until three in a row are right, and numbers he can do in his head. `ENGRAM-COURSE-GUIDE.md` is the standard.
+
+**Status: 1.0.0 (Engram 2.26.0), `"draft": true`.** Units 1 to 3 are built: 19 lessons, 32 cards. Folder Fundamentals, accent `#BFD2FF`, icon 📐, `subject: "Mathematics"`, `sequential: false`. Take `draft` out of `tools/mathcourse/build.py` only when the last unit is in.
+
+## Units
+
+Built (ids are permanent):
+
+| Unit | Lessons |
+|---|---|
+| `numbers` · Below zero and in between | `below-zero`, `debts`, `two-negatives`, `third-pound`, `leftovers`, `recipe`, `numbers-mix` |
+| `percents` · Percents and ratios | `tip`, `sale`, `back-to-even`, `better-buy`, `dressing`, `percents-mix` |
+| `powers` · Order and powers | `calculators`, `folding`, `pizza-size`, `sunlight`, `tiny`, `powers-mix` |
+
+Planned, in this order. The questions are suggestions to start from, not decisions:
+
+| Unit | Covers | Possible lesson questions |
+|---|---|---|
+| `letters` · Letters for numbers | Formulas, simplifying, equations, rearranging, inequalities | How a plumber's quote works for any job. Why a “think of a number” trick always works. The bill was \$210: how long was he there? When the pricier gym becomes the cheaper one. Celsius to Fahrenheit and back. How many people can you feed on \$100? |
+| `lines` · Straight lines | Coordinates, slope, y = mx + b, intercepts, two lines crossing | What a graph really shows. How steep a wheelchair ramp can be. The two numbers behind any straight line. When the tank runs dry. Gas car or electric: when does the pricier one win? |
+| `curves` · Curves | Functions, quadratics, exponentials, logs, sequences | How high a thrown ball goes. The biggest garden from one roll of fence. How long money takes to double. What “ten times louder” means. When coffee wears off. |
+| `angles` · Triangles and waves | Pythagoras, similar triangles, sine and cosine, radians, waves | How big a 65-inch TV really is. Measuring a tree by its shadow. Roof pitch. Where you are on a Ferris wheel. Why a note has a pitch. |
+| `change` · How fast? | Limits, derivatives, rules, maxima and minima, e | What a speedometer measures. The slope of a curve. The price that earns the most. Why e turns up in growth. |
+| `totals` · How much altogether? | Integrals, the fundamental theorem, series | Distance from a speed graph. Adding up thin slices. Why finding areas and finding slopes undo each other. Zeno's race. |
+| `chance` · Chance and data | Counting, probability, conditional probability, expected value, distributions, sampling, correlation | Why two people in a room of 23 probably share a birthday. What a positive test really means. Is a lottery ticket ever worth it? What a poll's margin of error says. |
+| `dimensions` · Many numbers at once | Vectors, matrices, systems, eigenvalues, partial derivatives | A plane in a crosswind. What a matrix does to a picture. How a search engine ranks pages. The steepest way up a hill. |
+| `motion` · Things that feed back | Differential equations, equilibria, oscillation | How coffee cools. Why growth levels off. What makes a spring bounce. Rabbits and foxes. |
+| `proof` · How we know for sure | Logic, proof, number theory, graphs, infinity, limits made exact, groups | Why √2 can't be a fraction. Dominoes that never stop. The bridges of Königsberg. Hilbert's hotel. Clock arithmetic. A last unit of whole cases. |
+
+## How it's built
+
+- **Source:** `tools/mathcourse/` (`u1.py`, `u2.py`, `u3.py`, one per unit, and the helpers in `kit.py`). `python3 tools/mathcourse/build.py` writes `course-src/mathematics`; `--check` confirms the JSON still matches the sources. Edit the Python and rebuild. A fix made straight in the JSON has to be made in the Python too.
+- **A new unit:** add `u4.py` with a `build(C)` like the others, import it in `build.py`, bump `HEAD["version"]`, and update the “So far” line of the description and the tables above. Never rename a unit, lesson, step or card id.
+- **Checks, in this order:** the kit's own asserts (frame length, review items, closing questions, a question he has to produce); `node assets/web/js/validate.js course-src/mathematics` (0 errors, 0 warnings); `python3 tools/frames/shoot.py course-src/mathematics <folder>` and look at every sheet; `python3 test/play_course.py course-src/mathematics` (plays every lesson in the real app and answers from the key); then re-read every question and work out each answer again by hand.
+
+## Look and conventions
+
+- **Colors mean the same thing everywhere:** mint is the amount being followed (filled parts, a marker, the answer); an outline is an empty part; sand is an everyday object (pizza, paper, a jar, a receipt); sky is a second amount being compared; amber is something to notice; coral is a debt or what was taken off (never “wrong”).
+- **Pictures from the kit:** `numline` (number line, zero in amber, hops with `hop`), `bar` and `pie` (parts as outlines, filled parts solid), `cells` (area grids), `dots` on a 10 × 10 grid for percents, `chip` (a card with a word), `frac` (a stacked fraction), `eqlines` (working lined up on its equals signs) and `rich` (words with real raised exponents: write `"10^-1 ÷ 10^-4"`). `rich` places each piece from measured character widths (`jost500.json`, made by `measure.py`), because the raised digits that the font and its fallback supply don't match.
+- **Fractions and powers in prose** are KaTeX: `F(3, 4)`, `P(10, -3)`. In answer options, fractions are set at full size. A fraction answer is asked for as one part (“it's ?/8: give the top number”).
+- **Words:** “top number” and “bottom number” for fractions (numerator and denominator are not used yet); “brackets, also called parentheses”; a minus sign is `−`, never a hyphen; dollar amounts are `\\$40` in prose and plain `$40` inside a picture.
+- **Each lesson:** the problem (one scene, two frames), three or four show-then-ask rounds, the rule as a cloze, one question that puts it together, back to the problem, then 6 or 7 closing questions from other everyday places. Each unit ends with a mixed review told as one story. Two cards a lesson. Most closing questions are `"review": false`.
+- **Later lessons lean on earlier ones on purpose:** `tiny` uses “subtracting a negative adds” from `debts`; `powers-mix` uses the order of operations with a power.
+
+## The earlier course (`ev.mathematics`, lost in December 2026)
+
+Kept as a record of what was covered and what went wrong. Its lesson style, step counts and ids are out of date.
 
 One Engram course for Ev's whole Traveler Path math track (Protocols.html § 9.1). Ev chose **one giant zip**.
 
-## Status
+### Status
 - **1.0.0:** M1 + M2. Ev found it too hard: questions came before teaching, the numbers needed a calculator, and the explanations were too advanced.
 - **1.1.0:** rewritten. Simple explanations, a worked example before each kind of question, no guess-first steps, mental-math numbers.
 - **1.2.0:** dollar amounts moved out of math formatting (they had rendered as red errors); SVG diagrams added; adult tone, with no "number machine"-style metaphors.
@@ -19,10 +65,10 @@ One Engram course for Ev's whole Traveler Path math track (Protocols.html § 9.1
   - Content lessons now run 9–13 steps (longer than the guide's original 5–10, on purpose). No ids changed; reviews and capstones are unchanged. Step ids `deep`, `deep-q` and `key` are reserved. At most 5 questions per content lesson feed the review queue.
   - Material first introduced in the closer looks: sharing a total in a ratio, dividing powers, unknowns on both sides, negative slope, difference of squares, exponential decay, arc length, the conjugate, geometric sequences, max-versus-min test, the p-test for improper integrals, Lagrange step by step, trace/determinant shortcuts for eigenvalues, stability of equilibria, permutations versus combinations, the OR rule with overlap, z-scores, residuals, De Morgan's laws, Euclid's algorithm, the handshake rule, sup versus max, finding δ, order of an element in ℤₙ, inverses in ℤ₅. Later lessons may rely on these.
 
-## Structure (ids are permanent)
+### Structure
 Each M course has two units, `mN-a` and `mN-b`. Each unit has 4 lessons and then a mixed review (`mN-review-a` / `mN-review-b`); `m3-a` has 6 lessons. The second unit ends with `mN-capstone`. Lesson ids are `mN-k-<slug>`. Card ids are `k-…` (M1–M2) and `kN-…` (M3 onward), one per content lesson.
 
-## Editing later
+### Editing notes
 - The zip's `course.json` and `lessons/*.json` are the complete source. Re-importing replaces all files, so every new version must contain every lesson. Never rename an id.
 - Follow `claude/engram-course-guide.md`, especially section 1, plus the thorough style above (see also `claude/engram-thorough-style.md`).
 - Before using any rule or symbol in a lesson, confirm an earlier lesson teaches it. This was the main defect the 2.1.0 sweep found.

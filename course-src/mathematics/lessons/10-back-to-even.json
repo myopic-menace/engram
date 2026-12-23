@@ -1,0 +1,678 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fall",
+   "type": "scene",
+   "title": "Down 50%, up 50%",
+   "alt": "Two columns: 100 dollars, then 50 dollars after a 50 percent fall.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M26 206H314",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M51 66H105Q112 66 112 73V199Q112 206 105 206H51Q44 206 44 199V73Q44 66 51 66Z",
+     "color": "mint"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 78,
+     "y": 57,
+     "text": "$100",
+     "size": 17
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 78,
+     "y": 228,
+     "text": "start",
+     "size": 13
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M143 136H197Q204 136 204 143V199Q204 206 197 206H143Q136 206 136 199V143Q136 136 143 136Z",
+     "color": "mint"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 170,
+     "y": 127,
+     "text": "$50",
+     "size": 17
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "after −50%",
+     "size": 13
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M235 101H289Q296 101 296 108V199Q296 206 289 206H235Q228 206 228 199V108Q228 101 235 101Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 262,
+     "y": 92,
+     "text": "?",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 262,
+     "y": 228,
+     "text": "after +50%",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "d": "M26 66H314",
+     "color": "amber",
+     "line": 1.5,
+     "o": 0.7
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your \\$100 investment falls **50%**. Then it rises **50%**."
+    },
+    {
+     "md": "Down 50, up 50: it feels like those should cancel. Are you back where you started?",
+     "set": {
+      "v2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "base",
+   "type": "scene",
+   "title": "50% of what?",
+   "alt": "Three columns: 100 dollars, 50 dollars, then 75 dollars after a 50 percent rise.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M26 206H314",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M51 66H105Q112 66 112 73V199Q112 206 105 206H51Q44 206 44 199V73Q44 66 51 66Z",
+     "color": "mint"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 78,
+     "y": 57,
+     "text": "$100",
+     "size": 17
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 78,
+     "y": 228,
+     "text": "start",
+     "size": 13
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M143 136H197Q204 136 204 143V199Q204 206 197 206H143Q136 206 136 199V143Q136 136 143 136Z",
+     "color": "mint"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 170,
+     "y": 127,
+     "text": "$50",
+     "size": 17
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "after −50%",
+     "size": 13
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M235 101H289Q296 101 296 108V199Q296 206 289 206H235Q228 206 228 199V108Q228 101 235 101Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 262,
+     "y": 92,
+     "text": "$75",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 262,
+     "y": 228,
+     "text": "after +50%",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "d": "M26 66H314",
+     "color": "amber",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 136,
+     "y": 30,
+     "text": "50% of $100 is $50",
+     "size": 17,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The fall is 50% of \\$100: you lose \\$50 and have \\$50 left."
+    },
+    {
+     "md": "The rise is 50% of **what you have now**. Half of \\$50 is only \\$25, so you're at **\\$75**.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "r": {
+       "text": "50% of $50 is only $25"
+      }
+     }
+    },
+    {
+     "md": "To climb from \\$50 back to \\$100 you'd need to gain \\$50. That's **100%** of \\$50. A 50% loss needs a 100% gain.",
+     "set": {
+      "r": {
+       "text": "$50 → $100 is +100%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "type": "input",
+   "prompt": "A **\\$200** bike loses 50% of its value, then gains 50%. What is it worth?",
+   "answer": 150,
+   "explain": "200 → 100 → 150. The gain is half of 100, not half of 200.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "The gain is 50% of the lower value, \\$100, so it's only \\$50."
+    }
+   ]
+  },
+  {
+   "id": "recover",
+   "type": "choice",
+   "prompt": "A stock falls from \\$100 to \\$80, a 20% drop. What percent rise gets it back to \\$100?",
+   "options": [
+    "25%",
+    "20%",
+    "80%"
+   ],
+   "answer": 0,
+   "explain": "It needs \\$20, and 20 out of 80 is a quarter: 25%.",
+   "feedback": [
+    null,
+    "20% of \\$80 is only \\$16.",
+    "It needs \\$20 on top of \\$80, which is a quarter of 80."
+   ]
+  },
+  {
+   "id": "change",
+   "type": "scene",
+   "title": "How to measure a change",
+   "alt": "Two columns: rent of 800 dollars and rent of 1,000 dollars, with the extra 200 marked.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M26 206H314",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M77 94H139Q146 94 146 101V199Q146 206 139 206H77Q70 206 70 199V101Q70 94 77 94Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M201 94H263Q270 94 270 101V199Q270 206 263 206H201Q194 206 194 199V101Q194 94 201 94Z",
+     "color": "mint"
+    },
+    {
+     "id": "cap",
+     "shape": "path",
+     "d": "M201 66H263Q270 66 270 73V87Q270 94 263 94H201Q194 94 194 87V73Q194 66 201 66Z",
+     "color": "amber"
+    },
+    {
+     "id": "va",
+     "shape": "text",
+     "x": 108,
+     "y": 84,
+     "text": "$800",
+     "size": 17
+    },
+    {
+     "id": "vb",
+     "shape": "text",
+     "x": 232,
+     "y": 56,
+     "text": "$1,000",
+     "size": 17
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 108,
+     "y": 228,
+     "text": "last year",
+     "size": 13
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 232,
+     "y": 228,
+     "text": "this year",
+     "size": 13
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Rent rises from \\$800 to \\$1,000. To find the percent change, ask: how big is the **change**, compared with where you **started**?"
+    },
+    {
+     "md": "The change is \\$200. The start was \\$800. 200 out of 800 is a quarter: a **25%** rise.",
+     "set": {
+      "r": {
+       "text": "200 ÷ 800 = 25%"
+      }
+     }
+    },
+    {
+     "md": "Now go back down, from \\$1,000 to \\$800. Same \\$200, but this time out of 1,000. That's only a **20%** drop.",
+     "set": {
+      "r": {
+       "text": "200 ÷ 1,000 = 20%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "type": "input",
+   "prompt": "A coffee goes from **\\$4** to **\\$5**. What is the percent increase?",
+   "answer": 25,
+   "explain": "The change is \\$1. 1 out of 4 is a quarter: 25%.",
+   "unit": "%",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Divide by the starting price, \\$4, not the new one."
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "type": "input",
+   "prompt": "A phone drops from **\\$500** to **\\$400**. What is the percent decrease?",
+   "answer": 20,
+   "explain": "The change is \\$100. 100 out of 500 is a fifth: 20%.",
+   "unit": "%",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "Divide by the starting price, \\$500."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the steps for finding a percent change in order.",
+   "items": [
+    "Find the change: new minus old",
+    "Divide the change by the old amount",
+    "Write the result as a percent"
+   ],
+   "explain": "Change, divided by the start.",
+   "review": false
+  },
+  {
+   "id": "reverse",
+   "type": "scene",
+   "title": "Working backward",
+   "alt": "A bar of four parts. Three parts are 60 dollars, so each part is 20 and the whole is 80.",
+   "items": [
+    {
+     "id": "Bb",
+     "shape": "path",
+     "d": "M46 101H96.8Q101.8 101 101.8 106V152Q101.8 157 96.8 157H46Q41 157 41 152V106Q41 101 46 101ZM111.8 101H162.5Q167.5 101 167.5 106V152Q167.5 157 162.5 157H111.8Q106.8 157 106.8 152V106Q106.8 101 111.8 101ZM177.5 101H228.2Q233.2 101 233.2 106V152Q233.2 157 228.2 157H177.5Q172.5 157 172.5 152V106Q172.5 101 177.5 101ZM243.2 101H294Q299 101 299 106V152Q299 157 294 157H243.2Q238.2 157 238.2 152V106Q238.2 101 243.2 101Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0.8
+    },
+    {
+     "id": "Bf",
+     "shape": "path",
+     "d": "M45 100H97.8Q102.8 100 102.8 105V153Q102.8 158 97.8 158H45Q40 158 40 153V105Q40 100 45 100ZM110.8 100H163.5Q168.5 100 168.5 105V153Q168.5 158 163.5 158H110.8Q105.8 158 105.8 153V105Q105.8 100 110.8 100ZM176.5 100H229.2Q234.2 100 234.2 105V153Q234.2 158 229.2 158H176.5Q171.5 158 171.5 153V105Q171.5 100 176.5 100Z",
+     "color": "mint"
+    },
+    {
+     "id": "f4",
+     "shape": "path",
+     "d": "M242.2 100H295Q300 100 300 105V153Q300 158 295 158H242.2Q237.2 158 237.2 153V105Q237.2 100 242.2 100Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "top",
+     "shape": "text",
+     "x": 137.1,
+     "y": 84,
+     "text": "$60 is the 75% you pay",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "p0",
+     "shape": "text",
+     "x": 71.4,
+     "y": 136,
+     "text": "$20",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "text",
+     "x": 137.1,
+     "y": 136,
+     "text": "$20",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "text",
+     "x": 202.9,
+     "y": 136,
+     "text": "$20",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "text",
+     "x": 268.6,
+     "y": 136,
+     "text": "$20",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "A jacket is **\\$60 after 25% off**. What was the price before? Not \\$75: adding 25% of \\$60 uses the wrong base."
+    },
+    {
+     "md": "\\$60 is the 75% you pay: three quarters of the old price. So one quarter is **\\$20**.",
+     "set": {
+      "p0": {
+       "o": 1
+      },
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "r": {
+       "text": "$60 ÷ 3 = $20 a quarter"
+      }
+     }
+    },
+    {
+     "md": "All four quarters make **\\$80**. Check it: 25% of \\$80 is \\$20, and 80 − 20 = 60.",
+     "set": {
+      "f4": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "r": {
+       "text": "4 × $20 = $80"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "type": "input",
+   "prompt": "A lamp costs **\\$40 after 20% off**. What was the original price?",
+   "answer": 50,
+   "explain": "\\$40 is 80%, or four fifths. One fifth is \\$10, so five fifths is \\$50.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 48,
+     "feedback": "That adds 20% of the sale price. The 20% was taken from the original price."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A percent change is the change divided by the {{starting}} amount. A percent is always a percent of a {{base}}, and when the base changes, the same dollars are a {{different}} percent.",
+   "distractors": [
+    "ending",
+    "same"
+   ],
+   "explain": "Always ask: percent of what?",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "\\$100 falls 50%, then rises 50%. Where are you?",
+   "options": [
+    "At \\$75. The rise was 50% of only \\$50",
+    "Back at \\$100",
+    "At \\$50"
+   ],
+   "answer": 0,
+   "explain": "100 × 0.50 × 1.50 = 75.",
+   "feedback": [
+    null,
+    "The two 50s are percents of different amounts, so they don't cancel.",
+    "That's after the fall. The rise adds \\$25."
+   ],
+   "review": false,
+   "label": "Back to the investment"
+  },
+  {
+   "id": "grow",
+   "type": "input",
+   "prompt": "A town grows from **2,000** to **3,000** people. What is the percent increase?",
+   "answer": 50,
+   "explain": "The change is 1,000. 1,000 out of 2,000 is a half: 50%.",
+   "pool": true,
+   "review": false,
+   "unit": "%"
+  },
+  {
+   "id": "gas",
+   "type": "input",
+   "prompt": "Gas falls from **\\$4** to **\\$3** a gallon. What is the percent decrease?",
+   "answer": 25,
+   "explain": "The change is \\$1. 1 out of 4 is 25%.",
+   "pool": true,
+   "review": false,
+   "unit": "%"
+  },
+  {
+   "id": "up-down-10",
+   "type": "choice",
+   "prompt": "A store raises a price 10%, then cuts it 10%. The final price is…",
+   "options": [
+    "1% below the original",
+    "the same as the original",
+    "1% above the original"
+   ],
+   "answer": 0,
+   "explain": "× 1.10 then × 0.90 is × 0.99.",
+   "feedback": [
+    null,
+    "The cut is 10% of the higher price, so it takes off slightly more than was added.",
+    "The cut is taken from the bigger number, so it's the bigger of the two."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "recover-40",
+   "type": "input",
+   "prompt": "A stock falls from \\$50 to **\\$40**. What percent must it rise to get back to **\\$50**?",
+   "answer": 25,
+   "explain": "It needs \\$10. 10 out of 40 is a quarter: 25%.",
+   "pool": true,
+   "review": false,
+   "unit": "%",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "The fall was 20% of \\$50. The climb back is measured from \\$40."
+    }
+   ]
+  },
+  {
+   "id": "doubles",
+   "type": "truefalse",
+   "prompt": "A price that doubles has gone up 100%.",
+   "answer": true,
+   "explain": "The change is as big as the start: 100% of it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shoes",
+   "type": "input",
+   "prompt": "Shoes cost **\\$90 after 10% off**. What was the original price?",
+   "answer": 100,
+   "explain": "\\$90 is 90%, nine tenths. One tenth is \\$10, so the whole is \\$100.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 99,
+     "feedback": "That adds 10% of the sale price. The 10% was taken from the original."
+    }
+   ]
+  },
+  {
+   "id": "salary",
+   "type": "choice",
+   "prompt": "Your salary goes from \\$50,000 to \\$55,000. That raise is…",
+   "options": [
+    "10%",
+    "5%",
+    "9%"
+   ],
+   "answer": 0,
+   "explain": "5,000 out of 50,000 is a tenth.",
+   "feedback": [
+    null,
+    "5 is the number of thousands, not the percent.",
+    "That's 5,000 out of 55,000. Divide by the starting salary."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

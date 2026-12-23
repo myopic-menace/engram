@@ -1,0 +1,362 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "stars",
+   "type": "scene",
+   "title": "One night under the stars",
+   "alt": "A night sky with a moon over a horizon.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "dots",
+     "at": [
+      [
+       30,
+       24
+      ],
+      [
+       103,
+       71
+      ],
+      [
+       176,
+       118
+      ],
+      [
+       249,
+       35
+      ],
+      [
+       42,
+       82
+      ],
+      [
+       115,
+       129
+      ],
+      [
+       188,
+       46
+      ],
+      [
+       261,
+       93
+      ],
+      [
+       54,
+       140
+      ],
+      [
+       127,
+       57
+      ],
+      [
+       200,
+       104
+      ],
+      [
+       273,
+       151
+      ],
+      [
+       66,
+       68
+      ],
+      [
+       139,
+       115
+      ],
+      [
+       212,
+       32
+      ],
+      [
+       285,
+       79
+      ],
+      [
+       78,
+       126
+      ],
+      [
+       151,
+       43
+      ],
+      [
+       224,
+       90
+      ],
+      [
+       297,
+       137
+      ],
+      [
+       90,
+       54
+      ],
+      [
+       163,
+       101
+      ],
+      [
+       236,
+       148
+      ],
+      [
+       309,
+       65
+      ],
+      [
+       102,
+       112
+      ],
+      [
+       175,
+       29
+      ]
+     ],
+     "n": 26,
+     "r": 2.2,
+     "color": "white"
+    },
+    {
+     "id": "mo",
+     "shape": "ball",
+     "x": 262,
+     "y": 64,
+     "r": 18,
+     "color": "white"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M0 212C80 190 170 204 340 186V260H0Z",
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A public night at the observatory: tickets, a telescope, and distances too big to write out."
+    },
+    {
+     "md": "Every question uses this unit: the order of operations, powers, squares and powers of ten."
+    }
+   ]
+  },
+  {
+   "id": "tickets",
+   "type": "input",
+   "prompt": "You buy 3 tickets at \\$12 each and one \\$5 parking pass. What is **3 × 12 + 5**?",
+   "answer": 41,
+   "explain": "Multiply first: 36. Then add 5.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 51,
+     "feedback": "That adds 12 + 5 first. Multiply 3 × 12 first."
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "type": "choice",
+   "prompt": "One telescope has a mirror 8 inches wide. Another has a mirror 16 inches wide. How much more light does the bigger mirror collect?",
+   "options": [
+    "4 times as much",
+    "Twice as much",
+    "8 times as much"
+   ],
+   "answer": 0,
+   "explain": "Light collected goes with the mirror's area. Twice the width is 2 × 2 = 4 times the area.",
+   "feedback": [
+    null,
+    "It's twice as wide, but area doubles in two directions.",
+    "Two directions, each doubled: 2 × 2."
+   ]
+  },
+  {
+   "id": "lawn",
+   "type": "input",
+   "prompt": "The viewing lawn is a square of **64 square yards**. How long is each side?",
+   "answer": 8,
+   "explain": "√64 = 8, because 8 × 8 = 64.",
+   "review": false,
+   "unit": "yards"
+  },
+  {
+   "id": "star",
+   "type": "choice",
+   "prompt": "The nearest star after the Sun is about 25,000,000,000,000 miles away. Which is that in scientific notation?",
+   "options": [
+    "2.5 × $10^{13}$",
+    "25 × $10^{13}$",
+    "2.5 × $10^{12}$"
+   ],
+   "answer": 0,
+   "explain": "The decimal point slides 13 places to sit after the 2.",
+   "feedback": [
+    null,
+    "That would be ten times too big. Only one digit goes in front of the point.",
+    "Count again: 12 zeros, plus one more place to get past the 5."
+   ],
+   "review": false
+  },
+  {
+   "id": "clusters",
+   "type": "input",
+   "prompt": "A star cluster holds about $10^{3}$ stars. The galaxy holds about $10^{11}$. How many clusters' worth is that? It's 10 to what power?",
+   "answer": 8,
+   "explain": "11 − 3 = 8.",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "You're dividing, so subtract the exponents."
+    }
+   ]
+  },
+  {
+   "id": "power-first",
+   "type": "input",
+   "prompt": "What is **2 × $3^{2}$**?",
+   "answer": 18,
+   "explain": "Powers come before multiplying: $3^{2}$ = 9, then 2 × 9 = 18.",
+   "mistakes": [
+    {
+     "answer": 36,
+     "feedback": "That does 2 × 3 first. The power goes first: $3^{2}$ = 9."
+    }
+   ]
+  },
+  {
+   "id": "wave",
+   "type": "choice",
+   "prompt": "Green light has a wavelength of about 5 × $10^{-4}$ mm. Which decimal is that?",
+   "options": [
+    "0.0005 mm",
+    "0.005 mm",
+    "−5,000 mm"
+   ],
+   "answer": 0,
+   "explain": "The 5 sits in the fourth decimal place.",
+   "feedback": [
+    null,
+    "That's 5 × $10^{-3}$.",
+    "A negative exponent makes a small number, not a negative one."
+   ],
+   "review": false
+  },
+  {
+   "id": "doublings",
+   "type": "input",
+   "prompt": "A camera sensor's brightness setting doubles 6 times. By what factor does it go up? That's $2^{6}$.",
+   "answer": 64,
+   "explain": "2, 4, 8, 16, 32, 64.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "That's 2 × 6. Doubling six times is 2 multiplied by itself six times."
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is **4 + 6 × 2**?",
+   "answer": 16,
+   "explain": "6 × 2 = 12, then 4 + 12.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Multiply before you add."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is $2^{4}$?",
+   "answer": 16,
+   "explain": "2 × 2 × 2 × 2.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "That's 2 × 4, or $2^{3}$. Multiply four 2s."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "What is **√25**?",
+   "answer": 5,
+   "explain": "5 × 5 = 25.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which is 4,000 in scientific notation?",
+   "options": [
+    "4 × $10^{3}$",
+    "4 × $10^{4}$",
+    "40 × $10^{3}$"
+   ],
+   "answer": 0,
+   "explain": "Three zeros.",
+   "feedback": [
+    null,
+    "That's 40,000.",
+    "That's 40,000."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A poster twice as wide and twice as tall needs twice the paper.",
+   "answer": false,
+   "explain": "It needs 2 × 2 = 4 times the paper.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "$10^{5}$ ÷ $10^{2}$ = 10 to what power?",
+   "answer": 3,
+   "explain": "5 − 2 = 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which is $10^{-1}$?",
+   "options": [
+    "0.1",
+    "−10",
+    "−1"
+   ],
+   "answer": 0,
+   "explain": "One step below 1 on the ladder of tens.",
+   "feedback": [
+    null,
+    "Negative exponents give small numbers, not negative ones.",
+    "The exponent is −1, but the number is a tenth."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

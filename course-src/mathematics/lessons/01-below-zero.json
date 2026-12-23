@@ -1,0 +1,881 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "night",
+   "type": "scene",
+   "title": "A cold night",
+   "alt": "A number line from negative 10 to 10 with a marker at 5.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 160H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 153V167M40.4 153V167M54.8 153V167M69.2 153V167M83.6 153V167M98 153V167M112.4 153V167M126.8 153V167M141.2 153V167M155.6 153V167M170 153V167M184.4 153V167M198.8 153V167M213.2 153V167M227.6 153V167M242 153V167M256.4 153V167M270.8 153V167M285.2 153V167M299.6 153V167M314 153V167",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 189,
+     "text": "−10",
+     "size": 14
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 98,
+     "y": 189,
+     "text": "−5",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 170,
+     "y": 189,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl15",
+     "shape": "text",
+     "x": 242,
+     "y": 189,
+     "text": "5",
+     "size": 14
+    },
+    {
+     "id": "nl20",
+     "shape": "text",
+     "x": 314,
+     "y": 189,
+     "text": "10",
+     "size": 14
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M242 146Q206 98 170 146M178.4 142.7L170 146L170.8 137",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h1t",
+     "shape": "text",
+     "x": 206,
+     "y": 112,
+     "text": "5 colder",
+     "size": 14,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 242,
+     "y": 160,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "5 °F at dinner",
+     "size": 21
+    }
+   ],
+   "frames": [
+    {
+     "md": "A winter evening. It's **5 °F** at dinner, and by dawn it will be **12 degrees colder**."
+    },
+    {
+     "md": "Five degrees colder brings you to zero. But the night isn't done: there are 7 more degrees to fall. Where do they go?",
+     "set": {
+      "m": {
+       "x": 170.0
+      },
+      "h1": {
+       "o": 1
+      },
+      "h1t": {
+       "o": 1
+      },
+      "r": {
+       "text": "0 °F, and still falling"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "type": "scene",
+   "title": "The line keeps going",
+   "alt": "A number line. The marker goes from 5 down past zero to negative 7.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 160H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 153V167M40.4 153V167M54.8 153V167M69.2 153V167M83.6 153V167M98 153V167M112.4 153V167M126.8 153V167M141.2 153V167M155.6 153V167M170 153V167M184.4 153V167M198.8 153V167M213.2 153V167M227.6 153V167M242 153V167M256.4 153V167M270.8 153V167M285.2 153V167M299.6 153V167M314 153V167",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 189,
+     "text": "−10",
+     "size": 14
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 98,
+     "y": 189,
+     "text": "−5",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 170,
+     "y": 189,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl15",
+     "shape": "text",
+     "x": 242,
+     "y": 189,
+     "text": "5",
+     "size": 14
+    },
+    {
+     "id": "nl20",
+     "shape": "text",
+     "x": 314,
+     "y": 189,
+     "text": "10",
+     "size": 14
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M242 146Q206 98 170 146M178.4 142.7L170 146L170.8 137",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M170 146Q119.6 90 69.2 146M77.8 143.4L69.2 146L70.8 137.1",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h2t",
+     "shape": "text",
+     "x": 119.6,
+     "y": 108,
+     "text": "7 colder",
+     "size": 14,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "neg",
+     "shape": "text",
+     "x": 98,
+     "y": 226,
+     "text": "negative numbers",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "pos",
+     "shape": "text",
+     "x": 242,
+     "y": 226,
+     "text": "positive numbers",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 170,
+     "y": 160,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "0",
+     "size": 22
+    }
+   ],
+   "frames": [
+    {
+     "md": "Zero isn't the end of the line. It's one **marked point**, and the line runs on past it."
+    },
+    {
+     "md": "Numbers left of zero are **negative**. They're written with a minus sign: −1, −2, −3. Say “negative three”.",
+     "set": {
+      "neg": {
+       "o": 1
+      },
+      "pos": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Seven more degrees of cold land on **−7**. So 5 − 12 = −7: seven below zero.",
+     "set": {
+      "m": {
+       "x": 69.2
+      },
+      "h2": {
+       "o": 1
+      },
+      "h2t": {
+       "o": 1
+      },
+      "r": {
+       "text": "5 − 12 = −7"
+      }
+     },
+     "more": "Yes. Zero on a Fahrenheit thermometer is just where its inventor put the mark. Nothing special happens to the air there, so the scale keeps going below it.",
+     "ask": "Is −7 a real temperature?"
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "type": "input",
+   "prompt": "It's **{=a} °F** and the temperature falls **{=d} degrees**. What is it now?",
+   "answer": "=a-d",
+   "explain": "{=a} of the drop gets you to zero. The other {=d-a} take you to {=a-d}.",
+   "vars": {
+    "a": [
+     2,
+     3,
+     4
+    ],
+    "d": [
+     6,
+     8,
+     9
+    ]
+   },
+   "unit": "°F",
+   "mistakes": [
+    {
+     "answer": "=d-a",
+     "feedback": "That's how far below zero you end up. Below zero needs a minus sign."
+    },
+    {
+     "answer": "=a+d",
+     "feedback": "Falling means moving left on the line, so subtract."
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "type": "scene",
+   "title": "Which is colder?",
+   "alt": "A number line with markers at negative 8 and negative 3.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 150H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 143V157M40.4 143V157M54.8 143V157M69.2 143V157M83.6 143V157M98 143V157M112.4 143V157M126.8 143V157M141.2 143V157M155.6 143V157M170 143V157M184.4 143V157M198.8 143V157M213.2 143V157M227.6 143V157M242 143V157M256.4 143V157M270.8 143V157M285.2 143V157M299.6 143V157M314 143V157",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 179,
+     "text": "−10",
+     "size": 14
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 98,
+     "y": 179,
+     "text": "−5",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 170,
+     "y": 179,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl15",
+     "shape": "text",
+     "x": 242,
+     "y": 179,
+     "text": "5",
+     "size": 14
+    },
+    {
+     "id": "nl20",
+     "shape": "text",
+     "x": 314,
+     "y": 179,
+     "text": "10",
+     "size": 14
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 54.8,
+     "y": 150,
+     "r": 10,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 126.8,
+     "y": 150,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 54.8,
+     "y": 122,
+     "text": "−8",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 126.8,
+     "y": 122,
+     "text": "−3",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "path",
+     "d": "M54.8 204H170",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "path",
+     "d": "M126.8 230H170",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "d1t",
+     "shape": "text",
+     "x": 180,
+     "y": 209,
+     "text": "8 from zero",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "d2t",
+     "shape": "text",
+     "x": 180,
+     "y": 235,
+     "text": "3 from zero",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "colder  ←      → warmer",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two cold mornings: **−8 °F** and **−3 °F**. Which is colder? On the line, **further left is always less**."
+    },
+    {
+     "md": "−8 sits left of −3, so −8 is less, even though 8 is bigger than 3. The number without its sign tells you how **far from zero** you are.",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "d1t": {
+       "o": 1
+      },
+      "d2t": {
+       "o": 1
+      },
+      "r": {
+       "text": "−8 is less than −3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coldest",
+   "type": "choice",
+   "prompt": "Which of these temperatures is the coldest?",
+   "options": [
+    "−15 °F",
+    "−2 °F",
+    "0 °F",
+    "5 °F"
+   ],
+   "answer": 0,
+   "explain": "−15 is furthest left on the line, so it's the least.",
+   "feedback": [
+    null,
+    "It's below zero, but only just. −15 is much further left.",
+    "Zero isn't the bottom. Every negative number is less than zero.",
+    "That's the warmest of the four."
+   ]
+  },
+  {
+   "id": "warm",
+   "type": "scene",
+   "title": "Coming back up",
+   "alt": "A number line. The marker goes from negative 7 up to 3.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 160H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 153V167M40.4 153V167M54.8 153V167M69.2 153V167M83.6 153V167M98 153V167M112.4 153V167M126.8 153V167M141.2 153V167M155.6 153V167M170 153V167M184.4 153V167M198.8 153V167M213.2 153V167M227.6 153V167M242 153V167M256.4 153V167M270.8 153V167M285.2 153V167M299.6 153V167M314 153V167",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 189,
+     "text": "−10",
+     "size": 14
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 98,
+     "y": 189,
+     "text": "−5",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 170,
+     "y": 189,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl15",
+     "shape": "text",
+     "x": 242,
+     "y": 189,
+     "text": "5",
+     "size": 14
+    },
+    {
+     "id": "nl20",
+     "shape": "text",
+     "x": 314,
+     "y": 189,
+     "text": "10",
+     "size": 14
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M69.2 146Q119.6 90 170 146M168.4 137.1L170 146L161.4 143.4",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M170 146Q191.6 110 213.2 146M213.3 137L213.2 146L205.2 141.8",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M170 146Q206 98 242 146M241.2 137L242 146L233.6 142.7",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h1t",
+     "shape": "text",
+     "x": 119.6,
+     "y": 108,
+     "text": "7",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h2t",
+     "shape": "text",
+     "x": 191.6,
+     "y": 118,
+     "text": "3",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h3t",
+     "shape": "text",
+     "x": 206,
+     "y": 112,
+     "text": "5",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 69.2,
+     "y": 160,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "−7 °F at dawn",
+     "size": 21
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Subtracting moves left. Adding moves right.** By noon it's 10 degrees warmer than −7."
+    },
+    {
+     "md": "The first 7 degrees bring you back to zero.",
+     "set": {
+      "m": {
+       "x": 170.0
+      },
+      "h1": {
+       "o": 1
+      },
+      "h1t": {
+       "o": 1
+      },
+      "r": {
+       "text": "7 of the 10 used"
+      }
+     }
+    },
+    {
+     "md": "The 3 that are left land on **3**. So −7 + 10 = 3.",
+     "set": {
+      "m": {
+       "x": 213.2
+      },
+      "h2": {
+       "o": 1
+      },
+      "h2t": {
+       "o": 1
+      },
+      "r": {
+       "text": "−7 + 10 = 3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rise",
+   "type": "input",
+   "prompt": "It's **−{=a} °F** at dawn and **{=u} degrees** warmer by noon. What is it at noon?",
+   "answer": "=u-a",
+   "explain": "{=a} degrees get you up to zero. The {=u-a} left over land on {=u-a}.",
+   "vars": {
+    "a": [
+     4,
+     5,
+     6
+    ],
+    "u": [
+     9,
+     10,
+     12
+    ]
+   },
+   "unit": "°F",
+   "mistakes": [
+    {
+     "answer": "=a+u",
+     "feedback": "You started below zero. Part of the warming is spent getting back up to zero."
+    },
+    {
+     "answer": "=a-u",
+     "feedback": "Warmer means moving right. You end above zero here."
+    }
+   ]
+  },
+  {
+   "id": "apart",
+   "type": "input",
+   "prompt": "One town is at **−7 °F** and another is at **5 °F**. How many degrees apart are they?",
+   "answer": 12,
+   "explain": "From −7 up to zero is 7. From zero up to 5 is 5 more. 7 + 5 = 12.",
+   "pic": {
+    "scene": "warm",
+    "frame": 0,
+    "set": {
+     "r": {
+      "text": "how far from −7 to 5?"
+     }
+    }
+   },
+   "after": {
+    "h1": {
+     "o": 1
+    },
+    "h1t": {
+     "o": 1
+    },
+    "h3": {
+     "o": 1
+    },
+    "h3t": {
+     "o": 1
+    },
+    "m": {
+     "x": 242.0
+    },
+    "r": {
+     "text": "7 + 5 = 12"
+    }
+   },
+   "unit": "degrees",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That's 7 − 5. The towns are on opposite sides of zero, so the two distances add."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Numbers left of zero are {{negative}}. Subtracting moves {{left}} on the number line, and adding moves {{right}}.",
+   "distractors": [
+    "positive",
+    "up"
+   ],
+   "explain": "Left is less, right is more, and zero is only a point on the way.",
+   "label": "The rule"
+  },
+  {
+   "id": "sort",
+   "type": "order",
+   "prompt": "Put these in order, coldest first.",
+   "items": [
+    "−12 °F",
+    "−5 °F",
+    "0 °F",
+    "3 °F"
+   ],
+   "explain": "Read them off the line from left to right: −12, −5, 0, 3.",
+   "review": false
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It was 5 °F at dinner and 12 degrees colder at dawn. What did the thermometer say?",
+   "options": [
+    "−7 °F, seven below zero",
+    "7 °F, the drop minus the start",
+    "0 °F, it can't go lower"
+   ],
+   "answer": 0,
+   "explain": "5 down to zero, then 7 more: −7.",
+   "feedback": [
+    null,
+    "7 is how far past zero it went. Past zero on the cold side is −7.",
+    "Zero is a mark on the scale, not a floor."
+   ],
+   "review": false,
+   "label": "Back to the cold night"
+  },
+  {
+   "id": "bank",
+   "type": "input",
+   "prompt": "You have **\\$40** in your account and a **\\$60** bill is paid from it. What does your balance say? Use a minus sign if it's below zero.",
+   "answer": -20,
+   "explain": "\\$40 of the bill empties the account. The other \\$20 puts it at −20: you owe the bank \\$20.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "It went \\$20 past zero. Below zero is written −20."
+    }
+   ]
+  },
+  {
+   "id": "elevator",
+   "type": "input",
+   "prompt": "In a building, the lobby is floor 0 and the parking levels are −1 and −2. You get in on **floor 3** and ride down **5 floors**. Which floor are you on?",
+   "answer": -2,
+   "explain": "Three floors down is the lobby, floor 0. Two more is −2.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "You passed the lobby on the way down, so it's −2."
+    }
+   ]
+  },
+  {
+   "id": "lesser",
+   "type": "choice",
+   "prompt": "Which number is less: **−20** or **−3**?",
+   "options": [
+    "−20",
+    "−3",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "−20 is further left on the line. Owing \\$20 is worse than owing \\$3.",
+   "feedback": [
+    null,
+    "3 is the smaller distance from zero, but −3 sits to the right of −20.",
+    "They're 17 apart."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "valley",
+   "type": "input",
+   "prompt": "The floor of Death Valley is about **−280 feet**: 280 feet below sea level. A hill nearby is at **120 feet**. How many feet higher is the hilltop than the valley floor?",
+   "answer": 400,
+   "explain": "280 feet up to sea level, then 120 more: 400.",
+   "pool": true,
+   "review": false,
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 160,
+     "feedback": "They're on opposite sides of zero, so add the two distances."
+    }
+   ]
+  },
+  {
+   "id": "greater",
+   "type": "truefalse",
+   "prompt": "−10 is greater than −2.",
+   "answer": false,
+   "explain": "−10 is further left, so it's less. −2 is the greater one.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sub",
+   "type": "input",
+   "prompt": "A submarine is at **−300 feet** and rises **100 feet**. What is its depth now? Use a minus sign.",
+   "answer": -200,
+   "explain": "Rising is adding: −300 + 100 = −200. Still under water.",
+   "pool": true,
+   "review": false,
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": -400,
+     "feedback": "Rising moves toward zero, not away from it."
+    }
+   ]
+  }
+ ]
+}

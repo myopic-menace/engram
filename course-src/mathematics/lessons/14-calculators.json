@@ -1,0 +1,808 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "two-calcs",
+   "type": "scene",
+   "title": "Same keys, two answers",
+   "alt": "Two calculators after the same sum. One shows 20 and the other shows 14.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "d": "M56 52H136Q152 52 152 68V208Q152 224 136 224H56Q40 224 40 208V68Q40 52 56 52Z",
+     "color": "slate"
+    },
+    {
+     "id": "ad",
+     "shape": "path",
+     "d": "M59 66H133Q140 66 140 73V101Q140 108 133 108H59Q52 108 52 101V73Q52 66 59 66Z",
+     "color": "sand"
+    },
+    {
+     "id": "av",
+     "shape": "text",
+     "x": 132,
+     "y": 96,
+     "text": "20",
+     "size": 26,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "ak",
+     "shape": "dots",
+     "at": [
+      [
+       68,
+       134
+      ],
+      [
+       96,
+       134
+      ],
+      [
+       124,
+       134
+      ],
+      [
+       68,
+       159
+      ],
+      [
+       96,
+       159
+      ],
+      [
+       124,
+       159
+      ],
+      [
+       68,
+       184
+      ],
+      [
+       96,
+       184
+      ],
+      [
+       124,
+       184
+      ],
+      [
+       68,
+       209
+      ],
+      [
+       96,
+       209
+      ],
+      [
+       124,
+       209
+      ]
+     ],
+     "n": 12,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 96,
+     "y": 40,
+     "text": "basic calculator",
+     "size": 15
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "d": "M204 52H284Q300 52 300 68V208Q300 224 284 224H204Q188 224 188 208V68Q188 52 204 52Z",
+     "color": "slate"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M207 66H281Q288 66 288 73V101Q288 108 281 108H207Q200 108 200 101V73Q200 66 207 66Z",
+     "color": "sand"
+    },
+    {
+     "id": "bv",
+     "shape": "text",
+     "x": 280,
+     "y": 96,
+     "text": "14",
+     "size": 26,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "bk",
+     "shape": "dots",
+     "at": [
+      [
+       216,
+       134
+      ],
+      [
+       244,
+       134
+      ],
+      [
+       272,
+       134
+      ],
+      [
+       216,
+       159
+      ],
+      [
+       244,
+       159
+      ],
+      [
+       272,
+       159
+      ],
+      [
+       216,
+       184
+      ],
+      [
+       244,
+       184
+      ],
+      [
+       272,
+       184
+      ],
+      [
+       216,
+       209
+      ],
+      [
+       244,
+       209
+      ],
+      [
+       272,
+       209
+      ]
+     ],
+     "n": 12,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 244,
+     "y": 40,
+     "text": "phone",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Type **2 + 3 × 4** into two calculators. A basic one says **20**. A phone says **14**."
+    },
+    {
+     "md": "Neither is broken. They read the same keys in a different **order**. So which answer is right?"
+    }
+   ]
+  },
+  {
+   "id": "two-ways",
+   "type": "scene",
+   "title": "Two ways to read it",
+   "alt": "The same sum worked two ways: adding first gives 20, multiplying first gives 14.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 88,
+     "y": 84,
+     "text": "2 + 3 × 4",
+     "size": 22
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 88,
+     "y": 132,
+     "text": "5 × 4",
+     "size": 22
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 88,
+     "y": 180,
+     "text": "20",
+     "size": 26
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 252,
+     "y": 84,
+     "text": "2 + 3 × 4",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 252,
+     "y": 132,
+     "text": "2 + 12",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 252,
+     "y": 180,
+     "text": "14",
+     "size": 26,
+     "o": 0
+    },
+    {
+     "id": "ua",
+     "shape": "path",
+     "d": "M40 94H92",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "ub",
+     "shape": "path",
+     "d": "M246 94H300",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 88,
+     "y": 222,
+     "text": "adds first",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 252,
+     "y": 222,
+     "text": "multiplies first",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The basic calculator works out each step as you press the keys. 2 + 3 = 5 comes first, then × 4. It says 20."
+    },
+    {
+     "md": "The phone waits for the whole sum. It does 3 × 4 = 12 first, then adds the 2. It says 14.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "ub": {
+       "o": 1
+      },
+      "nb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A written sum has to mean one thing to everyone. The agreed rule: **multiply and divide before you add and subtract**. So 14 is right.",
+     "set": {
+      "r": {
+       "text": "multiply before you add"
+      },
+      "a2": {
+       "o": 0.3
+      },
+      "a1": {
+       "o": 0.3
+      },
+      "a0": {
+       "o": 0.3
+      },
+      "ua": {
+       "o": 0.3
+      },
+      "na": {
+       "o": 0.3
+      }
+     },
+     "more": "Multiplying is repeated adding: 3 × 4 is one chunk, 4 + 4 + 4. The rule keeps each chunk together. It also matches how we talk: “two, plus three fours”.",
+     "ask": "Why that way round?"
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "input",
+   "prompt": "What is **{=a} + {=b} × {=c}**?",
+   "answer": "=a+b*c",
+   "explain": "Multiply first: {=b} × {=c} = {=b*c}. Then add {=a}: {=a+b*c}.",
+   "vars": {
+    "a": [
+     4,
+     5,
+     10
+    ],
+    "b": [
+     2,
+     3
+    ],
+    "c": [
+     3,
+     4
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=(a+b)*c",
+     "feedback": "That adds first. Multiply {=b} × {=c} first, then add the {=a}."
+    }
+   ]
+  },
+  {
+   "id": "div",
+   "type": "input",
+   "prompt": "What is **20 − 12 ÷ 4**?",
+   "answer": 17,
+   "explain": "Divide first: 12 ÷ 4 = 3. Then 20 − 3 = 17.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That subtracts first. Do 12 ÷ 4 first."
+    }
+   ]
+  },
+  {
+   "id": "brackets",
+   "type": "scene",
+   "title": "Brackets go first",
+   "alt": "A sum with brackets: 2 plus 3 in brackets, times 4, is 20.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 170,
+     "y": 82,
+     "text": "(2 + 3) × 4",
+     "size": 26
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 132,
+     "text": "= 5 × 4",
+     "size": 22
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 170,
+     "y": 182,
+     "text": "= 20",
+     "size": 24
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 170,
+     "y": 82,
+     "text": "3 × (4 + 2)",
+     "size": 26,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 132,
+     "text": "= 3 × 6",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 170,
+     "y": 182,
+     "text": "= 18 dollars",
+     "size": 24,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "What if you really do want the adding done first? Put it in **brackets**, also called parentheses. Whatever is in brackets always goes first."
+    },
+    {
+     "md": "Three friends each order a \\$4 coffee and a \\$2 muffin. The total is 3 × (4 + 2) = 3 × 6 = **\\$18**.",
+     "set": {
+      "a0": {
+       "o": 0
+      },
+      "a1": {
+       "o": 0
+      },
+      "a2": {
+       "o": 0
+      },
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "br",
+   "type": "input",
+   "prompt": "What is **(8 − 3) × 2**?",
+   "answer": 10,
+   "explain": "Brackets first: 8 − 3 = 5. Then 5 × 2 = 10.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That's 8 − 3 × 2 without the brackets. The brackets say subtract first."
+    }
+   ]
+  },
+  {
+   "id": "tickets",
+   "type": "choice",
+   "prompt": "Tickets cost \\$10 each, plus a \\$2 fee **on every ticket**. Which sum gives the cost of 4 tickets?",
+   "options": [
+    "4 × (10 + 2)",
+    "4 × 10 + 2",
+    "4 + 10 × 2"
+   ],
+   "answer": 0,
+   "explain": "Each ticket really costs 10 + 2. The brackets keep that together before multiplying by 4.",
+   "feedback": [
+    null,
+    "That charges the \\$2 fee only once.",
+    "That multiplies the price by the fee."
+   ],
+   "review": false
+  },
+  {
+   "id": "ladder",
+   "type": "scene",
+   "title": "The whole order",
+   "alt": "A sum worked left to right, then the full order of operations as four steps.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 170,
+     "y": 82,
+     "text": "10 − 4 + 2",
+     "size": 26
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 132,
+     "text": "= 6 + 2",
+     "size": 22
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 170,
+     "y": 182,
+     "text": "= 8",
+     "size": 24
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M50 26H290Q300 26 300 36V58Q300 68 290 68H50Q40 68 40 58V36Q40 26 50 26Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 58,
+     "y": 53,
+     "text": "1 · brackets",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M50 80H290Q300 80 300 90V112Q300 122 290 122H50Q40 122 40 112V90Q40 80 50 80Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 58,
+     "y": 107,
+     "text": "2 · powers, like 3²",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M50 134H290Q300 134 300 144V166Q300 176 290 176H50Q40 176 40 166V144Q40 134 50 134Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 58,
+     "y": 161,
+     "text": "3 · × and ÷, left to right",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M50 188H290Q300 188 300 198V220Q300 230 290 230H50Q40 230 40 220V198Q40 188 50 188Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 58,
+     "y": 215,
+     "text": "4 · + and −, left to right",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Adding and subtracting have the same rank, so do them **left to right**: 10 − 4 + 2 is 6 + 2 = **8**. Multiplying and dividing work the same way."
+    },
+    {
+     "md": "Here's the whole order, top to bottom. Powers are the next lesson: 3² means 3 × 3. Many people remember the order as **PEMDAS**.",
+     "set": {
+      "a0": {
+       "o": 0
+      },
+      "a1": {
+       "o": 0
+      },
+      "a2": {
+       "o": 0
+      },
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     },
+     "more": "Parentheses, Exponents, Multiply and Divide, Add and Subtract. Multiply and divide share a rank, and so do add and subtract. Within a rank, go left to right.",
+     "ask": "What does PEMDAS stand for?"
+    }
+   ]
+  },
+  {
+   "id": "lr",
+   "type": "input",
+   "prompt": "What is **12 − 5 + 3**?",
+   "answer": 10,
+   "explain": "Left to right: 12 − 5 = 7, then 7 + 3 = 10.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "That adds first. With only + and −, work from left to right."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the steps for **2 + (6 − 1) × 3** in the order you'd do them.",
+   "items": [
+    "Brackets: 6 − 1 = 5",
+    "Multiply: 5 × 3 = 15",
+    "Add: 2 + 15 = 17"
+   ],
+   "explain": "Brackets, then multiplying, then adding."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Work out {{brackets}} first. Then multiply and divide, then {{add}} and subtract. Operations of the same rank go from {{left}} to right.",
+   "distractors": [
+    "right",
+    "last"
+   ],
+   "explain": "Brackets, powers, × ÷, + −.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So which calculator was right about 2 + 3 × 4?",
+   "options": [
+    "The phone: 14",
+    "The basic calculator: 20",
+    "Both. It depends on the device"
+   ],
+   "answer": 0,
+   "explain": "Multiply first, then add: 2 + 12 = 14. The basic calculator isn't wrong about its own steps: it just answers each key press as it comes.",
+   "feedback": [
+    null,
+    "It added 2 + 3 before it ever saw the × 4.",
+    "A written sum has one agreed meaning. That's the point of the rule."
+   ],
+   "review": false,
+   "label": "Back to the calculators"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is **6 + 4 ÷ 2**?",
+   "answer": 8,
+   "explain": "Divide first: 4 ÷ 2 = 2. Then 6 + 2 = 8.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "That adds first. Do 4 ÷ 2 first."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is **(6 + 4) ÷ 2**?",
+   "answer": 5,
+   "explain": "Brackets first: 10. Then 10 ÷ 2 = 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "What is **8 ÷ 2 × 4**?",
+   "options": [
+    "16",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "Same rank, so left to right: 8 ÷ 2 = 4, then 4 × 4 = 16.",
+   "feedback": [
+    null,
+    "That does 2 × 4 first. Multiply and divide have the same rank, so go left to right.",
+    "Don't stop after 8 ÷ 2. There's still × 4."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "You buy 2 shirts at \\$15 each and use one \\$5 coupon. What is **2 × 15 − 5**?",
+   "answer": 25,
+   "explain": "30 − 5 = 25.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "3 + 2 × 5 and (3 + 2) × 5 give the same answer.",
+   "answer": false,
+   "explain": "The first is 3 + 10 = 13. The second is 5 × 5 = 25.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "What is **10 − 2 × 3 + 1**?",
+   "answer": 5,
+   "explain": "Multiply first: 2 × 3 = 6. Then left to right: 10 − 6 + 1 = 5.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "Do 2 × 3 before any adding or subtracting."
+    },
+    {
+     "answer": 3,
+     "feedback": "After the multiplying, go left to right: 10 − 6 is 4, then + 1."
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which of these equals 20?",
+   "options": [
+    "(1 + 4) × 4",
+    "1 + 4 × 4",
+    "1 × 4 + 4"
+   ],
+   "answer": 0,
+   "explain": "5 × 4 = 20.",
+   "feedback": [
+    null,
+    "That's 1 + 16 = 17.",
+    "That's 4 + 4 = 8."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
