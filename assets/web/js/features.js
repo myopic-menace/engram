@@ -232,7 +232,7 @@
     // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
     html += '<div class="kicker">Look</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Open to</div></div>' + seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; }) + '</div>' +
-      '<div class="set"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
+      '<div class="set"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div>' + (E.atDesk() ? '<button class="set" style="width:100%;text-align:left" data-act="keys"><div class="t"><div>Keyboard</div><div>Keys for studying without the mouse</div></div></button>' : '') + '</div>';
     html += '<div class="kicker">Goals & score</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +
       '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
@@ -248,7 +248,7 @@
       '<div class="set"><div class="t"><div>Checkpoints</div><div>A pause point every few screens</div></div>' + seg('checkpointEvery', [0, 3, 4, 5], function (v) { return v || 'Off'; }) + '</div></div>';
     html += '<div class="kicker">Streak</div><div class="glass card" style="padding:6px 18px">' + act('pause', 'moon', 'Rest days', rest.length ? 'Paused: ' + rest.map(fmtDay).join(', ') : 'Pause the streak for drill weekends or days off') + '</div>';
     html += '<div class="kicker">Data</div><div class="glass card" style="padding:6px 18px">' +
-      act('export', 'download', 'Export backup', 'Progress, folders and courses in one file') + act('restore', 'upload', 'Restore backup', 'Replaces everything on this phone') +
+      act('export', 'download', 'Export backup', 'Progress, folders and courses in one file') + act('restore', 'upload', 'Restore backup', 'Replaces everything on this device') +
       '<div class="set"><div class="t"><div>Automatic backup</div><div>' + (s.autoBackup === false ? 'Off' : st().autoErr ? 'The last one didn\'t save: ' + esc(st().autoErr) : 'Once a day, to Download/Engram' + (st().autoAt ? ' · last ' + fmtDay(st().autoAt) : '')) + '</div></div><button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button></div>' +
       act('bin', 'trash', 'Recently removed', 'Courses and decks, kept for 30 days') + act('sample', 'book', 'Reinstall sample courses', 'Biology · Calculus: A First Look · Engram Sampler') + '</div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
