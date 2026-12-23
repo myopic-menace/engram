@@ -1,0 +1,1789 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "graft",
+   "type": "scene",
+   "title": "Any cheetah accepts skin from any other. Why are they so alike?",
+   "alt": "Two unrelated cheetahs drawn as spotted animals. A patch of skin moves from one to the other and is accepted.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 100,
+     "y": 86,
+     "d": "M-60 -16Q-60 -30 -44 -30H28Q34 -48 50 -46Q66 -44 64 -28L54 -18L50 -6L48 40H40L36 4H-34L-40 40H-48L-52 0Q-74 -6 -86 -30Q-70 -14 -60 -16Z",
+     "color": "amber"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 230,
+     "y": 186,
+     "d": "M-60 -16Q-60 -30 -44 -30H28Q34 -48 50 -46Q66 -44 64 -28L54 -18L50 -6L48 40H40L36 4H-34L-40 40H-48L-52 0Q-74 -6 -86 -30Q-70 -14 -60 -16Z",
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "dots",
+     "color": "slate",
+     "r": 3,
+     "n": 12,
+     "max": 12,
+     "box": [
+      60,
+      60,
+      76,
+      26
+     ],
+     "seed": 4
+    },
+    {
+     "id": "s2",
+     "shape": "dots",
+     "color": "slate",
+     "r": 3,
+     "n": 12,
+     "max": 12,
+     "box": [
+      190,
+      160,
+      76,
+      26
+     ],
+     "seed": 9
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 100,
+     "y": 72,
+     "d": "M-6 -8H6Q10 -8 10 -4V4Q10 8 6 8H-6Q-10 8 -10 4V-4Q-10 -8 -6 -8Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "tx",
+     "shape": "text",
+     "x": 70,
+     "y": 206,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You know what T cells do to skin from a stranger. In the 1980s, scientists tried it with cheetahs who weren't related."
+    },
+    {
+     "md": "The skin healed in as if it were their own. Nearly **every cheetah is almost a twin** of every other.",
+     "set": {
+      "pt": {
+       "o": 1,
+       "x": 226,
+       "y": 170
+      },
+      "tx": {
+       "text": "Accepted"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tcell",
+   "type": "choice",
+   "prompt": "Why did the T cells leave the strange skin alone?",
+   "options": [
+    "Its holders were nearly the same as their own",
+    "Cheetahs have no T cells of their own",
+    "The skin was dead, so there was nothing to attack"
+   ],
+   "answer": 0,
+   "explain": "Same holders, no alarm. They did reject skin from a house cat.",
+   "feedback": [
+    null,
+    "They do, and they rejected cat skin with them.",
+    "The patch was alive and healed in."
+   ],
+   "review": false
+  },
+  {
+   "id": "bottle",
+   "type": "scene",
+   "title": "Squeezed through a narrow neck",
+   "alt": "Forty beads in many colors. Only four survive, in three colors. The population grows back but only with those colors.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 44,
+     "y": 40,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 80,
+     "y": 40,
+     "r": 12,
+     "color": "pink"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 116,
+     "y": 40,
+     "r": 12,
+     "color": "lav"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 152,
+     "y": 40,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 188,
+     "y": 40,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b5",
+     "shape": "ball",
+     "x": 224,
+     "y": 40,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b6",
+     "shape": "ball",
+     "x": 260,
+     "y": 40,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "b7",
+     "shape": "ball",
+     "x": 296,
+     "y": 40,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "b8",
+     "shape": "ball",
+     "x": 44,
+     "y": 74,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "b9",
+     "shape": "ball",
+     "x": 80,
+     "y": 74,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "b10",
+     "shape": "ball",
+     "x": 116,
+     "y": 74,
+     "r": 12,
+     "color": "pink"
+    },
+    {
+     "id": "b11",
+     "shape": "ball",
+     "x": 152,
+     "y": 74,
+     "r": 12,
+     "color": "lav"
+    },
+    {
+     "id": "b12",
+     "shape": "ball",
+     "x": 188,
+     "y": 74,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "b13",
+     "shape": "ball",
+     "x": 224,
+     "y": 74,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b14",
+     "shape": "ball",
+     "x": 260,
+     "y": 74,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b15",
+     "shape": "ball",
+     "x": 296,
+     "y": 74,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "b16",
+     "shape": "ball",
+     "x": 44,
+     "y": 108,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "b17",
+     "shape": "ball",
+     "x": 80,
+     "y": 108,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "b18",
+     "shape": "ball",
+     "x": 116,
+     "y": 108,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "b19",
+     "shape": "ball",
+     "x": 152,
+     "y": 108,
+     "r": 12,
+     "color": "pink"
+    },
+    {
+     "id": "b20",
+     "shape": "ball",
+     "x": 188,
+     "y": 108,
+     "r": 12,
+     "color": "lav"
+    },
+    {
+     "id": "b21",
+     "shape": "ball",
+     "x": 224,
+     "y": 108,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "b22",
+     "shape": "ball",
+     "x": 260,
+     "y": 108,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b23",
+     "shape": "ball",
+     "x": 296,
+     "y": 108,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b24",
+     "shape": "ball",
+     "x": 44,
+     "y": 142,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b25",
+     "shape": "ball",
+     "x": 80,
+     "y": 142,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "b26",
+     "shape": "ball",
+     "x": 116,
+     "y": 142,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "b27",
+     "shape": "ball",
+     "x": 152,
+     "y": 142,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "b28",
+     "shape": "ball",
+     "x": 188,
+     "y": 142,
+     "r": 12,
+     "color": "pink"
+    },
+    {
+     "id": "b29",
+     "shape": "ball",
+     "x": 224,
+     "y": 142,
+     "r": 12,
+     "color": "lav"
+    },
+    {
+     "id": "b30",
+     "shape": "ball",
+     "x": 260,
+     "y": 142,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "b31",
+     "shape": "ball",
+     "x": 296,
+     "y": 142,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b32",
+     "shape": "ball",
+     "x": 44,
+     "y": 176,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b33",
+     "shape": "ball",
+     "x": 80,
+     "y": 176,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b34",
+     "shape": "ball",
+     "x": 116,
+     "y": 176,
+     "r": 12,
+     "color": "leaf"
+    },
+    {
+     "id": "b35",
+     "shape": "ball",
+     "x": 152,
+     "y": 176,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "b36",
+     "shape": "ball",
+     "x": 188,
+     "y": 176,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "b37",
+     "shape": "ball",
+     "x": 224,
+     "y": 176,
+     "r": 12,
+     "color": "pink"
+    },
+    {
+     "id": "b38",
+     "shape": "ball",
+     "x": 260,
+     "y": 176,
+     "r": 12,
+     "color": "lav"
+    },
+    {
+     "id": "b39",
+     "shape": "ball",
+     "x": 296,
+     "y": 176,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 44,
+     "y": 40,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 80,
+     "y": 40,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 116,
+     "y": 40,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "ball",
+     "x": 152,
+     "y": 40,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "ball",
+     "x": 188,
+     "y": 40,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n5",
+     "shape": "ball",
+     "x": 224,
+     "y": 40,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n6",
+     "shape": "ball",
+     "x": 260,
+     "y": 40,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n7",
+     "shape": "ball",
+     "x": 296,
+     "y": 40,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n8",
+     "shape": "ball",
+     "x": 44,
+     "y": 74,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n9",
+     "shape": "ball",
+     "x": 80,
+     "y": 74,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n10",
+     "shape": "ball",
+     "x": 116,
+     "y": 74,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n11",
+     "shape": "ball",
+     "x": 152,
+     "y": 74,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n12",
+     "shape": "ball",
+     "x": 188,
+     "y": 74,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n13",
+     "shape": "ball",
+     "x": 224,
+     "y": 74,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n14",
+     "shape": "ball",
+     "x": 260,
+     "y": 74,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n15",
+     "shape": "ball",
+     "x": 296,
+     "y": 74,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n16",
+     "shape": "ball",
+     "x": 44,
+     "y": 108,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n17",
+     "shape": "ball",
+     "x": 80,
+     "y": 108,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n18",
+     "shape": "ball",
+     "x": 116,
+     "y": 108,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n19",
+     "shape": "ball",
+     "x": 152,
+     "y": 108,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n20",
+     "shape": "ball",
+     "x": 188,
+     "y": 108,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n21",
+     "shape": "ball",
+     "x": 224,
+     "y": 108,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n22",
+     "shape": "ball",
+     "x": 260,
+     "y": 108,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n23",
+     "shape": "ball",
+     "x": 296,
+     "y": 108,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n24",
+     "shape": "ball",
+     "x": 44,
+     "y": 142,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n25",
+     "shape": "ball",
+     "x": 80,
+     "y": 142,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n26",
+     "shape": "ball",
+     "x": 116,
+     "y": 142,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n27",
+     "shape": "ball",
+     "x": 152,
+     "y": 142,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n28",
+     "shape": "ball",
+     "x": 188,
+     "y": 142,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n29",
+     "shape": "ball",
+     "x": 224,
+     "y": 142,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n30",
+     "shape": "ball",
+     "x": 260,
+     "y": 142,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n31",
+     "shape": "ball",
+     "x": 296,
+     "y": 142,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n32",
+     "shape": "ball",
+     "x": 44,
+     "y": 176,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n33",
+     "shape": "ball",
+     "x": 80,
+     "y": 176,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n34",
+     "shape": "ball",
+     "x": 116,
+     "y": 176,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n35",
+     "shape": "ball",
+     "x": 152,
+     "y": 176,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n36",
+     "shape": "ball",
+     "x": 188,
+     "y": 176,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n37",
+     "shape": "ball",
+     "x": 224,
+     "y": 176,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n38",
+     "shape": "ball",
+     "x": 260,
+     "y": 176,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n39",
+     "shape": "ball",
+     "x": 296,
+     "y": 176,
+     "r": 12,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "Many cheetahs, many versions",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each bead is a cheetah, each color a different version of a gene. Long ago there was plenty of variety."
+    },
+    {
+     "md": "Then disaster. About 12,000 years ago, as the ice age ended, nearly all of them died. **A handful** were left.",
+     "set": {
+      "b0": {
+       "o": 0
+      },
+      "b1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "b3": {
+       "o": 0
+      },
+      "b4": {
+       "o": 0
+      },
+      "b5": {
+       "o": 0
+      },
+      "b6": {
+       "o": 0
+      },
+      "b7": {
+       "o": 0
+      },
+      "b8": {
+       "o": 0
+      },
+      "b9": {
+       "o": 0
+      },
+      "b10": {
+       "o": 0
+      },
+      "b12": {
+       "o": 0
+      },
+      "b13": {
+       "o": 0
+      },
+      "b14": {
+       "o": 0
+      },
+      "b15": {
+       "o": 0
+      },
+      "b16": {
+       "o": 0
+      },
+      "b17": {
+       "o": 0
+      },
+      "b18": {
+       "o": 0
+      },
+      "b19": {
+       "o": 0
+      },
+      "b20": {
+       "o": 0
+      },
+      "b21": {
+       "o": 0
+      },
+      "b23": {
+       "o": 0
+      },
+      "b24": {
+       "o": 0
+      },
+      "b25": {
+       "o": 0
+      },
+      "b26": {
+       "o": 0
+      },
+      "b28": {
+       "o": 0
+      },
+      "b29": {
+       "o": 0
+      },
+      "b31": {
+       "o": 0
+      },
+      "b32": {
+       "o": 0
+      },
+      "b33": {
+       "o": 0
+      },
+      "b34": {
+       "o": 0
+      },
+      "b35": {
+       "o": 0
+      },
+      "b36": {
+       "o": 0
+      },
+      "b37": {
+       "o": 0
+      },
+      "b38": {
+       "o": 0
+      },
+      "b39": {
+       "o": 0
+      },
+      "tt": {
+       "text": "The bottleneck"
+      }
+     }
+    },
+    {
+     "md": "They bred, and their numbers grew back. But the lost colors **never returned**. This is called a **bottleneck**.",
+     "set": {
+      "n0": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      },
+      "n5": {
+       "o": 1
+      },
+      "n6": {
+       "o": 1
+      },
+      "n7": {
+       "o": 1
+      },
+      "n8": {
+       "o": 1
+      },
+      "n9": {
+       "o": 1
+      },
+      "n10": {
+       "o": 1
+      },
+      "n11": {
+       "o": 1
+      },
+      "n12": {
+       "o": 1
+      },
+      "n13": {
+       "o": 1
+      },
+      "n14": {
+       "o": 1
+      },
+      "n15": {
+       "o": 1
+      },
+      "n16": {
+       "o": 1
+      },
+      "n17": {
+       "o": 1
+      },
+      "n18": {
+       "o": 1
+      },
+      "n19": {
+       "o": 1
+      },
+      "n20": {
+       "o": 1
+      },
+      "n21": {
+       "o": 1
+      },
+      "n22": {
+       "o": 1
+      },
+      "n23": {
+       "o": 1
+      },
+      "n24": {
+       "o": 1
+      },
+      "n25": {
+       "o": 1
+      },
+      "n26": {
+       "o": 1
+      },
+      "n27": {
+       "o": 1
+      },
+      "n28": {
+       "o": 1
+      },
+      "n29": {
+       "o": 1
+      },
+      "n30": {
+       "o": 1
+      },
+      "n31": {
+       "o": 1
+      },
+      "n32": {
+       "o": 1
+      },
+      "n33": {
+       "o": 1
+      },
+      "n34": {
+       "o": 1
+      },
+      "n35": {
+       "o": 1
+      },
+      "n36": {
+       "o": 1
+      },
+      "n37": {
+       "o": 1
+      },
+      "n38": {
+       "o": 1
+      },
+      "n39": {
+       "o": 1
+      },
+      "b0": {
+       "o": 0
+      },
+      "b1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "b3": {
+       "o": 0
+      },
+      "b4": {
+       "o": 0
+      },
+      "b5": {
+       "o": 0
+      },
+      "b6": {
+       "o": 0
+      },
+      "b7": {
+       "o": 0
+      },
+      "b8": {
+       "o": 0
+      },
+      "b9": {
+       "o": 0
+      },
+      "b10": {
+       "o": 0
+      },
+      "b11": {
+       "o": 0
+      },
+      "b12": {
+       "o": 0
+      },
+      "b13": {
+       "o": 0
+      },
+      "b14": {
+       "o": 0
+      },
+      "b15": {
+       "o": 0
+      },
+      "b16": {
+       "o": 0
+      },
+      "b17": {
+       "o": 0
+      },
+      "b18": {
+       "o": 0
+      },
+      "b19": {
+       "o": 0
+      },
+      "b20": {
+       "o": 0
+      },
+      "b21": {
+       "o": 0
+      },
+      "b22": {
+       "o": 0
+      },
+      "b23": {
+       "o": 0
+      },
+      "b24": {
+       "o": 0
+      },
+      "b25": {
+       "o": 0
+      },
+      "b26": {
+       "o": 0
+      },
+      "b27": {
+       "o": 0
+      },
+      "b28": {
+       "o": 0
+      },
+      "b29": {
+       "o": 0
+      },
+      "b30": {
+       "o": 0
+      },
+      "b31": {
+       "o": 0
+      },
+      "b32": {
+       "o": 0
+      },
+      "b33": {
+       "o": 0
+      },
+      "b34": {
+       "o": 0
+      },
+      "b35": {
+       "o": 0
+      },
+      "b36": {
+       "o": 0
+      },
+      "b37": {
+       "o": 0
+      },
+      "b38": {
+       "o": 0
+      },
+      "b39": {
+       "o": 0
+      },
+      "tt": {
+       "text": "Many cheetahs, few versions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grow-back",
+   "type": "choice",
+   "prompt": "After the bottleneck, cheetah numbers rose again. Why didn't the variety?",
+   "options": [
+    "The lost versions had no one left to pass them on",
+    "The new cheetahs were all born as identical twins",
+    "Fast animals need fewer genes"
+   ],
+   "answer": 0,
+   "explain": "New versions come only from new copying mistakes, and that takes a very long time.",
+   "feedback": [
+    null,
+    "They were born normally, just from very few families.",
+    "They have as many genes as any cat. The versions are what's alike."
+   ],
+   "pic": {
+    "scene": "bottle",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "n0": {
+     "o": 1
+    },
+    "n1": {
+     "o": 1
+    },
+    "n2": {
+     "o": 1
+    },
+    "n3": {
+     "o": 1
+    },
+    "n4": {
+     "o": 1
+    },
+    "n5": {
+     "o": 1
+    },
+    "n6": {
+     "o": 1
+    },
+    "n7": {
+     "o": 1
+    },
+    "n8": {
+     "o": 1
+    },
+    "n9": {
+     "o": 1
+    },
+    "n10": {
+     "o": 1
+    },
+    "n11": {
+     "o": 1
+    },
+    "n12": {
+     "o": 1
+    },
+    "n13": {
+     "o": 1
+    },
+    "n14": {
+     "o": 1
+    },
+    "n15": {
+     "o": 1
+    },
+    "n16": {
+     "o": 1
+    },
+    "n17": {
+     "o": 1
+    },
+    "n18": {
+     "o": 1
+    },
+    "n19": {
+     "o": 1
+    },
+    "n20": {
+     "o": 1
+    },
+    "n21": {
+     "o": 1
+    },
+    "n22": {
+     "o": 1
+    },
+    "n23": {
+     "o": 1
+    },
+    "n24": {
+     "o": 1
+    },
+    "n25": {
+     "o": 1
+    },
+    "n26": {
+     "o": 1
+    },
+    "n27": {
+     "o": 1
+    },
+    "n28": {
+     "o": 1
+    },
+    "n29": {
+     "o": 1
+    },
+    "n30": {
+     "o": 1
+    },
+    "n31": {
+     "o": 1
+    },
+    "n32": {
+     "o": 1
+    },
+    "n33": {
+     "o": 1
+    },
+    "n34": {
+     "o": 1
+    },
+    "n35": {
+     "o": 1
+    },
+    "n36": {
+     "o": 1
+    },
+    "n37": {
+     "o": 1
+    },
+    "n38": {
+     "o": 1
+    },
+    "n39": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "drift",
+   "type": "scene",
+   "title": "In a small group, luck rules",
+   "alt": "Rows of six beads over generations. By chance alone one color takes over.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "ball",
+     "x": 60,
+     "y": 50,
+     "r": 14,
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "r1",
+     "shape": "ball",
+     "x": 104,
+     "y": 50,
+     "r": 14,
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "r2",
+     "shape": "ball",
+     "x": 148,
+     "y": 50,
+     "r": 14,
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "r3",
+     "shape": "ball",
+     "x": 192,
+     "y": 50,
+     "r": 14,
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "r4",
+     "shape": "ball",
+     "x": 236,
+     "y": 50,
+     "r": 14,
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "r5",
+     "shape": "ball",
+     "x": 280,
+     "y": 50,
+     "r": 14,
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 60,
+     "y": 104,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 104,
+     "y": 104,
+     "r": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 148,
+     "y": 104,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 192,
+     "y": 104,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s4",
+     "shape": "ball",
+     "x": 236,
+     "y": 104,
+     "r": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "s5",
+     "shape": "ball",
+     "x": 280,
+     "y": 104,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "u0",
+     "shape": "ball",
+     "x": 60,
+     "y": 158,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "u1",
+     "shape": "ball",
+     "x": 104,
+     "y": 158,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "u2",
+     "shape": "ball",
+     "x": 148,
+     "y": 158,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "u3",
+     "shape": "ball",
+     "x": 192,
+     "y": 158,
+     "r": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "u4",
+     "shape": "ball",
+     "x": 236,
+     "y": 158,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "u5",
+     "shape": "ball",
+     "x": 280,
+     "y": 158,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v0",
+     "shape": "ball",
+     "x": 60,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "ball",
+     "x": 104,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "ball",
+     "x": 148,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "ball",
+     "x": 192,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v4",
+     "shape": "ball",
+     "x": 236,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v5",
+     "shape": "ball",
+     "x": 280,
+     "y": 212,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Six animals, two versions of a gene. **Neither is better** than the other."
+    },
+    {
+     "md": "Who happens to have young? A storm, a missed meal, a lucky meeting. By chance, one version gets a few more.",
+     "set": {
+      "s0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "s4": {
+       "o": 1
+      },
+      "s5": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Next generation, again by chance, a few more. Then the other one is **gone for good**.",
+     "set": {
+      "u0": {
+       "o": 1
+      },
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      },
+      "u3": {
+       "o": 1
+      },
+      "u4": {
+       "o": 1
+      },
+      "u5": {
+       "o": 1
+      },
+      "v0": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      },
+      "v4": {
+       "o": 1
+      },
+      "v5": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's **genetic drift**. In a crowd of millions, luck evens out. In a handful, it decides.",
+     "ask": "So is it selection or luck?",
+     "more": "Both are always at work. Selection is steady and favors what helps. Drift has no direction. The smaller the group, the more luck can drown out usefulness, so even harmful versions can take over."
+    }
+   ]
+  },
+  {
+   "id": "chance",
+   "type": "input",
+   "prompt": "A herd of **{=10*n}** animals has just **1** carrier of a rare version. What percent of the herd is that?",
+   "answer": "=10/n",
+   "unit": "percent",
+   "explain": "1 out of {=10*n} is {=10/n} in 100. If that one animal has no young, the version is gone.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When few survive, variety is lost in a {{bottleneck}}. In small groups, {{luck}} decides which versions stay. That's genetic {{drift}}.",
+   "distractors": [
+    "selection",
+    "coat"
+   ],
+   "explain": "Drift needs no reason. That's what makes it different from natural selection."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why are cheetahs so alike?",
+   "options": [
+    "All of them come from very few survivors",
+    "They all eat the same food at the same speed",
+    "Evolution made them perfect, so they stopped changing"
+   ],
+   "answer": 0,
+   "explain": "It leaves them fragile: weak sperm, many cubs lost, and one disease could suit them all.",
+   "feedback": [
+    null,
+    "Food doesn't make genes alike.",
+    "They have real problems, and nothing ever stops changing."
+   ],
+   "label": "Back to the cheetahs"
+  },
+  {
+   "id": "disease",
+   "type": "choice",
+   "prompt": "A new virus reaches two herds. One is full of variety, the other nearly identical. Which is in more danger?",
+   "options": [
+    "The identical herd, as one weakness fits all",
+    "The varied herd, as it has more to infect",
+    "Both equally, since the virus is new"
+   ],
+   "answer": 0,
+   "explain": "With variety, someone is likely to resist. That's the best reason to protect it.",
+   "feedback": [
+    null,
+    "More kinds means more chances that some survive.",
+    "New to both, but only one has different answers to try."
+   ],
+   "variants": [
+    {
+     "prompt": "In the 1840s nearly all of Ireland grew one kind of potato from cuttings. A mold arrived. Why was the harm so total?",
+     "options": [
+      "Every plant had the same weakness",
+      "Potatoes have no defenses at all",
+      "The mold only grows on islands"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Some kinds resist it well. They weren't being grown.",
+      "It had crossed the ocean and spread on the mainland too."
+     ],
+     "explain": "No variety, no survivors. A million people died of hunger and illness."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "panther",
+   "type": "choice",
+   "prompt": "By 1995 only about 25 Florida panthers were left, many with heart defects. Eight females were brought in from Texas. What did they bring?",
+   "options": [
+    "Fresh gene versions",
+    "Better hunting habits",
+    "More food for the group"
+   ],
+   "answer": 0,
+   "explain": "The cubs were healthier, and the numbers climbed past a hundred.",
+   "feedback": [
+    null,
+    "Panthers learn from their mothers. The defects were inherited.",
+    "More panthers means more mouths."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "amish",
+   "type": "choice",
+   "prompt": "A rare form of short stature is common in one Amish community. Most families go back to a few hundred settlers. What explains it?",
+   "options": [
+    "One founder happened to carry it",
+    "Farm life makes the gene useful",
+    "The gene spreads by contact"
+   ],
+   "answer": 0,
+   "explain": "It's called the founder effect: a small group takes a random sample of genes along.",
+   "feedback": [
+    null,
+    "Nothing suggests it helps. It's chance.",
+    "Genes pass only to children."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "useless",
+   "type": "choice",
+   "prompt": "A harmless version of a gene became the only one on a tiny island. On the mainland both versions are common. Best guess?",
+   "options": [
+    "Drift. In small groups luck can decide",
+    "Selection. It must be better on islands",
+    "Mutation. Island air changes genes"
+   ],
+   "answer": 0,
+   "explain": "You'd need evidence of an advantage before calling it selection.",
+   "feedback": [
+    null,
+    "Maybe, but nothing here shows an advantage.",
+    "Mutations happen everywhere and don't hit everyone the same way."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "driftgood",
+   "type": "truefalse",
+   "prompt": "Genetic drift always picks the version that helps the animal most.",
+   "answer": false,
+   "explain": "Drift is blind. It can even spread a harmful version, if the group is small enough.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "zoo",
+   "type": "choice",
+   "prompt": "A zoo plans matings for a rare animal using a family tree. What are they trying to avoid?",
+   "options": [
+    "Close relatives having young together",
+    "Two animals from different zoos meeting",
+    "Too many animals being born in spring"
+   ],
+   "answer": 0,
+   "explain": "Relatives often carry the same hidden broken copies. You met that with carriers.",
+   "feedback": [
+    null,
+    "That's just what they arrange, to keep variety.",
+    "The season isn't the worry."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

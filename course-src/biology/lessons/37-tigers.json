@@ -1,0 +1,459 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "rare",
+   "type": "scene",
+   "title": "A forest can hold thousands of deer, but only a few tigers. Why?",
+   "alt": "A forest map with many deer dots and only two tigers.",
+   "items": [
+    {
+     "id": "fo",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M44 30H296Q320 30 320 54V196Q320 220 296 220H44Q20 220 20 196V54Q20 30 44 30Z",
+     "color": "leaf",
+     "o": 0.35
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "sand",
+     "r": 5,
+     "n": 44,
+     "max": 44,
+     "box": [
+      36,
+      46,
+      268,
+      160
+     ],
+     "seed": 4
+    },
+    {
+     "id": "t1",
+     "shape": "ball",
+     "x": 110,
+     "y": 96,
+     "r": 11,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "ball",
+     "x": 236,
+     "y": 160,
+     "r": 11,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "Deer",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Good forest is full of deer."
+    },
+    {
+     "md": "In the same forest live only a handful of tigers. One tiger needs about **50 deer** a year, and a herd of around **500** to take them from.",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "tt": {
+       "text": "Two tigers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "type": "choice",
+   "prompt": "A deer eats a pound of leaves but gains far less than a pound. Where did most of the energy go?",
+   "options": [
+    "It was burned and left as heat",
+    "It stays in the deer as extra weight",
+    "It went back into the soil as light"
+   ],
+   "answer": 0,
+   "explain": "You know the machine: mitochondria turn food into ATP, and ATP ends up as motion and heat.",
+   "feedback": [
+    null,
+    "Then the deer would gain a pound with every pound of leaves.",
+    "Some is dropped as waste, but animals don't give off light."
+   ],
+   "review": false
+  },
+  {
+   "id": "ten",
+   "type": "scene",
+   "title": "Most of the food never makes it up",
+   "alt": "Three bars like a pyramid. Each is about a tenth of the one below. Heat leaves at each step.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 206,
+     "d": "M-140.0 -24H140.0Q150.0 -24 150.0 -14V14Q150.0 24 140.0 24H-140.0Q-150.0 24 -150.0 14V-14Q-150.0 -24 -140.0 -24Z",
+     "color": "leaf",
+     "o": 0.45
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 148,
+     "d": "M-65.0 -24H65.0Q75.0 -24 75.0 -14V14Q75.0 24 65.0 24H-65.0Q-75.0 24 -75.0 14V-14Q-75.0 -24 -65.0 -24Z",
+     "color": "sand",
+     "o": 0.45
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 90,
+     "d": "M-12.0 -24H12.0Q22.0 -24 22.0 -14V14Q22.0 24 12.0 24H-12.0Q-22.0 24 -22.0 14V-14Q-22.0 -24 -12.0 -24Z",
+     "color": "amber",
+     "o": 0.45
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 60,
+     "y": 168,
+     "text": "Plants",
+     "size": 14,
+     "color": "leaf"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 50,
+     "y": 110,
+     "text": "Deer",
+     "size": 14,
+     "color": "sand"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 110,
+     "y": 52,
+     "text": "Tiger",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 170,
+     "y": 211,
+     "text": "10,000",
+     "size": 17
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 153,
+     "text": "1,000",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 95,
+     "text": "100",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "h0",
+     "shape": "flow",
+     "x": 270,
+     "y": 176,
+     "to": [
+      26,
+      -50
+     ],
+     "color": "coral",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "h1",
+     "shape": "flow",
+     "x": 250,
+     "y": 118,
+     "to": [
+      26,
+      -50
+     ],
+     "color": "coral",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 306,
+     "y": 52,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Say the plants in a patch hold **10,000** units of energy."
+    },
+    {
+     "md": "Deer eat some. They burn most of it to walk, stay warm and think. Only about **1,000** ends up as deer.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "h0": {
+       "o": 1
+      },
+      "ht": {
+       "text": "Heat"
+      }
+     }
+    },
+    {
+     "md": "Tigers do the same with the deer. About **100** ends up as tiger. Roughly **a tenth** is passed on at each step.",
+     "ask": "Is it always a tenth?",
+     "more": "It's a rule of thumb. Real numbers run from a few percent to 20 percent. Warm-blooded animals pass on the least, because they burn so much just to stay warm.",
+     "set": {
+      "n2": {
+       "o": 1
+      },
+      "h1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "input",
+   "prompt": "Grass holds **{=1000*n}** units of energy. About a **tenth** is passed on each time. How much reaches a hawk that eats mice that eat grass?",
+   "answer": "=10*n",
+   "unit": "units",
+   "explain": "Two steps: {=1000*n} → {=100*n} in the mice → {=10*n} in the hawk.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     8
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=100*n",
+     "feedback": "That's what reaches the mice. One more step to the hawk."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Only about a {{tenth}} of the energy moves up each step. The rest leaves as {{heat}}. So top hunters are always {{few}}.",
+   "distractors": [
+    "half",
+    "light",
+    "many"
+   ],
+   "explain": "Matter goes around and around. Energy only passes through."
+  },
+  {
+   "id": "five",
+   "type": "choice",
+   "prompt": "Why are there almost no food chains with seven or eight steps?",
+   "options": [
+    "Too little energy is left to live on",
+    "Animals can't grow large enough",
+    "Plants would run out of sunlight"
+   ],
+   "answer": 0,
+   "explain": "After five steps, 10,000 has shrunk to about 1.",
+   "feedback": [
+    null,
+    "Size isn't the limit. A flea can sit at the top.",
+    "The number of steps doesn't change the sun."
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "From most energy to least, in the same patch of land.",
+   "items": [
+    "Plants",
+    "Grasshoppers",
+    "Mice",
+    "Snakes",
+    "Hawks"
+   ],
+   "explain": "Each level lives on what the one below managed to keep."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why are tigers so rare?",
+   "options": [
+    "It takes a huge base of plants and deer to feed one",
+    "They fight and kill each other as soon as two of them meet",
+    "They have fewer young than deer do"
+   ],
+   "answer": 0,
+   "explain": "Hunting by people makes it far worse, but even in perfect forest they'd be few.",
+   "feedback": [
+    null,
+    "They keep apart for the same reason: each needs a big area.",
+    "A tigress can have several cubs at once, more than a deer. Food sets the limit."
+   ],
+   "label": "Back to the forest"
+  },
+  {
+   "id": "beef",
+   "type": "choice",
+   "prompt": "Which feeds more people from one field?",
+   "options": [
+    "Eating the corn grown on it",
+    "Feeding the corn to cattle and eating the beef",
+    "They feed the same number"
+   ],
+   "answer": 0,
+   "explain": "One step fewer, so far less is lost as heat. Cattle do make sense on land where only grass grows.",
+   "feedback": [
+    null,
+    "Most of the corn's energy would leave the cow as heat.",
+    "Count the steps from plant to person."
+   ],
+   "variants": [
+    {
+     "prompt": "Why does a pound of beef take so much more farmland than a pound of beans?",
+     "options": [
+      "The cow burns most of what it eats",
+      "Cows need shade to grow",
+      "Beans can grow without any land"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Shade isn't what costs land. Feed is.",
+      "They need land too, just much less."
+     ],
+     "explain": "A step is a loss. Beans skip one."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "mercury",
+   "type": "choice",
+   "prompt": "Swordfish carry far more mercury than sardines. The mercury in the water is the same. Why?",
+   "options": [
+    "It collects at each step up the food chain",
+    "Swordfish drink more water",
+    "Sardines swim too fast to pick the metal up"
+   ],
+   "answer": 0,
+   "explain": "Energy is lost at each step, but mercury isn't. A big hunter collects it from thousands of meals.",
+   "feedback": [
+    null,
+    "Almost all of it comes with food.",
+    "Speed has nothing to do with it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "snake",
+   "type": "choice",
+   "prompt": "A snake can live for weeks on one mouse. A weasel of the same weight must eat daily. Why?",
+   "options": [
+    "The weasel burns food to stay warm",
+    "The snake's stomach is larger",
+    "Mice have more energy for snakes"
+   ],
+   "answer": 0,
+   "explain": "Cold-blooded animals keep more of what they eat. So the same land feeds more snakes than weasels.",
+   "feedback": [
+    null,
+    "Room isn't the point. Think about heat.",
+    "A mouse is a mouse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "whale",
+   "type": "choice",
+   "prompt": "The biggest animal ever, the blue whale, eats tiny shrimp-like krill. Why does that make sense?",
+   "options": [
+    "Low on the chain there is much more food",
+    "Krill are easier to chew than fish",
+    "Large animals can't digest fish or meat"
+   ],
+   "answer": 0,
+   "explain": "Skip steps and you skip losses. Elephants do the same on land.",
+   "feedback": [
+    null,
+    "It doesn't chew. It strains them by the ton.",
+    "Killer whales are large and eat fish."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "recycle",
+   "type": "truefalse",
+   "prompt": "The energy in a dead tiger returns to the plants through the soil.",
+   "answer": false,
+   "explain": "The **atoms** return. The energy leaves as heat from the microbes that rot it. Plants need new sunlight.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "area",
+   "type": "input",
+   "prompt": "One wolf pack needs **{=50*n}** square miles. A park has **{=500*n}**. How many packs can it feed?",
+   "answer": 10,
+   "unit": "packs",
+   "explain": "{=500*n} ÷ {=50*n} = 10. That's why small parks lose their big hunters first.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,728 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "same-pill",
+   "type": "scene",
+   "title": "Two sore throats, one pill. Why does it cure only one of them?",
+   "alt": "Two people with sore throats take the same pill. One recovers, the other does not.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 95,
+     "y": 130,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.85
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 245,
+     "y": 130,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.85
+    },
+    {
+     "id": "t1",
+     "shape": "ball",
+     "x": 95,
+     "y": 84,
+     "r": 8,
+     "color": "pink"
+    },
+    {
+     "id": "t2",
+     "shape": "ball",
+     "x": 245,
+     "y": 84,
+     "r": 8,
+     "color": "pink"
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 95,
+     "y": 34,
+     "d": "M-9.0 -8.0H9.0Q17.0 -8.0 17.0 0.0V0.0Q17.0 8.0 9.0 8.0H-9.0Q-17.0 8.0 -17.0 0.0V0.0Q-17.0 -8.0 -9.0 -8.0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 245,
+     "y": 34,
+     "d": "M-9.0 -8.0H9.0Q17.0 -8.0 17.0 0.0V0.0Q17.0 8.0 9.0 8.0H-9.0Q-17.0 8.0 -17.0 0.0V0.0Q-17.0 -8.0 -9.0 -8.0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 95,
+     "y": 252,
+     "text": "Strep throat",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 245,
+     "y": 252,
+     "text": "A cold",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both throats are red and sore. Both people take an **antibiotic**.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two days later one is much better. The other feels no different at all.",
+     "set": {
+      "t1": {
+       "o": 0
+      },
+      "a1": {
+       "o": 0
+      },
+      "a2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "type": "scene",
+   "title": "Strep is a whole living thing",
+   "alt": "A bacterium with a thick wall. The antibiotic stops the wall being repaired, water rushes in, and it bursts.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-62 -34H62Q92 -34 92 0Q92 34 62 34H-62Q-92 34 -92 0Q-92 -34 -62 -34Z",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-62 -34H62Q92 -34 92 0Q92 34 62 34H-62Q-92 34 -92 0Q-92 -34 -62 -34Z",
+     "color": "leaf",
+     "s": 0.93
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-40 4C-24 -18 -8 20 8 0S36 -16 46 6",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "rb",
+     "shape": "dots",
+     "color": "amber",
+     "r": 4,
+     "n": 7,
+     "max": 9,
+     "box": [
+      100,
+      100,
+      140,
+      42
+     ],
+     "seed": 6
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 130,
+     "y": 86,
+     "d": "M-14 0H14",
+     "color": "slate",
+     "line": 12,
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 214,
+     "y": 154,
+     "d": "M-14 0H14",
+     "color": "slate",
+     "line": 12,
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 130,
+     "y": 40,
+     "to": [
+      0,
+      40
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 214,
+     "y": 214,
+     "to": [
+      0,
+      -48
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "pill",
+     "shape": "path",
+     "x": 286,
+     "y": 46,
+     "d": "M-9.0 -8.0H9.0Q17.0 -8.0 17.0 0.0V0.0Q17.0 8.0 9.0 8.0H-9.0Q-17.0 8.0 -17.0 0.0V0.0Q-17.0 -8.0 -9.0 -8.0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "Wall",
+     "size": 15,
+     "color": "white"
+    },
+    {
+     "id": "bits",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 7,
+     "n": 0,
+     "max": 22,
+     "box": [
+      60,
+      60,
+      220,
+      130
+     ],
+     "seed": 2
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **bacterium** is one tiny cell. It feeds itself, makes its own ATP and copies itself."
+    },
+    {
+     "md": "It's packed with salts, so water keeps pushing in. A tough outer **wall** holds it together.",
+     "set": {
+      "f1": {
+       "o": 0.6
+      },
+      "f2": {
+       "o": 0.6
+      }
+     }
+    },
+    {
+     "md": "Penicillin jams the enzyme that builds the wall. As the germ grows, gaps open up.",
+     "set": {
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "pill": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "wt": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Water pours in and the germ **bursts**. Your own cells have no wall, so penicillin leaves them alone.",
+     "ask": "Do all antibiotics work that way?",
+     "more": "No. Others jam a bacterium's protein-making machines or the tools that copy its DNA. The trick is always the same: hit a part the germ has and you don't.",
+     "set": {
+      "wl": {
+       "o": 0
+      },
+      "in": {
+       "o": 0
+      },
+      "dn": {
+       "o": 0
+      },
+      "g1": {
+       "o": 0
+      },
+      "g2": {
+       "o": 0
+      },
+      "f1": {
+       "o": 0
+      },
+      "f2": {
+       "o": 0
+      },
+      "pill": {
+       "o": 0
+      },
+      "rb": {
+       "n": 0
+      },
+      "bits": {
+       "n": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spare",
+   "type": "choice",
+   "prompt": "Penicillin bursts bacteria. Why doesn't it burst your cells?",
+   "options": [
+    "Your cells have no wall for it to weaken",
+    "Your cells are too big for it to notice",
+    "Your cells pump it out before it can act"
+   ],
+   "answer": 0,
+   "explain": "A good drug hits something the germ has and you don't.",
+   "feedback": [
+    null,
+    "Size isn't it. Think about what penicillin attacks.",
+    "They don't need to. There's nothing in them for it to jam."
+   ]
+  },
+  {
+   "id": "hijack",
+   "type": "scene",
+   "title": "A cold is something else",
+   "alt": "A virus lands on a cell, slips inside, and the cell builds many copies before it breaks open.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "cell",
+     "x": 190,
+     "y": 140,
+     "r": 82,
+     "color": "lav",
+     "nucleus": false
+    },
+    {
+     "id": "nu",
+     "shape": "path",
+     "x": 214,
+     "y": 166,
+     "d": "M-6.0 -22.0H6.0Q28.0 -22.0 28.0 0.0V0.0Q28.0 22.0 6.0 22.0H-6.0Q-28.0 22.0 -28.0 0.0V0.0Q-28.0 -22.0 -6.0 -22.0Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "rb",
+     "shape": "dots",
+     "color": "amber",
+     "r": 4,
+     "n": 10,
+     "max": 12,
+     "box": [
+      140,
+      90,
+      110,
+      56
+     ],
+     "seed": 5
+    },
+    {
+     "id": "v",
+     "shape": "path",
+     "x": 46,
+     "y": 50,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 1.1
+    },
+    {
+     "id": "ins",
+     "shape": "path",
+     "x": 150,
+     "y": 130,
+     "d": "M-14 0C-8 -9 -2 9 4 0S12 -6 14 0",
+     "color": "pink",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 70,
+     "y": 20,
+     "text": "Virus",
+     "size": 15,
+     "color": "pink"
+    },
+    {
+     "id": "n0",
+     "shape": "path",
+     "x": 150,
+     "y": 96,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "x": 196,
+     "y": 84,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "x": 236,
+     "y": 112,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "path",
+     "x": 142,
+     "y": 150,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "path",
+     "x": 176,
+     "y": 186,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "n5",
+     "shape": "path",
+     "x": 190,
+     "y": 130,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.7,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **virus** is not a cell. It's a set of instructions in a protein shell. No wall, no ATP, no machines."
+    },
+    {
+     "md": "Its shell fits a receptor on one of your cells, and it gets inside.",
+     "set": {
+      "v": {
+       "x": 118,
+       "y": 92,
+       "o": 0.0
+      },
+      "ins": {
+       "o": 1
+      },
+      "vl": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Your cell can't tell whose instructions these are. **Your** machines start building viruses.",
+     "set": {
+      "n0": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      },
+      "n5": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The copies get out and spread. There was never a wall to break. An antibiotic has **nothing to hit**.",
+     "ask": "Then how do I get over a cold?",
+     "more": "Your immune system does all of it, in about a week. Some viruses, like flu and COVID, do have their own drugs. Those jam a tool that only the virus uses.",
+     "set": {
+      "c": {
+       "o": 0.35,
+       "wr": 1
+      },
+      "rb": {
+       "n": 3
+      },
+      "nu": {
+       "o": 0.3
+      },
+      "ins": {
+       "o": 0
+      },
+      "n0": {
+       "x": 60,
+       "y": 60
+      },
+      "n1": {
+       "x": 190,
+       "y": 24
+      },
+      "n2": {
+       "x": 306,
+       "y": 60
+      },
+      "n3": {
+       "x": 40,
+       "y": 170
+      },
+      "n4": {
+       "x": 120,
+       "y": 236
+      },
+      "n5": {
+       "x": 300,
+       "y": 210
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put a virus's trip in order.",
+   "items": [
+    "It fits a receptor on your cell",
+    "Its instructions get inside",
+    "Your machines build the parts",
+    "New viruses leave the cell"
+   ],
+   "explain": "Every step uses something that belongs to you."
+  },
+  {
+   "id": "copies",
+   "type": "input",
+   "prompt": "One infected cell can let out about **100** new viruses. If **{=n} cells** each do that, how many viruses is that?",
+   "answer": "=100*n",
+   "unit": "viruses",
+   "explain": "{=n} × 100 = {=100*n}. Real numbers run from a hundred to many thousands per cell.",
+   "vars": {
+    "n": [
+     3,
+     20,
+     50
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{bacterium}} is a living cell you can break. A {{virus}} borrows your {{cells}}, so an antibiotic has no target.",
+   "distractors": [
+    "vaccine",
+    "blood"
+   ],
+   "explain": "That's why a doctor may swab your throat first: to find out which one it is."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the pill cure the strep and not the cold?",
+   "options": [
+    "Only the strep germ has parts the pill can break",
+    "The cold germ is stronger, so it needs more pills",
+    "The cold had not lasted long enough to treat"
+   ],
+   "answer": 0,
+   "explain": "More pills or stronger ones wouldn't change it. The target isn't there.",
+   "feedback": [
+    null,
+    "It isn't about strength. There's nothing for the pill to hit.",
+    "Waiting changes nothing. A virus never grows a wall."
+   ],
+   "label": "Back to the two throats"
+  },
+  {
+   "id": "side",
+   "type": "choice",
+   "prompt": "Someone with a cold takes leftover antibiotics. What do the pills actually do?",
+   "options": [
+    "Kill harmless bacteria living in their gut",
+    "Shorten the cold by a day or two at most",
+    "Nothing at all, good or bad"
+   ],
+   "answer": 0,
+   "explain": "Friendly bacteria have walls too. Killing them can cause diarrhea and leaves room for tougher germs.",
+   "feedback": [
+    null,
+    "It's a virus, so the cold runs its course.",
+    "There are always bacteria around to hit."
+   ],
+   "variants": [
+    {
+     "prompt": "Why do doctors not give antibiotics for the flu?",
+     "options": [
+      "Flu is a virus, with no parts they can hit",
+      "Flu bacteria are already resistant to them all",
+      "They only work in the gut, not in the lungs"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "There are no flu bacteria. It's a virus.",
+      "They work in lungs too, when bacteria are the cause."
+     ],
+     "explain": "No wall, no machines of its own, no target. They can treat a bacterial lung infection that follows the flu."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "soap",
+   "type": "choice",
+   "prompt": "Many viruses wear an oily outer coat. How does plain soap ruin them?",
+   "options": [
+    "It pulls the oily coat apart",
+    "It poisons their ATP supply",
+    "It bursts their cell wall"
+   ],
+   "answer": 0,
+   "explain": "Soap grabs oil. Without the coat, the virus can't get into a cell.",
+   "feedback": [
+    null,
+    "They have no ATP of their own.",
+    "Viruses have no cell wall."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "food",
+   "type": "choice",
+   "prompt": "Soup is left out overnight. Which germs can multiply **in the soup**?",
+   "options": [
+    "Bacteria, but not viruses",
+    "Viruses, but not bacteria",
+    "Both of them equally well"
+   ],
+   "answer": 0,
+   "explain": "Bacteria feed themselves. A virus needs a living cell to work for it.",
+   "feedback": [
+    null,
+    "Turn it around. Which one can feed itself?",
+    "A virus in soup just waits. There's no living cell to use."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "atp",
+   "type": "truefalse",
+   "prompt": "A virus sitting on a doorknob is slowly using up its own ATP.",
+   "answer": false,
+   "explain": "It has no ATP and does nothing at all until it meets a cell. In time it falls apart.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "antiviral",
+   "type": "choice",
+   "prompt": "A flu drug jams the scissors that new flu viruses use to cut themselves free from a cell. What happens?",
+   "options": [
+    "The copies stay stuck and spread less",
+    "The person's own cells burst open",
+    "Bacteria in the nose die off instead"
+   ],
+   "answer": 0,
+   "explain": "It hits a tool only the virus uses. It works best early, before there are many copies.",
+   "feedback": [
+    null,
+    "The drug fits the virus's tool, not yours.",
+    "Bacteria don't use that tool."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "phage",
+   "type": "choice",
+   "prompt": "Some viruses infect only bacteria. Why could that be useful in medicine?",
+   "options": [
+    "They could kill a germ that drugs no longer stop",
+    "They could teach bacteria to fight other viruses",
+    "They could replace vaccines for children"
+   ],
+   "answer": 0,
+   "explain": "They're called phages. Doctors have used them in a few hard cases, and trials are running.",
+   "feedback": [
+    null,
+    "They hijack bacteria and burst them. There's no teaching.",
+    "A vaccine trains your own body. This is a different job."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

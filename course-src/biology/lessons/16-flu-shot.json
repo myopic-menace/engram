@@ -1,0 +1,1285 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fall",
+   "type": "scene",
+   "title": "Your measles shots lasted for decades. Why does the flu shot come around every fall?",
+   "alt": "Two shields. The measles shield stays solid. The flu shield fades within a year.",
+   "items": [
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 95,
+     "y": 110,
+     "d": "M0 -48C20 -36 38 -34 48 -34C50 20 30 46 0 60C-30 46 -50 20 -48 -34C-38 -34 -20 -36 0 -48Z",
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 245,
+     "y": 110,
+     "d": "M0 -48C20 -36 38 -34 48 -34C50 20 30 46 0 60C-30 46 -50 20 -48 -34C-38 -34 -20 -36 0 -48Z",
+     "color": "mint"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 95,
+     "y": 212,
+     "text": "Measles",
+     "size": 17
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 245,
+     "y": 212,
+     "text": "Flu",
+     "size": 17
+    },
+    {
+     "id": "yr",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "This fall",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two shots, two shields."
+    },
+    {
+     "md": "A year on, one shield is as good as new. The other has worn thin.",
+     "set": {
+      "s2": {
+       "o": 0.25
+      },
+      "yr": {
+       "text": "Next fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "teach",
+   "type": "scene",
+   "title": "What a shot really does",
+   "alt": "A harmless spike is shown to a matching immune cell, which multiplies and leaves memory cells.",
+   "items": [
+    {
+     "id": "ne",
+     "shape": "path",
+     "x": 74,
+     "y": 62,
+     "d": "M-35 -9H11Q16 -9 16 -4V4Q16 9 11 9H-35Q-40 9 -40 4V-4Q-40 -9 -35 -9ZM-56 -2H-40V2H-56ZM-60 -9H-55V9H-60ZM16 -1.6H54V1.6H16Z",
+     "color": "white",
+     "rot": 35
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 150,
+     "y": 96,
+     "d": "M-4 10V-2Q-10 -4 -8 -12H8Q10 -4 4 -2V10Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 186,
+     "y": 72,
+     "d": "M-4 10V-2Q-10 -4 -8 -12H8Q10 -4 4 -2V10Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 196,
+     "y": 118,
+     "d": "M-4 10V-2Q-10 -4 -8 -12H8Q10 -4 4 -2V10Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "cell",
+     "x": 170,
+     "y": 176,
+     "r": 24,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "cell",
+     "x": 110,
+     "y": 170,
+     "r": 18,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "cell",
+     "x": 230,
+     "y": 170,
+     "r": 18,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "cell",
+     "x": 130,
+     "y": 220,
+     "r": 18,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "d3",
+     "shape": "cell",
+     "x": 210,
+     "y": 220,
+     "r": 18,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "d4",
+     "shape": "cell",
+     "x": 170,
+     "y": 226,
+     "r": 18,
+     "color": "leaf",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 250,
+     "y": 96,
+     "text": "Just the spike",
+     "size": 14,
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15,
+     "color": "leaf"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flu shot carries no working virus. It shows your body a **piece** of one: the spike.",
+     "ask": "Is every vaccine like that?",
+     "more": "No. Some use a weakened virus, like measles. Some use a killed one. Some carry instructions, called mRNA, so your own cells make the spike for a few days. The idea is the same: show the shape without the illness.",
+     "set": {
+      "s0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "sl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A B cell that fits the spike finds it, and starts copying itself.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "s0": {
+       "x": 170,
+       "y": 140
+      },
+      "sl": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Now you have antibodies and memory cells for a germ you **never had**.",
+     "set": {
+      "d0": {
+       "o": 1
+      },
+      "d1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "d3": {
+       "o": 1
+      },
+      "d4": {
+       "o": 1
+      },
+      "ml": {
+       "text": "Memory, without the illness"
+      },
+      "ne": {
+       "o": 0
+      },
+      "s1": {
+       "o": 0
+      },
+      "s2": {
+       "o": 0
+      },
+      "s0": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "piece",
+   "type": "choice",
+   "prompt": "You feel achy the day after a flu shot. What's going on?",
+   "options": [
+    "Your immune system is answering the spike",
+    "You caught a mild flu from the shot",
+    "The needle damaged your muscles badly"
+   ],
+   "answer": 0,
+   "explain": "The aches are the alarm and the copying at work. It passes in a day or two.",
+   "feedback": [
+    null,
+    "There's no working virus in it, so it can't give you flu.",
+    "A sore spot, yes. Aches all over come from your immune system."
+   ]
+  },
+  {
+   "id": "drift",
+   "type": "scene",
+   "title": "The virus won't hold still",
+   "alt": "A flu spike that an antibody fits. After copying mistakes the spike has a new shape and the antibody no longer fits.",
+   "items": [
+    {
+     "id": "vb",
+     "shape": "ball",
+     "x": 110,
+     "y": 190,
+     "r": 64,
+     "color": "pink"
+    },
+    {
+     "id": "sa",
+     "shape": "path",
+     "x": 110,
+     "y": 114,
+     "d": "M-5 12V0H-13V-14H-5V-6H5V-14H13V0H5V12Z",
+     "color": "pink",
+     "s": 1.9
+    },
+    {
+     "id": "sb",
+     "shape": "path",
+     "x": 110,
+     "y": 114,
+     "d": "M-5 12V0H-13V-8L-5 -16H5L13 -8V0H5V12Z",
+     "color": "pink",
+     "s": 1.9,
+     "o": 0
+    },
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 110,
+     "y": 86,
+     "d": "M0 -34V-14M-9 -14H9V0M-9 -14V0M0 -34L-14 -50M0 -34L14 -50",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "yr",
+     "shape": "text",
+     "x": 250,
+     "y": 60,
+     "text": "Last year",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "ok",
+     "shape": "text",
+     "x": 250,
+     "y": 110,
+     "text": "Fits",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Last year's antibodies fit last year's spike."
+    },
+    {
+     "md": "But flu copies its instructions **sloppily**. Small mistakes slip in all the time."
+    },
+    {
+     "md": "Now and then one changes the spike. The old antibody doesn't fit so well, and that virus spreads. This is called **drift**.",
+     "ask": "Why does measles stay the same?",
+     "more": "Measles makes copying mistakes too. But its spike hardly works if you change it, so the changed ones die out. That's why shots from childhood still match.",
+     "set": {
+      "sa": {
+       "o": 0
+      },
+      "sb": {
+       "o": 1
+      },
+      "ab": {
+       "y": 56,
+       "rot": 14
+      },
+      "yr": {
+       "text": "This year"
+      },
+      "ok": {
+       "text": "Poor fit"
+      }
+     }
+    },
+    {
+     "md": "A second reason: flu antibodies **fade** within months. So each fall you get a fresh shot, with this year's shapes.",
+     "set": {
+      "ab": {
+       "y": 78,
+       "rot": 0,
+       "o": 0.0
+      },
+      "ok": {
+       "text": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-new",
+   "type": "choice",
+   "prompt": "A person got last year's shot. This year's flu spike has a new shape. What do their old antibodies do?",
+   "options": [
+    "Stick poorly, so more viruses get through",
+    "Change their own shape to fit the new spike",
+    "Attack the person's own cells instead"
+   ],
+   "answer": 0,
+   "explain": "Poor fit isn't no fit. The illness is often milder than without the shot.",
+   "feedback": [
+    null,
+    "An antibody's shape is fixed. New B cells have to be found.",
+    "They simply don't stick well."
+   ],
+   "pic": {
+    "scene": "drift",
+    "frame": 0,
+    "set": {
+     "yr": {
+      "text": "This year"
+     },
+     "ok": {
+      "text": ""
+     },
+     "sa": {
+      "o": 0
+     },
+     "sb": {
+      "o": 1
+     },
+     "ab": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "ab": {
+     "o": 1,
+     "y": 56,
+     "rot": 14
+    },
+    "ok": {
+     "text": "Poor fit"
+    }
+   }
+  },
+  {
+   "id": "crowd",
+   "type": "scene",
+   "title": "Shots work better in a crowd",
+   "alt": "Fifteen people. With nobody immune the illness reaches nearly all. With most people immune it stops.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 50,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 110,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 170,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 230,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "x": 290,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p5",
+     "shape": "path",
+     "x": 50,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p6",
+     "shape": "path",
+     "x": 110,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p7",
+     "shape": "path",
+     "x": 170,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p8",
+     "shape": "path",
+     "x": 230,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p9",
+     "shape": "path",
+     "x": 290,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p10",
+     "shape": "path",
+     "x": 50,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p11",
+     "shape": "path",
+     "x": 110,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p12",
+     "shape": "path",
+     "x": 170,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p13",
+     "shape": "path",
+     "x": 230,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "p14",
+     "shape": "path",
+     "x": 290,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.24
+    },
+    {
+     "id": "q0",
+     "shape": "path",
+     "x": 50,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q1",
+     "shape": "path",
+     "x": 110,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q2",
+     "shape": "path",
+     "x": 170,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q3",
+     "shape": "path",
+     "x": 230,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q4",
+     "shape": "path",
+     "x": 290,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q5",
+     "shape": "path",
+     "x": 50,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q6",
+     "shape": "path",
+     "x": 110,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q7",
+     "shape": "path",
+     "x": 170,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q8",
+     "shape": "path",
+     "x": 230,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q9",
+     "shape": "path",
+     "x": 290,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q10",
+     "shape": "path",
+     "x": 50,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q11",
+     "shape": "path",
+     "x": 110,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q12",
+     "shape": "path",
+     "x": 170,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q13",
+     "shape": "path",
+     "x": 230,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "q14",
+     "shape": "path",
+     "x": 290,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 50,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 110,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 170,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 230,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 290,
+     "y": 64,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m5",
+     "shape": "path",
+     "x": 50,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m6",
+     "shape": "path",
+     "x": 110,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m7",
+     "shape": "path",
+     "x": 170,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m8",
+     "shape": "path",
+     "x": 230,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m9",
+     "shape": "path",
+     "x": 290,
+     "y": 126,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "path",
+     "x": 50,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "path",
+     "x": 110,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m12",
+     "shape": "path",
+     "x": 170,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m13",
+     "shape": "path",
+     "x": 230,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "m14",
+     "shape": "path",
+     "x": 290,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.24,
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "One person has measles. Nobody here is immune.",
+     "set": {
+      "p6": {
+       "o": 0
+      },
+      "q6": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It jumps from person to person until nearly everyone has had it.",
+     "set": {
+      "p0": {
+       "o": 0
+      },
+      "p1": {
+       "o": 0
+      },
+      "p2": {
+       "o": 0
+      },
+      "p3": {
+       "o": 0
+      },
+      "p5": {
+       "o": 0
+      },
+      "p6": {
+       "o": 0
+      },
+      "p7": {
+       "o": 0
+      },
+      "p8": {
+       "o": 0
+      },
+      "p9": {
+       "o": 0
+      },
+      "p10": {
+       "o": 0
+      },
+      "p11": {
+       "o": 0
+      },
+      "p12": {
+       "o": 0
+      },
+      "p13": {
+       "o": 0
+      },
+      "p14": {
+       "o": 0
+      },
+      "q0": {
+       "o": 1
+      },
+      "q1": {
+       "o": 1
+      },
+      "q2": {
+       "o": 1
+      },
+      "q3": {
+       "o": 1
+      },
+      "q5": {
+       "o": 1
+      },
+      "q6": {
+       "o": 1
+      },
+      "q7": {
+       "o": 1
+      },
+      "q8": {
+       "o": 1
+      },
+      "q9": {
+       "o": 1
+      },
+      "q10": {
+       "o": 1
+      },
+      "q11": {
+       "o": 1
+      },
+      "q12": {
+       "o": 1
+      },
+      "q13": {
+       "o": 1
+      },
+      "q14": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now start again, with most people vaccinated. The virus hits dead ends and **dies out**. Even those who couldn't get the shot are safer.",
+     "set": {
+      "q0": {
+       "o": 0
+      },
+      "q1": {
+       "o": 0
+      },
+      "q2": {
+       "o": 0
+      },
+      "q3": {
+       "o": 0
+      },
+      "q4": {
+       "o": 0
+      },
+      "q5": {
+       "o": 0
+      },
+      "q6": {
+       "o": 1
+      },
+      "q7": {
+       "o": 0
+      },
+      "q8": {
+       "o": 0
+      },
+      "q9": {
+       "o": 0
+      },
+      "q10": {
+       "o": 0
+      },
+      "q11": {
+       "o": 0
+      },
+      "q12": {
+       "o": 0
+      },
+      "q13": {
+       "o": 0
+      },
+      "q14": {
+       "o": 0
+      },
+      "m1": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "m4": {
+       "o": 1
+      },
+      "m5": {
+       "o": 1
+      },
+      "m7": {
+       "o": 1
+      },
+      "m8": {
+       "o": 1
+      },
+      "m9": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      },
+      "m12": {
+       "o": 1
+      },
+      "m13": {
+       "o": 1
+      },
+      "m14": {
+       "o": 1
+      },
+      "p0": {
+       "o": 1
+      },
+      "p1": {
+       "o": 0
+      },
+      "p2": {
+       "o": 0
+      },
+      "p3": {
+       "o": 1
+      },
+      "p4": {
+       "o": 0
+      },
+      "p5": {
+       "o": 0
+      },
+      "p6": {
+       "o": 0
+      },
+      "p7": {
+       "o": 0
+      },
+      "p8": {
+       "o": 0
+      },
+      "p9": {
+       "o": 0
+      },
+      "p10": {
+       "o": 1
+      },
+      "p11": {
+       "o": 0
+      },
+      "p12": {
+       "o": 0
+      },
+      "p13": {
+       "o": 0
+      },
+      "p14": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "herd",
+   "type": "input",
+   "prompt": "A person with measles would infect **10** people if none were immune. Now **{=n} out of 10** are immune. How many can they still infect?",
+   "answer": "=10-n",
+   "unit": "people",
+   "explain": "10 − {=n} = {=10-n}. When that number is below 1, an outbreak shrinks. For measles that takes about 95% of people.",
+   "vars": {
+    "n": [
+     6,
+     7,
+     8
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A vaccine shows your body a germ's {{shape}} without the {{illness}}. Flu's shape slowly {{drifts}}.",
+   "distractors": [
+    "temperature",
+    "stays put"
+   ],
+   "explain": "That's the whole idea, whether the shot holds a piece, a weakened germ or mRNA."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why a flu shot every fall, but not a measles shot?",
+   "options": [
+    "Flu changes its shape and the protection fades",
+    "Flu shots are made weaker to be gentler",
+    "Measles has died out, so nobody needs it now"
+   ],
+   "answer": 0,
+   "explain": "Different virus, different habits. The shot follows the virus.",
+   "feedback": [
+    null,
+    "They aim for a strong response. The target is what moves.",
+    "It still spreads where fewer people are vaccinated."
+   ],
+   "label": "Back to the two shields"
+  },
+  {
+   "id": "tetanus",
+   "type": "choice",
+   "prompt": "Tetanus germs live in soil and get in through wounds. Can your neighbors' tetanus shots protect you?",
+   "options": [
+    "No, because it doesn't spread from person to person",
+    "Yes, just as it works for measles",
+    "Yes, but only if all of you live close together"
+   ],
+   "answer": 0,
+   "explain": "A crowd only protects you by breaking a chain of people. Soil isn't in the chain.",
+   "feedback": [
+    null,
+    "Measles moves through people. Tetanus comes out of the ground.",
+    "Distance doesn't matter if it never passes between people."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "newborn",
+   "type": "choice",
+   "prompt": "Babies under a year are usually too young for the measles shot. What protects them best?",
+   "options": [
+    "Everyone around them being immune",
+    "Keeping their room very warm",
+    "Giving them vitamins each day"
+   ],
+   "answer": 0,
+   "explain": "The virus can't reach the baby if the people around are dead ends.",
+   "feedback": [
+    null,
+    "Measles spreads fine in warm rooms.",
+    "Vitamins don't stop measles from spreading."
+   ],
+   "variants": [
+    {
+     "prompt": "A child having cancer treatment can't get some vaccines. How can classmates protect them?",
+     "options": [
+      "By being vaccinated, so germs hit dead ends",
+      "By sharing their antibodies when they sit together",
+      "By catching the illness first and getting it over with"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Antibodies stay inside your body.",
+      "That would bring the germ closer."
+     ],
+     "explain": "Each immune person is one less path to that child."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hiv",
+   "type": "choice",
+   "prompt": "HIV changes its shape far faster than flu, even inside one person. What does that do to vaccine makers?",
+   "options": [
+    "The shape they aim at keeps moving away",
+    "Their vaccines go bad on the shelf",
+    "Nobody's body reacts to the virus at all"
+   ],
+   "answer": 0,
+   "explain": "That's a big reason there's still no HIV vaccine, though drugs hold the virus down very well.",
+   "feedback": [
+    null,
+    "Shelf life isn't the trouble.",
+    "Bodies do make antibodies. The virus slips past them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mrna",
+   "type": "choice",
+   "prompt": "An mRNA vaccine carries instructions for a spike. Which part of your cell reads them?",
+   "options": [
+    "The protein-making machines",
+    "The DNA inside the nucleus",
+    "The mitochondria"
+   ],
+   "answer": 0,
+   "explain": "The machines build the spike for a few days, then the mRNA breaks down. It never goes into your DNA.",
+   "feedback": [
+    null,
+    "It doesn't reach the nucleus.",
+    "Those make ATP."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shot-flu",
+   "type": "truefalse",
+   "prompt": "A flu shot can give you the flu.",
+   "answer": false,
+   "explain": "It holds no virus that can copy itself. You can still catch a virus that was already on its way.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ring",
+   "type": "choice",
+   "prompt": "One case of a dangerous illness appears. Health workers vaccinate everyone near that person first. Why them?",
+   "options": [
+    "They cut off every path the germ could take",
+    "They are more likely to have strong bodies",
+    "The vaccine works only near a sick person"
+   ],
+   "answer": 0,
+   "explain": "This is how smallpox was finished off. Ring after ring, until no path was left.",
+   "feedback": [
+    null,
+    "Their bodies aren't special. Their place in the chain is.",
+    "It works anywhere. Here it does the most good."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

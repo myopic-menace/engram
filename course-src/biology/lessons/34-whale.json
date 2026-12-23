@@ -1,0 +1,741 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hip",
+   "type": "scene",
+   "title": "A whale has hip bones, buried in its flesh and attached to no legs. Why?",
+   "alt": "A whale. A pair of tiny bones floats deep inside near the tail.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-120 6C-120 -30 -70 -44 -10 -42C50 -40 84 -18 108 -6L130 -26C134 -10 130 0 122 4C130 10 132 20 126 32L104 10C70 22 20 36 -40 34C-90 32 -120 26 -120 6Z",
+     "color": "sky",
+     "o": 0.85
+    },
+    {
+     "id": "ey",
+     "shape": "ball",
+     "x": 70,
+     "y": 122,
+     "r": 5,
+     "color": "slate"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 118,
+     "y": 152,
+     "d": "M-14 -4C2 -6 16 4 20 26C4 26 -10 14 -14 -4Z",
+     "color": "deep"
+    },
+    {
+     "id": "hb",
+     "shape": "path",
+     "x": 232,
+     "y": 140,
+     "d": "M-12 -4H12Q16 -4 16 0V0Q16 4 12 4H-12Q-16 4 -16 0V0Q-16 -4 -12 -4Z",
+     "color": "white",
+     "rot": -14,
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "path",
+     "x": 224,
+     "y": 150,
+     "d": "M-4 -3H4Q7 -3 7 0V0Q7 3 4 3H-4Q-7 3 -7 0V0Q-7 -3 -4 -3Z",
+     "color": "white",
+     "rot": 60,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 232,
+     "y": 196,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A sleek swimmer, with a tail, two flippers and no back legs."
+    },
+    {
+     "md": "Look inside. Two small bones sit where **hips** would be. They don't touch the spine, and no leg hangs from them.",
+     "set": {
+      "hb": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "tt": {
+       "text": "Hip bones"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fossils",
+   "type": "scene",
+   "title": "The bones in between",
+   "alt": "Four animals from oldest to newest: a walker, a wading hunter, a long swimmer with tiny legs, and a whale.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 80,
+     "y": 50,
+     "d": "M-70 -6C-84 -8 -92 -2 -98 4C-88 10 -72 8 -62 10C-56 16 -50 20 -44 20L-46 52H-36L-30 22H22L30 52H40L36 18C52 14 74 26 98 22C76 14 58 -4 40 -10C10 -20 -40 -20 -56 -14C-60 -22 -66 -20 -70 -6Z",
+     "color": "sand",
+     "s": 0.62,
+     "o": 1
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 250,
+     "y": 56,
+     "d": "M-84 -4C-104 -4 -116 0 -122 6C-108 12 -88 12 -76 14L-60 20L-66 38L-50 40L-38 20H24L34 42L54 44L46 18C70 18 92 22 118 16C90 8 66 -4 44 -10C10 -18 -50 -18 -84 -4Z",
+     "color": "amber",
+     "s": 0.6,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 82,
+     "y": 170,
+     "d": "M-120 0C-128 6 -122 12 -108 14C-60 24 0 22 60 18L64 28L72 26L72 16C96 14 108 10 118 8L132 22C136 8 132 -6 128 -14L114 -2C60 -14 -20 -18 -70 -14C-96 -12 -112 -8 -120 0Z",
+     "color": "mint",
+     "s": 0.58,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 250,
+     "y": 166,
+     "d": "M-120 6C-120 -30 -70 -44 -10 -42C50 -40 84 -18 108 -6L130 -26C134 -10 130 0 122 4C130 10 132 20 126 32L104 10C70 22 20 36 -40 34C-90 32 -120 26 -120 6Z",
+     "color": "sky",
+     "s": 0.58,
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 80,
+     "y": 104,
+     "text": "50 million years ago",
+     "size": 13
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 104,
+     "text": "49 million",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 82,
+     "y": 216,
+     "text": "40 million",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 250,
+     "y": 216,
+     "text": "Today",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Fossils from Pakistan: a wolf-sized animal with four legs that hunted at the water's edge. Its **ear bones** are like a whale's."
+    },
+    {
+     "md": "A million years on: short legs, big feet. It could walk, and it could swim like an otter.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "By 40 million years ago: a 50-foot swimmer with **tiny back legs**, far too small to stand on.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "tc": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Today only the buried hip bones are left. Leg by leg, the walk into the sea is written in stone.",
+     "ask": "Are those my own ancestors in a line?",
+     "more": "Think of them as cousins close to the line, not as an exact chain. Fossils are rare, so we seldom find a direct ancestor. But they show which mixes of features lived when, and the order fits.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "td": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fossil-order",
+   "type": "order",
+   "prompt": "Put these in order, from oldest to newest.",
+   "items": [
+    "Four strong legs, lives by the shore",
+    "Short legs and big paddling feet",
+    "Huge swimmer with tiny back legs",
+    "No back legs, only buried hip bones"
+   ],
+   "explain": "The deeper the rock, the more leg. That's what makes the story testable."
+  },
+  {
+   "id": "tree",
+   "type": "scene",
+   "title": "The DNA says the same",
+   "alt": "A family tree. Whale and hippo share the most recent branch, then cow, then horse.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 130H70M70 60V200M70 200H230M70 60H120M120 34V100M120 100H230M120 34H160M160 16V56M160 16H230M160 56H230",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 272,
+     "y": 22,
+     "text": "Whale",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 272,
+     "y": 62,
+     "text": "Hippo",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 272,
+     "y": 106,
+     "text": "Cow",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 272,
+     "y": 206,
+     "text": "Horse",
+     "size": 15
+    },
+    {
+     "id": "j",
+     "shape": "ball",
+     "x": 160,
+     "y": 36,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "jt",
+     "shape": "text",
+     "x": 96,
+     "y": 238,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "DNA collects small changes over time. The fewer differences between two animals, the more **recently** they shared an ancestor."
+    },
+    {
+     "md": "A whale's DNA is closest to a **hippo's**, closer than a hippo's is to a cow's or a horse's.",
+     "set": {
+      "j": {
+       "o": 1
+      },
+      "jt": {
+       "text": "Shared ancestor"
+      }
+     }
+    },
+    {
+     "md": "The two didn't turn into each other. They're **cousins** whose shared ancestor lived over 50 million years ago."
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "type": "input",
+   "prompt": "Say two animals' DNA gains **2 differences** every million years. They differ in **{=20*n}** places. How many million years ago did they split?",
+   "answer": "=10*n",
+   "unit": "million years",
+   "explain": "{=20*n} ÷ 2 = {=10*n}. Real clocks are less regular, so scientists check them against fossils.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     5
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "cousins",
+   "type": "choice",
+   "prompt": "What does it mean that hippos are the whale's closest living relatives?",
+   "options": [
+    "They share a more recent ancestor than whales do with others",
+    "Whales are descended from hippos that went to sea",
+    "Hippos are slowly turning into whales"
+   ],
+   "answer": 0,
+   "explain": "It's like you and your cousin: neither came from the other, but you share grandparents.",
+   "feedback": [
+    null,
+    "Hippos are as modern as whales are. Neither is the older one.",
+    "Evolution has no plan to repeat itself."
+   ]
+  },
+  {
+   "id": "hand",
+   "type": "scene",
+   "title": "The same bones, over and over",
+   "alt": "A human arm, a whale flipper and a bat wing, each with one bone, then two, then many small ones.",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "path",
+     "x": 60,
+     "y": 62.0,
+     "d": "M0.0 -22.0H0.0Q6.0 -22.0 6.0 -16.0V16.0Q6.0 22.0 0.0 22.0H0.0Q-6.0 22.0 -6.0 16.0V-16.0Q-6.0 -22.0 0.0 -22.0Z",
+     "color": "amber"
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 53,
+     "y": 108.0,
+     "d": "M0.0 -20.0H0.0Q4.0 -20.0 4.0 -16.0V16.0Q4.0 20.0 0.0 20.0H0.0Q-4.0 20.0 -4.0 16.0V-16.0Q-4.0 -20.0 0.0 -20.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "x": 67,
+     "y": 108.0,
+     "d": "M0.0 -20.0H0.0Q4.0 -20.0 4.0 -16.0V16.0Q4.0 20.0 0.0 20.0H0.0Q-4.0 20.0 -4.0 16.0V-16.0Q-4.0 -20.0 0.0 -20.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "hf0",
+     "shape": "path",
+     "x": 44,
+     "y": 148.0,
+     "d": "M0.0 -12.0H0.0Q2.5 -12.0 2.5 -9.5V9.5Q2.5 12.0 0.0 12.0H0.0Q-2.5 12.0 -2.5 9.5V-9.5Q-2.5 -12.0 0.0 -12.0Z",
+     "color": "mint",
+     "rot": 12
+    },
+    {
+     "id": "hf1",
+     "shape": "path",
+     "x": 52,
+     "y": 148.0,
+     "d": "M0.0 -12.0H0.0Q2.5 -12.0 2.5 -9.5V9.5Q2.5 12.0 0.0 12.0H0.0Q-2.5 12.0 -2.5 9.5V-9.5Q-2.5 -12.0 0.0 -12.0Z",
+     "color": "mint",
+     "rot": 6
+    },
+    {
+     "id": "hf2",
+     "shape": "path",
+     "x": 60,
+     "y": 148.0,
+     "d": "M0.0 -12.0H0.0Q2.5 -12.0 2.5 -9.5V9.5Q2.5 12.0 0.0 12.0H0.0Q-2.5 12.0 -2.5 9.5V-9.5Q-2.5 -12.0 0.0 -12.0Z",
+     "color": "mint",
+     "rot": 0
+    },
+    {
+     "id": "hf3",
+     "shape": "path",
+     "x": 68,
+     "y": 148.0,
+     "d": "M0.0 -12.0H0.0Q2.5 -12.0 2.5 -9.5V9.5Q2.5 12.0 0.0 12.0H0.0Q-2.5 12.0 -2.5 9.5V-9.5Q-2.5 -12.0 0.0 -12.0Z",
+     "color": "mint",
+     "rot": -6
+    },
+    {
+     "id": "hf4",
+     "shape": "path",
+     "x": 76,
+     "y": 148.0,
+     "d": "M0.0 -12.0H0.0Q2.5 -12.0 2.5 -9.5V9.5Q2.5 12.0 0.0 12.0H0.0Q-2.5 12.0 -2.5 9.5V-9.5Q-2.5 -12.0 0.0 -12.0Z",
+     "color": "mint",
+     "rot": -12
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 170,
+     "y": 53.0,
+     "d": "M0.0 -13.0H0.0Q6.0 -13.0 6.0 -7.0V7.0Q6.0 13.0 0.0 13.0H0.0Q-6.0 13.0 -6.0 7.0V-7.0Q-6.0 -13.0 0.0 -13.0Z",
+     "color": "amber"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 163,
+     "y": 81.0,
+     "d": "M0.0 -11.0H0.0Q4.0 -11.0 4.0 -7.0V7.0Q4.0 11.0 0.0 11.0H0.0Q-4.0 11.0 -4.0 7.0V-7.0Q-4.0 -11.0 0.0 -11.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "x": 177,
+     "y": 81.0,
+     "d": "M0.0 -11.0H0.0Q4.0 -11.0 4.0 -7.0V7.0Q4.0 11.0 0.0 11.0H0.0Q-4.0 11.0 -4.0 7.0V-7.0Q-4.0 -11.0 0.0 -11.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "wf0",
+     "shape": "path",
+     "x": 154,
+     "y": 120.0,
+     "d": "M0.0 -20.0H0.0Q2.5 -20.0 2.5 -17.5V17.5Q2.5 20.0 0.0 20.0H0.0Q-2.5 20.0 -2.5 17.5V-17.5Q-2.5 -20.0 0.0 -20.0Z",
+     "color": "mint",
+     "rot": 12
+    },
+    {
+     "id": "wf1",
+     "shape": "path",
+     "x": 162,
+     "y": 120.0,
+     "d": "M0.0 -20.0H0.0Q2.5 -20.0 2.5 -17.5V17.5Q2.5 20.0 0.0 20.0H0.0Q-2.5 20.0 -2.5 17.5V-17.5Q-2.5 -20.0 0.0 -20.0Z",
+     "color": "mint",
+     "rot": 6
+    },
+    {
+     "id": "wf2",
+     "shape": "path",
+     "x": 170,
+     "y": 120.0,
+     "d": "M0.0 -20.0H0.0Q2.5 -20.0 2.5 -17.5V17.5Q2.5 20.0 0.0 20.0H0.0Q-2.5 20.0 -2.5 17.5V-17.5Q-2.5 -20.0 0.0 -20.0Z",
+     "color": "mint",
+     "rot": 0
+    },
+    {
+     "id": "wf3",
+     "shape": "path",
+     "x": 178,
+     "y": 120.0,
+     "d": "M0.0 -20.0H0.0Q2.5 -20.0 2.5 -17.5V17.5Q2.5 20.0 0.0 20.0H0.0Q-2.5 20.0 -2.5 17.5V-17.5Q-2.5 -20.0 0.0 -20.0Z",
+     "color": "mint",
+     "rot": -6
+    },
+    {
+     "id": "wf4",
+     "shape": "path",
+     "x": 186,
+     "y": 120.0,
+     "d": "M0.0 -20.0H0.0Q2.5 -20.0 2.5 -17.5V17.5Q2.5 20.0 0.0 20.0H0.0Q-2.5 20.0 -2.5 17.5V-17.5Q-2.5 -20.0 0.0 -20.0Z",
+     "color": "mint",
+     "rot": -12
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 280,
+     "y": 60.0,
+     "d": "M0.0 -20.0H0.0Q6.0 -20.0 6.0 -14.0V14.0Q6.0 20.0 0.0 20.0H0.0Q-6.0 20.0 -6.0 14.0V-14.0Q-6.0 -20.0 0.0 -20.0Z",
+     "color": "amber"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 273,
+     "y": 108.0,
+     "d": "M0.0 -24.0H0.0Q4.0 -24.0 4.0 -20.0V20.0Q4.0 24.0 0.0 24.0H0.0Q-4.0 24.0 -4.0 20.0V-20.0Q-4.0 -24.0 0.0 -24.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 287,
+     "y": 108.0,
+     "d": "M0.0 -24.0H0.0Q4.0 -24.0 4.0 -20.0V20.0Q4.0 24.0 0.0 24.0H0.0Q-4.0 24.0 -4.0 20.0V-20.0Q-4.0 -24.0 0.0 -24.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "bf0",
+     "shape": "path",
+     "x": 264,
+     "y": 165.0,
+     "d": "M0.0 -25.0H0.0Q2.5 -25.0 2.5 -22.5V22.5Q2.5 25.0 0.0 25.0H0.0Q-2.5 25.0 -2.5 22.5V-22.5Q-2.5 -25.0 0.0 -25.0Z",
+     "color": "mint",
+     "rot": 24
+    },
+    {
+     "id": "bf1",
+     "shape": "path",
+     "x": 272,
+     "y": 165.0,
+     "d": "M0.0 -25.0H0.0Q2.5 -25.0 2.5 -22.5V22.5Q2.5 25.0 0.0 25.0H0.0Q-2.5 25.0 -2.5 22.5V-22.5Q-2.5 -25.0 0.0 -25.0Z",
+     "color": "mint",
+     "rot": 12
+    },
+    {
+     "id": "bf2",
+     "shape": "path",
+     "x": 280,
+     "y": 165.0,
+     "d": "M0.0 -25.0H0.0Q2.5 -25.0 2.5 -22.5V22.5Q2.5 25.0 0.0 25.0H0.0Q-2.5 25.0 -2.5 22.5V-22.5Q-2.5 -25.0 0.0 -25.0Z",
+     "color": "mint",
+     "rot": 0
+    },
+    {
+     "id": "bf3",
+     "shape": "path",
+     "x": 288,
+     "y": 165.0,
+     "d": "M0.0 -25.0H0.0Q2.5 -25.0 2.5 -22.5V22.5Q2.5 25.0 0.0 25.0H0.0Q-2.5 25.0 -2.5 22.5V-22.5Q-2.5 -25.0 0.0 -25.0Z",
+     "color": "mint",
+     "rot": -12
+    },
+    {
+     "id": "bf4",
+     "shape": "path",
+     "x": 296,
+     "y": 165.0,
+     "d": "M0.0 -25.0H0.0Q2.5 -25.0 2.5 -22.5V22.5Q2.5 25.0 0.0 25.0H0.0Q-2.5 25.0 -2.5 22.5V-22.5Q-2.5 -25.0 0.0 -25.0Z",
+     "color": "mint",
+     "rot": -24
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 244,
+     "text": "Your arm",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "Whale flipper",
+     "size": 14
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 280,
+     "y": 244,
+     "text": "Bat wing",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "One bone, then two, then a fan of small ones. An arm, a paddle and a wing: the **same set**, stretched to fit."
+    },
+    {
+     "md": "Nobody designing a paddle from scratch would put fingers in it. Evolution doesn't start from scratch. It **reshapes** what's there."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Fossils, bones and {{DNA}} all point to the same shared {{ancestors}}. Leftover parts are traces of an ancestor's {{life}}.",
+   "distractors": [
+    "weather",
+    "accidents"
+   ],
+   "explain": "Three independent lines of evidence that agree are far stronger than any one of them."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does a whale have hip bones?",
+   "options": [
+    "Its ancestors walked, and the hips never quite vanished",
+    "It is slowly growing legs so it can return to land one day",
+    "It swallowed them, and they got stuck there"
+   ],
+   "answer": 0,
+   "explain": "Not quite useless, either: in many whales they still anchor muscles used in mating.",
+   "feedback": [
+    null,
+    "Evolution has no destination, and fossils show the legs shrinking.",
+    "They grow in every whale before it's born."
+   ],
+   "label": "Back to the buried bones"
+  },
+  {
+   "id": "tailmove",
+   "type": "choice",
+   "prompt": "Fish wave their tails side to side. Whales wave theirs up and down. Why?",
+   "options": [
+    "They inherited the spine of a running mammal",
+    "Salt water pushes any large tail up and down",
+    "It helps them breathe while they swim"
+   ],
+   "answer": 0,
+   "explain": "Watch a dog gallop: the back bends up and down. Whales gallop through the water.",
+   "feedback": [
+    null,
+    "Sharks are large too, and theirs goes sideways.",
+    "Fish and whales breathe differently, but the spine is the reason."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "goose",
+   "type": "choice",
+   "prompt": "You get goosebumps when you're cold, though you have little fur. What are they a trace of?",
+   "options": [
+    "Ancestors who could fluff up a thick coat",
+    "Ancestors who had feathers like a bird",
+    "Ancestors who lived in the sea"
+   ],
+   "answer": 0,
+   "explain": "In a cat it traps warm air and makes it look big. In you the muscles still pull, on hardly any hair.",
+   "feedback": [
+    null,
+    "Our line never had feathers.",
+    "The sea is much further back, and fur has nothing to do with it."
+   ],
+   "variants": [
+    {
+     "prompt": "Cave fish that have lived in total darkness for ages have useless, half-formed eyes. Why have eyes at all?",
+     "options": [
+      "Their ancestors lived in the light and could see",
+      "They're getting ready to leave the cave one day",
+      "Every fish needs eyes to breathe"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Evolution doesn't prepare for the future.",
+      "Fish breathe with gills."
+     ],
+     "explain": "Without light, broken eye genes did no harm, so mistakes piled up."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smell",
+   "type": "choice",
+   "prompt": "Dolphins carry broken copies of many smell genes that work in dogs. What's the best explanation?",
+   "options": [
+    "Their land ancestors used them, then they stopped mattering",
+    "They're new genes that haven't started to do their work yet",
+    "They caught them from dogs"
+   ],
+   "answer": 0,
+   "explain": "Broken genes are like fossils inside the DNA. Under water, losing them cost nothing.",
+   "feedback": [
+    null,
+    "They carry the same scars as genes that once worked.",
+    "Genes don't pass from dogs to dolphins."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rabbit",
+   "type": "choice",
+   "prompt": "What would really shake the theory of evolution?",
+   "options": [
+    "A rabbit fossil in rock older than any fish",
+    "A new kind of whale with longer flippers",
+    "A gap where no fossil has been found"
+   ],
+   "answer": 0,
+   "explain": "A good theory says what must **not** be found. After two centuries of digging, nobody has found it.",
+   "feedback": [
+    null,
+    "That would fit easily.",
+    "Most animals never turn to stone, so gaps are expected."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "monkey",
+   "type": "truefalse",
+   "prompt": "People evolved from chimpanzees.",
+   "answer": false,
+   "explain": "We're cousins. Our shared ancestor lived some 6 to 7 million years ago and was neither one.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wings",
+   "type": "choice",
+   "prompt": "A bat's wing and a fly's wing both fly. Which one shares its bones with your arm?",
+   "options": [
+    "The bat's, since a bat is a mammal",
+    "The fly's, since both wings are thin",
+    "Neither, since you can't fly"
+   ],
+   "answer": 0,
+   "explain": "The fly's wing has no bones at all. Same job, different origin.",
+   "feedback": [
+    null,
+    "Look at what's inside, not at what it does.",
+    "The bones are there whether or not they fly."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

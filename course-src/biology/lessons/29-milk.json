@@ -1,0 +1,1014 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "milk",
+   "type": "scene",
+   "title": "Two adults drink a glass of milk. Why does only one of them pay for it?",
+   "alt": "Two people with milk. One is fine, the other has cramps. Across the world two of three adults are like the second.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 90,
+     "y": 140,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.8
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 250,
+     "y": 140,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 148,
+     "y": 70,
+     "d": "M-22 -34H22L17 34H-17Z",
+     "color": "white",
+     "s": 0.7
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 192,
+     "y": 70,
+     "d": "M-22 -34H22L17 34H-17Z",
+     "color": "white",
+     "s": 0.7
+    },
+    {
+     "id": "gs",
+     "shape": "dots",
+     "color": "amber",
+     "r": 4,
+     "n": 0,
+     "max": 10,
+     "box": [
+      226,
+      128,
+      48,
+      40
+     ],
+     "seed": 5
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "One feels nothing. The other has gas, cramps and an unhappy afternoon."
+    },
+    {
+     "md": "Which is the odd one out? **The first.** About two of every three adults on Earth can't digest much milk sugar.",
+     "set": {
+      "gs": {
+       "n": 9
+      },
+      "t": {
+       "text": "2 of 3 adults"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "whole",
+   "type": "choice",
+   "prompt": "The milk sugar isn't cut. Why does that cause gas?",
+   "options": [
+    "Microbes further down feast on it",
+    "The sugar turns to steam in the gut",
+    "The stomach makes acid to break it up"
+   ],
+   "answer": 0,
+   "explain": "You met this with grass and fiber. What you can't cut, microbes will.",
+   "feedback": [
+    null,
+    "Your body is far too cool for that.",
+    "Acid doesn't cut this sugar, and gas isn't acid."
+   ],
+   "review": false
+  },
+  {
+   "id": "lactase",
+   "type": "scene",
+   "title": "The switch that most people shut",
+   "alt": "Two gene rows with switches. In most people the gene for the milk enzyme shuts off after childhood. In some it stays on.",
+   "items": [
+    {
+     "id": "aln",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 84H320",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "as",
+     "shape": "path",
+     "x": 80,
+     "y": 84,
+     "d": "M-12 -13H12Q20 -13 20 -5V5Q20 13 12 13H-12Q-20 13 -20 5V-5Q-20 -13 -12 -13Z",
+     "color": "sky"
+    },
+    {
+     "id": "ag",
+     "shape": "path",
+     "x": 200,
+     "y": 84,
+     "d": "M-56 -13H56Q64 -13 64 -5V5Q64 13 56 13H-56Q-64 13 -64 5V-5Q-64 -13 -56 -13Z",
+     "color": "slate"
+    },
+    {
+     "id": "ao",
+     "shape": "path",
+     "x": 200,
+     "y": 84,
+     "d": "M-56 -13H56Q64 -13 64 -5V5Q64 13 56 13H-56Q-64 13 -64 5V-5Q-64 -13 -56 -13Z",
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 70,
+     "y": 56,
+     "text": "Most people",
+     "size": 14
+    },
+    {
+     "id": "bln",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 190H320",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "bs",
+     "shape": "path",
+     "x": 80,
+     "y": 190,
+     "d": "M-12 -13H12Q20 -13 20 -5V5Q20 13 12 13H-12Q-20 13 -20 5V-5Q-20 -13 -12 -13Z",
+     "color": "sky"
+    },
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 200,
+     "y": 190,
+     "d": "M-56 -13H56Q64 -13 64 -5V5Q64 13 56 13H-56Q-64 13 -64 5V-5Q-64 -13 -56 -13Z",
+     "color": "slate"
+    },
+    {
+     "id": "bo",
+     "shape": "path",
+     "x": 200,
+     "y": 190,
+     "d": "M-56 -13H56Q64 -13 64 -5V5Q64 13 56 13H-56Q-64 13 -64 5V-5Q-64 -13 -56 -13Z",
+     "color": "amber"
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 70,
+     "y": 162,
+     "text": "Some people",
+     "size": 14
+    },
+    {
+     "id": "who",
+     "shape": "text",
+     "x": 270,
+     "y": 36,
+     "text": "Baby",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "mk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M74 176L86 204",
+     "color": "pink",
+     "line": 5,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Milk sugar needs an enzyme to cut it: **lactase**. Every healthy baby makes it."
+    },
+    {
+     "md": "In nearly all mammals the switch goes **off** after weaning. Adults don't drink milk, so why make the cutter?",
+     "set": {
+      "ao": {
+       "o": 0
+      },
+      "who": {
+       "text": "Adult"
+      }
+     }
+    },
+    {
+     "md": "In some people one letter in the **switch** is different. For them it never goes off. The enzyme itself is the same.",
+     "set": {
+      "mk": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "What's different in the DNA of people who can drink milk as adults?",
+   "options": [
+    "The switch next to the enzyme's gene",
+    "The recipe for the enzyme itself",
+    "An extra gene that others don't have"
+   ],
+   "answer": 0,
+   "explain": "Same recipe, read for longer. A lot of evolution works by changing switches.",
+   "feedback": [
+    null,
+    "The enzyme is the same one every baby makes.",
+    "Everyone has the gene. In most adults it's shut."
+   ],
+   "pic": {
+    "scene": "lactase",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "mk": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "spread",
+   "type": "scene",
+   "title": "How a rare letter became common",
+   "alt": "A crowd of twenty-one herders. The changed letter spreads from one person to most of them over thousands of years.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 30,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 76,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 122,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 168,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "x": 214,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p5",
+     "shape": "path",
+     "x": 260,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p6",
+     "shape": "path",
+     "x": 306,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p7",
+     "shape": "path",
+     "x": 30,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p8",
+     "shape": "path",
+     "x": 76,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p9",
+     "shape": "path",
+     "x": 122,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p10",
+     "shape": "path",
+     "x": 168,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p11",
+     "shape": "path",
+     "x": 214,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p12",
+     "shape": "path",
+     "x": 260,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p13",
+     "shape": "path",
+     "x": 306,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p14",
+     "shape": "path",
+     "x": 30,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p15",
+     "shape": "path",
+     "x": 76,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p16",
+     "shape": "path",
+     "x": 122,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p17",
+     "shape": "path",
+     "x": 168,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p18",
+     "shape": "path",
+     "x": 214,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p19",
+     "shape": "path",
+     "x": 260,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "p20",
+     "shape": "path",
+     "x": 306,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "slate",
+     "s": 0.25
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 30,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 76,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 122,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 168,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 214,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m5",
+     "shape": "path",
+     "x": 260,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m6",
+     "shape": "path",
+     "x": 306,
+     "y": 46,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m7",
+     "shape": "path",
+     "x": 30,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m8",
+     "shape": "path",
+     "x": 76,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m9",
+     "shape": "path",
+     "x": 122,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "path",
+     "x": 168,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "path",
+     "x": 214,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m12",
+     "shape": "path",
+     "x": 260,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m13",
+     "shape": "path",
+     "x": 306,
+     "y": 108,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m14",
+     "shape": "path",
+     "x": 30,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m15",
+     "shape": "path",
+     "x": 76,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m16",
+     "shape": "path",
+     "x": 122,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m17",
+     "shape": "path",
+     "x": 168,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m18",
+     "shape": "path",
+     "x": 214,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m19",
+     "shape": "path",
+     "x": 260,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "m20",
+     "shape": "path",
+     "x": 306,
+     "y": 170,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.25,
+     "o": 0
+    },
+    {
+     "id": "yr",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "The first herders",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Around 10,000 years ago people start keeping cows and goats. By chance, a few already carry the odd letter.",
+     "set": {
+      "m10": {
+       "o": 1
+      },
+      "p10": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "In a hungry or sick year, milk is food and clean drink. Those who can digest it bring up **slightly more** children.",
+     "set": {
+      "m10": {
+       "o": 1
+      },
+      "m3": {
+       "o": 1
+      },
+      "m17": {
+       "o": 1
+      },
+      "m6": {
+       "o": 1
+      },
+      "m12": {
+       "o": 1
+      },
+      "p10": {
+       "o": 0
+      },
+      "p3": {
+       "o": 0
+      },
+      "p17": {
+       "o": 0
+      },
+      "p6": {
+       "o": 0
+      },
+      "p12": {
+       "o": 0
+      },
+      "yr": {
+       "text": "3,000 years later"
+      }
+     }
+    },
+    {
+     "md": "Slightly more, for a few hundred generations, is a lot. In much of northern Europe nearly everyone has it now.",
+     "ask": "Is that the whole story?",
+     "more": "The spread is clear from old bones: DNA shows the letter was rare 5,000 years ago and common later. Exactly what gave the edge, famine, disease or something else, is still argued about.",
+     "set": {
+      "m10": {
+       "o": 1
+      },
+      "m3": {
+       "o": 1
+      },
+      "m17": {
+       "o": 1
+      },
+      "m6": {
+       "o": 1
+      },
+      "m12": {
+       "o": 1
+      },
+      "m1": {
+       "o": 1
+      },
+      "m19": {
+       "o": 1
+      },
+      "m8": {
+       "o": 1
+      },
+      "m14": {
+       "o": 1
+      },
+      "m4": {
+       "o": 1
+      },
+      "m20": {
+       "o": 1
+      },
+      "m9": {
+       "o": 1
+      },
+      "m15": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      },
+      "p10": {
+       "o": 0
+      },
+      "p3": {
+       "o": 0
+      },
+      "p17": {
+       "o": 0
+      },
+      "p6": {
+       "o": 0
+      },
+      "p12": {
+       "o": 0
+      },
+      "p1": {
+       "o": 0
+      },
+      "p19": {
+       "o": 0
+      },
+      "p8": {
+       "o": 0
+      },
+      "p14": {
+       "o": 0
+      },
+      "p4": {
+       "o": 0
+      },
+      "p20": {
+       "o": 0
+      },
+      "p9": {
+       "o": 0
+      },
+      "p15": {
+       "o": 0
+      },
+      "p2": {
+       "o": 0
+      },
+      "p11": {
+       "o": 0
+      },
+      "yr": {
+       "text": "Today, in milk country"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "type": "input",
+   "prompt": "In one generation 100 parents without the letter bring up **100** children. 100 parents with it bring up **{=5*n}% more**. How many children is that?",
+   "answer": "=100+5*n",
+   "unit": "children",
+   "explain": "{=5*n}% of 100 is {=5*n}, so {=100+5*n}. A small edge, repeated for hundreds of generations, takes over.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A change in a gene's {{switch}} let some adults digest milk. Where people kept {{herds}}, natural {{selection}} spread it.",
+   "distractors": [
+    "pocket",
+    "heating"
+   ],
+   "explain": "Culture came first here. Keeping cows changed which genes did well."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the milk story in order.",
+   "items": [
+    "A letter in the switch changes by chance",
+    "People begin to keep herds",
+    "Milk drinkers bring up more children",
+    "Most people in the area have the letter"
+   ],
+   "explain": "The letter was useless until there was milk to drink."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why can only one of the two friends drink milk?",
+   "options": [
+    "That friend's ancestors came from milk-herding people",
+    "That friend trained their stomach by drinking milk",
+    "That friend has stronger stomach acid"
+   ],
+   "answer": 0,
+   "explain": "It tells you something about their great-great-grandparents' meals.",
+   "feedback": [
+    null,
+    "Practice doesn't switch the gene back on, though microbes can adapt a little.",
+    "Acid has no part in cutting milk sugar."
+   ],
+   "label": "Back to the glass of milk"
+  },
+  {
+   "id": "cheese",
+   "type": "choice",
+   "prompt": "Many people who can't drink milk eat hard cheese without trouble. Why?",
+   "options": [
+    "Microbes already ate the milk sugar",
+    "Cheese has more lactase than milk",
+    "Cheese passes through too fast to matter"
+   ],
+   "answer": 0,
+   "explain": "Making cheese feeds the sugar to bacteria. Aged cheese has almost none left.",
+   "feedback": [
+    null,
+    "There's little enzyme in it. There's simply little sugar.",
+    "It stays for hours, like other food."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "twice",
+   "type": "choice",
+   "prompt": "Herders in East Africa can drink milk too, but **different** letters in the same switch are changed. What does that tell you?",
+   "options": [
+    "The same solution arose more than once",
+    "They caught the letter from Europeans",
+    "Milk changed the letter directly"
+   ],
+   "answer": 0,
+   "explain": "Same problem, same kind of answer, found separately. It's called convergent evolution.",
+   "feedback": [
+    null,
+    "Then it would be the same letter.",
+    "Milk can't edit DNA. Chance did, and selection kept it."
+   ],
+   "variants": [
+    {
+     "prompt": "Sharks and dolphins have the same streamlined shape, but one is a fish and one a mammal. Why the match?",
+     "options": [
+      "Fast swimming favors the same shape in both",
+      "One of them copied the other's genes",
+      "They had the same parent a few years ago"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Genes don't pass between sharks and dolphins.",
+      "Their last shared ancestor lived over 400 million years ago."
+     ],
+     "explain": "Different starting points, same water, same solution. Bats and birds both fly for the same sort of reason."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "pill",
+   "type": "choice",
+   "prompt": "A person takes a lactase pill with ice cream. What does the pill do?",
+   "options": [
+    "Cuts the milk sugar for them",
+    "Turns their own gene back on",
+    "Kills the microbes that make gas"
+   ],
+   "answer": 0,
+   "explain": "It's the enzyme itself. It works for that meal only.",
+   "feedback": [
+    null,
+    "It never touches a gene.",
+    "The microbes stay. They just get less to eat."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "want",
+   "type": "truefalse",
+   "prompt": "People became able to drink milk because they needed to.",
+   "answer": false,
+   "explain": "Need doesn't cause changes. Some people had the letter by luck, and it happened to help.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tibet",
+   "type": "choice",
+   "prompt": "People whose ancestors lived for thousands of years in high Tibet do well in thin air. A visitor adjusts in a few weeks. What's the difference?",
+   "options": [
+    "Tibetans inherited it, the visitor's body adapts for now",
+    "The visitor's genes change, the Tibetans' don't",
+    "There is none, since both have changed their genes by now"
+   ],
+   "answer": 0,
+   "explain": "The visitor's children start from zero. Evolution happens to populations, not to one body.",
+   "feedback": [
+    null,
+    "It's the other way around.",
+    "A few weeks of thin air don't rewrite the DNA you pass on."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cat",
+   "type": "choice",
+   "prompt": "Most adult cats get an upset stomach from a saucer of milk. Why?",
+   "options": [
+    "Their milk enzyme shuts off after kittenhood",
+    "Cats are allergic to all animal proteins",
+    "Cow's milk is too cold for them"
+   ],
+   "answer": 0,
+   "explain": "They're ordinary mammals. It's the milk-drinking humans who are strange.",
+   "feedback": [
+    null,
+    "They eat meat, which is animal protein.",
+    "Warm milk does the same."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

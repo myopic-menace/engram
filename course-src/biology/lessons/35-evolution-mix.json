@@ -1,0 +1,313 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pug",
+   "type": "scene",
+   "title": "How did a wolf become a pug?",
+   "alt": "A wolf, then a friendly early dog, then a large herding dog and a small flat-faced dog.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 90,
+     "y": 54,
+     "d": "M-78 -20L-60 -30L-56 -46L-46 -34C-38 -30 -30 -24 -20 -22L40 -22C56 -20 72 -6 80 18C68 14 60 4 53 -4L52 8L56 44H46L38 12C20 16 0 16 -18 10L-20 44H-30L-36 4C-44 0 -48 -8 -52 -12L-72 -10C-80 -12 -82 -16 -78 -20Z",
+     "color": "slate",
+     "s": 0.95
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 250,
+     "y": 66,
+     "d": "M-78 -20L-60 -30L-52 -42L-46 -30C-38 -28 -30 -24 -20 -22L40 -22C54 -24 64 -36 70 -54C80 -38 70 -14 54 -8L52 8L56 44H46L38 12C20 16 0 16 -18 10L-20 44H-30L-36 4C-44 0 -48 -8 -52 -12L-72 -10C-80 -12 -82 -16 -78 -20Z",
+     "color": "sand",
+     "s": 0.72,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 90,
+     "y": 174,
+     "d": "M-78 -20L-60 -30L-52 -42L-46 -30C-38 -28 -30 -24 -20 -22L40 -22C54 -24 64 -36 70 -54C80 -38 70 -14 54 -8L52 8L56 44H46L38 12C20 16 0 16 -18 10L-20 44H-30L-36 4C-44 0 -48 -8 -52 -12L-72 -10C-80 -12 -82 -16 -78 -20Z",
+     "color": "amber",
+     "s": 0.9,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 250,
+     "y": 180,
+     "d": "M-30 -4C-44 -22 -22 -34 -6 -26C2 -14 20 -12 32 -8C40 -20 48 -10 40 0L38 28H28L26 12H-4L-8 28H-18L-18 8C-26 8 -34 4 -30 -4Z",
+     "color": "coral",
+     "s": 1.1,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 116,
+     "text": "Wolf",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 116,
+     "text": "First dogs",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 90,
+     "y": 232,
+     "text": "Herding dog",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 250,
+     "y": 232,
+     "text": "Pug",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "More than 15,000 years ago some wolves hung around people's camps. The least fearful got the most scraps."
+    },
+    {
+     "md": "They had more pups, and the pups were a little tamer. Generation by generation: **dogs**.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then people began to choose which dogs could breed. Good herders with good herders. Short faces with short faces.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's **artificial selection**. The rules are the same as in nature. Only the one who picks is different.",
+     "set": {
+      "p": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "What do a pug breeder and a drought have in common?",
+   "options": [
+    "Both decide who gets to have offspring",
+    "Both create new genes on purpose",
+    "Both make each animal change its body"
+   ],
+   "answer": 0,
+   "explain": "Differences arise by chance. The filter can be weather, a hunter, a female or a breeder.",
+   "feedback": [
+    null,
+    "Neither can order up a new gene.",
+    "The animal stays as it was born. Its offspring count."
+   ],
+   "review": false
+  },
+  {
+   "id": "gens",
+   "type": "input",
+   "prompt": "Dogs can have a new generation every **2 years**. How many generations fit in **{=100*n} years**?",
+   "answer": "=50*n",
+   "unit": "generations",
+   "explain": "{=100*n} ÷ 2 = {=50*n}. Most of today's breeds were made in under 200 years.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "sick",
+   "type": "choice",
+   "prompt": "Many purebred dogs share the same rare diseases. Why?",
+   "options": [
+    "Each breed goes back to a few dogs",
+    "Purebred dogs eat worse food",
+    "Vets test them more than other dogs"
+   ],
+   "answer": 0,
+   "explain": "A bottleneck, made by people. Hidden recessive copies meet again and again.",
+   "feedback": [
+    null,
+    "Mixed dogs often eat the same food.",
+    "Testing finds disease. It doesn't cause it."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the whole idea in order.",
+   "items": [
+    "A copying mistake makes a difference",
+    "The difference is passed on",
+    "Some leave more offspring than others",
+    "The population changes"
+   ],
+   "explain": "That's all of evolution by selection, in four lines.",
+   "review": false
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "A change spreads on a small island though it helps no one. A second spreads because it saves lives. Which words fit?",
+   "options": [
+    "First drift, then selection",
+    "First selection, then drift",
+    "Selection both times"
+   ],
+   "answer": 0,
+   "explain": "Luck, then usefulness.",
+   "feedback": [
+    null,
+    "Swap them. Which one is about luck?",
+    "The first one didn't help anyone."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "corn",
+   "type": "choice",
+   "prompt": "Corn's wild ancestor has a finger-long ear with a dozen hard seeds. How did farmers get today's corn?",
+   "options": [
+    "They replanted seeds from the best plants each year",
+    "They fed the plants more each year until the ears grew",
+    "They crossed corn with other vegetables"
+   ],
+   "answer": 0,
+   "explain": "About 9,000 years of picking, long before anyone knew about genes.",
+   "feedback": [
+    null,
+    "Food makes one plant bigger, not its children.",
+    "Other vegetables can't cross with corn."
+   ],
+   "variants": [
+    {
+     "prompt": "Broccoli, kale, cabbage and cauliflower all come from one wild plant. How?",
+     "options": [
+      "People kept breeding from different parts they liked",
+      "Each was found wild on a different island",
+      "Each one grows differently because of the soil it's in"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "They were made on farms, from one plant.",
+      "Plant them side by side and they stay different."
+     ],
+     "explain": "Big buds here, big leaves there. Same species, different picks."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "moth",
+   "type": "choice",
+   "prompt": "In sooty England, dark moths replaced pale ones on blackened trees. When the air was cleaned up, what happened?",
+   "options": [
+    "Pale moths became common again",
+    "Dark moths washed clean over time",
+    "Nothing, evolution can't go back"
+   ],
+   "answer": 0,
+   "explain": "Birds eat the moths they can see. Change the background and the filter flips.",
+   "feedback": [
+    null,
+    "It's their genes, not dirt.",
+    "The pale version was still around, in small numbers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "covid",
+   "type": "choice",
+   "prompt": "A new virus variant spreads faster than the old one. What does natural selection predict?",
+   "options": [
+    "The faster one becomes the most common",
+    "Both stay at the same level",
+    "The virus chooses to become milder"
+   ],
+   "answer": 0,
+   "explain": "More copies, more spread, more of it. Whether it's milder or worse is another question.",
+   "feedback": [
+    null,
+    "The faster one leaves more copies each week.",
+    "A virus can't choose."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "goal",
+   "type": "truefalse",
+   "prompt": "Evolution is working toward a goal.",
+   "answer": false,
+   "explain": "It has no foresight. It keeps whatever leaves more offspring right now, and next year that may be something else.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "evid",
+   "type": "choice",
+   "prompt": "Which of these shows that wolves are the dog's closest relatives?",
+   "options": [
+    "Their DNA has the fewest differences",
+    "They're about the same size as adults",
+    "They both hunt in groups"
+   ],
+   "answer": 0,
+   "explain": "DNA is the best family record. Lions hunt in groups too.",
+   "feedback": [
+    null,
+    "A Chihuahua isn't. Size changes quickly.",
+    "So do lions and killer whales."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,778 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kiss",
+   "type": "scene",
+   "title": "An old saying: a child who tastes salty when kissed will soon die. Why was it true?",
+   "alt": "A parent and a small child. Labels appear one by one: salty skin, always coughing, not growing.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 110,
+     "y": 142,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.85
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 226,
+     "y": 188,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 268,
+     "y": 70,
+     "text": "",
+     "size": 15,
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 268,
+     "y": 98,
+     "text": "",
+     "size": 15,
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 268,
+     "y": 126,
+     "text": "",
+     "size": 15,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A two-year-old eats like a horse but hardly **grows**. She coughs day and night, and her diapers are greasy.",
+     "set": {
+      "a": {
+       "text": "Won't grow"
+      },
+      "b": {
+       "text": "Always coughs"
+      }
+     }
+    },
+    {
+     "md": "Her grandmother says she tastes **salty**. In old Europe that was a warning. Today it's a clue.",
+     "set": {
+      "c": {
+       "text": "Tastes salty"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "scene",
+   "title": "One gate, and what follows it",
+   "alt": "The lining of an airway. On the left the gate is open: salt goes out, water follows and the mucus is thin. On the right it's missing and the mucus is thick.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 150H346Q350 150 350 154V194Q350 198 346 198H-6Q-10 198 -10 194V154Q-10 150 -6 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "mid",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 20V250",
+     "color": "slate",
+     "line": 2,
+     "o": 0.6
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M18 64H152Q162 64 162 74V138Q162 148 152 148H18Q8 148 8 138V74Q8 64 18 64Z",
+     "color": "sky",
+     "o": 0.4
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 116H322Q332 116 332 126V138Q332 148 322 148H188Q178 148 178 138V126Q178 116 188 116Z",
+     "color": "leaf",
+     "o": 0.75
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 86,
+     "y": 174,
+     "d": "M-15 -24H-6V24H-15ZM6 -24H15V24H6Z",
+     "color": "mint"
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 254,
+     "y": 174,
+     "d": "M-10 -10L10 10M10 -10L-10 10",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "s",
+     "shape": "flow",
+     "x": 86,
+     "y": 214,
+     "to": [
+      0,
+      -90
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "h",
+     "shape": "flow",
+     "x": 124,
+     "y": 214,
+     "to": [
+      0,
+      -90
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "bu",
+     "shape": "dots",
+     "color": "pink",
+     "r": 5,
+     "n": 0,
+     "max": 12,
+     "box": [
+      186,
+      120,
+      138,
+      24
+     ],
+     "seed": 3
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 86,
+     "y": 40,
+     "text": "Usual",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 254,
+     "y": 40,
+     "text": "Her lungs",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 48,
+     "y": 232,
+     "text": "Salt",
+     "size": 13
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 143,
+     "y": 232,
+     "text": "",
+     "size": 13,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cells in your airways have a **gate** for part of the salt, chloride. It lets salt out onto the surface."
+    },
+    {
+     "md": "Where salt goes, **water follows**. That's osmosis, as with the seawater. Mucus stays thin, and tiny hairs sweep it out.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "hl": {
+       "text": "Water"
+      }
+     }
+    },
+    {
+     "md": "Her gate is **missing**. No salt, no water. The mucus turns to glue, and bacteria that would be swept out move in for good.",
+     "set": {
+      "bu": {
+       "n": 12
+      }
+     }
+    },
+    {
+     "md": "In **sweat** the same gate works the other way: it takes salt back in before the sweat reaches the skin. Without it, she tastes salty.",
+     "ask": "How is it tested?",
+     "more": "With a little pad that makes the skin sweat. The sweat's chloride is measured. Most babies in many countries are now checked with a drop of blood in the first days."
+    }
+   ]
+  },
+  {
+   "id": "salt",
+   "type": "choice",
+   "prompt": "Salt can't get **out** in her lungs and can't get back **in** in her sweat. What explains both?",
+   "options": [
+    "The same gate is missing in both places",
+    "She simply eats far too much salt every day",
+    "She has two separate illnesses"
+   ],
+   "answer": 0,
+   "explain": "One protein, used in different places, each time facing another way.",
+   "feedback": [
+    null,
+    "Her food is ordinary. Extra salt goes out through the kidneys.",
+    "Look for one cause first. Here it fits."
+   ],
+   "pic": {
+    "scene": "gate",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "From a salty kiss down to three letters",
+   "alt": "Five rows fill in, from the child down to the gene.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 37,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 52,
+     "y": 42,
+     "text": "Child",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 208,
+     "y": 42,
+     "text": "Hungry, thin, coughing",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 87,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 52,
+     "y": 92,
+     "text": "Organs",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 208,
+     "y": 92,
+     "text": "Ducts and airways clogged",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 137,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 52,
+     "y": 142,
+     "text": "Cell",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 208,
+     "y": 142,
+     "text": "Salt stays in, water too",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 187,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 52,
+     "y": 192,
+     "text": "Protein",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 208,
+     "y": 192,
+     "text": "The gate is folded wrong",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 170,
+     "y": 237,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 52,
+     "y": 242,
+     "text": "Gene",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 208,
+     "y": 242,
+     "text": "Three letters missing",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three signs that seem to have nothing to do with each other.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The same thick mucus blocks the tube from the **pancreas**. Its enzymes never reach the food.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One missing job on the cell's surface.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The cell checks its proteins, finds this one crooked and **shreds** it before it reaches the surface.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Three letters out, one amino acid gone. That's the most common cause. Its name is **cystic fibrosis**.",
+     "ask": "Why three letters and not one?",
+     "more": "DNA is read three at a time. Lose exactly three, and one amino acid drops out while the rest stays readable. Lose one or two, and everything after it turns to nonsense.",
+     "set": {
+      "x4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "type": "choice",
+   "prompt": "She eats a lot. Why doesn't she grow?",
+   "options": [
+    "Enzymes can't reach her food",
+    "She coughs up most of her meals",
+    "Her cells can't use sugar at all"
+   ],
+   "answer": 0,
+   "explain": "Clogged pancreas, uncut fat, greasy diapers. So she gets enzymes in a capsule with each meal.",
+   "feedback": [
+    null,
+    "The food stays down. It goes through her without being cut up.",
+    "They can. The food never gets into the blood."
+   ]
+  },
+  {
+   "id": "odds",
+   "type": "input",
+   "prompt": "About **1 in 30** white Americans is a carrier. Two strangers have a child. The chance is 1/30 × 1/30 × 1/4, or **1 in how many**?",
+   "answer": 3600,
+   "unit": "",
+   "explain": "30 × 30 = 900, and 900 × 4 = 3,600. Close to what was seen before testing began.",
+   "mistakes": [
+    {
+     "answer": 900,
+     "feedback": "That's the chance that both are carriers. The child must also get both copies: one in four."
+    },
+    {
+     "answer": 120,
+     "feedback": "Both parents have to be carriers: 30 × 30 × 4."
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "scene",
+   "title": "A drug for the cause",
+   "alt": "A crooked gate inside a cell is on its way to being shredded. With a drug it folds, reaches the surface and salt flows.",
+   "items": [
+    {
+     "id": "ce",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H280Q320 90 320 130V200Q320 240 280 240H60Q20 240 20 200V130Q20 90 60 90Z",
+     "color": "lav",
+     "o": 0.4
+    },
+    {
+     "id": "bad",
+     "shape": "path",
+     "x": 110,
+     "y": 176,
+     "d": "M-15 -24H-6V24H-15ZM6 -24H15V24H6Z",
+     "color": "coral",
+     "rot": 38
+    },
+    {
+     "id": "ok",
+     "shape": "path",
+     "x": 110,
+     "y": 176,
+     "d": "M-15 -24H-6V24H-15ZM6 -24H15V24H6Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "dr",
+     "shape": "ball",
+     "x": 70,
+     "y": 150,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "flow",
+     "x": 236,
+     "y": 120,
+     "to": [
+      0,
+      -70
+     ],
+     "color": "white",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Without the drug",
+     "size": 16
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 110,
+     "y": 226,
+     "text": "Crooked",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "For decades doctors could only fight the results: thin the mucus, treat infections, give enzymes with every meal. That alone added decades of life."
+    },
+    {
+     "md": "Newer pills slip into the crooked protein and hold it in shape **while it folds**.",
+     "set": {
+      "tt": {
+       "text": "With the drug"
+      },
+      "dr": {
+       "o": 1,
+       "x": 110,
+       "y": 176
+      },
+      "bad": {
+       "o": 0
+      },
+      "ok": {
+       "o": 1
+      },
+      "l": {
+       "text": "Folded"
+      }
+     }
+    },
+    {
+     "md": "Now it passes the check, reaches the surface and opens. Many people breathe better **within days**.",
+     "set": {
+      "ok": {
+       "x": 236,
+       "y": 92
+      },
+      "dr": {
+       "x": 236,
+       "y": 92
+      },
+      "s": {
+       "o": 1
+      },
+      "l": {
+       "x": 236,
+       "y": 150,
+       "text": "On the job"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A crooked {{gate}} keeps salt from moving, so {{water}} doesn't follow. The {{mucus}} turns thick in lungs and pancreas.",
+   "distractors": [
+    "sugar",
+    "blood"
+   ],
+   "explain": "You met salt and water in the seawater lesson. Here they are again, at the bottom of a serious illness."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Trace the illness from the gene up.",
+   "items": [
+    "Three letters are missing",
+    "The protein folds wrong",
+    "The cell shreds it",
+    "Mucus loses its water",
+    "Bacteria settle in the lungs"
+   ],
+   "explain": "Each step was a lesson of its own."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why was the salty kiss a bad sign?",
+   "options": [
+    "The skin showed a fault that also clogs the lungs",
+    "Salt on the skin slowly poisons a child",
+    "Salty sweat draws more and more germs onto the skin"
+   ],
+   "answer": 0,
+   "explain": "The saying was a good observation with no explanation. Now there is one, and children born with it today can expect to live into their sixties.",
+   "feedback": [
+    null,
+    "The salt does no harm by itself, though on hot days she can lose too much.",
+    "The trouble is deep in the lungs, not on the skin."
+   ],
+   "label": "Back to the kiss"
+  },
+  {
+   "id": "resist",
+   "type": "choice",
+   "prompt": "She takes antibiotics for months each year. What do her doctors worry about?",
+   "options": [
+    "Resistant germs taking over in her lungs",
+    "Her body slowly getting used to the drugs",
+    "The drugs thickening her mucus"
+   ],
+   "answer": 0,
+   "explain": "Selection, inside one person. So they test which drug still works and switch.",
+   "feedback": [
+    null,
+    "Bodies don't become resistant. Germs do.",
+    "They don't. The missing water does that."
+   ],
+   "variants": [
+    {
+     "prompt": "Two people with cystic fibrosis are told to stay at least 6 feet apart. Why?",
+     "options": [
+      "They could swap dangerous lung germs",
+      "They could swap their faulty genes",
+      "They'd use up each other's oxygen"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Genes go to children, not to friends.",
+      "There's plenty for everyone in a room."
+     ],
+     "explain": "Germs that shrug off many drugs can pass between them. It's one of the hard parts of this illness."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "why-common",
+   "type": "choice",
+   "prompt": "Why might this gene have become so common, when two copies used to kill?",
+   "options": [
+    "Carriers may have been safer from some disease",
+    "It's new, and there wasn't time to remove it",
+    "Parents with it had more daughters"
+   ],
+   "answer": 0,
+   "explain": "Like the sickle gene, perhaps. Tuberculosis, typhoid and cholera have all been suggested. None is proven yet.",
+   "feedback": [
+    null,
+    "It's thousands of years old.",
+    "It isn't linked to being a boy or a girl."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "viruslung",
+   "type": "choice",
+   "prompt": "Early on, doctors tried to bring a good gene into the lungs with a harmless **virus**. Why use a virus?",
+   "options": [
+    "Getting genes into cells is what viruses do",
+    "Viruses eat the thick mucus away",
+    "Viruses kill the bacteria that live in the lungs"
+   ],
+   "answer": 0,
+   "explain": "It worked poorly here: the mucus blocks the way, antibodies attack, and lining cells are soon replaced. In other illnesses it works well.",
+   "feedback": [
+    null,
+    "They can't eat. It's the delivery that counts.",
+    "Some viruses do attack bacteria, but that wasn't the idea here."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lungnew",
+   "type": "choice",
+   "prompt": "If she gets a lung transplant, are the **new** lungs ill too?",
+   "options": [
+    "No, their cells have the donor's genes",
+    "Yes, her blood brings the gene in",
+    "Yes, within a few weeks they switch over"
+   ],
+   "answer": 0,
+   "explain": "But her sweat stays salty and her pancreas clogged. And she'll need drugs to calm her T cells.",
+   "feedback": [
+    null,
+    "Genes sit in each cell's nucleus. Blood doesn't deliver them.",
+    "The new cells copy their own DNA when they divide."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shift",
+   "type": "choice",
+   "prompt": "Another child has only **one** letter missing in this gene, not three. What happens to the protein?",
+   "options": [
+    "Everything after that point is nonsense",
+    "One amino acid is missing, the rest is fine",
+    "Nothing, one letter is too few to matter"
+   ],
+   "answer": 0,
+   "explain": "The reading frame shifts. The recipe usually ends early, and no gate is made at all.",
+   "feedback": [
+    null,
+    "That's what losing three does.",
+    "One letter gave us sickle cell disease. Losing one is often worse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cured",
+   "type": "truefalse",
+   "prompt": "The new pills repair the gene.",
+   "answer": false,
+   "explain": "They help the protein that the faulty gene makes. Stop taking them, and the old trouble returns.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

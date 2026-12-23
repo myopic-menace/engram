@@ -1,0 +1,341 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "heel",
+   "type": "scene",
+   "title": "Why does every newborn get a prick in the heel?",
+   "alt": "A drop of baby blood goes to a lab. An enzyme that should turn one amino acid into another is missing, and it piles up.",
+   "items": [
+    {
+     "id": "dr",
+     "shape": "ball",
+     "x": 60,
+     "y": 60,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 60,
+     "y": 100,
+     "text": "One drop",
+     "size": 14
+    },
+    {
+     "id": "en",
+     "shape": "path",
+     "x": 190,
+     "y": 130,
+     "d": "M-20.0 -20.0H20.0Q40.0 -20.0 40.0 0.0V0.0Q40.0 20.0 20.0 20.0H-20.0Q-40.0 20.0 -40.0 0.0V0.0Q-40.0 -20.0 -20.0 -20.0Z",
+     "color": "lav"
+    },
+    {
+     "id": "el",
+     "shape": "text",
+     "x": 190,
+     "y": 174,
+     "text": "Enzyme",
+     "size": 14
+    },
+    {
+     "id": "ph",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 4,
+     "max": 20,
+     "box": [
+      30,
+      150,
+      90,
+      80
+     ],
+     "seed": 3
+    },
+    {
+     "id": "ty",
+     "shape": "dots",
+     "color": "mint",
+     "r": 6,
+     "n": 6,
+     "max": 6,
+     "box": [
+      262,
+      100,
+      60,
+      60
+     ],
+     "seed": 5
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 126,
+     "y": 130,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 236,
+     "y": 130,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 76,
+     "y": 248,
+     "text": "From protein in food",
+     "size": 13
+    },
+    {
+     "id": "xx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M168 108L212 152M212 108L168 152",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One drop of blood is tested for dozens of rare illnesses. This is one of them: **PKU**."
+    },
+    {
+     "md": "Protein in food brings an amino acid called **phenylalanine**. An enzyme in the liver turns the extra into another one."
+    },
+    {
+     "md": "In PKU the recipe for that enzyme is broken. The amino acid **piles up** and slowly harms the growing brain.",
+     "set": {
+      "xx": {
+       "o": 1
+      },
+      "a2": {
+       "o": 0
+      },
+      "ph": {
+       "n": 18
+      },
+      "ty": {
+       "n": 0
+      },
+      "en": {
+       "o": 0.4
+      }
+     }
+    },
+    {
+     "md": "Found in the first days, it's treated with a **diet** very low in that amino acid. The child grows up healthy, broken gene and all.",
+     "set": {
+      "ph": {
+       "n": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "type": "choice",
+   "prompt": "Which chain of events is right for PKU?",
+   "options": [
+    "Broken gene, missing enzyme, pile-up, harm",
+    "Pile-up, broken gene, missing enzyme, harm",
+    "Missing enzyme, harm, broken gene, pile-up"
+   ],
+   "answer": 0,
+   "explain": "Gene, protein, chemistry, body. It's the same ladder as in sickle cell disease.",
+   "feedback": [
+    null,
+    "The gene comes first. It was broken before birth.",
+    "The gene is the cause, not a result."
+   ],
+   "review": false
+  },
+  {
+   "id": "parents",
+   "type": "choice",
+   "prompt": "Both parents of a child with PKU are healthy. What does that tell you?",
+   "options": [
+    "It's recessive, and both are carriers",
+    "It's dominant, and one is hiding it",
+    "It came from an infection in the womb"
+   ],
+   "answer": 0,
+   "explain": "Two carriers, one chance in four for each child.",
+   "feedback": [
+    null,
+    "With a dominant gene, that parent would be sick too.",
+    "Infections can harm a baby, but they don't break this gene in both copies."
+   ],
+   "review": false
+  },
+  {
+   "id": "kids",
+   "type": "input",
+   "prompt": "A clinic follows **{=4*n} children** whose parents are all PKU carriers. About how many of the children would you expect to have PKU?",
+   "answer": "=n",
+   "unit": "children",
+   "explain": "One in four: {=4*n} ÷ 4 = {=n}. It's an average, so the real count could be a little off.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "ladder",
+   "type": "order",
+   "prompt": "Go from the smallest to the largest.",
+   "items": [
+    "One DNA letter",
+    "A gene",
+    "A chromosome",
+    "The nucleus",
+    "A cell"
+   ],
+   "explain": "About three billion letters in 23 chromosomes make one full set. You have two.",
+   "review": false
+  },
+  {
+   "id": "diet",
+   "type": "choice",
+   "prompt": "PKU is genetic. Why does a diet work?",
+   "options": [
+    "Without the amino acid, there's nothing to pile up",
+    "The diet slowly repairs the gene",
+    "Vegetables contain the enzyme that is missing"
+   ],
+   "answer": 0,
+   "explain": "“Genetic” doesn't mean “can't be helped”. Genes and surroundings act together.",
+   "feedback": [
+    null,
+    "The gene stays broken for life.",
+    "Enzymes in food get digested."
+   ],
+   "variants": [
+    {
+     "prompt": "A gene makes it hard to digest milk sugar. The person skips milk and feels great. What does that show?",
+     "options": [
+      "What a gene does can depend on what you eat",
+      "The gene must have repaired itself in time",
+      "It was never really about a gene"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It's still there. Give them milk and see.",
+      "It is about a gene. The milk is the other half."
+     ],
+     "explain": "The same gene can be a problem or no problem at all."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "label",
+   "type": "choice",
+   "prompt": "Diet soda cans warn: “contains phenylalanine”. Who is that for?",
+   "options": [
+    "People with PKU",
+    "People with diabetes",
+    "Everyone, it's harmful to all"
+   ],
+   "answer": 0,
+   "explain": "The sweetener aspartame is partly made of it. For most people that's harmless.",
+   "feedback": [
+    null,
+    "For them sugar is the issue, and this has none.",
+    "You get far more of it from an egg or a glass of milk."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "skin",
+   "type": "choice",
+   "prompt": "Why can't a skin sample show whether a liver enzyme gene is being **read**?",
+   "options": [
+    "Skin cells have the gene but keep it shut",
+    "Skin cells lost the gene before birth",
+    "Skin cells have no DNA"
+   ],
+   "answer": 0,
+   "explain": "You could check the letters of the gene in any cell. To see it being used, look in the liver.",
+   "feedback": [
+    null,
+    "Every cell carries the whole book.",
+    "They do, and it's used in crime labs."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pea",
+   "type": "choice",
+   "prompt": "A plant with red flowers is crossed with a white one. All the offspring are red. Those are crossed with each other, and a quarter come out white. What is white?",
+   "options": [
+    "Recessive",
+    "Dominant",
+    "X-linked"
+   ],
+   "answer": 0,
+   "explain": "It hid for one generation in carriers. This is how genes were discovered, with peas.",
+   "feedback": [
+    null,
+    "Then it would have shown in the first generation.",
+    "Peas have no X. And the 1 in 4 gives it away."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cancer",
+   "type": "choice",
+   "prompt": "A tumor has a broken p53 gene. The patient's other cells don't. How did that happen?",
+   "options": [
+    "It broke in one cell, which then multiplied",
+    "It was inherited and only shows in the tumor",
+    "The tumor sucked the gene out of other cells"
+   ],
+   "answer": 0,
+   "explain": "Most cancer mutations happen during life, in one cell line.",
+   "feedback": [
+    null,
+    "An inherited one would be in every cell.",
+    "Genes don't get pulled from cell to cell."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chrom",
+   "type": "truefalse",
+   "prompt": "A son can inherit his father's X-linked color blindness.",
+   "answer": false,
+   "explain": "Sons get the father's Y. Their X comes from the mother.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
