@@ -1,0 +1,608 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bag",
+   "type": "scene",
+   "title": "What does 0.9% mean on a saline bag?",
+   "alt": "An IV bag labeled 0.9% sodium chloride, 1000 mL.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M122 24H218Q240 24 240 46V172Q240 194 218 194H122Q100 194 100 172V46Q100 24 122 24Z",
+     "color": "sky",
+     "o": 0.6
+    },
+    {
+     "id": "tu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 194V240",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 84,
+     "text": "0.9%",
+     "size": 30
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 116,
+     "text": "Sodium chloride",
+     "size": 15
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "1,000 mL",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every ambulance carries this bag. It's almost all water. The label says **0.9% sodium chloride**."
+    },
+    {
+     "md": "Get that number badly wrong and red blood cells burst or shrivel. So what does it count?"
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "type": "scene",
+   "title": "Same salt, more water",
+   "alt": "A small beaker and a big beaker with the same number of dots. The small one is more crowded.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H130Q140 90 140 100V190Q140 200 130 200H60Q50 200 50 190V100Q50 90 60 90Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 30H290Q300 30 300 40V190Q300 200 290 200H200Q190 200 190 190V40Q190 30 200 30Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "s1",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 12,
+     "max": 24,
+     "box": [
+      60,
+      100,
+      70,
+      90
+     ]
+    },
+    {
+     "id": "s2",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 12,
+     "max": 24,
+     "box": [
+      200,
+      42,
+      90,
+      148
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 95,
+     "y": 224,
+     "text": "Strong",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 224,
+     "text": "Weak",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both beakers hold the same amount of salt. The small one has less water, so it's more crowded. That's **concentration**."
+    },
+    {
+     "md": "Concentration is amount ÷ volume. Double the salt in the same water and you double it.",
+     "set": {
+      "s1": {
+       "n": 24
+      },
+      "a": {
+       "text": "Twice as strong"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stronger",
+   "type": "choice",
+   "prompt": "Which is saltier?",
+   "options": [
+    "2 spoons in 1 cup",
+    "2 spoons in 2 cups",
+    "3 spoons in 3 cups"
+   ],
+   "answer": 0,
+   "explain": "2 per cup. The others are 1 per cup.",
+   "feedback": [
+    null,
+    "That's only 1 spoon per cup.",
+    "More salt in total, but still only 1 per cup."
+   ]
+  },
+  {
+   "id": "percent",
+   "type": "scene",
+   "title": "Grams in every 100 mL",
+   "alt": "A 100 mL cup with 0.9 grams of salt, then ten cups making a liter with 9 grams.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 60H66Q74 60 74 68V100Q74 108 66 108H34Q26 108 26 100V68Q26 60 34 60Z",
+     "color": "deep",
+     "o": 1
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M94 60H126Q134 60 134 68V100Q134 108 126 108H94Q86 108 86 100V68Q86 60 94 60Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 60H186Q194 60 194 68V100Q194 108 186 108H154Q146 108 146 100V68Q146 60 154 60Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 60H246Q254 60 254 68V100Q254 108 246 108H214Q206 108 206 100V68Q206 60 214 60Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M274 60H306Q314 60 314 68V100Q314 108 306 108H274Q266 108 266 100V68Q266 60 274 60Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 126H66Q74 126 74 134V166Q74 174 66 174H34Q26 174 26 166V134Q26 126 34 126Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M94 126H126Q134 126 134 134V166Q134 174 126 174H94Q86 174 86 166V134Q86 126 94 126Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c7",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 126H186Q194 126 194 134V166Q194 174 186 174H154Q146 174 146 166V134Q146 126 154 126Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c8",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 126H246Q254 126 254 134V166Q254 174 246 174H214Q206 174 206 166V134Q206 126 214 126Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c9",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M274 126H306Q314 126 314 134V166Q314 174 306 174H274Q266 174 266 166V134Q266 126 274 126Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "0.9 g of salt in 100 mL",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "0.9% means **0.9 grams in every 100 mL**."
+    },
+    {
+     "md": "A liter bag is ten of those: 10 × 0.9 = **9 grams** of salt, about a teaspoon and a half.",
+     "ask": "What about moles?",
+     "more": "Labs count moles per liter, called **molarity** and written M. A mole of NaCl is 58 grams, so 9 grams is about 0.15 mole: 0.15 M. That's close to the salt level of your blood plasma, which is why cells are happy in it.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      },
+      "c5": {
+       "o": 1
+      },
+      "c6": {
+       "o": 1
+      },
+      "c7": {
+       "o": 1
+      },
+      "c8": {
+       "o": 1
+      },
+      "c9": {
+       "o": 1
+      },
+      "l": {
+       "text": "9 g of salt in 1,000 mL"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sugar5",
+   "type": "input",
+   "prompt": "A bag of **5%** dextrose (sugar) holds **{=100*n} mL**. How many grams of sugar are in it?",
+   "answer": "=5*n",
+   "unit": "g",
+   "explain": "5 grams per 100 mL, and there are {=n} hundreds.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "That's in just 100 mL."
+    }
+   ],
+   "hint": "5% means 5 grams in every 100 mL."
+  },
+  {
+   "id": "dilute",
+   "type": "scene",
+   "title": "Adding water spreads it out",
+   "alt": "One cup of strong solution is poured into more water. The dots spread, the count stays the same.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 150H210Q220 150 220 160V200Q220 210 210 210H130Q120 210 120 200V160Q120 150 130 150Z",
+     "color": "deep"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 30H210Q220 30 220 40V140Q220 150 210 150H130Q120 150 120 140V40Q120 30 130 30Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 12,
+     "max": 12,
+     "box": [
+      130,
+      158,
+      80,
+      44
+     ]
+    },
+    {
+     "id": "s3",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 12,
+     "max": 12,
+     "box": [
+      130,
+      42,
+      80,
+      156
+     ],
+     "o": 0
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 60,
+     "y": 150,
+     "text": "1 cup",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 280,
+     "y": 150,
+     "text": "20%",
+     "size": 20,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with 1 cup of a 20% cleaner."
+    },
+    {
+     "md": "Add water up to 4 cups. The amount of cleaner hasn't changed, but it's spread over 4 times the volume. So it's 20 ÷ 4 = **5%**.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "s": {
+       "o": 0
+      },
+      "v": {
+       "text": "4 cups"
+      },
+      "c": {
+       "text": "5%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dilute-n",
+   "type": "input",
+   "prompt": "You have 1 liter of **12%** solution. You add water up to **{=n} liters**. What percent is it now?",
+   "answer": "=12/n",
+   "unit": "%",
+   "explain": "12 ÷ {=n} = {=12/n}. Same amount, {=n} times the volume.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     4
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=12*n",
+     "feedback": "Adding water makes it weaker, not stronger."
+    }
+   ]
+  },
+  {
+   "id": "dose",
+   "type": "choice",
+   "prompt": "A drug comes as **10 mg in each mL**. The patient needs **50 mg**. How much do you draw up?",
+   "options": [
+    "5 mL",
+    "50 mL",
+    "0.5 mL"
+   ],
+   "answer": 0,
+   "explain": "50 mg ÷ 10 mg per mL = 5 mL.",
+   "feedback": [
+    null,
+    "That would be ten times too much, 500 mg.",
+    "That's 5 mg, ten times too little."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Concentration is amount {{divided}} by volume. Adding water changes the volume, but not the {{amount}}.",
+   "distractors": [
+    "multiplied",
+    "color"
+   ],
+   "explain": "That's why a diluted drug still holds the same total dose."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what is in a 1-liter bag of 0.9% saline?",
+   "options": [
+    "9 g of salt in water",
+    "0.9 g of salt in water",
+    "90 g of salt in water"
+   ],
+   "answer": 0,
+   "explain": "0.9 per 100 mL, ten times over.",
+   "feedback": [
+    null,
+    "That's in the first 100 mL.",
+    "That's 9%, saltier than the ocean, and it would shrivel cells."
+   ],
+   "label": "Back to the ambulance"
+  },
+  {
+   "id": "molar",
+   "type": "input",
+   "prompt": "Molarity is moles per liter. You dissolve **{=2*n} moles** of sugar to make **2 liters**. What's the molarity?",
+   "answer": "=n",
+   "unit": "M",
+   "explain": "{=2*n} ÷ 2 = {=n} moles per liter.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ocean",
+   "type": "choice",
+   "prompt": "Seawater is about 3.5% salt. How does it compare to saline?",
+   "options": [
+    "About 4 times as salty",
+    "About the same",
+    "Half as salty"
+   ],
+   "answer": 0,
+   "explain": "3.5 ÷ 0.9 is roughly 4. That's why drinking it pulls water out of your cells.",
+   "feedback": [
+    null,
+    "0.9 against 3.5.",
+    "It's the saltier one."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "juice",
+   "type": "choice",
+   "prompt": "Juice concentrate says “add 3 cans of water”. What does the finished juice's strength become?",
+   "options": [
+    "A quarter of the concentrate",
+    "A third of the concentrate",
+    "Three times stronger"
+   ],
+   "answer": 0,
+   "explain": "1 can becomes 4 cans in total, so it's 1/4.",
+   "feedback": [
+    null,
+    "Count the can of concentrate itself: 4 cans in all.",
+    "Water weakens it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alcohol",
+   "type": "input",
+   "prompt": "A 100-mL glass of wine is **12%** alcohol by volume. How many mL of alcohol is that?",
+   "answer": 12,
+   "unit": "mL",
+   "explain": "12 in every 100 mL.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ppm",
+   "type": "choice",
+   "prompt": "A water test finds lead at **5 parts per billion**. What kind of number is that?",
+   "options": [
+    "A very small concentration",
+    "A very small volume",
+    "A total amount of lead"
+   ],
+   "answer": 0,
+   "explain": "5 in every billion. As a share, that's like 5 seconds in 32 years.",
+   "feedback": [
+    null,
+    "It's a share of the water, not a volume.",
+    "The total depends on how much you drink."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "evap",
+   "type": "truefalse",
+   "prompt": "If half the water in a salt solution evaporates, the solution gets weaker.",
+   "answer": false,
+   "explain": "The salt stays behind in half the water, so it's twice as strong.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

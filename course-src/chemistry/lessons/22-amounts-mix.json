@@ -1,0 +1,241 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bakery",
+   "type": "scene",
+   "title": "The bakery that wouldn't rise",
+   "alt": "A flat loaf beside a tall loaf.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 190V176C40 160 146 160 146 176V190Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M194 190V130C194 90 300 90 300 130V190Z",
+     "color": "sand"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 93,
+     "y": 216,
+     "text": "Today",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 247,
+     "y": 216,
+     "text": "Yesterday",
+     "size": 15
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bakery's soda bread came out flat today. The recipe uses baking soda and an acid to make CO₂ bubbles."
+    },
+    {
+     "md": "The reaction, with H⁺ from the acid: baking soda + H⁺ makes water and **CO₂**. You have a scale and the notes. Find out what went wrong.",
+     "set": {
+      "e": {
+       "text": "HCO₃⁻ + H⁺ → H₂O + CO₂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "moles",
+   "type": "input",
+   "prompt": "The baker used **168 g** of baking soda. One mole is 84 g. How many moles is that?",
+   "answer": 2,
+   "unit": "moles",
+   "explain": "168 ÷ 84 = 2.",
+   "review": false
+  },
+  {
+   "id": "co2",
+   "type": "input",
+   "prompt": "One baking soda makes one CO₂. How many moles of CO₂ **could** 2 moles make?",
+   "answer": 2,
+   "unit": "moles",
+   "explain": "One to one.",
+   "review": false
+  },
+  {
+   "id": "acid",
+   "type": "choice",
+   "prompt": "The notes show only **half a mole** of acid went in. Each soda needs one H⁺. What happens?",
+   "options": [
+    "Only half a mole of CO₂ forms",
+    "Two moles of CO₂ form",
+    "No CO₂ forms at all"
+   ],
+   "answer": 0,
+   "explain": "The acid runs out first. It's the limiting reactant.",
+   "feedback": [
+    null,
+    "There isn't enough acid for that.",
+    "It works until the acid is gone."
+   ],
+   "review": false
+  },
+  {
+   "id": "left",
+   "type": "input",
+   "prompt": "How many moles of baking soda are left unused?",
+   "answer": 1.5,
+   "unit": "moles",
+   "explain": "2 − 0.5 = 1.5. That's why the bread also tasted soapy.",
+   "review": false
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "What should the baker do?",
+   "options": [
+    "Add more acid",
+    "Add more baking soda",
+    "Bake it for longer"
+   ],
+   "answer": 0,
+   "explain": "More of the limiting reactant, until it matches the soda.",
+   "feedback": [
+    null,
+    "There's too much of it already.",
+    "Heat can't make up for a missing partner."
+   ],
+   "review": false
+  },
+  {
+   "id": "bal",
+   "type": "balance",
+   "prompt": "Heated on its own, baking soda gives gas too. Balance it.",
+   "reactants": [
+    "NaHCO3"
+   ],
+   "products": [
+    "Na2CO3",
+    "H2O",
+    "CO2"
+   ],
+   "explain": "2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂. This one works above about 175 °F, and it can smother a small grease fire.",
+   "review": false
+  },
+  {
+   "id": "weigh",
+   "type": "input",
+   "prompt": "A sealed bag holds **5 g** of soda and **60 g** of vinegar. After the fizzing, what does it all weigh?",
+   "answer": 65,
+   "unit": "g",
+   "explain": "Nothing leaves a sealed bag, so the mass stays.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "small",
+   "type": "choice",
+   "prompt": "What does the small 3 in NaHCO₃ mean?",
+   "options": [
+    "3 oxygens in each unit",
+    "3 units of baking soda",
+    "A charge of 3"
+   ],
+   "answer": 0,
+   "explain": "Small numbers belong to the atom before them.",
+   "feedback": [
+    null,
+    "That would be a big 3 in front.",
+    "Charges are written up high with a sign."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "o2atoms",
+   "type": "input",
+   "prompt": "How many oxygen atoms are in **4 H₂O₂**?",
+   "answer": 8,
+   "unit": "atoms",
+   "explain": "4 × 2 = 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vinegar",
+   "type": "input",
+   "prompt": "Vinegar is about 5% acid. How many grams of acid are in **{=100*n} mL**?",
+   "answer": "=5*n",
+   "unit": "g",
+   "explain": "5 grams in each 100 mL.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     10
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heavier",
+   "type": "choice",
+   "prompt": "Which holds more molecules: 18 g of water or 44 g of CO₂?",
+   "options": [
+    "They're equal",
+    "The CO₂",
+    "The water"
+   ],
+   "answer": 0,
+   "explain": "Both are exactly one mole.",
+   "feedback": [
+    null,
+    "Heavier in grams, but so is each molecule.",
+    "18 grams is one mole of water."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "co",
+   "type": "choice",
+   "prompt": "A wood stove smolders with its air vent nearly closed. What builds up?",
+   "options": [
+    "Carbon monoxide",
+    "Pure oxygen",
+    "Hydrogen gas"
+   ],
+   "answer": 0,
+   "explain": "Too little oxygen per carbon gives CO.",
+   "feedback": [
+    null,
+    "It's being used up.",
+    "The hydrogen in wood ends up in water."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

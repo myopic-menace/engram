@@ -1,0 +1,796 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "oven",
+   "type": "scene",
+   "title": "Why does soup get hot and the plate stay cool?",
+   "alt": "A microwave oven with a bowl of soup on a plate.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 50H286Q300 50 300 64V186Q300 200 286 200H54Q40 200 40 186V64Q40 50 54 50Z",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 50V200",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 168H196L184 182H92Z",
+     "color": "white"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M98 120H178Q176 166 152 166H124Q100 166 98 120Z",
+     "color": "coral"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M122 108Q116 96 124 86M150 108Q144 96 152 86",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 138,
+     "y": 152,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat soup for two minutes. The soup steams, and the plate is barely warm. They sat in the same box.",
+     "set": {
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The oven doesn't make heat. It grabs water molecules and shakes them. To see how, look at water's **shape**."
+    }
+   ]
+  },
+  {
+   "id": "bent",
+   "type": "scene",
+   "title": "Water is lopsided",
+   "alt": "A water molecule. The oxygen end is marked minus, the hydrogen ends plus.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 170,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 2.6
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "",
+     "size": 24,
+     "color": "coral"
+    },
+    {
+     "id": "p1",
+     "shape": "text",
+     "x": 82,
+     "y": 176,
+     "text": "",
+     "size": 24,
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "text",
+     "x": 258,
+     "y": 176,
+     "text": "",
+     "size": 24,
+     "color": "sky"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Oxygen pulls on shared electrons much harder than hydrogen does. So they spend more time near the oxygen."
+    },
+    {
+     "md": "That end becomes slightly **minus**, and the hydrogen ends slightly **plus**. We call this molecule **polar**.",
+     "ask": "Which atoms pull hardest?",
+     "more": "Fluorine, then oxygen, then nitrogen and chlorine: the top right of the table, where atoms are small and nearly full. The pull has a name, **electronegativity**. Carbon and hydrogen pull almost equally.",
+     "set": {
+      "m": {
+       "text": "slightly −"
+      },
+      "p1": {
+       "text": "+"
+      },
+      "p2": {
+       "text": "+"
+      },
+      "l": {
+       "text": "Polar: two different ends"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which-end",
+   "type": "choice",
+   "prompt": "A water molecule drifts toward a **+** charge. Which end points at it?",
+   "options": [
+    "The oxygen end",
+    "The hydrogen end",
+    "Either, it doesn't care"
+   ],
+   "answer": 0,
+   "explain": "Oxygen's end is slightly minus, and minus is pulled to plus.",
+   "pic": {
+    "scene": "bent",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "w": {
+       "rot": 180
+      },
+      "m": {
+       "text": ""
+      },
+      "p1": {
+       "text": ""
+      },
+      "p2": {
+       "text": ""
+      }
+     },
+     "note": "The hydrogens are slightly plus, so a + charge pushes them away."
+    },
+    "2": {
+     "set": {},
+     "note": "The two ends are different, so it does turn."
+    }
+   }
+  },
+  {
+   "id": "shapes",
+   "type": "scene",
+   "title": "Why it's bent, and CO₂ is straight",
+   "alt": "Carbon dioxide in a straight line, then water bent by its two lone pairs.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 96,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 1.3
+    },
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 250,
+     "y": 116,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.4,
+     "o": 0
+    },
+    {
+     "id": "lp",
+     "shape": "dots",
+     "color": "amber",
+     "r": 6,
+     "n": 4,
+     "max": 4,
+     "at": [
+      [
+       228,
+       70
+      ],
+      [
+       240,
+       62
+      ],
+      [
+       262,
+       62
+      ],
+      [
+       274,
+       70
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 96,
+     "y": 190,
+     "text": "CO₂: straight",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 190,
+     "text": "H₂O: bent",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 96,
+     "y": 214,
+     "text": "Pulls cancel",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 250,
+     "y": 214,
+     "text": "Pulls add up",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electron pairs push each other as far apart as they can. In CO₂ there are two groups, so they point opposite ways: **straight**."
+    },
+    {
+     "md": "Water's oxygen also has two **lone pairs**. They push the hydrogens down, so water is **bent**.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "lp": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "In a straight CO₂ the two pulls cancel. In bent water both point the same way, so the whole molecule has a + side and a − side.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "co2-polar",
+   "type": "choice",
+   "prompt": "Carbon dioxide's oxygens also pull on electrons. Why isn't CO₂ polar?",
+   "options": [
+    "It's straight, so the pulls cancel",
+    "Oxygen pulls less inside CO₂",
+    "It has too few electrons"
+   ],
+   "answer": 0,
+   "explain": "Two equal pulls in opposite directions add up to nothing.",
+   "feedback": [
+    null,
+    "Oxygen pulls just as hard there.",
+    "It has 22 of them."
+   ],
+   "pic": {
+    "scene": "shapes",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "s1": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "spin",
+   "type": "scene",
+   "title": "Grab the ends and shake",
+   "alt": "Water molecules between two plates that swap plus and minus. They turn back and forth.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 40H36Q44 40 44 48V212Q44 220 36 220H26Q18 220 18 212V48Q18 40 26 40Z",
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M304 40H314Q322 40 322 48V212Q322 220 314 220H304Q296 220 296 212V48Q296 40 304 40Z",
+     "color": "sky"
+    },
+    {
+     "id": "ls",
+     "shape": "text",
+     "x": 31,
+     "y": 136,
+     "text": "+",
+     "size": 24
+    },
+    {
+     "id": "rs",
+     "shape": "text",
+     "x": 309,
+     "y": 136,
+     "text": "−",
+     "size": 24
+    },
+    {
+     "id": "w0",
+     "shape": "mol",
+     "x": 110,
+     "y": 84,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8,
+     "rot": -90
+    },
+    {
+     "id": "w1",
+     "shape": "mol",
+     "x": 230,
+     "y": 84,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8,
+     "rot": -90
+    },
+    {
+     "id": "w2",
+     "shape": "mol",
+     "x": 110,
+     "y": 180,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8,
+     "rot": -90
+    },
+    {
+     "id": "w3",
+     "shape": "mol",
+     "x": 230,
+     "y": 180,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.8,
+     "rot": -90
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "",
+     "size": 18,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Microwaves are a pull that keeps switching sides. Water's − end swings toward the +."
+    },
+    {
+     "md": "Then the sides swap, and every molecule swings around. This happens about 5 billion times a second.",
+     "set": {
+      "l": {
+       "o": 1
+      },
+      "ls": {
+       "text": "−"
+      },
+      "rs": {
+       "text": "+"
+      },
+      "w0": {
+       "rot": 90
+      },
+      "w1": {
+       "rot": 90
+      },
+      "w2": {
+       "rot": 90
+      },
+      "w3": {
+       "rot": 90
+      }
+     }
+    },
+    {
+     "md": "The swinging molecules bump their neighbors, and bumping molecules **are** heat.",
+     "set": {
+      "h": {
+       "text": "Bumping = heat"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "How does a microwave heat soup? Put the steps in order.",
+   "items": [
+    "The oven's pull points one way",
+    "Water's ends line up with it",
+    "The pull flips to the other side",
+    "Molecules swing around and bump",
+    "The soup gets hot"
+   ],
+   "explain": "Shape gives water two ends. Without them there's nothing to grab."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A molecule with a slightly plus end and a slightly minus end is {{polar}}. It needs uneven pulls **and** a {{shape}} that doesn't cancel them.",
+   "distractors": [
+    "ionic",
+    "color"
+   ],
+   "explain": "Water has both. CO₂ has the pulls but not the shape."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does the plate stay cool?",
+   "options": [
+    "It has no loose polar molecules",
+    "It's too thick for microwaves",
+    "It bounces all of the heat away"
+   ],
+   "answer": 0,
+   "explain": "Nothing in dry ceramic can swing, so the waves pass through. What warmth it has came from the soup.",
+   "feedback": [
+    null,
+    "Microwaves go through ceramic easily. That's how they reach the soup from below.",
+    "Ceramic lets the waves pass, it doesn't bounce them."
+   ],
+   "label": "Back to the oven"
+  },
+  {
+   "id": "popcorn",
+   "type": "choice",
+   "prompt": "A popcorn kernel pops in a microwave. What does the microwave heat inside it?",
+   "options": [
+    "The bit of water in it",
+    "The bit of air in it",
+    "The hull around it"
+   ],
+   "answer": 0,
+   "explain": "The water turns to steam, the pressure builds, and it bursts. Old, dried-out kernels don't pop.",
+   "feedback": [
+    null,
+    "Nitrogen and oxygen aren't polar.",
+    "The hull is dry and stiff."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "oil",
+   "type": "choice",
+   "prompt": "Pure oil heats slowly in a microwave. What does that tell you about oil molecules?",
+   "options": [
+    "They're barely polar",
+    "They're very polar",
+    "They're straight"
+   ],
+   "answer": 0,
+   "explain": "Oil is carbon and hydrogen, which pull almost equally, so there are no real ends to grab.",
+   "feedback": [
+    null,
+    "Then they'd heat quickly, like water.",
+    "Shape doesn't matter when there's no uneven pull to begin with."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "Microwaves heat ice far more slowly than water. Why?",
+   "options": [
+    "Its molecules are locked and can't swing",
+    "Its molecules aren't really water",
+    "Its molecules are straight, not bent"
+   ],
+   "answer": 0,
+   "explain": "That's why the defrost setting works in short bursts: a spot that melts first races ahead and cooks.",
+   "feedback": [
+    null,
+    "Same molecules, just held in a grid.",
+    "Each molecule is still bent."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "n2",
+   "type": "choice",
+   "prompt": "Nitrogen gas is two identical atoms, N₂. Is it polar?",
+   "options": [
+    "No, both ends pull equally",
+    "Yes, because it has two ends",
+    "Yes, because it's a gas"
+   ],
+   "answer": 0,
+   "explain": "Same atom at each end, so the electrons sit evenly.",
+   "feedback": [
+    null,
+    "The ends have to be different.",
+    "Being a gas doesn't decide it."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ccl4",
+   "type": "choice",
+   "prompt": "A carbon has four identical chlorines, spread evenly around it. Is the molecule polar?",
+   "options": [
+    "No, the pulls cancel",
+    "Yes, chlorine pulls hard",
+    "Only when it's warm"
+   ],
+   "answer": 0,
+   "explain": "Even spacing cancels the pulls, just like in CO₂.",
+   "feedback": [
+    null,
+    "Each one pulls, but in balanced directions.",
+    "Heat doesn't change the balance."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "warm-air",
+   "type": "truefalse",
+   "prompt": "A microwave warms up the air in the oven directly, and the air cooks the food.",
+   "answer": false,
+   "explain": "Air is mostly N₂ and O₂, which have no + and − ends. The food heats first and then warms the air.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,904 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gold",
+   "type": "scene",
+   "title": "Could you turn lead into gold?",
+   "alt": "A block of lead beside a gold ring.",
+   "items": [
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 96H124Q136 96 136 108V154Q136 166 124 166H52Q40 166 40 154V108Q40 96 52 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 88,
+     "y": 196,
+     "text": "Lead",
+     "size": 15
+    },
+    {
+     "id": "ring",
+     "shape": "path",
+     "x": 244,
+     "y": 136,
+     "d": "M-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0",
+     "color": "amber",
+     "line": 13
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 244,
+     "y": 196,
+     "text": "Gold",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 132,
+     "to": [
+      40,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "?",
+     "size": 22,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lead and gold are both heavy, soft metals. Lead is cheap. Gold is not."
+    },
+    {
+     "md": "People boiled, burned and mixed lead for centuries, trying to turn it into gold. Nobody ever did. Why not?",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "q": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "type": "scene",
+   "title": "Cut gold until you can't",
+   "alt": "A bar of gold is cut smaller and smaller until one round atom is left.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H156Q166 90 166 100V150Q166 160 156 160H60Q50 160 50 150V100Q50 90 60 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M184 90H280Q290 90 290 100V150Q290 160 280 160H184Q174 160 174 150V100Q174 90 184 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "au",
+     "shape": "ball",
+     "x": 170,
+     "y": 128,
+     "r": 44,
+     "color": "amber",
+     "text": "Au",
+     "size": 26,
+     "o": 0,
+     "s": 0.1
+    },
+    {
+     "id": "lab",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cut a piece of gold in half. Both halves are still gold. Keep cutting."
+    },
+    {
+     "md": "After about 26 halvings of a small nugget's width, you reach one last speck that is still gold: one **atom**.",
+     "ask": "How small is that?",
+     "more": "About three and a half million gold atoms side by side reach across one millimeter. The symbol **Au** comes from *aurum*, the Latin word for gold.",
+     "set": {
+      "b1": {
+       "o": 0,
+       "s": 0.4,
+       "x": 90,
+       "y": 70
+      },
+      "b2": {
+       "o": 0,
+       "s": 0.4,
+       "x": 90,
+       "y": 70
+      },
+      "au": {
+       "o": 1,
+       "s": 1
+      },
+      "lab": {
+       "text": "One gold atom"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "type": "choice",
+   "prompt": "You cut a copper wire down to its very last speck that is still copper. What is that speck?",
+   "options": [
+    "One copper atom",
+    "One copper proton",
+    "One copper cell"
+   ],
+   "answer": 0,
+   "explain": "An atom is the smallest piece that is still that element.",
+   "feedback": [
+    null,
+    "A proton is a part of an atom. On its own it isn't copper any more.",
+    "Cells are the building blocks of living things, and each holds trillions of atoms."
+   ]
+  },
+  {
+   "id": "inside",
+   "type": "scene",
+   "title": "Open up an atom",
+   "alt": "A small atom. Protons and neutrons sit in a clump in the middle. Electrons are around it.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-100 0a100 100 0 1 0 200 0a100 100 0 1 0 -200 0",
+     "color": "lav",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "kn",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8.5,
+     "n": 4,
+     "max": 4,
+     "at": [
+      [
+       170,
+       130
+      ],
+      [
+       162.5,
+       117.0
+      ],
+      [
+       185.0,
+       130.0
+      ],
+      [
+       162.5,
+       143.0
+      ]
+     ]
+    },
+    {
+     "id": "kp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       177.5,
+       117.0
+      ],
+      [
+       177.5,
+       143.0
+      ],
+      [
+       155.0,
+       130.0
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "el",
+     "shape": "dots",
+     "color": "amber",
+     "r": 8,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       170,
+       30
+      ],
+      [
+       170,
+       230
+      ],
+      [
+       270,
+       130
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "tp",
+     "shape": "text",
+     "x": 262,
+     "y": 60,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the middle of an atom is a tiny clump called the **nucleus**. The ones marked + are **protons**. The gray ones are **neutrons**."
+    },
+    {
+     "md": "Around it move much lighter specks: **electrons**. They stay because protons (+) and electrons (−) attract.",
+     "ask": "Is it really this shape?",
+     "more": "No. The nucleus is drawn far too big. If an atom were as wide as a football stadium, its nucleus would be about the size of a pea. And electrons don't run on tracks. They fill the space around the nucleus like a cloud.",
+     "set": {
+      "el": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "type": "match",
+   "prompt": "Match each part of the atom to what it is.",
+   "pairs": [
+    [
+     "Proton",
+     "In the nucleus, charge +"
+    ],
+    [
+     "Neutron",
+     "In the nucleus, no charge"
+    ],
+    [
+     "Electron",
+     "Around the nucleus, charge −"
+    ]
+   ],
+   "explain": "Protons and neutrons make the clump in the middle. Electrons fill the space around it."
+  },
+  {
+   "id": "count",
+   "type": "scene",
+   "title": "One number decides",
+   "alt": "Three nuclei. Hydrogen has 1 proton, helium 2 and carbon 6.",
+   "items": [
+    {
+     "id": "ap",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 1,
+     "max": 1,
+     "at": [
+      [
+       58,
+       120
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "bn",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8.5,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       170,
+       120
+      ],
+      [
+       176.5,
+       108.7
+      ]
+     ]
+    },
+    {
+     "id": "bp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 2,
+     "max": 2,
+     "at": [
+      [
+       163.5,
+       108.7
+      ],
+      [
+       183.0,
+       120.0
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "cn",
+     "shape": "dots",
+     "color": "slate",
+     "r": 8.5,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       282,
+       120
+      ],
+      [
+       288.5,
+       108.7
+      ],
+      [
+       288.5,
+       131.3
+      ],
+      [
+       269.0,
+       120.0
+      ],
+      [
+       282.0,
+       97.5
+      ],
+      [
+       301.5,
+       131.3
+      ]
+     ]
+    },
+    {
+     "id": "cp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 8.5,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       275.5,
+       108.7
+      ],
+      [
+       295.0,
+       120.0
+      ],
+      [
+       275.5,
+       131.3
+      ],
+      [
+       262.5,
+       108.7
+      ],
+      [
+       301.5,
+       108.7
+      ],
+      [
+       282.0,
+       142.5
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 58,
+     "y": 196,
+     "text": "Hydrogen",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "Helium",
+     "size": 15
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 282,
+     "y": 196,
+     "text": "Carbon",
+     "size": 15
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 58,
+     "y": 220,
+     "text": "1 proton",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "2 protons",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "nc",
+     "shape": "text",
+     "x": 282,
+     "y": 220,
+     "text": "6 protons",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "cx",
+     "shape": "ball",
+     "x": 314,
+     "y": 133,
+     "r": 8.5,
+     "color": "coral",
+     "text": "+",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here are the middles of three different atoms. What makes one carbon and another helium?"
+    },
+    {
+     "md": "Only the number of protons. Six protons is carbon, always. Add one more and it's nitrogen, a gas.",
+     "ask": "What do the neutrons do?",
+     "more": "They help hold the nucleus together. Their number can change a little without changing which element it is. That's the next lesson.",
+     "set": {
+      "na": {
+       "o": 1
+      },
+      "nb": {
+       "o": 1
+      },
+      "nc": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seven",
+   "type": "choice",
+   "prompt": "A nucleus gains one proton and goes from 6 to 7. What is the atom now?",
+   "options": [
+    "A different element",
+    "A heavier kind of carbon",
+    "Carbon with a charge"
+   ],
+   "answer": 0,
+   "explain": "Every element has its own number of protons. Seven protons is nitrogen.",
+   "pic": {
+    "scene": "count",
+    "frame": 1,
+    "set": {
+     "ap": {
+      "o": 0
+     },
+     "bp": {
+      "o": 0
+     },
+     "bn": {
+      "o": 0
+     },
+     "ta": {
+      "o": 0
+     },
+     "tb": {
+      "o": 0
+     },
+     "na": {
+      "o": 0
+     },
+     "nb": {
+      "o": 0
+     },
+     "cp": {
+      "x": -112
+     },
+     "cn": {
+      "x": -112
+     },
+     "cx": {
+      "x": 208,
+      "y": 126
+     },
+     "tc": {
+      "x": 170
+     },
+     "nc": {
+      "x": 170
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "Carbon has 6 protons, never 7. Extra **neutrons** would make it heavier carbon."
+    },
+    "2": {
+     "set": {},
+     "note": "Changing electrons gives a charge. This changed a proton."
+    }
+   },
+   "after": {
+    "tc": {
+     "text": "Nitrogen"
+    },
+    "nc": {
+     "text": "7 protons"
+    },
+    "cx": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "find-gold",
+   "type": "element",
+   "prompt": "Each box in the table shows an element and its number of protons. Tap the one with **79**.",
+   "answer": "Au",
+   "explain": "79 is gold, Au. The table is simply all the elements in order of proton number.",
+   "hideDetails": true,
+   "focus": "Au",
+   "review": false
+  },
+  {
+   "id": "take-out",
+   "type": "input",
+   "prompt": "Lead has **82** protons and gold has **79**. How many protons would you have to take out of a lead atom?",
+   "answer": 3,
+   "unit": "protons",
+   "explain": "82 − 79 = 3. So close, and out of reach of any fire."
+  },
+  {
+   "id": "reach",
+   "type": "scene",
+   "title": "Why boiling lead never worked",
+   "alt": "A lead atom. Heat and acid move its outer electrons. The nucleus stays the same until a very fast particle hits it.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-96 0a96 96 0 1 0 192 0a96 96 0 1 0 -192 0",
+     "color": "lav",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "n",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 26,
+     "color": "coral",
+     "text": "82",
+     "size": 20
+    },
+    {
+     "id": "el",
+     "shape": "dots",
+     "color": "amber",
+     "r": 8,
+     "n": 4,
+     "max": 4,
+     "at": [
+      [
+       237.9,
+       62.1
+      ],
+      [
+       237.9,
+       197.9
+      ],
+      [
+       102.1,
+       197.9
+      ],
+      [
+       102.1,
+       62.1
+      ]
+     ]
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "Lead: 82 protons",
+     "size": 15
+    },
+    {
+     "id": "h1",
+     "shape": "flow",
+     "x": 40,
+     "y": 40,
+     "to": [
+      52,
+      36
+     ],
+     "color": "sand",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "beam",
+     "shape": "flow",
+     "x": 20,
+     "y": 130,
+     "to": [
+      116,
+      0
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true,
+     "count": 4,
+     "o": 0
+    },
+    {
+     "id": "out",
+     "shape": "dots",
+     "color": "coral",
+     "r": 7,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       196,
+       120
+      ],
+      [
+       200,
+       134
+      ],
+      [
+       192,
+       148
+      ]
+     ],
+     "text": "+",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Fire, acid and mixing only reach the **outer electrons**. That's all of chemistry.",
+     "set": {
+      "h1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The nucleus sits deep inside, held about a million times more tightly. No furnace touches it.",
+     "set": {
+      "h1": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "To change it you need a machine that throws particles near the speed of light. Knock out 3 protons and lead becomes gold.",
+     "ask": "Has anyone done it?",
+     "more": "Yes. At CERN in Switzerland, colliding lead beams made about 86 billion gold atoms between 2015 and 2018. Together they weighed about 29 trillionths of a gram, and they broke apart almost at once.",
+     "set": {
+      "beam": {
+       "o": 1
+      },
+      "out": {
+       "o": 1,
+       "x": 60
+      },
+      "n": {
+       "text": "79"
+      },
+      "w": {
+       "text": "Gold: 79 protons"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "An element is decided by its number of {{protons}}. Fire and acid only move {{electrons}}.",
+   "distractors": [
+    "neutrons",
+    "nuclei"
+   ],
+   "explain": "Chemistry rearranges electrons. It never changes the nucleus."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did boiling and burning lead never make gold?",
+   "options": [
+    "Heat and acid can't reach the protons",
+    "They never got the fire hot enough",
+    "Lead has no protons to spare"
+   ],
+   "answer": 0,
+   "explain": "The number of protons is locked in the nucleus. Chemistry only works on the electrons around it.",
+   "feedback": [
+    null,
+    "Even the hottest furnace is far too weak to change a nucleus.",
+    "Lead has 82 protons, three more than gold needs. The trouble is getting them out."
+   ],
+   "label": "Back to the alchemist"
+  },
+  {
+   "id": "burn",
+   "type": "choice",
+   "prompt": "A log burns to ash. What happened to its carbon atoms?",
+   "options": [
+    "They're still carbon, with new partners",
+    "They were destroyed by the fire's heat",
+    "They turned into oxygen"
+   ],
+   "answer": 0,
+   "explain": "Fire rearranges atoms. Every carbon atom is still out there, now mostly in the smoke and air.",
+   "feedback": [
+    null,
+    "Fire can't destroy an atom. It only swaps partners.",
+    "That would take two more protons in every nucleus."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pill",
+   "type": "choice",
+   "prompt": "An iron pill says it holds iron, just like a frying pan does. Is it the same element?",
+   "options": [
+    "Yes, both have atoms with 26 protons",
+    "No, iron in food is a different element",
+    "Only after your body changes it"
+   ],
+   "answer": 0,
+   "explain": "Iron is iron: 26 protons. What it's joined to is different, so it behaves differently.",
+   "feedback": [
+    null,
+    "Food iron is joined to other atoms, but it still has 26 protons.",
+    "Your body can move its electrons, never its protons."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "electrons",
+   "type": "input",
+   "prompt": "A whole atom has no charge, so its − must cancel its +. An oxygen atom has **8** protons. How many electrons does it have?",
+   "answer": 8,
+   "unit": "electrons",
+   "explain": "8 plus charges need 8 minus charges to cancel.",
+   "mistakes": [
+    {
+     "answer": 16,
+     "feedback": "That counts protons and neutrons together. Only the protons need cancelling."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "neon",
+   "type": "choice",
+   "prompt": "Neon has 10 protons and sodium has 11. What's the one difference that makes them different elements?",
+   "options": [
+    "One proton",
+    "One neutron",
+    "One electron"
+   ],
+   "answer": 0,
+   "explain": "Neon is a calm gas and sodium is a metal that bursts into flame in water. One proton apart.",
+   "feedback": [
+    null,
+    "The neutron number can change without changing the element.",
+    "The electron count follows from the protons. Take one electron off sodium and it's still sodium."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "empty",
+   "type": "truefalse",
+   "prompt": "Most of an atom's space is taken up by the nucleus.",
+   "answer": false,
+   "explain": "The nucleus is tiny. The space around it, where the electrons are, makes up almost all of the atom's size.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "scam",
+   "type": "choice",
+   "prompt": "A website sells a powder that “turns lead pipes into gold with gentle heat”. What's the clearest sign it's false?",
+   "options": [
+    "Heat can't change protons",
+    "Lead pipes are far too thick",
+    "Gold melts far too easily"
+   ],
+   "answer": 0,
+   "explain": "Any claim that a powder or a fire makes one element into another is false.",
+   "feedback": [
+    null,
+    "Thickness doesn't matter. Not one atom would change.",
+    "How gold melts has nothing to do with making it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

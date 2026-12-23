@@ -1,6 +1,6 @@
 # Engram chemistry course (`ev.chemistry`)
 
-> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. Give the new course a new id, `ev.chemistry2`.
+> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. The new course is `ev.chemistry2` in `course-src/chemistry`.
 
 Status: **1.1.0 delivered 2026-11-15** as `ev.chemistry-1.1.0.zip` (1.0.0 earlier the same day). Covers the whole Traveler Path chemistry track (Protocols.html § 9.1), C1–C10.
 

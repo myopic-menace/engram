@@ -1,0 +1,717 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "label",
+   "type": "scene",
+   "title": "What is this stuff in your toothpaste?",
+   "alt": "A toothpaste tube with a list of chemical names.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M42 34H298Q310 34 310 46V80Q310 92 298 92H42Q30 92 30 80V46Q30 34 42 34Z",
+     "color": "sky"
+    },
+    {
+     "id": "cap",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M305 46H319Q324 46 324 51V75Q324 80 319 80H305Q300 80 300 75V51Q300 46 305 46Z",
+     "color": "white"
+    },
+    {
+     "id": "i1",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "Sodium fluoride",
+     "size": 17
+    },
+    {
+     "id": "i2",
+     "shape": "text",
+     "x": 170,
+     "y": 162,
+     "text": "Calcium carbonate",
+     "size": 17
+    },
+    {
+     "id": "i3",
+     "shape": "text",
+     "x": 170,
+     "y": 194,
+     "text": "Sodium bicarbonate",
+     "size": 17
+    },
+    {
+     "id": "i4",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Titanium dioxide",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "The back of a tube looks like a secret language. It isn't. These names are plain descriptions."
+    },
+    {
+     "md": "Once you know four small rules, you can read almost any label in your bathroom."
+    }
+   ]
+  },
+  {
+   "id": "ide",
+   "type": "scene",
+   "title": "Rule 1: metal first, then “-ide”",
+   "alt": "Sodium and fluoride make sodium fluoride, NaF.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 110,
+     "y": 96,
+     "r": 28,
+     "color": "lav",
+     "text": "Na⁺",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 230,
+     "y": 96,
+     "r": 26,
+     "color": "leaf",
+     "text": "F⁻",
+     "size": 16
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 110,
+     "y": 156,
+     "text": "Sodium",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 230,
+     "y": 156,
+     "text": "Fluorine",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 218,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a compound of a metal and a nonmetal, the metal keeps its name and comes first."
+    },
+    {
+     "md": "The other one changes its ending to **-ide**. Fluorine becomes fluor**ide**, chlorine chlor**ide**, oxygen ox**ide**.",
+     "set": {
+      "a": {
+       "x": 146
+      },
+      "b": {
+       "x": 198
+      },
+      "tb": {
+       "text": "Fluoride"
+      },
+      "n": {
+       "text": "Sodium fluoride, NaF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nacl",
+   "type": "choice",
+   "prompt": "What is the chemical name of table salt, NaCl?",
+   "options": [
+    "Sodium chloride",
+    "Sodium chlorine",
+    "Chlorine sodide"
+   ],
+   "answer": 0,
+   "explain": "Metal first, then the nonmetal with -ide.",
+   "feedback": [
+    null,
+    "The second part needs the -ide ending.",
+    "The metal comes first and keeps its name."
+   ]
+  },
+  {
+   "id": "groups",
+   "type": "scene",
+   "title": "Rule 2: some groups travel together",
+   "alt": "Carbonate, hydroxide, sulfate and nitrate groups with their charges.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 74,
+     "y": 96,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "s": 1.05
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 190,
+     "y": 96,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0
+      ],
+      [
+       "H",
+       14,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 1.3
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 74,
+     "y": 166,
+     "text": "Carbonate",
+     "size": 15
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 74,
+     "y": 188,
+     "text": "CO₃²⁻",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 190,
+     "y": 166,
+     "text": "Hydroxide",
+     "size": 15
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 190,
+     "y": 188,
+     "text": "OH⁻",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "h",
+     "shape": "mol",
+     "x": 282,
+     "y": 96,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ],
+      [
+       "H",
+       48,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "s": 0.85,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 282,
+     "y": 166,
+     "text": "Bicarbonate",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "text",
+     "x": 282,
+     "y": 188,
+     "text": "HCO₃⁻",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Some ions are small teams of atoms that stay together. An ending of **-ate** almost always means oxygen is in the team."
+    },
+    {
+     "md": "**Bicarbonate** is carbonate carrying one H. Baking soda is sodium bicarbonate, and so is the main buffer in your blood.",
+     "ask": "Other teams worth knowing",
+     "more": "**Sulfate** SO₄²⁻ (in Epsom salt), **nitrate** NO₃⁻ (in fertilizer), **phosphate** PO₄³⁻ (in bone and DNA), **ammonium** NH₄⁺ (one of the few plus teams).",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ate",
+   "type": "choice",
+   "prompt": "A mineral pill says **magnesium sulfate**. Besides magnesium and sulfur, what's in it?",
+   "options": [
+    "Oxygen",
+    "Chlorine",
+    "Nothing else"
+   ],
+   "answer": 0,
+   "explain": "-ate means oxygen came along: MgSO₄. Magnesium **sulfide** would be just the two.",
+   "feedback": [
+    null,
+    "Then it would say chloride.",
+    "That would be sulfide, with -ide."
+   ]
+  },
+  {
+   "id": "cancel",
+   "type": "scene",
+   "title": "Rule 3: charges must cancel",
+   "alt": "Calcium two plus with carbonate two minus, then calcium with two hydroxides.",
+   "items": [
+    {
+     "id": "ca",
+     "shape": "ball",
+     "x": 100,
+     "y": 100,
+     "r": 30,
+     "color": "mint",
+     "text": "Ca²⁺",
+     "size": 16
+    },
+    {
+     "id": "co",
+     "shape": "mol",
+     "x": 220,
+     "y": 106,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "s": 1.2
+    },
+    {
+     "id": "oh1",
+     "shape": "mol",
+     "x": 208,
+     "y": 70,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0
+      ],
+      [
+       "H",
+       14,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 1.2,
+     "o": 0
+    },
+    {
+     "id": "oh2",
+     "shape": "mol",
+     "x": 208,
+     "y": 136,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0
+      ],
+      [
+       "H",
+       14,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 1.2,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 186,
+     "text": "+2 and −2",
+     "size": 15
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "CaCO₃",
+     "size": 22,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Calcium is 2+ and carbonate is 2−. One of each cancels: **CaCO₃**, calcium carbonate. That's chalk, and it's the grit in toothpaste."
+    },
+    {
+     "md": "Hydroxide is only 1−, so calcium needs two. Brackets keep the team together: **Ca(OH)₂**.",
+     "set": {
+      "co": {
+       "o": 0
+      },
+      "oh1": {
+       "o": 1
+      },
+      "oh2": {
+       "o": 1
+      },
+      "s": {
+       "text": "+2 and −1 and −1"
+      },
+      "f": {
+       "text": "Ca(OH)₂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "naoh",
+   "type": "choice",
+   "prompt": "Sodium is Na⁺ and carbonate is CO₃²⁻. What's the formula of sodium carbonate?",
+   "options": [
+    "Na₂CO₃",
+    "NaCO₃",
+    "Na(CO₃)₂"
+   ],
+   "answer": 0,
+   "explain": "Two Na⁺ cancel one 2−.",
+   "feedback": [
+    null,
+    "That leaves one minus not cancelled.",
+    "Now there's far too much minus."
+   ]
+  },
+  {
+   "id": "prefix",
+   "type": "text",
+   "md": "**Rule 4: two nonmetals just count.**\n\nNo ions here, so the name says how many.\n\n| Prefix | Number | Example |\n|---|---|---|\n| mono- | 1 | carbon **mon**oxide, CO |\n| di- | 2 | carbon **di**oxide, CO₂ |\n| tri- | 3 | sulfur **tri**oxide, SO₃ |\n| tetra- | 4 | carbon **tetra**chloride, CCl₄ |"
+  },
+  {
+   "id": "n2o4",
+   "type": "input",
+   "prompt": "How many oxygen atoms are in one molecule of dinitrogen **tetr**oxide?",
+   "answer": 4,
+   "unit": "oxygens",
+   "explain": "Tetra means 4: N₂O₄. It supplies the oxygen in some rocket engines."
+  },
+  {
+   "id": "everyday",
+   "type": "match",
+   "prompt": "Match the everyday name to the chemical one.",
+   "pairs": [
+    [
+     "Table salt",
+     "Sodium chloride"
+    ],
+    [
+     "Baking soda",
+     "Sodium bicarbonate"
+    ],
+    [
+     "Chalk",
+     "Calcium carbonate"
+    ],
+    [
+     "Laughing gas",
+     "Dinitrogen monoxide"
+    ]
+   ],
+   "explain": "The chemical name tells you what's inside. The everyday one doesn't."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what is **sodium fluoride** in your toothpaste?",
+   "options": [
+    "Na⁺ and F⁻ ions, one of each",
+    "Fluorine gas mixed with sodium metal",
+    "Sodium with oxygen and fluorine"
+   ],
+   "answer": 0,
+   "explain": "A salt, like table salt with F⁻ in place of Cl⁻. The F⁻ helps harden tooth enamel.",
+   "feedback": [
+    null,
+    "The metal and the gas are gone. Only their calm ions are left.",
+    "Oxygen would show up as -ate."
+   ],
+   "label": "Back to the tube"
+  },
+  {
+   "id": "rust",
+   "type": "choice",
+   "prompt": "Iron(III) oxide is rust. The (III) says the iron is 3+. Oxygen makes O²⁻. What's the formula?",
+   "options": [
+    "Fe₂O₃",
+    "FeO₃",
+    "Fe₃O₂"
+   ],
+   "answer": 0,
+   "explain": "Two irons give 6+, three oxygens give 6−.",
+   "feedback": [
+    null,
+    "3+ against 6−. It doesn't cancel.",
+    "9+ against 4−. Try to reach the same number on both sides."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "so2",
+   "type": "choice",
+   "prompt": "Dried apricots may contain **sulfur dioxide**. What's its formula?",
+   "options": [
+    "SO₂",
+    "S₂O",
+    "SO₄²⁻"
+   ],
+   "answer": 0,
+   "explain": "One sulfur, di means two oxygens.",
+   "feedback": [
+    null,
+    "The di- is on the oxygen.",
+    "That's sulfate, an ion."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "antacid",
+   "type": "choice",
+   "prompt": "An antacid lists **magnesium hydroxide**. Mg is 2+. What's the formula?",
+   "options": [
+    "Mg(OH)₂",
+    "MgOH",
+    "Mg₂OH"
+   ],
+   "answer": 0,
+   "explain": "Two OH⁻ cancel one Mg²⁺.",
+   "feedback": [
+    null,
+    "That leaves one plus over.",
+    "4+ against 1−."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "alcl3",
+   "type": "input",
+   "prompt": "How many chloride ions, Cl⁻, are in the formula of aluminum chloride? Aluminum is **Al³⁺**.",
+   "answer": 3,
+   "unit": "chlorides",
+   "explain": "3+ needs three 1−: AlCl₃.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nitrate",
+   "type": "choice",
+   "prompt": "What's the difference between a nitr**ide** and a nitr**ate**?",
+   "options": [
+    "Nitrate includes oxygen",
+    "Nitrate is more poisonous",
+    "They're two spellings of one thing"
+   ],
+   "answer": 0,
+   "explain": "-ide is the element alone. -ate brings oxygen.",
+   "feedback": [
+    null,
+    "The ending says what's in it, not how it acts.",
+    "One letter group changes the compound."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chem-name",
+   "type": "truefalse",
+   "prompt": "A long chemical name means an ingredient is artificial.",
+   "answer": false,
+   "explain": "Dihydrogen monoxide is water, and ascorbic acid is vitamin C. Every natural thing has a chemical name too.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,670 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tire",
+   "type": "scene",
+   "title": "Why does the tire light come on in a cold snap?",
+   "alt": "A tire and a dashboard warning light.",
+   "items": [
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 110,
+     "y": 130,
+     "d": "M-70 0a70 70 0 1 0 140 0a70 70 0 1 0 -140 0",
+     "color": "slate",
+     "line": 28
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 110,
+     "y": 130,
+     "d": "M-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 100Q222 130 238 156H282Q298 130 284 100M260 112V134M260 145V147",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 260,
+     "y": 196,
+     "text": "30 psi",
+     "size": 18
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 110,
+     "y": 238,
+     "text": "70 °F",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Last week the tire read 32 psi and all was well. Then came the first cold night of the winter.",
+     "set": {
+      "w": {
+       "o": 0.15
+      },
+      "n": {
+       "text": "32 psi"
+      }
+     }
+    },
+    {
+     "md": "This morning the warning light is on. No nail, no leak: the same air is in there, but it's **pushing less**. Why?",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "n": {
+       "text": "28 psi"
+      },
+      "h": {
+       "text": "20 °F"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "type": "scene",
+   "title": "Pressure is tiny hits",
+   "alt": "Gas particles fly around in a box and hit the walls. Hot ones fly faster.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 40H240Q250 40 250 50V190Q250 200 240 200H100Q90 200 90 190V50Q90 40 100 40Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 90,
+     "y": 40,
+     "bw": 160,
+     "bh": 160,
+     "n": 14,
+     "max": 28,
+     "color": "sky",
+     "v": 1,
+     "r": 7
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 80H276",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 120H276",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 160H276",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 100H78",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 150H78",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 18V30",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "k6",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 18V30",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A gas is mostly empty space. Its molecules fly around at about 1,000 miles an hour and bounce off everything."
+    },
+    {
+     "md": "Each bounce gives the wall a tiny push. Billions of billions of them every second add up to **pressure**.",
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "k4": {
+       "o": 1
+      },
+      "k5": {
+       "o": 1
+      },
+      "k6": {
+       "o": 1
+      },
+      "l": {
+       "text": "Hits on the wall = pressure"
+      }
+     }
+    },
+    {
+     "md": "**Temperature** is how fast they move. Cool the gas and they slow down: fewer, softer hits. Less pressure.",
+     "set": {
+      "k0": {
+       "o": 0.25
+      },
+      "k1": {
+       "o": 0.25
+      },
+      "k2": {
+       "o": 0.25
+      },
+      "k3": {
+       "o": 0.25
+      },
+      "k4": {
+       "o": 0.25
+      },
+      "k5": {
+       "o": 0.25
+      },
+      "k6": {
+       "o": 0.25
+      },
+      "g": {
+       "v": 0.3
+      },
+      "l": {
+       "text": "Colder: slower, softer hits"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "type": "choice",
+   "prompt": "What is the pressure in a tire, really?",
+   "options": [
+    "Molecules hitting the wall",
+    "The weight of the air inside",
+    "Air trying to rise"
+   ],
+   "answer": 0,
+   "explain": "No single hit matters. The rain of them does.",
+   "feedback": [
+    null,
+    "The air in a tire weighs only a few ounces. The push comes from motion.",
+    "It pushes the same on every side, not just up."
+   ],
+   "pic": {
+    "scene": "push",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "k0": {
+     "o": 1
+    },
+    "k1": {
+     "o": 1
+    },
+    "k2": {
+     "o": 1
+    },
+    "k3": {
+     "o": 1
+    },
+    "k4": {
+     "o": 1
+    },
+    "k5": {
+     "o": 1
+    },
+    "k6": {
+     "o": 1
+    },
+    "l": {
+     "text": "Hits on the wall = pressure"
+    }
+   }
+  },
+  {
+   "id": "hot",
+   "type": "choice",
+   "prompt": "You drive for an hour and the tires warm up. What happens to the pressure?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "Warmer means faster molecules and harder hits. That's why you check tires cold.",
+   "feedback": [
+    null,
+    "Faster molecules hit harder, not softer.",
+    "The amount of air stays the same, but its speed doesn't."
+   ],
+   "pic": {
+    "scene": "push",
+    "frame": 2,
+    "set": {}
+   },
+   "after": {
+    "g": {
+     "v": 1.6
+    },
+    "l": {
+     "text": "Hotter: faster, harder hits"
+    }
+   }
+  },
+  {
+   "id": "kelvin",
+   "type": "scene",
+   "title": "Count from the real zero",
+   "alt": "A thermometer with three marks: absolute zero, freezing water and body heat, in Celsius and kelvin.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 24H170Q184 24 184 38V216Q184 230 170 230H170Q156 230 156 216V38Q156 24 170 24Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 110H170Q177 110 177 117V219Q177 226 170 226H170Q163 226 163 219V117Q163 110 170 110Z",
+     "color": "coral"
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 222H190M150 120H190M150 100H190",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 140,
+     "y": 227,
+     "text": "−273 °C",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 140,
+     "y": 132,
+     "text": "0 °C",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 140,
+     "y": 100,
+     "text": "37 °C",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 200,
+     "y": 227,
+     "text": "0 K",
+     "size": 15,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 200,
+     "y": 132,
+     "text": "273 K",
+     "size": 15,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 200,
+     "y": 100,
+     "text": "310 K",
+     "size": 15,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Zero on a normal thermometer is just where water freezes. Molecules are still racing around. They'd only be still at **−273 °C**, the coldest anything can be."
+    },
+    {
+     "md": "So scientists count from there. Add 273 to Celsius and you get **kelvin**. Now twice the number really means twice the heat motion.",
+     "ask": "Where do degrees Fahrenheit fit?",
+     "more": "70 °F is 21 °C, or 294 K. The coldest possible is −460 °F. Kelvin has the same size steps as Celsius, just a different starting point.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "type": "input",
+   "prompt": "Room temperature is about **27 °C**. What is that in kelvin?",
+   "answer": 300,
+   "unit": "K",
+   "explain": "27 + 273 = 300.",
+   "mistakes": [
+    {
+     "answer": 246,
+     "feedback": "Add 273 rather than subtract it."
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "type": "scene",
+   "title": "Double the kelvin, double the pressure",
+   "alt": "A box of gas at 300 kelvin and pressure 1, then 600 kelvin and pressure 2.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 40H240Q250 40 250 50V190Q250 200 240 200H100Q90 200 90 190V50Q90 40 100 40Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 90,
+     "y": 40,
+     "bw": 160,
+     "bh": 160,
+     "n": 12,
+     "max": 28,
+     "color": "sky",
+     "v": 0.7,
+     "r": 7
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "300 K",
+     "size": 18
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "Pressure 1",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a box that can't stretch, pressure goes up and down in step with the kelvin temperature."
+    },
+    {
+     "md": "From 300 K to 600 K is twice, so the pressure doubles. (300 °C to 600 °C is **not** twice.)",
+     "set": {
+      "g": {
+       "v": 1.5
+      },
+      "k": {
+       "text": "600 K"
+      },
+      "p": {
+       "text": "Pressure 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "can",
+   "type": "input",
+   "prompt": "A sealed can is at **300 K** with a pressure of **2**. A fire heats it to **{=300*n} K**. What's the pressure now?",
+   "answer": "=2*n",
+   "unit": "",
+   "explain": "{=300*n} is {=n} times 300, so the pressure is {=n} times 2. That's why spray cans burst in a fire.",
+   "vars": {
+    "n": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Pressure is molecules {{hitting}} the walls. In a closed container it rises and falls with the {{kelvin}} temperature.",
+   "distractors": [
+    "leaving",
+    "Celsius"
+   ],
+   "explain": "Kelvin starts at the real zero, so doubling means doubling."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the tire light come on overnight?",
+   "options": [
+    "Colder air hits the tire more softly",
+    "Cold air leaks out through rubber",
+    "The cold makes the sensor fail"
+   ],
+   "answer": 0,
+   "explain": "As a rule of thumb you lose about 1 psi for every 10 °F of cooling.",
+   "feedback": [
+    null,
+    "Tires do leak a little over months, but not overnight.",
+    "The sensor is right. The pressure did drop."
+   ],
+   "label": "Back to the driveway"
+  },
+  {
+   "id": "balloon",
+   "type": "choice",
+   "prompt": "You put a party balloon in the freezer. What happens?",
+   "options": [
+    "It shrinks",
+    "It pops",
+    "It grows"
+   ],
+   "answer": 0,
+   "explain": "Softer hits can't hold the rubber out as far. Warm it up and it swells again.",
+   "feedback": [
+    null,
+    "Popping needs more push, not less.",
+    "That happens in a hot car."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "jar",
+   "type": "choice",
+   "prompt": "You seal a jar while its contents are hot. When it cools, the lid is hard to open. Why?",
+   "options": [
+    "The air inside pushes less than the air outside",
+    "The lid shrinks onto the glass until it sticks",
+    "The food inside glues the lid tightly shut"
+   ],
+   "answer": 0,
+   "explain": "The cooler gas inside pushes less, so the outside air holds the lid down.",
+   "feedback": [
+    null,
+    "The lid shrinks far too little for that.",
+    "Works with an empty jar too."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "smell",
+   "type": "choice",
+   "prompt": "Why does perfume spread faster in a warm room?",
+   "options": [
+    "Its molecules move faster",
+    "Warm air is thicker",
+    "Your nose works harder"
+   ],
+   "answer": 0,
+   "explain": "Temperature is speed, so they bump their way across sooner.",
+   "feedback": [
+    null,
+    "Warm air is thinner.",
+    "The molecules have to reach you first."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "scuba",
+   "type": "input",
+   "prompt": "A scuba tank reads **3,000 psi** at 300 K. It cools to **200 K** in the arctic. What does it read?",
+   "answer": 2000,
+   "unit": "psi",
+   "explain": "200 is two thirds of 300, and two thirds of 3,000 is 2,000.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "zero",
+   "type": "truefalse",
+   "prompt": "At −300 °C, molecules move even more slowly than at −273 °C.",
+   "answer": false,
+   "explain": "There is no −300 °C. At −273 °C there's no more motion to take away.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "why-check",
+   "type": "choice",
+   "prompt": "A tire shop says “check the pressure before you drive”. Why?",
+   "options": [
+    "Driving warms the air and raises the reading",
+    "Driving lets a little of the air escape",
+    "Driving makes the gauge less accurate"
+   ],
+   "answer": 0,
+   "explain": "The number on the door sticker is for cold tires.",
+   "feedback": [
+    null,
+    "A healthy tire doesn't lose air by rolling.",
+    "The gauge is fine. The air has changed."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,635 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "candle",
+   "type": "scene",
+   "title": "Where does a burning candle go?",
+   "alt": "A tall candle with a flame, then a short stub.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-18 0H18Q26 0 26 8V112Q26 120 18 120H-18Q-26 120 -26 112V8Q-26 0 -18 0Z",
+     "color": "white"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M0 0V-14",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 100,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "tab",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M48 228H292Q300 228 300 236V280Q300 288 292 288H48Q40 288 40 280V236Q40 228 48 228Z",
+     "color": "slate"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 262,
+     "y": 170,
+     "text": "6 inches",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Light a candle. An evening later there's a short stub and hardly any ash."
+    },
+    {
+     "md": "Several ounces of wax are gone. Did the flame destroy it?",
+     "set": {
+      "c": {
+       "y": 190
+      },
+      "w": {
+       "y": 190
+      },
+      "f": {
+       "y": 180
+      },
+      "l": {
+       "text": "2 inches"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "type": "scene",
+   "title": "Same atoms, new partners",
+   "alt": "A methane molecule and two oxygens rearrange into one carbon dioxide and two waters.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 76,
+     "y": 90,
+     "r": 17,
+     "color": "slate",
+     "text": "C",
+     "size": 16
+    },
+    {
+     "id": "h0",
+     "shape": "ball",
+     "x": 76,
+     "y": 62,
+     "r": 11,
+     "color": "white",
+     "text": "H",
+     "size": 12
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 104,
+     "y": 90,
+     "r": 11,
+     "color": "white",
+     "text": "H",
+     "size": 12
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 76,
+     "y": 118,
+     "r": 11,
+     "color": "white",
+     "text": "H",
+     "size": 12
+    },
+    {
+     "id": "h3",
+     "shape": "ball",
+     "x": 48,
+     "y": 90,
+     "r": 11,
+     "color": "white",
+     "text": "H",
+     "size": 12
+    },
+    {
+     "id": "o0",
+     "shape": "ball",
+     "x": 60,
+     "y": 170,
+     "r": 16,
+     "color": "coral",
+     "text": "O",
+     "size": 15
+    },
+    {
+     "id": "o1",
+     "shape": "ball",
+     "x": 90,
+     "y": 170,
+     "r": 16,
+     "color": "coral",
+     "text": "O",
+     "size": 15
+    },
+    {
+     "id": "o2",
+     "shape": "ball",
+     "x": 60,
+     "y": 212,
+     "r": 16,
+     "color": "coral",
+     "text": "O",
+     "size": 15
+    },
+    {
+     "id": "o3",
+     "shape": "ball",
+     "x": 90,
+     "y": 212,
+     "r": 16,
+     "color": "coral",
+     "text": "O",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 140,
+     "y": 130,
+     "to": [
+      44,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 76,
+     "y": 40,
+     "text": "Fuel",
+     "size": 15
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 122,
+     "y": 196,
+     "text": "Oxygen",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 262,
+     "y": 48,
+     "text": "CO₂",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 262,
+     "y": 214,
+     "text": "Water",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Wax is carbon and hydrogen. Here is the simplest fuel of that kind: one carbon, four hydrogens. Oxygen comes from the air."
+    },
+    {
+     "md": "In the flame the atoms let go and pair up again. Carbon leaves as **CO₂**, hydrogen as **water** vapor.",
+     "set": {
+      "c": {
+       "x": 262,
+       "y": 76
+      },
+      "o0": {
+       "x": 230,
+       "y": 76
+      },
+      "o1": {
+       "x": 294,
+       "y": 76
+      },
+      "o2": {
+       "x": 222,
+       "y": 160
+      },
+      "o3": {
+       "x": 300,
+       "y": 160
+      },
+      "h0": {
+       "x": 206,
+       "y": 178
+      },
+      "h1": {
+       "x": 238,
+       "y": 178
+      },
+      "h2": {
+       "x": 284,
+       "y": 178
+      },
+      "h3": {
+       "x": 316,
+       "y": 178
+      },
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 0
+      },
+      "l1": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Count them: 1 carbon, 4 hydrogens, 4 oxygens before. The same after. **No atom is lost or made.**",
+     "ask": "How do we know?",
+     "more": "In the 1770s Antoine Lavoisier burned things inside sealed glass and weighed the lot before and after. The weight never changed. It's called the **conservation of mass**."
+    }
+   ]
+  },
+  {
+   "id": "wax-c",
+   "type": "choice",
+   "prompt": "Where is the wax's carbon after the candle burns down?",
+   "options": [
+    "In the air, as CO₂",
+    "Turned into light",
+    "In the wick, as ash"
+   ],
+   "answer": 0,
+   "explain": "Each carbon atom picked up two oxygens and floated away.",
+   "feedback": [
+    null,
+    "Light carries energy. The atoms are all still here.",
+    "There's almost no ash. A good candle leaves nearly none."
+   ],
+   "pic": {
+    "scene": "swap",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "c": {
+     "x": 262,
+     "y": 76
+    },
+    "o0": {
+     "x": 230,
+     "y": 76
+    },
+    "o1": {
+     "x": 294,
+     "y": 76
+    },
+    "o2": {
+     "x": 222,
+     "y": 160
+    },
+    "o3": {
+     "x": 300,
+     "y": 160
+    },
+    "h0": {
+     "x": 206,
+     "y": 178
+    },
+    "h1": {
+     "x": 238,
+     "y": 178
+    },
+    "h2": {
+     "x": 284,
+     "y": 178
+    },
+    "h3": {
+     "x": 316,
+     "y": 178
+    },
+    "r1": {
+     "o": 1
+    },
+    "r2": {
+     "o": 1
+    },
+    "l2": {
+     "o": 0
+    },
+    "l1": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "count",
+   "type": "input",
+   "prompt": "Ethane has **2** carbon atoms. It burns completely. How many CO₂ molecules does one ethane make?",
+   "answer": 2,
+   "unit": "CO₂",
+   "explain": "Each CO₂ holds one carbon, so two carbons make two.",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "Then one carbon would be missing."
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "So put it in a sealed jar",
+   "alt": "A candle burning in a sealed jar on a scale. The reading doesn't change.",
+   "items": [
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 34H214Q230 34 230 50V158Q230 174 214 174H126Q110 174 110 158V50Q110 34 126 34Z",
+     "color": "sky",
+     "o": 0.3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 106,
+     "d": "M-10 0H10Q16 0 16 6V54Q16 60 10 60H-10Q-16 60 -16 54V6Q-16 0 -10 0Z",
+     "color": "white"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 102,
+     "d": "M0 0C-20 -14 -14 -40 0 -62C14 -40 20 -14 0 0Z",
+     "color": "amber",
+     "s": 0.6
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M86 178H254Q260 178 260 184V188Q260 194 254 194H86Q80 194 80 188V184Q80 178 86 178Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 198H212Q220 198 220 206V230Q220 238 212 238H128Q120 238 120 230V206Q120 198 128 198Z",
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "500 g",
+     "size": 18
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 116,
+     "y": 40,
+     "bw": 108,
+     "bh": 60,
+     "n": 8,
+     "max": 14,
+     "color": "coral",
+     "v": 0.5,
+     "r": 5
+    }
+   ],
+   "frames": [
+    {
+     "md": "Burn the candle in a sealed jar on a scale. The wax gets shorter."
+    },
+    {
+     "md": "The scale doesn't move. Everything that left the candle is now in the air inside the jar.",
+     "set": {
+      "c": {
+       "y": 130
+      },
+      "f": {
+       "y": 126,
+       "o": 0
+      },
+      "g": {
+       "n": 14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "type": "choice",
+   "prompt": "You burn a log in an open fireplace and weigh the ash. It's far lighter than the log. Why?",
+   "options": [
+    "Most of it left as gas",
+    "Fire destroyed the mass",
+    "The ash has air pockets"
+   ],
+   "answer": 0,
+   "explain": "CO₂ and water vapor went up the chimney. Catch them and the weight adds up.",
+   "feedback": [
+    null,
+    "Nothing is destroyed. Check the chimney.",
+    "Weight counts atoms, not shape."
+   ]
+  },
+  {
+   "id": "iron",
+   "type": "input",
+   "prompt": "**56** g of iron rusts by picking up **24** g of oxygen. What does the rust weigh?",
+   "answer": 80,
+   "unit": "g",
+   "explain": "56 + 24 = 80. Rust is heavier than the iron was, because it took on oxygen.",
+   "mistakes": [
+    {
+     "answer": 32,
+     "feedback": "The oxygen joins the iron, so add."
+    },
+    {
+     "answer": 56,
+     "feedback": "The oxygen counts too."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a reaction, atoms change {{partners}}. None is lost and none is made, so the total {{mass}} stays the same.",
+   "distractors": [
+    "protons",
+    "color"
+   ],
+   "explain": "What you start with is what you end with, in a new arrangement."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where did the candle go?",
+   "options": [
+    "Into the air, as CO₂ and water",
+    "Into the flame, as pure energy",
+    "Nowhere, it only shrank"
+   ],
+   "answer": 0,
+   "explain": "You breathed some of it. A flame is where atoms swap partners.",
+   "feedback": [
+    null,
+    "The heat and light came from the new bonds, not from lost atoms.",
+    "Shrinking wax would weigh the same."
+   ],
+   "label": "Back to the stub"
+  },
+  {
+   "id": "glass",
+   "type": "choice",
+   "prompt": "Hold a cold glass over a flame and it fogs up. What is the fog?",
+   "options": [
+    "Water made by the burning",
+    "Wax that evaporated",
+    "Smoke from the wick"
+   ],
+   "answer": 0,
+   "explain": "The fuel's hydrogen joined oxygen to make water. That's also why a cold car drips from its tailpipe.",
+   "feedback": [
+    null,
+    "Wax would leave a greasy film.",
+    "Smoke is black. This is clear."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "diet",
+   "type": "choice",
+   "prompt": "A tree gains 200 pounds over some years while the soil hardly loses any. Where did the mass come from?",
+   "options": [
+    "Mostly CO₂ and water",
+    "Mostly sunlight",
+    "Mostly from nowhere"
+   ],
+   "answer": 0,
+   "explain": "Mass has to come from atoms. Light has none.",
+   "feedback": [
+    null,
+    "Light brings the energy but no atoms.",
+    "Atoms can't come from nowhere."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fizz",
+   "type": "choice",
+   "prompt": "Drop an antacid tablet in a glass on a scale. It fizzes and the reading slowly drops. Why?",
+   "options": [
+    "Gas is leaving the glass",
+    "The tablet is vanishing",
+    "Water is getting lighter"
+   ],
+   "answer": 0,
+   "explain": "CO₂ escapes. With a tight lid the reading would stay put.",
+   "feedback": [
+    null,
+    "Its atoms are still somewhere.",
+    "A water molecule weighs what it weighs."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "magnesium",
+   "type": "input",
+   "prompt": "**{=3*n}** g of magnesium burns and makes **{=5*n}** g of white powder. How much oxygen did it take from the air?",
+   "answer": "=2*n",
+   "unit": "g",
+   "explain": "{=5*n} − {=3*n} = {=2*n} g of oxygen.",
+   "vars": {
+    "n": [
+     4,
+     8,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=8*n",
+     "feedback": "The powder already includes the magnesium. Subtract."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which one is **not** a chemical reaction?",
+   "options": [
+    "Ice melting",
+    "Wood burning",
+    "Iron rusting"
+   ],
+   "answer": 0,
+   "explain": "Melting keeps every molecule whole. In a reaction atoms change partners.",
+   "feedback": [
+    null,
+    "Carbon and hydrogen end up joined to oxygen.",
+    "Iron ends up joined to oxygen."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "space",
+   "type": "truefalse",
+   "prompt": "If you burned everything on Earth, the Earth's atoms would run out.",
+   "answer": false,
+   "explain": "They'd all still be here, in new combinations.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

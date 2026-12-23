@@ -1,0 +1,606 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tank",
+   "type": "scene",
+   "title": "How can 6 pounds of gas make 19 pounds of CO₂?",
+   "alt": "A gallon jug of gasoline next to a much bigger cloud.",
+   "items": [
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 100H112V190Q112 200 102 200H62Q52 200 52 190ZM66 84H92V100H66Z",
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 82,
+     "y": 226,
+     "text": "6 lb of gas",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 130,
+     "y": 140,
+     "to": [
+      40,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 170C172 168 172 132 200 132C202 100 250 92 262 118C292 108 316 136 300 158C308 174 288 178 280 172Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "19 lb of CO₂",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A gallon of gasoline weighs about 6 pounds. Burning it makes about **19 pounds** of CO₂."
+    },
+    {
+     "md": "That sounds impossible. Nothing is made from nothing. So where do the extra 13 pounds come from?"
+    }
+   ]
+  },
+  {
+   "id": "recipe",
+   "type": "scene",
+   "title": "The equation is a recipe",
+   "alt": "One carbon plus one oxygen gives one CO2. Below: 12 grams plus 32 grams gives 44 grams.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 56,
+     "y": 86,
+     "r": 24,
+     "color": "slate",
+     "text": "C",
+     "size": 18
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 98,
+     "y": 92,
+     "text": "+",
+     "size": 24
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 148,
+     "y": 86,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 1.2
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 190,
+     "y": 86,
+     "to": [
+      30,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "co",
+     "shape": "mol",
+     "x": 276,
+     "y": 86,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 1
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 56,
+     "y": 146,
+     "text": "1 mole",
+     "size": 15
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 148,
+     "y": 146,
+     "text": "1 mole",
+     "size": 15
+    },
+    {
+     "id": "m3",
+     "shape": "text",
+     "x": 276,
+     "y": 146,
+     "text": "1 mole",
+     "size": 15
+    },
+    {
+     "id": "g1",
+     "shape": "text",
+     "x": 56,
+     "y": 178,
+     "text": "12 g",
+     "size": 19,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "text",
+     "x": 148,
+     "y": 178,
+     "text": "32 g",
+     "size": 19,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "text",
+     "x": 276,
+     "y": 178,
+     "text": "44 g",
+     "size": 19,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Read the balanced equation as a recipe. One carbon needs one O₂ and makes one CO₂. The same goes for a **mole** of each."
+    },
+    {
+     "md": "Now swap moles for grams: 12 g of carbon takes 32 g of oxygen and makes 44 g of CO₂.",
+     "set": {
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "s": {
+       "text": "12 + 32 = 44"
+      }
+     }
+    },
+    {
+     "md": "Most of the weight in CO₂ is **oxygen**, and that came from the air. It was never in your tank.",
+     "set": {
+      "s": {
+       "text": "32 of the 44 came from the air"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where13",
+   "type": "choice",
+   "prompt": "Where do the extra 13 pounds in the CO₂ come from?",
+   "options": [
+    "Oxygen from the air",
+    "Water in the gasoline",
+    "The heat of the engine"
+   ],
+   "answer": 0,
+   "explain": "Every carbon picks up two oxygens, and together those weigh much more than the carbon.",
+   "feedback": [
+    null,
+    "Gasoline has no water to speak of.",
+    "Heat has no atoms."
+   ]
+  },
+  {
+   "id": "route",
+   "type": "scene",
+   "title": "The road is always the same",
+   "alt": "Three stations: grams, moles, moles, grams, with arrows between them.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 96H74Q84 96 84 106V140Q84 150 74 150H24Q14 150 14 140V106Q14 96 24 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 96H154Q164 96 164 106V140Q164 150 154 150H110Q100 150 100 140V106Q100 96 110 96Z",
+     "color": "deep"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 96H234Q244 96 244 106V140Q244 150 234 150H190Q180 150 180 140V106Q180 96 190 96Z",
+     "color": "deep"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 96H316Q326 96 326 106V140Q326 150 316 150H270Q260 150 260 140V106Q260 96 270 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 49,
+     "y": 128,
+     "text": "Grams",
+     "size": 15
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M84 123H100M164 123H180M244 123H260",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 132,
+     "y": 82,
+     "text": "Moles",
+     "size": 15
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 212,
+     "y": 82,
+     "text": "Moles",
+     "size": 15
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 293,
+     "y": 128,
+     "text": "Grams",
+     "size": 15
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 89,
+     "y": 186,
+     "text": "24 g carbon",
+     "size": 14
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 250,
+     "y": 186,
+     "text": "",
+     "size": 14
+    },
+    {
+     "id": "vb",
+     "shape": "text",
+     "x": 132,
+     "y": 130,
+     "text": "",
+     "size": 20
+    },
+    {
+     "id": "vc",
+     "shape": "text",
+     "x": 212,
+     "y": 130,
+     "text": "",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "To get from grams of one thing to grams of another, go through moles. Say you burn 24 grams of carbon."
+    },
+    {
+     "md": "24 ÷ 12 = **2 moles** of carbon.",
+     "set": {
+      "vb": {
+       "text": "2"
+      }
+     }
+    },
+    {
+     "md": "The recipe is one to one, so that makes **2 moles** of CO₂.",
+     "set": {
+      "vc": {
+       "text": "2"
+      }
+     }
+    },
+    {
+     "md": "2 × 44 = **88 grams** of CO₂.",
+     "ask": "What if the recipe isn't one to one?",
+     "more": "Then the middle step changes. In 2 H₂ + O₂ → 2 H₂O, one mole of O₂ makes **two** moles of water. The big numbers tell you.",
+     "set": {
+      "x": {
+       "text": "88 g CO₂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "You know the grams of fuel. Put the steps to find the grams of CO₂ in order.",
+   "items": [
+    "Divide by the weight of one mole of fuel",
+    "Use the equation to get moles of CO₂",
+    "Multiply by the weight of one mole of CO₂"
+   ],
+   "explain": "Grams, moles, moles, grams."
+  },
+  {
+   "id": "carbon36",
+   "type": "input",
+   "prompt": "You burn **{=12*n} g** of carbon (12 per mole). CO₂ is 44 per mole. How many **moles** of CO₂ do you get?",
+   "answer": "=n",
+   "unit": "moles",
+   "explain": "{=12*n} ÷ 12 = {=n} moles of carbon, and one carbon makes one CO₂.",
+   "vars": {
+    "n": [
+     3,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=44*n",
+     "feedback": "That's the grams. The question asks for moles."
+    }
+   ]
+  },
+  {
+   "id": "co2g",
+   "type": "input",
+   "prompt": "How many **grams** of CO₂ is **{=n} moles**? One mole is 44 grams.",
+   "answer": "=44*n",
+   "unit": "g",
+   "explain": "{=n} × 44 = {=44*n}.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     10
+    ]
+   },
+   "hint": "Moles times the weight of one mole."
+  },
+  {
+   "id": "water-ratio",
+   "type": "input",
+   "prompt": "2 H₂ + O₂ → 2 H₂O. How many moles of water come from **3 moles** of O₂?",
+   "answer": 6,
+   "unit": "moles",
+   "explain": "The recipe makes 2 waters for each O₂. 3 × 2 = 6.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "One O₂ makes two waters. Look at the big numbers."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Grams to {{moles}}, use the big numbers in the {{equation}}, then back to {{grams}}.",
+   "distractors": [
+    "pounds",
+    "table"
+   ],
+   "explain": "Reactions count molecules, so you have to pass through moles."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do 6 pounds of gas become 19 pounds of CO₂?",
+   "options": [
+    "Its carbon picks up heavy oxygen",
+    "Burning makes new carbon",
+    "Hot gas weighs more"
+   ],
+   "answer": 0,
+   "explain": "About 5 pounds of carbon takes on about 14 pounds of oxygen. The hydrogen leaves as water.",
+   "feedback": [
+    null,
+    "Atoms are never made in a reaction.",
+    "Hot gas spreads out, but its weight stays the same."
+   ],
+   "label": "Back to the pump"
+  },
+  {
+   "id": "methane16",
+   "type": "input",
+   "prompt": "CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many moles of O₂ does **{=n}** moles of methane need?",
+   "answer": "=2*n",
+   "unit": "moles",
+   "explain": "Two O₂ for each methane.",
+   "vars": {
+    "n": [
+     3,
+     5,
+     20
+    ]
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "h2-water",
+   "type": "input",
+   "prompt": "2 H₂ + O₂ → 2 H₂O. You burn **4 g** of hydrogen (2 per mole). How many grams of water (18 per mole) do you get?",
+   "answer": 36,
+   "unit": "g",
+   "explain": "4 ÷ 2 = 2 moles of H₂, 2 moles of water, 2 × 18 = 36.",
+   "mistakes": [
+    {
+     "answer": 18,
+     "feedback": "That's one mole. You have two."
+    },
+    {
+     "answer": 8,
+     "feedback": "Water's oxygen weighs a lot. Go through moles."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ev",
+   "type": "choice",
+   "prompt": "A hydrogen car's only exhaust is water. Does it make water out of nothing?",
+   "options": [
+    "No, the oxygen comes from the air",
+    "Yes, that's why it's clean",
+    "No, it carries water in the tank"
+   ],
+   "answer": 0,
+   "explain": "Hydrogen from the tank, oxygen from the air. By weight, water is almost all oxygen.",
+   "feedback": [
+    null,
+    "Nothing comes from nothing.",
+    "The tank holds only hydrogen."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "baking",
+   "type": "input",
+   "prompt": "A loaf's yeast makes **88 g** of CO₂ over time. How many moles is that? CO₂ is 44 per mole.",
+   "answer": 2,
+   "unit": "moles",
+   "explain": "88 ÷ 44 = 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ratio",
+   "type": "choice",
+   "prompt": "In N₂ + 3 H₂ → 2 NH₃, you have 1 mole of N₂. How many moles of H₂ do you need?",
+   "options": [
+    "3",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "The big number in front of H₂.",
+   "feedback": [
+    null,
+    "That would leave two nitrogens short of hydrogen.",
+    "That's the ammonia you get out."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "grams-ratio",
+   "type": "truefalse",
+   "prompt": "2 H₂ + O₂ means 2 grams of hydrogen for every 1 gram of oxygen.",
+   "answer": false,
+   "explain": "The numbers count **moles**, not grams. It's 4 grams of hydrogen for 32 grams of oxygen.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

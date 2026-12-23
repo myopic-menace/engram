@@ -1,0 +1,505 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "runner",
+   "type": "scene",
+   "title": "How does sweating cool you down?",
+   "alt": "A person's arm with drops on it and heat leaving.",
+   "items": [
+    {
+     "id": "arm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 150C80 120 260 120 350 150V214C260 190 80 190 -10 214Z",
+     "color": "sand"
+    },
+    {
+     "id": "d0",
+     "shape": "drop",
+     "x": 60,
+     "y": 128,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "drop",
+     "x": 110,
+     "y": 134,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "d2",
+     "shape": "drop",
+     "x": 164,
+     "y": 128,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "d3",
+     "shape": "drop",
+     "x": 216,
+     "y": 134,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "d4",
+     "shape": "drop",
+     "x": 272,
+     "y": 128,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "98.6 °F inside",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "On a hot day your body dumps heat by making you wet. The sweat itself is as warm as you are."
+    },
+    {
+     "md": "So how can **warm** water cool you? Because of what happens when it leaves."
+    }
+   ]
+  },
+  {
+   "id": "fastest",
+   "type": "scene",
+   "title": "The hot ones leave first",
+   "alt": "A drop with slow and fast molecules. The fast ones fly off and the drop left behind is cooler.",
+   "items": [
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 200H339Q340 200 340 201V259Q340 260 339 260H1Q0 260 0 259V201Q0 200 1 200Z",
+     "color": "sand"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 200C70 90 270 90 270 200Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "slow",
+     "shape": "dots",
+     "color": "sky",
+     "r": 7,
+     "n": 12,
+     "max": 12,
+     "box": [
+      96,
+      146,
+      148,
+      46
+     ]
+    },
+    {
+     "id": "hot",
+     "shape": "dots",
+     "color": "coral",
+     "r": 7,
+     "n": 5,
+     "max": 5,
+     "at": [
+      [
+       130,
+       136
+      ],
+      [
+       170,
+       126
+      ],
+      [
+       212,
+       138
+      ],
+      [
+       150,
+       160
+      ],
+      [
+       196,
+       162
+      ]
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Average: warm",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat is motion, and not every molecule moves equally. Red ones are the fastest."
+    },
+    {
+     "md": "The fastest escape. Those left behind are **slower on average**, and slower means cooler.",
+     "set": {
+      "hot": {
+       "y": -150,
+       "o": 0.35
+      },
+      "l": {
+       "text": ""
+      }
+     }
+    },
+    {
+     "md": "The cooler drop then takes heat from your skin. Evaporating one gram of sweat carries off about **2,400 joules**.",
+     "ask": "How much is that?",
+     "more": "A **joule** is a unit of energy. Evaporating a quarter cup of sweat takes away about as much heat as is in a small cookie, roughly 35 Calories.",
+     "set": {
+      "hot": {
+       "o": 0
+      },
+      "l": {
+       "text": "Heat flows in from your skin"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "type": "choice",
+   "prompt": "A drop loses its fastest molecules. What happens to the rest?",
+   "options": [
+    "It gets cooler",
+    "It gets hotter",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "Take the fastest runners out of a race and the average speed drops.",
+   "pic": {
+    "scene": "fastest",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "The fast ones took their motion with them. They didn't leave it behind."
+    },
+    "2": {
+     "set": {},
+     "note": "The average has changed: only the slower ones remain."
+    }
+   },
+   "after": {
+    "hot": {
+     "y": -150,
+     "o": 0.35
+    },
+    "l": {
+     "text": "Average: cooler"
+    }
+   }
+  },
+  {
+   "id": "plateau",
+   "type": "scene",
+   "title": "The hidden heat",
+   "alt": "A graph. Temperature climbs, goes flat while ice melts, climbs again, and goes flat for a long time while water boils.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 20V220H320",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 206L66 176H96L150 80H300L316 56",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 22,
+     "y": 120,
+     "text": "",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 96,
+     "y": 200,
+     "text": "Melting",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 230,
+     "y": 66,
+     "text": "Boiling",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 180,
+     "y": 244,
+     "text": "Heat added",
+     "size": 14
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 28,
+     "y": 14,
+     "text": "Temperature",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 66,
+     "y": 176,
+     "r": 7,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat ice steadily and watch the temperature. It climbs, then stops at 32 °F until every bit has melted."
+    },
+    {
+     "md": "It stops again at 212 °F, for far longer. All that heat goes into pulling molecules **apart**, not into making them hotter."
+    },
+    {
+     "md": "That hidden heat is the **heat of vaporization**. Turning water to steam takes about 5 times as much as warming it from freezing to boiling."
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "Ice water sits at 32 °F on the counter until the ice is gone. Where is the room's heat going?",
+   "options": [
+    "Into pulling ice apart",
+    "Into the glass only",
+    "Nowhere, no heat gets in"
+   ],
+   "answer": 0,
+   "explain": "Only when the last ice melts does the water start to warm. That's why ice keeps a drink cold for so long.",
+   "feedback": [
+    null,
+    "The glass is at 32 °F too.",
+    "Heat always flows from the warm room to the cold glass."
+   ],
+   "pic": {
+    "scene": "plateau",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "p": {
+     "o": 1,
+     "x": 82
+    }
+   }
+  },
+  {
+   "id": "joules",
+   "type": "input",
+   "prompt": "Evaporating 1 gram of sweat takes about **2,400 joules**. How many joules do **{=n} grams** carry off?",
+   "answer": "=2400*n",
+   "unit": "joules",
+   "explain": "{=n} × 2,400 = {=2400*n}.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "id": "humid",
+   "type": "choice",
+   "prompt": "Why does 90 °F feel so much worse when it's humid?",
+   "options": [
+    "Sweat can't evaporate well",
+    "Humid air is much hotter",
+    "You stop making any sweat"
+   ],
+   "answer": 0,
+   "explain": "The air is already full of water, so almost as many molecules land on your skin as leave it. The sweat just drips.",
+   "feedback": [
+    null,
+    "Same temperature on the thermometer.",
+    "You sweat as much as ever. It just doesn't leave."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Evaporation removes the {{fastest}} molecules, so what stays behind gets {{cooler}}. Pulling a liquid apart takes {{heat}}.",
+   "distractors": [
+    "slowest",
+    "warmer"
+   ],
+   "explain": "The heat comes from whatever it's touching: you."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does warm sweat cool you?",
+   "options": [
+    "It takes heat from your skin as it evaporates",
+    "It's colder than your blood when it comes out",
+    "It blocks the sun's heat from reaching you"
+   ],
+   "answer": 0,
+   "explain": "Dripping sweat does nothing. Only the part that evaporates helps.",
+   "feedback": [
+    null,
+    "It comes out at body temperature.",
+    "It's clear. Sunlight goes straight through."
+   ],
+   "label": "Back to the heat"
+  },
+  {
+   "id": "steam",
+   "type": "choice",
+   "prompt": "Steam at 212 °F burns far worse than water at 212 °F. Why?",
+   "options": [
+    "It dumps its hidden heat as it turns to liquid",
+    "It's under far more pressure than the water",
+    "It sticks to skin more than water does"
+   ],
+   "answer": 0,
+   "explain": "All the heat it took to pull the molecules apart comes back out on your skin.",
+   "feedback": [
+    null,
+    "Steam from a kettle is at normal pressure.",
+    "The harm comes from the heat."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fridge",
+   "type": "choice",
+   "prompt": "A fridge pumps a liquid that evaporates inside the coils. What does that do?",
+   "options": [
+    "Takes heat out of the food",
+    "Blows cold into the food",
+    "Makes the coils warmer"
+   ],
+   "answer": 0,
+   "explain": "Same trick as sweat. Outside, the vapor is squeezed back into liquid and gives the heat off behind the fridge.",
+   "feedback": [
+    null,
+    "There's no such thing as adding cold. Heat gets taken away.",
+    "That happens on the outside coils."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "pool",
+   "type": "choice",
+   "prompt": "You step out of a warm pool and shiver, even in the sun. Why?",
+   "options": [
+    "Water evaporating off your skin takes heat",
+    "The air is colder than the water",
+    "The sun is weaker on wet skin"
+   ],
+   "answer": 0,
+   "explain": "A breeze makes it worse, because it clears the damp air away.",
+   "feedback": [
+    null,
+    "It happens even when the air is warmer.",
+    "The sun doesn't care."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dog",
+   "type": "choice",
+   "prompt": "Dogs hardly sweat. How do they use the same trick?",
+   "options": [
+    "Panting evaporates water from the tongue",
+    "Panting brings in extra oxygen to burn",
+    "Panting warms up the air they breathe"
+   ],
+   "answer": 0,
+   "explain": "Fast, shallow breaths over a wet tongue and airways.",
+   "feedback": [
+    null,
+    "They don't need more oxygen when resting in the heat.",
+    "It does, but the evaporation is what cools."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ice-pack",
+   "type": "choice",
+   "prompt": "Which cools a drink better: 100 g of ice at 32 °F or 100 g of water at 32 °F?",
+   "options": [
+    "The ice",
+    "The water",
+    "Both the same"
+   ],
+   "answer": 0,
+   "explain": "The ice first takes in heat to melt, and only then starts to warm up.",
+   "feedback": [
+    null,
+    "It starts warming right away.",
+    "Same temperature, but the ice still has melting to do."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rain",
+   "type": "truefalse",
+   "prompt": "When water vapor turns into raindrops, it gives off heat.",
+   "answer": true,
+   "explain": "The hidden heat comes back out. That's the engine that drives thunderstorms and hurricanes.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "road",
+   "type": "scene",
+   "title": "Why does salt melt ice on a road?",
+   "alt": "A salt truck on an icy road.",
+   "items": [
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 190H339Q340 190 340 191V259Q340 260 339 260H1Q0 260 0 259V191Q0 190 1 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "ic",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 176H336Q340 176 340 180V188Q340 192 336 192H4Q0 192 0 188V180Q0 176 4 176Z",
+     "color": "sky",
+     "o": 0.8
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M78 96H172Q180 96 180 104V148Q180 156 172 156H78Q70 156 70 148V104Q70 96 78 96Z",
+     "color": "amber"
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M192 116H226Q234 116 234 124V148Q234 156 226 156H192Q184 156 184 148V124Q184 116 192 116Z",
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 100,
+     "y": 164,
+     "d": "M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 206,
+     "y": 164,
+     "d": "M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "white",
+     "r": 3,
+     "n": 16,
+     "max": 16,
+     "box": [
+      14,
+      150,
+      54,
+      28
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 286,
+     "y": 120,
+     "text": "25 °F",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's 25 °F, well below freezing. A truck spreads plain salt, and an hour later the road is wet."
+    },
+    {
+     "md": "The salt isn't warm. So how does it melt ice?"
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "type": "scene",
+   "title": "At the edge of ice, there's a trade",
+   "alt": "Ice below, liquid above. Molecules leave the ice and land back on it equally until salt gets in the way.",
+   "items": [
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 30H290Q300 30 300 40V220Q300 230 290 230H50Q40 230 40 220V40Q40 30 50 30Z",
+     "color": "deep",
+     "o": 0.4
+    },
+    {
+     "id": "ice",
+     "shape": "dots",
+     "color": "sky",
+     "r": 11,
+     "n": 21,
+     "max": 21,
+     "at": [
+      [
+       58,
+       150
+      ],
+      [
+       92,
+       150
+      ],
+      [
+       126,
+       150
+      ],
+      [
+       160,
+       150
+      ],
+      [
+       194,
+       150
+      ],
+      [
+       228,
+       150
+      ],
+      [
+       262,
+       150
+      ],
+      [
+       58,
+       176
+      ],
+      [
+       92,
+       176
+      ],
+      [
+       126,
+       176
+      ],
+      [
+       160,
+       176
+      ],
+      [
+       194,
+       176
+      ],
+      [
+       228,
+       176
+      ],
+      [
+       262,
+       176
+      ],
+      [
+       58,
+       202
+      ],
+      [
+       92,
+       202
+      ],
+      [
+       126,
+       202
+      ],
+      [
+       160,
+       202
+      ],
+      [
+       194,
+       202
+      ],
+      [
+       228,
+       202
+      ],
+      [
+       262,
+       202
+      ]
+     ]
+    },
+    {
+     "id": "liq",
+     "shape": "gas",
+     "x": 40,
+     "y": 30,
+     "bw": 260,
+     "bh": 106,
+     "n": 11,
+     "max": 14,
+     "color": "mint",
+     "v": 0.7,
+     "r": 8
+    },
+    {
+     "id": "sal",
+     "shape": "gas",
+     "x": 40,
+     "y": 30,
+     "bw": 260,
+     "bh": 106,
+     "n": 0,
+     "max": 9,
+     "color": "white",
+     "v": 0.7,
+     "r": 7,
+     "seed": 23
+    },
+    {
+     "id": "up",
+     "shape": "arrow",
+     "x": 26,
+     "y": 150,
+     "to": [
+      0,
+      -34
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "dn",
+     "shape": "arrow",
+     "x": 314,
+     "y": 116,
+     "to": [
+      0,
+      34
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "Leaving = landing: 32 °F",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Right at 32 °F, molecules leave the ice and others land and freeze on it, equally fast. Nothing seems to change."
+    },
+    {
+     "md": "Add salt to the liquid. The salt takes up places, so **fewer** water molecules reach the ice. They still leave as fast as before.",
+     "set": {
+      "liq": {
+       "n": 7
+      },
+      "sal": {
+       "n": 7
+      },
+      "dn": {
+       "s": 0.5
+      },
+      "l": {
+       "text": "Leaving beats landing"
+      }
+     }
+    },
+    {
+     "md": "Leaving wins, and the ice melts. To make the trade even again it has to get **colder**. Salty water freezes well below 32 °F.",
+     "set": {
+      "ice": {
+       "n": 12
+      },
+      "liq": {
+       "n": 12
+      },
+      "l": {
+       "text": "New freezing point: lower"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-melt",
+   "type": "choice",
+   "prompt": "What does the salt actually do?",
+   "options": [
+    "Gets in the way of refreezing",
+    "Warms up the ice around it",
+    "Makes a hole in each crystal"
+   ],
+   "answer": 0,
+   "explain": "The ice keeps shedding molecules, and fewer come back.",
+   "pic": {
+    "scene": "trade",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {},
+     "note": "The salt is as cold as the road. In fact the mix gets colder as the ice melts."
+    },
+    "2": {
+     "set": {},
+     "note": "Salt works from the liquid side, not inside the ice."
+    }
+   },
+   "after": {
+    "liq": {
+     "n": 7
+    },
+    "sal": {
+     "n": 7
+    },
+    "dn": {
+     "s": 0.5
+    },
+    "l": {
+     "text": "Leaving beats landing"
+    }
+   }
+  },
+  {
+   "id": "count",
+   "type": "scene",
+   "title": "Only the number counts",
+   "alt": "Sugar gives one particle, table salt two, calcium chloride three.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 60,
+     "y": 110,
+     "r": 16,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 146,
+     "y": 110,
+     "r": 16,
+     "color": "lav",
+     "text": "Na⁺",
+     "size": 12
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 186,
+     "y": 110,
+     "r": 16,
+     "color": "leaf",
+     "text": "Cl⁻",
+     "size": 12
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 256,
+     "y": 88,
+     "r": 16,
+     "color": "leaf",
+     "text": "Cl⁻",
+     "size": 12
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 296,
+     "y": 88,
+     "r": 16,
+     "color": "leaf",
+     "text": "Cl⁻",
+     "size": 12
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 276,
+     "y": 122,
+     "r": 17,
+     "color": "mint",
+     "text": "Ca²⁺",
+     "size": 11
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 176,
+     "text": "Sugar",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 166,
+     "y": 176,
+     "text": "Table salt",
+     "size": 15
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 276,
+     "y": 176,
+     "text": "CaCl₂",
+     "size": 15
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 60,
+     "y": 206,
+     "text": "1",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 166,
+     "y": 206,
+     "text": "2",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 276,
+     "y": 206,
+     "text": "3",
+     "size": 22,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It doesn't matter **what** gets in the way, only **how many** particles there are."
+    },
+    {
+     "md": "Sugar stays whole: 1. Table salt splits in 2. Calcium chloride splits in **3**, so it works in much colder weather.",
+     "ask": "How far down can you go?",
+     "more": "Table salt helps down to about 15 °F on a road. Calcium chloride keeps working to about −20 °F. In a lab, a full load of salt keeps water liquid down to −6 °F. Fahrenheit's zero is said to come from a mix like that."
+    }
+   ]
+  },
+  {
+   "id": "particles",
+   "type": "input",
+   "prompt": "How many particles does one **MgCl₂** make when it dissolves?",
+   "answer": 3,
+   "unit": "",
+   "explain": "One Mg²⁺ and two Cl⁻.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "There are two chlorides **plus** the magnesium."
+    }
+   ]
+  },
+  {
+   "id": "best",
+   "type": "choice",
+   "prompt": "Same number of moles of each. Which lowers the freezing point most?",
+   "options": [
+    "Calcium chloride, CaCl₂",
+    "Table salt, NaCl",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "Three particles beat two, and two beat one.",
+   "feedback": [
+    null,
+    "It splits into only two.",
+    "It stays as one whole molecule."
+   ],
+   "pic": {
+    "scene": "count",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "too-cold",
+   "type": "choice",
+   "prompt": "At −30 °F, spreading table salt does nothing. Why?",
+   "options": [
+    "Even salty water is frozen at that temperature",
+    "The salt itself freezes solid and stops working",
+    "The salt turns into a gas and blows away"
+   ],
+   "answer": 0,
+   "explain": "Table salt can't push the freezing point down that far. Crews use sand for grip instead.",
+   "feedback": [
+    null,
+    "Salt is already a solid.",
+    "Salt boils at over 2,500 °F."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Dissolved particles {{lower}} the freezing point. It depends on {{how many}} there are, not on what they are.",
+   "distractors": [
+    "raise",
+    "how heavy"
+   ],
+   "explain": "They raise the boiling point too, by a little."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does salt melt ice at 25 °F?",
+   "options": [
+    "Salty water only freezes below 25 °F",
+    "Salt gives off heat when it's spread",
+    "Salt grinds the ice into tiny bits"
+   ],
+   "answer": 0,
+   "explain": "At 25 °F the salty layer has to be liquid.",
+   "feedback": [
+    null,
+    "Dissolving table salt actually takes in a little heat.",
+    "Traffic does that. Salt works on a still sidewalk too."
+   ],
+   "label": "Back to the road"
+  },
+  {
+   "id": "antifreeze",
+   "type": "choice",
+   "prompt": "A car's coolant is half antifreeze, half water. What does it do in winter **and** summer?",
+   "options": [
+    "Lowers freezing and raises boiling",
+    "Lowers freezing and lowers boiling",
+    "Raises freezing and raises boiling"
+   ],
+   "answer": 0,
+   "explain": "The same particles get in the way of both. It freezes near −34 °F.",
+   "feedback": [
+    null,
+    "Boiling goes up, which is what a hot engine needs.",
+    "Then it would freeze sooner, and crack the engine."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "icecream",
+   "type": "choice",
+   "prompt": "Old ice cream makers pack ice and salt around the can. Why add salt?",
+   "options": [
+    "The melting mix gets colder than 32 °F",
+    "The salt flavors the cream inside it",
+    "The salt keeps all the ice from melting"
+   ],
+   "answer": 0,
+   "explain": "Salt makes the ice melt, and melting takes heat, so the slush drops to around 10 °F.",
+   "feedback": [
+    null,
+    "It never touches the cream.",
+    "It does the opposite."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fish",
+   "type": "choice",
+   "prompt": "Some Antarctic fish swim in water below 32 °F without freezing. What's likely in their blood?",
+   "options": [
+    "Extra dissolved molecules",
+    "Tiny grains of ice",
+    "Much warmer water"
+   ],
+   "answer": 0,
+   "explain": "They carry antifreeze proteins, which grab tiny ice crystals and stop them growing, on top of the salts in their blood.",
+   "feedback": [
+    null,
+    "That's what they need to avoid.",
+    "They're as cold as the sea."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ocean",
+   "type": "choice",
+   "prompt": "Seawater freezes at about 28 °F. Is the sea ice mostly salty or mostly fresh?",
+   "options": [
+    "Mostly fresh",
+    "Mostly salty",
+    "Just as salty"
+   ],
+   "answer": 0,
+   "explain": "The crystal has room only for water, so salt gets pushed out. You could melt old sea ice and drink it.",
+   "feedback": [
+    null,
+    "Salt doesn't fit in the ice grid.",
+    "The salt stays behind in the water."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pasta-salt",
+   "type": "choice",
+   "prompt": "Does a pinch of salt in pasta water make it boil noticeably hotter?",
+   "options": [
+    "No, the change is far too small",
+    "Yes, by about ten degrees or so",
+    "Yes, that's why cooks add it"
+   ],
+   "answer": 0,
+   "explain": "A tablespoon in a gallon raises it by a small fraction of a degree. The salt is for taste.",
+   "feedback": [
+    null,
+    "You'd need pounds of salt.",
+    "They add it for flavor."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weight",
+   "type": "truefalse",
+   "prompt": "A pound of sugar melts ice just as well as a pound of table salt.",
+   "answer": false,
+   "explain": "A pound of table salt gives about 12 times as many particles.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

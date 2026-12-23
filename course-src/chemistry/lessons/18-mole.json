@@ -1,0 +1,561 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bank",
+   "type": "scene",
+   "title": "How does a bank count 1,000 coins in seconds?",
+   "alt": "A bag of coins on a scale.",
+   "items": [
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 160C96 110 130 90 150 84H190C210 90 244 110 220 160Z",
+     "color": "sand"
+    },
+    {
+     "id": "tie",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M148 84H192",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 164H244Q250 164 250 170V172Q250 178 244 178H96Q90 178 90 172V170Q90 164 96 164Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 182H212Q220 182 220 190V214Q220 222 212 222H128Q120 222 120 214V190Q120 182 128 182Z",
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "2,500 g",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hand a bank a bag of nickels. They don't count. They **weigh** it."
+    },
+    {
+     "md": "One nickel is 5 grams. So 2,500 grams is 500 nickels. Atoms are far too small to count, so chemists use the same trick."
+    }
+   ]
+  },
+  {
+   "id": "nickels",
+   "type": "input",
+   "prompt": "A nickel weighs 5 grams. How many nickels are in a **{=5*n}-gram** bag?",
+   "answer": "=n",
+   "unit": "nickels",
+   "explain": "{=5*n} ÷ 5 = {=n}. Total weight ÷ weight of one.",
+   "vars": {
+    "n": [
+     20,
+     40,
+     100
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "weights",
+   "type": "scene",
+   "title": "Atoms have weights too",
+   "alt": "A hydrogen, a carbon and an oxygen atom with the weights 1, 12 and 16.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 60,
+     "y": 110,
+     "r": 14,
+     "color": "white",
+     "text": "H",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 160,
+     "y": 110,
+     "r": 34,
+     "color": "slate",
+     "text": "C",
+     "size": 20
+    },
+    {
+     "id": "o",
+     "shape": "ball",
+     "x": 270,
+     "y": 110,
+     "r": 38,
+     "color": "coral",
+     "text": "O",
+     "size": 20
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 186,
+     "text": "1",
+     "size": 24,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 160,
+     "y": 186,
+     "text": "12",
+     "size": 24,
+     "color": "mint"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 270,
+     "y": 186,
+     "text": "16",
+     "size": 24,
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The periodic table gives each atom's weight, compared to hydrogen. Hydrogen is about **1**, carbon **12**, oxygen **16**."
+    },
+    {
+     "md": "So 12 grams of carbon and 16 grams of oxygen hold the **same number** of atoms. It's like 5-gram nickels and 10-gram coins: twice the weight each, twice the weight per bag.",
+     "set": {
+      "u": {
+       "text": "grams for the same number of atoms"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "You have 1 gram of hydrogen and 16 grams of oxygen. Which has more atoms?",
+   "options": [
+    "They have the same number",
+    "The oxygen, it's heavier",
+    "The hydrogen, it's lighter"
+   ],
+   "answer": 0,
+   "explain": "Each oxygen weighs 16 times as much, so 16 times the grams is the same count.",
+   "feedback": [
+    null,
+    "Heavier, but each atom is heavier by the same factor.",
+    "Lighter per atom, but there are fewer grams of it."
+   ],
+   "pic": {
+    "scene": "weights",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "u": {
+     "text": "Same number of atoms"
+    }
+   }
+  },
+  {
+   "id": "mole",
+   "type": "scene",
+   "title": "That number has a name",
+   "alt": "Three piles: 12 grams carbon, 16 grams oxygen, 18 grams water, each labeled one mole.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 150C40 112 92 112 104 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 90H196Q206 90 206 100V140Q206 150 196 150H144Q134 150 134 140V100Q134 90 144 90Z",
+     "color": "coral",
+     "o": 0.5
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 90H312L304 150H248Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 176,
+     "text": "Carbon",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 176,
+     "text": "Oxygen",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 276,
+     "y": 176,
+     "text": "Water",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 66,
+     "y": 200,
+     "text": "12 g",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "16 g",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 276,
+     "y": 200,
+     "text": "18 g",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The number of atoms in 12 grams of carbon is called a **mole**. It's just a counting word, like a dozen.",
+     "set": {
+      "m": {
+       "text": "1 mole each"
+      }
+     }
+    },
+    {
+     "md": "A dozen is 12. A mole is 602,000,000,000,000,000,000,000. Chemists write it **6 × 10²³**.",
+     "ask": "How big is that?",
+     "more": "A mole of water molecules is about one big mouthful, 18 grams. A mole of grains of rice would bury the whole United States about a mile deep. That's how small a molecule is.",
+     "set": {
+      "m": {
+       "text": "6 × 10²³ of each"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "molar",
+   "type": "scene",
+   "title": "Add up a molecule",
+   "alt": "Water: 16 plus 1 plus 1 is 18.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 100,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 2
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 220,
+     "y": 80,
+     "text": "O: 16",
+     "size": 15,
+     "anchor": "start",
+     "color": "coral"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 220,
+     "y": 110,
+     "text": "H: 1 + 1",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M216 124H300",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 220,
+     "y": 150,
+     "text": "18",
+     "size": 22,
+     "anchor": "start",
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "1 mole of water = 18 grams",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "For a molecule, add up its atoms. Water is 16 + 1 + 1 = **18**. So a mole of water weighs 18 grams."
+    },
+    {
+     "md": "Moles = grams ÷ weight of one mole. A 36-gram sip is 36 ÷ 18 = **2 moles**.",
+     "set": {
+      "u": {
+       "text": "36 g ÷ 18 = 2 moles"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "co2",
+   "type": "input",
+   "prompt": "Carbon is 12 and oxygen is 16. What does one mole of **CO₂** weigh?",
+   "answer": 44,
+   "unit": "g",
+   "explain": "12 + 16 + 16 = 44.",
+   "mistakes": [
+    {
+     "answer": 28,
+     "feedback": "CO₂ has two oxygens. You counted one."
+    }
+   ]
+  },
+  {
+   "id": "moles",
+   "type": "input",
+   "prompt": "How many moles of water are in **{=18*n} grams**? One mole is 18 grams.",
+   "answer": "=n",
+   "unit": "moles",
+   "explain": "{=18*n} ÷ 18 = {=n}.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=18*n*18",
+     "feedback": "Divide by the weight of one mole."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{mole}} is a counting word, like a dozen. Grams {{÷}} the weight of one mole gives the number of moles.",
+   "distractors": [
+    "gram",
+    "×"
+   ],
+   "explain": "The weight of one mole comes from adding up the periodic table."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do chemists count atoms they can't see?",
+   "options": [
+    "They weigh them, like a bank does",
+    "They use a very strong microscope",
+    "They guess from the volume"
+   ],
+   "answer": 0,
+   "explain": "Know the weight of one mole, and any scale becomes an atom counter.",
+   "feedback": [
+    null,
+    "Special microscopes can see atoms, but nobody could count 10²³ of them.",
+    "Volume changes with heat and packing. Weight doesn't."
+   ],
+   "label": "Back to the bank"
+  },
+  {
+   "id": "carbon-g",
+   "type": "input",
+   "prompt": "A diamond ring? No, a pencil lead: how many grams is **half a mole** of carbon? Carbon is 12.",
+   "answer": 6,
+   "unit": "g",
+   "explain": "Half of 12.",
+   "mistakes": [
+    {
+     "answer": 24,
+     "feedback": "That's two moles."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "more",
+   "type": "choice",
+   "prompt": "You have 10 grams of gold (197 a mole) and 10 grams of aluminum (27 a mole). Which has more atoms?",
+   "options": [
+    "The aluminum",
+    "The gold",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "Lighter atoms, so more of them fit in 10 grams.",
+   "feedback": [
+    null,
+    "Gold atoms are heavy, so it takes fewer to reach 10 grams.",
+    "Equal grams, but the atoms weigh different amounts."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "salt",
+   "type": "input",
+   "prompt": "Sodium is 23 and chlorine is about 35. What does one mole of table salt, NaCl, weigh?",
+   "answer": 58,
+   "unit": "g",
+   "explain": "23 + 35 = 58.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nacl2",
+   "type": "input",
+   "prompt": "A mole of NaCl is 58 grams. How many moles are in **{=58*n} grams**?",
+   "answer": "=n",
+   "unit": "moles",
+   "explain": "{=58*n} ÷ 58 = {=n}.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     10
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dozen",
+   "type": "choice",
+   "prompt": "Why can't you compare amounts in a reaction by grams alone?",
+   "options": [
+    "Reactions happen atom by atom",
+    "Scales aren't accurate enough",
+    "Grams change during a reaction"
+   ],
+   "answer": 0,
+   "explain": "One O₂ meets one C whatever they weigh. So count first, and use moles.",
+   "feedback": [
+    null,
+    "Good scales are plenty accurate.",
+    "The total mass stays the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same-mole",
+   "type": "truefalse",
+   "prompt": "A mole of feathers’ carbon and a mole of diamond’s carbon hold the same number of carbon atoms.",
+   "answer": true,
+   "explain": "A mole is a number. It doesn't matter what it's part of.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

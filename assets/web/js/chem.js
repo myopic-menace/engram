@@ -7,7 +7,7 @@
     [1, 'H', 'Hydrogen', 1.008, 'n', 1, 1], [2, 'He', 'Helium', 4.0026, 'g', 1, 18],
     [3, 'Li', 'Lithium', 6.94, 'a', 2, 1], [4, 'Be', 'Beryllium', 9.0122, 'e', 2, 2], [5, 'B', 'Boron', 10.81, 'm', 2, 13], [6, 'C', 'Carbon', 12.011, 'n', 2, 14],
     [7, 'N', 'Nitrogen', 14.007, 'n', 2, 15], [8, 'O', 'Oxygen', 15.999, 'n', 2, 16], [9, 'F', 'Fluorine', 18.998, 'h', 2, 17], [10, 'Ne', 'Neon', 20.180, 'g', 2, 18],
-    [11, 'Na', 'Sodium', 22.990, 'a', 3, 1], [12, 'Mg', 'Magnesium', 24.305, 'e', 3, 2], [13, 'Al', 'Aluminium', 26.982, 'p', 3, 13], [14, 'Si', 'Silicon', 28.085, 'm', 3, 14],
+    [11, 'Na', 'Sodium', 22.990, 'a', 3, 1], [12, 'Mg', 'Magnesium', 24.305, 'e', 3, 2], [13, 'Al', 'Aluminum', 26.982, 'p', 3, 13], [14, 'Si', 'Silicon', 28.085, 'm', 3, 14],
     [15, 'P', 'Phosphorus', 30.974, 'n', 3, 15], [16, 'S', 'Sulfur', 32.06, 'n', 3, 16], [17, 'Cl', 'Chlorine', 35.45, 'h', 3, 17], [18, 'Ar', 'Argon', 39.948, 'g', 3, 18],
     [19, 'K', 'Potassium', 39.098, 'a', 4, 1], [20, 'Ca', 'Calcium', 40.078, 'e', 4, 2], [21, 'Sc', 'Scandium', 44.956, 't', 4, 3], [22, 'Ti', 'Titanium', 47.867, 't', 4, 4],
     [23, 'V', 'Vanadium', 50.942, 't', 4, 5], [24, 'Cr', 'Chromium', 51.996, 't', 4, 6], [25, 'Mn', 'Manganese', 54.938, 't', 4, 7], [26, 'Fe', 'Iron', 55.845, 't', 4, 8],
@@ -19,7 +19,7 @@
     [45, 'Rh', 'Rhodium', 102.91, 't', 5, 9], [46, 'Pd', 'Palladium', 106.42, 't', 5, 10], [47, 'Ag', 'Silver', 107.87, 't', 5, 11], [48, 'Cd', 'Cadmium', 112.41, 't', 5, 12],
     [49, 'In', 'Indium', 114.82, 'p', 5, 13], [50, 'Sn', 'Tin', 118.71, 'p', 5, 14], [51, 'Sb', 'Antimony', 121.76, 'm', 5, 15], [52, 'Te', 'Tellurium', 127.60, 'm', 5, 16],
     [53, 'I', 'Iodine', 126.90, 'h', 5, 17], [54, 'Xe', 'Xenon', 131.29, 'g', 5, 18],
-    [55, 'Cs', 'Caesium', 132.91, 'a', 6, 1], [56, 'Ba', 'Barium', 137.33, 'e', 6, 2],
+    [55, 'Cs', 'Cesium', 132.91, 'a', 6, 1], [56, 'Ba', 'Barium', 137.33, 'e', 6, 2],
     [57, 'La', 'Lanthanum', 138.91, 'l', 6, null], [58, 'Ce', 'Cerium', 140.12, 'l', 6, null], [59, 'Pr', 'Praseodymium', 140.91, 'l', 6, null], [60, 'Nd', 'Neodymium', 144.24, 'l', 6, null],
     [61, 'Pm', 'Promethium', 145, 'l', 6, null], [62, 'Sm', 'Samarium', 150.36, 'l', 6, null], [63, 'Eu', 'Europium', 151.96, 'l', 6, null], [64, 'Gd', 'Gadolinium', 157.25, 'l', 6, null],
     [65, 'Tb', 'Terbium', 158.93, 'l', 6, null], [66, 'Dy', 'Dysprosium', 162.50, 'l', 6, null], [67, 'Ho', 'Holmium', 164.93, 'l', 6, null], [68, 'Er', 'Erbium', 167.26, 'l', 6, null],
@@ -46,7 +46,7 @@
     return e;
   });
   var BY_SYM = {}; ELEMENTS.forEach(function (e) { BY_SYM[e.sym] = e; BY_SYM[e.sym.toLowerCase()] = e; BY_SYM[e.name.toLowerCase()] = e; });
-  BY_SYM.aluminum = BY_SYM.aluminium; BY_SYM.cesium = BY_SYM.caesium; BY_SYM.sulphur = BY_SYM.sulfur;
+  BY_SYM.aluminium = BY_SYM.aluminum; BY_SYM.caesium = BY_SYM.cesium; BY_SYM.sulphur = BY_SYM.sulfur;
   var CATEGORY_NAMES = { alkali: 'Alkali metal', 'alkaline-earth': 'Alkaline earth metal', transition: 'Transition metal', 'post-transition': 'Post-transition metal', metalloid: 'Metalloid', nonmetal: 'Nonmetal', halogen: 'Halogen', 'noble-gas': 'Noble gas', lanthanide: 'Lanthanide', actinide: 'Actinide', unknown: 'Unknown properties' };
 
   /**

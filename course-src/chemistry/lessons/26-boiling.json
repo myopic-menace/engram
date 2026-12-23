@@ -1,0 +1,492 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pasta",
+   "type": "scene",
+   "title": "Why does pasta take longer in the mountains?",
+   "alt": "Two pots: one at sea level boiling at 212, one in Denver at 202.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 206L250 80L340 206Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M42 140H116Q124 140 124 148V190Q124 198 116 198H42Q34 198 34 190V148Q34 140 42 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M208 96H272Q280 96 280 104V138Q280 146 272 146H208Q200 146 200 138V104Q200 96 208 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 79,
+     "y": 122,
+     "text": "212 °F",
+     "size": 17
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 240,
+     "y": 76,
+     "text": "202 °F",
+     "size": 17
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 79,
+     "y": 226,
+     "text": "Sea level",
+     "size": 15
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "Denver",
+     "size": 15
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M62 104Q56 92 64 82M94 104Q88 92 96 82",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M222 58Q216 48 224 40M254 58Q248 48 256 40",
+     "color": "white",
+     "line": 3
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both pots are at a full boil. In Denver, though, the pasta needs a few extra minutes."
+    },
+    {
+     "md": "Boiling water isn't always the same temperature. High up, it boils **cooler**. So what is boiling?"
+    }
+   ]
+  },
+  {
+   "id": "escape",
+   "type": "scene",
+   "title": "Some always get away",
+   "alt": "Water molecules in a pot, with a few flying off into the air above.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 120H270Q280 120 280 130V220Q280 230 270 230H70Q60 230 60 220V130Q60 120 70 120Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "sky",
+     "r": 7,
+     "n": 30,
+     "max": 30,
+     "box": [
+      70,
+      132,
+      200,
+      90
+     ]
+    },
+    {
+     "id": "v",
+     "shape": "gas",
+     "x": 60,
+     "y": 24,
+     "bw": 220,
+     "bh": 92,
+     "n": 0,
+     "max": 24,
+     "color": "sky",
+     "v": 0.9,
+     "r": 6
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a liquid, molecules hold on to each other but keep moving. They don't all move at the same speed."
+    },
+    {
+     "md": "The fastest ones near the top break free. That's **evaporation**, and it happens at any temperature.",
+     "set": {
+      "v": {
+       "n": 6
+      }
+     }
+    },
+    {
+     "md": "Heat the water and more of them get away. Their push is called **vapor pressure**.",
+     "ask": "Is a puddle boiling, then?",
+     "more": "No. It evaporates only from the surface. Boiling is when bubbles of vapor can form deep inside the liquid.",
+     "set": {
+      "v": {
+       "n": 18,
+       "v": 1.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "puddle",
+   "type": "choice",
+   "prompt": "A puddle dries up on a 60 °F day. How, without boiling?",
+   "options": [
+    "Its fastest molecules escape",
+    "The sun boils it slowly",
+    "It soaks into the clouds"
+   ],
+   "answer": 0,
+   "explain": "Every so often a surface molecule moves fast enough to break free.",
+   "feedback": [
+    null,
+    "It never gets near 212 °F.",
+    "It goes into the air first, one molecule at a time."
+   ]
+  },
+  {
+   "id": "bubble",
+   "type": "scene",
+   "title": "Boiling is a pushing match",
+   "alt": "A bubble in water. The air presses down on the water from above; the vapor in the bubble pushes out.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 96H280Q290 96 290 106V226Q290 236 280 236H60Q50 236 50 226V106Q50 96 60 96Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 176,
+     "r": 6,
+     "color": "sky"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 100,
+     "y": 30,
+     "to": [
+      0,
+      52
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 170,
+     "y": 30,
+     "to": [
+      0,
+      52
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a3",
+     "shape": "arrow",
+     "x": 240,
+     "y": 30,
+     "to": [
+      0,
+      52
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 290,
+     "y": 60,
+     "text": "Air",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "The bubble gets crushed",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "The air above presses down on the water. A bubble of vapor below 212 °F is too weak and gets crushed."
+    },
+    {
+     "md": "At **212 °F** the vapor pushes as hard as the air. Bubbles survive, grow and rise. That's **boiling**.",
+     "set": {
+      "b": {
+       "r": 34
+      },
+      "l": {
+       "text": "Vapor push = air push: boiling"
+      }
+     }
+    },
+    {
+     "md": "Up a mountain there's less air above you. It presses less, so the bubbles win **sooner**, at a lower temperature.",
+     "set": {
+      "a1": {
+       "o": 0
+      },
+      "a3": {
+       "o": 0
+      },
+      "a2": {
+       "s": 0.6
+      },
+      "l": {
+       "text": "Less air: boils cooler"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "boil-when",
+   "type": "choice",
+   "prompt": "When does a liquid boil?",
+   "options": [
+    "When its vapor pushes as hard as the air",
+    "When it reaches exactly 212 °F anywhere",
+    "When all of its molecules have escaped"
+   ],
+   "answer": 0,
+   "explain": "The air decides, not a magic number.",
+   "feedback": [
+    null,
+    "Only water, and only at sea level.",
+    "It would be gone by then."
+   ],
+   "pic": {
+    "scene": "bubble",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "b": {
+     "r": 34
+    },
+    "l": {
+     "text": "Vapor push = air push: boiling"
+    }
+   }
+  },
+  {
+   "id": "pasta-q",
+   "type": "choice",
+   "prompt": "You turn the burner to full under water that's already boiling. What changes?",
+   "options": [
+    "It boils away faster, no hotter",
+    "It gets hotter and cooks faster",
+    "Nothing at all changes"
+   ],
+   "answer": 0,
+   "explain": "All the extra heat goes into making steam. Turn it down and the pasta cooks just as fast.",
+   "feedback": [
+    null,
+    "The steam carries the extra heat off. The water stays at its boiling point.",
+    "You'll run out of water sooner."
+   ]
+  },
+  {
+   "id": "height",
+   "type": "order",
+   "prompt": "Put these in order, coolest boiling water first.",
+   "items": [
+    "The top of Mount Everest",
+    "Denver",
+    "A beach",
+    "Inside a pressure cooker"
+   ],
+   "explain": "More pressure on top means hotter boiling. Everest boils at about 160 °F, a pressure cooker at about 250 °F."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A liquid boils when its {{vapor}} pressure matches the {{air}} pressure. Thinner air means a {{lower}} boiling point.",
+   "distractors": [
+    "higher",
+    "water"
+   ],
+   "explain": "Mountains lower it, pressure cookers raise it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does pasta take longer in Denver?",
+   "options": [
+    "The boiling water there is cooler",
+    "The air there is too cold",
+    "The pasta there is drier"
+   ],
+   "answer": 0,
+   "explain": "Cooking is a reaction, and it runs slower at 202 °F than at 212 °F.",
+   "feedback": [
+    null,
+    "Even on a hot day the water still boils at 202 °F.",
+    "The same box takes longer once you carry it up there."
+   ],
+   "label": "Back to the kitchen"
+  },
+  {
+   "id": "cooker",
+   "type": "choice",
+   "prompt": "A pressure cooker makes stew in a third of the time. How?",
+   "options": [
+    "High pressure lets water get hotter",
+    "It mixes the food much better",
+    "The food has less water in it"
+   ],
+   "answer": 0,
+   "explain": "At about twice normal pressure, water boils near 250 °F.",
+   "feedback": [
+    null,
+    "It doesn't stir at all.",
+    "The water can't escape, so there's just as much."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "vacuum",
+   "type": "choice",
+   "prompt": "A food company dries strawberries without cooking them. How can water leave without heat?",
+   "options": [
+    "Pump the air away so it escapes cold",
+    "Press the water out with a heavy roller",
+    "Mix the berries with some dry salt"
+   ],
+   "answer": 0,
+   "explain": "With almost no air above, water leaves even from ice. That's freeze-drying.",
+   "feedback": [
+    null,
+    "That gives jam.",
+    "Salty strawberries wouldn't sell."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alcohol",
+   "type": "choice",
+   "prompt": "Rubbing alcohol boils at 180 °F, water at 212 °F. What does that say about alcohol's molecules?",
+   "options": [
+    "They hold on to each other less",
+    "They're much smaller than water's",
+    "They're always hotter than water"
+   ],
+   "answer": 0,
+   "explain": "Weaker holding means more vapor at every temperature. That's why it dries so fast and smells so strong.",
+   "feedback": [
+    null,
+    "They're bigger than water's.",
+    "Both are at room temperature in the bottle."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "space",
+   "type": "choice",
+   "prompt": "What would happen to a cup of water in open space?",
+   "options": [
+    "It would boil, then freeze",
+    "It would stay as it is",
+    "It would burn away"
+   ],
+   "answer": 0,
+   "explain": "No air pushing down, so it boils at once. Losing its fastest molecules cools the rest until they freeze.",
+   "feedback": [
+    null,
+    "Nothing up there would hold the bubbles back.",
+    "Burning needs oxygen."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lid",
+   "type": "choice",
+   "prompt": "A lid on a pot makes water boil sooner. Why?",
+   "options": [
+    "It keeps the escaping heat in",
+    "It keeps the cold air heavier",
+    "It presses on the water"
+   ],
+   "answer": 0,
+   "explain": "The fast molecules that leave carry off heat. The lid sends many of them back.",
+   "feedback": [
+    null,
+    "The air pressure is about the same.",
+    "A loose lid adds hardly any pressure."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bubbles",
+   "type": "truefalse",
+   "prompt": "The bubbles in boiling water are full of air.",
+   "answer": false,
+   "explain": "They're water vapor. The first tiny bubbles in warming water are dissolved air, but at a full boil it's all steam.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
