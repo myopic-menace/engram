@@ -4,7 +4,7 @@
   'use strict';
   var E = window.Engram, MD = window.EngramMD, esc = MD.esc, uid = 0;
   var INK = { mint: ['#9FE9DC', '#4FA79C'], lav: ['#D3C4F5', '#8C78C9'], white: ['#F4F6FA', '#AEB6CC'], sky: ['#A9D8F5', '#4C86B8'], deep: ['#5E94C4', '#1F3F6E'], sand: ['#F0D9B0', '#B98F5A'],
-    amber: ['#FFD98F', '#D99A3E'], coral: ['#F7B9A5', '#C4705C'], leaf: ['#BCE3A2', '#5F9A58'], slate: ['#7C8BB0', '#3C4A70'], pink: ['#F6AFC4', '#B45C7C'] };
+    amber: ['#FFD98F', '#D99A3E'], coral: ['#F7B9A5', '#C4705C'], leaf: ['#BCE3A2', '#5F9A58'], slate: ['#7C8BB0', '#3C4A70'], pink: ['#F6AFC4', '#B45C7C'], ink: ['#17203A', '#0E1528'] };
   var NUM = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'v', 'bw', 'bh'], BASE = { x: 0, y: 0, s: 1, o: 1, r: 10, wr: 0, n: 0, rot: 0, v: 0, bw: 100, bh: 100 };
   // Each kind of atom keeps one look everywhere. Anything not listed is lavender.
   var ATOM = { H: 'white', C: 'slate', O: 'coral', N: 'sky', Cl: 'leaf', F: 'leaf', Br: 'sand', I: 'lav', S: 'amber', P: 'amber', Na: 'lav', K: 'lav', Li: 'lav', Mg: 'mint', Ca: 'mint', Fe: 'sand', Cu: 'sand', Zn: 'mint', Au: 'amber', R: 'lav' };

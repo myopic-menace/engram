@@ -878,12 +878,13 @@
     Bridge.async('installSample').then(function (r) {
       lessonCache = {}; refreshCourses();
       (r.results || []).forEach(function (x) { if (x.ok) { placeSample(x.id); } });
-      save(); ui.toast('Sample courses installed'); E.refresh();
+      save(); ui.toast('Built-in courses and decks installed'); E.refresh();
     });
   };
   /** File a built-in course in its suggested folder (call after refreshCourses so the manifest is known). */
   function placeSample(id) {
     if (!S.meta[id]) S.meta[id] = { folder: null, added: Date.now() };
+    if (COURSES[id] && COURSES[id].deck) return; // decks have their own list
     if (!S.meta[id].folder) {
       var name = (COURSES[id] && COURSES[id].suggestedFolder) || 'Fundamentals';
       var f = S.folders.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0] || newFolder(name);

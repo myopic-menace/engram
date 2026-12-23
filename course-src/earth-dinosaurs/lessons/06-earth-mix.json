@@ -1,0 +1,343 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "trip",
+   "type": "scene",
+   "title": "You're handed a mystery rock from a mountain road. What's its story?",
+   "alt": "A road cut through folded rock layers with a car parked below.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 150C18 130.2 24 111 60 84C96 57 84 57.6 120 60C156 62.4 144 92.6 180 92C216 91.4 204 60.4 240 58C276 55.6 270 65.4 300 84C330 102.6 328 109.2 340 120",
+     "color": "slate",
+     "line": 30
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 180C18 160.8 24 142.4 60 116C96 89.6 84 89.6 120 92C156 94.4 144 124.6 180 124C216 123.4 204 92.4 240 90C276 87.6 270 98 300 116C330 134 328 139.8 340 150",
+     "color": "sand",
+     "line": 30
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 210C18 191.4 24 173.8 60 148C96 122.2 84 121.6 120 124C156 126.4 144 156.6 180 156C216 155.4 204 124.4 240 122C276 119.6 270 130 300 148C330 166 328 171.8 340 182",
+     "color": "coral",
+     "line": 30
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 206H348Q350 206 350 208V264Q350 266 348 266H-8Q-10 266 -10 264V208Q-10 206 -8 206Z",
+     "color": "slate"
+    },
+    {
+     "id": "rl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 234H70M110 234H160M200 234H250M290 234H330",
+     "color": "white",
+     "line": 4,
+     "o": 0.7
+    },
+    {
+     "id": "car",
+     "shape": "path",
+     "x": 90,
+     "y": 208,
+     "d": "M-36 10V-2Q-36 -9 -28 -10L-16 -24Q-12 -28 -6 -28H12Q18 -28 22 -22L30 -10Q38 -8 38 0V10Z",
+     "color": "sky"
+    },
+    {
+     "id": "w1",
+     "shape": "ball",
+     "x": 70,
+     "y": 218,
+     "r": 8,
+     "color": "white"
+    },
+    {
+     "id": "w2",
+     "shape": "ball",
+     "x": 112,
+     "y": 218,
+     "r": 8,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everything in this unit fits together. These questions mix all of it, so read each one and ask: which idea is this?"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "The rock layers here are bent into waves. What could bend solid rock?",
+   "options": [
+    "Two plates pushing together",
+    "A flood",
+    "Heavy trucks"
+   ],
+   "answer": 0,
+   "explain": "Slow, steady squeezing folds rock without breaking it.",
+   "feedback": [
+    null,
+    "Water wears rock away. It doesn't fold it.",
+    "It takes plates, and millions of years."
+   ],
+   "pic": {
+    "scene": "trip",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "You find limestone full of sea shells high on this mountain. What's the simplest story?",
+   "options": [
+    "An old sea floor was pushed up",
+    "The sea once covered the peak",
+    "Birds dropped the shells"
+   ],
+   "answer": 0,
+   "explain": "The shells are in the rock, so they were there before the mountain was.",
+   "feedback": [
+    null,
+    "The mountain wasn't there yet.",
+    "They're inside the rock, in whole layers."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "A plate moves 2 inches a year. How many years does it take to move **{=2*n} inches**?",
+   "answer": "=n",
+   "unit": "years",
+   "explain": "{=2*n} ÷ 2 = {=n}.",
+   "vars": {
+    "n": [
+     50,
+     100,
+     200
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "Divide by 2 instead."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "order",
+   "prompt": "Follow one grain of sand. Put its trip in order.",
+   "items": [
+    "Granite cools deep underground",
+    "The mountain rises and wears down",
+    "A river carries the grain to the sea",
+    "Layers bury it",
+    "It's glued into sandstone"
+   ],
+   "explain": "Half of the rock cycle, in one grain.",
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Coast volcanoes over a sinking plate, or a ridge in mid-ocean. Which one makes brand-new ocean floor?",
+   "options": [
+    "The ridge",
+    "The coast volcanoes",
+    "Both"
+   ],
+   "answer": 0,
+   "explain": "New floor forms where plates part. Where a plate sinks, old floor is used up.",
+   "feedback": [
+    null,
+    "There the floor is disappearing under the land.",
+    "At the coast, floor is being used up, not made."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "![A silvery gray rock that glitters all over](img/schist.webp)\n\nThis rock is full of shiny flakes, all lying the same way. Which kind is it?",
+   "options": [
+    "Metamorphic",
+    "Igneous",
+    "Sedimentary"
+   ],
+   "answer": 0,
+   "explain": "Lined-up mica means it was squeezed. This is schist.",
+   "feedback": [
+    null,
+    "Crystals from a melt point in every direction.",
+    "Mica flakes this big and tidy grew under pressure."
+   ],
+   "review": false
+  },
+  {
+   "id": "m7",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "S waves can't cross a {{liquid}}. That's how we know Earth's {{outer}} core is melted.",
+   "distractors": [
+    "solid",
+    "inner"
+   ],
+   "explain": "The missing waves are the evidence.",
+   "review": false
+  },
+  {
+   "id": "m8",
+   "type": "choice",
+   "prompt": "You have two white rocks. One scratches glass. The other fizzes in acid. Which is which?",
+   "options": [
+    "Quartz scratches, calcite fizzes",
+    "Calcite scratches, quartz fizzes",
+    "Both are quartz"
+   ],
+   "answer": 0,
+   "explain": "Quartz is hardness 7. Calcite is only 3, but it reacts to acid.",
+   "feedback": [
+    null,
+    "It's the other way round. Calcite is only 3, too soft for glass.",
+    "Quartz never fizzes."
+   ],
+   "review": false
+  },
+  {
+   "id": "m9",
+   "type": "match",
+   "prompt": "Match the place to what its plates are doing.",
+   "pairs": [
+    [
+     "The Himalaya",
+     "Two continents colliding"
+    ],
+    [
+     "Iceland",
+     "Pulling apart"
+    ],
+    [
+     "San Andreas Fault",
+     "Sliding past"
+    ],
+    [
+     "The Andes",
+     "Ocean plate sinking"
+    ]
+   ],
+   "explain": "Four places, four stories, one set of moving plates.",
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why do most earthquakes happen in narrow lines on the map?",
+   "options": [
+    "The lines are the edges of plates",
+    "People live there",
+    "The ground is softer there"
+   ],
+   "answer": 0,
+   "explain": "Plates stick and slip where they touch.",
+   "feedback": [
+    null,
+    "Quakes happen under empty ocean too.",
+    "Hard rock breaks just as well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A volcano erupts and its lava cools in a few days. What will the rock look like?",
+   "options": [
+    "Dark and fine, with crystals too small to see",
+    "Pink with large crystals",
+    "Banded"
+   ],
+   "answer": 0,
+   "explain": "Fast cooling, small crystals: basalt.",
+   "feedback": [
+    null,
+    "That needs slow cooling deep down.",
+    "Bands come from squeezing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which layer of Earth is thickest?",
+   "options": [
+    "Mantle",
+    "Crust",
+    "Inner core"
+   ],
+   "answer": 0,
+   "explain": "About 1,800 miles of slowly creeping solid rock.",
+   "feedback": [
+    null,
+    "It's the thinnest.",
+    "It's only about 760 miles from its edge to the center."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A mineral's color is the most reliable way to name it.",
+   "answer": false,
+   "explain": "Color varies. Streak and hardness don't.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Fossils of the same land plant are found in India, Africa, Australia and Antarctica. What does that suggest?",
+   "options": [
+    "Those lands were once joined",
+    "The plant could swim",
+    "It grew everywhere on Earth"
+   ],
+   "answer": 0,
+   "explain": "The plant is Glossopteris, a seed fern, one of Wegener's best clues.",
+   "feedback": [
+    null,
+    "Its seeds were too big to cross oceans in such numbers.",
+    "It's missing from the northern lands."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

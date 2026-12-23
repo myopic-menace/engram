@@ -1,0 +1,668 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ring",
+   "type": "scene",
+   "title": "Were dinosaurs slow and cold, or fast and warm?",
+   "alt": "A bone cut across shows rings like a tree's.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-86 0A86 86 0 1 0 86 0A86 86 0 1 0 -86 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-34 0A34 34 0 1 0 34 0A34 34 0 1 0 -34 0Z",
+     "color": "coral"
+    },
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-44 0A44 44 0 1 0 44 0A44 44 0 1 0 -44 0Z",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-57 0A57 57 0 1 0 57 0A57 57 0 1 0 -57 0Z",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-68 0A68 68 0 1 0 68 0A68 68 0 1 0 -68 0Z",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-75 0A75 75 0 1 0 75 0A75 75 0 1 0 -75 0Z",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-80 0A80 80 0 1 0 80 0A80 80 0 1 0 -80 0Z",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "A leg bone, cut across",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "For a long time people pictured them as giant, sluggish lizards. Then someone sliced a bone and looked at it under a microscope."
+    },
+    {
+     "md": "Inside are **rings**, like a tree's. Growth slows down once a year and leaves a line.",
+     "set": {
+      "r0": {
+       "o": 1
+      },
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "r3": {
+       "o": 1
+      },
+      "r4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "type": "input",
+   "prompt": "A leg bone shows **{=n} rings**, one for each year. The first **2 years** have been worn away. About how old was the animal?",
+   "answer": "=n+2",
+   "unit": "years",
+   "explain": "{=n} + 2 = {=n+2}.",
+   "vars": {
+    "n": [
+     8,
+     14,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n",
+     "feedback": "Add the 2 years that are missing."
+    },
+    {
+     "answer": "=n-2",
+     "feedback": "Those years happened, so add them."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "grow",
+   "type": "scene",
+   "title": "Rings show how fast it grew",
+   "alt": "Bars of weight at different ages for T. rex rise steeply in the teens and twenties.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M44 40V206H316",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M67 200H91Q96 200 96 205V201Q96 206 91 206H67Q62 206 62 201V205Q62 200 67 200Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M117 178H141Q146 178 146 183V201Q146 206 141 206H117Q112 206 112 201V183Q112 178 117 178Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M167 122H191Q196 122 196 127V201Q196 206 191 206H167Q162 206 162 201V127Q162 122 167 122Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M217 82H241Q246 82 246 87V201Q246 206 241 206H217Q212 206 212 201V87Q212 82 217 82Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M267 58H291Q296 58 296 63V201Q296 206 291 206H267Q262 206 262 201V63Q262 58 267 58Z",
+     "color": "leaf"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 79,
+     "y": 226,
+     "text": "2",
+     "size": 13
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 129,
+     "y": 226,
+     "text": "10",
+     "size": 13
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 179,
+     "y": 226,
+     "text": "20",
+     "size": 13
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 229,
+     "y": 226,
+     "text": "30",
+     "size": 13
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 279,
+     "y": 226,
+     "text": "40",
+     "size": 13
+    },
+    {
+     "id": "xl",
+     "shape": "text",
+     "x": 180,
+     "y": 248,
+     "text": "Age in years",
+     "size": 13
+    },
+    {
+     "id": "yl",
+     "shape": "text",
+     "x": 92,
+     "y": 34,
+     "text": "Weight of a T. rex",
+     "size": 14
+    },
+    {
+     "id": "tp",
+     "shape": "text",
+     "x": 286,
+     "y": 48,
+     "text": "8 tons",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Wide gaps mean fast growth. T. rex hatched small, gained a ton every few years while it was young, and took about **40 years** to reach full size."
+    },
+    {
+     "md": "Reptiles today grow slowly. Birds and mammals grow fast. Most dinosaurs grew **much faster than reptiles**.",
+     "ask": "How sure is the 40 years?",
+     "more": "It comes from a 2026 study of 17 T. rex skeletons that found hidden rings earlier studies had missed. Older books say 20 to 25 years."
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "choice",
+   "prompt": "A bone's rings are far apart near the middle and crowded at the edge. What happened?",
+   "options": [
+    "It grew fast when young, then slowed down",
+    "It grew slowly, then sped up",
+    "It stopped eating"
+   ],
+   "answer": 0,
+   "explain": "Wide spaces are fast years. Crowded rings at the edge mean it was full grown.",
+   "feedback": [
+    null,
+    "Fast years leave wide gaps, and here they come first.",
+    "A hungry year is one tight ring, not a pattern."
+   ],
+   "pic": {
+    "scene": "ring",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "Not just hot or cold",
+   "alt": "Three thermometers: crocodile low, bird high, and dinosaurs in between or high.",
+   "items": [
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 56H70Q82 56 82 68V154Q82 166 70 166H70Q58 166 58 154V68Q58 56 70 56Z",
+     "color": "white",
+     "o": 0.35
+    },
+    {
+     "id": "af",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M69 132H71Q76 132 76 137V161Q76 166 71 166H69Q64 166 64 161V137Q64 132 69 132Z",
+     "color": "sky"
+    },
+    {
+     "id": "ab",
+     "shape": "ball",
+     "x": 70,
+     "y": 178,
+     "r": 17,
+     "color": "sky"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 70,
+     "y": 220,
+     "text": "Crocodile",
+     "size": 14
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 56H270Q282 56 282 68V154Q282 166 270 166H270Q258 166 258 154V68Q258 56 270 56Z",
+     "color": "white",
+     "o": 0.35
+    },
+    {
+     "id": "bf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M269 66H271Q276 66 276 71V161Q276 166 271 166H269Q264 166 264 161V71Q264 66 269 66Z",
+     "color": "coral"
+    },
+    {
+     "id": "bb",
+     "shape": "ball",
+     "x": 270,
+     "y": 178,
+     "r": 17,
+     "color": "coral"
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 270,
+     "y": 220,
+     "text": "Bird",
+     "size": 14
+    },
+    {
+     "id": "ct",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 56H170Q182 56 182 68V154Q182 166 170 166H170Q158 166 158 154V68Q158 56 170 56Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "cf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M169 86H171Q176 86 176 91V161Q176 166 171 166H169Q164 166 164 161V91Q164 86 169 86Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "cb",
+     "shape": "ball",
+     "x": 170,
+     "y": 178,
+     "r": 17,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "cn",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "Dinosaurs",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "How fast the body burns food",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bird burns food fast and stays **warm** from the inside. A crocodile burns it slowly and warms up in the sun."
+    },
+    {
+     "md": "Dinosaurs ran fast engines too. Many, like T. rex, were probably **warm-blooded**. Some of the plant eaters, like Stegosaurus, may have run cooler.",
+     "ask": "How can anyone tell?",
+     "more": "Three clues agree. Bone grew fast. The chemistry of eggshell and tooth shows warm bodies. And dinosaurs lived in the Arctic, where winter nights lasted for months.",
+     "set": {
+      "ct": {
+       "o": 0.35
+      },
+      "cf": {
+       "o": 1
+      },
+      "cb": {
+       "o": 1
+      },
+      "cn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arctic",
+   "type": "choice",
+   "prompt": "Dinosaur bones turn up in Alaska, from land that was even closer to the pole back then. Why does it matter?",
+   "options": [
+    "Months of dark and cold suit animals that make their own heat",
+    "They must have migrated from Texas",
+    "It proves the Arctic was a desert"
+   ],
+   "answer": 0,
+   "explain": "Tiny baby teeth are found there too, so they nested there and stayed all year.",
+   "feedback": [
+    null,
+    "Hatchlings that small couldn't walk so far.",
+    "There were forests. It was cool, not dry."
+   ]
+  },
+  {
+   "id": "fuzz",
+   "type": "scene",
+   "title": "And some wore a coat",
+   "alt": "A small theropod with tufts of feathers along its body.",
+   "items": [
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 206H348Q350 206 350 208V284Q350 286 348 286H-8Q-10 286 -10 284V208Q-10 206 -8 206Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 166,
+     "y": 142,
+     "d": "M-100 -14C-100 -15.5 -88 -14.2 -70 -16C-52 -17.8 -57.4 -16.1 -40 -20C-22.6 -23.9 -27.6 -25.7 -12 -29C3.6 -32.3 -1.2 -30.1 12 -31C25.2 -31.9 22.4 -28.1 32 -32C41.6 -35.9 37.4 -37.7 44 -44C50.6 -50.3 46.2 -50 54 -53C61.8 -56 59.8 -55.5 70 -54C80.2 -52.5 79.9 -52.2 88 -48C96.1 -43.8 94.9 -44.2 97 -40C99.1 -35.8 100.7 -36.4 95 -34C89.3 -31.6 88.5 -33.5 78 -32C67.5 -30.5 67.8 -32.6 60 -29C52.2 -25.4 56.8 -26.3 52 -20C47.2 -13.7 51.2 -14 44 -8C36.8 -2 37 -3.3 28 0C19 3.3 17 -1.2 14 3C11 7.2 19.8 7.1 18 14C16.2 20.9 11 18.2 8 26C5 33.8 3.8 33.7 8 40C12.2 46.3 18.4 43.7 22 47C25.6 50.3 27.8 49.8 20 51C12.2 52.2 3.2 54.3 -4 51C-11.2 47.7 -3.4 47.5 -4 40C-4.6 32.5 -5.4 33.8 -6 26C-6.6 18.2 -2.4 20.6 -6 14C-9.6 7.4 -7.8 10 -18 4C-28.2 -2 -24.4 -1.5 -40 -6C-55.6 -10.5 -52 -8.6 -70 -11C-88 -13.4 -100 -12.5 -100 -14ZM34 -14C38.8 -13.7 41.6 -12.2 44 -8C46.4 -3.8 40.2 -3.3 42 0C43.8 3.3 48.5 0.9 50 3C51.5 5.1 50.9 6.7 47 7C43.1 7.3 40.3 7.3 37 4C33.7 0.7 38.7 -0.1 36 -4C33.3 -7.9 28.6 -6 28 -9C27.4 -12 29.2 -14.3 34 -14ZM-2 -6C2.2 -2.4 -14.8 -2.6 -22 4C-29.2 10.6 -21.8 9.4 -26 16C-30.2 22.6 -32.4 18.8 -36 26C-39.6 33.2 -41.6 33.7 -38 40C-34.4 46.3 -27.6 43.7 -24 47C-20.4 50.3 -18.8 49.8 -26 51C-33.2 52.2 -41.7 54.9 -48 51C-54.3 47.1 -47.6 46.1 -47 38C-46.4 29.9 -48.7 31.8 -46 24C-43.3 16.2 -41 21.6 -38 12C-35 2.4 -46.8 -2.6 -36 -8C-25.2 -13.4 -6.2 -9.6 -2 -6Z",
+     "color": "sand",
+     "s": 1.15
+    },
+    {
+     "id": "fz",
+     "shape": "path",
+     "x": 0,
+     "y": 7,
+     "d": "M62 118l-6 -10M78 118l-5 -11M94 116l-5 -11M112 112l-5 -11M130 108l-4 -12M148 105l-3 -12M166 104l-2 -12M184 104l0 -12M200 98l-6 -10M212 88l-8 -8M222 78l-7 -9M236 74l-4 -10",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "fw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 132l-4 14M212 134l-2 14M218 136l0 14",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1996, farmers in China found a small dinosaur with a fringe of **fuzz**."
+    },
+    {
+     "md": "Fuzz is no help for flying. It keeps you **warm**, like a down jacket, and that only pays if your body makes heat.",
+     "set": {
+      "fz": {
+       "o": 1
+      },
+      "fw": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev",
+   "type": "match",
+   "prompt": "Match the evidence to what it shows.",
+   "pairs": [
+    [
+     "Wide growth rings",
+     "Fast growth"
+    ],
+    [
+     "Fuzz on the body",
+     "Keeping heat in"
+    ],
+    [
+     "Bones in the Arctic",
+     "Living through cold"
+    ]
+   ],
+   "explain": "Three separate clues, all pointing one way."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Dinosaurs grew {{fast}}, and many were probably {{warm}}-blooded.",
+   "distractors": [
+    "slowly",
+    "cold"
+   ],
+   "explain": "\"Probably\" is the honest word. This is still being studied."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So, slow and cold or fast and warm?",
+   "options": [
+    "Mostly fast and warm, with differences between groups",
+    "All cold, like lizards",
+    "All exactly like birds"
+   ],
+   "answer": 0,
+   "explain": "One answer doesn't fit over a thousand kinds living across 165 million years.",
+   "feedback": [
+    null,
+    "The rings, fuzz and Arctic bones rule that out.",
+    "Some, such as Stegosaurus, seem to have run cooler."
+   ],
+   "label": "Back to the bone"
+  },
+  {
+   "id": "eat",
+   "type": "choice",
+   "prompt": "A warm-blooded lion eats about ten times as much as a crocodile of the same weight. Why?",
+   "options": [
+    "Making heat burns a lot of food",
+    "Lions have bigger mouths",
+    "Crocodiles can't digest meat"
+   ],
+   "answer": 0,
+   "explain": "A fast engine needs fuel. In return the lion can stay active on a cold night.",
+   "feedback": [
+    null,
+    "Mouth size doesn't set how much you need.",
+    "They digest it well, just slowly."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "few",
+   "type": "choice",
+   "prompt": "In rocks full of duckbills, T. rex-type hunters are much rarer. What's the simple reason?",
+   "options": [
+    "It takes many plant eaters to feed one hunter",
+    "Hunters don't fossilize",
+    "Hunters lived in the sea"
+   ],
+   "answer": 0,
+   "explain": "The same is true of lions and zebras.",
+   "feedback": [
+    null,
+    "They do, there were just fewer of them.",
+    "Big theropods lived on land."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tree",
+   "type": "choice",
+   "prompt": "A tree stump has a very narrow ring. What does it tell you?",
+   "options": [
+    "That year was hard for the tree",
+    "The tree was young",
+    "Someone cut it"
+   ],
+   "answer": 0,
+   "explain": "Drought or cold. Narrow rings in bone can mean hard years too.",
+   "feedback": [
+    null,
+    "Young trees often have wide rings.",
+    "Cutting doesn't make a ring."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nest",
+   "type": "choice",
+   "prompt": "Fossils show small feathered dinosaurs sitting on their nests, arms spread over the eggs. Why would they do that?",
+   "options": [
+    "To keep the eggs warm, as birds do",
+    "To hide from rain",
+    "To sleep"
+   ],
+   "answer": 0,
+   "explain": "You brood eggs if you have body heat to share.",
+   "feedback": [
+    null,
+    "Possible now and then, but the posture is exactly a hen's.",
+    "The arms are spread around the eggs, just as in birds."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "scales",
+   "type": "truefalse",
+   "prompt": "Every dinosaur had feathers.",
+   "answer": false,
+   "explain": "Many small theropods did. Skin prints from duckbills, sauropods and parts of T. rex show scales.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "big",
+   "type": "choice",
+   "prompt": "Why might a giant plant eater not need fuzz?",
+   "options": [
+    "Big bodies lose heat slowly",
+    "Big animals are always cold-blooded",
+    "Fuzz is too heavy"
+   ],
+   "answer": 0,
+   "explain": "Elephants are nearly bald for the same reason.",
+   "feedback": [
+    null,
+    "Elephants are warm-blooded and huge.",
+    "Hair and fuzz weigh very little."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

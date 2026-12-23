@@ -1,0 +1,334 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dig",
+   "type": "scene",
+   "title": "Your team finds bones in Montana. What was it?",
+   "alt": "A dig site with a hip bone, a tooth and three footprints.",
+   "items": [
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 60H348Q350 60 350 62V268Q350 270 348 270H-8Q-10 270 -10 268V62Q-10 60 -8 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "pv",
+     "shape": "path",
+     "x": 98,
+     "y": 140,
+     "d": "M-58 -6C-56.8 -18 -50.4 -23 -30 -32C-9.6 -41 -15.8 -41.4 10 -36C35.8 -30.6 50 -26.6 56 -14C62 -1.4 40.8 -1.8 30 6C19.2 13.8 26 -3 20 12C14 27 17.8 43.4 10 56C2.2 68.6 -2.4 67.2 -6 54C-9.6 40.8 2.2 24.6 -2 12C-6.2 -0.6 -10.4 -0.6 -20 12C-29.6 24.6 -25 42.6 -34 54C-43 65.4 -50 63.8 -50 50C-50 36.2 -31.6 24.8 -34 8C-36.4 -8.8 -59.2 6 -58 -6Z",
+     "color": "white"
+    },
+    {
+     "id": "ho",
+     "shape": "path",
+     "x": 96,
+     "y": 142,
+     "d": "M0 0h.01",
+     "color": "ink",
+     "line": 18
+    },
+    {
+     "id": "tt",
+     "shape": "path",
+     "x": 206,
+     "y": 132,
+     "d": "M-22 -44Q0 -56 24 -44Q30 14 -34 54Q-36 58 -36 52Q-14 8 -22 -44Z",
+     "color": "white",
+     "s": 0.8
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 262,
+     "y": 196,
+     "d": "M0 28C-10 26 -12 12 -8 4L-26 -14Q-28 -22 -20 -20L-5 -6L-5 -30Q0 -40 5 -30L5 -6L20 -20Q28 -22 26 -14L8 4C12 12 10 26 0 28Z",
+     "color": "slate",
+     "s": 0.5,
+     "rot": 90
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 292,
+     "y": 152,
+     "d": "M0 28C-10 26 -12 12 -8 4L-26 -14Q-28 -22 -20 -20L-5 -6L-5 -30Q0 -40 5 -30L5 -6L20 -20Q28 -22 26 -14L8 4C12 12 10 26 0 28Z",
+     "color": "slate",
+     "s": 0.5,
+     "rot": 90
+    },
+    {
+     "id": "f3",
+     "shape": "path",
+     "x": 312,
+     "y": 212,
+     "d": "M0 28C-10 26 -12 12 -8 4L-26 -14Q-28 -22 -20 -20L-5 -6L-5 -30Q0 -40 5 -30L5 -6L20 -20Q28 -22 26 -14L8 4C12 12 10 26 0 28Z",
+     "color": "slate",
+     "s": 0.5,
+     "rot": 90
+    },
+    {
+     "id": "sq",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 80H320V240H20Z",
+     "color": "white",
+     "line": 2,
+     "o": 0.6
+    }
+   ],
+   "frames": [
+    {
+     "md": "A hip bone, a tooth and some footprints. Use everything from this unit to work out who they belonged to."
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "choice",
+   "prompt": "The hip has a hole right through its socket. What does that settle?",
+   "options": [
+    "It's a dinosaur",
+    "It's a pterosaur",
+    "It ate meat"
+   ],
+   "answer": 0,
+   "explain": "The open socket is the dinosaur sign.",
+   "feedback": [
+    null,
+    "Pterosaurs don't have it.",
+    "The hip can't tell you the menu. Look at the tooth."
+   ],
+   "pic": {
+    "scene": "dig",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "q2",
+   "type": "choice",
+   "prompt": "The tooth is a curved blade with saw edges. Which group?",
+   "options": [
+    "Theropod",
+    "Sauropod",
+    "Horned dinosaur"
+   ],
+   "answer": 0,
+   "explain": "Meat eaters on two legs.",
+   "feedback": [
+    null,
+    "They had pegs or spoons.",
+    "They had beaks and packed grinders."
+   ],
+   "pic": {
+    "scene": "dig",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "q3",
+   "type": "input",
+   "prompt": "Its footprints are **{=n} feet** long. About how high was its hip, in feet?",
+   "answer": "=4*n",
+   "unit": "feet",
+   "explain": "4 × {=n} = {=4*n}.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "The rule is 4 times the foot."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "q4",
+   "type": "choice",
+   "prompt": "The hip was 8 feet high and each stride was 24 feet. What was it doing?",
+   "options": [
+    "Running",
+    "Walking",
+    "Resting"
+   ],
+   "answer": 0,
+   "explain": "24 ÷ 8 = 3. That's a run.",
+   "feedback": [
+    null,
+    "A walk would be a stride under 16 feet.",
+    "Resting leaves no strides."
+   ],
+   "review": false
+  },
+  {
+   "id": "q5",
+   "type": "choice",
+   "prompt": "The leg bone has 18 rings, crowded together at the edge. What does that tell you?",
+   "options": [
+    "It was nearly full grown, at 18 or older",
+    "It was a hatchling",
+    "It was cold-blooded"
+   ],
+   "answer": 0,
+   "explain": "Tight outer rings mean growth had almost stopped.",
+   "feedback": [
+    null,
+    "Then there would be hardly any rings.",
+    "Warm-blooded animals can have rings too."
+   ],
+   "review": false
+  },
+  {
+   "id": "q6",
+   "type": "match",
+   "prompt": "Match the animal to its place on the tree.",
+   "pairs": [
+    [
+     "Triceratops",
+     "Bird-hipped"
+    ],
+    [
+     "Diplodocus",
+     "Sauropod"
+    ],
+    [
+     "Velociraptor",
+     "Theropod"
+    ],
+    [
+     "Pteranodon",
+     "Not a dinosaur"
+    ]
+   ],
+   "explain": "Four quick placements.",
+   "review": false
+  },
+  {
+   "id": "q7",
+   "type": "order",
+   "prompt": "Put these in the order they lived, oldest first.",
+   "items": [
+    "Dimetrodon",
+    "First dinosaurs",
+    "Archaeopteryx",
+    "T. rex",
+    "Chicken"
+   ],
+   "explain": "Permian, Triassic, Jurassic, Cretaceous, today.",
+   "review": false
+  },
+  {
+   "id": "q8",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A theropod with {{feathers}} and a wishbone is close to living {{birds}}.",
+   "distractors": [
+    "horns",
+    "crocodiles"
+   ],
+   "explain": "The line between \"dinosaur\" and \"bird\" is blurry, because one grew out of the other.",
+   "review": false
+  },
+  {
+   "id": "r1",
+   "type": "choice",
+   "prompt": "Which of these is most closely related to a robin?",
+   "options": [
+    "Velociraptor",
+    "Triceratops",
+    "Pteranodon"
+   ],
+   "answer": 0,
+   "explain": "Both are theropods.",
+   "feedback": [
+    null,
+    "That one is bird-hipped, on the other branch.",
+    "A flying cousin, not even a dinosaur."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "r2",
+   "type": "choice",
+   "prompt": "A dinosaur has a beak, hundreds of packed teeth, and wide three-toed feet. What is it?",
+   "options": [
+    "A duckbill",
+    "A theropod",
+    "A sauropod"
+   ],
+   "answer": 0,
+   "explain": "Grinding teeth for tough plants.",
+   "feedback": [
+    null,
+    "Theropod toes are narrow and clawed.",
+    "Sauropods had pegs or spoons, and round feet."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "r3",
+   "type": "choice",
+   "prompt": "Why do so few animals from any time become fossils?",
+   "options": [
+    "Most rot or get eaten before burial",
+    "Most had no bones",
+    "Fossils dissolve within a week"
+   ],
+   "answer": 0,
+   "explain": "Quick burial is the lucky exception.",
+   "feedback": [
+    null,
+    "Plenty had bones and still vanished.",
+    "Once formed, they can last hundreds of millions of years."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "r4",
+   "type": "choice",
+   "prompt": "A lizard-hipped dinosaur is 80 feet long, with a tiny head. What's on the menu?",
+   "options": [
+    "Leaves by the ton",
+    "Other dinosaurs",
+    "Clams"
+   ],
+   "answer": 0,
+   "explain": "A sauropod. They ate nearly all day.",
+   "feedback": [
+    null,
+    "Its teeth can't cut meat.",
+    "It was a land animal, and it couldn't crush shells."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "r5",
+   "type": "truefalse",
+   "prompt": "Everything big and extinct from the Mesozoic counts as a dinosaur.",
+   "answer": false,
+   "explain": "Pterosaurs, mosasaurs and ichthyosaurs lived then too, on other branches.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

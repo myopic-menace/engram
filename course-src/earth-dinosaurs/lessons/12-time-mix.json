@@ -1,0 +1,355 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "section",
+   "type": "scene",
+   "title": "Read this cliff",
+   "alt": "A cliff: slate-colored layer with trilobites at the bottom, a sand layer with a bone, an ash layer, and a fault through the lower ones.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 186H308Q310 186 310 188V228Q310 230 308 230H32Q30 230 30 228V188Q30 186 32 186Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 128H308Q310 128 310 130V184Q310 186 308 186H32Q30 186 30 184V130Q30 128 32 128Z",
+     "color": "sand"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 112H308Q310 112 310 114V126Q310 128 308 128H32Q30 128 30 126V114Q30 112 32 112Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 66H308Q310 66 310 68V110Q310 112 308 112H32Q30 112 30 110V68Q30 66 32 66Z",
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 90,
+     "y": 208,
+     "d": "M-22 -34C-13.6 -42.4 -13.2 -42 0 -42C13.2 -42 13.6 -42.4 22 -34C30.4 -25.6 27.4 -28.4 28 -14C28.6 0.4 28.8 -1 24 14C19.2 29 19.2 27.6 12 36C4.8 44.4 7.2 42 0 42C-7.2 42 -4.8 44.4 -12 36C-19.2 27.6 -19.2 29 -24 14C-28.8 -1 -28.6 0.4 -28 -14C-27.4 -28.4 -30.4 -25.6 -22 -34Z",
+     "color": "mint",
+     "s": 0.34
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 250,
+     "y": 208,
+     "d": "M-22 -34C-13.6 -42.4 -13.2 -42 0 -42C13.2 -42 13.6 -42.4 22 -34C30.4 -25.6 27.4 -28.4 28 -14C28.6 0.4 28.8 -1 24 14C19.2 29 19.2 27.6 12 36C4.8 44.4 7.2 42 0 42C-7.2 42 -4.8 44.4 -12 36C-19.2 27.6 -19.2 29 -24 14C-28.8 -1 -28.6 0.4 -28 -14C-27.4 -28.4 -30.4 -25.6 -22 -34Z",
+     "color": "mint",
+     "s": 0.34
+    },
+    {
+     "id": "bn",
+     "shape": "path",
+     "x": 150,
+     "y": 156,
+     "d": "M-52 -7C-62 -20 -80 -10 -72 0C-80 10 -62 20 -52 7H52C62 20 80 10 72 0C80 -10 62 -20 52 -7Z",
+     "color": "slate",
+     "s": 0.6
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 230L268 128",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 125,
+     "text": "Ash",
+     "size": 12,
+     "color": "deep"
+    },
+    {
+     "id": "ag",
+     "shape": "text",
+     "x": 170,
+     "y": 48,
+     "text": "Ash: 74 million years",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's a cliff with a bit of everything from this unit. Look it over, then answer."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "choice",
+   "prompt": "Which of these is the oldest?",
+   "options": [
+    "The layer with trilobites",
+    "The bone",
+    "The ash"
+   ],
+   "answer": 0,
+   "explain": "It's at the bottom of the stack.",
+   "feedback": [
+    null,
+    "It lies above the trilobites.",
+    "The ash is higher up still."
+   ],
+   "pic": {
+    "scene": "section",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "prompt": "The ash is 74 million years old. What do you know about the bone?",
+   "options": [
+    "It's older than 74 million years",
+    "It's younger than 74 million years",
+    "It's exactly 74 million years old"
+   ],
+   "answer": 0,
+   "explain": "It lies just under the ash, so it was there first.",
+   "feedback": [
+    null,
+    "Then it would have to be above the ash.",
+    "It was already buried when the ash fell."
+   ],
+   "pic": {
+    "scene": "section",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "c3",
+   "type": "choice",
+   "prompt": "When did the crack form?",
+   "options": [
+    "After the bone layer, before the ash",
+    "After the ash",
+    "Before the trilobites"
+   ],
+   "answer": 0,
+   "explain": "It cuts the two lower layers and stops at the ash.",
+   "feedback": [
+    null,
+    "Then it would cut through the ash.",
+    "It breaks the trilobites' layer, so that layer was there first."
+   ],
+   "pic": {
+    "scene": "section",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "c4",
+   "type": "choice",
+   "prompt": "Trilobites died out 252 million years ago, but the bone just above them is about 75 million. What's between the layers?",
+   "options": [
+    "A long stretch of missing time",
+    "Nothing, the dates are wrong",
+    "A layer you can't see because it's thin"
+   ],
+   "answer": 0,
+   "explain": "Rock was worn away, or never settled. That's an unconformity.",
+   "feedback": [
+    null,
+    "Both dates are solid. The rock record has gaps.",
+    "A hundred and seventy million years won't fit in a line that thin."
+   ],
+   "pic": {
+    "scene": "section",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "c5",
+   "type": "input",
+   "prompt": "A crystal starts with 40 parent atoms. **{=k} half-lives** pass. How many are left?",
+   "answer": "=40/2^k",
+   "unit": "atoms",
+   "explain": "Halve 40 a total of {=k} times: you get {=40/2^k}.",
+   "vars": {
+    "k": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=40-40/2^k",
+     "feedback": "That's how many have changed. How many are left?"
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "c6",
+   "type": "order",
+   "prompt": "Put these in order, oldest first.",
+   "items": [
+    "Trilobites spread",
+    "First dinosaurs",
+    "Stegosaurus",
+    "T. rex",
+    "First humans"
+   ],
+   "explain": "Paleozoic, Triassic, Jurassic, Cretaceous, and then us, very late.",
+   "review": false
+  },
+  {
+   "id": "c7",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A footprint is a {{trace}} fossil. A tooth is a {{body}} fossil.",
+   "distractors": [
+    "index",
+    "mold"
+   ],
+   "explain": "One is something it did, the other is a piece of it.",
+   "review": false
+  },
+  {
+   "id": "c8",
+   "type": "choice",
+   "prompt": "You can date only one rock from this cliff with an atom clock. Which one?",
+   "options": [
+    "The ash",
+    "The sandstone",
+    "The bone"
+   ],
+   "answer": 0,
+   "explain": "Its crystals formed in the eruption.",
+   "feedback": [
+    null,
+    "Its grains are recycled from older rock.",
+    "Bone takes in atoms after burial, so its clock isn't reliable."
+   ],
+   "pic": {
+    "scene": "section",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "d1",
+   "type": "choice",
+   "prompt": "Which would last best in the ground?",
+   "options": [
+    "A tooth",
+    "A feather",
+    "A heart"
+   ],
+   "answer": 0,
+   "explain": "Enamel is the hardest thing an animal makes. Teeth are among the most common dinosaur fossils.",
+   "feedback": [
+    null,
+    "Feathers survive only in rare, quiet places.",
+    "Soft parts almost always rot."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "d2",
+   "type": "choice",
+   "prompt": "A lava flow covers a layer of footprints. What does the lava's age tell you?",
+   "options": [
+    "The footprints are at least that old",
+    "The footprints are younger",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "What's underneath was there first.",
+   "feedback": [
+    null,
+    "Nobody can walk under lava.",
+    "It gives you a limit, and that's worth a lot."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "d3",
+   "type": "choice",
+   "prompt": "Sharks have been around for over 400 million years. Would \"a shark\" be a good index fossil?",
+   "options": [
+    "No, it covers too much time",
+    "Yes, because it's common",
+    "Yes, because it's old"
+   ],
+   "answer": 0,
+   "explain": "A single short-lived shark species might work. The whole group won't.",
+   "feedback": [
+    null,
+    "Common helps, but it also has to be short-lived.",
+    "Old doesn't make it precise."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "d4",
+   "type": "choice",
+   "prompt": "Which came first, the first dinosaurs or the first flowers?",
+   "options": [
+    "Dinosaurs",
+    "Flowers",
+    "They appeared together"
+   ],
+   "answer": 0,
+   "explain": "Dinosaurs: Triassic. Flowers spread in the Cretaceous, about 100 million years later.",
+   "feedback": [
+    null,
+    "Early dinosaurs never saw one.",
+    "There's about 100 million years between them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "d5",
+   "type": "truefalse",
+   "prompt": "The deeper you dig in one undisturbed cliff, the older the rock.",
+   "answer": true,
+   "explain": "That's superposition.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

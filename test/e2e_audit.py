@@ -192,10 +192,40 @@ def tapping_while_the_player_closes(pg):
     assert errs == [], errs
 
 
+# Checks named starter_* also load a deck that comes with the app.
+FOS = 'deck.fossils'
+
+
+@check
+def starter_deck_waits_until_studied(pg):
+    keys = "Object.keys(S.srs).filter(k => k.startsWith('deck.fossils|')).length"
+    pg.evaluate("Engram.go('library')"); pg.wait_for_timeout(300)
+    assert 'to study' not in pg.inner_text('#view [data-deck="deck.fossils"]'), 'the library asks for cards nobody chose'
+    pg.evaluate("d => Engram.go('deck', d)", FOS); pg.wait_for_timeout(400)
+    assert st(pg, keys) == 0 and pg.evaluate('Engram.dueCount()') == 0, 'looking at a deck started it'
+    n = pg.evaluate("d => Engram.courses()[d].cards.length", FOS)
+    assert ('study %d cards' % n) in pg.inner_text('#view [data-study]').lower(), pg.inner_text('#view [data-study]')
+    pg.click('#view [data-study]'); pg.wait_for_timeout(700)
+    assert st(pg, keys) == n and pg.evaluate("Engram.Player._cur().mode") == 'cards', 'Study did not start it'
+
+
+@check
+def starter_deck_test_date_and_edits(pg):
+    keys = "Object.keys(S.srs).filter(k => k.startsWith('deck.fossils|')).length"
+    first = pg.evaluate("d => Engram.courses()[d].cards[0].id", FOS)
+    pg.evaluate("([d, c]) => { Engram.go('deck', d); Engram.go('card', d + '|' + c); }", [FOS, first]); pg.wait_for_timeout(400)
+    pg.fill('#view [data-f=back]', 'My own words'); pg.evaluate('Engram.back()'); pg.wait_for_timeout(400)
+    card = pg.evaluate("([d, c]) => Engram.courses()[d].cards.filter(x => x.id === c)[0]", [FOS, first])
+    assert card['back'] == 'My own words' and card.get('mine') and st(pg, keys) == 0, card
+    pg.click('#view [data-dmenu]'); pg.wait_for_timeout(300); pg.click('text=Set a test date'); pg.wait_for_timeout(300)
+    pg.fill('input[type=date]', pg.evaluate("EngramLogic.addDays(Engram.today(), 20)")); pg.click('[data-a="1"]'); pg.wait_for_timeout(300)
+    assert st(pg, keys) == pg.evaluate("d => Engram.courses()[d].cards.length", FOS), 'a test date should start the deck'
+
+
 def run(name):
     global URL
     at = [c.__name__ for c in CHECKS].index(name); f = CHECKS[at]; port = 8800 + at; URL = 'http://localhost:%d/' % port
-    srv = subprocess.Popen([sys.executable, ROOT + '/tools/preview.py'] + [ROOT + '/course-src/' + c for c in ('biology', 'calculus-first-look', 'sampler')] + ['--no-open', '--port=%d' % port], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen([sys.executable, ROOT + '/tools/preview.py'] + [ROOT + '/course-src/' + c for c in ('biology', 'calculus-first-look', 'sampler') + (('deck-fossils',) if name.startswith('starter') else ())] + ['--no-open', '--port=%d' % port], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(100):
             try:

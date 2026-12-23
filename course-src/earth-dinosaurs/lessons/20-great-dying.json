@@ -1,0 +1,669 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "worst",
+   "type": "scene",
+   "title": "What was the worst disaster life ever faced?",
+   "alt": "Five dips along a line of living kinds. The third dip is deepest.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 206H322",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 130C34.8 121 43.8 107.8 60 100C76.2 92.2 69.6 90.2 78 104C86.4 117.8 80.2 144.8 88 146C95.8 147.2 92 121.2 104 108C116 94.8 116.6 93.6 128 102C139.4 110.4 133.6 134.2 142 136C150.4 137.8 145.8 120 156 108C166.2 96 166.4 72.6 176 96C185.6 119.4 179 172.2 188 186C197 199.8 197.6 157 206 142C214.4 127 210.6 130.6 216 136C221.4 141.4 217.4 164.8 224 160C230.6 155.2 226.6 139.2 238 120C249.4 100.8 250 107.4 262 96C274 84.6 270.8 68.8 278 82C285.2 95.2 279.4 137 286 140C292.6 143 288 117.2 300 92C312 66.8 318.2 66.8 326 56",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 88,
+     "y": 170,
+     "text": "1",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 142,
+     "y": 160,
+     "text": "2",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 188,
+     "y": 222,
+     "text": "3",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 224,
+     "y": 184,
+     "text": "4",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 288,
+     "y": 166,
+     "text": "5",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 36,
+     "text": "Kinds of life",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 286,
+     "y": 232,
+     "text": "Today",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Life has crashed five times. The fifth crash took the big dinosaurs. It wasn't the worst.",
+     "set": {
+      "n0": {
+       "o": 0
+      },
+      "n1": {
+       "o": 0
+      },
+      "n2": {
+       "o": 0
+      },
+      "n3": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "These are the **Big Five** mass extinctions. The third, about **252 million** years ago, is called the **Great Dying**.",
+     "ask": "What counts as a mass extinction?",
+     "more": "About three quarters of all species gone within a short stretch of geologic time, all over the world.",
+     "set": {
+      "n0": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "The line shows how many kinds of life there were. Which crash was worst?",
+   "options": [
+    "The third",
+    "The first",
+    "The fifth"
+   ],
+   "answer": 0,
+   "explain": "In the sea, roughly 8 to 9 species out of every 10 vanished.",
+   "feedback": [
+    null,
+    "It was bad, but the third dip goes deeper.",
+    "It's the famous one, but not the deepest."
+   ],
+   "pic": {
+    "scene": "worst",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "traps",
+   "type": "scene",
+   "title": "Siberia split open",
+   "alt": "Lava floods out of cracks and gas rises.",
+   "items": [
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 190H348Q350 190 350 192V268Q350 270 348 270H-8Q-10 270 -10 268V192Q-10 190 -8 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 190L120 120L150 120L214 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "pipe",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M135 246V122",
+     "color": "coral",
+     "line": 9
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 120Q135 108 154 120L166 140Q150 134 146 152Q138 136 130 156Q122 134 104 140Z",
+     "color": "coral"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M157 184H333Q340 184 340 191V191Q340 198 333 198H157Q150 198 150 191V191Q150 184 157 184Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 136,
+     "y": 72,
+     "d": "M-34 0C-33.4 -9.6 -30 -11.4 -18 -18C-6 -24.6 -7.8 -24.4 6 -22C19.8 -19.6 19 -18.4 28 -10C37 -1.6 40.2 -1.8 36 6C31.8 13.8 30.8 13.6 14 16C-2.8 18.4 -5.6 18.8 -20 14C-34.4 9.2 -34.6 9.6 -34 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 220,
+     "y": 54,
+     "d": "M-34 0C-33.4 -9.6 -30 -11.4 -18 -18C-6 -24.6 -7.8 -24.4 6 -22C19.8 -19.6 19 -18.4 28 -10C37 -1.6 40.2 -1.8 36 6C31.8 13.8 30.8 13.6 14 16C-2.8 18.4 -5.6 18.8 -20 14C-34.4 9.2 -34.6 9.6 -34 0Z",
+     "color": "white",
+     "s": 1.1,
+     "o": 0
+    },
+    {
+     "id": "tg",
+     "shape": "text",
+     "x": 290,
+     "y": 90,
+     "text": "CO₂",
+     "size": 15,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "ice",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M25 214H315Q320 214 320 219V221Q320 226 315 226H25Q20 226 20 221V219Q20 214 25 214Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ti",
+     "shape": "text",
+     "x": 250,
+     "y": 250,
+     "text": "Burning coal",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "There was no asteroid this time. In Siberia, lava poured from cracks for hundreds of thousands of years, enough to cover most of the United States.",
+     "set": {
+      "fl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The lava also burned through layers of **coal** and salt on the way up. Huge amounts of **carbon dioxide** went into the air.",
+     "set": {
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "tg": {
+       "o": 1
+      },
+      "ice": {
+       "o": 1
+      },
+      "ti": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "type": "scene",
+   "title": "The sea got hot, sour and airless",
+   "alt": "Three bars change: temperature up, oxygen down, acidity up.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 64,
+     "y": 226,
+     "text": "Heat",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Oxygen",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 276,
+     "y": 226,
+     "text": "Acid",
+     "size": 15
+    },
+    {
+     "id": "ba",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 160H78Q84 160 84 166V194Q84 200 78 200H50Q44 200 44 194V166Q44 160 50 160Z",
+     "color": "coral"
+    },
+    {
+     "id": "bA",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 60H78Q84 60 84 66V194Q84 200 78 200H50Q44 200 44 194V66Q44 60 50 60Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 166H184Q190 166 190 172V194Q190 200 184 200H156Q150 200 150 194V172Q150 166 156 166Z",
+     "color": "sky"
+    },
+    {
+     "id": "bB",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 70H184Q190 70 190 76V194Q190 200 184 200H156Q150 200 150 194V76Q150 70 156 70Z",
+     "color": "sky"
+    },
+    {
+     "id": "bc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 170H290Q296 170 296 176V194Q296 200 290 200H262Q256 200 256 194V176Q256 170 262 170Z",
+     "color": "amber"
+    },
+    {
+     "id": "bC",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 80H290Q296 80 296 86V194Q296 200 290 200H262Q256 200 256 194V86Q256 80 262 80Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "In the ocean",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Before the eruptions, the sea was cool and full of oxygen."
+    },
+    {
+     "md": "CO₂ traps heat, and the sea warmed by about **18°F**. Warm water holds **less oxygen**, so animals suffocated.",
+     "set": {
+      "bA": {
+       "o": 1
+      },
+      "bB": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "CO₂ also turns water **acidic**. Corals and shells couldn't build. Whole reefs disappeared for millions of years.",
+     "ask": "Did land animals suffer too?",
+     "more": "Yes. Around 7 in 10 land species with backbones died out, and forests collapsed. The survivors were often small burrowers, such as Lystrosaurus.",
+     "set": {
+      "bC": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "order",
+   "prompt": "Put the chain of events in order.",
+   "items": [
+    "Lava erupts in Siberia",
+    "CO₂ builds up in the air",
+    "The sea warms and loses oxygen",
+    "Sea animals suffocate"
+   ],
+   "explain": "One cause, a long chain, and the last link is the one that kills."
+  },
+  {
+   "id": "oxy",
+   "type": "choice",
+   "prompt": "Why did warm seawater hurt animals with gills?",
+   "options": [
+    "It holds less oxygen",
+    "It boils them",
+    "It's too salty"
+   ],
+   "answer": 0,
+   "explain": "A warm soda goes flat faster too. Gas leaves warm water.",
+   "feedback": [
+    null,
+    "It warmed by about 18°F, far from boiling.",
+    "Heat doesn't add salt."
+   ],
+   "pic": {
+    "scene": "sea",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "bA": {
+     "o": 1
+    },
+    "bB": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "open",
+   "type": "scene",
+   "title": "Disaster for some, a door for others",
+   "alt": "Crocodile relatives fade while dinosaurs grow at 201 million years.",
+   "items": [
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 196H348Q350 196 350 198V274Q350 276 348 276H-8Q-10 276 -10 274V198Q-10 196 -8 196Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 84,
+     "y": 160,
+     "d": "M-106 16C-105.4 13 -94 15.6 -76 12C-58 8.4 -65.8 7.6 -46 4C-26.2 0.4 -31 0.6 -10 0C11 -0.6 7.8 1.4 24 2C40.2 2.6 34.4 3.8 44 2C53.6 0.2 48.2 -4 56 -4C63.8 -4 55.6 -2.2 70 2C84.4 6.2 93.8 5.8 104 10C114.2 14.2 112.4 13.6 104 16C95.6 18.4 91 16.8 76 18C61 19.2 67.8 18.2 54 20C40.2 21.8 49.2 22.2 30 24C10.8 25.8 12.8 26 -10 26C-32.8 26 -25.6 25.2 -46 24C-66.4 22.8 -60 24.4 -78 22C-96 19.6 -106.6 19 -106 16ZM34 16C41.2 16.6 42.4 19.4 46 26C49.6 32.6 42.4 32.6 46 38C49.6 43.4 55 40.7 58 44C61 47.3 62 47.8 56 49C50 50.2 44 52.5 38 48C32 43.5 40.8 41.2 36 34C31.2 26.8 22.6 29.4 22 24C21.4 18.6 26.8 15.4 34 16ZM-34 18C-26.2 20.4 -26.4 23.4 -24 30C-21.6 36.6 -29.6 35.5 -26 40C-22.4 44.5 -15.6 42 -12 45C-8.4 48 -6.8 48.8 -14 50C-21.2 51.2 -28.8 53.8 -36 49C-43.2 44.2 -33.8 42.1 -38 34C-42.2 25.9 -51.2 26.8 -50 22C-48.8 17.2 -41.8 15.6 -34 18Z",
+     "color": "coral",
+     "s": 0.8
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "x": 262,
+     "y": 166,
+     "d": "M-100 -14C-100 -15.5 -88 -14.2 -70 -16C-52 -17.8 -57.4 -16.1 -40 -20C-22.6 -23.9 -27.6 -25.7 -12 -29C3.6 -32.3 -1.2 -30.1 12 -31C25.2 -31.9 22.4 -28.1 32 -32C41.6 -35.9 37.4 -37.7 44 -44C50.6 -50.3 46.2 -50 54 -53C61.8 -56 59.8 -55.5 70 -54C80.2 -52.5 79.9 -52.2 88 -48C96.1 -43.8 94.9 -44.2 97 -40C99.1 -35.8 100.7 -36.4 95 -34C89.3 -31.6 88.5 -33.5 78 -32C67.5 -30.5 67.8 -32.6 60 -29C52.2 -25.4 56.8 -26.3 52 -20C47.2 -13.7 51.2 -14 44 -8C36.8 -2 37 -3.3 28 0C19 3.3 17 -1.2 14 3C11 7.2 19.8 7.1 18 14C16.2 20.9 11 18.2 8 26C5 33.8 3.8 33.7 8 40C12.2 46.3 18.4 43.7 22 47C25.6 50.3 27.8 49.8 20 51C12.2 52.2 3.2 54.3 -4 51C-11.2 47.7 -3.4 47.5 -4 40C-4.6 32.5 -5.4 33.8 -6 26C-6.6 18.2 -2.4 20.6 -6 14C-9.6 7.4 -7.8 10 -18 4C-28.2 -2 -24.4 -1.5 -40 -6C-55.6 -10.5 -52 -8.6 -70 -11C-88 -13.4 -100 -12.5 -100 -14ZM34 -14C38.8 -13.7 41.6 -12.2 44 -8C46.4 -3.8 40.2 -3.3 42 0C43.8 3.3 48.5 0.9 50 3C51.5 5.1 50.9 6.7 47 7C43.1 7.3 40.3 7.3 37 4C33.7 0.7 38.7 -0.1 36 -4C33.3 -7.9 28.6 -6 28 -9C27.4 -12 29.2 -14.3 34 -14ZM-2 -6C2.2 -2.4 -14.8 -2.6 -22 4C-29.2 10.6 -21.8 9.4 -26 16C-30.2 22.6 -32.4 18.8 -36 26C-39.6 33.2 -41.6 33.7 -38 40C-34.4 46.3 -27.6 43.7 -24 47C-20.4 50.3 -18.8 49.8 -26 51C-33.2 52.2 -41.7 54.9 -48 51C-54.3 47.1 -47.6 46.1 -47 38C-46.4 29.9 -48.7 31.8 -46 24C-43.3 16.2 -41 21.6 -38 12C-35 2.4 -46.8 -2.6 -36 -8C-25.2 -13.4 -6.2 -9.6 -2 -6Z",
+     "color": "leaf",
+     "s": 0.42
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 84,
+     "y": 226,
+     "text": "Croc relatives",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 262,
+     "y": 226,
+     "text": "Dinosaurs",
+     "size": 14
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "Triassic",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Life took millions of years to refill. In the Triassic, the big hunters on land were **crocodile relatives**. Dinosaurs were mostly small."
+    },
+    {
+     "md": "Then a **fourth** extinction came, **201 million** years ago. Most of those rivals died out, and dinosaurs took over.",
+     "ask": "What caused the fourth?",
+     "more": "Again, giant eruptions, as Pangaea ripped apart where the Atlantic is now.",
+     "set": {
+      "cr": {
+       "o": 0.15
+      },
+      "t1": {
+       "o": 0.3
+      },
+      "dn": {
+       "s": 0.95,
+       "y": 138,
+       "x": 236
+      },
+      "tt": {
+       "text": "Jurassic"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The Great Dying was caused by {{volcanoes}}. It killed most life in the {{sea}}.",
+   "distractors": [
+    "an asteroid",
+    "sky"
+   ],
+   "explain": "Third of the Big Five, at the end of the Permian."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how did extinctions help the dinosaurs before one ended them?",
+   "options": [
+    "One wiped out their biggest rivals",
+    "They made dinosaurs bigger overnight",
+    "They didn't"
+   ],
+   "answer": 0,
+   "explain": "Winners after a disaster are often just whoever is left.",
+   "feedback": [
+    null,
+    "Growth took millions of years.",
+    "Look at the end of the Triassic again."
+   ],
+   "pic": {
+    "scene": "open",
+    "frame": 1,
+    "set": {}
+   },
+   "label": "Back to the five crashes"
+  },
+  {
+   "id": "ph-lys",
+   "type": "choice",
+   "prompt": "![A short-legged skeleton with a heavy, blunt head, pressed in rock](img/lystrosaurus.webp)\n\nLystrosaurus was a pig-sized plant eater. After the Great Dying it made up most of the big animals in some places. Why so many?",
+   "options": [
+    "It survived, and its rivals didn't",
+    "It was the largest animal",
+    "It came from another planet"
+   ],
+   "answer": 0,
+   "explain": "With few competitors and few hunters, one tough survivor can fill the land.",
+   "feedback": [
+    null,
+    "It was about the size of a pig.",
+    "Its relatives are in older rocks right below."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "trilo",
+   "type": "choice",
+   "prompt": "Trilobites had lived for 270 million years. Which event finally finished them?",
+   "options": [
+    "The Great Dying",
+    "The asteroid",
+    "The last ice age"
+   ],
+   "answer": 0,
+   "explain": "They'd been fading for a while. The end of the Permian took the last ones.",
+   "feedback": [
+    null,
+    "They were gone long before the asteroid.",
+    "That was only about 20,000 years ago at its peak."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "coal",
+   "type": "choice",
+   "prompt": "Why did it matter that the lava ran through coal?",
+   "options": [
+    "Burning coal releases extra CO₂",
+    "Coal is heavy",
+    "Coal cools lava"
+   ],
+   "answer": 0,
+   "explain": "Same gas, same source, as when coal is burned today.",
+   "feedback": [
+    null,
+    "Weight has nothing to do with it.",
+    "Coal burns."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soda",
+   "type": "choice",
+   "prompt": "You open a warm can of soda and a cold one. Which loses its gas faster?",
+   "options": [
+    "The warm one",
+    "The cold one",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "Warm water can't hold as much gas. The same thing happens to oxygen in a warm sea.",
+   "feedback": [
+    null,
+    "Cold liquid holds on to gas.",
+    "Try it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same",
+   "type": "truefalse",
+   "prompt": "All five mass extinctions were caused by asteroids.",
+   "answer": false,
+   "explain": "Only the fifth is clearly linked to one. Several line up with giant eruptions.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "left",
+   "type": "input",
+   "prompt": "Imagine **{=n} species** in a sea, and 9 out of 10 die out. How many are left?",
+   "answer": "=n/10",
+   "unit": "species",
+   "explain": "A tenth of {=n} is {=n/10}.",
+   "vars": {
+    "n": [
+     200,
+     500,
+     1000
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n*9/10",
+     "feedback": "That's how many died."
+    }
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

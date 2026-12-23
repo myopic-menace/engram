@@ -47,6 +47,10 @@ def add_folder(folder):
             prev = json.load(open(os.path.join(COURSES[cid], 'course.json'), encoding='utf-8')).get('version')
         except Exception:
             prev = '?'
+    if m.get('deck'):  # the app saves changes to decks, so it gets a copy and the folder stays as it is
+        copy = tempfile.mkdtemp(dir=WORK)
+        shutil.copytree(root, copy, dirs_exist_ok=True)
+        root = copy
     COURSES[cid] = root
     return {'ok': True, 'id': cid, 'title': m.get('title'), 'version': m.get('version'), 'replaced': prev is not None, 'prevVersion': prev}
 
