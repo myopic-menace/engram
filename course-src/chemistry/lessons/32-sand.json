@@ -1,0 +1,708 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "beach",
+   "type": "scene",
+   "title": "Why does sand burn your feet while the sea stays cool?",
+   "alt": "A beach with sun, hot sand on the left and blue water on the right.",
+   "items": [
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 290,
+     "y": 46,
+     "r": 26,
+     "color": "amber"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 150Q90 130 190 170L230 260H0Z",
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M176 176Q250 160 340 170V260H200Q196 210 176 176Z",
+     "color": "deep"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 84,
+     "y": 120,
+     "text": "70 °F",
+     "size": 18
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 272,
+     "y": 226,
+     "text": "70 °F",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Seven in the morning. The sand and the sea are both cool, and the same sun rises over both."
+    },
+    {
+     "md": "At two in the afternoon you hop across burning sand and jump into cool water. Same sun, same hours. What's different?",
+     "set": {
+      "a": {
+       "text": "130 °F"
+      },
+      "b": {
+       "text": "72 °F"
+      },
+      "sun": {
+       "x": 180,
+       "y": 30,
+       "r": 32
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "calorie",
+   "type": "scene",
+   "title": "One calorie warms one gram of water by one degree",
+   "alt": "A gram of water and a gram of sand each get heat.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 96,
+     "y": 110,
+     "d": "M-18 -34H18Q34 -34 34 -18V18Q34 34 18 34H-18Q-34 34 -34 18V-18Q-34 -34 -18 -34Z",
+     "color": "deep"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 244,
+     "y": 110,
+     "d": "M-18 -34H18Q34 -34 34 -18V18Q34 34 18 34H-18Q-34 34 -34 18V-18Q-34 -34 -18 -34Z",
+     "color": "sand"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 96,
+     "y": 168,
+     "text": "1 g water",
+     "size": 15
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 244,
+     "y": 168,
+     "text": "1 g sand",
+     "size": 15
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 96,
+     "y": 240,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 0.55,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 244,
+     "y": 240,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 0.55,
+     "o": 0
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 96,
+     "y": 56,
+     "text": "20 °C",
+     "size": 18
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 244,
+     "y": 56,
+     "text": "20 °C",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat is measured in **calories**. One calorie warms one gram of water by one degree Celsius."
+    },
+    {
+     "md": "Give the same calorie to a gram of sand and it jumps by about **5 degrees**. Sand is easy to heat. Water is stubborn.",
+     "ask": "Why not joules?",
+     "more": "You can use either. One calorie is about 4 joules. Calories make water easy, since its number is just 1.",
+     "set": {
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "wt": {
+       "text": "21 °C"
+      },
+      "st": {
+       "text": "25 °C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "You put 10 grams of water and 10 grams of sand on the same hot plate. After a minute, which is hotter?",
+   "options": [
+    "The sand",
+    "The water",
+    "Both the same"
+   ],
+   "answer": 0,
+   "explain": "Same heat, but sand climbs about 5 times as far.",
+   "feedback": [
+    null,
+    "Water needs the most heat per degree.",
+    "The same heat doesn't mean the same temperature."
+   ],
+   "pic": {
+    "scene": "calorie",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "f1": {
+     "o": 1
+    },
+    "f2": {
+     "o": 1
+    },
+    "wt": {
+     "text": "21 °C"
+    },
+    "st": {
+     "text": "25 °C"
+    }
+   }
+  },
+  {
+   "id": "stubborn",
+   "type": "scene",
+   "title": "Why water is so stubborn",
+   "alt": "Water molecules linked by weak dotted bonds. Heat goes into the links as well as into motion.",
+   "items": [
+    {
+     "id": "m0",
+     "shape": "mol",
+     "x": 90,
+     "y": 70,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": 10
+    },
+    {
+     "id": "m1",
+     "shape": "mol",
+     "x": 180,
+     "y": 60,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": -20
+    },
+    {
+     "id": "m2",
+     "shape": "mol",
+     "x": 260,
+     "y": 90,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": 30
+    },
+    {
+     "id": "m3",
+     "shape": "mol",
+     "x": 110,
+     "y": 150,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": -30
+    },
+    {
+     "id": "m4",
+     "shape": "mol",
+     "x": 200,
+     "y": 150,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": 15
+    },
+    {
+     "id": "m5",
+     "shape": "mol",
+     "x": 280,
+     "y": 180,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "rot": -10
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 78L160 62M200 72L240 88M108 100L112 126M134 152L176 148M222 158L256 176",
+     "color": "mint",
+     "line": 3,
+     "o": 0.8
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water molecules hold hands through hydrogen bonds. Before they can move faster, many of those have to loosen."
+    },
+    {
+     "md": "So a lot of the heat goes into the bonds, not into speed. That's why water's temperature creeps.",
+     "set": {
+      "m0": {
+       "rot": 60
+      },
+      "m1": {
+       "rot": -80
+      },
+      "m2": {
+       "rot": 90
+      },
+      "m3": {
+       "rot": -90
+      },
+      "m4": {
+       "rot": 70
+      },
+      "m5": {
+       "rot": -60
+      },
+      "h": {
+       "o": 0.25
+      },
+      "l": {
+       "text": "Heat loosens the links first"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "type": "scene",
+   "title": "How much heat? Three things multiplied",
+   "alt": "A pot of water with labels: grams, degrees and the material's own number.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 70H230V158Q230 170 218 170H122Q110 170 110 158Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 56V158Q110 170 122 170H218Q230 170 230 158V56",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 240,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 0.6
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "heat = grams × number × degrees",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "More stuff, more degrees or more stubborn stuff all need more heat. Just multiply them."
+    },
+    {
+     "md": "The material's own number is its **specific heat**: water 1, sand and aluminum 0.2, iron 0.1. It's the calories to warm 1 gram by 1 °C."
+    }
+   ]
+  },
+  {
+   "id": "kettle",
+   "type": "input",
+   "prompt": "How many calories warm **{=100*n} grams** of water by **10 °C**?",
+   "answer": "=1000*n",
+   "unit": "calories",
+   "explain": "{=100*n} × 1 × 10 = {=1000*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "pan",
+   "type": "input",
+   "prompt": "An aluminum pan weighs **1,000 grams**. Its number is **0.2**. How many calories warm it by **10 °C**?",
+   "answer": 2000,
+   "unit": "calories",
+   "explain": "1,000 × 0.2 × 10 = 2,000, a fifth of what the same weight of water needs.",
+   "mistakes": [
+    {
+     "answer": 10000,
+     "feedback": "That's for water. Aluminum's number is 0.2."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Which place has the mildest winters, if all else is equal?",
+   "options": [
+    "A town on the coast",
+    "A town in the desert",
+    "A town in the mountains"
+   ],
+   "answer": 0,
+   "explain": "The sea takes all summer to warm up and all winter to cool down, and it warms the town as it does.",
+   "feedback": [
+    null,
+    "Sand and dry air heat fast and cool fast.",
+    "Rock and thin air can't hold much heat."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Heat = {{grams}} × specific heat × {{degrees}}. Water's specific heat is {{high}}, so its temperature changes slowly.",
+   "distractors": [
+    "low",
+    "liters"
+   ],
+   "explain": "Water is the planet's thermostat, and yours."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is the sea still cool at two in the afternoon?",
+   "options": [
+    "Water takes far more heat per degree",
+    "The sun's rays bounce off the water",
+    "The sea gets fewer hours of sunlight"
+   ],
+   "answer": 0,
+   "explain": "The sun also has to warm a deep layer of moving water, but only the top inch of sand.",
+   "feedback": [
+    null,
+    "Most of the light goes in.",
+    "It's the same sky over both."
+   ],
+   "review": false,
+   "label": "Back to the beach"
+  },
+  {
+   "id": "body",
+   "type": "choice",
+   "prompt": "You're about 60% water. How does that help you?",
+   "options": [
+    "Your temperature changes slowly",
+    "Your blood stays a thin liquid",
+    "You weigh less on a hot day"
+   ],
+   "answer": 0,
+   "explain": "A sprint or a cold wind takes a while to shift you by even one degree.",
+   "feedback": [
+    null,
+    "True of blood, but not because of heat.",
+    "Weight has nothing to do with it."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "coin",
+   "type": "input",
+   "prompt": "An iron bolt weighs **50 grams** (its number is **0.1**). How many calories does it give off cooling by **100 °C**?",
+   "answer": 500,
+   "unit": "calories",
+   "explain": "50 × 0.1 × 100 = 500. Cooling gives back just what heating took.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "pie",
+   "type": "choice",
+   "prompt": "The apple filling burns your tongue but the crust from the same pie doesn't. Why?",
+   "options": [
+    "The wet filling holds more heat",
+    "The filling was baked at a higher heat",
+    "The crust cooled in the freezer first"
+   ],
+   "answer": 0,
+   "explain": "Both came out of one oven. The filling is mostly water, so it has far more heat to hand over.",
+   "feedback": [
+    null,
+    "Same oven, same temperature.",
+    "Nobody froze it."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "coolant",
+   "type": "choice",
+   "prompt": "Why do car engines use mostly water for cooling?",
+   "options": [
+    "It carries off a lot of heat",
+    "It freezes at a low temperature",
+    "It's lighter than most oils"
+   ],
+   "answer": 0,
+   "explain": "Each gram takes in a lot while warming only a little. Antifreeze is added for winter.",
+   "feedback": [
+    null,
+    "It freezes too easily, hence the antifreeze.",
+    "It's a bit heavier than oil."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tub",
+   "type": "input",
+   "prompt": "A bath holds **100,000 grams** of water. How many calories warm it by **{=5*n} °C**?",
+   "answer": "=500000*n",
+   "unit": "calories",
+   "explain": "100,000 × 1 × {=5*n} = {=500000*n}.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "The desert is 100 °F at noon and 45 °F before dawn. Why such a swing?",
+   "options": [
+    "Dry sand and air hold little heat",
+    "The sun is closer to the desert",
+    "Desert nights last much longer"
+   ],
+   "answer": 0,
+   "explain": "With almost no water around, there's nothing to store the day's heat.",
+   "feedback": [
+    null,
+    "It's about as far as anywhere else.",
+    "They're as long as any others that far north."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

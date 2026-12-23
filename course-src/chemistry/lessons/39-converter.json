@@ -1,0 +1,690 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "exhaust",
+   "type": "scene",
+   "title": "What does the metal under your car do?",
+   "alt": "A car exhaust pipe with a wide section in the middle.",
+   "items": [
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 130H330",
+     "color": "slate",
+     "line": 22
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 84H196Q230 84 230 118V142Q230 176 196 176H144Q110 176 110 142V118Q110 84 144 84Z",
+     "color": "deep"
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "?",
+     "size": 30
+    },
+    {
+     "id": "i",
+     "shape": "text",
+     "x": 50,
+     "y": 96,
+     "text": "CO, NO",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 288,
+     "y": 96,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "f1",
+     "shape": "flow",
+     "x": 18,
+     "y": 160,
+     "to": [
+      80,
+      0
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "f2",
+     "shape": "flow",
+     "x": 246,
+     "y": 160,
+     "to": [
+      80,
+      0
+     ],
+     "color": "mint",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Exhaust leaves the engine full of poison: carbon monoxide (CO) and nitrogen oxide (NO)."
+    },
+    {
+     "md": "It passes through one bulge in the pipe for a tenth of a second and comes out mostly harmless. The metal in there is never used up.",
+     "set": {
+      "f2": {
+       "o": 1
+      },
+      "o": {
+       "text": "CO₂, N₂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "type": "scene",
+   "title": "A lower road over the hill",
+   "alt": "The energy hill, then a second path with a much lower hill under it.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 20V230H320",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "hl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 150H90C130 150 130 40 165 40C205 40 205 210 246 210H310",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "lo",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 150C130 150 130 116 165 116C200 116 206 210 246 210",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 66,
+     "y": 134,
+     "r": 13,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 222,
+     "y": 46,
+     "text": "Without",
+     "size": 15
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 150,
+     "y": 176,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 70,
+     "y": 180,
+     "text": "CO + NO",
+     "size": 14
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 282,
+     "y": 198,
+     "text": "CO₂ + N₂",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "CO and NO would love to become CO₂ and N₂. It's downhill all the way, except for one huge hill at the start."
+    },
+    {
+     "md": "A **catalyst** gives them another route with a much **lower hill**. Start and finish stay where they were.",
+     "set": {
+      "lo": {
+       "o": 1
+      },
+      "m": {
+       "text": "Catalyst"
+      },
+      "hl": {
+       "o": 0.45
+      },
+      "b": {
+       "x": 165,
+       "y": 101
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "type": "choice",
+   "prompt": "What does a catalyst change?",
+   "options": [
+    "The height of the hill",
+    "Where the reaction ends up",
+    "How much energy comes out"
+   ],
+   "answer": 0,
+   "explain": "Same start, same finish, easier road.",
+   "feedback": [
+    null,
+    "The products are the same.",
+    "That depends only on start and finish."
+   ],
+   "pic": {
+    "scene": "pass",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "lo": {
+     "o": 1
+    },
+    "m": {
+     "text": "Catalyst"
+    },
+    "hl": {
+     "o": 0.45
+    }
+   }
+  },
+  {
+   "id": "surface",
+   "type": "scene",
+   "title": "How platinum does it",
+   "alt": "Molecules land on a row of metal atoms, come apart, and leave as new molecules.",
+   "items": [
+    {
+     "id": "pt",
+     "shape": "dots",
+     "color": "sand",
+     "r": 20,
+     "n": 8,
+     "max": 8,
+     "at": [
+      [
+       30,
+       200
+      ],
+      [
+       70,
+       200
+      ],
+      [
+       110,
+       200
+      ],
+      [
+       150,
+       200
+      ],
+      [
+       190,
+       200
+      ],
+      [
+       230,
+       200
+      ],
+      [
+       270,
+       200
+      ],
+      [
+       310,
+       200
+      ]
+     ]
+    },
+    {
+     "id": "co",
+     "shape": "mol",
+     "x": 90,
+     "y": 60,
+     "atoms": [
+      [
+       "C",
+       -15,
+       0
+      ],
+      [
+       "O",
+       15,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "no",
+     "shape": "mol",
+     "x": 250,
+     "y": 60,
+     "atoms": [
+      [
+       "N",
+       -15,
+       0
+      ],
+      [
+       "O",
+       15,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "co2",
+     "shape": "mol",
+     "x": 120,
+     "y": 70,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "ball",
+     "x": 262,
+     "y": 166,
+     "r": 14,
+     "color": "sky",
+     "text": "N",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The pipe is lined with a thin film of **platinum** and its cousins. Gas molecules land and stick."
+    },
+    {
+     "md": "Sticking to the metal loosens their bonds. An oxygen slides over from the nitrogen to the carbon.",
+     "set": {
+      "co": {
+       "x": 120,
+       "y": 162
+      },
+      "no": {
+       "x": 220,
+       "y": 162
+      }
+     }
+    },
+    {
+     "md": "The new molecules let go, and the metal is as it was, ready for the next pair. It can do that for years.",
+     "ask": "Where does the lone N go?",
+     "more": "It waits for a second one. Two N atoms pair up and leave as N₂, which is most of ordinary air.",
+     "set": {
+      "co": {
+       "o": 0
+      },
+      "no": {
+       "o": 0
+      },
+      "co2": {
+       "o": 1
+      },
+      "n": {
+       "o": 1
+      },
+      "l": {
+       "text": "The metal stays the same"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "used",
+   "type": "choice",
+   "prompt": "After ten years, how much of the platinum has turned into CO₂?",
+   "options": [
+    "None of it",
+    "About half of it",
+    "Nearly all of it"
+   ],
+   "answer": 0,
+   "explain": "It takes part, then comes back unchanged. Converters do fail, but by getting dirty or overheated.",
+   "feedback": [
+    null,
+    "It can't: platinum isn't carbon or oxygen.",
+    "It can't: platinum isn't carbon or oxygen."
+   ]
+  },
+  {
+   "id": "enzyme",
+   "type": "scene",
+   "title": "Your body does it with proteins",
+   "alt": "An enzyme with a pocket that a molecule fits into.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 90Q90 40 170 40Q250 40 250 90V160Q250 210 170 210Q90 210 90 160V146H150V104H90Z",
+     "color": "lav"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 50,
+     "y": 125,
+     "d": "M-20 -20H20Q28 -20 28 -12V12Q28 20 20 20H-20Q-28 20 -28 12V-12Q-28 -20 -20 -20Z",
+     "color": "amber"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 104,
+     "y": 125,
+     "d": "M-5 -20H5Q13 -20 13 -12V12Q13 20 5 20H-5Q-13 20 -13 12V-12Q-13 -20 -5 -20Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 134,
+     "y": 125,
+     "d": "M-5 -20H5Q13 -20 13 -12V12Q13 20 5 20H-5Q-13 20 -13 12V-12Q-13 -20 -5 -20Z",
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "An **enzyme** is a catalyst made of protein. Its pocket fits one kind of molecule, holds it just right and lowers the hill.",
+     "set": {
+      "s": {
+       "x": 118
+      }
+     }
+    },
+    {
+     "md": "Then it lets go and takes the next one. One enzyme in your blood handles up to a **million** molecules of CO₂ every second.",
+     "set": {
+      "s": {
+       "o": 0
+      },
+      "p1": {
+       "o": 1,
+       "x": 40,
+       "y": 100
+      },
+      "p2": {
+       "o": 1,
+       "x": 40,
+       "y": 160
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "type": "balance",
+   "prompt": "Balance what happens on the platinum.",
+   "reactants": [
+    "CO",
+    "NO"
+   ],
+   "products": [
+    "CO2",
+    "N2"
+   ],
+   "explain": "2 CO + 2 NO → 2 CO₂ + N₂. The nitrogen has to leave in pairs.",
+   "hint": "Start with the N: N₂ needs two NO."
+  },
+  {
+   "id": "cant",
+   "type": "choice",
+   "prompt": "Can a catalyst make an **uphill** reaction (positive ΔG) go by itself?",
+   "options": [
+    "No, it only changes the speed",
+    "Yes, if you add enough of it",
+    "Yes, but only when it's cold"
+   ],
+   "answer": 0,
+   "explain": "It can't change where a reaction wants to end up, only how fast it gets there.",
+   "feedback": [
+    null,
+    "More of it just gets there sooner.",
+    "Temperature doesn't give it that power."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A catalyst offers a route with a {{lower}} hill and isn't {{used up}}. In your body, catalysts are proteins called {{enzymes}}.",
+   "distractors": [
+    "higher",
+    "hormones"
+   ],
+   "explain": "It changes how fast, never how far."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the metal under your car do?",
+   "options": [
+    "Lets the gases finish reacting quickly",
+    "Filters the poison out like a sieve",
+    "Burns the exhaust with extra fuel"
+   ],
+   "answer": 0,
+   "explain": "The reaction was going to happen anyway, given a very long time. The metal makes it happen in the pipe.",
+   "feedback": [
+    null,
+    "Nothing is held back. It leaves as something else.",
+    "No extra fuel is added."
+   ],
+   "label": "Back under the car"
+  },
+  {
+   "id": "cold-start",
+   "type": "choice",
+   "prompt": "Why does a car pollute most in its first minute?",
+   "options": [
+    "The metal is still too cold to work",
+    "The tank is still full of old fumes",
+    "The engine makes no CO₂ when cold"
+   ],
+   "answer": 0,
+   "explain": "Even the lower hill needs some heat. It works from about 500 °F.",
+   "feedback": [
+    null,
+    "The tank isn't linked to the exhaust.",
+    "It makes plenty."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "peroxide",
+   "type": "choice",
+   "prompt": "Hydrogen peroxide fizzes on a cut but not in its bottle. Why?",
+   "options": [
+    "Your cells hold an enzyme for it",
+    "The air gives it extra oxygen",
+    "Your skin is much too acidic"
+   ],
+   "answer": 0,
+   "explain": "It's called catalase, and it splits millions of peroxide molecules a second.",
+   "feedback": [
+    null,
+    "The bottle has air in it too.",
+    "That would slow it down."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "steal",
+   "type": "choice",
+   "prompt": "Why do thieves cut out catalytic converters?",
+   "options": [
+    "They hold platinum-group metals",
+    "They're full of trapped gasoline",
+    "They have a small gold battery"
+   ],
+   "answer": 0,
+   "explain": "A few grams of platinum, palladium and rhodium. They're still there because they never get used up.",
+   "feedback": [
+    null,
+    "None stays inside.",
+    "There's no battery in there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fever",
+   "type": "choice",
+   "prompt": "Why does an enzyme stop working when it's cooked?",
+   "options": [
+    "Its pocket loses its shape",
+    "It runs out of molecules",
+    "It has done its last job"
+   ],
+   "answer": 0,
+   "explain": "It's a folded protein. Unfold it and nothing fits.",
+   "feedback": [
+    null,
+    "There's plenty left. It just can't grip them.",
+    "It's never used up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lact",
+   "type": "choice",
+   "prompt": "Lactose-free milk has the enzyme lactase added. What has it done?",
+   "options": [
+    "Split the milk sugar already",
+    "Taken all the sugar out",
+    "Killed the milk's bacteria"
+   ],
+   "answer": 0,
+   "explain": "It splits lactose into two sugars that anyone can absorb. That's why it tastes sweeter.",
+   "feedback": [
+    null,
+    "The sugar is still there, in smaller pieces.",
+    "That's heating."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "turn",
+   "type": "input",
+   "prompt": "One enzyme splits **1,000** molecules a second. How many do **{=n}** of them split in **a minute**?",
+   "answer": "=60000*n",
+   "unit": "",
+   "explain": "1,000 × 60 × {=n} = {=60000*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   },
+   "pool": true,
+   "review": false
+  }
+ ]
+}

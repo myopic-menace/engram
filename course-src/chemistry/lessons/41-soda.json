@@ -1,0 +1,535 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bottle",
+   "type": "scene",
+   "title": "Is anything happening in a sealed soda?",
+   "alt": "A sealed soda bottle standing still.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 120H230V218Q230 230 218 230H122Q110 230 110 218Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 24V52Q150 70 126 78Q110 84 110 104V218Q110 230 122 230H218Q230 230 230 218V104Q230 84 214 78Q190 70 190 52V24",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "cp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M149 8H191Q196 8 196 13V21Q196 26 191 26H149Q144 26 144 21V13Q144 8 149 8Z",
+     "color": "coral",
+     "o": 1
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 116,
+     "y": 84,
+     "bw": 108,
+     "bh": 36,
+     "n": 8,
+     "max": 12,
+     "color": "coral",
+     "v": 0.8,
+     "r": 5
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 16,
+     "max": 18,
+     "box": [
+      122,
+      130,
+      96,
+      88
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "md": "A sealed bottle of soda stands on the shelf for a month. No bubbles, no change. It looks dead."
+    },
+    {
+     "md": "It's the busiest thing in the kitchen. Every second, billions of billions of molecules cross the surface, **both ways**."
+    }
+   ]
+  },
+  {
+   "id": "both-ways",
+   "type": "scene",
+   "title": "Both ways at the same speed",
+   "alt": "CO₂ leaves the liquid and returns to it. The two arrows become equally big.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 130H280Q290 130 290 140V220Q290 230 280 230H60Q50 230 50 220V140Q50 130 60 130Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 50,
+     "y": 30,
+     "bw": 240,
+     "bh": 100,
+     "n": 0,
+     "max": 16,
+     "color": "coral",
+     "v": 0.8,
+     "r": 6
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 20,
+     "max": 22,
+     "box": [
+      64,
+      146,
+      212,
+      70
+     ]
+    },
+    {
+     "id": "up",
+     "shape": "arrow",
+     "x": 140,
+     "y": 150,
+     "to": [
+      0,
+      -54
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "dn",
+     "shape": "arrow",
+     "x": 200,
+     "y": 100,
+     "to": [
+      0,
+      54
+     ],
+     "color": "mint",
+     "s": 0.2,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Just after bottling there's no CO₂ above the liquid. It all goes one way: out."
+    },
+    {
+     "md": "As it piles up on top, some starts falling back in. The more there is, the more goes back.",
+     "set": {
+      "g": {
+       "n": 7
+      },
+      "d": {
+       "n": 15
+      },
+      "dn": {
+       "o": 1,
+       "s": 0.6
+      }
+     }
+    },
+    {
+     "md": "Soon as many go in as come out. Nothing **seems** to change, yet it never stops. That's a **dynamic equilibrium**.",
+     "ask": "How do chemists write it?",
+     "more": "With a double arrow: CO₂ (dissolved) ⇌ CO₂ (gas). Read ⇌ as “goes both ways”.",
+     "set": {
+      "g": {
+       "n": 12
+      },
+      "d": {
+       "n": 11
+      },
+      "dn": {
+       "s": 1
+      },
+      "l": {
+       "text": "Out = in"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "what-eq",
+   "type": "choice",
+   "prompt": "What is equal at equilibrium?",
+   "options": [
+    "The speeds both ways",
+    "The amounts on each side",
+    "The sizes of the molecules"
+   ],
+   "answer": 0,
+   "explain": "As much goes as comes.",
+   "feedback": [
+    null,
+    "They can be very different, like 15 and 5.",
+    "That has nothing to do with it."
+   ],
+   "pic": {
+    "scene": "both-ways",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "g": {
+     "n": 12
+    },
+    "d": {
+     "n": 11
+    },
+    "dn": {
+     "s": 1
+    },
+    "l": {
+     "text": "Out = in"
+    }
+   }
+  },
+  {
+   "id": "dance",
+   "type": "scene",
+   "title": "A dance hall at eleven",
+   "alt": "Two rooms, a dance floor and a bar, with people moving between them.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 50H150Q160 50 160 60V170Q160 180 150 180H40Q30 180 30 170V60Q30 50 40 50Z",
+     "color": "lav",
+     "o": 0.35
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 50H300Q310 50 310 60V170Q310 180 300 180H190Q180 180 180 170V60Q180 50 190 50Z",
+     "color": "sky",
+     "o": 0.35
+    },
+    {
+     "id": "p",
+     "shape": "dots",
+     "color": "white",
+     "r": 8,
+     "n": 15,
+     "max": 16,
+     "box": [
+      44,
+      64,
+      102,
+      102
+     ]
+    },
+    {
+     "id": "q",
+     "shape": "dots",
+     "color": "white",
+     "r": 8,
+     "n": 5,
+     "max": 16,
+     "box": [
+      194,
+      64,
+      102,
+      102
+     ],
+     "seed": 5
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 95,
+     "y": 206,
+     "text": "Dance floor: 15",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 245,
+     "y": 206,
+     "text": "Bar: 5",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "arrow",
+     "x": 146,
+     "y": 90,
+     "to": [
+      48,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "y",
+     "shape": "arrow",
+     "x": 194,
+     "y": 140,
+     "to": [
+      -48,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "3 a minute each way",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Balance doesn't mean **equal amounts**. Here 15 are dancing and 5 are at the bar."
+    },
+    {
+     "md": "If 3 go each way every minute, the numbers stay 15 and 5 all night, with different people each time. Equal **speeds**, not equal numbers."
+    }
+   ]
+  },
+  {
+   "id": "dance-n",
+   "type": "input",
+   "prompt": "At the bar, **{=2*n}** people leave each minute. The numbers have held steady for an hour. How many arrive each minute?",
+   "answer": "=2*n",
+   "unit": "people",
+   "explain": "Steady means in equals out.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "open",
+   "type": "choice",
+   "prompt": "You open the bottle and leave it. Why does it go flat?",
+   "options": [
+    "The CO₂ that leaves can't come back",
+    "The CO₂ turns into plain old water",
+    "Opening it makes the CO₂ heavier"
+   ],
+   "answer": 0,
+   "explain": "It drifts off into the kitchen, so there's only an out arrow. No balance is possible until the gas is gone.",
+   "feedback": [
+    null,
+    "It stays CO₂.",
+    "Its weight never changes."
+   ],
+   "pic": {
+    "scene": "bottle",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "cp": {
+     "o": 0
+    },
+    "g": {
+     "n": 1
+    },
+    "d": {
+     "n": 4
+    }
+   }
+  },
+  {
+   "id": "closed",
+   "type": "choice",
+   "prompt": "What does a balance like this need?",
+   "options": [
+    "A closed container",
+    "A warm temperature",
+    "Equal amounts of each"
+   ],
+   "answer": 0,
+   "explain": "Nothing may escape, or one direction dies out.",
+   "feedback": [
+    null,
+    "It works cold too.",
+    "Only the speeds must match."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "At equilibrium both directions run at the same {{speed}}, so the amounts stay {{steady}}. It only works if nothing can {{escape}}.",
+   "distractors": [
+    "equal",
+    "color"
+   ],
+   "explain": "Steady isn't the same as stopped, or as equal."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what is happening in the sealed bottle?",
+   "options": [
+    "CO₂ leaves and returns at the same rate",
+    "Nothing, the CO₂ has finished moving",
+    "The CO₂ is slowly leaking into the water"
+   ],
+   "answer": 0,
+   "explain": "Mark one molecule and you'd see it hop in and out all month.",
+   "feedback": [
+    null,
+    "Molecules never stop moving.",
+    "As much comes out as goes in."
+   ],
+   "label": "Back to the shelf"
+  },
+  {
+   "id": "laundry",
+   "type": "choice",
+   "prompt": "A wet towel in a closed plastic bag never dries. Why?",
+   "options": [
+    "Water returns as fast as it leaves",
+    "No water can leave the towel in there",
+    "The plastic makes water of its own"
+   ],
+   "answer": 0,
+   "explain": "The air inside fills with vapor until in and out match.",
+   "feedback": [
+    null,
+    "It leaves constantly. It also comes back.",
+    "Plastic has no water to give."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "marked",
+   "type": "choice",
+   "prompt": "You drop ice made with marked water atoms into plain ice water at 32 °F. An hour later, where are the marked atoms?",
+   "options": [
+    "Some in the ice, some in the water",
+    "All of them are still in the ice",
+    "All of them are now in the water"
+   ],
+   "answer": 0,
+   "explain": "The ice melts and refreezes at the same speed, so the atoms get swapped.",
+   "feedback": [
+    null,
+    "Only if nothing happened.",
+    "Then the ice would be gone."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "half-way",
+   "type": "choice",
+   "prompt": "A reaction stops at 30% product and stays there. What's the best guess?",
+   "options": [
+    "The way back now matches the way there",
+    "The ingredients have all been used up",
+    "The products have made it too cold"
+   ],
+   "answer": 0,
+   "explain": "Many reactions settle short of the end.",
+   "feedback": [
+    null,
+    "70% is still there.",
+    "It can happen at any temperature."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "same-amt",
+   "type": "truefalse",
+   "prompt": "At equilibrium there's always half on each side.",
+   "answer": false,
+   "explain": "The split can be 99 to 1. Only the speeds are equal.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bar2",
+   "type": "input",
+   "prompt": "Every minute a tenth of the **{=100*n}** on the dance floor leave. At balance, how many must come back each minute?",
+   "answer": "=10*n",
+   "unit": "people",
+   "explain": "A tenth of {=100*n} is {=10*n}, and as many must return.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     4
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lake",
+   "type": "choice",
+   "prompt": "A lake's level hasn't changed in years, though a river flows in and another out. What is that?",
+   "options": [
+    "Two equal flows, a steady level",
+    "Both rivers must have stopped",
+    "Water that is never replaced"
+   ],
+   "answer": 0,
+   "explain": "The same idea, though a lake is open. Your body holds its weight and temperature like this.",
+   "feedback": [
+    null,
+    "Then there'd be no rivers.",
+    "It's replaced all the time."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

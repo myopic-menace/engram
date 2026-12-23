@@ -1,0 +1,581 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "count",
+   "type": "scene",
+   "title": "How do you count acid you can't see?",
+   "alt": "A glass tube with a tap above a flask of clear liquid.",
+   "items": [
+    {
+     "id": "tu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M164 10H174Q180 10 180 16V114Q180 120 174 120H164Q158 120 158 114V16Q158 10 164 10Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "lq",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M165 62H173Q177 62 177 66V114Q177 118 173 118H165Q161 118 161 114V66Q161 62 165 62Z",
+     "color": "sky"
+    },
+    {
+     "id": "lq2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M165 46H173Q177 46 177 50V62Q177 66 173 66H165Q161 66 161 62V50Q161 46 165 46Z",
+     "color": "sky"
+    },
+    {
+     "id": "lq3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M165 24H173Q177 24 177 28V46Q177 50 173 50H165Q161 50 161 46V28Q161 24 165 24Z",
+     "color": "sky"
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 120H184Q188 120 188 124V124Q188 128 184 128H154Q150 128 150 124V124Q150 120 154 120Z",
+     "color": "coral"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 156H184V176L222 236H116L154 176Z",
+     "color": "deep",
+     "o": 0.9
+    },
+    {
+     "id": "pk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 194H194L222 236H116Z",
+     "color": "white",
+     "o": 0.35
+    },
+    {
+     "id": "pk2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 194H194L222 236H116Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "dr",
+     "shape": "drop",
+     "x": 169,
+     "y": 142,
+     "r": 5,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 60,
+     "text": "Base",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 70,
+     "y": 200,
+     "text": "Vinegar",
+     "size": 16
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 262,
+     "y": 74,
+     "text": "0 mL",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bottle of vinegar claims 5% acid. Is that true? The acid is invisible, and the pH only tells you what's loose."
+    },
+    {
+     "md": "The trick: add a base, drop by drop, until every last H⁺ is taken. **Count how much base that took.**",
+     "set": {
+      "dr": {
+       "o": 1
+      },
+      "v": {
+       "text": "6 mL"
+      },
+      "lq3": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "A dye that turns pink in base shows when you're done. One drop too many, and the flask blushes. Stop! That's a **titration**.",
+     "set": {
+      "v": {
+       "text": "10 mL"
+      },
+      "pk2": {
+       "o": 1
+      },
+      "pk": {
+       "o": 0
+      },
+      "dr": {
+       "o": 0
+      },
+      "lq2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "choice",
+   "prompt": "When do you stop adding base?",
+   "options": [
+    "When the pink just stays",
+    "When the flask is full",
+    "When the bubbles stop"
+   ],
+   "answer": 0,
+   "explain": "The first lasting blush means the last H⁺ is gone.",
+   "feedback": [
+    null,
+    "Then you'd have added far too much.",
+    "Vinegar and lye don't bubble."
+   ],
+   "pic": {
+    "scene": "count",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "v": {
+     "text": "10 mL"
+    },
+    "pk2": {
+     "o": 1
+    },
+    "pk": {
+     "o": 0
+    },
+    "dr": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "The pH jumps at the end",
+   "alt": "pH against base added: a slow climb, a sudden jump, then flat.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 20V220H310",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 176C60 160 130 150 176 138C196 130 200 60 214 50C240 40 290 38 306 38",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 30,
+     "y": 30,
+     "text": "pH",
+     "size": 14
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 190,
+     "y": 244,
+     "text": "Base added",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M203 212V92",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 226,
+     "y": 206,
+     "text": "All used up",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Watch the pH as you add base. For a long time little happens: the acid soaks up every drop."
+    },
+    {
+     "md": "Then the acid runs out. One more drop and the pH leaps by 5 steps. That sudden jump is why a dye can catch it so exactly.",
+     "set": {
+      "m": {
+       "o": 1
+      },
+      "ml": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "type": "scene",
+   "title": "From milliliters to moles",
+   "alt": "A line of steps: volume times concentration gives moles.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 80H98Q110 80 110 92V128Q110 140 98 140H32Q20 140 20 128V92Q20 80 32 80Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M138 80H204Q216 80 216 92V128Q216 140 204 140H138Q126 140 126 128V92Q126 80 138 80Z",
+     "color": "mint"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 80H310Q322 80 322 92V128Q322 140 310 140H244Q232 140 232 128V92Q232 80 244 80Z",
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 65,
+     "y": 164,
+     "text": "Liters used",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 171,
+     "y": 164,
+     "text": "Moles a liter",
+     "size": 14
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 277,
+     "y": 164,
+     "text": "Moles",
+     "size": 14
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16
+    },
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 65,
+     "y": 110,
+     "r": 24,
+     "color": "sky",
+     "text": "0.1",
+     "size": 18
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 171,
+     "y": 110,
+     "r": 24,
+     "color": "mint",
+     "text": "2",
+     "size": 18
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 277,
+     "y": 110,
+     "r": 24,
+     "color": "amber",
+     "text": "0.2",
+     "size": 18
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 118,
+     "y": 116,
+     "text": "×",
+     "size": 20
+    },
+    {
+     "id": "eq",
+     "shape": "text",
+     "x": 224,
+     "y": 116,
+     "text": "=",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "You know how strong your base is, because you made it: say **2 moles in each liter**. You used 0.1 liter. That's 0.1 × 2 = **0.2 moles**."
+    },
+    {
+     "md": "Vinegar's acid has one H⁺ to give and NaOH takes one. So there were **0.2 moles of acid**, too. Counted, without ever seeing it.",
+     "set": {
+      "l": {
+       "text": "1 base for 1 acid: 0.2 moles of acid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "base-m",
+   "type": "input",
+   "prompt": "You used **{=0.1*n} liters** of a base with **1 mole per liter**. How many moles of base is that?",
+   "answer": "=0.1*n",
+   "unit": "moles",
+   "explain": "{=0.1*n} × 1 = {=0.1*n}.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     5
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "acid-c",
+   "type": "input",
+   "prompt": "That vinegar took **0.05 liters** of base at **2 moles per liter**. The reaction is 1 to 1. How many moles of acid were there?",
+   "answer": 0.1,
+   "unit": "moles",
+   "explain": "0.05 × 2 = 0.1 moles of base, so 0.1 of acid."
+  },
+  {
+   "id": "two-h",
+   "type": "input",
+   "prompt": "Sulfuric acid, H₂SO₄, has **two** H⁺ to give. You used **{=2*n} moles** of NaOH. How many moles of H₂SO₄ were there?",
+   "answer": "=n",
+   "unit": "moles",
+   "explain": "Each one needs two NaOH.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "Each acid takes two bases, so there's half as much acid, not twice."
+    }
+   ]
+  },
+  {
+   "id": "ph-only",
+   "type": "choice",
+   "prompt": "Why not just dip in a pH strip?",
+   "options": [
+    "It misses the H⁺ still held on",
+    "It can't be used in any food",
+    "It only works on strong bases"
+   ],
+   "answer": 0,
+   "explain": "Vinegar is a weak acid: 199 out of 200 H⁺ are still attached. The base pulls them all out.",
+   "feedback": [
+    null,
+    "It's fine in food you won't eat.",
+    "It works on acids too."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a {{titration}} you add base until the acid is {{used up}}. Moles = {{liters}} × moles per liter.",
+   "distractors": [
+    "hot",
+    "grams"
+   ],
+   "explain": "Then the recipe tells you how much acid there was."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do you check the label on the vinegar?",
+   "options": [
+    "Count the base it takes to use it up",
+    "Weigh the bottle on a precise scale",
+    "Taste it beside a fresh, new bottle"
+   ],
+   "answer": 0,
+   "explain": "For a tablespoon of 5% vinegar that's about 0.0125 moles. Food labs do this all day.",
+   "feedback": [
+    null,
+    "Acid and water weigh nearly the same.",
+    "Your tongue only finds loose H⁺, and roughly."
+   ],
+   "label": "Back to the vinegar"
+  },
+  {
+   "id": "overshoot",
+   "type": "choice",
+   "prompt": "You were daydreaming and the flask is deep pink. What will your answer be?",
+   "options": [
+    "Too much acid",
+    "Too little acid",
+    "Just right"
+   ],
+   "answer": 0,
+   "explain": "You counted base that never met an acid. Do it again, slower at the end.",
+   "feedback": [
+    null,
+    "More base counted means more acid claimed.",
+    "Deep pink means you passed the mark."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "lab",
+   "type": "choice",
+   "prompt": "A hospital wants to know how much chloride is in a sweat sample, to test for cystic fibrosis. What idea works?",
+   "options": [
+    "Add silver drop by drop until it's used up",
+    "Shine a light on it and wait for a glow",
+    "Heat it until all of the sweat has gone"
+   ],
+   "answer": 0,
+   "explain": "Silver grabs chloride one to one, so counting silver counts chloride. Any reaction with a clear end will do.",
+   "feedback": [
+    null,
+    "Chloride doesn't glow.",
+    "That leaves all the salts, not a count of one."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lemon-j",
+   "type": "input",
+   "prompt": "Lemon juice took **0.03 liters** of base at **1 mole per liter**. Citric acid gives **3** H⁺. How many moles of citric acid?",
+   "answer": 0.01,
+   "unit": "moles",
+   "explain": "0.03 moles of base ÷ 3 = 0.01.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "dye",
+   "type": "choice",
+   "prompt": "What is the pink dye itself?",
+   "options": [
+    "A weak acid that changes color",
+    "A strong base with a pink tint",
+    "A metal that rusts at the end"
+   ],
+   "answer": 0,
+   "explain": "With its H⁺ it's clear, without it's pink. Red cabbage has dyes that do the same.",
+   "feedback": [
+    null,
+    "It would spoil the count.",
+    "There's no metal in it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "strong-same",
+   "type": "choice",
+   "prompt": "Same moles of vinegar and of HCl in two flasks. Which needs more base?",
+   "options": [
+    "They need the same",
+    "The HCl needs more",
+    "Vinegar needs more"
+   ],
+   "answer": 0,
+   "explain": "Strong or weak, each has one H⁺ to give in the end.",
+   "feedback": [
+    null,
+    "It lets go sooner, not more.",
+    "It lets go later, not more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "indicator",
+   "type": "truefalse",
+   "prompt": "The dye makes the acid and base react.",
+   "answer": false,
+   "explain": "It only shows when they're done.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
