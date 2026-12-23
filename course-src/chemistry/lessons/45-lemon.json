@@ -1,0 +1,589 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lemon",
+   "type": "scene",
+   "title": "What are you tasting when something is sour?",
+   "alt": "A lemon next to a tongue.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 110,
+     "y": 90,
+     "d": "M-62 0C-54 -40 54 -40 62 -6Q72 0 62 6C54 40 -54 40 -62 0Z",
+     "color": "amber",
+     "rot": -14
+    },
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 120Q200 60 260 60Q320 60 320 120V200Q320 240 260 240Q200 240 200 200Z",
+     "color": "pink"
+    },
+    {
+     "id": "tl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M260 90V190",
+     "color": "coral",
+     "line": 3,
+     "o": 0.6
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 100,
+     "y": 210,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lemons, vinegar, sour milk, green apples: four different molecules, one taste. Your tongue is picking up something they share."
+    },
+    {
+     "md": "It isn't a molecule at all. It's a bare **proton**: a hydrogen atom that has lost its electron, written **H⁺**.",
+     "set": {
+      "t": {
+       "text": "All sour = H⁺"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bare",
+   "type": "choice",
+   "prompt": "What's left of a hydrogen atom when it loses its electron?",
+   "options": [
+    "Just a proton",
+    "Just a neutron",
+    "An empty shell"
+   ],
+   "answer": 0,
+   "explain": "Hydrogen has one proton and one electron. Take the electron and a lone proton remains.",
+   "feedback": [
+    null,
+    "Ordinary hydrogen has none.",
+    "A shell isn't a thing of its own."
+   ]
+  },
+  {
+   "id": "give",
+   "type": "scene",
+   "title": "Acids give, bases take",
+   "alt": "A vinegar molecule lets go of H plus, which lands on a water molecule.",
+   "items": [
+    {
+     "id": "ac",
+     "shape": "ball",
+     "x": 96,
+     "y": 120,
+     "r": 34,
+     "color": "sand",
+     "text": "Acid",
+     "size": 15
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 136,
+     "y": 96,
+     "r": 13,
+     "color": "white",
+     "text": "H",
+     "size": 12
+    },
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 240,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.1
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An **acid** is anything that easily gives away an H⁺."
+    },
+    {
+     "md": "In water, the H⁺ hops onto a water molecule and makes H₃O⁺. We'll just write H⁺ for short. More of it means more sour.",
+     "set": {
+      "h": {
+       "x": 240,
+       "y": 80
+      },
+      "l": {
+       "text": "Acid lets go, water picks up"
+      }
+     }
+    },
+    {
+     "md": "A **base** is the opposite: it takes H⁺ away. Baking soda, soap and ammonia are bases. They taste bitter and feel slippery.",
+     "ask": "Why slippery?",
+     "more": "A strong base turns the oils of your skin into soap. That slippery feeling is a sign to rinse, not to taste.",
+     "set": {
+      "l": {
+       "text": "Base = takes H⁺"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which-acid",
+   "type": "choice",
+   "prompt": "HCl in water becomes H⁺ and Cl⁻. What is it?",
+   "options": [
+    "An acid",
+    "A base",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "It gives away an H⁺. That's stomach acid.",
+   "feedback": [
+    null,
+    "A base would take one.",
+    "It clearly lets go of an H⁺."
+   ]
+  },
+  {
+   "id": "nh3",
+   "type": "choice",
+   "prompt": "NH₃ in water becomes NH₄⁺. What did it do?",
+   "options": [
+    "Took an H⁺, so it's a base",
+    "Gave an H⁺, so it's an acid",
+    "Took an electron from water"
+   ],
+   "answer": 0,
+   "explain": "One more H and a plus charge: it picked up a proton.",
+   "feedback": [
+    null,
+    "It has one H more, not fewer.",
+    "An electron would have made it negative."
+   ]
+  },
+  {
+   "id": "water",
+   "type": "scene",
+   "title": "Water plays both parts",
+   "alt": "Two water molecules; one gives an H to the other, making OH minus and H3O plus.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "mol",
+     "x": 100,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.2
+    },
+    {
+     "id": "b",
+     "shape": "mol",
+     "x": 240,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.2
+    },
+    {
+     "id": "oh",
+     "shape": "mol",
+     "x": 100,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0
+      ],
+      [
+       "H",
+       14,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 1.2,
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "mol",
+     "x": 240,
+     "y": 120,
+     "atoms": [
+      [
+       "O",
+       0,
+       -3
+      ],
+      [
+       "H",
+       -21,
+       9
+      ],
+      [
+       "H",
+       21,
+       9
+      ],
+      [
+       "H",
+       0,
+       -28
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "s": 1.2,
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 100,
+     "y": 180,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 240,
+     "y": 180,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water can give **and** take. Once in a while one molecule hands an H⁺ to its neighbor."
+    },
+    {
+     "md": "That leaves **OH⁻** (hydroxide) behind. In pure water there's as much H⁺ as OH⁻, so it's **neutral**: neither acid nor base.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "oh": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "al": {
+       "text": "OH⁻"
+      },
+      "bl": {
+       "text": "H₃O⁺"
+      },
+      "l": {
+       "text": "About 1 in 500 million"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "type": "choice",
+   "prompt": "What makes pure water neutral?",
+   "options": [
+    "H⁺ and OH⁻ are equal",
+    "It has no ions at all",
+    "Its H⁺ outnumber OH⁻"
+   ],
+   "answer": 0,
+   "explain": "Each time an H⁺ comes free, so does an OH⁻.",
+   "feedback": [
+    null,
+    "It has a few of each.",
+    "That would be acidic."
+   ],
+   "pic": {
+    "scene": "water",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "o": 0
+    },
+    "b": {
+     "o": 0
+    },
+    "oh": {
+     "o": 1
+    },
+    "h3": {
+     "o": 1
+    },
+    "al": {
+     "text": "OH⁻"
+    },
+    "bl": {
+     "text": "H₃O⁺"
+    }
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "An acid {{gives}} H⁺, a base {{takes}} H⁺. An H⁺ is just a bare {{proton}}.",
+   "distractors": [
+    "electron",
+    "burns"
+   ],
+   "explain": "Everything in this unit is H⁺ changing hands."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what are you tasting in a lemon?",
+   "options": [
+    "Loose protons from its acids",
+    "The yellow color in its juice",
+    "A sugar that has gone bad"
+   ],
+   "answer": 0,
+   "explain": "Cells on your tongue have tiny channels that let H⁺ in. That's the signal for sour.",
+   "feedback": [
+    null,
+    "White vinegar is just as sour.",
+    "Sugar tastes sweet, and lemons have a little."
+   ],
+   "label": "Back to the lemon"
+  },
+  {
+   "id": "milk-curd",
+   "type": "choice",
+   "prompt": "Lemon juice curdles milk. What does the H⁺ do?",
+   "options": [
+    "Lets the milk proteins clump",
+    "Freezes the fat in the milk",
+    "Eats up the water in the milk"
+   ],
+   "answer": 0,
+   "explain": "The proteins carry minus charges that keep them apart. H⁺ cancels those, so they stick together. That's how paneer is made.",
+   "feedback": [
+    null,
+    "Nothing gets cold.",
+    "The water is what's left over."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ceviche",
+   "type": "choice",
+   "prompt": "Fish soaked in lime juice turns white and firm, without heat. Why?",
+   "options": [
+    "The acid unfolds its proteins",
+    "The juice boils the fish cold",
+    "The salt in it dries the fish"
+   ],
+   "answer": 0,
+   "explain": "Just what heat does, by another route. It doesn't kill all germs the way heat does.",
+   "feedback": [
+    null,
+    "Nothing boils.",
+    "Lime has almost no salt."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "apple",
+   "type": "choice",
+   "prompt": "A squeeze of lemon keeps a cut apple from browning. How?",
+   "options": [
+    "Its acid stalls the browning enzyme",
+    "Its water washes the apple's air off",
+    "Its color hides the brown patches"
+   ],
+   "answer": 0,
+   "explain": "An enzyme only works near its own favorite acidity.",
+   "feedback": [
+    null,
+    "Plain water does much less.",
+    "The apple really stays pale."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ant",
+   "type": "choice",
+   "prompt": "An ant's sting holds formic acid. What does it hand to your skin?",
+   "options": [
+    "H⁺",
+    "OH⁻",
+    "Electrons"
+   ],
+   "answer": 0,
+   "explain": "Loose protons, which your pain nerves notice.",
+   "feedback": [
+    null,
+    "That's what bases make.",
+    "Electrons come up in the next unit."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "water-acid",
+   "type": "truefalse",
+   "prompt": "Pure water holds no H⁺ at all.",
+   "answer": false,
+   "explain": "A few of its molecules are always split. H⁺ and OH⁻ are just equal in number.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "oh",
+   "type": "choice",
+   "prompt": "You add lots of OH⁻ to water. What happens to its H⁺?",
+   "options": [
+    "There's less, OH⁻ picks it up",
+    "There's more, OH⁻ makes it",
+    "There's just as much as before"
+   ],
+   "answer": 0,
+   "explain": "H⁺ + OH⁻ → H₂O. The more of one, the less of the other.",
+   "feedback": [
+    null,
+    "OH⁻ takes it, not makes it.",
+    "They can't both be plentiful."
+   ],
+   "pool": true,
+   "review": true
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pool",
+   "type": "scene",
+   "title": "The pool that stings",
+   "alt": "A swimming pool with a test strip.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 90H306Q320 90 320 104V216Q320 230 306 230H34Q20 230 20 216V104Q20 90 34 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "wv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 112Q60 100 90 112T150 112T210 112T270 112T310 112",
+     "color": "white",
+     "line": 4,
+     "o": 0.7
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 110,
+     "y": 130,
+     "r": 16,
+     "color": "sand"
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 220,
+     "y": 136,
+     "r": 16,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "pH 6.5",
+     "size": 24
+    }
+   ],
+   "frames": [
+    {
+     "md": "The kids climb out with red eyes. “Too much chlorine”, says everyone. The strip says pH 6.5, and it should be 7.2 to 7.8."
+    },
+    {
+     "md": "You're the one with the test kit. What's wrong, and what goes in the water?"
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "pH 6.5 against 7.5. What's in the water?",
+   "options": [
+    "Ten times too much H⁺",
+    "Ten times too little H⁺",
+    "One extra gram of H⁺"
+   ],
+   "answer": 0,
+   "explain": "One step lower is ten times as much.",
+   "feedback": [
+    null,
+    "Lower pH means more H⁺.",
+    "pH counts steps of ten, not grams."
+   ],
+   "review": false
+  },
+  {
+   "id": "add",
+   "type": "choice",
+   "prompt": "What should go in?",
+   "options": [
+    "Something that takes H⁺",
+    "Something that gives H⁺",
+    "Something that adds salt"
+   ],
+   "answer": 0,
+   "explain": "A base brings the pH up.",
+   "feedback": [
+    null,
+    "That makes it worse.",
+    "A neutral salt doesn't touch the pH."
+   ],
+   "review": false
+  },
+  {
+   "id": "which-base",
+   "type": "choice",
+   "prompt": "Which base is right for a pool with children in it?",
+   "options": [
+    "Baking soda, a weak base",
+    "Lye, a strong base",
+    "Vinegar, a weak acid"
+   ],
+   "answer": 0,
+   "explain": "NaHCO₃ takes H⁺ gently, and a bit too much does no harm.",
+   "feedback": [
+    null,
+    "A little too much would burn them.",
+    "That adds acid."
+   ],
+   "review": false
+  },
+  {
+   "id": "stay",
+   "type": "choice",
+   "prompt": "Baking soda does a second job: afterward the pH hardly moves when it rains. What is it now?",
+   "options": [
+    "A buffer",
+    "A catalyst",
+    "An indicator"
+   ],
+   "answer": 0,
+   "explain": "Bicarbonate can take H⁺, and CO₂ in the water can give it. Just as in your blood.",
+   "feedback": [
+    null,
+    "It isn't speeding anything up.",
+    "It doesn't change color."
+   ],
+   "review": false
+  },
+  {
+   "id": "how-much",
+   "type": "input",
+   "prompt": "A bucket of pool water has **0.02 moles** of H⁺ to remove. Each NaHCO₃ takes one. How many moles of it do you need?",
+   "answer": 0.02,
+   "unit": "moles",
+   "explain": "One to one.",
+   "review": false
+  },
+  {
+   "id": "too-high",
+   "type": "choice",
+   "prompt": "Next week the pH is 8.5 and a white crust grows on the tiles. What is it?",
+   "options": [
+    "Chalk that no longer dissolves",
+    "Salt left over from the children",
+    "Chlorine that has turned solid"
+   ],
+   "answer": 0,
+   "explain": "At high pH there's more carbonate, and with calcium it passes its Ksp.",
+   "feedback": [
+    null,
+    "Salt dissolves easily.",
+    "It's a gas on its own."
+   ],
+   "review": false
+  },
+  {
+   "id": "fix-high",
+   "type": "choice",
+   "prompt": "What takes the pH down from 8.5?",
+   "options": [
+    "A measured dose of acid",
+    "More baking soda again",
+    "A bag of ground chalk"
+   ],
+   "answer": 0,
+   "explain": "Pool shops sell it. Always acid into water, and never near the chlorine.",
+   "feedback": [
+    null,
+    "That's a base.",
+    "That's a base, too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weak-cl",
+   "type": "choice",
+   "prompt": "Pool chlorine works as HOCl, a weak acid that lets go of its H⁺ when the pH is high. What happens at pH 8.5?",
+   "options": [
+    "Most turns to OCl⁻ and kills poorly",
+    "Most stays HOCl and kills very well",
+    "It all leaves the water as pure salt"
+   ],
+   "answer": 0,
+   "explain": "Few H⁺ around, so it lets go. OCl⁻ is a much weaker germ killer.",
+   "feedback": [
+    null,
+    "That's at low pH.",
+    "It's still dissolved."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "steps",
+   "type": "input",
+   "prompt": "From pH 8.5 to 6.5: how many times as much H⁺?",
+   "answer": 100,
+   "unit": "times",
+   "explain": "Two steps of ten.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "co2-pool",
+   "type": "choice",
+   "prompt": "Bubbles of CO₂ are pumped into some pools. What does that do to the pH?",
+   "options": [
+    "Lowers it",
+    "Raises it",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "CO₂ + water makes H⁺, the same as in blood and soda.",
+   "feedback": [
+    null,
+    "That would take H⁺ away.",
+    "It makes a weak acid."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "titr2",
+   "type": "choice",
+   "prompt": "A lab wants to know exactly how much acid is in the water, held and loose. What do they do?",
+   "options": [
+    "A titration",
+    "A pH strip",
+    "A boiling test"
+   ],
+   "answer": 0,
+   "explain": "Add base from a tube until the dye turns.",
+   "feedback": [
+    null,
+    "That only sees loose H⁺.",
+    "That finds hardness, not acid."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "eyes",
+   "type": "truefalse",
+   "prompt": "Tears have a pH near 7.4, so water near that stings least.",
+   "answer": true,
+   "explain": "That's one reason for the 7.2 to 7.8 rule.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

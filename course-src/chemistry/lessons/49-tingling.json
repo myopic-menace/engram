@@ -1,0 +1,681 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "panic",
+   "type": "scene",
+   "title": "Why do your fingers tingle when you breathe too fast?",
+   "alt": "A pair of lungs and a hand.",
+   "items": [
+    {
+     "id": "lu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 60C60 80 50 140 60 180C90 196 104 176 104 150Z",
+     "color": "pink"
+    },
+    {
+     "id": "lr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 60C152 80 162 140 152 180C122 196 108 176 108 150Z",
+     "color": "pink"
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M106 26V64",
+     "color": "sky",
+     "line": 10
+    },
+    {
+     "id": "pm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 120H274Q292 120 292 138V166Q292 184 274 184H250Q232 184 232 166V138Q232 120 250 120Z",
+     "color": "sand"
+    },
+    {
+     "id": "f0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M239 78H238Q245 78 245 85V125Q245 132 238 132H239Q232 132 232 125V85Q232 78 239 78Z",
+     "color": "sand"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M254 72H253Q260 72 260 79V119Q260 126 253 126H254Q247 126 247 119V79Q247 72 254 72Z",
+     "color": "sand"
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M269 72H268Q275 72 275 79V119Q275 126 268 126H269Q262 126 262 119V79Q262 72 269 72Z",
+     "color": "sand"
+    },
+    {
+     "id": "f3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M284 78H283Q290 78 290 85V125Q290 132 283 132H284Q277 132 277 125V85Q277 78 284 78Z",
+     "color": "sand"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 106,
+     "y": 226,
+     "text": "14 breaths a minute",
+     "size": 15
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 262,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone in a panic is breathing 30 times a minute. Their lips and fingers tingle, their hands cramp up."
+    },
+    {
+     "md": "They're sure they need more air. In fact their oxygen is fine. They're losing something else: **CO₂**.",
+     "set": {
+      "l": {
+       "text": "30 breaths a minute"
+      },
+      "z": {
+       "text": "Tingling"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "CO₂ is half of an acid",
+   "alt": "A chain: carbon dioxide plus water, two-way, H plus and bicarbonate.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 60,
+     "y": 90,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 0.9
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 112,
+     "y": 96,
+     "text": "+",
+     "size": 20
+    },
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 146,
+     "y": 90,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 0.9
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 196,
+     "y": 98,
+     "text": "⇌",
+     "size": 28,
+     "color": "mint"
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 236,
+     "y": 90,
+     "r": 14,
+     "color": "white",
+     "text": "H⁺",
+     "size": 12
+    },
+    {
+     "id": "b",
+     "shape": "mol",
+     "x": 284,
+     "y": 92,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ],
+      [
+       "H",
+       48,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "s": 0.72
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 60,
+     "y": 140,
+     "text": "From lungs",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 236,
+     "y": 140,
+     "text": "Acid",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 292,
+     "y": 150,
+     "text": "Bicarb",
+     "size": 14
+    },
+    {
+     "id": "cd",
+     "shape": "dots",
+     "color": "slate",
+     "r": 7,
+     "n": 8,
+     "max": 14,
+     "box": [
+      30,
+      166,
+      110,
+      60
+     ]
+    },
+    {
+     "id": "hd",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 8,
+     "max": 14,
+     "box": [
+      210,
+      170,
+      80,
+      56
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "md": "CO₂ in your blood joins water and turns into acid: CO₂ + H₂O ⇌ H⁺ + HCO₃⁻. The last one is **bicarbonate**, a base."
+    },
+    {
+     "md": "Breathe too fast and you blow off CO₂. The balance slides **left** to replace it, using up H⁺. Your blood gets **less acid**.",
+     "set": {
+      "cd": {
+       "n": 3
+      },
+      "hd": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "Then your blood proteins, short of H⁺, grab **calcium** instead. Nerves short of calcium fire by themselves: tingles, then cramps.",
+     "ask": "So what helps?",
+     "more": "Slow the breathing: calm talk, in through the nose, out slowly. Breathing into a paper bag is no longer advised, because fast breathing can also come from a blood clot, a heart attack or diabetes, and then the bag takes away oxygen they need."
+    }
+   ]
+  },
+  {
+   "id": "ph-up",
+   "type": "choice",
+   "prompt": "Someone breathes far too fast. What happens to the pH of their blood?",
+   "options": [
+    "It goes up",
+    "It goes down",
+    "It stays put"
+   ],
+   "answer": 0,
+   "explain": "Less CO₂, less H⁺, higher pH. It's called respiratory alkalosis.",
+   "feedback": [
+    null,
+    "Less H⁺ means a higher number.",
+    "The shift is just what causes the symptoms."
+   ],
+   "pic": {
+    "scene": "chain",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "cd": {
+     "n": 3
+    },
+    "hd": {
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "type": "choice",
+   "prompt": "And someone who breathes too **little**, say after an opioid overdose?",
+   "options": [
+    "CO₂ builds up and pH falls",
+    "CO₂ runs out and pH rises",
+    "Only oxygen changes, not pH"
+   ],
+   "answer": 0,
+   "explain": "The balance slides right and makes H⁺. Low pH, high CO₂: respiratory acidosis.",
+   "feedback": [
+    null,
+    "Breathing out is how CO₂ leaves. Less breathing, more CO₂.",
+    "Both change."
+   ],
+   "pic": {
+    "scene": "chain",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "cd": {
+     "n": 14
+    },
+    "hd": {
+     "n": 14
+    }
+   }
+  },
+  {
+   "id": "buffer",
+   "type": "scene",
+   "title": "A sponge for H⁺",
+   "alt": "Two beakers. A drop of acid drops plain water from pH 7 to 3, but blood only from 7.4 to 7.3.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 70V178Q40 190 52 190H128Q140 190 140 178V70",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 96H140V178Q140 190 128 190H52Q40 190 40 178Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 70V178Q200 190 212 190H288Q300 190 300 178V70",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 96H300V178Q300 190 288 190H212Q200 190 200 178Z",
+     "color": "coral",
+     "o": 0.8
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 90,
+     "y": 216,
+     "text": "Water",
+     "size": 15
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 250,
+     "y": 216,
+     "text": "Blood",
+     "size": 15
+    },
+    {
+     "id": "ap",
+     "shape": "text",
+     "x": 90,
+     "y": 52,
+     "text": "pH 7",
+     "size": 20
+    },
+    {
+     "id": "bp",
+     "shape": "text",
+     "x": 250,
+     "y": 52,
+     "text": "pH 7.4",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "Blood has a lot of both: something to **take** H⁺ (bicarbonate) and something to **give** it (CO₂ and water). That pair is a **buffer**."
+    },
+    {
+     "md": "Add the same little splash of acid to water and to blood. Water crashes to 3. Blood hardly moves.",
+     "ask": "Why does it work so well in the body?",
+     "more": "A buffer in a jar wears out. Yours is open at both ends: the lungs adjust CO₂ in minutes and the kidneys adjust bicarbonate over days.",
+     "set": {
+      "ap": {
+       "text": "pH 3"
+      },
+      "bp": {
+       "text": "pH 7.3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "buffer-q",
+   "type": "choice",
+   "prompt": "What does a buffer need to have in it?",
+   "options": [
+    "A giver and a taker of H⁺",
+    "Two very strong acids",
+    "Nothing but pure water"
+   ],
+   "answer": 0,
+   "explain": "It soaks up extra H⁺ and fills in when some is missing.",
+   "feedback": [
+    null,
+    "They'd only give.",
+    "Water has almost nothing to offer."
+   ]
+  },
+  {
+   "id": "dka",
+   "type": "choice",
+   "prompt": "A diabetic patient's blood is filling with acid. They breathe deep and fast. Why?",
+   "options": [
+    "To blow off CO₂ and lose some H⁺",
+    "To bring in more sugar for the cells",
+    "To cool the blood down a few degrees"
+   ],
+   "answer": 0,
+   "explain": "The body fixes acid through the lungs. Don't slow this breathing down. It's keeping them alive.",
+   "feedback": [
+    null,
+    "Sugar doesn't come from air.",
+    "The heat isn't the problem."
+   ]
+  },
+  {
+   "id": "chain-o",
+   "type": "order",
+   "prompt": "Order what happens in a panic attack.",
+   "items": [
+    "Breathing speeds up",
+    "CO₂ in the blood drops",
+    "H⁺ drops, pH rises",
+    "Proteins grab calcium",
+    "Fingers tingle"
+   ],
+   "explain": "Air to acid to calcium to nerves."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "More CO₂ in the blood means {{more}} H⁺ and a {{lower}} pH. A {{buffer}} keeps the change small.",
+   "distractors": [
+    "less",
+    "higher",
+    "catalyst"
+   ],
+   "explain": "The lungs steer it in minutes, the kidneys in days."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do the fingers tingle?",
+   "options": [
+    "Losing CO₂ made the blood less acid",
+    "The hands aren't getting enough oxygen",
+    "Too much oxygen has poisoned the nerves"
+   ],
+   "answer": 0,
+   "explain": "pH up, free calcium down, jumpy nerves. Slower breathing fixes it in minutes.",
+   "feedback": [
+    null,
+    "Their oxygen is normal, often 99 to 100%.",
+    "Air at normal pressure can't do that."
+   ],
+   "review": false,
+   "label": "Back to the panic"
+  },
+  {
+   "id": "sprint",
+   "type": "choice",
+   "prompt": "After a sprint you go on breathing hard for a while. Part of the reason?",
+   "options": [
+    "Clearing CO₂ and acid from the blood",
+    "Cooling the lungs that got too hot",
+    "Filling the muscles up with nitrogen"
+   ],
+   "answer": 0,
+   "explain": "More CO₂ is what makes you want to breathe, far more than low oxygen.",
+   "feedback": [
+    null,
+    "Some heat leaves, but that isn't what drives it.",
+    "Muscles have no use for N₂."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vomit",
+   "type": "choice",
+   "prompt": "Someone vomits for two days and loses a lot of stomach acid. What happens to the blood's pH?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It holds"
+   ],
+   "answer": 0,
+   "explain": "Acid out means less H⁺. The body answers by breathing a bit less, to keep CO₂.",
+   "feedback": [
+    null,
+    "Losing acid makes it less acid.",
+    "The buffer softens it, but can't hide days of loss."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "bicarb",
+   "type": "choice",
+   "prompt": "Why might a doctor give bicarbonate in severe acid poisoning?",
+   "options": [
+    "It takes up H⁺",
+    "It gives off H⁺",
+    "It makes calcium"
+   ],
+   "answer": 0,
+   "explain": "HCO₃⁻ is a base. The CO₂ it makes has to be breathed out, so the patient must be able to breathe.",
+   "feedback": [
+    null,
+    "That would make it worse.",
+    "It contains none."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "used",
+   "type": "choice",
+   "prompt": "A buffer is given acid again and again. What happens in the end?",
+   "options": [
+    "Its taker runs out and pH crashes",
+    "It goes on holding the pH forever",
+    "It turns into a strong acid itself"
+   ],
+   "answer": 0,
+   "explain": "A sponge is full at some point.",
+   "feedback": [
+    null,
+    "It has only so much to give.",
+    "It just stops protecting."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "diver",
+   "type": "choice",
+   "prompt": "Before a dive, a swimmer breathes hard ten times. Why can that be deadly?",
+   "options": [
+    "Low CO₂ hides the urge to breathe",
+    "Extra oxygen makes them too heavy",
+    "Too much acid builds up in the legs"
+   ],
+   "answer": 0,
+   "explain": "They run out of oxygen before CO₂ warns them, and faint under water.",
+   "feedback": [
+    null,
+    "Blood is nearly full of oxygen already.",
+    "It lowers acid instead."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "air",
+   "type": "truefalse",
+   "prompt": "A panicking patient who tingles needs more air, faster.",
+   "answer": false,
+   "explain": "They need slower breaths. More air makes it worse.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

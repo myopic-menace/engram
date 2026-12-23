@@ -1,0 +1,675 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "peanut",
+   "type": "scene",
+   "title": "How does anyone know a peanut has 6 Calories?",
+   "alt": "A peanut with a label that says 6 Calories.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 120,
+     "y": 130,
+     "d": "M-40 0C-40 -34 -8 -30 0 -16C8 -30 44 -36 44 0C44 36 8 30 0 16C-8 30 -40 34 -40 0Z",
+     "color": "sand",
+     "s": 1.3,
+     "rot": -20
+    },
+    {
+     "id": "lb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 80H300Q310 80 310 90V166Q310 176 300 176H230Q220 176 220 166V90Q220 80 230 80Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 265,
+     "y": 112,
+     "text": "Calories",
+     "size": 14,
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 265,
+     "y": 152,
+     "text": "6",
+     "size": 32,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The label on the bag says each peanut has about 6 Calories. You can't see a Calorie, or weigh one."
+    },
+    {
+     "md": "So who counted them, and how? The honest answer: somebody set food **on fire**."
+    }
+   ]
+  },
+  {
+   "id": "burner",
+   "type": "scene",
+   "title": "Burn it under water",
+   "alt": "A peanut burns under a flask of water and warms it.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 50H230V124Q230 136 218 136H122Q110 136 110 124Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 36V124Q110 136 122 136H218Q230 136 230 124V36",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 276,
+     "y": 92,
+     "text": "20 °C",
+     "size": 18
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 230,
+     "d": "M-40 0C-40 -34 -8 -30 0 -16C8 -30 44 -36 44 0C44 36 8 30 0 16C-8 30 -40 34 -40 0Z",
+     "color": "sand",
+     "s": 0.5
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 220,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 0.9,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 60,
+     "y": 92,
+     "text": "1,000 g",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Set a peanut under a pot with **1,000 grams** of water and light it."
+    },
+    {
+     "md": "The water goes from 20 °C to **26 °C**. Heat = 1,000 × 1 × 6 = 6,000 calories.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "tt": {
+       "text": "26 °C"
+      }
+     }
+    },
+    {
+     "md": "Food labels use a bigger unit: **1 Calorie** with a capital C is 1,000 small ones. So that's **6 Calories**.",
+     "ask": "Do they still burn food?",
+     "more": "Real labs burn it in a sealed steel pot of pure oxygen, under water, so no heat escapes. Most labels today are worked out from the grams of fat, protein and carbohydrate, using numbers that came from such burning.",
+     "set": {
+      "p": {
+       "o": 0.3
+      },
+      "f": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "burn",
+   "type": "input",
+   "prompt": "A cracker burns under **1,000 grams** of water. The water warms by **{=10*n} °C**. How many food Calories is that?",
+   "answer": "=10*n",
+   "unit": "Calories",
+   "explain": "1,000 × {=10*n} = {=10000*n} small calories, or {=10*n} big ones.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=10000*n",
+     "feedback": "Those are small calories. Divide by 1,000."
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "scene",
+   "title": "Fire or body, same total",
+   "alt": "Two paths from peanut plus oxygen to carbon dioxide plus water: one steep jump and one gentle staircase.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 30,
+     "y": 60,
+     "d": "M0 0H60",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 250,
+     "y": 210,
+     "d": "M0 0H60",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 60C110 60 104 210 130 210H250",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 60H124V90H158V120H192V150H226V180H250V210",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 66,
+     "y": 42,
+     "text": "Food + O₂",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 276,
+     "y": 236,
+     "text": "CO₂ + water",
+     "size": 14
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 196,
+     "y": 40,
+     "text": "Fire: all at once",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Burning takes food and oxygen down to CO₂ and water in one drop. All its energy comes out as heat."
+    },
+    {
+     "md": "Your cells do it in dozens of small steps and catch part of each one as ATP. But the start and the end are the same, so the **total** is the same.",
+     "ask": "Is that a law?",
+     "more": "Yes, **Hess's law**: the total energy change depends only on where you start and end, not on the route. A hill has one height, however you hike it.",
+     "set": {
+      "d": {
+       "o": 0.25
+      },
+      "l": {
+       "text": "Body: step by step"
+      },
+      "st": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "type": "choice",
+   "prompt": "You burn a gram of sugar in a flame, and eat another gram. Which gives more energy in total?",
+   "options": [
+    "Both give the same",
+    "The flame, it's hotter",
+    "Your body, it's slower"
+   ],
+   "answer": 0,
+   "explain": "Same start, same end, same total. Only the route differs.",
+   "feedback": [
+    null,
+    "It comes out faster, not more.",
+    "Slow steps don't add energy. They let you catch some."
+   ]
+  },
+  {
+   "id": "fat",
+   "type": "scene",
+   "title": "Why fat packs twice the punch",
+   "alt": "A piece of fat has carbon with hydrogens. A piece of sugar already has oxygens on it.",
+   "items": [
+    {
+     "id": "f",
+     "shape": "mol",
+     "x": 100,
+     "y": 96,
+     "atoms": [
+      [
+       "C",
+       -34,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "C",
+       34,
+       0
+      ],
+      [
+       "H",
+       -34,
+       -30
+      ],
+      [
+       "H",
+       -34,
+       30
+      ],
+      [
+       "H",
+       0,
+       -30
+      ],
+      [
+       "H",
+       0,
+       30
+      ],
+      [
+       "H",
+       34,
+       -30
+      ],
+      [
+       "H",
+       34,
+       30
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "s",
+     "shape": "mol",
+     "x": 246,
+     "y": 96,
+     "atoms": [
+      [
+       "C",
+       -34,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "C",
+       34,
+       0
+      ],
+      [
+       "O",
+       -34,
+       -32
+      ],
+      [
+       "H",
+       -34,
+       30
+      ],
+      [
+       "H",
+       0,
+       -30
+      ],
+      [
+       "O",
+       0,
+       32
+      ],
+      [
+       "O",
+       34,
+       -32
+      ],
+      [
+       "H",
+       34,
+       30
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 100,
+     "y": 164,
+     "text": "A piece of fat",
+     "size": 15
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 246,
+     "y": 164,
+     "text": "A piece of sugar",
+     "size": 15
+    },
+    {
+     "id": "fn",
+     "shape": "text",
+     "x": 100,
+     "y": 200,
+     "text": "9 per gram",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "sn",
+     "shape": "text",
+     "x": 246,
+     "y": 200,
+     "text": "4 per gram",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Burning means joining with oxygen. Look at the sugar: it already carries oxygen, so it's **partly burned**."
+    },
+    {
+     "md": "Fat has almost none, so it has further to fall. That's **9 Calories** a gram against sugar's **4**.",
+     "set": {
+      "fn": {
+       "o": 1
+      },
+      "sn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "oxy",
+   "type": "choice",
+   "prompt": "Which is already partly burned: fat or sugar?",
+   "options": [
+    "Sugar, it has oxygen on it",
+    "Fat, it has more hydrogen",
+    "Neither, they're both fresh"
+   ],
+   "answer": 0,
+   "explain": "That's why sugar gives less.",
+   "feedback": [
+    null,
+    "Hydrogen that hasn't met oxygen is what's left to burn.",
+    "Count the coral atoms in the picture."
+   ],
+   "pic": {
+    "scene": "fat",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "fn": {
+     "o": 1
+    },
+    "sn": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "input",
+   "prompt": "A bar has **10 g of fat** (9 Calories each) and **20 g of carbohydrate** (4 each). How many Calories?",
+   "answer": 170,
+   "unit": "Calories",
+   "explain": "90 + 80 = 170.",
+   "mistakes": [
+    {
+     "answer": 130,
+     "feedback": "Fat is 9 a gram and carbohydrate 4, not the other way around."
+    },
+    {
+     "answer": 120,
+     "feedback": "Fat is 9 a gram, not 4."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Burning food gives the {{same}} total energy as eating it. Fat gives about {{9}} Calories a gram, sugar and protein about {{4}}.",
+   "distractors": [
+    "more",
+    "20"
+   ],
+   "explain": "Only the start and the end count, not the route."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do we know what's in a peanut?",
+   "options": [
+    "By how much it warms water when burned",
+    "By how heavy it is compared to sugar",
+    "By how long a person can run on one"
+   ],
+   "answer": 0,
+   "explain": "Calories are just heat, and water is a fair way to count heat.",
+   "feedback": [
+    null,
+    "Two foods can weigh the same and differ by twice.",
+    "Runners waste most of it as heat, each a bit differently."
+   ],
+   "label": "Back to the peanut"
+  },
+  {
+   "id": "fiber",
+   "type": "choice",
+   "prompt": "A dried celery stick burns fine in the lab but gives you almost nothing. Why?",
+   "options": [
+    "You can't break down its fiber",
+    "It has no energy in it at all",
+    "It's too wet to have Calories"
+   ],
+   "answer": 0,
+   "explain": "The energy is there, but you lack the tool to reach it. That's why labels correct for what we can digest.",
+   "feedback": [
+    null,
+    "It burns, so it has energy.",
+    "Water adds no energy, but takes none away."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "alcohol",
+   "type": "input",
+   "prompt": "Alcohol has **7 Calories** per gram. A drink holds **14 grams**. How many Calories come from the alcohol?",
+   "answer": 98,
+   "unit": "Calories",
+   "explain": "7 × 14 = 98.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mid",
+   "type": "choice",
+   "prompt": "Alcohol has 7 Calories a gram, between fat at 9 and sugar at 4. What would you guess about its oxygen?",
+   "options": [
+    "More than fat, less than sugar",
+    "Less than fat and sugar both",
+    "More than sugar and fat both"
+   ],
+   "answer": 0,
+   "explain": "One oxygen for every two carbons. The more oxygen on board, the less is left to gain.",
+   "feedback": [
+    null,
+    "Then it would beat fat.",
+    "Then it would fall below sugar."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "migrate",
+   "type": "choice",
+   "prompt": "A small bird crosses the Gulf of Mexico without stopping. Why does it store fat for that and not sugar?",
+   "options": [
+    "More energy for each gram carried",
+    "Fat gives its energy off faster",
+    "Sugar would freeze up in its wings"
+   ],
+   "answer": 0,
+   "explain": "Sugar would weigh more than twice as much, and stored sugar holds water as well.",
+   "feedback": [
+    null,
+    "Sugar is the faster one.",
+    "Birds are warmer than you are."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "walk",
+   "type": "input",
+   "prompt": "A walk uses **180 Calories**. How many grams of fat is that, at 9 each?",
+   "answer": 20,
+   "unit": "grams",
+   "explain": "180 ÷ 9 = 20. Less than an ounce.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "diet",
+   "type": "truefalse",
+   "prompt": "A food Calorie is a different kind of thing from the heat in hot water.",
+   "answer": false,
+   "explain": "It's exactly that: the heat that warms 1,000 grams of water by 1 °C.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

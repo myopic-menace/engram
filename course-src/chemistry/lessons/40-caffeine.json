@@ -1,0 +1,618 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cup",
+   "type": "scene",
+   "title": "When does the coffee wear off?",
+   "alt": "A cup of coffee and a clock.",
+   "items": [
+    {
+     "id": "cu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 110H170V170Q170 206 134 206H86Q50 206 50 170Z",
+     "color": "white"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 126Q206 126 206 152Q206 178 170 178",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "cf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M71 116H149Q158 116 158 125V125Q158 134 149 134H71Q62 134 62 125V125Q62 116 71 116Z",
+     "color": "sand"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 98Q82 84 92 70M126 98Q118 84 128 70",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 274,
+     "y": 110,
+     "d": "M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "hh",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M274 110V86",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 274,
+     "y": 110,
+     "d": "M0 0L18 10",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 274,
+     "y": 176,
+     "text": "4 PM",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Coffee at 4 in the afternoon: 200 milligrams of caffeine. You feel fine by dinner."
+    },
+    {
+     "md": "At **2 in the morning** you're still staring at the ceiling. How much of that cup is left in you?",
+     "set": {
+      "t": {
+       "text": "2 AM"
+      },
+      "s": {
+       "o": 0
+      },
+      "h2": {
+       "rot": -60
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Half, and half again",
+   "alt": "Bars that shrink by half every five hours: 200, 100, 50, 25, 12.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 40H78Q84 40 84 46V194Q84 200 78 200H56Q50 200 50 194V46Q50 40 56 40Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M106 120H128Q134 120 134 126V194Q134 200 128 200H106Q100 200 100 194V126Q100 120 106 120Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 160H178Q184 160 184 166V194Q184 200 178 200H156Q150 200 150 194V166Q150 160 156 160Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 180H228Q234 180 234 186V194Q234 200 228 200H206Q200 200 200 194V186Q200 180 206 180Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M256 190H278Q284 190 284 196V194Q284 200 278 200H256Q250 200 250 194V196Q250 190 256 190Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 202H310",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 67,
+     "y": 32,
+     "text": "200",
+     "size": 14,
+     "o": 1
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 117,
+     "y": 112,
+     "text": "100",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 167,
+     "y": 152,
+     "text": "50",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 217,
+     "y": 172,
+     "text": "25",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "v4",
+     "shape": "text",
+     "x": 267,
+     "y": 182,
+     "text": "12",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 67,
+     "y": 224,
+     "text": "0 h",
+     "size": 14
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 117,
+     "y": 224,
+     "text": "5 h",
+     "size": 14
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 167,
+     "y": 224,
+     "text": "10 h",
+     "size": 14
+    },
+    {
+     "id": "h3",
+     "shape": "text",
+     "x": 217,
+     "y": 224,
+     "text": "15 h",
+     "size": 14
+    },
+    {
+     "id": "h4",
+     "shape": "text",
+     "x": 267,
+     "y": 224,
+     "text": "20 h",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your liver clears caffeine at a speed that depends on how much there is. The more there is, the more it catches."
+    },
+    {
+     "md": "In an adult about half is gone in **5 hours**. That's its **half-life**. From 200 mg to 100.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The next 5 hours take half of what's **left**, not another 100. By 2 AM you still have **50 mg**, a small cup of tea.",
+     "ask": "Is it 5 hours for everyone?",
+     "more": "No. It ranges from about 2 to 10 hours. Smoking speeds it up. Pregnancy and birth control pills slow it down a lot.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "After five half-lives, about **3%** is left. Doctors treat a drug as gone by then.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "v4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "type": "input",
+   "prompt": "You take **{=80*n} mg** of a drug with a half-life of **6 hours**. How many mg are left after **12 hours**?",
+   "answer": "=20*n",
+   "unit": "mg",
+   "explain": "Two half-lives: {=80*n} → {=40*n} → {=20*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "The second half-life takes half of what's **left**, not the rest."
+    },
+    {
+     "answer": "=40*n",
+     "feedback": "That's after one half-life. 12 hours is two."
+    }
+   ]
+  },
+  {
+   "id": "why-curve",
+   "type": "choice",
+   "prompt": "Why does it slow down as it goes?",
+   "options": [
+    "Less is left for the liver to catch",
+    "The liver gets tired after a while",
+    "The drug hides better as time passes"
+   ],
+   "answer": 0,
+   "explain": "Speed follows concentration. Fewer molecules, fewer hits on the enzyme.",
+   "feedback": [
+    null,
+    "It works just as well later on.",
+    "It's evenly spread the whole time."
+   ],
+   "pic": {
+    "scene": "half",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "b2": {
+     "o": 1
+    },
+    "v2": {
+     "o": 1
+    },
+    "b3": {
+     "o": 1
+    },
+    "v3": {
+     "o": 1
+    },
+    "b4": {
+     "o": 1
+    },
+    "v4": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "alcohol",
+   "type": "scene",
+   "title": "Alcohol plays by another rule",
+   "alt": "Bars that shrink by the same step every hour.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 40H78Q84 40 84 46V194Q84 200 78 200H56Q50 200 50 194V46Q50 40 56 40Z",
+     "color": "coral"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M106 80H128Q134 80 134 86V194Q134 200 128 200H106Q100 200 100 194V86Q100 80 106 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 120H178Q184 120 184 126V194Q184 200 178 200H156Q150 200 150 194V126Q150 120 156 120Z",
+     "color": "coral"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 160H228Q234 160 234 166V194Q234 200 228 200H206Q200 200 200 194V166Q200 160 206 160Z",
+     "color": "coral"
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 202H310",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 67,
+     "y": 224,
+     "text": "0 h",
+     "size": 14
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 117,
+     "y": 224,
+     "text": "1 h",
+     "size": 14
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 167,
+     "y": 224,
+     "text": "2 h",
+     "size": 14
+    },
+    {
+     "id": "h3",
+     "shape": "text",
+     "x": 217,
+     "y": 224,
+     "text": "3 h",
+     "size": 14
+    },
+    {
+     "id": "h4",
+     "shape": "text",
+     "x": 267,
+     "y": 224,
+     "text": "4 h",
+     "size": 14
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 200,
+     "y": 40,
+     "text": "One step an hour",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Alcohol is different. There's so much of it that the liver's enzymes are **all busy**, working at full speed."
+    },
+    {
+     "md": "So it goes down by the same step every hour, about **one drink's worth**, however much you've had. Coffee and cold showers don't help.",
+     "ask": "Why does it matter to an EMT?",
+     "more": "Ten drinks at midnight are still about four at 6 AM. And someone who drank a lot can keep getting worse after the last glass, while the stomach is still passing it on."
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "type": "input",
+   "prompt": "Someone has the equivalent of **{=n} drinks** in them at midnight and clears **one an hour**. At what hour of the morning is it about gone?",
+   "answer": "=n",
+   "unit": "AM",
+   "explain": "One step an hour, so {=n} hours.",
+   "vars": {
+    "n": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "which-rule",
+   "type": "choice",
+   "prompt": "Drug A: 80, 40, 20, 10 mg. Drug B: 80, 60, 40, 20 mg. Which one has a half-life?",
+   "options": [
+    "Drug A",
+    "Drug B",
+    "Both of them"
+   ],
+   "answer": 0,
+   "explain": "A halves each time. B loses 20 every time, so its enzymes are full.",
+   "feedback": [
+    null,
+    "B loses a fixed amount, not a fixed share.",
+    "Only one of them halves each step."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A drug's {{half-life}} is the time for half of what's {{left}} to go. After {{five}} of them almost nothing remains.",
+   "distractors": [
+    "two",
+    "added"
+   ],
+   "explain": "200, 100, 50, 25, 12, 6."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how much of the 4 PM cup is still in you at 2 AM?",
+   "options": [
+    "About a quarter",
+    "Nothing at all",
+    "About half of it"
+   ],
+   "answer": 0,
+   "explain": "Ten hours is two half-lives: half of a half. For good sleep, have the last cup by noon or so.",
+   "feedback": [
+    null,
+    "It takes about a day to clear it all.",
+    "That was at 9 PM."
+   ],
+   "label": "Back to the ceiling"
+  },
+  {
+   "id": "naloxone",
+   "type": "choice",
+   "prompt": "Naloxone reverses an opioid overdose. Its half-life is about 1 hour, but many opioids last far longer. What's the danger?",
+   "options": [
+    "The overdose can come back",
+    "It stays in the blood for days",
+    "It turns into an opioid itself"
+   ],
+   "answer": 0,
+   "explain": "The antidote fades first. That's why patients are watched, and may need more doses.",
+   "feedback": [
+    null,
+    "It fades quickly.",
+    "It only blocks them."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "steady",
+   "type": "choice",
+   "prompt": "You take a pill every half-life. What happens over the first days?",
+   "options": [
+    "It builds up, then levels off",
+    "It builds up without any limit",
+    "It stays at the first level"
+   ],
+   "answer": 0,
+   "explain": "Soon the amount cleared between pills equals one pill. That takes about five half-lives.",
+   "feedback": [
+    null,
+    "More drug means faster clearing, so it levels off.",
+    "Some of the first pill is still there when you take the next."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "share",
+   "type": "input",
+   "prompt": "What percent of a drug is left after **three** half-lives?",
+   "answer": 12.5,
+   "unit": "%",
+   "explain": "100 → 50 → 25 → 12.5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "c14",
+   "type": "choice",
+   "prompt": "Carbon-14 loses half every 5,700 years, whatever you do. Caffeine's half-life can change. Why?",
+   "options": [
+    "Your liver can speed up or slow down",
+    "Caffeine atoms are more radioactive",
+    "Carbon-14 is kept colder than coffee"
+   ],
+   "answer": 0,
+   "explain": "One clock is inside the atom. The other is your enzymes.",
+   "feedback": [
+    null,
+    "Caffeine isn't radioactive.",
+    "Cold doesn't touch the nucleus."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "morning",
+   "type": "input",
+   "prompt": "A patient has **400 mg** in the blood. **50 mg** is safe. How many half-lives until then?",
+   "answer": 3,
+   "unit": "",
+   "explain": "400 → 200 → 100 → 50.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shower",
+   "type": "truefalse",
+   "prompt": "A cold shower and coffee sober someone up faster.",
+   "answer": false,
+   "explain": "The enzymes are already working flat out. Only time helps.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

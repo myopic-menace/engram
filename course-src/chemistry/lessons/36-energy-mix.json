@@ -1,0 +1,275 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ration",
+   "type": "scene",
+   "title": "The meal that heats itself",
+   "alt": "A flat pouch with a heater pad under a food packet. Water goes in and steam comes out.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 70H274Q290 70 290 86V194Q290 210 274 210H66Q50 210 50 194V86Q50 70 66 70Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 92H250Q262 92 262 104V124Q262 136 250 136H90Q78 136 78 124V104Q78 92 90 92Z",
+     "color": "deep"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M86 150H254Q262 150 262 158V178Q262 186 254 186H86Q78 186 78 178V158Q78 150 86 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 170,
+     "y": 120,
+     "text": "Dinner",
+     "size": 15
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 170,
+     "y": 174,
+     "text": "Heater: magnesium",
+     "size": 14
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 54Q100 42 110 30M170 54Q160 42 170 30M230 54Q220 42 230 30",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "60 °F",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A field ration comes with a flat heater pad. No flame, no battery. You add a splash of water."
+    },
+    {
+     "md": "A quarter of an hour later dinner is steaming. The pad holds magnesium: Mg + 2 H₂O → Mg(OH)₂ + H₂.",
+     "set": {
+      "s": {
+       "o": 1
+      },
+      "l": {
+       "text": "140 °F"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "prompt": "The pad gets hot. What kind of reaction is it?",
+   "options": [
+    "Exothermic",
+    "Endothermic",
+    "Neither of them"
+   ],
+   "answer": 0,
+   "explain": "Its new bonds pay more than the old ones cost.",
+   "feedback": [
+    null,
+    "That would freeze your dinner.",
+    "Heat clearly comes out."
+   ],
+   "review": false
+  },
+  {
+   "id": "why-heat",
+   "type": "choice",
+   "prompt": "Where does the heat come from?",
+   "options": [
+    "Making strong new bonds",
+    "Breaking weak old bonds",
+    "Magnesium's stored heat"
+   ],
+   "answer": 0,
+   "explain": "The bonds in Mg(OH)₂ are strong. Making them pays well.",
+   "feedback": [
+    null,
+    "Breaking always costs.",
+    "It was as cool as the rest of the pack."
+   ],
+   "review": false
+  },
+  {
+   "id": "food",
+   "type": "input",
+   "prompt": "Dinner weighs **200 grams** and is mostly water (number 1). You want it **50 °C** warmer. How many calories is that?",
+   "answer": 10000,
+   "unit": "calories",
+   "explain": "200 × 1 × 50 = 10,000, or 10 food Calories.",
+   "review": false
+  },
+  {
+   "id": "mg",
+   "type": "input",
+   "prompt": "The pad gives **80** food Calories for each mole of magnesium. You need **20** to heat the food and make up for the losses. How many moles is that?",
+   "answer": 0.25,
+   "unit": "moles",
+   "explain": "20 ÷ 80 = a quarter of a mole, or 6 grams of magnesium.",
+   "review": false
+  },
+  {
+   "id": "back",
+   "type": "choice",
+   "prompt": "The meal cools on the table. Why does its heat never come back?",
+   "options": [
+    "Spread out has far more ways to be",
+    "Heat rises, so it leaves the room",
+    "The food uses the heat up"
+   ],
+   "answer": 0,
+   "explain": "Entropy. The air has so many more molecules to share it.",
+   "feedback": [
+    null,
+    "Even with a lid on the room, it wouldn't gather again.",
+    "Energy never gets used up. It moves."
+   ],
+   "review": false
+  },
+  {
+   "id": "dg",
+   "type": "choice",
+   "prompt": "The reaction runs by itself once wet. What must be true of ΔG?",
+   "options": [
+    "It's negative",
+    "It's positive",
+    "It's exactly zero"
+   ],
+   "answer": 0,
+   "explain": "Negative means it goes on its own.",
+   "feedback": [
+    null,
+    "Then you'd have to push it.",
+    "Then nothing would change overall."
+   ],
+   "review": false
+  },
+  {
+   "id": "gas-h",
+   "type": "choice",
+   "prompt": "The pad also gives off hydrogen gas. What's the main warning on the pack?",
+   "options": [
+    "Keep flames away",
+    "Never add water",
+    "Don't use when it's cold"
+   ],
+   "answer": 0,
+   "explain": "H₂ burns easily. Heat rations with the tent open.",
+   "feedback": [
+    null,
+    "Water is what starts it.",
+    "Cold is just when you want it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dry",
+   "type": "choice",
+   "prompt": "Why doesn't the pad heat up on the shelf?",
+   "options": [
+    "It needs water to react with",
+    "It's packed too cold to start",
+    "Its ΔG is positive when dry"
+   ],
+   "answer": 0,
+   "explain": "No water, no reaction. The wrapper keeps damp air out.",
+   "feedback": [
+    null,
+    "It keeps for years in a hot truck.",
+    "Without water there's no reaction to have a ΔG."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "metal-spoon",
+   "type": "choice",
+   "prompt": "A metal spoon in the hot stew quickly gets hot, but the stew hardly cools. Why?",
+   "options": [
+    "Metal needs little heat per degree",
+    "Metal makes its own heat inside",
+    "Stew has less heat than the spoon"
+   ],
+   "answer": 0,
+   "explain": "Iron's number is 0.1, a tenth of water's. Filling it up costs the stew almost nothing.",
+   "feedback": [
+    null,
+    "It only takes what the stew gives.",
+    "The stew has far more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fat-c",
+   "type": "input",
+   "prompt": "The meal has **30 g of fat**, at 9 Calories a gram. How many Calories is that?",
+   "answer": 270,
+   "unit": "Calories",
+   "explain": "30 × 9 = 270.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same2",
+   "type": "truefalse",
+   "prompt": "If the same meal were burned in a lab, it would give off about what your body gets from the parts it digests.",
+   "answer": true,
+   "explain": "Same start, same end, same total. Hess's law.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-side",
+   "type": "choice",
+   "prompt": "You need to chill a drink in the desert with a reaction. What must it do?",
+   "options": [
+    "Take in heat as it runs",
+    "Give off heat as it runs",
+    "Make lots of light gas"
+   ],
+   "answer": 0,
+   "explain": "Endothermic, like the beads in a cold pack. Spreading out has to pay for it.",
+   "feedback": [
+    null,
+    "That would warm the drink.",
+    "Gas alone doesn't cool it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "strip",
+   "type": "scene",
+   "title": "What does pH 2 mean?",
+   "alt": "A strip with colored boxes from 0 to 14.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 100H52Q60 100 60 108V136Q60 144 52 144H28Q20 144 20 136V108Q20 100 28 100Z",
+     "color": "coral"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M71 100H95Q103 100 103 108V136Q103 144 95 144H71Q63 144 63 136V108Q63 100 71 100Z",
+     "color": "amber"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M114 100H138Q146 100 146 108V136Q146 144 138 144H114Q106 144 106 136V108Q106 100 114 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M157 100H181Q189 100 189 108V136Q189 144 181 144H157Q149 144 149 136V108Q149 100 157 100Z",
+     "color": "leaf"
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 100H224Q232 100 232 108V136Q232 144 224 144H200Q192 144 192 136V108Q192 100 200 100Z",
+     "color": "mint"
+    },
+    {
+     "id": "p5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M243 100H267Q275 100 275 108V136Q275 144 267 144H243Q235 144 235 136V108Q235 100 243 100Z",
+     "color": "sky"
+    },
+    {
+     "id": "p6",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 100H310Q318 100 318 108V136Q318 144 310 144H286Q278 144 278 136V108Q278 100 286 100Z",
+     "color": "lav"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 40,
+     "y": 170,
+     "text": "1",
+     "size": 15
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 83,
+     "y": 170,
+     "text": "3",
+     "size": 15
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 126,
+     "y": 170,
+     "text": "5",
+     "size": 15
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 169,
+     "y": 170,
+     "text": "7",
+     "size": 15
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 212,
+     "y": 170,
+     "text": "9",
+     "size": 15
+    },
+    {
+     "id": "n5",
+     "shape": "text",
+     "x": 255,
+     "y": 170,
+     "text": "11",
+     "size": 15
+    },
+    {
+     "id": "n6",
+     "shape": "text",
+     "x": 298,
+     "y": 170,
+     "text": "13",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 50,
+     "y": 76,
+     "text": "Acid",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 76,
+     "text": "Neutral",
+     "size": 16
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 290,
+     "y": 76,
+     "text": "Base",
+     "size": 16
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lemon juice is pH 2. Black coffee is pH 5. Blood is 7.4, bleach 12. **Lower means more acid.**"
+    },
+    {
+     "md": "So how much more acid is lemon than coffee? Three steps on a scale of 14 sounds like a little. It's **a thousand times**.",
+     "set": {
+      "l": {
+       "text": "Lemon has 1,000 × the H⁺ of coffee"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tens",
+   "type": "scene",
+   "title": "Each step is times ten",
+   "alt": "Boxes of H⁺ dots. One dot at pH 5, ten at pH 4, a hundred at pH 3.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 50H102Q112 50 112 60V150Q112 160 102 160H30Q20 160 20 150V60Q20 50 30 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M134 50H206Q216 50 216 60V150Q216 160 206 160H134Q124 160 124 150V60Q124 50 134 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M238 50H310Q320 50 320 60V150Q320 160 310 160H238Q228 160 228 150V60Q228 50 238 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "d0",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 1,
+     "max": 1,
+     "box": [
+      60,
+      90,
+      12,
+      30
+     ]
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 10,
+     "max": 10,
+     "box": [
+      132,
+      58,
+      76,
+      94
+     ],
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "dots",
+     "color": "white",
+     "r": 3,
+     "n": 100,
+     "max": 100,
+     "box": [
+      234,
+      56,
+      80,
+      98
+     ],
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 66,
+     "y": 190,
+     "text": "pH 5",
+     "size": 18
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "pH 4",
+     "size": 18
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 274,
+     "y": 190,
+     "text": "pH 3",
+     "size": 18
+    },
+    {
+     "id": "m0",
+     "shape": "text",
+     "x": 66,
+     "y": 216,
+     "text": "1",
+     "size": 15,
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "10",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 274,
+     "y": 216,
+     "text": "100",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "pH counts **steps of ten**. Say a cup at pH 5 has 1 share of H⁺."
+    },
+    {
+     "md": "At pH 4 it has **10**. At pH 3 it has **100**. Every step down multiplies by ten.",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "m1": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "From 5 down to 2 is three steps: 10 × 10 × 10 = **1,000**. The number line hides how big the jumps are.",
+     "ask": "Why use a scale like that?",
+     "more": "The amounts run from 1 down to 0.00000000000001. Nobody wants to write that. Earthquakes and loudness use step-by-ten scales for the same reason."
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "input",
+   "prompt": "How many times as much H⁺ does pH **3** have as pH **5**?",
+   "answer": 100,
+   "unit": "times",
+   "explain": "Two steps: 10 × 10.",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Multiply the tens: 10 × 10."
+    },
+    {
+     "answer": 2,
+     "feedback": "Two steps, but each one is times ten."
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "type": "choice",
+   "prompt": "Tap water is pH 7. Rain is about pH 6. What does rain have?",
+   "options": [
+    "Ten times the H⁺ of tap water",
+    "A tenth of the H⁺ of tap water",
+    "A little more H⁺ than tap water"
+   ],
+   "answer": 0,
+   "explain": "One step down is times ten. CO₂ from the air makes clean rain slightly acid.",
+   "feedback": [
+    null,
+    "Lower pH means more H⁺, not less.",
+    "One step sounds small, but it's times ten."
+   ],
+   "pic": {
+    "scene": "tens",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "log",
+   "type": "scene",
+   "title": "Where the number comes from",
+   "alt": "A list: 0.1 is pH 1, 0.01 is pH 2, 0.001 is pH 3, 0.0000001 is pH 7.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 110,
+     "y": 40,
+     "text": "Moles of H⁺ per liter",
+     "size": 14
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 270,
+     "y": 40,
+     "text": "pH",
+     "size": 14
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 180,
+     "y": 80,
+     "text": "0.1",
+     "size": 18,
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 180,
+     "y": 120,
+     "text": "0.01",
+     "size": 18,
+     "anchor": "end"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 180,
+     "y": 160,
+     "text": "0.001",
+     "size": 18,
+     "anchor": "end"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 180,
+     "y": 200,
+     "text": "0.0000001",
+     "size": 18,
+     "anchor": "end"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 270,
+     "y": 80,
+     "text": "1",
+     "size": 20,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 270,
+     "y": 120,
+     "text": "2",
+     "size": 20,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 270,
+     "y": 160,
+     "text": "3",
+     "size": 20,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 270,
+     "y": 200,
+     "text": "7",
+     "size": 20,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Look at the moles of H⁺ in a liter. How many **places after the point** is the 1?"
+    },
+    {
+     "md": "That count **is** the pH. 0.01 is 1 in the second place, so pH 2. In math it's called a **logarithm**: how many tens you multiplied.",
+     "ask": "Why is pure water 7?",
+     "more": "In pure water 0.0000001 moles per liter are split, the seventh place. That's pH 7. And H⁺ and OH⁻ always go together: their pH and pOH add up to 14.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "log-n",
+   "type": "input",
+   "prompt": "A liter of stomach juice holds **0.01** moles of H⁺. What's its pH?",
+   "answer": 2,
+   "unit": "",
+   "explain": "The 1 is in the second place after the point."
+  },
+  {
+   "id": "back",
+   "type": "input",
+   "prompt": "A soap has pH **{=8+n}**. How many times **less** H⁺ is that than water at pH 7?",
+   "answer": "=10^(n+1)",
+   "unit": "times",
+   "explain": "{=n+1} steps of ten.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Lower pH means {{more}} H⁺. Each step is times {{ten}}, and pH {{7}} is neutral.",
+   "distractors": [
+    "less",
+    "two",
+    "0"
+   ],
+   "explain": "The pH is the number of places after the point."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does pH 2 on lemon juice mean?",
+   "options": [
+    "0.01 moles of H⁺ in each liter",
+    "2 moles of H⁺ in each liter",
+    "2% of the juice is pure acid"
+   ],
+   "answer": 0,
+   "explain": "That's 100,000 times as much as in pure water.",
+   "feedback": [
+    null,
+    "pH 2 counts places, not moles.",
+    "pH counts H⁺, not percent."
+   ],
+   "label": "Back to the lemon"
+  },
+  {
+   "id": "blood",
+   "type": "choice",
+   "prompt": "A patient's blood goes from pH 7.4 to 7.1. That's a third of a step. How serious is it?",
+   "options": [
+    "Life-threatening, H⁺ has doubled",
+    "Harmless, it's within the usual range",
+    "Mild, H⁺ has gone up by about 4%"
+   ],
+   "answer": 0,
+   "explain": "0.3 of a step is about 2 times. Your body holds 7.35 to 7.45, and enzymes fail outside it.",
+   "feedback": [
+    null,
+    "The usual range is a tenth wide.",
+    "The scale is steps of ten, so small numbers hide big jumps."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Most acid first.",
+   "items": [
+    "Stomach juice",
+    "Coffee",
+    "Pure water",
+    "Bleach"
+   ],
+   "explain": "About 1 to 2, then 5, 7 and 12.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ocean",
+   "type": "input",
+   "prompt": "The sea went from pH 8.2 to 8.1 since the 1800s. That's 26% more H⁺. If it had dropped a **whole** step, how many times as much H⁺ would it have?",
+   "answer": 10,
+   "unit": "times",
+   "explain": "A whole step is times ten.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cola",
+   "type": "choice",
+   "prompt": "Cola is about pH 2.5. Why doesn't it taste as sour as lemon?",
+   "options": [
+    "Its sugar covers up the sour taste",
+    "It has nearly no H⁺ in it at all",
+    "Its bubbles take the H⁺ away"
+   ],
+   "answer": 0,
+   "explain": "About 40 grams of sugar in a can. Your teeth still feel the acid.",
+   "feedback": [
+    null,
+    "pH 2.5 is full of it.",
+    "CO₂ adds some acid."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dilute",
+   "type": "choice",
+   "prompt": "You mix 1 cup of pH 2 juice with 9 cups of water. What pH do you get, about?",
+   "options": [
+    "3",
+    "1",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Ten times thinner is one step up.",
+   "feedback": [
+    null,
+    "That would be more acid than before.",
+    "It would take 100,000 times the water to get near that."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "zero",
+   "type": "truefalse",
+   "prompt": "Something with pH 4 has twice the H⁺ of something with pH 8.",
+   "answer": false,
+   "explain": "Four steps: 10,000 times.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

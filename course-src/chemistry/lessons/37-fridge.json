@@ -1,0 +1,668 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "milk",
+   "type": "scene",
+   "title": "Why does the fridge keep milk good?",
+   "alt": "Two milk cartons, one in the cold and one on the counter.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 96,
+     "y": 126,
+     "d": "M-34 -40L-20 -62H20L34 -40V60H-34Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 244,
+     "y": 126,
+     "d": "M-34 -40L-20 -62H20L34 -40V60H-34Z",
+     "color": "white"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 96,
+     "y": 218,
+     "text": "Fridge, 40 °F",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 244,
+     "y": 218,
+     "text": "Counter, 75 °F",
+     "size": 15
+    },
+    {
+     "id": "ad",
+     "shape": "text",
+     "x": 96,
+     "y": 30,
+     "text": "Day 1",
+     "size": 17
+    },
+    {
+     "id": "bd",
+     "shape": "text",
+     "x": 244,
+     "y": 30,
+     "text": "Day 1",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Same milk, same day. One carton goes in the fridge, the other stays on the counter."
+    },
+    {
+     "md": "The one on the counter turns in a day. The cold one lasts more than a week. What does cold actually do to a reaction?",
+     "set": {
+      "ad": {
+       "text": "Day 8: fine"
+      },
+      "bd": {
+       "text": "Day 2: sour"
+      },
+      "b": {
+       "rot": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hits",
+   "type": "scene",
+   "title": "Reactions need a good, hard hit",
+   "alt": "Two molecules approach. When slow, they bounce apart. When fast, they swap partners.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "mol",
+     "x": 80,
+     "y": 110,
+     "atoms": [
+      [
+       "A",
+       0,
+       -16,
+       "coral"
+      ],
+      [
+       "A",
+       0,
+       16,
+       "coral"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "mol",
+     "x": 260,
+     "y": 110,
+     "atoms": [
+      [
+       "B",
+       0,
+       -16,
+       "sky"
+      ],
+      [
+       "B",
+       0,
+       16,
+       "sky"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "p",
+     "shape": "mol",
+     "x": 170,
+     "y": 76,
+     "atoms": [
+      [
+       "A",
+       -16,
+       0,
+       "coral"
+      ],
+      [
+       "B",
+       16,
+       0,
+       "sky"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "q",
+     "shape": "mol",
+     "x": 170,
+     "y": 144,
+     "atoms": [
+      [
+       "A",
+       -16,
+       0,
+       "coral"
+      ],
+      [
+       "B",
+       16,
+       0,
+       "sky"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "For two molecules to react, they have to **run into each other**. Wandering past isn't enough."
+    },
+    {
+     "md": "If they hit softly, they just bounce off. The old bonds hold.",
+     "set": {
+      "m": {
+       "x": 130
+      },
+      "n": {
+       "x": 210
+      },
+      "l": {
+       "text": "Slow: they bounce"
+      }
+     }
+    },
+    {
+     "md": "If they hit hard, old bonds break and new ones can form.",
+     "set": {
+      "m": {
+       "o": 0
+      },
+      "n": {
+       "o": 0
+      },
+      "p": {
+       "o": 1
+      },
+      "q": {
+       "o": 1
+      },
+      "l": {
+       "text": "Fast: they react"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bounce",
+   "type": "choice",
+   "prompt": "Two molecules collide and nothing happens. What's the likely reason?",
+   "options": [
+    "They hit too softly",
+    "They were too close",
+    "They had no charge"
+   ],
+   "answer": 0,
+   "explain": "Not enough energy to break the old bonds.",
+   "feedback": [
+    null,
+    "Close is exactly what they need.",
+    "Plenty of uncharged molecules react."
+   ],
+   "pic": {
+    "scene": "hits",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "hill",
+   "type": "scene",
+   "title": "Every reaction has a hill to climb",
+   "alt": "A curve with a hill. A ball must get over the top before it can roll down to the other side.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 20V230H320",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "hl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 150H90C130 150 130 60 165 60C205 60 205 210 246 210H310",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 66,
+     "y": 134,
+     "r": 14,
+     "color": "amber"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 70,
+     "y": 180,
+     "text": "Milk",
+     "size": 14
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 282,
+     "y": 200,
+     "text": "Sour milk",
+     "size": 14
+    },
+    {
+     "id": "ea",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M165 146V74M157 84L165 72L173 84",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "el",
+     "shape": "text",
+     "x": 196,
+     "y": 40,
+     "text": "The hill",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 175,
+     "y": 250,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Even a reaction that runs downhill overall must first get over a hump: bonds have to stretch before new ones form."
+    },
+    {
+     "md": "The energy needed to reach the top is the **activation energy**. It's why paper doesn't burst into flame by itself.",
+     "set": {
+      "ea": {
+       "o": 1
+      },
+      "el": {
+       "o": 1
+      },
+      "b": {
+       "x": 112,
+       "y": 120
+      }
+     }
+    },
+    {
+     "md": "Only molecules moving fast enough make it over.",
+     "set": {
+      "b": {
+       "x": 286,
+       "y": 176
+      },
+      "s": {
+       "o": 0.5
+      },
+      "e": {
+       "o": 0
+      },
+      "ea": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "choice",
+   "prompt": "Why does a match need to be struck?",
+   "options": [
+    "To get it over the hill",
+    "To give it more oxygen",
+    "To make its hill higher"
+   ],
+   "answer": 0,
+   "explain": "Rubbing heats the tip past the activation energy. After that, the heat it makes pushes the rest over.",
+   "feedback": [
+    null,
+    "The air around it was always there.",
+    "Higher would make it harder."
+   ],
+   "pic": {
+    "scene": "hill",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "b": {
+     "x": 286,
+     "y": 176
+    },
+    "e": {
+     "o": 0
+    },
+    "ea": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "ten",
+   "type": "scene",
+   "title": "A little warmth goes a long way",
+   "alt": "A box of molecules, cool and then warmer. The fast ones, in coral, are few when cool and many when warm.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 40H260Q270 40 270 50V170Q270 180 260 180H80Q70 180 70 170V50Q70 40 80 40Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "g",
+     "shape": "gas",
+     "x": 70,
+     "y": 40,
+     "bw": 200,
+     "bh": 140,
+     "n": 16,
+     "max": 16,
+     "color": "sky",
+     "v": 0.5,
+     "r": 7
+    },
+    {
+     "id": "f",
+     "shape": "gas",
+     "x": 70,
+     "y": 40,
+     "bw": 200,
+     "bh": 140,
+     "n": 2,
+     "max": 8,
+     "color": "coral",
+     "v": 1.6,
+     "r": 7,
+     "seed": 3
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "20 °C",
+     "size": 18
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Fast enough: 2",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At any temperature a few molecules are fast enough. Warm things up slightly and that small group **doubles**."
+    },
+    {
+     "md": "Rule of thumb: every **10 °C** (18 °F) warmer makes many reactions about **twice** as fast. Ten colder, half as fast.",
+     "ask": "Why not just a bit faster?",
+     "more": "The average speed hardly changes from 20 to 30 °C. But reactions live off the rare fastest molecules, and their number grows much more steeply than the average.",
+     "set": {
+      "g": {
+       "n": 14,
+       "v": 0.65
+      },
+      "f": {
+       "n": 4
+      },
+      "k": {
+       "text": "30 °C"
+      },
+      "l": {
+       "text": "Fast enough: 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "twice",
+   "type": "input",
+   "prompt": "A reaction takes **8 hours** at 20 °C. Using the rule of thumb, how many hours does it take at **40 °C**?",
+   "answer": 2,
+   "unit": "hours",
+   "explain": "Two steps of 10 °C: 8 → 4 → 2.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "That's one step of 10 °C. From 20 to 40 is two."
+    },
+    {
+     "answer": 16,
+     "feedback": "Warmer is faster, so it takes less time."
+    }
+   ]
+  },
+  {
+   "id": "ferment",
+   "type": "choice",
+   "prompt": "Milk sours because bacteria turn its sugar into acid. How does the cold fight that?",
+   "options": [
+    "Their reactions run slowly",
+    "The cold kills them all",
+    "The sugar turns solid"
+   ],
+   "answer": 0,
+   "explain": "Bacteria are bags of reactions too. Cold keeps nearly all of them alive but slow.",
+   "feedback": [
+    null,
+    "Warm it up again and they carry on.",
+    "It stays dissolved."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Molecules react when they {{collide}} with at least the {{activation}} energy. Warmer means {{more}} of them can.",
+   "distractors": [
+    "fewer",
+    "binding"
+   ],
+   "explain": "Ten degrees Celsius is worth about a doubling."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does the fridge keep milk good?",
+   "options": [
+    "Fewer molecules get over the hill",
+    "It takes the bacteria out of it",
+    "The hill itself gets much higher"
+   ],
+   "answer": 0,
+   "explain": "The reactions still run, just several times slower.",
+   "feedback": [
+    null,
+    "They're all still in there.",
+    "The hill stays the same. There are just fewer climbers."
+   ],
+   "label": "Back to the fridge"
+  },
+  {
+   "id": "cook2",
+   "type": "choice",
+   "prompt": "Why does a chicken roast faster in a 400 °F oven than in a 300 °F one?",
+   "options": [
+    "More molecules clear the hill",
+    "The heat has less far to go",
+    "Cooking has no hill when hot"
+   ],
+   "answer": 0,
+   "explain": "Cooking is a set of reactions, and heat gives them more climbers.",
+   "feedback": [
+    null,
+    "Same chicken, same distance.",
+    "There's always one. More just make it over."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-body",
+   "type": "choice",
+   "prompt": "A child is pulled from icy water after 30 minutes and recovers fully. What helped the brain?",
+   "options": [
+    "Cold slowed its need for oxygen",
+    "The icy water gave it oxygen",
+    "The cold thinned out the blood"
+   ],
+   "answer": 0,
+   "explain": "Its reactions ran slowly, so it used far less oxygen. That's why rescuers keep going until the patient is warm.",
+   "feedback": [
+    null,
+    "Lungs can't take it from water.",
+    "Cold makes blood thicker."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "freeze",
+   "type": "input",
+   "prompt": "A reaction takes **3 days** at 30 °C. About how many days at **{=30-10*n} °C**?",
+   "answer": "=3*2^n",
+   "unit": "days",
+   "explain": "Each 10 °C colder doubles the time.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "spark",
+   "type": "choice",
+   "prompt": "Gasoline and air sit together in the tank for years without burning. Why?",
+   "options": [
+    "Nothing gets them over the hill",
+    "Gasoline can't react with air",
+    "They're already done reacting"
+   ],
+   "answer": 0,
+   "explain": "One spark, though, and the first few molecules set off the rest.",
+   "feedback": [
+    null,
+    "In the engine it does, thousands of times a minute.",
+    "Then your car wouldn't run."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "negative",
+   "type": "truefalse",
+   "prompt": "If a reaction gives off heat overall, it needs no push to start.",
+   "answer": false,
+   "explain": "Even downhill reactions have a hill first. Think of a log beside a fireplace.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "paper",
+   "type": "choice",
+   "prompt": "Old newspapers turn yellow slowly. What would speed that up most?",
+   "options": [
+    "A hot, sunny attic",
+    "A cold, dark cellar",
+    "A sealed glass frame"
+   ],
+   "answer": 0,
+   "explain": "Warmth and light both help molecules over the hill.",
+   "feedback": [
+    null,
+    "Slowest of all.",
+    "It keeps the air away, which slows it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

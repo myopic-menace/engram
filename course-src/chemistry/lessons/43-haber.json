@@ -1,0 +1,836 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bread",
+   "type": "scene",
+   "title": "Where does half the nitrogen in your body come from?",
+   "alt": "A person made of dots, half of them colored.",
+   "items": [
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 170,
+     "y": 50,
+     "r": 26,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 84H210Q226 84 226 104V170H206V236H176V186H164V236H134V170H114V104Q114 84 130 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "color": "sky",
+     "r": 7,
+     "n": 13,
+     "max": 13,
+     "at": [
+      [
+       136,
+       104
+      ],
+      [
+       160,
+       104
+      ],
+      [
+       184,
+       104
+      ],
+      [
+       206,
+       104
+      ],
+      [
+       126,
+       130
+      ],
+      [
+       150,
+       130
+      ],
+      [
+       176,
+       130
+      ],
+      [
+       204,
+       130
+      ],
+      [
+       140,
+       156
+      ],
+      [
+       164,
+       156
+      ],
+      [
+       188,
+       156
+      ],
+      [
+       148,
+       200
+      ],
+      [
+       190,
+       200
+      ]
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 272,
+     "y": 60,
+     "text": "",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every protein in you needs nitrogen. Air is 78% nitrogen, but your body can't use it: N₂ holds together with a triple bond."
+    },
+    {
+     "md": "Close to **half** of the nitrogen in people today passed through a factory first. How did it get from air to bread to you?",
+     "set": {
+      "l": {
+       "text": "N₂ → food → you"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reaction",
+   "type": "scene",
+   "title": "Make air into ammonia",
+   "alt": "One nitrogen and three hydrogens become two ammonias, in a two-way reaction.",
+   "items": [
+    {
+     "id": "n",
+     "shape": "mol",
+     "x": 40,
+     "y": 110,
+     "atoms": [
+      [
+       "N",
+       -16,
+       0
+      ],
+      [
+       "N",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       3
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "h0",
+     "shape": "mol",
+     "x": 112,
+     "y": 70,
+     "atoms": [
+      [
+       "H",
+       -13,
+       0
+      ],
+      [
+       "H",
+       13,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "h1",
+     "shape": "mol",
+     "x": 112,
+     "y": 110,
+     "atoms": [
+      [
+       "H",
+       -13,
+       0
+      ],
+      [
+       "H",
+       13,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "h2",
+     "shape": "mol",
+     "x": 112,
+     "y": 150,
+     "atoms": [
+      [
+       "H",
+       -13,
+       0
+      ],
+      [
+       "H",
+       13,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 116,
+     "text": "⇌",
+     "size": 30,
+     "color": "mint"
+    },
+    {
+     "id": "a1",
+     "shape": "mol",
+     "x": 240,
+     "y": 80,
+     "atoms": [
+      [
+       "N",
+       0,
+       -6
+      ],
+      [
+       "H",
+       -22,
+       8
+      ],
+      [
+       "H",
+       22,
+       8
+      ],
+      [
+       "H",
+       0,
+       20
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "a2",
+     "shape": "mol",
+     "x": 240,
+     "y": 150,
+     "atoms": [
+      [
+       "N",
+       0,
+       -6
+      ],
+      [
+       "H",
+       -22,
+       8
+      ],
+      [
+       "H",
+       22,
+       8
+      ],
+      [
+       "H",
+       0,
+       20
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 80,
+     "y": 212,
+     "text": "4 molecules",
+     "size": 16
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 240,
+     "y": 212,
+     "text": "2 molecules",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plants can use **ammonia**, NH₃. So in 1909 Fritz Haber made it from air: N₂ + 3 H₂ ⇌ 2 NH₃."
+    },
+    {
+     "md": "But it runs both ways, and left alone it makes almost nothing. He had to **push** the balance to the right."
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "choice",
+   "prompt": "Why can't your body or a corn plant use the nitrogen in air?",
+   "options": [
+    "Its triple bond is too strong for them",
+    "There's far too little of it in the air",
+    "It's poisonous to all living things"
+   ],
+   "answer": 0,
+   "explain": "Only certain bacteria, lightning and factories can split it.",
+   "feedback": [
+    null,
+    "It's 78% of the air.",
+    "You breathe it all day."
+   ],
+   "review": false
+  },
+  {
+   "id": "press",
+   "type": "scene",
+   "title": "Push 1: squeeze",
+   "alt": "A box of gas is squeezed, and four molecules become two.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 50H280Q290 50 290 60V170Q290 180 280 180H60Q50 180 50 170V60Q50 50 60 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 50H150Q160 50 160 60V170Q160 180 150 180H60Q50 180 50 170V60Q50 50 60 50Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "gas",
+     "x": 50,
+     "y": 50,
+     "bw": 240,
+     "bh": 130,
+     "n": 12,
+     "max": 12,
+     "color": "sky",
+     "v": 0.9,
+     "r": 8
+    },
+    {
+     "id": "b",
+     "shape": "gas",
+     "x": 50,
+     "y": 50,
+     "bw": 240,
+     "bh": 130,
+     "n": 1,
+     "max": 6,
+     "color": "lav",
+     "v": 0.9,
+     "r": 10
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "Normal pressure",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Four molecules on the left, two on the right. Squeeze the gas, and the balance shifts to the side that takes up **less room**."
+    },
+    {
+     "md": "So run it at **200 times** normal pressure. More ammonia, just to relieve the squeeze.",
+     "set": {
+      "bx": {
+       "o": 0.15
+      },
+      "b2": {
+       "o": 0.9
+      },
+      "a": {
+       "n": 4,
+       "bw": 110
+      },
+      "b": {
+       "n": 5,
+       "bw": 110
+      },
+      "l": {
+       "text": "200 times the pressure"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "squeeze-q",
+   "type": "choice",
+   "prompt": "Which of these would shift to the **right** when squeezed?",
+   "options": [
+    "2 CO + O₂ ⇌ 2 CO₂",
+    "H₂ + Cl₂ ⇌ 2 HCl",
+    "CaCO₃ ⇌ CaO + CO₂"
+   ],
+   "answer": 0,
+   "explain": "Three gas molecules become two.",
+   "feedback": [
+    null,
+    "Two on each side: squeezing does nothing.",
+    "Gas is on the right only, so squeezing pushes it left."
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "scene",
+   "title": "Push 2: the heat problem",
+   "alt": "A slider between cold and hot. Cold gives more ammonia but too slowly; hot is fast but gives little.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 200H290",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 60C120 70 160 150 286 184",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 186C160 176 210 90 286 56",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "yl",
+     "shape": "text",
+     "x": 96,
+     "y": 46,
+     "text": "How much",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 262,
+     "y": 40,
+     "text": "How fast",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 70,
+     "y": 228,
+     "text": "Cold",
+     "size": 15
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 280,
+     "y": 228,
+     "text": "Hot",
+     "size": 15
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 176,
+     "y": 200,
+     "r": 11,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "kl",
+     "shape": "text",
+     "x": 176,
+     "y": 228,
+     "text": "450 °C",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Making ammonia gives off heat, so warming pushes the balance **back**. Cold is best for how much you get."
+    },
+    {
+     "md": "But cold is hopelessly slow: that triple bond is a huge hill. So they pick a middle, about **450 °C**, and add an **iron catalyst**.",
+     "set": {
+      "k": {
+       "o": 1
+      },
+      "kl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And they keep taking the ammonia out as it forms, so the reaction never gets to rest. Unused gas goes around again."
+    }
+   ]
+  },
+  {
+   "id": "why450",
+   "type": "choice",
+   "prompt": "Why not run it at room temperature, where the balance is better?",
+   "options": [
+    "It would take practically forever",
+    "It would make far too much of it",
+    "The iron would melt in the cold"
+   ],
+   "answer": 0,
+   "explain": "Balance says how much, not how soon.",
+   "feedback": [
+    null,
+    "Too much is not a factory's problem.",
+    "Cold never melts anything."
+   ],
+   "pic": {
+    "scene": "trap",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "k": {
+     "o": 1
+    },
+    "kl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "k",
+   "type": "scene",
+   "title": "A number for the balance: K",
+   "alt": "K is products over reactants.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "K = products ÷ reactants",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 120H120Q130 120 130 130V190Q130 200 120 200H70Q60 200 60 190V130Q60 120 70 120Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 120H270Q280 120 280 130V190Q280 200 270 200H220Q210 200 210 190V130Q210 120 220 120Z",
+     "color": "lav"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 95,
+     "y": 224,
+     "text": "Reactants",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 245,
+     "y": 224,
+     "text": "Products",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 110,
+     "text": "K = 1",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every reaction has a number for where it settles, **K**. Around 1, both sides are about even."
+    },
+    {
+     "md": "A big K means nearly all products. A tiny K means it hardly leaves the start.",
+     "ask": "How exactly is it worked out?",
+     "more": "Multiply the concentrations of the products and divide by those of the reactants. A 3 in front becomes a power of 3. For ammonia: K = [NH₃]² ÷ ([N₂] × [H₂]³). Square brackets mean “concentration of”. Only temperature changes K.",
+     "set": {
+      "a": {
+       "s": 0.5,
+       "x": 48,
+       "y": 80
+      },
+      "b": {
+       "s": 1
+      },
+      "m": {
+       "text": "K = 1,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "k-n",
+   "type": "input",
+   "prompt": "At balance there are **{=20*n}** of product and **2** of reactant, for a simple A ⇌ B. What is K?",
+   "answer": "=10*n",
+   "unit": "",
+   "explain": "{=20*n} ÷ 2 = {=10*n}, so it leans to the products.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Squeezing favors the side with {{fewer}} gas molecules. Warming favors the side that {{takes in}} heat. A catalyst changes only the {{speed}}.",
+   "distractors": [
+    "more",
+    "balance"
+   ],
+   "explain": "Three pushes, and only two of them move the balance."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how did half of your nitrogen get into you?",
+   "options": [
+    "Air to ammonia to crops to you",
+    "Straight from the air you breathe",
+    "From the plastic around your food"
+   ],
+   "answer": 0,
+   "explain": "Fertilizer from this one reaction grows the food of about half the people alive.",
+   "feedback": [
+    null,
+    "You breathe all of it out again.",
+    "Hardly any plastic wrap has nitrogen in it."
+   ],
+   "label": "Back to your body"
+  },
+  {
+   "id": "iron",
+   "type": "choice",
+   "prompt": "What does the iron catalyst do to the amount of ammonia at balance?",
+   "options": [
+    "Nothing, you only get there sooner",
+    "It doubles the amount you can get",
+    "It lowers the amount a little"
+   ],
+   "answer": 0,
+   "explain": "It speeds up both directions equally.",
+   "feedback": [
+    null,
+    "It can't move the balance.",
+    "It can't move the balance."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "draw",
+   "type": "choice",
+   "prompt": "Why do they keep taking the ammonia out?",
+   "options": [
+    "So the reaction keeps making more",
+    "So the pressure can climb higher",
+    "So the iron doesn't get used up"
+   ],
+   "answer": 0,
+   "explain": "Take away a product and the balance shifts to replace it.",
+   "feedback": [
+    null,
+    "Taking gas out lowers it.",
+    "A catalyst isn't used up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bean",
+   "type": "choice",
+   "prompt": "Farmers plant beans between crops of corn. What do beans add?",
+   "options": [
+    "Usable nitrogen from bacteria",
+    "Extra oxygen from their leaves",
+    "Iron to work as a catalyst"
+   ],
+   "answer": 0,
+   "explain": "Bacteria in the bumps on their roots do Haber's reaction at soil temperature, with an enzyme.",
+   "feedback": [
+    null,
+    "Corn has enough in the air.",
+    "It isn't for the soil."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "smallk",
+   "type": "choice",
+   "prompt": "A reaction has K = 0.00001. What does that tell you?",
+   "options": [
+    "Hardly any product forms",
+    "It gives product very slowly",
+    "It gives off too much heat"
+   ],
+   "answer": 0,
+   "explain": "K says where, not when.",
+   "feedback": [
+    null,
+    "K says nothing about speed.",
+    "K doesn't tell you that directly."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "moles",
+   "type": "input",
+   "prompt": "N₂ + 3 H₂ → 2 NH₃. How many moles of NH₃ can you get from **{=9*n} moles** of H₂, if it all reacts?",
+   "answer": "=6*n",
+   "unit": "moles",
+   "explain": "Every 3 H₂ give 2 NH₃.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ship",
+   "type": "choice",
+   "prompt": "At 35,000 feet, lungs would get far less oxygen into the blood. What does the cabin do about it?",
+   "options": [
+    "Raises the air pressure",
+    "Warms up the cabin air",
+    "Takes the nitrogen out"
+   ],
+   "answer": 0,
+   "explain": "More pressure pushes O₂ + Hb toward the side with less gas.",
+   "feedback": [
+    null,
+    "Warmth alone wouldn't help.",
+    "That air would be a fire risk."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
