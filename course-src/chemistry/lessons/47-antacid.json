@@ -1,0 +1,629 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "burn",
+   "type": "scene",
+   "title": "How does a chalk tablet stop heartburn?",
+   "alt": "A stomach with acid splashing up, and a white tablet.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 20V60C130 90 90 90 84 140C78 200 150 220 200 200C250 182 262 120 230 96C210 80 180 96 160 84C152 78 152 60 152 20Z",
+     "color": "pink"
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 12,
+     "max": 12,
+     "box": [
+      100,
+      130,
+      130,
+      60
+     ]
+    },
+    {
+     "id": "up",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 3,
+     "max": 3,
+     "box": [
+      134,
+      30,
+      14,
+      60
+     ],
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "ball",
+     "x": 290,
+     "y": 60,
+     "r": 20,
+     "color": "white"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your stomach is full of hydrochloric acid, pH 1 to 2. It has a tough lining. Your food pipe doesn't."
+    },
+    {
+     "md": "When acid splashes up, it burns. You chew a tablet that's basically **chalk**, and a minute later it's gone. How?",
+     "set": {
+      "up": {
+       "o": 1
+      },
+      "l": {
+       "text": "Acid in the wrong place"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cancel",
+   "type": "scene",
+   "title": "H⁺ meets OH⁻",
+   "alt": "H plus and OH minus join to make water.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 80,
+     "y": 110,
+     "r": 18,
+     "color": "white",
+     "text": "H⁺",
+     "size": 12
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 250,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0
+      ],
+      [
+       "H",
+       14,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "s": 1.3
+    },
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 170,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.3,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "H⁺ + OH⁻",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "The trick is to give the H⁺ something it likes better than you."
+    },
+    {
+     "md": "With a base that has OH⁻, the two join into plain **water**. Acid gone, base gone. That's **neutralization**.",
+     "set": {
+      "h": {
+       "o": 0
+      },
+      "o": {
+       "o": 0
+      },
+      "w": {
+       "o": 1
+      },
+      "l": {
+       "text": "H₂O"
+      }
+     }
+    },
+    {
+     "md": "What's left of each pairs up as a **salt**. HCl + NaOH → NaCl + H₂O. Two dangerous liquids make salt water.",
+     "ask": "Could you try that at home?",
+     "more": "No. Lye, NaOH, burns skin and eyes badly, and mixing gives off a lot of heat. In the right amounts the result is harmless. A bit too much of either and it isn't."
+    }
+   ]
+  },
+  {
+   "id": "prod",
+   "type": "choice",
+   "prompt": "An acid and a base with OH⁻ always make a salt and what else?",
+   "options": [
+    "Water",
+    "Oxygen",
+    "Carbon"
+   ],
+   "answer": 0,
+   "explain": "H⁺ + OH⁻ → H₂O.",
+   "feedback": [
+    null,
+    "No gas comes from H⁺ and OH⁻.",
+    "Neither has any carbon."
+   ],
+   "pic": {
+    "scene": "cancel",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "h": {
+     "o": 0
+    },
+    "o": {
+     "o": 0
+    },
+    "w": {
+     "o": 1
+    },
+    "l": {
+     "text": "H₂O"
+    }
+   }
+  },
+  {
+   "id": "name-salt",
+   "type": "choice",
+   "prompt": "KOH + HNO₃ → H₂O + …?",
+   "options": [
+    "KNO₃",
+    "KCl",
+    "NaNO₃"
+   ],
+   "answer": 0,
+   "explain": "The K and the NO₃ are left over and pair up.",
+   "feedback": [
+    null,
+    "There's no chlorine on the left.",
+    "There's no sodium on the left."
+   ],
+   "review": false
+  },
+  {
+   "id": "chalk",
+   "type": "scene",
+   "title": "Why you burp",
+   "alt": "Chalk takes two H plus and turns into water and carbon dioxide.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 110,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "s": 1.1
+    },
+    {
+     "id": "ca",
+     "shape": "text",
+     "x": 110,
+     "y": 200,
+     "text": "CaCO₃, chalk",
+     "size": 15
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 220,
+     "y": 80,
+     "r": 13,
+     "color": "white",
+     "text": "H⁺",
+     "size": 12
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 220,
+     "y": 130,
+     "r": 13,
+     "color": "white",
+     "text": "H⁺",
+     "size": 12
+    },
+    {
+     "id": "w",
+     "shape": "mol",
+     "x": 120,
+     "y": 110,
+     "atoms": [
+      [
+       "O",
+       0,
+       -5
+      ],
+      [
+       "H",
+       -19,
+       12
+      ],
+      [
+       "H",
+       19,
+       12
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "s": 1.1,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "mol",
+     "x": 240,
+     "y": 70,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 0.9,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 240,
+     "y": 200,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Chalk has no OH⁻, but its carbonate, CO₃²⁻, happily takes H⁺ too: **two** of them."
+    },
+    {
+     "md": "Then it falls apart into water and CO₂ gas. That's the burp.",
+     "set": {
+      "c": {
+       "o": 0
+      },
+      "h1": {
+       "o": 0
+      },
+      "h2": {
+       "o": 0
+      },
+      "w": {
+       "o": 1
+      },
+      "g": {
+       "o": 1
+      },
+      "ca": {
+       "text": "Water"
+      },
+      "l": {
+       "text": "CO₂ gas"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "type": "balance",
+   "prompt": "Balance what the tablet does in your stomach.",
+   "reactants": [
+    "CaCO3",
+    "HCl"
+   ],
+   "products": [
+    "CaCl2",
+    "H2O",
+    "CO2"
+   ],
+   "explain": "CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. One chalk takes care of two acids.",
+   "hint": "CaCl₂ needs two Cl."
+  },
+  {
+   "id": "moles",
+   "type": "input",
+   "prompt": "A tablet has **{=5*n}** millimoles of chalk (a millimole is a thousandth of a mole). How many millimoles of HCl can it take care of?",
+   "answer": "=10*n",
+   "unit": "millimoles",
+   "explain": "Two HCl for every CaCO₃.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=5*n",
+     "feedback": "Look at the recipe: 2 HCl for each CaCO₃."
+    }
+   ]
+  },
+  {
+   "id": "why-not",
+   "type": "choice",
+   "prompt": "Why not cure heartburn with a strong base such as lye?",
+   "options": [
+    "Any extra would burn you too",
+    "It can't react with an acid",
+    "It would make too much water"
+   ],
+   "answer": 0,
+   "explain": "A strong base in excess is as harmful as the acid. Chalk barely dissolves, so extra just sits there.",
+   "feedback": [
+    null,
+    "It reacts at once, with a lot of heat.",
+    "A few drops of water are no trouble."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Acid plus base gives a {{salt}} and {{water}}. With a carbonate you also get {{CO₂}} gas.",
+   "distractors": [
+    "sugar",
+    "oxygen"
+   ],
+   "explain": "It's all H⁺ finding a new home."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does chalk stop the burning?",
+   "options": [
+    "It takes the H⁺ and turns into gas and water",
+    "It coats the food pipe with a layer of stone",
+    "It cools the acid down until it stops stinging"
+   ],
+   "answer": 0,
+   "explain": "Fewer loose H⁺, higher pH, no more burn.",
+   "feedback": [
+    null,
+    "It dissolves as it works.",
+    "Heartburn isn't heat, whatever it feels like."
+   ],
+   "label": "Back to your chest"
+  },
+  {
+   "id": "volcano",
+   "type": "choice",
+   "prompt": "Baking soda and vinegar foam up. What's in the bubbles?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Vinegar vapor"
+   ],
+   "answer": 0,
+   "explain": "Baking soda is NaHCO₃, half a carbonate. It takes one H⁺ and lets go of CO₂.",
+   "feedback": [
+    null,
+    "Neither one gives off oxygen.",
+    "You'd smell only a little of that."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "marble",
+   "type": "choice",
+   "prompt": "Acid rain wears away marble statues but not granite ones. Why?",
+   "options": [
+    "Marble is the same stuff as chalk",
+    "Granite is too heavy to dissolve",
+    "Marble is softer than rain water"
+   ],
+   "answer": 0,
+   "explain": "It's calcium carbonate, so each H⁺ carries off a bit. Geologists test rock with a drop of acid: fizz means carbonate.",
+   "feedback": [
+    null,
+    "Weight isn't what protects it.",
+    "Rain itself does little. The acid does."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "bee",
+   "type": "choice",
+   "prompt": "A lake has gone acid. What do they dump in from planes?",
+   "options": [
+    "Ground limestone",
+    "Ordinary table salt",
+    "A strong acid"
+   ],
+   "answer": 0,
+   "explain": "Limestone is calcium carbonate too. It takes H⁺ gently and can't overshoot by much.",
+   "feedback": [
+    null,
+    "Salt has no taste for H⁺.",
+    "That makes it worse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "spill",
+   "type": "choice",
+   "prompt": "You spill drain cleaner, a strong base, on your arm. First step?",
+   "options": [
+    "Rinse with lots of water",
+    "Pour some vinegar over it",
+    "Put a chalk paste on it"
+   ],
+   "answer": 0,
+   "explain": "Get it off and thin it out. Neutralizing on skin gives off heat, right on the burn.",
+   "feedback": [
+    null,
+    "That heats the burn, and wastes time.",
+    "Chalk doesn't touch a base."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "mag",
+   "type": "input",
+   "prompt": "Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O. How many moles of HCl do **{=n}** moles of Mg(OH)₂ take up?",
+   "answer": "=2*n",
+   "unit": "moles",
+   "explain": "Each has two OH⁻, and each OH⁻ takes one H⁺.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     4
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "salt-neutral",
+   "type": "truefalse",
+   "prompt": "“Salt” in chemistry only means table salt.",
+   "answer": false,
+   "explain": "It's any pair of ions left over from an acid and a base: chalk, gypsum, saltpeter and thousands more.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

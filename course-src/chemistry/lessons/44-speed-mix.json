@@ -1,0 +1,278 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "stick",
+   "type": "scene",
+   "title": "The light in a glow stick",
+   "alt": "A plastic stick that starts to glow after it is bent.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 200L270 70",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 183L200 115",
+     "color": "white",
+     "line": 8
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 200L270 70",
+     "color": "leaf",
+     "line": 34,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Inside a glow stick is a thin glass tube in a second liquid. Bend it, the glass snaps, the liquids meet."
+    },
+    {
+     "md": "It shines for hours, with no battery and no flame. Every knob from this unit works on it.",
+     "set": {
+      "gl": {
+       "o": 0.95
+      },
+      "in": {
+       "o": 0.25
+      },
+      "l": {
+       "text": "Snap, shake, glow"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "snap",
+   "type": "choice",
+   "prompt": "Why doesn't it glow before you bend it?",
+   "options": [
+    "The two liquids can't collide",
+    "The hill is too high in there",
+    "It's too dark inside the tube"
+   ],
+   "answer": 0,
+   "explain": "No contact, no collisions, no reaction.",
+   "feedback": [
+    null,
+    "The hill is the same after the snap.",
+    "Light isn't what starts it."
+   ],
+   "pic": {
+    "scene": "stick",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "gl": {
+     "o": 0.95
+    },
+    "in": {
+     "o": 0.25
+    }
+   },
+   "review": false
+  },
+  {
+   "id": "freezer",
+   "type": "choice",
+   "prompt": "You put a glowing stick in the freezer. What happens?",
+   "options": [
+    "It dims, but lasts far longer",
+    "It glows brighter for longer",
+    "It goes out and is used up"
+   ],
+   "answer": 0,
+   "explain": "Colder means slower: less light each second, but for many more hours.",
+   "feedback": [
+    null,
+    "It can't have both. The same amount of light is spread out.",
+    "Warm it up and it's back."
+   ],
+   "review": false
+  },
+  {
+   "id": "last",
+   "type": "input",
+   "prompt": "At 20 °C it lasts **8 hours**. By the rule of thumb, how many hours at **0 °C**?",
+   "answer": 32,
+   "unit": "hours",
+   "explain": "Two steps of 10 °C colder: 8 → 16 → 32.",
+   "review": false
+  },
+  {
+   "id": "hot-w",
+   "type": "choice",
+   "prompt": "In hot water it's bright, but gone in an hour. What did the heat **not** change?",
+   "options": [
+    "The total amount of light",
+    "The speed of the reaction",
+    "How hard the molecules hit"
+   ],
+   "answer": 0,
+   "explain": "The ingredients set the total. Heat only spends them faster.",
+   "feedback": [
+    null,
+    "It went much faster.",
+    "That's just what heat does."
+   ],
+   "review": false
+  },
+  {
+   "id": "cat",
+   "type": "choice",
+   "prompt": "The maker adds a pinch of a salt to the liquid that speeds it up without being used. What is it?",
+   "options": [
+    "A catalyst",
+    "A product",
+    "A reactant"
+   ],
+   "answer": 0,
+   "explain": "It lowers the hill. Makers tune how long a stick lasts with it.",
+   "feedback": [
+    null,
+    "Products come out of the reaction.",
+    "Reactants get used up."
+   ],
+   "review": false
+  },
+  {
+   "id": "half-g",
+   "type": "input",
+   "prompt": "The glow halves every **2 hours**. What percent of the first brightness is left after **6 hours**?",
+   "answer": 12.5,
+   "unit": "%",
+   "explain": "100 → 50 → 25 → 12.5.",
+   "review": false
+  },
+  {
+   "id": "why-dim",
+   "type": "choice",
+   "prompt": "Why does it dim slowly rather than switch off?",
+   "options": [
+    "Fewer molecules are left to collide",
+    "The plastic soaks up more and more",
+    "The glass tube slowly closes again"
+   ],
+   "answer": 0,
+   "explain": "Lower concentration, fewer hits, less light.",
+   "feedback": [
+    null,
+    "Clear plastic doesn't change that fast.",
+    "Broken glass doesn't heal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rev",
+   "type": "choice",
+   "prompt": "The reaction lets CO₂ gas form, and it stays in the liquid. Would the stick glow again if you waited?",
+   "options": [
+    "No, almost none of it runs back",
+    "Yes, each reaction runs back",
+    "Yes, if it's shaken enough"
+   ],
+   "answer": 0,
+   "explain": "Its K is huge: it lies far to the side of the products.",
+   "feedback": [
+    null,
+    "In principle, but far too little to see.",
+    "Shaking only mixes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "crush",
+   "type": "choice",
+   "prompt": "You crush a pill to make it work faster. Which knob is that?",
+   "options": [
+    "Surface area",
+    "Temperature",
+    "A catalyst"
+   ],
+   "answer": 0,
+   "explain": "More outside, more hits. (Some pills must never be crushed, or a day's dose comes at once.)",
+   "feedback": [
+    null,
+    "It stays as warm as you.",
+    "Nothing was added."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sealed-b",
+   "type": "choice",
+   "prompt": "A sealed jar holds a little water. After a day, the drops on the lid stay the same size. Why?",
+   "options": [
+    "Water leaves and returns at one speed",
+    "All the water in the jar has frozen up",
+    "The lid has soaked up what it can hold"
+   ],
+   "answer": 0,
+   "explain": "Dynamic equilibrium again.",
+   "feedback": [
+    null,
+    "It's room temperature.",
+    "Metal and glass don't soak."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "add",
+   "type": "choice",
+   "prompt": "A ⇌ B is in balance. You add a lot of A. What happens?",
+   "options": [
+    "Some A turns into B",
+    "Some B turns into A",
+    "Nothing at all changes"
+   ],
+   "answer": 0,
+   "explain": "The balance undoes your push by using up A.",
+   "feedback": [
+    null,
+    "That's what adding B does.",
+    "A push always moves it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "k-cat",
+   "type": "truefalse",
+   "prompt": "A catalyst gives you more product in the end.",
+   "answer": false,
+   "explain": "Only sooner. The balance stays where it was.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

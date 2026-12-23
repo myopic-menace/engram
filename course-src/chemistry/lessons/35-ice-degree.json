@@ -1,0 +1,553 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "degree",
+   "type": "scene",
+   "title": "What changes between 31 °F and 33 °F?",
+   "alt": "An ice cube beside a thermometer reading 31 degrees.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "path",
+     "x": 120,
+     "y": 120,
+     "d": "M-32 -50H32Q50 -50 50 -32V32Q50 50 32 50H-32Q-50 50 -50 32V-32Q-50 -50 -32 -50Z",
+     "color": "sky",
+     "rot": -8
+    },
+    {
+     "id": "pd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 186C30 166 210 166 210 186C210 206 30 206 30 186Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 270,
+     "y": 110,
+     "text": "31 °F",
+     "size": 26
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 270,
+     "y": 144,
+     "text": "Stays ice",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "At 31 °F an ice cube can sit outside for a week. At 33 °F it always turns into a puddle."
+    },
+    {
+     "md": "Two degrees apart, and opposite answers. The water molecules are the same. So who decides?",
+     "set": {
+      "i": {
+       "s": 0.6,
+       "y": 150
+      },
+      "pd": {
+       "o": 0.9
+      },
+      "n": {
+       "text": "33 °F"
+      },
+      "l": {
+       "text": "Always melts"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tug",
+   "type": "scene",
+   "title": "A tug of war",
+   "alt": "A rope between two teams: low energy on the left and more ways on the right.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 120H280",
+     "color": "sand",
+     "line": 7
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 110,
+     "y": 120,
+     "r": 14,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 60,
+     "y": 120,
+     "r": 30,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 280,
+     "y": 120,
+     "r": 30,
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 70,
+     "y": 178,
+     "text": "Low energy",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "al2",
+     "shape": "text",
+     "x": 70,
+     "y": 200,
+     "text": "wants ice",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 262,
+     "y": 178,
+     "text": "More ways",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "bl2",
+     "shape": "text",
+     "x": 262,
+     "y": 200,
+     "text": "wants water",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 84V96",
+     "color": "white",
+     "line": 3
+    }
+   ],
+   "frames": [
+    {
+     "md": "In ice, water molecules hold on tightly. That's the **lowest energy**, and things tend to run downhill."
+    },
+    {
+     "md": "In water they tumble about in countless ways. That's **more entropy**, and things tend to spread out.",
+     "set": {
+      "k": {
+       "x": 230
+      }
+     }
+    },
+    {
+     "md": "So there are two pulls in every change. Heat decides which side is stronger.",
+     "set": {
+      "k": {
+       "x": 170
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "type": "choice",
+   "prompt": "Which pull makes water **evaporate**, even though that costs energy?",
+   "options": [
+    "More ways to be",
+    "Lower energy",
+    "The weight of air"
+   ],
+   "answer": 0,
+   "explain": "Vapor can be anywhere, so spreading wins, though pulling molecules apart costs heat.",
+   "feedback": [
+    null,
+    "Vapor has more energy than liquid, not less.",
+    "Air's push holds it back."
+   ]
+  },
+  {
+   "id": "dg",
+   "type": "scene",
+   "title": "Heat makes the spreading count more",
+   "alt": "A bar for the energy cost of melting stays the same. A bar for spreading grows with temperature.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 200H290",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 100H132Q140 100 140 108V192Q140 200 132 200H88Q80 200 80 192V108Q80 100 88 100Z",
+     "color": "sky"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M208 130H252Q260 130 260 138V192Q260 200 252 200H208Q200 200 200 192V138Q200 130 208 130Z",
+     "color": "amber"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M208 76H252Q260 76 260 84V128Q260 136 252 136H208Q200 136 200 128V84Q200 76 208 76Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 110,
+     "y": 226,
+     "text": "Energy cost",
+     "size": 14
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 230,
+     "y": 226,
+     "text": "Spreading × T",
+     "size": 14
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Cold: stays ice",
+     "size": 18,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Melting costs a fixed amount of energy. The gain from spreading is multiplied by the **temperature**, in kelvin."
+    },
+    {
+     "md": "Warm it up and the spreading side grows. The moment it wins, the ice melts. That moment is **32 °F**.",
+     "set": {
+      "s2": {
+       "o": 1
+      },
+      "l": {
+       "text": "Warm: it melts"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hot",
+   "type": "choice",
+   "prompt": "Why does heat favor melting?",
+   "options": [
+    "It boosts the spreading side",
+    "It lowers the energy cost to zero",
+    "It makes the ice heavier"
+   ],
+   "answer": 0,
+   "explain": "T multiplies the entropy, so it counts for more the warmer it gets.",
+   "feedback": [
+    null,
+    "The cost stays about the same.",
+    "Weight doesn't change."
+   ],
+   "pic": {
+    "scene": "dg",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "s2": {
+     "o": 1
+    },
+    "l": {
+     "text": "Warm: it melts"
+    }
+   }
+  },
+  {
+   "id": "gibbs",
+   "type": "scene",
+   "title": "One number that decides",
+   "alt": "The formula: delta G equals delta H minus T times delta S.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 84,
+     "text": "ΔG = ΔH − T × ΔS",
+     "size": 28,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 76,
+     "y": 124,
+     "text": "Result",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 154,
+     "y": 124,
+     "text": "Energy cost",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 250,
+     "y": 124,
+     "text": "T × spreading",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take the energy cost, subtract the spreading gain. What's left is called **ΔG**, the free energy change. (Δ means “change in”.)"
+    },
+    {
+     "md": "If ΔG comes out **negative**, it goes by itself. If it's positive, it won't. At zero, both sides balance: ice and water side by side.",
+     "ask": "What does “free” mean?",
+     "more": "It's the energy left over that's free to do work, like moving a muscle or running a battery. Your cells spend ATP because breaking it up has a strongly negative ΔG.",
+     "set": {
+      "m": {
+       "text": "Below zero: happens by itself"
+      },
+      "p": {
+       "text": "Above zero: doesn't"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "input",
+   "prompt": "A change costs **6,000** in energy. Its spreading is **20** and the temperature is **{=250+50*n} K**. What is ΔG?",
+   "answer": "=1000-1000*n",
+   "unit": "",
+   "explain": "6,000 − {=250+50*n} × 20 = {=1000-1000*n}.",
+   "vars": {
+    "n": [
+     0,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=1000*n-1000",
+     "feedback": "Check the sign: it's the cost minus the spreading gain."
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "type": "choice",
+   "prompt": "ΔG comes out as −400. What happens?",
+   "options": [
+    "It goes by itself",
+    "It never goes",
+    "It needs constant pushing"
+   ],
+   "answer": 0,
+   "explain": "Below zero means downhill overall.",
+   "feedback": [
+    null,
+    "That's for a positive ΔG.",
+    "That's for a positive ΔG, too."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A change happens by itself when ΔG is {{negative}}. Low energy pulls one way, {{entropy}} the other, and {{temperature}} decides how much it counts.",
+   "distractors": [
+    "positive",
+    "weight"
+   ],
+   "explain": "ΔG = ΔH − TΔS."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So who decides between 31 and 33 °F?",
+   "options": [
+    "Temperature tips the balance",
+    "The ice gets old and gives up",
+    "The air around it gets wetter"
+   ],
+   "answer": 0,
+   "explain": "At 32 °F energy and spreading are exactly even. A nudge either way settles it.",
+   "feedback": [
+    null,
+    "Ice a million years old is fine in Antarctica.",
+    "Dry air melts it just the same."
+   ],
+   "label": "Back to the ice cube"
+  },
+  {
+   "id": "pack2",
+   "type": "choice",
+   "prompt": "A cold pack takes in heat, yet its beads dissolve by themselves. How?",
+   "options": [
+    "Spreading out beats the energy cost",
+    "The squeeze of your hand keeps it going",
+    "It borrows energy from the plastic bag"
+   ],
+   "answer": 0,
+   "explain": "Loose ions in water have vastly more ways to be. ΔG is still negative.",
+   "feedback": [
+    null,
+    "One squeeze only breaks the inner bag.",
+    "It takes heat, but that's the cost, not the cause."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "diamond",
+   "type": "choice",
+   "prompt": "For diamond turning into pencil graphite, ΔG is negative. So why do rings last?",
+   "options": [
+    "It's allowed, but terribly slow",
+    "Gold keeps the diamond stable",
+    "The sum must have been wrong"
+   ],
+   "answer": 0,
+   "explain": "ΔG says **whether**, not **how fast**. Speed is the next unit.",
+   "feedback": [
+    null,
+    "Loose diamonds last just as long.",
+    "It's right: graphite is the winner, in theory."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "t0",
+   "type": "input",
+   "prompt": "A substance costs **{=2000*n}** to melt and gains **10** in spreading. At what temperature do they balance?",
+   "answer": "=200*n",
+   "unit": "K",
+   "explain": "{=2000*n} ÷ 10 = {=200*n}. Below that it's solid, above it's liquid.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "hint": "Balance means cost = T × 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "both",
+   "type": "choice",
+   "prompt": "A fire gives off heat **and** makes lots of gas. What does that say about ΔG?",
+   "options": [
+    "Negative at every temperature",
+    "Negative only when it's cold",
+    "Positive until it's very hot"
+   ],
+   "answer": 0,
+   "explain": "Both pulls go the same way, so nothing holds it back once it's lit.",
+   "feedback": [
+    null,
+    "Cold isn't needed. Heat helps it too.",
+    "It only needs a spark to start."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "egg",
+   "type": "choice",
+   "prompt": "Heat makes egg white unfold and set. In terms of the tug of war, why does heat unfold a protein?",
+   "options": [
+    "An unfolded chain has more ways to be",
+    "The chain gets heavier when it is hot",
+    "Heat glues the folded chain together"
+   ],
+   "answer": 0,
+   "explain": "One folded shape, endless unfolded ones. Enough heat and the many win. It's why a very high fever is dangerous.",
+   "feedback": [
+    null,
+    "Weight stays the same.",
+    "It pulls it loose. Afterward the loose chains tangle."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "zero",
+   "type": "truefalse",
+   "prompt": "At exactly 32 °F, ice and water can sit together and neither one wins.",
+   "answer": true,
+   "explain": "ΔG is zero there. That's why ice water holds steady at 32 °F.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

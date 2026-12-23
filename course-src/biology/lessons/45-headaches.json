@@ -1,0 +1,734 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "Four people and a dog, all with a headache. Why isn't it the flu?",
+   "alt": "A house in a snowstorm with a family inside and a generator running in the attached garage.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 120L150 40L260 120V230H40Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "ga",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M264 150H328Q332 150 332 154V226Q332 230 328 230H264Q260 230 260 226V154Q260 150 264 150Z",
+     "color": "slate",
+     "o": 0.35
+    },
+    {
+     "id": "ge",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M283 196H309Q314 196 314 201V217Q314 222 309 222H283Q278 222 278 217V201Q278 196 283 196Z",
+     "color": "amber"
+    },
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 80,
+     "y": 168,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.4
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 122,
+     "y": 168,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.4
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 164,
+     "y": 184,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.28
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 196,
+     "y": 184,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.28
+    },
+    {
+     "id": "dog",
+     "shape": "path",
+     "x": 230,
+     "y": 212,
+     "d": "M-22 -4C-22 -12 -12 -12 -8 -8H12L20 -16L28 -8L22 -2V14H16V4H-10V14H-16V2Z",
+     "color": "sand",
+     "s": 0.8
+    },
+    {
+     "id": "co",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 26,
+     "box": [
+      50,
+      96,
+      196,
+      120
+     ],
+     "seed": 3
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 272,
+     "y": 186,
+     "to": [
+      -34,
+      -14
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 254,
+     "text": "Power's out",
+     "size": 15
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 296,
+     "y": 142,
+     "text": "Garage",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "A winter storm took the power out. By evening the whole family has a headache and feels sick. The dog can hardly stand."
+    },
+    {
+     "md": "Nobody has a **fever**. In the driveway, waiting for help, they start to feel better."
+    },
+    {
+     "md": "In the garage a generator is running. Its exhaust holds **carbon monoxide**, CO: no color, no smell, no warning.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "co": {
+       "n": 26
+      },
+      "tt": {
+       "text": "Carbon monoxide"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flu",
+   "type": "choice",
+   "prompt": "Which clue speaks most against the flu?",
+   "options": [
+    "They feel better outdoors",
+    "They all became ill on one day",
+    "They feel sick to their stomachs"
+   ],
+   "answer": 0,
+   "explain": "Germs come along to the driveway. Bad air stays in the house. The dog is a clue too.",
+   "feedback": [
+    null,
+    "A virus can go through a family in a day or two.",
+    "The flu does that as well."
+   ],
+   "review": false
+  },
+  {
+   "id": "seats",
+   "type": "scene",
+   "title": "It takes oxygen's seat",
+   "alt": "One hemoglobin molecule with four seats. Oxygen sits in them. Then carbon monoxide takes the seats and stays.",
+   "items": [
+    {
+     "id": "hb",
+     "shape": "ball",
+     "x": 170,
+     "y": 132,
+     "r": 66,
+     "color": "pink",
+     "o": 0.75
+    },
+    {
+     "id": "o0",
+     "shape": "path",
+     "x": 142,
+     "y": 104,
+     "d": "M-9 -7A7 7 0 1 1 -9 7A7 7 0 1 1 -9 -7ZM9 -7A7 7 0 1 1 9 7A7 7 0 1 1 9 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "o1",
+     "shape": "path",
+     "x": 198,
+     "y": 104,
+     "d": "M-9 -7A7 7 0 1 1 -9 7A7 7 0 1 1 -9 -7ZM9 -7A7 7 0 1 1 9 7A7 7 0 1 1 9 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "o2",
+     "shape": "path",
+     "x": 142,
+     "y": 160,
+     "d": "M-9 -7A7 7 0 1 1 -9 7A7 7 0 1 1 -9 -7ZM9 -7A7 7 0 1 1 9 7A7 7 0 1 1 9 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "o3",
+     "shape": "path",
+     "x": 198,
+     "y": 160,
+     "d": "M-9 -7A7 7 0 1 1 -9 7A7 7 0 1 1 -9 -7ZM9 -7A7 7 0 1 1 9 7A7 7 0 1 1 9 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "c0",
+     "shape": "ball",
+     "x": 142,
+     "y": 104,
+     "r": 12,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 198,
+     "y": 104,
+     "r": 12,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 142,
+     "y": 160,
+     "r": 12,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 198,
+     "y": 160,
+     "r": 12,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Hemoglobin: 4 seats",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each hemoglobin carries four oxygens, picks them up in the lungs and lets go in the body."
+    },
+    {
+     "md": "CO fits the same seats, and it holds on more than **200 times** tighter. A little in the air takes a lot of seats.",
+     "set": {
+      "o0": {
+       "o": 0
+      },
+      "o1": {
+       "o": 0
+      },
+      "o3": {
+       "o": 0
+      },
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It also makes the remaining oxygen hold on tighter, so tissues get even less.",
+     "set": {
+      "b": {
+       "text": "Blood is full, body is starving"
+      }
+     }
+    },
+    {
+     "md": "And it's **bright red**. A finger clip measures redness, so it can read a perfect 99.",
+     "ask": "So how do you find out?",
+     "more": "A blood test that tells the two apart, or a special clip that uses more colors of light. In the field, the story is the best clue: several people ill at once, and better outside.",
+     "set": {
+      "b": {
+       "text": "Finger clip says: 99%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clip",
+   "type": "choice",
+   "prompt": "The finger clip says 99%. What do you do?",
+   "options": [
+    "Give oxygen anyway and test the blood",
+    "Relax, since the blood is full of oxygen",
+    "Take the oxygen away, it's not needed"
+   ],
+   "answer": 0,
+   "explain": "Treat the story, not the number. The clip counts red, and CO is red.",
+   "feedback": [
+    null,
+    "The seats are full, but not of oxygen.",
+    "Oxygen is what pushes CO out."
+   ],
+   "pic": {
+    "scene": "seats",
+    "frame": 3,
+    "set": {}
+   },
+   "after": {
+    "o0": {
+     "o": 1
+    },
+    "o1": {
+     "o": 1
+    },
+    "o3": {
+     "o": 1
+    },
+    "c0": {
+     "o": 0
+    },
+    "c1": {
+     "o": 0
+    },
+    "c3": {
+     "o": 0
+    },
+    "b": {
+     "text": "With pure oxygen"
+    }
+   }
+  },
+  {
+   "id": "half",
+   "type": "input",
+   "prompt": "Breathing plain air, the CO in blood halves about every **5 hours**. On pure oxygen it takes about **80 minutes**. Someone starts at **{=8*n}%**. What's left after **160 minutes** of pure oxygen?",
+   "answer": "=2*n",
+   "unit": "%",
+   "explain": "Two halvings: {=8*n} → {=4*n} → {=2*n}. In plain air that takes 10 hours.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=4*n",
+     "feedback": "That's after 80 minutes. One more halving."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "Down to the last step of the chain",
+   "alt": "Five rows fill in, from the headache to the last step in the mitochondria.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 37,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 52,
+     "y": 42,
+     "text": "Person",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 208,
+     "y": 42,
+     "text": "Headache, sick, confused",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 87,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 52,
+     "y": 92,
+     "text": "Blood",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 208,
+     "y": 92,
+     "text": "Seats taken by CO",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 137,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 52,
+     "y": 142,
+     "text": "Cell",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 208,
+     "y": 142,
+     "text": "Electrons with nowhere to go",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 187,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 52,
+     "y": 192,
+     "text": "Energy",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 208,
+     "y": 192,
+     "text": "30 ATP per sugar becomes 2",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 170,
+     "y": 237,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 52,
+     "y": 242,
+     "text": "Blood again",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 208,
+     "y": 242,
+     "text": "Lactate piles up",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The brain burns the most oxygen for its size, so it complains first.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Plenty of blood, plenty of air in the lungs. The delivery has failed.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Remember where oxygen works: it takes the used electrons at the **end** of the chain. CO also blocks that last step itself.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The chain backs up. Only the quick first step still runs.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So a sprint and a poisoned family leave the same trace in the blood.",
+     "set": {
+      "x4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Trace the poisoning in order.",
+   "items": [
+    "The generator gives off CO",
+    "CO takes the seats on hemoglobin",
+    "Little oxygen reaches the mitochondria",
+    "The electron chain backs up",
+    "Brain cells run short of ATP"
+   ],
+   "explain": "A wrong gas in the air, and four steps later a confused parent."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "CO takes the {{oxygen}} seats on hemoglobin. Without oxygen the chain in the {{mitochondria}} stops and {{ATP}} runs out.",
+   "distractors": [
+    "nucleus",
+    "sugar"
+   ],
+   "explain": "Everything you learned about oxygen, in one accident."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the whole family get the same headache?",
+   "options": [
+    "Their blood was full, but not of oxygen",
+    "They'd caught the same virus from the dog",
+    "The cold house had slowed their blood"
+   ],
+   "answer": 0,
+   "explain": "Never run a generator in a garage or near a window. A CO alarm costs less than dinner.",
+   "feedback": [
+    null,
+    "No fever, and better within minutes outdoors.",
+    "Being cold doesn't poison a dog."
+   ],
+   "label": "Back to the house"
+  },
+  {
+   "id": "baby",
+   "type": "choice",
+   "prompt": "The mother is pregnant. The unborn baby is in **more** danger than she is. Why?",
+   "options": [
+    "Its hemoglobin holds CO even tighter",
+    "It breathes the garage air directly",
+    "It needs no oxygen before it's born"
+   ],
+   "answer": 0,
+   "explain": "A baby's hemoglobin is built to pull oxygen from the mother's. It pulls CO the same way, and it clears more slowly.",
+   "feedback": [
+    null,
+    "All its gas comes through the mother's blood.",
+    "It needs plenty, and gets it through the cord."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "cyan",
+   "type": "choice",
+   "prompt": "Cyanide blocks the very end of the electron chain. Blood stays rich in oxygen, even in the **veins**. Why?",
+   "options": [
+    "The cells can't use the oxygen they're given",
+    "The heart pumps too fast to unload it",
+    "The poison makes extra oxygen in the blood"
+   ],
+   "answer": 0,
+   "explain": "Delivery is perfect, but the kitchen is closed. In CO poisoning it's mostly the delivery that fails.",
+   "feedback": [
+    null,
+    "The oxygen is there. Nothing is taking it.",
+    "It makes nothing. It jams a machine."
+   ],
+   "variants": [
+    {
+     "prompt": "An anemic person has half the usual hemoglobin. The finger clip says 99%. Is the body getting plenty?",
+     "options": [
+      "No, the few seats are full but there are too few",
+      "Yes, 99% means there's no shortage",
+      "No, because the clip can't work with pale blood"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "99% of half is still half.",
+      "It works fine. It answers a different question."
+     ],
+     "explain": "The clip gives the share of seats filled, not how many seats there are."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pressure",
+   "type": "choice",
+   "prompt": "In bad cases doctors use a chamber with pure oxygen at high pressure. What does the extra pressure do?",
+   "options": [
+    "Dissolves oxygen straight into the blood's water",
+    "Squeezes the CO out of the body through the skin",
+    "Pushes the blood faster through the veins"
+   ],
+   "answer": 0,
+   "explain": "Enough can dissolve to keep you alive for a while without hemoglobin. It also drives CO out faster.",
+   "feedback": [
+    null,
+    "It leaves through the lungs, like any gas in the blood.",
+    "The heart does the pushing. The chamber changes the air."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sprint",
+   "type": "choice",
+   "prompt": "After a sprint you also have lots of lactate, and it's harmless. Why is this case different?",
+   "options": [
+    "Here every organ is short, and it doesn't stop",
+    "This lactate is a different, poisonous kind",
+    "A sprint uses no oxygen anywhere in the body"
+   ],
+   "answer": 0,
+   "explain": "Lactate is the sign, not the killer. The missing ATP is.",
+   "feedback": [
+    null,
+    "It's the same molecule. Read it as a warning light.",
+    "Your heart and brain keep getting plenty."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chest",
+   "type": "choice",
+   "prompt": "The grandfather with narrow heart arteries has chest pain long before the others feel much. Why?",
+   "options": [
+    "His heart muscle was already short of oxygen",
+    "CO collects in narrow arteries first",
+    "Older blood holds more CO than young blood"
+   ],
+   "answer": 0,
+   "explain": "He had no reserve. A small loss is enough.",
+   "feedback": [
+    null,
+    "It spreads evenly through the blood.",
+    "The hemoglobin is the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smell",
+   "type": "truefalse",
+   "prompt": "You'd notice carbon monoxide by its smell.",
+   "answer": false,
+   "explain": "It has none. The exhaust smell comes from other gases, and they aren't always there.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "reef",
+   "type": "scene",
+   "title": "A coral reef turns white. Is it dead?",
+   "alt": "A brown-green coral full of tiny algae. In warm water the algae leave and the coral turns white.",
+   "items": [
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 -10H346Q350 -10 350 -6V276Q350 280 346 280H-6Q-10 280 -10 276V-6Q-10 -10 -6 -10Z",
+     "color": "deep",
+     "o": 0.5
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 150,
+     "y": 150,
+     "d": "M-60 60C-64 20 -80 10 -84 -20C-86 -34 -66 -36 -62 -22C-58 -6 -46 0 -40 8C-42 -20 -52 -40 -44 -60C-38 -72 -22 -66 -24 -52C-26 -34 -18 -18 -10 0C-6 -26 -12 -50 0 -70C8 -80 22 -72 18 -58C12 -40 12 -20 14 0C24 -14 30 -36 44 -48C56 -56 68 -42 58 -32C44 -18 38 8 36 24C52 10 60 -4 74 -10C86 -14 92 2 82 8C62 20 56 40 54 60Z",
+     "color": "white",
+     "s": 1.15
+    },
+    {
+     "id": "cc",
+     "shape": "path",
+     "x": 150,
+     "y": 150,
+     "d": "M-60 60C-64 20 -80 10 -84 -20C-86 -34 -66 -36 -62 -22C-58 -6 -46 0 -40 8C-42 -20 -52 -40 -44 -60C-38 -72 -22 -66 -24 -52C-26 -34 -18 -18 -10 0C-6 -26 -12 -50 0 -70C8 -80 22 -72 18 -58C12 -40 12 -20 14 0C24 -14 30 -36 44 -48C56 -56 68 -42 58 -32C44 -18 38 8 36 24C52 10 60 -4 74 -10C86 -14 92 2 82 8C62 20 56 40 54 60Z",
+     "color": "amber",
+     "s": 1.15,
+     "o": 0.85
+    },
+    {
+     "id": "al",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 5,
+     "n": 26,
+     "max": 26,
+     "box": [
+      84,
+      90,
+      130,
+      120
+     ],
+     "seed": 5
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 270,
+     "y": 70,
+     "d": "M-24 0C-14 -12 8 -12 18 -2L32 -12V12L18 2C8 12 -14 12 -24 0Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 290,
+     "y": 130,
+     "d": "M-24 0C-14 -12 8 -12 18 -2L32 -12V12L18 2C8 12 -14 12 -24 0Z",
+     "color": "coral",
+     "s": 0.8
+    },
+    {
+     "id": "su",
+     "shape": "flow",
+     "x": 30,
+     "y": 20,
+     "to": [
+      50,
+      60
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 276,
+     "y": 232,
+     "text": "Cool water",
+     "size": 15,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Coral is an **animal**. Its color comes from tiny algae living in its cells. They make sugar from sunlight and share it."
+    },
+    {
+     "md": "The coral pays with shelter and CO₂. It gets most of its food this way."
+    },
+    {
+     "md": "Then the water stays about 2°F too warm for weeks. The algae's machinery overheats and makes harmful chemicals. The coral **throws them out**.",
+     "set": {
+      "al": {
+       "n": 0
+      },
+      "cc": {
+       "o": 0.0
+      },
+      "tt": {
+       "text": "Too warm"
+      },
+      "su": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "White means **starving**, not yet dead. If it cools off soon, algae can move back in. If not, the reef dies, and the fish go.",
+     "set": {
+      "f1": {
+       "o": 0
+      },
+      "f2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "deal",
+   "type": "choice",
+   "prompt": "Coral and its algae trade. Which other pair works the same way?",
+   "options": [
+    "Beans and the bacteria in their roots",
+    "Tigers and the deer they hunt",
+    "Rabbits and the virus that kills them"
+   ],
+   "answer": 0,
+   "explain": "Both sides gain. One gives sugar, the other gives something its partner can't make or get.",
+   "feedback": [
+    null,
+    "Only one side gains there.",
+    "The rabbits gain nothing."
+   ],
+   "review": false
+  },
+  {
+   "id": "white",
+   "type": "choice",
+   "prompt": "A diver sees a white reef. What is the coral short of?",
+   "options": [
+    "Food",
+    "Oxygen",
+    "Salt"
+   ],
+   "answer": 0,
+   "explain": "No algae, no shared sugar. It can catch a little food with its tentacles, but not enough.",
+   "feedback": [
+    null,
+    "Warm water does hold less, but that isn't what turned it white.",
+    "The sea has plenty."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the reef's trouble in order.",
+   "items": [
+    "More CO₂ in the air holds heat",
+    "The sea gets warmer",
+    "The coral throws out its algae",
+    "The coral starves",
+    "Fish lose their home"
+   ],
+   "explain": "From a power plant to a parrotfish, one step at a time.",
+   "review": false
+  },
+  {
+   "id": "energy",
+   "type": "input",
+   "prompt": "Reef algae make **{=1000*n}** units of energy. About a **tenth** is passed on at each step. How much reaches a big fish that eats small fish that eat algae?",
+   "answer": "=10*n",
+   "unit": "units",
+   "explain": "{=1000*n} → {=100*n} in small fish → {=10*n} in the big one.",
+   "vars": {
+    "n": [
+     3,
+     5,
+     7
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "fishers",
+   "type": "choice",
+   "prompt": "On an overfished reef, seaweed grows over the coral. What had the fish been doing?",
+   "options": [
+    "Eating the seaweed",
+    "Feeding the coral",
+    "Cooling the water"
+   ],
+   "answer": 0,
+   "explain": "Same chain as otters, urchins and kelp, read from another side.",
+   "feedback": [
+    null,
+    "Algae feed coral. Fish keep it clean.",
+    "A fish can't do that."
+   ],
+   "variants": [
+    {
+     "prompt": "Urchins on a Caribbean reef died of a disease in the 1980s. Seaweed soon covered the coral. What had urchins been doing there?",
+     "options": [
+      "Grazing the seaweed down",
+      "Protecting the coral from sharks",
+      "Building the reef"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Sharks don't harm coral.",
+      "Corals build it themselves."
+     ],
+     "explain": "In the kelp forest urchins were the trouble. Here they were the gardeners. It depends on who eats what."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tough",
+   "type": "choice",
+   "prompt": "A few corals survive every hot summer. What could happen over many generations?",
+   "options": [
+    "Heat-proof corals could become common",
+    "Each coral slowly gets used to the heat",
+    "Nothing, corals can't evolve"
+   ],
+   "answer": 0,
+   "explain": "Natural selection again. The worry is that the sea is warming faster than corals have young.",
+   "feedback": [
+    null,
+    "Some do adjust a little. But the lasting change is in who leaves offspring.",
+    "Everything that varies and breeds can evolve."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "runoff",
+   "type": "choice",
+   "prompt": "Fertilizer reaches a reef. What's the first thing you'd expect?",
+   "options": [
+    "Algae in the open water bloom and shade the coral",
+    "Coral grows twice as fast on all of the extra food",
+    "Sharks come to feed on the fertilizer"
+   ],
+   "answer": 0,
+   "explain": "The lake story, in salt water.",
+   "feedback": [
+    null,
+    "Coral does best in clear, poor water.",
+    "It isn't food for animals."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "invader",
+   "type": "choice",
+   "prompt": "Lionfish from Asia were released in the Caribbean, where nothing eats them. What comes next?",
+   "options": [
+    "They multiply and small reef fish decline",
+    "They starve in the unfamiliar water",
+    "They turn into a local species at once"
+   ],
+   "answer": 0,
+   "explain": "Like rabbits in Australia: no old enemies, and prey that doesn't know them.",
+   "feedback": [
+    null,
+    "They eat almost anything that fits in their mouth.",
+    "That would take thousands of generations."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "matter",
+   "type": "truefalse",
+   "prompt": "In an ecosystem, atoms are used over and over, but energy has to keep coming in.",
+   "answer": true,
+   "explain": "Carbon and nitrogen go around. Energy arrives as light and leaves as heat.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "few",
+   "type": "choice",
+   "prompt": "Why does a reef have thousands of small fish and only a few sharks?",
+   "options": [
+    "Little energy is left at the top",
+    "Sharks need colder water",
+    "Small fish drive sharks away"
+   ],
+   "answer": 0,
+   "explain": "Same as tigers and deer.",
+   "feedback": [
+    null,
+    "Plenty of sharks live in warm reefs.",
+    "It's the other way around."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

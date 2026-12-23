@@ -1,6 +1,6 @@
 # Engram biology course (`ev.biology`)
 
-> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. The new course is `ev.biology2`.
+> **December 2026: the course described here no longer exists.** Ev's copy was lost and he chose to start fresh. Use this file only as an **outline of topics and their order**. The lesson style, step counts, step ids and picture rules below are out of date: follow `ENGRAM-COURSE-GUIDE.md`, and use `course-src/biology` as the model. The new course is `ev.biology2`, complete since 2.22.0: 49 lessons in 7 units.
 
 Status: **1.0.0 delivered 2026-11-15** as `ev.biology-1.0.0.zip`. Covers the whole Traveler Path biology track (Protocols.html § 9.1), B1–B10. First course written in the **thorough style** Ev asked for on 2026-11-15 (see `claude/engram-course-guide.md` § 1).
 

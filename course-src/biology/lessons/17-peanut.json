@@ -1,0 +1,837 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bite",
+   "type": "scene",
+   "title": "How can one peanut stop someone's breathing?",
+   "alt": "Two people each eat a peanut. One is fine. The other is in serious trouble within minutes.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 95,
+     "y": 140,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.85
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 245,
+     "y": 140,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.85
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "x": 95,
+     "y": 36,
+     "d": "M0 -22C10 -22 14 -12 9 -3C7 0 7 2 9 5C15 15 10 26 0 26C-10 26 -15 15 -9 5C-7 2 -7 0 -9 -3C-14 -12 -10 -22 0 -22Z",
+     "color": "sand",
+     "rot": 30,
+     "s": 0.8
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "x": 245,
+     "y": 36,
+     "d": "M0 -22C10 -22 14 -12 9 -3C7 0 7 2 9 5C15 15 10 26 0 26C-10 26 -15 15 -9 5C-7 2 -7 0 -9 -3C-14 -12 -10 -22 0 -22Z",
+     "color": "sand",
+     "rot": 30,
+     "s": 0.8
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 95,
+     "y": 108,
+     "d": "M0.0 -17.0H0.0Q6.0 -17.0 6.0 -11.0V11.0Q6.0 17.0 0.0 17.0H0.0Q-6.0 17.0 -6.0 11.0V-11.0Q-6.0 -17.0 0.0 -17.0Z",
+     "color": "white"
+    },
+    {
+     "id": "ar2",
+     "shape": "path",
+     "x": 245,
+     "y": 108,
+     "d": "M0.0 -17.0H0.0Q6.0 -17.0 6.0 -11.0V11.0Q6.0 17.0 0.0 17.0H0.0Q-6.0 17.0 -6.0 11.0V-11.0Q-6.0 -17.0 0.0 -17.0Z",
+     "color": "white"
+    },
+    {
+     "id": "tm",
+     "shape": "text",
+     "x": 170,
+     "y": 24,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two friends share a snack. It's food, not a germ, and not a poison."
+    },
+    {
+     "md": "Five minutes later one of them has hives, a tight throat and a falling blood pressure. The other wants more peanuts.",
+     "set": {
+      "n1": {
+       "o": 0
+      },
+      "n2": {
+       "o": 0
+      },
+      "ar2": {
+       "s": 0.45
+      },
+      "p2": {
+       "o": 0.85
+      },
+      "tm": {
+       "text": "5 minutes later"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tripwires",
+   "type": "scene",
+   "title": "First a mistake, then a tripwire",
+   "alt": "An alarm cell gets covered in antibodies aimed at peanut. When peanut pieces bridge two of them, the cell bursts out its histamine.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "cell",
+     "x": 170,
+     "y": 140,
+     "r": 50,
+     "color": "amber",
+     "nucleus": false
+    },
+    {
+     "id": "gr",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5,
+     "n": 16,
+     "max": 18,
+     "box": [
+      134,
+      106,
+      72,
+      68
+     ],
+     "seed": 5
+    },
+    {
+     "id": "a0",
+     "shape": "path",
+     "x": 150,
+     "y": 78,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": -12,
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 178,
+     "y": 76,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": 6,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 108,
+     "y": 122,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": -70,
+     "o": 0
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 108,
+     "y": 150,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": -95,
+     "o": 0
+    },
+    {
+     "id": "a4",
+     "shape": "path",
+     "x": 232,
+     "y": 122,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": 70,
+     "o": 0
+    },
+    {
+     "id": "a5",
+     "shape": "path",
+     "x": 234,
+     "y": 148,
+     "d": "M0 11V0L-8 -9M0 0L8 -9",
+     "color": "white",
+     "line": 4,
+     "rot": 90,
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 163,
+     "y": 60,
+     "r": 8,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 92,
+     "y": 136,
+     "r": 8,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 250,
+     "y": 136,
+     "r": 8,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "hi",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5,
+     "n": 0,
+     "max": 30,
+     "box": [
+      14,
+      14,
+      312,
+      232
+     ],
+     "seed": 9,
+     "avoid": [
+      170,
+      140,
+      70
+     ]
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Alarm cell",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Remember alarm cells, packed with histamine. Everyone has them, in the skin, airways and gut."
+    },
+    {
+     "md": "One day this person's body mistakes a harmless peanut protein for a threat. It makes a special **antibody** against it.",
+     "set": {
+      "a0": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "These antibodies settle on the alarm cells and wait there, like **tripwires**. So far, nothing to feel.",
+     "set": {
+      "a0": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "a3": {
+       "o": 1
+      },
+      "a4": {
+       "o": 1
+      },
+      "a5": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The next peanut touches two wires at once. The cells dump **all** their histamine, all over the body.",
+     "ask": "Why would a body make that mistake?",
+     "more": "Nobody fully knows. The same kind of antibody helps fight worms, so it may be a worm defense aimed at the wrong thing. Genes and early life both matter.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "hi": {
+       "n": 28
+      },
+      "gr": {
+       "n": 2
+      },
+      "ml": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "firsttime",
+   "type": "choice",
+   "prompt": "Someone's first peanut ever seems to go fine. The second one is a disaster. What did the first one do?",
+   "options": [
+    "It set the tripwires without setting them off",
+    "It left poison behind that built up",
+    "It wore out all their stores of histamine"
+   ],
+   "answer": 0,
+   "explain": "The antibodies have to be made first. That can also happen without anyone noticing, through skin or dust.",
+   "feedback": [
+    null,
+    "Peanut isn't poison. The reaction is the body's own.",
+    "A full supply is exactly the danger."
+   ]
+  },
+  {
+   "id": "two-dangers",
+   "type": "scene",
+   "title": "Two things go wrong at once",
+   "alt": "An airway tube narrows. A blood vessel widens and leaks, and the pressure gauge falls.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 80,
+     "y": 90,
+     "r": 44,
+     "color": "lav"
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 80,
+     "y": 90,
+     "r": 30,
+     "color": "deep"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 80,
+     "y": 162,
+     "text": "Airway",
+     "size": 14
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "x": 186,
+     "y": 90,
+     "d": "M-30.0 -12.0H30.0Q42.0 -12.0 42.0 0.0V0.0Q42.0 12.0 30.0 12.0H-30.0Q-42.0 12.0 -42.0 0.0V0.0Q-42.0 -12.0 -30.0 -12.0Z",
+     "color": "coral"
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "x": 186,
+     "y": 90,
+     "d": "M-20.0 -26.0H20.0Q46.0 -26.0 46.0 0.0V0.0Q46.0 26.0 20.0 26.0H-20.0Q-46.0 26.0 -46.0 0.0V0.0Q-46.0 -26.0 -20.0 -26.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "dots",
+     "color": "sky",
+     "r": 5,
+     "n": 0,
+     "max": 14,
+     "box": [
+      140,
+      124,
+      92,
+      50
+     ],
+     "seed": 3
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 186,
+     "y": 54,
+     "text": "Vessel",
+     "size": 14
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 50V210",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "gb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 84H286Q294 84 294 92V110Q294 118 286 118H286Q278 118 278 110V92Q278 84 286 84Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "gm",
+     "shape": "ball",
+     "x": 286,
+     "y": 101,
+     "r": 10,
+     "color": "white"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 286,
+     "y": 32,
+     "text": "Pressure",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Histamine does here what it does around a splinter. But now it does it **everywhere**."
+    },
+    {
+     "md": "The airways **squeeze and swell**. Air whistles through a gap the width of a straw.",
+     "set": {
+      "a2": {
+       "r": 9
+      }
+     }
+    },
+    {
+     "md": "Every vessel goes wide and leaky. Blood pressure **crashes**. This is **anaphylaxis**.",
+     "set": {
+      "v1": {
+       "o": 0
+      },
+      "v2": {
+       "o": 1
+      },
+      "fl": {
+       "n": 13
+      },
+      "gm": {
+       "y": 190
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "A splinter and a peanut allergy use the same chemical. What makes one a sore finger and the other an emergency?",
+   "options": [
+    "The histamine is let out all over the body",
+    "Peanut histamine is a stronger kind",
+    "The splinter's histamine never leaves the wood"
+   ],
+   "answer": 0,
+   "explain": "In one spot, wide vessels are useful. Everywhere at once, there isn't enough blood to fill them.",
+   "feedback": [
+    null,
+    "It's the same molecule. Think about where it goes.",
+    "It comes from your cells, not from the wood."
+   ]
+  },
+  {
+   "id": "leak",
+   "type": "input",
+   "prompt": "You have about **10 pints** of blood. In a bad reaction, leaks can take **{=10*n}%** of its volume in minutes. How many pints are left?",
+   "answer": "=10-n",
+   "unit": "pints",
+   "explain": "{=10*n}% of 10 is {=n}, and 10 − {=n} = {=10-n}. Nobody bled, but the vessels are short all the same.",
+   "vars": {
+    "n": [
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n",
+     "feedback": "That's how much was lost. How much is left?"
+    }
+   ]
+  },
+  {
+   "id": "epi",
+   "type": "scene",
+   "title": "One hormone undoes both",
+   "alt": "After an adrenaline shot, the airway opens, the vessel tightens, and the pressure gauge climbs back.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 80,
+     "y": 90,
+     "r": 44,
+     "color": "lav"
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 80,
+     "y": 90,
+     "r": 30,
+     "color": "deep"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 80,
+     "y": 162,
+     "text": "Airway",
+     "size": 14
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "x": 186,
+     "y": 90,
+     "d": "M-30.0 -12.0H30.0Q42.0 -12.0 42.0 0.0V0.0Q42.0 12.0 30.0 12.0H-30.0Q-42.0 12.0 -42.0 0.0V0.0Q-42.0 -12.0 -30.0 -12.0Z",
+     "color": "coral"
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "x": 186,
+     "y": 90,
+     "d": "M-20.0 -26.0H20.0Q46.0 -26.0 46.0 0.0V0.0Q46.0 26.0 20.0 26.0H-20.0Q-46.0 26.0 -46.0 0.0V0.0Q-46.0 -26.0 -20.0 -26.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "dots",
+     "color": "sky",
+     "r": 5,
+     "n": 0,
+     "max": 14,
+     "box": [
+      140,
+      124,
+      92,
+      50
+     ],
+     "seed": 3
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 186,
+     "y": 54,
+     "text": "Vessel",
+     "size": 14
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 50V210",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "gb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 84H286Q294 84 294 92V110Q294 118 286 118H286Q278 118 278 110V92Q278 84 286 84Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "gm",
+     "shape": "ball",
+     "x": 286,
+     "y": 101,
+     "r": 10,
+     "color": "white"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 286,
+     "y": 32,
+     "text": "Pressure",
+     "size": 14
+    },
+    {
+     "id": "ep",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Which messenger did you meet that opens airways and tightens vessels? **Adrenaline**. A shot of it goes into the thigh.",
+     "set": {
+      "a2": {
+       "r": 9
+      },
+      "v1": {
+       "o": 0
+      },
+      "v2": {
+       "o": 1
+      },
+      "fl": {
+       "n": 13
+      },
+      "gm": {
+       "y": 190
+      },
+      "ep": {
+       "text": "Adrenaline"
+      }
+     }
+    },
+    {
+     "md": "The airway opens, the vessels tighten, the pressure climbs. It also tells the alarm cells to stop spilling.",
+     "ask": "Is that an EpiPen?",
+     "more": "Yes. Epinephrine is another name for adrenaline. It's the first treatment, given right away. An allergy pill is too slow, and it does nothing for the breathing or the pressure.",
+     "set": {
+      "a2": {
+       "r": 30
+      },
+      "v1": {
+       "o": 1
+      },
+      "v2": {
+       "o": 0
+      },
+      "fl": {
+       "n": 6
+      },
+      "gm": {
+       "y": 104
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In an allergy, {{antibodies}} aimed at something harmless make alarm cells spill {{histamine}}. {{Adrenaline}} reverses it.",
+   "distractors": [
+    "Insulin",
+    "red cells"
+   ],
+   "explain": "Hay fever is the same story, kept to the nose and eyes."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put a severe reaction in order.",
+   "items": [
+    "Antibodies settle on alarm cells",
+    "A peanut touches two of them",
+    "Histamine floods the body",
+    "Airways tighten and pressure falls",
+    "Adrenaline turns it around"
+   ],
+   "explain": "The first step may have happened years earlier."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does one peanut stop someone's breathing?",
+   "options": [
+    "Their own alarm cells tighten the airways",
+    "The peanut blocks the throat like a cork",
+    "Peanut oil soaks into the lungs"
+   ],
+   "answer": 0,
+   "explain": "A crumb is enough, because the crumb isn't doing the damage.",
+   "feedback": [
+    null,
+    "That would be choking. This works with a crumb.",
+    "Nothing from the peanut has to reach the lungs."
+   ],
+   "label": "Back to the snack"
+  },
+  {
+   "id": "fade",
+   "type": "choice",
+   "prompt": "The shot worked and they feel fine. Why do they still need the hospital?",
+   "options": [
+    "Adrenaline fades before the histamine may be gone",
+    "The shot always harms the heart a little later",
+    "The peanut must be taken out"
+   ],
+   "answer": 0,
+   "explain": "Symptoms can come back in the next hours. A second dose may be needed.",
+   "feedback": [
+    null,
+    "A racing heart is normal after the shot and passes.",
+    "It gets digested like any food."
+   ],
+   "variants": [
+    {
+     "prompt": "An adrenaline shot helped a severe allergy, but 20 minutes later the throat tightens again. Why?",
+     "options": [
+      "The adrenaline wore off and the reaction went on",
+      "The body became allergic to adrenaline",
+      "The first shot went into the wrong leg muscle"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Everyone makes adrenaline. It isn't a target.",
+      "Either thigh works. The blood carries it."
+     ],
+     "explain": "Adrenaline is cleared within minutes. Call for help even when the first shot works, and give another if symptoms return."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "Someone in anaphylaxis feels faint. Why is it safer to lie flat than to stand up?",
+   "options": [
+    "Standing pools blood in the legs and pressure drops more",
+    "Lying down lets the histamine drain away from the airways",
+    "Standing uses up the adrenaline shot"
+   ],
+   "answer": 0,
+   "explain": "Their vessels are already too wide for the blood they hold. If breathing is hard, they may need to sit up.",
+   "feedback": [
+    null,
+    "It stays in the blood either way.",
+    "A shot isn't used up by standing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "milk",
+   "type": "choice",
+   "prompt": "Milk gives one person hives. It gives another gas and cramps. Which one has an allergy?",
+   "options": [
+    "The one with hives",
+    "The one with gas",
+    "Both of them"
+   ],
+   "answer": 0,
+   "explain": "Hives are histamine. Gas means milk sugar isn't being cut, so gut microbes eat it. That's a missing enzyme.",
+   "feedback": [
+    null,
+    "Gas comes from microbes eating uncut sugar.",
+    "Only one of these is the immune system at work."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "early",
+   "type": "choice",
+   "prompt": "Doctors gave babies at high risk small amounts of peanut early and often. By age 5, what had happened?",
+   "options": [
+    "Far fewer had become allergic",
+    "Far more had become allergic",
+    "It made no difference"
+   ],
+   "answer": 0,
+   "explain": "About 80% fewer. Meeting a food early through the gut seems to teach the body that it's harmless.",
+   "feedback": [
+    null,
+    "That was the fear, and the study showed the opposite.",
+    "The difference was big enough to change the advice for parents."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mild",
+   "type": "truefalse",
+   "prompt": "If a person's last reaction was mild, the next one will be mild too.",
+   "answer": false,
+   "explain": "Reactions aren't predictable from one time to the next. That's why people with food allergies carry the shot.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pollen",
+   "type": "choice",
+   "prompt": "A new medicine mops up the special allergy antibodies in the blood. What happens to someone's hay fever?",
+   "options": [
+    "Fewer tripwires, so pollen sets off less",
+    "More histamine, so their nose runs more",
+    "Pollen can no longer enter the nose"
+   ],
+   "answer": 0,
+   "explain": "The alarm cells are still full, but fewer wires are strung on them.",
+   "feedback": [
+    null,
+    "Histamine comes out only when the wires are touched.",
+    "It drifts in as always. It just isn't noticed."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

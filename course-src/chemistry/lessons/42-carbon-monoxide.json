@@ -1,0 +1,728 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "Why does pure oxygen save someone from carbon monoxide?",
+   "alt": "A house with a faulty furnace, and gas spreading.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 120L170 40L280 120V230H60Z",
+     "color": "slate"
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M92 126H248Q256 126 256 134V208Q256 216 248 216H92Q84 216 84 208V134Q84 126 92 126Z",
+     "color": "deep"
+    },
+    {
+     "id": "c",
+     "shape": "gas",
+     "x": 84,
+     "y": 126,
+     "bw": 172,
+     "bh": 90,
+     "n": 3,
+     "max": 14,
+     "color": "white",
+     "v": 0.8,
+     "r": 6
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "A whole family with headaches",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everyone in the house has a headache, even the dog. The furnace is leaking **carbon monoxide**, CO. No color, no smell."
+    },
+    {
+     "md": "The treatment is one thing: as much **oxygen** as you can give, as fast as you can. Why does it work?",
+     "set": {
+      "c": {
+       "n": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seats",
+   "type": "scene",
+   "title": "A fight over the seats",
+   "alt": "A blood protein with four seats. Oxygen sits in them, and then carbon monoxide takes some.",
+   "items": [
+    {
+     "id": "hb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 60H240Q280 60 280 100V160Q280 200 240 200H100Q60 200 60 160V100Q60 60 100 60Z",
+     "color": "coral",
+     "o": 0.85
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 120,
+     "y": 100,
+     "r": 24,
+     "color": "deep"
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 220,
+     "y": 100,
+     "r": 24,
+     "color": "deep"
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 120,
+     "y": 160,
+     "r": 24,
+     "color": "deep"
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 220,
+     "y": 160,
+     "r": 24,
+     "color": "deep"
+    },
+    {
+     "id": "o0",
+     "shape": "mol",
+     "x": 120,
+     "y": 100,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0,
+       "sky",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "sky",
+       11
+      ]
+     ],
+     "bonds": [],
+     "s": 0.95
+    },
+    {
+     "id": "o1",
+     "shape": "mol",
+     "x": 220,
+     "y": 100,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0,
+       "sky",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "sky",
+       11
+      ]
+     ],
+     "bonds": [],
+     "s": 0.95
+    },
+    {
+     "id": "o2",
+     "shape": "mol",
+     "x": 120,
+     "y": 160,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0,
+       "sky",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "sky",
+       11
+      ]
+     ],
+     "bonds": [],
+     "s": 0.95
+    },
+    {
+     "id": "o3",
+     "shape": "mol",
+     "x": 220,
+     "y": 160,
+     "atoms": [
+      [
+       "O",
+       -9,
+       0,
+       "sky",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "sky",
+       11
+      ]
+     ],
+     "bonds": [],
+     "s": 0.95
+    },
+    {
+     "id": "c0",
+     "shape": "mol",
+     "x": 30,
+     "y": 30,
+     "atoms": [
+      [
+       "C",
+       -9,
+       0,
+       "slate",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "white",
+       11
+      ]
+     ],
+     "bonds": [],
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "mol",
+     "x": 310,
+     "y": 230,
+     "atoms": [
+      [
+       "C",
+       -9,
+       0,
+       "slate",
+       11
+      ],
+      [
+       "O",
+       9,
+       0,
+       "white",
+       11
+      ]
+     ],
+     "bonds": [],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hemoglobin, the red stuff in blood, has four seats for oxygen. O₂ hops on in the lungs and off in the body."
+    },
+    {
+     "md": "CO fits the same seats and holds on about **200 times** more tightly. A little in the air soon takes half the seats.",
+     "set": {
+      "o0": {
+       "o": 0
+      },
+      "o3": {
+       "o": 0
+      },
+      "c0": {
+       "x": 120,
+       "y": 100,
+       "o": 1
+      },
+      "c1": {
+       "x": 220,
+       "y": 160,
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "oxi",
+   "type": "choice",
+   "prompt": "Why can a pulse oximeter read 99% in CO poisoning?",
+   "options": [
+    "It mistakes CO seats for oxygen seats",
+    "CO makes the heart beat more strongly",
+    "The patient's blood has extra oxygen"
+   ],
+   "answer": 0,
+   "explain": "Both look bright red to the sensor. Trust the story, not the number.",
+   "feedback": [
+    null,
+    "The heart beats faster, but that isn't what it shows.",
+    "There's less, not more."
+   ]
+  },
+  {
+   "id": "push",
+   "type": "scene",
+   "title": "Push one side and it pushes back",
+   "alt": "A balance: hemoglobin with CO plus oxygen on the left, hemoglobin with oxygen plus CO on the right.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 84,
+     "y": 100,
+     "text": "Hb·CO + O₂",
+     "size": 18
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 100,
+     "text": "⇌",
+     "size": 26,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 258,
+     "y": 100,
+     "text": "Hb·O₂ + CO",
+     "size": 18
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 136,
+     "y": 126,
+     "to": [
+      68,
+      0
+     ],
+     "color": "mint",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "dots",
+     "color": "sky",
+     "r": 8,
+     "n": 3,
+     "max": 16,
+     "box": [
+      30,
+      150,
+      100,
+      70
+     ]
+    },
+    {
+     "id": "co",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 2,
+     "max": 10,
+     "box": [
+      220,
+      150,
+      90,
+      70
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Even the tight grip isn't forever. CO keeps letting go and grabbing again: a two-way reaction, in balance. (Hb is hemoglobin.)"
+    },
+    {
+     "md": "Now flood the left side with oxygen. Each time CO lets go, an O₂ is first in line. The balance slides **right**.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "ox": {
+       "n": 16
+      },
+      "co": {
+       "n": 8
+      },
+      "l": {
+       "text": "More O₂ on the left"
+      }
+     }
+    },
+    {
+     "md": "**Le Chatelier's principle:** push a balance and it shifts to undo your push. Add something, and it uses some of it up."
+    }
+   ]
+  },
+  {
+   "id": "shift",
+   "type": "choice",
+   "prompt": "CO in the air rises. Which way does Hb·CO + O₂ ⇌ Hb·O₂ + CO shift?",
+   "options": [
+    "Left, taking up more CO",
+    "Right, making more Hb·O₂",
+    "It doesn't shift at all"
+   ],
+   "answer": 0,
+   "explain": "CO was added on the right, so the balance moves left to use it up. That's how poisoning starts.",
+   "feedback": [
+    null,
+    "That happens when you add oxygen.",
+    "Any push on it shifts it."
+   ],
+   "pic": {
+    "scene": "push",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "co": {
+     "n": 10
+    },
+    "ox": {
+     "n": 3
+    },
+    "l": {
+     "text": "More CO on the right"
+    }
+   }
+  },
+  {
+   "id": "times",
+   "type": "scene",
+   "title": "How long until half the CO is gone",
+   "alt": "Three bars: 5 hours in room air, 80 minutes in pure oxygen, 25 minutes in a pressure chamber.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 50H304Q310 50 310 56V74Q310 80 304 80H116Q110 80 110 74V56Q110 50 116 50Z",
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 110H160Q166 110 166 116V134Q166 140 160 140H116Q110 140 110 134V116Q110 110 116 110Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 170H122Q128 170 128 176V194Q128 200 122 200H116Q110 200 110 194V176Q110 170 116 170Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 100,
+     "y": 70,
+     "text": "Room air",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 100,
+     "y": 130,
+     "text": "Mask, 100%",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 100,
+     "y": 190,
+     "text": "Chamber",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "av",
+     "shape": "text",
+     "x": 300,
+     "y": 102,
+     "text": "about 5 hours",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "bv",
+     "shape": "text",
+     "x": 176,
+     "y": 130,
+     "text": "80 minutes",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "cv",
+     "shape": "text",
+     "x": 138,
+     "y": 190,
+     "text": "25 minutes",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In plain air, half of the CO is gone after about 5 hours. That's long for a brain without oxygen."
+    },
+    {
+     "md": "A tight mask with pure oxygen cuts it to about **80 minutes**. A pressure chamber packs in even more O₂: about **25 minutes**.",
+     "ask": "Who goes in the chamber?",
+     "more": "Doctors weigh it case by case, mostly for people who passed out, are pregnant, or have heart or brain signs. The mask starts right away for everyone.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "bv": {
+       "o": 1
+      },
+      "cv": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "co-n",
+   "type": "input",
+   "prompt": "A patient has **40%** of their seats taken by CO. On a mask, half goes every **80 minutes**. What percent is left after **160 minutes**?",
+   "answer": 10,
+   "unit": "%",
+   "explain": "40 → 20 → 10. Two half-lives.",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "That's after 80 minutes. 160 is two half-lives."
+    },
+    {
+     "answer": 0,
+     "feedback": "The second 80 minutes takes half of what's left."
+    }
+   ]
+  },
+  {
+   "id": "remove",
+   "type": "choice",
+   "prompt": "A reaction A ⇌ B is in balance. You keep taking B away. What happens?",
+   "options": [
+    "A keeps turning into B",
+    "B keeps turning into A",
+    "Nothing, it's in balance"
+   ],
+   "answer": 0,
+   "explain": "It keeps trying to replace what's missing. Factories use this to push reactions to the end.",
+   "feedback": [
+    null,
+    "That's if you added more B.",
+    "You're breaking the balance each time."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Push a balance and it shifts to {{undo}} the push. Adding oxygen drives CO {{off}} the hemoglobin.",
+   "distractors": [
+    "double",
+    "onto"
+   ],
+   "explain": "Le Chatelier's principle."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does pure oxygen save them?",
+   "options": [
+    "It crowds CO out of its seats",
+    "It burns the CO up in the blood",
+    "It makes the lungs breathe faster"
+   ],
+   "answer": 0,
+   "explain": "More O₂ at the door means more seats go to O₂ each time CO lets go.",
+   "feedback": [
+    null,
+    "Nothing burns in there. CO leaves through the lungs as it is.",
+    "Speed alone wouldn't free the seats."
+   ],
+   "label": "Back to the family"
+  },
+  {
+   "id": "altitude",
+   "type": "choice",
+   "prompt": "Up a mountain there's less oxygen. What happens to Hb + O₂ ⇌ Hb·O₂?",
+   "options": [
+    "Shifts left, blood carries less",
+    "Shifts right, blood carries more",
+    "Stays put, blood is the same"
+   ],
+   "answer": 0,
+   "explain": "Less on the left, so some lets go. After weeks your body answers by making more hemoglobin.",
+   "feedback": [
+    null,
+    "That needs more O₂.",
+    "Your oximeter would show the change."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "soda2",
+   "type": "choice",
+   "prompt": "Opening a soda drops the pressure. CO₂ (gas) ⇌ CO₂ (dissolved). Which way does it go?",
+   "options": [
+    "Toward gas, it fizzes",
+    "Toward dissolved, it fizzes less",
+    "Nowhere at all, it stays put"
+   ],
+   "answer": 0,
+   "explain": "You took gas away, so the balance makes more.",
+   "feedback": [
+    null,
+    "That's what pumping CO₂ in does.",
+    "You can hear it move."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heat-s",
+   "type": "choice",
+   "prompt": "A reaction gives off heat: A ⇌ B + heat. You warm it up. What happens?",
+   "options": [
+    "It shifts back toward A",
+    "It shifts on toward B",
+    "It doesn't care about heat"
+   ],
+   "answer": 0,
+   "explain": "Treat heat like an ingredient on the right. Add it, and the balance uses it up by going left.",
+   "feedback": [
+    null,
+    "That's what cooling does.",
+    "Temperature is one of the strongest pushes."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "dog",
+   "type": "choice",
+   "prompt": "Why do pets and small children often get sick first from CO?",
+   "options": [
+    "They breathe more for their size",
+    "CO sinks and stays near the floor",
+    "Their blood holds on to CO better"
+   ],
+   "answer": 0,
+   "explain": "More air per pound means they fill their seats sooner. They're an early warning.",
+   "feedback": [
+    null,
+    "CO is about as heavy as air and mixes evenly.",
+    "Their hemoglobin grips it about the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sick",
+   "type": "order",
+   "prompt": "Put the treatment in order.",
+   "items": [
+    "Get out into fresh air",
+    "Oxygen by tight mask",
+    "Hospital checks the blood",
+    "Pressure chamber if needed"
+   ],
+   "explain": "Your own safety comes first. CO alarms go off for rescuers, too.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smell",
+   "type": "truefalse",
+   "prompt": "You'd notice a carbon monoxide leak by its smell.",
+   "answer": false,
+   "explain": "It has none. That's why homes need an alarm.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

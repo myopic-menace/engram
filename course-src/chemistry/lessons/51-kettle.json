@@ -1,0 +1,656 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kettle",
+   "type": "scene",
+   "title": "What is the white crust in the kettle?",
+   "alt": "A kettle with a layer of white crust on the bottom.",
+   "items": [
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 80H220C236 80 246 200 236 216H74C64 200 74 80 90 80Z",
+     "color": "slate"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 96Q290 100 280 160Q274 190 240 190",
+     "color": "slate",
+     "line": 12
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 110L40 90L78 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 200Q110 186 156 194Q200 186 228 200V212H80Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 64Q122 50 132 38M170 64Q162 50 172 38",
+     "color": "white",
+     "line": 4
+    }
+   ],
+   "frames": [
+    {
+     "md": "You put in clear water and pour out clear water. No one ever puts in a stone."
+    },
+    {
+     "md": "Yet month after month a white crust grows on the bottom, hard as rock. It **is** rock: calcium carbonate, the same as chalk.",
+     "set": {
+      "cr": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "scene",
+   "title": "How full can water get?",
+   "alt": "A crystal in water. Ions leave and return. When the water is full, they balance.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 40H288Q300 40 300 52V198Q300 210 288 210H52Q40 210 40 198V52Q40 40 52 40Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M78 176H262Q270 176 270 184V198Q270 206 262 206H78Q70 206 70 198V184Q70 176 78 176Z",
+     "color": "white"
+    },
+    {
+     "id": "p",
+     "shape": "dots",
+     "color": "mint",
+     "r": 7,
+     "n": 3,
+     "max": 18,
+     "box": [
+      56,
+      54,
+      228,
+      104
+     ]
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 7,
+     "n": 3,
+     "max": 18,
+     "box": [
+      56,
+      54,
+      228,
+      104
+     ],
+     "seed": 3
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drop a salt into water and its ions wander off. Water can only hold so many of them."
+    },
+    {
+     "md": "When it's full, ions settle back as fast as they leave. That's a balance again. The water is **saturated**.",
+     "set": {
+      "p": {
+       "n": 10
+      },
+      "m": {
+       "n": 10
+      },
+      "l": {
+       "text": "Saturated: out = back"
+      }
+     }
+    },
+    {
+     "md": "Chemists give each salt a number, **Ksp**: positive ions × negative ions at that point. Small Ksp, hardly dissolves. Chalk's is tiny.",
+     "ask": "What do you do with Ksp?",
+     "more": "Multiply the two concentrations you have. Below Ksp there's room for more. Above it, crystals form until it's back to Ksp. That's how you predict a precipitate, a solid that drops out of a liquid."
+    }
+   ]
+  },
+  {
+   "id": "sat-q",
+   "type": "choice",
+   "prompt": "You stir more salt into a glass, and it just lies on the bottom. What's going on?",
+   "options": [
+    "As much returns as dissolves",
+    "The salt has stopped moving",
+    "The water has become a solid"
+   ],
+   "answer": 0,
+   "explain": "Saturated water is a balance. Each second some goes in and some comes out.",
+   "feedback": [
+    null,
+    "Swap in marked salt and you'd soon find it in the water.",
+    "It pours just fine."
+   ],
+   "pic": {
+    "scene": "full",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "p": {
+     "n": 10
+    },
+    "m": {
+     "n": 10
+    },
+    "l": {
+     "text": "Saturated: out = back"
+    }
+   }
+  },
+  {
+   "id": "ksp",
+   "type": "choice",
+   "prompt": "Which salt dissolves the **least**?",
+   "options": [
+    "Ksp 0.0000000001",
+    "Ksp 0.00001",
+    "Ksp 0.1"
+   ],
+   "answer": 0,
+   "explain": "The smaller the number, the sooner the water is full.",
+   "feedback": [
+    null,
+    "That's 100,000 times bigger.",
+    "That's the biggest of the three."
+   ]
+  },
+  {
+   "id": "heat",
+   "type": "scene",
+   "title": "Heat turns it back into stone",
+   "alt": "Calcium and bicarbonate ions. With heat, CO2 leaves and chalk forms.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 60H288Q300 60 300 72V198Q300 210 288 210H52Q40 210 40 198V72Q40 60 52 60Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "ca",
+     "shape": "ball",
+     "x": 100,
+     "y": 120,
+     "r": 20,
+     "color": "mint",
+     "text": "Ca²⁺",
+     "size": 13
+    },
+    {
+     "id": "b1",
+     "shape": "mol",
+     "x": 170,
+     "y": 108,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ],
+      [
+       "H",
+       48,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "s": 0.7
+    },
+    {
+     "id": "b2",
+     "shape": "mol",
+     "x": 236,
+     "y": 150,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       0,
+       -30
+      ],
+      [
+       "O",
+       -26,
+       16
+      ],
+      [
+       "O",
+       26,
+       16
+      ],
+      [
+       "H",
+       48,
+       16
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "s": 0.7
+    },
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 250,
+     "y": 34,
+     "atoms": [
+      [
+       "O",
+       -32,
+       0
+      ],
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "O",
+       32,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       2
+      ]
+     ],
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "ch",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M98 182H202Q210 182 210 190V198Q210 206 202 206H98Q90 206 90 198V190Q90 182 98 182Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 258,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 0.55,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 96,
+     "y": 36,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Rain seeps through limestone and dissolves a little with its CO₂. So **hard water** carries calcium and bicarbonate, unseen."
+    },
+    {
+     "md": "Boil it and the CO₂ is driven off. The balance swings back and makes **chalk**, which can't stay dissolved.",
+     "set": {
+      "b1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "ca": {
+       "o": 0
+      },
+      "c": {
+       "o": 1
+      },
+      "ch": {
+       "o": 1
+      },
+      "f": {
+       "o": 1
+      },
+      "l": {
+       "text": "CO₂ leaves"
+      }
+     }
+    },
+    {
+     "md": "Pour in vinegar: its H⁺ turns the chalk back into CO₂ and dissolved calcium. The crust fizzes away.",
+     "set": {
+      "ch": {
+       "o": 0
+      },
+      "f": {
+       "o": 0
+      },
+      "ca": {
+       "o": 1
+      },
+      "l": {
+       "text": "With vinegar: fizz"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vin",
+   "type": "choice",
+   "prompt": "Why does vinegar clean the kettle when dish soap doesn't?",
+   "options": [
+    "Its H⁺ breaks up the carbonate",
+    "It scrubs the crust off the wall",
+    "It is much wetter than the soap"
+   ],
+   "answer": 0,
+   "explain": "Acid on carbonate: fizz. Soap is for grease.",
+   "feedback": [
+    null,
+    "It works without any scrubbing.",
+    "Wetter doesn't matter to stone."
+   ],
+   "pic": {
+    "scene": "heat",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "ch": {
+     "o": 0
+    },
+    "f": {
+     "o": 0
+    },
+    "ca": {
+     "o": 1
+    },
+    "l": {
+     "text": "With vinegar: fizz"
+    }
+   }
+  },
+  {
+   "id": "ions",
+   "type": "input",
+   "prompt": "A salt's limit is positive × negative = **36** (in small units), with as many of each. How many of each at the limit?",
+   "answer": 6,
+   "unit": "",
+   "explain": "6 × 6 = 36.",
+   "mistakes": [
+    {
+     "answer": 18,
+     "feedback": "They're multiplied, not added."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "common",
+   "type": "choice",
+   "prompt": "The water is full of chalk's ions. You add extra **calcium**. What happens?",
+   "options": [
+    "More chalk drops out",
+    "More chalk dissolves",
+    "Nothing at all happens"
+   ],
+   "answer": 0,
+   "explain": "Positive × negative is now above the limit, so some must leave as a solid.",
+   "feedback": [
+    null,
+    "You pushed the other way.",
+    "Every push moves a balance."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When ions leave and return equally fast, the water is {{saturated}}. Go past {{Ksp}} and a {{solid}} forms.",
+   "distractors": [
+    "frozen",
+    "pH",
+    "gas"
+   ],
+   "explain": "Crust, kidney stones and seashells all follow it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where did the stone in your kettle come from?",
+   "options": [
+    "Dissolved rock came out when you boiled it",
+    "The metal of the kettle slowly turned white",
+    "Dust from the air baked onto the bottom"
+   ],
+   "answer": 0,
+   "explain": "Limestone, dissolved by rain, carried by pipes, dropped by heat.",
+   "feedback": [
+    null,
+    "It grows in glass kettles too.",
+    "It grows with the lid on."
+   ],
+   "label": "Back to the kettle"
+  },
+  {
+   "id": "stone",
+   "type": "choice",
+   "prompt": "Most kidney stones are calcium oxalate. Why do doctors say “drink more water”?",
+   "options": [
+    "It keeps the ions below their limit",
+    "It melts the stones with its warmth",
+    "It washes calcium out of your bones"
+   ],
+   "answer": 0,
+   "explain": "Thinner urine, smaller product, no crystals.",
+   "feedback": [
+    null,
+    "Body heat isn't enough for that.",
+    "It doesn't."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "cave",
+   "type": "choice",
+   "prompt": "How does a cave grow stone icicles?",
+   "options": [
+    "Dripping water loses its CO₂",
+    "The cold freezes the limestone",
+    "Bats bring in bits of chalk"
+   ],
+   "answer": 0,
+   "explain": "The same reaction as in your kettle, just slowly and without heat: an inch may take centuries.",
+   "feedback": [
+    null,
+    "Caves are above freezing.",
+    "Not that."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "softener",
+   "type": "choice",
+   "prompt": "A water softener swaps calcium for sodium. Why does that stop the crust?",
+   "options": [
+    "Sodium carbonate stays dissolved",
+    "Sodium eats up the old crust",
+    "Sodium makes the water boil cooler"
+   ],
+   "answer": 0,
+   "explain": "Nearly every sodium salt dissolves easily. No calcium, no chalk.",
+   "feedback": [
+    null,
+    "It only stops new crust.",
+    "The change is far too small to notice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "barium",
+   "type": "choice",
+   "prompt": "Barium ions are poisonous, yet patients drink barium sulfate before an X-ray. Why is it safe?",
+   "options": [
+    "It hardly dissolves at all",
+    "It's mixed with an antidote",
+    "The X-ray makes it harmless"
+   ],
+   "answer": 0,
+   "explain": "Its Ksp is so tiny that almost no barium gets loose. It passes through and shows up on the film.",
+   "feedback": [
+    null,
+    "None is needed.",
+    "It's safe before that too."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "coral-r",
+   "type": "choice",
+   "prompt": "More CO₂ in the sea makes it a bit more acid. Why is that bad for corals and clams?",
+   "options": [
+    "H⁺ takes away their carbonate",
+    "The sea gets too warm for shells",
+    "CO₂ covers the shells in bubbles"
+   ],
+   "answer": 0,
+   "explain": "With less carbonate around, chalk shells are harder to build and easier to dissolve.",
+   "feedback": [
+    null,
+    "That's a different problem.",
+    "It's dissolved, not bubbling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-k",
+   "type": "truefalse",
+   "prompt": "Hard water leaves just as much crust if you never heat it.",
+   "answer": false,
+   "explain": "Heat drives off the CO₂ that keeps the calcium dissolved.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

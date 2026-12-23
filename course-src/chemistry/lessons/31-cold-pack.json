@@ -1,0 +1,796 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pack",
+   "type": "scene",
+   "title": "How does a cold pack get cold with no freezer?",
+   "alt": "A plastic pouch with white beads and an inner bag of water.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 60H250Q280 60 280 90V170Q280 200 250 200H90Q60 200 60 170V90Q60 60 90 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "white",
+     "r": 6,
+     "n": 26,
+     "max": 26,
+     "box": [
+      86,
+      84,
+      60,
+      92
+     ]
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 218,
+     "y": 130,
+     "d": "M-20 -42H20Q46 -42 46 -16V16Q46 42 20 42H-20Q-46 42 -46 16V-16Q-46 -42 -20 -42Z",
+     "color": "deep"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "70 °F",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "It sits in the ambulance at room temperature for years. You squeeze it, something pops, and within a minute it's near freezing."
+    },
+    {
+     "md": "Inside are dry white beads and a bag of plain water. Neither one is cold. So where does the cold come from?",
+     "set": {
+      "w": {
+       "s": 1.35,
+       "x": 190,
+       "o": 0.7
+      },
+      "l": {
+       "text": "35 °F"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "type": "scene",
+   "title": "Breaking costs, making pays",
+   "alt": "Two bonded atoms are pulled apart, which needs energy, then join again, which gives energy off.",
+   "items": [
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 110H214",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 130,
+     "y": 110,
+     "r": 30,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 210,
+     "y": 110,
+     "r": 30,
+     "color": "sky"
+    },
+    {
+     "id": "i",
+     "shape": "arrow",
+     "x": 40,
+     "y": 110,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "il",
+     "shape": "text",
+     "x": 60,
+     "y": 90,
+     "text": "Energy in",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "o1",
+     "shape": "arrow",
+     "x": 170,
+     "y": 66,
+     "to": [
+      0,
+      -40
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ol",
+     "shape": "text",
+     "x": 170,
+     "y": 18,
+     "text": "Energy out",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "Bonded",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Atoms in a bond pull on each other, a bit like two magnets stuck together."
+    },
+    {
+     "md": "Pulling them apart takes work. **Breaking a bond always costs energy.**",
+     "set": {
+      "a": {
+       "x": 120
+      },
+      "b": {
+       "x": 270
+      },
+      "bd": {
+       "o": 0
+      },
+      "l": {
+       "text": "Breaking: you pay"
+      },
+      "i": {
+       "o": 1
+      },
+      "il": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Letting them snap together gives that energy back. **Making a bond always pays energy out.**",
+     "ask": "Don't fuels have energy stored in their bonds?",
+     "more": "It's a common way to say it, but breaking a fuel's bonds costs energy like any other. Fuel pays because the **new** bonds, in CO₂ and water, are stronger than the old ones.",
+     "set": {
+      "a": {
+       "x": 130
+      },
+      "b": {
+       "x": 210
+      },
+      "bd": {
+       "o": 1
+      },
+      "l": {
+       "text": "Making: you get paid"
+      },
+      "o1": {
+       "o": 1
+      },
+      "ol": {
+       "o": 1
+      },
+      "i": {
+       "o": 0
+      },
+      "il": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Two loose hydrogen atoms snap together into H₂. What happens to the energy?",
+   "options": [
+    "Some is given off",
+    "Some is taken in",
+    "Nothing changes"
+   ],
+   "answer": 0,
+   "explain": "Making a bond always pays.",
+   "feedback": [
+    null,
+    "That's for pulling them apart.",
+    "A new bond is always an energy change."
+   ],
+   "pic": {
+    "scene": "cost",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "x": 130
+    },
+    "b": {
+     "x": 210
+    },
+    "bd": {
+     "o": 1
+    },
+    "l": {
+     "text": "Making: you get paid"
+    },
+    "o1": {
+     "o": 1
+    },
+    "ol": {
+     "o": 1
+    },
+    "i": {
+     "o": 0
+    },
+    "il": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "budget",
+   "type": "scene",
+   "title": "Add up both sides",
+   "alt": "Two columns of coins: what breaking costs and what making pays.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 90H130Q140 90 140 100V190Q140 200 130 200H70Q60 200 60 190V100Q60 90 70 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 90H270Q280 90 280 100V190Q280 200 270 200H210Q200 200 200 190V100Q200 90 210 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 50H270Q280 50 280 60V84Q280 94 270 94H210Q200 94 200 84V60Q200 50 210 50Z",
+     "color": "coral"
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "Cost 1,370",
+     "size": 15
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 240,
+     "y": 226,
+     "text": "Paid 1,850",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Burning hydrogen: the old bonds cost 1,370 to break. The new bonds in water pay 1,850. The numbers are kilojoules, or kJ."
+    },
+    {
+     "md": "You're left with **480 kJ** to spare, and it comes out as heat. A reaction that gives off heat is **exothermic**.",
+     "set": {
+      "x": {
+       "text": "480 left over, as heat"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "type": "input",
+   "prompt": "A reaction pays **{=300+100*n}** kJ for breaking bonds and gets **{=500+200*n}** kJ from making new ones. How much heat comes out?",
+   "answer": "=200+100*n",
+   "unit": "kJ",
+   "explain": "{=500+200*n} − {=300+100*n} = {=200+100*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "beads",
+   "type": "scene",
+   "title": "The beads that cost more than they pay",
+   "alt": "White crystal beads break up in water. Heat flows in from around them.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 40H286Q300 40 300 54V196Q300 210 286 210H54Q40 210 40 196V54Q40 40 54 40Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 142,
+     "y": 98,
+     "r": 14,
+     "color": "lav",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 170,
+     "y": 98,
+     "r": 14,
+     "color": "leaf",
+     "text": "−",
+     "size": 16
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 198,
+     "y": 98,
+     "r": 14,
+     "color": "lav",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "n3",
+     "shape": "ball",
+     "x": 142,
+     "y": 126,
+     "r": 14,
+     "color": "leaf",
+     "text": "−",
+     "size": 16
+    },
+    {
+     "id": "n4",
+     "shape": "ball",
+     "x": 170,
+     "y": 126,
+     "r": 14,
+     "color": "lav",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "n5",
+     "shape": "ball",
+     "x": 198,
+     "y": 126,
+     "r": 14,
+     "color": "leaf",
+     "text": "−",
+     "size": 16
+    },
+    {
+     "id": "n6",
+     "shape": "ball",
+     "x": 142,
+     "y": 154,
+     "r": 14,
+     "color": "lav",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "n7",
+     "shape": "ball",
+     "x": 170,
+     "y": 154,
+     "r": 14,
+     "color": "leaf",
+     "text": "−",
+     "size": 16
+    },
+    {
+     "id": "n8",
+     "shape": "ball",
+     "x": 198,
+     "y": 154,
+     "r": 14,
+     "color": "lav",
+     "text": "+",
+     "size": 16
+    },
+    {
+     "id": "h1",
+     "shape": "flow",
+     "x": 8,
+     "y": 50,
+     "to": [
+      50,
+      24
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "flow",
+     "x": 332,
+     "y": 50,
+     "to": [
+      -50,
+      24
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "flow",
+     "x": 8,
+     "y": 206,
+     "to": [
+      50,
+      -24
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "h4",
+     "shape": "flow",
+     "x": 332,
+     "y": 206,
+     "to": [
+      -50,
+      -24
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The beads are a salt, usually ammonium nitrate. Pulling its ions apart costs a lot. Water grabbing them pays back a bit less."
+    },
+    {
+     "md": "The missing energy has to come from somewhere, so it's taken as **heat** from the water, the bag and your ankle. That's **endothermic**.",
+     "set": {
+      "n0": {
+       "x": 104,
+       "y": 70
+      },
+      "n1": {
+       "x": 172,
+       "y": 62
+      },
+      "n2": {
+       "x": 238,
+       "y": 76
+      },
+      "n3": {
+       "x": 88,
+       "y": 124
+      },
+      "n4": {
+       "x": 160,
+       "y": 118
+      },
+      "n5": {
+       "x": 256,
+       "y": 130
+      },
+      "n6": {
+       "x": 108,
+       "y": 180
+      },
+      "n7": {
+       "x": 184,
+       "y": 176
+      },
+      "n8": {
+       "x": 236,
+       "y": 186
+      },
+      "l": {
+       "text": "Heat flows in"
+      },
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "h4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "The beads take in heat while they dissolve. Why does the pack feel **cold** and not hot?",
+   "options": [
+    "The heat comes out of your skin",
+    "It makes cold and sends it out",
+    "The water inside turns into ice"
+   ],
+   "answer": 0,
+   "explain": "Your nerves feel heat leaving. There's no such thing as cold flowing out, only heat flowing in.",
+   "feedback": [
+    null,
+    "Cold isn't a thing that can flow.",
+    "Hardly any of it freezes. It just loses heat."
+   ],
+   "pic": {
+    "scene": "beads",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "n0": {
+     "x": 104,
+     "y": 70
+    },
+    "n1": {
+     "x": 172,
+     "y": 62
+    },
+    "n2": {
+     "x": 238,
+     "y": 76
+    },
+    "n3": {
+     "x": 88,
+     "y": 124
+    },
+    "n4": {
+     "x": 160,
+     "y": 118
+    },
+    "n5": {
+     "x": 256,
+     "y": 130
+    },
+    "n6": {
+     "x": 108,
+     "y": 180
+    },
+    "n7": {
+     "x": 184,
+     "y": 176
+    },
+    "n8": {
+     "x": 236,
+     "y": 186
+    },
+    "l": {
+     "text": "Heat flows in"
+    },
+    "h1": {
+     "o": 1
+    },
+    "h2": {
+     "o": 1
+    },
+    "h3": {
+     "o": 1
+    },
+    "h4": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "cold-n",
+   "type": "input",
+   "prompt": "Breaking costs **700** kJ and making pays only **{=700-50*n}** kJ. How much heat does it take from its surroundings?",
+   "answer": "=50*n",
+   "unit": "kJ",
+   "explain": "700 − {=700-50*n} = {=50*n}. It's endothermic.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Breaking bonds {{costs}} energy, making bonds {{pays}} energy. If more is paid than spent, the reaction gives off heat and is {{exothermic}}.",
+   "distractors": [
+    "endothermic",
+    "stores"
+   ],
+   "explain": "Exo is out, like exit. Endo is in."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where does the cold in the pack come from?",
+   "options": [
+    "Dissolving pulls heat out of what's around",
+    "The beads have been storing cold for years",
+    "The popping bag lets in some cold air"
+   ],
+   "answer": 0,
+   "explain": "Breaking up the crystal costs more than the water pays back.",
+   "feedback": [
+    null,
+    "They sat at room temperature the whole time.",
+    "The pouch stays sealed."
+   ],
+   "review": false,
+   "label": "Back to the ambulance"
+  },
+  {
+   "id": "handwarmer",
+   "type": "choice",
+   "prompt": "A hand warmer has iron powder that rusts quickly. What kind of reaction is it?",
+   "options": [
+    "Exothermic",
+    "Endothermic",
+    "Neither one"
+   ],
+   "answer": 0,
+   "explain": "The new iron and oxygen bonds pay more than the old ones cost. The spare energy warms your hands.",
+   "feedback": [
+    null,
+    "That would chill your fingers.",
+    "It clearly gives off heat."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fuel",
+   "type": "choice",
+   "prompt": "Why does burning gasoline give off heat?",
+   "options": [
+    "Bonds in CO₂ and water pay more",
+    "Gasoline's bonds pay when they break",
+    "Its flame is hotter than the air"
+   ],
+   "answer": 0,
+   "explain": "The products are held together more tightly than the fuel and oxygen were.",
+   "feedback": [
+    null,
+    "Breaking never pays, not even in fuel.",
+    "The flame is the result, not the cause."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "methane",
+   "type": "input",
+   "prompt": "Burning a mole of natural gas costs **2,650** kJ in broken bonds and pays **3,450** kJ in new ones. How much heat is left over?",
+   "answer": 800,
+   "unit": "kJ",
+   "explain": "3,450 − 2,650 = 800.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bath",
+   "type": "choice",
+   "prompt": "Baking soda mixed with vinegar makes the cup go cold. What does that tell you?",
+   "options": [
+    "It takes in heat",
+    "It gives off heat",
+    "It makes no bonds"
+   ],
+   "answer": 0,
+   "explain": "It's endothermic: the reaction spends more than it earns.",
+   "feedback": [
+    null,
+    "Then the cup would warm up.",
+    "It makes CO₂ and water, both full of new bonds."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sign",
+   "type": "choice",
+   "prompt": "A chemist writes ΔH = −480 kJ. ΔH is the change in the reaction's own energy. What does the minus sign mean?",
+   "options": [
+    "It loses energy, so heat comes out",
+    "It takes heat in from the room",
+    "The reaction can't happen"
+   ],
+   "answer": 0,
+   "explain": "Read ΔH as “delta H”. Minus: the chemicals end up with less, and you get the difference as heat.",
+   "feedback": [
+    null,
+    "That would be a plus.",
+    "The sign says nothing about impossible."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "both",
+   "type": "truefalse",
+   "prompt": "A single reaction both spends energy and gets energy back.",
+   "answer": true,
+   "explain": "Old bonds break and new ones form. Only the balance decides whether it feels hot or cold.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

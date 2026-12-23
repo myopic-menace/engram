@@ -1,0 +1,695 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "milk",
+   "type": "scene",
+   "title": "Why can't you stir milk back out of coffee?",
+   "alt": "A cup of coffee with a white blob of milk that spreads.",
+   "items": [
+    {
+     "id": "cu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 90H240V190Q240 226 204 226H116Q80 226 80 190Z",
+     "color": "white"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 110Q286 110 286 146Q286 184 240 184",
+     "color": "white",
+     "line": 12
+    },
+    {
+     "id": "cf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 100H204Q226 100 226 122V190Q226 212 204 212H116Q94 212 94 190V122Q94 100 116 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "white",
+     "r": 7,
+     "n": 12,
+     "max": 12,
+     "at": [
+      [
+       152,
+       134
+      ],
+      [
+       166,
+       132
+      ],
+      [
+       158,
+       146
+      ],
+      [
+       172,
+       144
+      ],
+      [
+       146,
+       144
+      ],
+      [
+       162,
+       122
+      ],
+      [
+       150,
+       156
+      ],
+      [
+       174,
+       156
+      ],
+      [
+       160,
+       160
+      ],
+      [
+       180,
+       132
+      ],
+      [
+       140,
+       128
+      ],
+      [
+       164,
+       142
+      ]
+     ]
+    },
+    {
+     "id": "m2",
+     "shape": "dots",
+     "color": "white",
+     "r": 7,
+     "n": 12,
+     "max": 12,
+     "box": [
+      104,
+      112,
+      112,
+      88
+     ],
+     "o": 0,
+     "seed": 11
+    }
+   ],
+   "frames": [
+    {
+     "md": "A splash of milk. For a second it's a white cloud, all in one spot."
+    },
+    {
+     "md": "Stir, and it's everywhere. Now stir the other way as long as you like. It never comes back. What forbids it?",
+     "set": {
+      "m2": {
+       "o": 1
+      },
+      "m": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ways",
+   "type": "scene",
+   "title": "Count the ways",
+   "alt": "Four numbered balls in a box with two halves. All in the left half, then two in each half.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 50H156Q166 50 166 60V170Q166 180 156 180H50Q40 180 40 170V60Q40 50 50 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M184 50H290Q300 50 300 60V170Q300 180 290 180H184Q174 180 174 170V60Q174 50 184 50Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 74,
+     "y": 86,
+     "r": 16,
+     "color": "white",
+     "text": "1"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 130,
+     "y": 86,
+     "r": 16,
+     "color": "white",
+     "text": "2"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 74,
+     "y": 144,
+     "r": 16,
+     "color": "white",
+     "text": "3"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 130,
+     "y": 144,
+     "r": 16,
+     "color": "white",
+     "text": "4"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "1 way",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take four milk molecules that wander at random between two halves. All four on the left? There's only **1 way** to do that."
+    },
+    {
+     "md": "Two on each side? 1 and 2 left, or 1 and 3, or 2 and 4… That's **6 ways**. So you'll see it six times as often.",
+     "set": {
+      "b1": {
+       "x": 208,
+       "y": 86
+      },
+      "b3": {
+       "x": 264,
+       "y": 144
+      },
+      "n": {
+       "text": "6 ways"
+      }
+     }
+    },
+    {
+     "md": "Nothing pushes them apart. **Mixed just has more ways to happen.** Count the ways and you have the **entropy** of a state.",
+     "ask": "Can you list all six?",
+     "more": "On the left you can have 1+2, 1+3, 1+4, 2+3, 2+4 or 3+4. The other two are on the right each time."
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "input",
+   "prompt": "Three molecules can each be in the left or the right half. How many arrangements are there in all?",
+   "answer": 8,
+   "unit": "",
+   "explain": "2 × 2 × 2 = 8. Each molecule doubles the count.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "Multiply rather than add: 2 × 2 × 2."
+    },
+    {
+     "answer": 3,
+     "feedback": "Each molecule has two places: 2 × 2 × 2."
+    },
+    {
+     "answer": 9,
+     "feedback": "Two places for each of three molecules is 2 × 2 × 2."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why do the molecules end up mixed?",
+   "options": [
+    "Mixed can happen in more ways",
+    "Milk and coffee attract each other",
+    "Molecules push away from their own kind"
+   ],
+   "answer": 0,
+   "explain": "Pure chance is enough. No force needed.",
+   "feedback": [
+    null,
+    "It would mix even without that.",
+    "Milk stays together fine in its carton."
+   ]
+  },
+  {
+   "id": "big",
+   "type": "scene",
+   "title": "With real numbers, it's never",
+   "alt": "The chance that all the molecules are on the left, for growing numbers.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 110,
+     "y": 70,
+     "text": "4 molecules",
+     "size": 17,
+     "anchor": "end",
+     "o": 1
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 140,
+     "y": 70,
+     "text": "1 in 16",
+     "size": 20,
+     "anchor": "start",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 110,
+     "y": 120,
+     "text": "10 molecules",
+     "size": 17,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 140,
+     "y": 120,
+     "text": "1 in 1,024",
+     "size": 20,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 110,
+     "y": 170,
+     "text": "100",
+     "size": 17,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 140,
+     "y": 170,
+     "text": "1 in 10³⁰",
+     "size": 20,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 110,
+     "y": 220,
+     "text": "One drop",
+     "size": 17,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "text",
+     "x": 140,
+     "y": 220,
+     "text": "never",
+     "size": 20,
+     "anchor": "start",
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each molecule has two places to be. For four that's 2 × 2 × 2 × 2 = 16 arrangements, and only one is all left."
+    },
+    {
+     "md": "Every molecule you add **doubles** the count. With 100, looking a billion times a second since the Big Bang, you wouldn't expect to see it once.",
+     "ask": "Really not once?",
+     "more": "10³⁰ is a 1 with 30 zeros. The universe is about 4 × 10¹⁷ seconds old, so a billion looks a second is 4 × 10²⁶ looks. That's still thousands of times too few.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A drop of milk has about 10²¹ molecules. Nothing forbids it unmixing. It's just too unlikely to ever happen.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "input",
+   "prompt": "With 4 molecules, all of them on the left is 1 in 16. You add **one more**. Now it's 1 in what?",
+   "answer": 32,
+   "unit": "",
+   "explain": "16 × 2 = 32.",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Each molecule doubles the number: 16 × 2."
+    },
+    {
+     "answer": 17,
+     "feedback": "Each molecule doubles the number: 16 × 2."
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "type": "scene",
+   "title": "Energy spreads out too",
+   "alt": "A hot box and a cold box side by side end up the same temperature.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 60H156Q166 60 166 70V170Q166 180 156 180H50Q40 180 40 170V70Q40 60 50 60Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M184 60H290Q300 60 300 70V170Q300 180 290 180H184Q174 180 174 170V70Q174 60 184 60Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "ga",
+     "shape": "gas",
+     "x": 40,
+     "y": 60,
+     "bw": 126,
+     "bh": 120,
+     "n": 8,
+     "max": 8,
+     "color": "coral",
+     "v": 2,
+     "r": 8
+    },
+    {
+     "id": "gb",
+     "shape": "gas",
+     "x": 174,
+     "y": 60,
+     "bw": 126,
+     "bh": 120,
+     "n": 8,
+     "max": 8,
+     "color": "sky",
+     "v": 0.3,
+     "r": 8
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 103,
+     "y": 210,
+     "text": "Hot",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 237,
+     "y": 210,
+     "text": "Cold",
+     "size": 15
+    },
+    {
+     "id": "h",
+     "shape": "flow",
+     "x": 140,
+     "y": 40,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat works the same way. There are far more ways to share energy among all the molecules than to pile it into a few."
+    },
+    {
+     "md": "So heat goes from hot to cold until both match, and never back by itself. The total entropy always grows: the **second law of thermodynamics**.",
+     "ask": "How does a fridge get around that?",
+     "more": "It doesn't. It pumps heat out of the food and into your kitchen, plus extra heat from its motor. Inside, entropy falls. In the kitchen, it rises by more. Living things do the same: they build order and give off heat.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "ga": {
+       "v": 1.1
+      },
+      "gb": {
+       "v": 1.1
+      },
+      "al": {
+       "text": "Warm"
+      },
+      "bl": {
+       "text": "Warm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "An ice cube melts in warm tea. Which picture is right?",
+   "options": [
+    "Heat goes from tea to ice",
+    "Cold goes from ice to tea",
+    "Both go halfway and meet"
+   ],
+   "answer": 0,
+   "explain": "Energy spreads from where it's piled up. Cold is only a lack of it.",
+   "feedback": [
+    null,
+    "Cold isn't a thing that can travel.",
+    "Only one thing travels, the heat."
+   ],
+   "pic": {
+    "scene": "spread",
+    "frame": 0,
+    "set": {
+     "al": {
+      "text": "Tea"
+     },
+     "bl": {
+      "text": "Ice"
+     }
+    }
+   },
+   "after": {
+    "h": {
+     "o": 1
+    },
+    "al": {
+     "text": "Tea"
+    },
+    "bl": {
+     "text": "Ice"
+    },
+    "ga": {
+     "v": 1.1
+    },
+    "gb": {
+     "v": 1.1
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Things drift toward states that can happen in {{more}} ways. The number of ways is measured by {{entropy}}, and in total it always {{grows}}.",
+   "distractors": [
+    "fewer",
+    "shrinks"
+   ],
+   "explain": "The second law of thermodynamics."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what forbids the milk from unmixing?",
+   "options": [
+    "Nothing, it's just far too unlikely",
+    "The milk has turned into coffee",
+    "Coffee holds the milk by its bonds"
+   ],
+   "answer": 0,
+   "explain": "One tidy arrangement against a number of mixed ones too big to write out.",
+   "feedback": [
+    null,
+    "The molecules are all still there.",
+    "Hold or no hold, mixed wins by numbers."
+   ],
+   "label": "Back to the cup"
+  },
+  {
+   "id": "gas-e",
+   "type": "choice",
+   "prompt": "Which has the most entropy?",
+   "options": [
+    "A liter of steam",
+    "The same water, liquid",
+    "The same water, frozen"
+   ],
+   "answer": 0,
+   "explain": "Gas molecules can be anywhere and move any way, so there are the most arrangements.",
+   "feedback": [
+    null,
+    "Liquid molecules move, but stay together.",
+    "In ice each has a fixed place, the fewest ways."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "room",
+   "type": "choice",
+   "prompt": "Your room gets messy by itself but never tidy. Why?",
+   "options": [
+    "Far more arrangements are messy",
+    "Mess is lighter than order is",
+    "Tidy things attract each other"
+   ],
+   "answer": 0,
+   "explain": "One place for each sock, a thousand places that aren't it.",
+   "feedback": [
+    null,
+    "Order has no weight.",
+    "They don't, sadly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "life",
+   "type": "choice",
+   "prompt": "A baby grows from food into something highly ordered. Does that break the second law?",
+   "options": [
+    "No, it gives off heat and waste",
+    "Yes, living things are exempt",
+    "No, a baby has no real order"
+   ],
+   "answer": 0,
+   "explain": "Order rises in the baby and falls by more around it. Only the total has to grow.",
+   "feedback": [
+    null,
+    "Nothing is exempt.",
+    "It's among the most ordered things there are."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put these in order, lowest entropy first.",
+   "items": [
+    "An ice cube",
+    "A puddle",
+    "Fog drifting in air",
+    "Water vapor filling a room"
+   ],
+   "explain": "From fixed places to anywhere at all.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "scent",
+   "type": "choice",
+   "prompt": "You open a perfume bottle. Hours later the smell is all over the room. What did the spreading?",
+   "options": [
+    "Random motion alone",
+    "A pull from the walls",
+    "The perfume's own weight"
+   ],
+   "answer": 0,
+   "explain": "Each molecule wanders blindly. All over the room is simply the likeliest place for a crowd to be.",
+   "feedback": [
+    null,
+    "Walls don't pull.",
+    "Weight would keep it on the floor."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "coins",
+   "type": "input",
+   "prompt": "You flip **5 coins**. How many different results are there (HHTHT and so on)?",
+   "answer": 32,
+   "unit": "",
+   "explain": "2 × 2 × 2 × 2 × 2 = 32, and only one is all heads.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
