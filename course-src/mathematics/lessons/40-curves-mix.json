@@ -1,0 +1,286 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "festival",
+   "type": "scene",
+   "title": "A festival weekend",
+   "alt": "A stage with a banner.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 196H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M76 150H264Q270 150 270 156V190Q270 196 264 196H76Q70 196 70 190V156Q70 150 76 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M92 150V70M248 150V70",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "bn",
+     "shape": "path",
+     "d": "M92 56H248Q256 56 256 64V82Q256 90 248 90H92Q84 90 84 82V64Q84 56 92 56Z",
+     "color": "lav"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 79,
+     "text": "summer festival",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "l0",
+     "shape": "ball",
+     "x": 130,
+     "y": 112,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "ball",
+     "x": 170,
+     "y": 112,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "l2",
+     "shape": "ball",
+     "x": 210,
+     "y": 112,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "one weekend, eight sums",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A music festival: parking, ticket prices, fireworks, a growing crowd online, an energy drink and a very loud stage."
+    },
+    {
+     "md": "Every question uses this unit: functions, parabolas, growth, decay, logarithms and sequences."
+    }
+   ]
+  },
+  {
+   "id": "parking",
+   "type": "input",
+   "prompt": "Parking costs f(h) = 5 + 2h dollars for h hours. What is f(6)?",
+   "answer": 17,
+   "explain": "Put 6 in place of h: 5 + 2 × 6 = 17.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "price",
+   "type": "input",
+   "prompt": "At a ticket price of x dollars, the festival takes in x(40 − x) thousand dollars. Which price brings in the most?",
+   "answer": 20,
+   "explain": "x(40 − x) is zero at x = 0 and x = 40. The most is halfway between: \\$20.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "At \\$40 the takings are zero. The top is halfway."
+    }
+   ]
+  },
+  {
+   "id": "firework",
+   "type": "choice",
+   "prompt": "A firework shell's height is h = 16t(5 − t) feet. If it failed to burst, when would it be highest?",
+   "options": [
+    "At 2.5 seconds",
+    "At 5 seconds",
+    "At 16 seconds"
+   ],
+   "answer": 0,
+   "explain": "It's at zero at t = 0 and t = 5, so the top is halfway: 2.5 seconds.",
+   "feedback": [
+    null,
+    "At 5 seconds it's back on the ground.",
+    "16 is a multiplier in the formula, not a time."
+   ]
+  },
+  {
+   "id": "followers",
+   "type": "input",
+   "prompt": "The festival's page has 500 followers, and the number doubles every 3 days. How many after 9 days?",
+   "answer": 4000,
+   "explain": "Three doublings: 500 → 1,000 → 2,000 → 4,000.",
+   "mistakes": [
+    {
+     "answer": 1500,
+     "feedback": "It doubles each time. It doesn't add 500."
+    },
+    {
+     "answer": 3000,
+     "feedback": "Three doublings multiply by 8, not by 6."
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "type": "input",
+   "prompt": "An energy drink at 2 pm has 160 mg of caffeine, with a half-life of 5 hours. How much is left at midnight?",
+   "answer": 40,
+   "explain": "Ten hours is two half-lives: 160 → 80 → 40.",
+   "unit": "mg",
+   "mistakes": [
+    {
+     "answer": 80,
+     "feedback": "That's 7 pm, after one half-life. Midnight is two."
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "type": "choice",
+   "prompt": "The main stage is about 110 dB and the food court about 80 dB. How many times as intense is the sound at the stage?",
+   "options": [
+    "1,000 times",
+    "30 times",
+    "3 times"
+   ],
+   "answer": 0,
+   "explain": "30 dB is three steps of ten: 10 × 10 × 10.",
+   "feedback": [
+    null,
+    "30 is the gap in decibels. Each 10 of it multiplies by 10.",
+    "Three steps, each multiplying by 10."
+   ]
+  },
+  {
+   "id": "seats",
+   "type": "input",
+   "prompt": "The seating has 20 seats in row 1 and 4 more in each row behind. How many seats are in row 10?",
+   "answer": 56,
+   "explain": "Start at 20 and add nine 4s: 20 + 36 = 56.",
+   "unit": "seats",
+   "mistakes": [
+    {
+     "answer": 60,
+     "feedback": "Row 10 is nine steps from row 1, not ten: 20 + 9 × 4."
+    }
+   ]
+  },
+  {
+   "id": "tickets",
+   "type": "input",
+   "prompt": "Ticket prices have been rising 8% a year. By the rule of 72, in about how many years do they double?",
+   "answer": 9,
+   "explain": "72 ÷ 8 = 9.",
+   "review": false,
+   "unit": "years"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "g(x) = x² − 1. What is g(4)?",
+   "answer": 15,
+   "explain": "4 × 4 − 1 = 15.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A parabola is at zero when x = 1 and when x = 7. At what x is its vertex?",
+   "answer": 4,
+   "explain": "Halfway between: (1 + 7) ÷ 2 = 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "\\$400 grows 50% a year. How much is there after 2 years?",
+   "answer": 900,
+   "explain": "400 → 600 → 900. The second year's 50% is taken on \\$600.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "After 2 half-lives, what fraction is left?",
+   "options": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{1}{2}$",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Half, then half of that.",
+   "feedback": [
+    null,
+    "That's after one half-life.",
+    "A quarter is still there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "What is log 100,000?",
+   "answer": 5,
+   "explain": "Five tens multiplied together.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "2, 4, 8, 16 is a geometric sequence.",
+   "answer": true,
+   "explain": "Each term is the one before times 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which grows fastest in the long run?",
+   "options": [
+    "An amount multiplied by 1.1 each year",
+    "An amount that gains \\$1,000 each year",
+    "An amount that gains \\$5,000 each year"
+   ],
+   "answer": 0,
+   "explain": "Given enough time, multiplying overtakes any steady adding.",
+   "feedback": [
+    null,
+    "Steady adding is a straight line. An exponential curve eventually passes it.",
+    "Even a steep straight line is passed by an exponential in the end."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

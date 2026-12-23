@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from kit import Course  # noqa: E402
-import u1, u2, u3, u4, u5  # noqa: E402
+import u1, u2, u3, u4, u5, u6  # noqa: E402
 
 HEAD = {
     "format": 1,
@@ -25,7 +25,7 @@ HEAD = {
     "subtitle": "From everyday numbers to calculus, chance and proof",
     "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n"
                    "**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n"
-                   "**So far:** five units, on negative numbers and fractions, percents and ratios, powers, algebra, and straight lines. Curves come next.",
+                   "**So far:** six units, on negative numbers and fractions, percents and ratios, powers, algebra, straight lines, and curves. Triangles and waves come next.",
     "author": "Claude",
     "icon": "📐",
     "accent": "#BFD2FF",
@@ -40,7 +40,7 @@ HEAD = {
 def build(out):
     if os.path.isdir(out): shutil.rmtree(out)
     c = Course(out)
-    for u in (u1, u2, u3, u4, u5): u.build(c)
+    for u in (u1, u2, u3, u4, u5, u6): u.build(c)
     c.write(HEAD)
     return c
 

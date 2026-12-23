@@ -1,0 +1,924 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "road",
+   "type": "scene",
+   "title": "Brake!",
+   "alt": "Two cars braking. From 30 miles per hour the car needs 45 feet. From 60 it needs 180 feet, not 90.",
+   "items": [
+    {
+     "id": "car0",
+     "shape": "path",
+     "d": "M23 64H43Q48 64 48 69V75Q48 80 43 80H23Q18 80 18 75V69Q18 64 23 64Z",
+     "color": "sky"
+    },
+    {
+     "id": "sp0",
+     "shape": "text",
+     "x": 18,
+     "y": 54,
+     "text": "30 mph",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "bar0",
+     "shape": "path",
+     "d": "M63 65H116Q121 65 121 70V74Q121 79 116 79H63Q58 79 58 74V70Q58 65 63 65Z",
+     "color": "mint"
+    },
+    {
+     "id": "car1",
+     "shape": "path",
+     "d": "M23 156H43Q48 156 48 161V167Q48 172 43 172H23Q18 172 18 167V161Q18 156 23 156Z",
+     "color": "sky"
+    },
+    {
+     "id": "sp1",
+     "shape": "text",
+     "x": 18,
+     "y": 146,
+     "text": "60 mph",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "bar1",
+     "shape": "path",
+     "d": "M63 157H305Q310 157 310 162V166Q310 171 305 171H63Q58 171 58 166V162Q58 157 63 157Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ft0",
+     "shape": "text",
+     "x": 129,
+     "y": 77,
+     "text": "45 feet",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "gs",
+     "shape": "path",
+     "d": "M184 144V184",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 184,
+     "y": 136,
+     "text": "90?",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ft1",
+     "shape": "text",
+     "x": 310,
+     "y": 198,
+     "text": "180 feet",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're doing 30 miles per hour and brake hard. On a dry road, a typical car needs about **45 feet** to stop."
+    },
+    {
+     "md": "At 60, double the speed, you might guess double the distance: 90 feet. It's really about **180 feet**: four times as far. Why?",
+     "set": {
+      "gs": {
+       "o": 1
+      },
+      "gt": {
+       "o": 1
+      },
+      "bar1": {
+       "o": 1
+      },
+      "ft1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "type": "scene",
+   "title": "A rule with a square in it",
+   "alt": "A table of speeds and braking distances: 20 mph needs 20 feet, 30 needs 45, 40 needs 80 and 60 needs 180. The rule is the speed squared, divided by 20.",
+   "items": [
+    {
+     "id": "ta0",
+     "shape": "text",
+     "x": 62,
+     "y": 50,
+     "text": "mph",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "tb0",
+     "shape": "text",
+     "x": 62,
+     "y": 90,
+     "text": "feet",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "ta1",
+     "shape": "text",
+     "x": 128,
+     "y": 50,
+     "text": "20",
+     "size": 18
+    },
+    {
+     "id": "tb1",
+     "shape": "text",
+     "x": 128,
+     "y": 90,
+     "text": "20",
+     "size": 18
+    },
+    {
+     "id": "ta2",
+     "shape": "text",
+     "x": 180,
+     "y": 50,
+     "text": "30",
+     "size": 18
+    },
+    {
+     "id": "tb2",
+     "shape": "text",
+     "x": 180,
+     "y": 90,
+     "text": "45",
+     "size": 18
+    },
+    {
+     "id": "ta3",
+     "shape": "text",
+     "x": 232,
+     "y": 50,
+     "text": "40",
+     "size": 18
+    },
+    {
+     "id": "tb3",
+     "shape": "text",
+     "x": 232,
+     "y": 90,
+     "text": "80",
+     "size": 18
+    },
+    {
+     "id": "ta4",
+     "shape": "text",
+     "x": 284,
+     "y": 50,
+     "text": "60",
+     "size": 18
+    },
+    {
+     "id": "tb4",
+     "shape": "text",
+     "x": 284,
+     "y": 90,
+     "text": "180",
+     "size": 18
+    },
+    {
+     "id": "f1",
+     "shape": "text",
+     "x": 170,
+     "y": 152,
+     "text": "",
+     "size": 24,
+     "color": "amber"
+    },
+    {
+     "id": "f2",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Typical braking distances on a dry road, the figures Britain's Highway Code uses: 20 feet from 20 mph, 45 from 30, 80 from 40, and 180 from 60."
+    },
+    {
+     "md": "They follow one rule: square the speed, then divide by 20. From 40: 40 × 40 = 1,600, and 1,600 ÷ 20 = **80** feet.",
+     "set": {
+      "f1": {
+       "text": "d = v² ÷ 20"
+      }
+     }
+    },
+    {
+     "md": "A rule like this, which turns each input into exactly one output, is called a **function**. Speed goes in. Braking distance comes out.",
+     "set": {
+      "f2": {
+       "text": "speed in → distance out"
+      }
+     }
+    },
+    {
+     "md": "It's written **d(v)**, said “d of v”: the braking distance at speed v. So d(40) = 80 and d(60) = 180. These brackets don't mean multiply.",
+     "set": {
+      "f1": {
+       "text": "d(v) = v² ÷ 20"
+      },
+      "f2": {
+       "text": "d(40) = 80 · d(60) = 180"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "type": "input",
+   "prompt": "d(v) = v² ÷ 20. What is d({=v})?",
+   "answer": "=v*v/20",
+   "explain": "{=v} × {=v} = {=v*v}. Then {=v*v} ÷ 20 = {=v*v/20}.",
+   "vars": {
+    "v": [
+     10,
+     20,
+     30,
+     60
+    ]
+   },
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": "=v/10",
+     "feedback": "v² means v × v, not v × 2. Square the speed first."
+    }
+   ]
+  },
+  {
+   "id": "notation",
+   "type": "choice",
+   "prompt": "What does d(50) mean?",
+   "options": [
+    "The braking distance at 50 miles per hour",
+    "d multiplied by 50",
+    "A braking distance of 50 feet"
+   ],
+   "answer": 0,
+   "explain": "The number in the brackets is the input: the speed. d(50) is the output that goes with it.",
+   "feedback": [
+    null,
+    "In function notation the brackets hold the input. Nothing is being multiplied.",
+    "50 is what goes in, the speed. The distance is what comes out."
+   ]
+  },
+  {
+   "id": "why4",
+   "type": "scene",
+   "title": "Why four times?",
+   "alt": "A 3 by 3 block of 9 cells beside a 6 by 6 block of 36 cells: double the side, four times the cells.",
+   "items": [
+    {
+     "id": "sa",
+     "shape": "path",
+     "d": "M56 112H66Q70 112 70 116V126Q70 130 66 130H56Q52 130 52 126V116Q52 112 56 112ZM77 112H87Q91 112 91 116V126Q91 130 87 130H77Q73 130 73 126V116Q73 112 77 112ZM98 112H108Q112 112 112 116V126Q112 130 108 130H98Q94 130 94 126V116Q94 112 98 112ZM56 133H66Q70 133 70 137V147Q70 151 66 151H56Q52 151 52 147V137Q52 133 56 133ZM77 133H87Q91 133 91 137V147Q91 151 87 151H77Q73 151 73 147V137Q73 133 77 133ZM98 133H108Q112 133 112 137V147Q112 151 108 151H98Q94 151 94 147V137Q94 133 98 133ZM56 154H66Q70 154 70 158V168Q70 172 66 172H56Q52 172 52 168V158Q52 154 56 154ZM77 154H87Q91 154 91 158V168Q91 172 87 172H77Q73 172 73 168V158Q73 154 77 154ZM98 154H108Q112 154 112 158V168Q112 172 108 172H98Q94 172 94 168V158Q94 154 98 154Z",
+     "color": "mint"
+    },
+    {
+     "id": "sb",
+     "shape": "path",
+     "d": "M174 52H183.5Q187.5 52 187.5 56V65.5Q187.5 69.5 183.5 69.5H174Q170 69.5 170 65.5V56Q170 52 174 52ZM194.5 52H204Q208 52 208 56V65.5Q208 69.5 204 69.5H194.5Q190.5 69.5 190.5 65.5V56Q190.5 52 194.5 52ZM215 52H224.5Q228.5 52 228.5 56V65.5Q228.5 69.5 224.5 69.5H215Q211 69.5 211 65.5V56Q211 52 215 52ZM235.5 52H245Q249 52 249 56V65.5Q249 69.5 245 69.5H235.5Q231.5 69.5 231.5 65.5V56Q231.5 52 235.5 52ZM256 52H265.5Q269.5 52 269.5 56V65.5Q269.5 69.5 265.5 69.5H256Q252 69.5 252 65.5V56Q252 52 256 52ZM276.5 52H286Q290 52 290 56V65.5Q290 69.5 286 69.5H276.5Q272.5 69.5 272.5 65.5V56Q272.5 52 276.5 52ZM174 72.5H183.5Q187.5 72.5 187.5 76.5V86Q187.5 90 183.5 90H174Q170 90 170 86V76.5Q170 72.5 174 72.5ZM194.5 72.5H204Q208 72.5 208 76.5V86Q208 90 204 90H194.5Q190.5 90 190.5 86V76.5Q190.5 72.5 194.5 72.5ZM215 72.5H224.5Q228.5 72.5 228.5 76.5V86Q228.5 90 224.5 90H215Q211 90 211 86V76.5Q211 72.5 215 72.5ZM235.5 72.5H245Q249 72.5 249 76.5V86Q249 90 245 90H235.5Q231.5 90 231.5 86V76.5Q231.5 72.5 235.5 72.5ZM256 72.5H265.5Q269.5 72.5 269.5 76.5V86Q269.5 90 265.5 90H256Q252 90 252 86V76.5Q252 72.5 256 72.5ZM276.5 72.5H286Q290 72.5 290 76.5V86Q290 90 286 90H276.5Q272.5 90 272.5 86V76.5Q272.5 72.5 276.5 72.5ZM174 93H183.5Q187.5 93 187.5 97V106.5Q187.5 110.5 183.5 110.5H174Q170 110.5 170 106.5V97Q170 93 174 93ZM194.5 93H204Q208 93 208 97V106.5Q208 110.5 204 110.5H194.5Q190.5 110.5 190.5 106.5V97Q190.5 93 194.5 93ZM215 93H224.5Q228.5 93 228.5 97V106.5Q228.5 110.5 224.5 110.5H215Q211 110.5 211 106.5V97Q211 93 215 93ZM235.5 93H245Q249 93 249 97V106.5Q249 110.5 245 110.5H235.5Q231.5 110.5 231.5 106.5V97Q231.5 93 235.5 93ZM256 93H265.5Q269.5 93 269.5 97V106.5Q269.5 110.5 265.5 110.5H256Q252 110.5 252 106.5V97Q252 93 256 93ZM276.5 93H286Q290 93 290 97V106.5Q290 110.5 286 110.5H276.5Q272.5 110.5 272.5 106.5V97Q272.5 93 276.5 93ZM174 113.5H183.5Q187.5 113.5 187.5 117.5V127Q187.5 131 183.5 131H174Q170 131 170 127V117.5Q170 113.5 174 113.5ZM194.5 113.5H204Q208 113.5 208 117.5V127Q208 131 204 131H194.5Q190.5 131 190.5 127V117.5Q190.5 113.5 194.5 113.5ZM215 113.5H224.5Q228.5 113.5 228.5 117.5V127Q228.5 131 224.5 131H215Q211 131 211 127V117.5Q211 113.5 215 113.5ZM235.5 113.5H245Q249 113.5 249 117.5V127Q249 131 245 131H235.5Q231.5 131 231.5 127V117.5Q231.5 113.5 235.5 113.5ZM256 113.5H265.5Q269.5 113.5 269.5 117.5V127Q269.5 131 265.5 131H256Q252 131 252 127V117.5Q252 113.5 256 113.5ZM276.5 113.5H286Q290 113.5 290 117.5V127Q290 131 286 131H276.5Q272.5 131 272.5 127V117.5Q272.5 113.5 276.5 113.5ZM174 134H183.5Q187.5 134 187.5 138V147.5Q187.5 151.5 183.5 151.5H174Q170 151.5 170 147.5V138Q170 134 174 134ZM194.5 134H204Q208 134 208 138V147.5Q208 151.5 204 151.5H194.5Q190.5 151.5 190.5 147.5V138Q190.5 134 194.5 134ZM215 134H224.5Q228.5 134 228.5 138V147.5Q228.5 151.5 224.5 151.5H215Q211 151.5 211 147.5V138Q211 134 215 134ZM235.5 134H245Q249 134 249 138V147.5Q249 151.5 245 151.5H235.5Q231.5 151.5 231.5 147.5V138Q231.5 134 235.5 134ZM256 134H265.5Q269.5 134 269.5 138V147.5Q269.5 151.5 265.5 151.5H256Q252 151.5 252 147.5V138Q252 134 256 134ZM276.5 134H286Q290 134 290 138V147.5Q290 151.5 286 151.5H276.5Q272.5 151.5 272.5 147.5V138Q272.5 134 276.5 134ZM174 154.5H183.5Q187.5 154.5 187.5 158.5V168Q187.5 172 183.5 172H174Q170 172 170 168V158.5Q170 154.5 174 154.5ZM194.5 154.5H204Q208 154.5 208 158.5V168Q208 172 204 172H194.5Q190.5 172 190.5 168V158.5Q190.5 154.5 194.5 154.5ZM215 154.5H224.5Q228.5 154.5 228.5 158.5V168Q228.5 172 224.5 172H215Q211 172 211 168V158.5Q211 154.5 215 154.5ZM235.5 154.5H245Q249 154.5 249 158.5V168Q249 172 245 172H235.5Q231.5 172 231.5 168V158.5Q231.5 154.5 235.5 154.5ZM256 154.5H265.5Q269.5 154.5 269.5 158.5V168Q269.5 172 265.5 172H256Q252 172 252 168V158.5Q252 154.5 256 154.5ZM276.5 154.5H286Q290 154.5 290 158.5V168Q290 172 286 172H276.5Q272.5 172 272.5 168V158.5Q272.5 154.5 276.5 154.5Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "d": "M173 52H178.6Q181.6 52 181.6 55V60.6Q181.6 63.6 178.6 63.6H173Q170 63.6 170 60.6V55Q170 52 173 52ZM186.6 52H192.1Q195.1 52 195.1 55V60.6Q195.1 63.6 192.1 63.6H186.6Q183.6 63.6 183.6 60.6V55Q183.6 52 186.6 52ZM200.1 52H205.7Q208.7 52 208.7 55V60.6Q208.7 63.6 205.7 63.6H200.1Q197.1 63.6 197.1 60.6V55Q197.1 52 200.1 52ZM213.7 52H219.2Q222.2 52 222.2 55V60.6Q222.2 63.6 219.2 63.6H213.7Q210.7 63.6 210.7 60.6V55Q210.7 52 213.7 52ZM227.2 52H232.8Q235.8 52 235.8 55V60.6Q235.8 63.6 232.8 63.6H227.2Q224.2 63.6 224.2 60.6V55Q224.2 52 227.2 52ZM240.8 52H246.3Q249.3 52 249.3 55V60.6Q249.3 63.6 246.3 63.6H240.8Q237.8 63.6 237.8 60.6V55Q237.8 52 240.8 52ZM254.3 52H259.9Q262.9 52 262.9 55V60.6Q262.9 63.6 259.9 63.6H254.3Q251.3 63.6 251.3 60.6V55Q251.3 52 254.3 52ZM267.9 52H273.4Q276.4 52 276.4 55V60.6Q276.4 63.6 273.4 63.6H267.9Q264.9 63.6 264.9 60.6V55Q264.9 52 267.9 52ZM281.4 52H287Q290 52 290 55V60.6Q290 63.6 287 63.6H281.4Q278.4 63.6 278.4 60.6V55Q278.4 52 281.4 52ZM173 65.6H178.6Q181.6 65.6 181.6 68.6V74.1Q181.6 77.1 178.6 77.1H173Q170 77.1 170 74.1V68.6Q170 65.6 173 65.6ZM186.6 65.6H192.1Q195.1 65.6 195.1 68.6V74.1Q195.1 77.1 192.1 77.1H186.6Q183.6 77.1 183.6 74.1V68.6Q183.6 65.6 186.6 65.6ZM200.1 65.6H205.7Q208.7 65.6 208.7 68.6V74.1Q208.7 77.1 205.7 77.1H200.1Q197.1 77.1 197.1 74.1V68.6Q197.1 65.6 200.1 65.6ZM213.7 65.6H219.2Q222.2 65.6 222.2 68.6V74.1Q222.2 77.1 219.2 77.1H213.7Q210.7 77.1 210.7 74.1V68.6Q210.7 65.6 213.7 65.6ZM227.2 65.6H232.8Q235.8 65.6 235.8 68.6V74.1Q235.8 77.1 232.8 77.1H227.2Q224.2 77.1 224.2 74.1V68.6Q224.2 65.6 227.2 65.6ZM240.8 65.6H246.3Q249.3 65.6 249.3 68.6V74.1Q249.3 77.1 246.3 77.1H240.8Q237.8 77.1 237.8 74.1V68.6Q237.8 65.6 240.8 65.6ZM254.3 65.6H259.9Q262.9 65.6 262.9 68.6V74.1Q262.9 77.1 259.9 77.1H254.3Q251.3 77.1 251.3 74.1V68.6Q251.3 65.6 254.3 65.6ZM267.9 65.6H273.4Q276.4 65.6 276.4 68.6V74.1Q276.4 77.1 273.4 77.1H267.9Q264.9 77.1 264.9 74.1V68.6Q264.9 65.6 267.9 65.6ZM281.4 65.6H287Q290 65.6 290 68.6V74.1Q290 77.1 287 77.1H281.4Q278.4 77.1 278.4 74.1V68.6Q278.4 65.6 281.4 65.6ZM173 79.1H178.6Q181.6 79.1 181.6 82.1V87.7Q181.6 90.7 178.6 90.7H173Q170 90.7 170 87.7V82.1Q170 79.1 173 79.1ZM186.6 79.1H192.1Q195.1 79.1 195.1 82.1V87.7Q195.1 90.7 192.1 90.7H186.6Q183.6 90.7 183.6 87.7V82.1Q183.6 79.1 186.6 79.1ZM200.1 79.1H205.7Q208.7 79.1 208.7 82.1V87.7Q208.7 90.7 205.7 90.7H200.1Q197.1 90.7 197.1 87.7V82.1Q197.1 79.1 200.1 79.1ZM213.7 79.1H219.2Q222.2 79.1 222.2 82.1V87.7Q222.2 90.7 219.2 90.7H213.7Q210.7 90.7 210.7 87.7V82.1Q210.7 79.1 213.7 79.1ZM227.2 79.1H232.8Q235.8 79.1 235.8 82.1V87.7Q235.8 90.7 232.8 90.7H227.2Q224.2 90.7 224.2 87.7V82.1Q224.2 79.1 227.2 79.1ZM240.8 79.1H246.3Q249.3 79.1 249.3 82.1V87.7Q249.3 90.7 246.3 90.7H240.8Q237.8 90.7 237.8 87.7V82.1Q237.8 79.1 240.8 79.1ZM254.3 79.1H259.9Q262.9 79.1 262.9 82.1V87.7Q262.9 90.7 259.9 90.7H254.3Q251.3 90.7 251.3 87.7V82.1Q251.3 79.1 254.3 79.1ZM267.9 79.1H273.4Q276.4 79.1 276.4 82.1V87.7Q276.4 90.7 273.4 90.7H267.9Q264.9 90.7 264.9 87.7V82.1Q264.9 79.1 267.9 79.1ZM281.4 79.1H287Q290 79.1 290 82.1V87.7Q290 90.7 287 90.7H281.4Q278.4 90.7 278.4 87.7V82.1Q278.4 79.1 281.4 79.1ZM173 92.7H178.6Q181.6 92.7 181.6 95.7V101.2Q181.6 104.2 178.6 104.2H173Q170 104.2 170 101.2V95.7Q170 92.7 173 92.7ZM186.6 92.7H192.1Q195.1 92.7 195.1 95.7V101.2Q195.1 104.2 192.1 104.2H186.6Q183.6 104.2 183.6 101.2V95.7Q183.6 92.7 186.6 92.7ZM200.1 92.7H205.7Q208.7 92.7 208.7 95.7V101.2Q208.7 104.2 205.7 104.2H200.1Q197.1 104.2 197.1 101.2V95.7Q197.1 92.7 200.1 92.7ZM213.7 92.7H219.2Q222.2 92.7 222.2 95.7V101.2Q222.2 104.2 219.2 104.2H213.7Q210.7 104.2 210.7 101.2V95.7Q210.7 92.7 213.7 92.7ZM227.2 92.7H232.8Q235.8 92.7 235.8 95.7V101.2Q235.8 104.2 232.8 104.2H227.2Q224.2 104.2 224.2 101.2V95.7Q224.2 92.7 227.2 92.7ZM240.8 92.7H246.3Q249.3 92.7 249.3 95.7V101.2Q249.3 104.2 246.3 104.2H240.8Q237.8 104.2 237.8 101.2V95.7Q237.8 92.7 240.8 92.7ZM254.3 92.7H259.9Q262.9 92.7 262.9 95.7V101.2Q262.9 104.2 259.9 104.2H254.3Q251.3 104.2 251.3 101.2V95.7Q251.3 92.7 254.3 92.7ZM267.9 92.7H273.4Q276.4 92.7 276.4 95.7V101.2Q276.4 104.2 273.4 104.2H267.9Q264.9 104.2 264.9 101.2V95.7Q264.9 92.7 267.9 92.7ZM281.4 92.7H287Q290 92.7 290 95.7V101.2Q290 104.2 287 104.2H281.4Q278.4 104.2 278.4 101.2V95.7Q278.4 92.7 281.4 92.7ZM173 106.2H178.6Q181.6 106.2 181.6 109.2V114.8Q181.6 117.8 178.6 117.8H173Q170 117.8 170 114.8V109.2Q170 106.2 173 106.2ZM186.6 106.2H192.1Q195.1 106.2 195.1 109.2V114.8Q195.1 117.8 192.1 117.8H186.6Q183.6 117.8 183.6 114.8V109.2Q183.6 106.2 186.6 106.2ZM200.1 106.2H205.7Q208.7 106.2 208.7 109.2V114.8Q208.7 117.8 205.7 117.8H200.1Q197.1 117.8 197.1 114.8V109.2Q197.1 106.2 200.1 106.2ZM213.7 106.2H219.2Q222.2 106.2 222.2 109.2V114.8Q222.2 117.8 219.2 117.8H213.7Q210.7 117.8 210.7 114.8V109.2Q210.7 106.2 213.7 106.2ZM227.2 106.2H232.8Q235.8 106.2 235.8 109.2V114.8Q235.8 117.8 232.8 117.8H227.2Q224.2 117.8 224.2 114.8V109.2Q224.2 106.2 227.2 106.2ZM240.8 106.2H246.3Q249.3 106.2 249.3 109.2V114.8Q249.3 117.8 246.3 117.8H240.8Q237.8 117.8 237.8 114.8V109.2Q237.8 106.2 240.8 106.2ZM254.3 106.2H259.9Q262.9 106.2 262.9 109.2V114.8Q262.9 117.8 259.9 117.8H254.3Q251.3 117.8 251.3 114.8V109.2Q251.3 106.2 254.3 106.2ZM267.9 106.2H273.4Q276.4 106.2 276.4 109.2V114.8Q276.4 117.8 273.4 117.8H267.9Q264.9 117.8 264.9 114.8V109.2Q264.9 106.2 267.9 106.2ZM281.4 106.2H287Q290 106.2 290 109.2V114.8Q290 117.8 287 117.8H281.4Q278.4 117.8 278.4 114.8V109.2Q278.4 106.2 281.4 106.2ZM173 119.8H178.6Q181.6 119.8 181.6 122.8V128.3Q181.6 131.3 178.6 131.3H173Q170 131.3 170 128.3V122.8Q170 119.8 173 119.8ZM186.6 119.8H192.1Q195.1 119.8 195.1 122.8V128.3Q195.1 131.3 192.1 131.3H186.6Q183.6 131.3 183.6 128.3V122.8Q183.6 119.8 186.6 119.8ZM200.1 119.8H205.7Q208.7 119.8 208.7 122.8V128.3Q208.7 131.3 205.7 131.3H200.1Q197.1 131.3 197.1 128.3V122.8Q197.1 119.8 200.1 119.8ZM213.7 119.8H219.2Q222.2 119.8 222.2 122.8V128.3Q222.2 131.3 219.2 131.3H213.7Q210.7 131.3 210.7 128.3V122.8Q210.7 119.8 213.7 119.8ZM227.2 119.8H232.8Q235.8 119.8 235.8 122.8V128.3Q235.8 131.3 232.8 131.3H227.2Q224.2 131.3 224.2 128.3V122.8Q224.2 119.8 227.2 119.8ZM240.8 119.8H246.3Q249.3 119.8 249.3 122.8V128.3Q249.3 131.3 246.3 131.3H240.8Q237.8 131.3 237.8 128.3V122.8Q237.8 119.8 240.8 119.8ZM254.3 119.8H259.9Q262.9 119.8 262.9 122.8V128.3Q262.9 131.3 259.9 131.3H254.3Q251.3 131.3 251.3 128.3V122.8Q251.3 119.8 254.3 119.8ZM267.9 119.8H273.4Q276.4 119.8 276.4 122.8V128.3Q276.4 131.3 273.4 131.3H267.9Q264.9 131.3 264.9 128.3V122.8Q264.9 119.8 267.9 119.8ZM281.4 119.8H287Q290 119.8 290 122.8V128.3Q290 131.3 287 131.3H281.4Q278.4 131.3 278.4 128.3V122.8Q278.4 119.8 281.4 119.8ZM173 133.3H178.6Q181.6 133.3 181.6 136.3V141.9Q181.6 144.9 178.6 144.9H173Q170 144.9 170 141.9V136.3Q170 133.3 173 133.3ZM186.6 133.3H192.1Q195.1 133.3 195.1 136.3V141.9Q195.1 144.9 192.1 144.9H186.6Q183.6 144.9 183.6 141.9V136.3Q183.6 133.3 186.6 133.3ZM200.1 133.3H205.7Q208.7 133.3 208.7 136.3V141.9Q208.7 144.9 205.7 144.9H200.1Q197.1 144.9 197.1 141.9V136.3Q197.1 133.3 200.1 133.3ZM213.7 133.3H219.2Q222.2 133.3 222.2 136.3V141.9Q222.2 144.9 219.2 144.9H213.7Q210.7 144.9 210.7 141.9V136.3Q210.7 133.3 213.7 133.3ZM227.2 133.3H232.8Q235.8 133.3 235.8 136.3V141.9Q235.8 144.9 232.8 144.9H227.2Q224.2 144.9 224.2 141.9V136.3Q224.2 133.3 227.2 133.3ZM240.8 133.3H246.3Q249.3 133.3 249.3 136.3V141.9Q249.3 144.9 246.3 144.9H240.8Q237.8 144.9 237.8 141.9V136.3Q237.8 133.3 240.8 133.3ZM254.3 133.3H259.9Q262.9 133.3 262.9 136.3V141.9Q262.9 144.9 259.9 144.9H254.3Q251.3 144.9 251.3 141.9V136.3Q251.3 133.3 254.3 133.3ZM267.9 133.3H273.4Q276.4 133.3 276.4 136.3V141.9Q276.4 144.9 273.4 144.9H267.9Q264.9 144.9 264.9 141.9V136.3Q264.9 133.3 267.9 133.3ZM281.4 133.3H287Q290 133.3 290 136.3V141.9Q290 144.9 287 144.9H281.4Q278.4 144.9 278.4 141.9V136.3Q278.4 133.3 281.4 133.3ZM173 146.9H178.6Q181.6 146.9 181.6 149.9V155.4Q181.6 158.4 178.6 158.4H173Q170 158.4 170 155.4V149.9Q170 146.9 173 146.9ZM186.6 146.9H192.1Q195.1 146.9 195.1 149.9V155.4Q195.1 158.4 192.1 158.4H186.6Q183.6 158.4 183.6 155.4V149.9Q183.6 146.9 186.6 146.9ZM200.1 146.9H205.7Q208.7 146.9 208.7 149.9V155.4Q208.7 158.4 205.7 158.4H200.1Q197.1 158.4 197.1 155.4V149.9Q197.1 146.9 200.1 146.9ZM213.7 146.9H219.2Q222.2 146.9 222.2 149.9V155.4Q222.2 158.4 219.2 158.4H213.7Q210.7 158.4 210.7 155.4V149.9Q210.7 146.9 213.7 146.9ZM227.2 146.9H232.8Q235.8 146.9 235.8 149.9V155.4Q235.8 158.4 232.8 158.4H227.2Q224.2 158.4 224.2 155.4V149.9Q224.2 146.9 227.2 146.9ZM240.8 146.9H246.3Q249.3 146.9 249.3 149.9V155.4Q249.3 158.4 246.3 158.4H240.8Q237.8 158.4 237.8 155.4V149.9Q237.8 146.9 240.8 146.9ZM254.3 146.9H259.9Q262.9 146.9 262.9 149.9V155.4Q262.9 158.4 259.9 158.4H254.3Q251.3 158.4 251.3 155.4V149.9Q251.3 146.9 254.3 146.9ZM267.9 146.9H273.4Q276.4 146.9 276.4 149.9V155.4Q276.4 158.4 273.4 158.4H267.9Q264.9 158.4 264.9 155.4V149.9Q264.9 146.9 267.9 146.9ZM281.4 146.9H287Q290 146.9 290 149.9V155.4Q290 158.4 287 158.4H281.4Q278.4 158.4 278.4 155.4V149.9Q278.4 146.9 281.4 146.9ZM173 160.4H178.6Q181.6 160.4 181.6 163.4V169Q181.6 172 178.6 172H173Q170 172 170 169V163.4Q170 160.4 173 160.4ZM186.6 160.4H192.1Q195.1 160.4 195.1 163.4V169Q195.1 172 192.1 172H186.6Q183.6 172 183.6 169V163.4Q183.6 160.4 186.6 160.4ZM200.1 160.4H205.7Q208.7 160.4 208.7 163.4V169Q208.7 172 205.7 172H200.1Q197.1 172 197.1 169V163.4Q197.1 160.4 200.1 160.4ZM213.7 160.4H219.2Q222.2 160.4 222.2 163.4V169Q222.2 172 219.2 172H213.7Q210.7 172 210.7 169V163.4Q210.7 160.4 213.7 160.4ZM227.2 160.4H232.8Q235.8 160.4 235.8 163.4V169Q235.8 172 232.8 172H227.2Q224.2 172 224.2 169V163.4Q224.2 160.4 227.2 160.4ZM240.8 160.4H246.3Q249.3 160.4 249.3 163.4V169Q249.3 172 246.3 172H240.8Q237.8 172 237.8 169V163.4Q237.8 160.4 240.8 160.4ZM254.3 160.4H259.9Q262.9 160.4 262.9 163.4V169Q262.9 172 259.9 172H254.3Q251.3 172 251.3 169V163.4Q251.3 160.4 254.3 160.4ZM267.9 160.4H273.4Q276.4 160.4 276.4 163.4V169Q276.4 172 273.4 172H267.9Q264.9 172 264.9 169V163.4Q264.9 160.4 267.9 160.4ZM281.4 160.4H287Q290 160.4 290 163.4V169Q290 172 287 172H281.4Q278.4 172 278.4 169V163.4Q278.4 160.4 281.4 160.4Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 82,
+     "y": 200,
+     "text": "3 × 3 = 9",
+     "size": 16
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 230,
+     "y": 200,
+     "text": "6 × 6 = 36",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The reason is the square. Here is 3 squared: a 3-by-3 block, 9 cells."
+    },
+    {
+     "md": "Double the side to 6 and you get 36 cells: **four** times as many, because both directions doubled. 2 × 2 = 4. It's the 16-inch pizza again.",
+     "set": {
+      "sb": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "r": {
+       "text": "double the side: × 4"
+      }
+     }
+    },
+    {
+     "md": "Triple the side to 9 and there are 81 cells: 3 × 3 = **9 times** as many. Triple a speed, and the braking distance is 9 times as long.",
+     "set": {
+      "sb": {
+       "o": 0
+      },
+      "sc": {
+       "o": 1
+      },
+      "lb": {
+       "text": "9 × 9 = 81"
+      },
+      "r": {
+       "text": "triple the side: × 9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "triple",
+   "type": "choice",
+   "prompt": "A car's speed triples, from 20 to 60 miles per hour. Its braking distance becomes…",
+   "options": [
+    "9 times as long",
+    "3 times as long",
+    "6 times as long"
+   ],
+   "answer": 0,
+   "explain": "The distance goes with the speed squared, and 3 × 3 = 9. Check: 20 feet becomes 180 feet.",
+   "feedback": [
+    null,
+    "That would be true if distance went up in step with speed. It goes with the square.",
+    "Squaring triples it twice over: 3 × 3, not 3 + 3."
+   ]
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "A function that isn't a line",
+   "alt": "A graph of braking distance against speed. The points bend upward into a curve that gets steeper and steeper.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M89.4 220V16M128.9 220V16M168.3 220V16M207.7 220V16M247.1 220V16M286.6 220V16M326 220V16M50 179.2H326M50 138.4H326M50 97.6H326M50 56.8H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 89.4,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 128.9,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 168.3,
+     "y": 236,
+     "text": "30",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 207.7,
+     "y": 236,
+     "text": "40",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 247.1,
+     "y": 236,
+     "text": "50",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 286.6,
+     "y": 236,
+     "text": "60",
+     "size": 12
+    },
+    {
+     "id": "ax7",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "70",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 183.4,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 142.6,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 101.8,
+     "text": "150",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 61,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "250",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "speed in mph",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "braking distance in feet",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L55.8 219.9L61.5 219.7L67.2 219.2L73 218.6L78.8 217.8L84.5 216.9L90.2 215.7L96 214.4L101.8 213L107.5 211.3L113.2 209.5L119 207.5L124.8 205.3L130.5 203L136.2 200.5L142 197.8L147.8 194.9L153.5 191.9L159.2 188.7L165 185.3L170.8 181.7L176.5 178L182.2 174.1L188 170L193.8 165.8L199.5 161.3L205.2 156.7L211 152L216.8 147L222.5 141.9L228.2 136.6L234 131.1L239.8 125.5L245.5 119.7L251.2 113.7L257 107.5L262.8 101.2L268.5 94.7L274.2 88L280 81.2L285.8 74.1L291.5 66.9L297.2 59.6L303 52L308.8 44.3L314.5 36.4L320.2 28.3L326 20.1",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M128.9 203.7H168.3V183.3",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M286.6 73.1H326V20.1",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 128.9,
+     "y": 203.7,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 168.3,
+     "y": 183.3,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 207.7,
+     "y": 154.7,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 247.1,
+     "y": 118,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "d4",
+     "shape": "ball",
+     "x": 286.6,
+     "y": 73.1,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "d5",
+     "shape": "ball",
+     "x": 326,
+     "y": 20.1,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "s1t",
+     "shape": "text",
+     "x": 176.3,
+     "y": 198.9,
+     "text": "+25",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2t",
+     "shape": "text",
+     "x": 318,
+     "y": 95.1,
+     "text": "+65",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "qg",
+     "shape": "path",
+     "d": "M247.1 220V118H50",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot the function: speed across, braking distance up. This time the points don't line up."
+    },
+    {
+     "md": "Join them and you get a **curve**. It starts out nearly flat, then gets steeper and steeper.",
+     "set": {
+      "cv": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A straight line has one slope. A curve's slope keeps changing: going from 20 to 30 mph costs 25 more feet, but going from 60 to 70 costs 65 more.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s1t": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s2t": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "Use the graph. About how far does the car need to brake from 50 miles per hour?",
+   "options": [
+    "125 feet",
+    "100 feet",
+    "175 feet"
+   ],
+   "answer": 0,
+   "explain": "From 50 on the speed axis, go up to the curve, then across: halfway between 100 and 150. Check: 50 × 50 ÷ 20 = 125.",
+   "feedback": [
+    null,
+    "100 feet would be a point below the curve at 50.",
+    "175 feet is close to where the curve is at 60, not 50."
+   ],
+   "pic": {
+    "scene": "curve",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "qg": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "brake",
+   "type": "graph",
+   "md": "A deer steps out **125 feet** ahead, and your foot is already on the brake. Slide the speed, or drag the dot. **What is the fastest speed you could stop from in time?**",
+   "x": [
+    -7,
+    86
+   ],
+   "y": [
+    -36,
+    345
+   ],
+   "gridX": 10,
+   "gridY": 50,
+   "xLabel": "mph",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "v",
+     "label": "speed",
+     "min": 0,
+     "max": 80,
+     "value": 30
+    }
+   ],
+   "plots": [
+    {
+     "name": "d",
+     "expr": "x^2/20",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "86"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "v",
+     "y": "d(v)",
+     "color": "#FFD98F",
+     "drag": "v",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "braking distance",
+     "expr": "d(v)",
+     "digits": 0,
+     "unit": "feet"
+    }
+   ],
+   "goal": {
+    "expr": "d(v)",
+    "equals": 125,
+    "tolerance": 2,
+    "text": "Stop in exactly 125 feet"
+   },
+   "explain": "From 50 miles per hour: 50 × 50 = 2,500, and 2,500 ÷ 20 = 125 feet. Any faster and you don't stop in time."
+  },
+  {
+   "id": "fx",
+   "type": "input",
+   "prompt": "Functions are often named f, with x for the input. If f(x) = x² + 1, what is f(3)?",
+   "answer": 10,
+   "explain": "Put 3 in place of x: 3 × 3 + 1 = 10.",
+   "mistakes": [
+    {
+     "answer": 7,
+     "feedback": "x² is 3 × 3 = 9, not 3 × 2."
+    },
+    {
+     "answer": 16,
+     "feedback": "Square first, then add 1: 9 + 1."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A {{function}} is a rule that gives exactly one output for each {{input}}. If the rule squares its input, doubling the input makes the output {{four}} times as big.",
+   "distractors": [
+    "two",
+    "equation"
+   ],
+   "explain": "One input in, one output out. And squaring turns × 2 into × 4.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "From 30 miles per hour a car brakes in 45 feet. Why does it need 180 feet from 60?",
+   "options": [
+    "Braking distance goes with the speed squared, and doubling a number makes its square 4 times as big",
+    "Brakes work only half as well at high speed",
+    "The driver takes twice as long to react"
+   ],
+   "answer": 0,
+   "explain": "d(v) = v² ÷ 20. Double v, and v² is 2 × 2 = 4 times as big.",
+   "feedback": [
+    null,
+    "The brakes push back just as hard as before. It's the squared speed that grows.",
+    "Reaction time adds a separate distance before braking even starts."
+   ],
+   "review": false,
+   "label": "Back to the road"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "f(x) = 2x + 3. What is f(4)?",
+   "answer": 11,
+   "explain": "Put 4 in place of x: 2 × 4 + 3 = 11.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "g(x) = x². What is g(5)?",
+   "answer": 25,
+   "explain": "5 × 5 = 25.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "x² means x × x, not x × 2."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The area of a square with side s is A(s) = s². If the side doubles, the area…",
+   "options": [
+    "becomes 4 times as big",
+    "doubles",
+    "becomes 8 times as big"
+   ],
+   "answer": 0,
+   "explain": "2 × 2 = 4.",
+   "feedback": [
+    null,
+    "That's what would happen to the distance around it.",
+    "That's what happens to a cube's volume: 2 × 2 × 2."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "In a function, one input can give two different outputs.",
+   "answer": false,
+   "explain": "Each input gives exactly one output. That's what makes it a function.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "d(v) = v² ÷ 20. What is d(40)?",
+   "answer": 80,
+   "explain": "40 × 40 = 1,600. Then 1,600 ÷ 20 = 80.",
+   "pool": true,
+   "review": false,
+   "unit": "feet"
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A taxi fare is f(m) = 3 + 2m dollars for m miles. What does f(5) = 13 tell you?",
+   "options": [
+    "A 5-mile ride costs \\$13",
+    "A 13-mile ride costs \\$5",
+    "The fare is \\$5 a mile"
+   ],
+   "answer": 0,
+   "explain": "5 is the input, the miles. 13 is the output, the fare.",
+   "feedback": [
+    null,
+    "The input sits in the brackets: 5 miles.",
+    "The rate is the 2 in the formula: \\$2 a mile."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which of these draws a curve rather than a straight line?",
+   "options": [
+    "y = x²",
+    "y = 2x",
+    "y = x + 2"
+   ],
+   "answer": 0,
+   "explain": "A squared input makes the slope keep changing.",
+   "feedback": [
+    null,
+    "That's a straight line through the origin with slope 2.",
+    "That's a straight line with slope 1."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

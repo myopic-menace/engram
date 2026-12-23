@@ -447,6 +447,31 @@ def P(b, e):
     return "$" + str(b) + "^{" + str(e) + "}$"
 
 
+# ---------------------------------------------------------------- graphs
+# colours for `graph` steps that match the pictures: mint is the line we follow, sky a second line, amber what to notice
+MINT, SKY, AMBER = "#9FE9DC", "#A9D8F5", "#FFD98F"
+
+
+def ln(X, Y, a, b, f):
+    """A straight stroke of y = f(x) from x = a to x = b, on axes made by Scene.axes."""
+    return seg((X(a), Y(f(a))), (X(b), Y(f(b))))
+
+
+def curve(X, Y, f, a, b, n=48):
+    """A smooth stroke of y = f(x) from x = a to x = b."""
+    return seg(*[(X(a + (b - a) * i / n), Y(f(a + (b - a) * i / n))) for i in range(n + 1)])
+
+
+def guide(X, Y, x, y):
+    """Up from the x-axis to a point, then across to the y-axis."""
+    return "M{} {}V{}H{}".format(f1(X(x)), f1(Y(0)), f1(Y(y)), f1(X(0)))
+
+
+def note(sc, id, x, y, text, o=None, color="mint", size=13, anchor="start"):
+    """A small remark beside a picture or a line of working."""
+    return sc.text(id, x, y, text, size, color, anchor=anchor, o=o)
+
+
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 
 

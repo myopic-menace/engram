@@ -1,0 +1,952 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cup",
+   "type": "scene",
+   "title": "A coffee at noon",
+   "alt": "A clock line from noon to 10 pm. A coffee with 200 milligrams of caffeine at noon, and a question mark at bedtime.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M106 34H234Q244 34 244 44V74Q244 84 234 84H106Q96 84 96 74V44Q96 34 106 34Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 170,
+     "y": 65.1,
+     "text": "200 mg at noon",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M40 150H300",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tk0",
+     "shape": "path",
+     "d": "M40 142V158",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tl0",
+     "shape": "text",
+     "x": 40,
+     "y": 180,
+     "text": "noon",
+     "size": 14
+    },
+    {
+     "id": "tk1",
+     "shape": "path",
+     "d": "M170 142V158",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tl1",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "5 pm",
+     "size": 14
+    },
+    {
+     "id": "tk2",
+     "shape": "path",
+     "d": "M300 142V158",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tl2",
+     "shape": "text",
+     "x": 300,
+     "y": 180,
+     "text": "10 pm",
+     "size": 14
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 300,
+     "y": 128,
+     "text": "?",
+     "size": 22,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "A big coffee at noon puts about **200 mg** of caffeine into you. Your body clears it, but slowly."
+    },
+    {
+     "md": "Bedtime is 10 pm. How much of that coffee is still in you? The answer isn't found by subtracting.",
+     "set": {
+      "q": {
+       "o": 1
+      },
+      "r": {
+       "text": "how much is left at bedtime?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Half, then half again",
+   "alt": "Four bars: 200 milligrams at noon, 100 at 5 pm, 50 at 10 pm and 25 at 3 am. Each bar is half the one before.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M30 196H310",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M53 56H87Q92 56 92 61V191Q92 196 87 196H53Q48 196 48 191V61Q48 56 53 56Z",
+     "color": "mint"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 70,
+     "y": 47,
+     "text": "200 mg",
+     "size": 14
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 70,
+     "y": 218,
+     "text": "noon",
+     "size": 14
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M121 126H155Q160 126 160 131V191Q160 196 155 196H121Q116 196 116 191V131Q116 126 121 126Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 138,
+     "y": 117,
+     "text": "100 mg",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 138,
+     "y": 218,
+     "text": "5 pm",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M189 161H223Q228 161 228 166V191Q228 196 223 196H189Q184 196 184 191V166Q184 161 189 161Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 206,
+     "y": 152,
+     "text": "50 mg",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 206,
+     "y": 218,
+     "text": "10 pm",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M257 178.5H291Q296 178.5 296 183.5V191Q296 196 291 196H257Q252 196 252 191V183.5Q252 178.5 257 178.5Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 274,
+     "y": 169.5,
+     "text": "25 mg",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 274,
+     "y": 218,
+     "text": "3 am",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 204,
+     "y": 44,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Caffeine has a **half-life** of about 5 hours in a typical adult: every 5 hours, half of what's left is gone.",
+     "more": "No. Five hours is an average. It runs from under 2 hours to more than 9, and things such as pregnancy or smoking shift it.",
+     "ask": "Is it 5 hours for everyone?"
+    },
+    {
+     "md": "Noon: 200 mg. 5 pm: 100 mg. 10 pm: **50 mg**, a quarter of the coffee, still in you at bedtime.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It never drops by a fixed amount. Each half-life **multiplies** what's left by ½. That's exponential growth run backward: **exponential decay**.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "r": {
+       "text": "× ½ every 5 hours"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-lives",
+   "type": "input",
+   "prompt": "A medicine has a half-life of 5 hours. You take {=a} mg. How much is left after 10 hours?",
+   "answer": "=a/4",
+   "explain": "After 5 hours: {=a/2} mg. After 10 hours, half of that: {=a/4} mg.",
+   "vars": {
+    "a": [
+     80,
+     200,
+     400
+    ]
+   },
+   "unit": "mg",
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "It doesn't lose the same amount twice. Half goes, then half of what's left."
+    },
+    {
+     "answer": "=a/2",
+     "feedback": "That's after one half-life. Ten hours is two."
+    }
+   ]
+  },
+  {
+   "id": "three-lives",
+   "type": "choice",
+   "prompt": "After 3 half-lives, what fraction of the starting amount is left?",
+   "options": [
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "answer": 0,
+   "explain": "Half, then half of that, then half again: ½ × ½ × ½ = $\\frac{1}{8}$.",
+   "feedback": [
+    null,
+    "Halving three times multiplies the bottom number: 2 × 2 × 2, not 2 + 2 + 2.",
+    "A third would be one step of dividing by 3. Each half-life divides by 2."
+   ]
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "A curve that never quite lands",
+   "alt": "A graph of caffeine against hours. It falls steeply from 200, halving every 5 hours, and flattens toward zero without reaching it.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M105.2 220V16M160.4 220V16M215.6 220V16M270.8 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 105.2,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.4,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 215.6,
+     "y": 236,
+     "text": "15",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 270.8,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "25",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "150",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours since the coffee",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "mg of caffeine",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 16L160.4 220",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "lnt",
+     "shape": "text",
+     "x": 142.7,
+     "y": 99.6,
+     "text": "losing 20 mg an hour",
+     "size": 13,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 16L55.8 30.2L61.5 43.4L67.2 55.7L73 67.2L78.8 77.8L84.5 87.7L90.2 96.9L96 105.5L101.8 113.5L107.5 120.9L113.2 127.8L119 134.2L124.8 140.2L130.5 145.8L136.2 150.9L142 155.7L147.8 160.2L153.5 164.4L159.2 168.3L165 171.9L170.8 175.2L176.5 178.3L182.2 181.2L188 183.9L193.8 186.4L199.5 188.8L205.2 191L211 193L216.8 194.9L222.5 196.6L228.2 198.2L234 199.8L239.8 201.2L245.5 202.5L251.2 203.7L257 204.8L262.8 205.9L268.5 206.9L274.2 207.8L280 208.6L285.8 209.4L291.5 210.2L297.2 210.9L303 211.5L308.8 212.1L314.5 212.6L320.2 213.1L326 213.6",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 50,
+     "y": 16,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 105.2,
+     "y": 118,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 160.4,
+     "y": 169,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 215.6,
+     "y": 194.5,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d4",
+     "shape": "ball",
+     "x": 270.8,
+     "y": 207.2,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "qg",
+     "shape": "path",
+     "d": "M215.6 220V194.5H50",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot it. A steep drop at first, then slower and slower."
+    },
+    {
+     "md": "Join the points. Every 5 hours along, the height halves. The curve creeps closer and closer to zero but never touches it.",
+     "set": {
+      "cv": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Compare a straight line. Losing a steady 20 mg an hour, you'd be clear by 10 pm. Decay doesn't work like that: the less there is, the less you lose.",
+     "set": {
+      "ln": {
+       "o": 1
+      },
+      "lnt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "Use the graph. About how much caffeine is left after 15 hours?",
+   "options": [
+    "25 mg",
+    "50 mg",
+    "0 mg"
+   ],
+   "answer": 0,
+   "explain": "Three half-lives: 200 → 100 → 50 → 25.",
+   "feedback": [
+    null,
+    "50 mg is the level after 10 hours.",
+    "The curve gets close to zero but doesn't reach it."
+   ],
+   "pic": {
+    "scene": "curve",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "qg": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "factor",
+   "type": "scene",
+   "title": "The multiplier is below 1",
+   "alt": "Growth multiplies by more than 1 each step. Decay multiplies by less than 1. A 20,000 dollar car that loses 20 percent a year is worth 16,000, then 12,800.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M38 26H152Q162 26 162 36V66Q162 76 152 76H38Q28 76 28 66V36Q28 26 38 26Z",
+     "color": "mint"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 95,
+     "y": 56.8,
+     "text": "growth: × 1.07",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M188 26H302Q312 26 312 36V66Q312 76 302 76H188Q178 76 178 66V36Q178 26 188 26Z",
+     "color": "coral"
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 245,
+     "y": 56.8,
+     "text": "decay: × 0.5",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 81.9,
+     "y": 128,
+     "text": "new",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 122.1,
+     "y": 128,
+     "text": "→ $20,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 65.4,
+     "y": 164,
+     "text": "1 year",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 122.1,
+     "y": 164,
+     "text": "→ $16,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 54.9,
+     "y": 200,
+     "text": "2 years",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 122.1,
+     "y": 200,
+     "text": "→ $12,800",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 236,
+     "y": 150,
+     "text": "× 0.8",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 236,
+     "y": 186,
+     "text": "× 0.8",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Growth multiplies by a number **above 1** each step: × 1.07. Decay multiplies by a number **below 1**: × 0.5 for every half-life."
+    },
+    {
+     "md": "A car that loses 20% of its value a year keeps 80% of it: multiply by **0.8** each year. \\$20,000 becomes \\$16,000, then \\$12,800.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      },
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "type": "input",
+   "prompt": "A \\$10,000 car loses 10% of its value every year. What is it worth after 2 years?",
+   "answer": 8100,
+   "explain": "It keeps 90% each year: 10,000 → 9,000 → 8,100.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 8000,
+     "feedback": "That takes off \\$1,000 twice. The second year's 10% is taken on \\$9,000."
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which multiplier means decay?",
+   "options": [
+    "× 0.9",
+    "× 1.1",
+    "× 1"
+   ],
+   "answer": 0,
+   "explain": "Below 1, so each step leaves less than before.",
+   "feedback": [
+    null,
+    "Above 1: that's growth.",
+    "Multiplying by 1 changes nothing."
+   ],
+   "review": false
+  },
+  {
+   "id": "late",
+   "type": "graph",
+   "md": "Here is the coffee, hour by hour. Drag the dot along the curve. **How long until only 25 mg is left?**",
+   "x": [
+    -2.4,
+    31.5
+   ],
+   "y": [
+    -24,
+    216
+   ],
+   "gridX": 5,
+   "gridY": 50,
+   "xLabel": "hours",
+   "yLabel": "mg",
+   "params": [
+    {
+     "name": "t",
+     "label": "hours",
+     "min": 0,
+     "max": 30,
+     "value": 2
+    }
+   ],
+   "plots": [
+    {
+     "name": "c",
+     "expr": "200*0.5^(x/5)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "31.5"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "t",
+     "y": "c(t)",
+     "color": "#FFD98F",
+     "drag": "t",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "caffeine left",
+     "expr": "c(t)",
+     "digits": 0,
+     "unit": "mg"
+    }
+   ],
+   "goal": {
+    "expr": "c(t)",
+    "equals": 25,
+    "tolerance": 0.6,
+    "text": "Find the moment 25 mg is left"
+   },
+   "explain": "15 hours: three half-lives. 200 → 100 → 50 → 25. A noon coffee is still at 25 mg at 3 in the morning."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A half-life is the time it takes for {{half}} of what's left to go. After two half-lives a {{quarter}} is left. Shrinking by the same multiplier each step is exponential {{decay}}.",
+   "distractors": [
+    "all",
+    "growth"
+   ],
+   "explain": "Half, then half of the half.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "200 mg of caffeine at noon, with a 5-hour half-life. How much is left at 10 pm?",
+   "options": [
+    "50 mg",
+    "0 mg",
+    "100 mg"
+   ],
+   "answer": 0,
+   "explain": "Ten hours is two half-lives: 200 → 100 → 50.",
+   "feedback": [
+    null,
+    "It halves twice. It doesn't lose 100 mg twice.",
+    "That's 5 pm, after one half-life."
+   ],
+   "review": false,
+   "label": "Back to the coffee"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 400 mg dose has a half-life of 6 hours. How much is left after 12 hours?",
+   "answer": 100,
+   "explain": "Two half-lives: 400 → 200 → 100.",
+   "pool": true,
+   "review": false,
+   "unit": "mg"
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "After 4 half-lives, what fraction is left?",
+   "options": [
+    "$\\dfrac{1}{16}$",
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "answer": 0,
+   "explain": "2 × 2 × 2 × 2 = 16 on the bottom.",
+   "feedback": [
+    null,
+    "That's after three half-lives.",
+    "That's after two half-lives."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A \\$1,000 phone loses half its value every 2 years. What is it worth after 6 years?",
+   "answer": 125,
+   "explain": "Three halvings: 1,000 → 500 → 250 → 125.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "With a 5-hour half-life, all of it is gone after 10 hours.",
+   "answer": false,
+   "explain": "After 10 hours a quarter is still there: half, then half of that.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "After treatment, the algae in a pond is multiplied by 0.5 every week. That is…",
+   "options": [
+    "exponential decay",
+    "exponential growth",
+    "a straight-line drop"
+   ],
+   "answer": 0,
+   "explain": "The same multiplier, below 1, every week.",
+   "feedback": [
+    null,
+    "Growth needs a multiplier above 1.",
+    "A straight-line drop loses the same amount each week, not the same fraction."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A hot drink starts 80 degrees warmer than the room, and that gap halves every 10 minutes. How many degrees warmer than the room is it after 30 minutes?",
+   "answer": 10,
+   "explain": "Three halvings: 80 → 40 → 20 → 10.",
+   "pool": true,
+   "review": false,
+   "unit": "degrees"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Carbon-14 has a half-life of about 5,700 years. A bone has a quarter of the carbon-14 it started with. About how old is it?",
+   "options": [
+    "About 11,400 years",
+    "About 5,700 years",
+    "About 22,800 years"
+   ],
+   "answer": 0,
+   "explain": "A quarter left means two half-lives: 2 × 5,700.",
+   "feedback": [
+    null,
+    "One half-life would leave a half.",
+    "Four half-lives would leave a sixteenth."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

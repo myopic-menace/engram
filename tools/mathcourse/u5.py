@@ -1,24 +1,6 @@
 """Unit 5 · Straight lines: coordinates, slope, y = mx + b, falling lines, and where two lines cross."""
 from kit import *
 
-# graph colours that match the pictures (mint = the line we follow, sky = a second line, amber = what to notice)
-MINT, SKY, AMBER = "#9FE9DC", "#A9D8F5", "#FFD98F"
-
-
-def ln(X, Y, a, b, f):
-    """A straight stroke of y = f(x) from x = a to x = b."""
-    return seg((X(a), Y(f(a))), (X(b), Y(f(b))))
-
-
-def guide(X, Y, x, y):
-    """Up from the x-axis to a point, then across to the y-axis."""
-    return "M{} {}V{}H{}".format(f1(X(x)), f1(Y(0)), f1(Y(y)), f1(X(0)))
-
-
-def note(sc, id, x, y, text, o=None, color="mint", size=13, anchor="start"):
-    return sc.text(id, x, y, text, size, color, anchor=anchor, o=o)
-
-
 def small(alt, n=10, every=2):
     """A square grid from 0 to n, for a question's own picture. Returns the scene and X, Y."""
     sc = Scene("pic", "", alt)

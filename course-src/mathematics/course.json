@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "title": "Mathematics",
  "subtitle": "From everyday numbers to calculus, chance and proof",
- "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n**So far:** five units, on negative numbers and fractions, percents and ratios, powers, algebra, and straight lines. Curves come next.",
+ "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n**Where it ends up:** from a tip and a sale tag to how fast something is changing and how sure you can be. The whole path runs from everyday numbers through algebra, graphs, calculus, chance and proof.\n\n**So far:** six units, on negative numbers and fractions, percents and ratios, powers, algebra, straight lines, and curves. Triangles and waves come next.",
  "author": "Claude",
  "icon": "📐",
  "accent": "#BFD2FF",
@@ -304,6 +304,77 @@
      "icon": "🚗",
      "description": "A mixed review. After this you can use points, slopes, line equations and crossings together on one trip.",
      "src": "lessons/32-lines-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "curves",
+   "title": "Curves",
+   "description": "Functions that bend: parabolas, growth and decay, logarithms and sequences, and what each one is good for.",
+   "lessons": [
+    {
+     "id": "braking",
+     "title": "Why does double the speed need four times the road?",
+     "minutes": 9,
+     "icon": "🛑",
+     "description": "After this you can read function notation like d(40), work a function out, and say why squaring makes a curve.",
+     "src": "lessons/33-braking.json"
+    },
+    {
+     "id": "ball",
+     "title": "How high does a thrown ball go?",
+     "minutes": 9,
+     "icon": "⚾",
+     "description": "After this you can recognize a parabola, find its roots from a factored formula, and find its top halfway between them.",
+     "src": "lessons/34-ball.json"
+    },
+    {
+     "id": "fence",
+     "title": "What's the biggest garden one roll of fence can make?",
+     "minutes": 9,
+     "icon": "🌱",
+     "description": "After this you can turn a “most” question into a quadratic and find its top halfway between the roots.",
+     "src": "lessons/35-fence.json"
+    },
+    {
+     "id": "doubling",
+     "title": "How long does money take to double?",
+     "minutes": 9,
+     "icon": "📈",
+     "description": "After this you can spot exponential growth, work out a few steps of it, and estimate a doubling time with the rule of 72.",
+     "src": "lessons/36-doubling.json"
+    },
+    {
+     "id": "caffeine",
+     "title": "When does the coffee wear off?",
+     "minutes": 9,
+     "icon": "☕",
+     "description": "After this you can work with a half-life, read a decay curve, and tell growth from decay by the multiplier.",
+     "src": "lessons/37-caffeine.json"
+    },
+    {
+     "id": "louder",
+     "title": "What does “ten times louder” mean?",
+     "minutes": 9,
+     "icon": "🔊",
+     "description": "After this you can say what a logarithm is, work out simple ones, and read scales such as decibels that count in tens.",
+     "src": "lessons/38-louder.json"
+    },
+    {
+     "id": "penny",
+     "title": "A million dollars, or a penny that doubles?",
+     "minutes": 9,
+     "icon": "🪙",
+     "description": "After this you can tell arithmetic from geometric sequences, find later terms, and estimate big powers of 2.",
+     "src": "lessons/39-penny.json"
+    },
+    {
+     "id": "curves-mix",
+     "title": "A festival weekend",
+     "minutes": 7,
+     "icon": "🎪",
+     "description": "A mixed review. After this you can use functions, parabolas, growth, decay, logarithms and sequences on one weekend.",
+     "src": "lessons/40-curves-mix.json"
     }
    ]
   }
@@ -632,6 +703,90 @@
    "lesson": "crossing",
    "front": "When do two lines never cross?",
    "back": "When they have the **same slope** and start at different heights. They're **parallel**."
+  },
+  {
+   "id": "function",
+   "lesson": "braking",
+   "front": "What is a function?",
+   "back": "A rule that turns each input into **exactly one** output. f(x) is the output that goes with the input x."
+  },
+  {
+   "id": "square-doubling",
+   "lesson": "braking",
+   "front": "A quantity goes with the square of another. What happens when the input doubles?",
+   "back": "The output becomes **4 times** as big, because 2 × 2 = 4. Braking distance and speed work this way."
+  },
+  {
+   "id": "parabola",
+   "lesson": "ball",
+   "front": "What shape is the graph of a quadratic such as h = 64t − 16t²?",
+   "back": "A **parabola**: a symmetric arch (or bowl). Its turning point is the **vertex**."
+  },
+  {
+   "id": "vertex-halfway",
+   "lesson": "ball",
+   "front": "How do you find a parabola's vertex from its two roots?",
+   "back": "It lies **halfway between them**. Roots at 0 and 4 put the vertex at 2."
+  },
+  {
+   "id": "max-vertex",
+   "lesson": "fence",
+   "front": "How do you find the biggest value of a quadratic like w(20 − w)?",
+   "back": "Find its roots (0 and 20). The biggest value is at the **vertex, halfway between**: w = 10."
+  },
+  {
+   "id": "square-best",
+   "lesson": "fence",
+   "front": "Of all rectangles with the same distance around, which holds the most area?",
+   "back": "The **square**. With 40 feet of fence: 10 × 10 = 100 square feet."
+  },
+  {
+   "id": "exponential-growth",
+   "lesson": "doubling",
+   "front": "What makes growth exponential?",
+   "back": "The amount is **multiplied** by the same number in each equal step of time, like × 1.07 every year."
+  },
+  {
+   "id": "rule-72",
+   "lesson": "doubling",
+   "front": "What is the rule of 72?",
+   "back": "Years to double ≈ **72 ÷ the percent growth rate**. At 6% a year: about 12 years."
+  },
+  {
+   "id": "half-life",
+   "lesson": "caffeine",
+   "front": "What is a half-life?",
+   "back": "The time for **half of what's left** to go. After two half-lives a quarter remains; after three, an eighth."
+  },
+  {
+   "id": "decay-multiplier",
+   "lesson": "caffeine",
+   "front": "How can you tell growth from decay by the multiplier?",
+   "back": "A multiplier **above 1** is growth (× 1.07). **Below 1** is decay (× 0.5, × 0.9)."
+  },
+  {
+   "id": "logarithm",
+   "lesson": "louder",
+   "front": "What is log 1,000, and why?",
+   "back": "**3**, because 10³ = 1,000. A logarithm is the exponent: how many tens multiply to make the number."
+  },
+  {
+   "id": "decibel-step",
+   "lesson": "louder",
+   "front": "What does +10 decibels mean?",
+   "back": "The sound's intensity is **10 times** as great. +20 dB is × 100. It sounds roughly twice as loud for each +10."
+  },
+  {
+   "id": "arith-geo",
+   "lesson": "penny",
+   "front": "What's the difference between an arithmetic and a geometric sequence?",
+   "back": "Arithmetic **adds** the same amount each step (5, 8, 11…). Geometric **multiplies** by the same amount (1, 2, 4, 8…)."
+  },
+  {
+   "id": "ten-doublings",
+   "lesson": "penny",
+   "front": "Roughly how big are $2^{10}$, $2^{20}$ and $2^{30}$?",
+   "back": "About a **thousand**, a **million** and a **billion**. Every ten doublings multiplies by about 1,000."
   }
  ]
 }

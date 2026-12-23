@@ -1,0 +1,950 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "throw",
+   "type": "scene",
+   "title": "Straight up",
+   "alt": "A ball thrown straight up from the ground, then shown at the top of its flight beside a height ruler.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M40 210H300",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "ru",
+     "shape": "path",
+     "d": "M250 210V54M244 210H256M244 54H256",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 264,
+     "y": 136,
+     "text": "? feet",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 170,
+     "y": 178,
+     "to": [
+      0,
+      -44
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 199,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "64 feet per second",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Throw a ball straight up at 64 feet per second, about 44 miles per hour. It slows, stops for an instant, and falls back to your hand."
+    },
+    {
+     "md": "How high does it get, and when? Gravity gives its height after t seconds: **h = 64t − 16t²**.",
+     "set": {
+      "ar": {
+       "o": 0
+      },
+      "ru": {
+       "o": 1
+      },
+      "rt": {
+       "o": 1
+      },
+      "b": {
+       "y": 65
+      },
+      "r": {
+       "text": "h = 64t − 16t²"
+      }
+     },
+     "more": "64t is how high it would be with no gravity: 64 feet for every second. Gravity pulls it back by 16t² feet, a drop that grows with the **square** of the time. The calculus units show why.",
+     "ask": "Where does that formula come from?"
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "Second by second",
+   "alt": "Working: at 1 second the height is 48 feet, at 2 seconds 64, at 3 seconds 48, and at 4 seconds 0.",
+   "items": [
+    {
+     "id": "f0",
+     "shape": "text",
+     "x": 104.4,
+     "y": 38,
+     "text": "h = 64t − 16t",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "f1",
+     "shape": "text",
+     "x": 227.4,
+     "y": 29.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 84.7,
+     "y": 88,
+     "text": "t = 1",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 128.1,
+     "y": 88,
+     "text": "→ 64 − 16 = 48",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 82.2,
+     "y": 126,
+     "text": "t = 2",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 128.1,
+     "y": 126,
+     "text": "→ 128 − 64 = 64",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 82.7,
+     "y": 164,
+     "text": "t = 3",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 128.1,
+     "y": 164,
+     "text": "→ 192 − 144 = 48",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 81.7,
+     "y": 202,
+     "text": "t = 4",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 128.1,
+     "y": 202,
+     "text": "→ 256 − 256 = 0",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Work it out one second at a time. At t = 1: 64 × 1 is 64, and 16 × 1² is 16. So h = 64 − 16 = **48 feet**."
+    },
+    {
+     "md": "At t = 2: 128 − 64 = **64 feet**. At t = 3: 192 − 144 = **48 feet**. It's on its way down.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At t = 4: 256 − 256 = **0**. Four seconds after the throw, it's back in your hand.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "type": "input",
+   "prompt": "Another formula of the same kind: h = 30t − 5t². What is h when t = 2?",
+   "answer": 40,
+   "explain": "30 × 2 = 60, and 5 × 2² = 5 × 4 = 20. So h = 60 − 20 = 40.",
+   "mistakes": [
+    {
+     "answer": 50,
+     "feedback": "Square the 2 first: 5 × 2 × 2 = 20, not 5 × 2."
+    }
+   ]
+  },
+  {
+   "id": "arc",
+   "type": "scene",
+   "title": "The shape is a parabola",
+   "alt": "A graph of height against time: an arch that rises from 0, peaks at 64 feet after 2 seconds, and returns to 0 at 4 seconds.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 179.2H326M50 138.4H326M50 97.6H326M50 56.8H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 183.4,
+     "text": "16",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 142.6,
+     "text": "32",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 101.8,
+     "text": "48",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 61,
+     "text": "64",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "height in feet",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L55.8 206.7L61.5 193.9L67.2 181.8L73 170.1L78.8 159.1L84.5 148.6L90.2 138.7L96 129.3L101.8 120.5L107.5 112.3L113.2 104.7L119 97.6L124.8 91.1L130.5 85.1L136.2 79.8L142 74.9L147.8 70.7L153.5 67L159.2 63.9L165 61.3L170.8 59.3L176.5 57.9L182.2 57.1L188 56.8L193.8 57.1L199.5 57.9L205.2 59.3L211 61.3L216.8 63.9L222.5 67L228.2 70.7L234 74.9L239.8 79.8L245.5 85.1L251.2 91.1L257 97.6L262.8 104.7L268.5 112.3L274.2 120.5L280 129.3L285.8 138.7L291.5 148.6L297.2 159.1L303 170.1L308.8 181.8L314.5 193.9L320.2 206.7L326 220",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "md",
+     "shape": "path",
+     "d": "M188 220V26.2",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "d": "M119 97.6H257",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 153.5,
+     "y": 114.6,
+     "text": "48 feet",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lu",
+     "shape": "text",
+     "x": 222.5,
+     "y": 114.6,
+     "text": "48 feet",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 50,
+     "y": 220,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 119,
+     "y": 97.6,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 188,
+     "y": 56.8,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 257,
+     "y": 97.6,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "d4",
+     "shape": "ball",
+     "x": 326,
+     "y": 220,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "r0",
+     "shape": "ball",
+     "x": 50,
+     "y": 220,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "ball",
+     "x": 326,
+     "y": 220,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "vx",
+     "shape": "ball",
+     "x": 188,
+     "y": 56.8,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "vt",
+     "shape": "text",
+     "x": 200,
+     "y": 44.8,
+     "text": "vertex",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot height against time. The points rise, level off, and fall."
+    },
+    {
+     "md": "Join them. This arch is a **parabola**. Any formula whose highest power is a square, called a **quadratic**, draws one.",
+     "set": {
+      "cv": {
+       "o": 1
+      }
+     },
+     "more": "No. The ball goes straight up and straight down. This graph shows its height against **time**, so the clock spreads the arch out sideways.",
+     "ask": "Is this the path of the ball?"
+    },
+    {
+     "md": "It is a mirror image of itself. The way up matches the way down: 48 feet at 1 second, and 48 feet again at 3.",
+     "set": {
+      "md": {
+       "o": 1
+      },
+      "lv": {
+       "o": 1
+      },
+      "lt": {
+       "o": 1
+      },
+      "lu": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The top is the **vertex**. It sits exactly halfway between the two places where the curve is at zero. Halfway between 0 and 4 is **2 seconds**, 64 feet up.",
+     "set": {
+      "lv": {
+       "o": 0
+      },
+      "lt": {
+       "o": 0
+      },
+      "lu": {
+       "o": 0
+      },
+      "vx": {
+       "o": 1
+      },
+      "vt": {
+       "o": 1
+      },
+      "r0": {
+       "o": 1
+      },
+      "r4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "type": "choice",
+   "prompt": "Use the graph. The ball is 48 feet up at 1 second. When is it 48 feet up again?",
+   "options": [
+    "At 3 seconds",
+    "At 2 seconds",
+    "At 4 seconds"
+   ],
+   "answer": 0,
+   "explain": "The arch is symmetric about its top at 2 seconds. One second before the top matches one second after.",
+   "feedback": [
+    null,
+    "At 2 seconds it's at the top: 64 feet.",
+    "At 4 seconds it's back at 0."
+   ],
+   "pic": {
+    "scene": "arc",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "md": {
+     "o": 1
+    },
+    "lv": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "halfway",
+   "type": "input",
+   "prompt": "A parabola is at zero when x = 2 and when x = 10. At what x is its vertex?",
+   "answer": 6,
+   "explain": "Halfway between them: (2 + 10) ÷ 2 = 6.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "That's the distance between them. The vertex is at the midpoint: 6."
+    },
+    {
+     "answer": 12,
+     "feedback": "Halve the sum: 12 ÷ 2 = 6."
+    }
+   ]
+  },
+  {
+   "id": "factor",
+   "type": "scene",
+   "title": "Where it lands, from the formula",
+   "alt": "Working: 64t − 16t² is rewritten as 16t(4 − t), which is zero at t = 0 and t = 4. Halfway is t = 2, where the height is 64.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 72.1,
+     "y": 52,
+     "text": "h",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 91,
+     "y": 52,
+     "text": "= 64t − 16t",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 201.3,
+     "y": 43.2,
+     "text": "2",
+     "size": 13.6,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 72.1,
+     "y": 98,
+     "text": "h",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 91,
+     "y": 98,
+     "text": "= 16t(4 − t)",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 232,
+     "y": 78,
+     "text": "take out 16t",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 170,
+     "y": 160,
+     "text": "",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You can find the landing time without a table. Look at 64t − 16t²: both parts contain 16t."
+    },
+    {
+     "md": "Take it out in front: h = **16t(4 − t)**. That's multiplying out a bracket, run backward. It's called **factoring**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A product is zero only when one of its pieces is zero. So h = 0 when t = 0, the throw, or when 4 − t = 0: **t = 4**, the catch. These are the **roots**.",
+     "set": {
+      "z": {
+       "text": "zero at t = 0 and t = 4"
+      }
+     }
+    },
+    {
+     "md": "The vertex is halfway between the roots: t = 2. Put it in: 16 × 2 × (4 − 2) = **64 feet**.",
+     "set": {
+      "v": {
+       "text": "top: t = 2, h = 64"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "roots",
+   "type": "choice",
+   "prompt": "16t(4 − t) = 0. Which values of t make that true?",
+   "options": [
+    "t = 0 or t = 4",
+    "t = 16 or t = 4",
+    "Only t = 4"
+   ],
+   "answer": 0,
+   "explain": "Either 16t is zero, so t = 0, or 4 − t is zero, so t = 4.",
+   "feedback": [
+    null,
+    "16t is zero when t is 0, not 16.",
+    "t = 0 works too: the first piece is zero."
+   ]
+  },
+  {
+   "id": "land",
+   "type": "input",
+   "prompt": "Another throw: h = 16t(6 − t). After how many seconds is the ball back at zero?",
+   "answer": 6,
+   "explain": "The second piece, 6 − t, is zero when t = 6.",
+   "review": false,
+   "unit": "seconds"
+  },
+  {
+   "id": "top",
+   "type": "input",
+   "prompt": "h = 16t(6 − t) is zero at t = 0 and at t = 6. At what time is the ball highest?",
+   "answer": 3,
+   "explain": "The vertex is halfway between the roots: 3 seconds.",
+   "unit": "seconds",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "At 6 seconds it has landed. The top is halfway there."
+    }
+   ]
+  },
+  {
+   "id": "harder",
+   "type": "graph",
+   "md": "Throw harder and the whole arch grows. The slider is the speed of the throw. **Throw the ball so that it peaks at exactly 100 feet.**",
+   "x": [
+    -0.6,
+    7.6
+   ],
+   "y": [
+    -22,
+    215
+   ],
+   "gridX": 1,
+   "gridY": 50,
+   "xLabel": "seconds",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "v",
+     "label": "throw",
+     "min": 32,
+     "max": 112,
+     "value": 64
+    }
+   ],
+   "plots": [
+    {
+     "expr": "v*x - 16x^2",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "v/16"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "v/32",
+     "y": "v^2/64",
+     "color": "#FFD98F",
+     "label": "top"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "peak",
+     "expr": "v^2/64",
+     "digits": 0,
+     "unit": "feet"
+    },
+    {
+     "label": "in the air",
+     "expr": "v/16",
+     "digits": 1,
+     "unit": "seconds"
+    }
+   ],
+   "goal": {
+    "expr": "v^2/64",
+    "equals": 100,
+    "tolerance": 1.5,
+    "text": "Peak at exactly 100 feet"
+   },
+   "explain": "At 80 feet per second, h = 80t − 16t² = 16t(5 − t). It lands at 5 seconds, so it peaks at 2.5 seconds: 16 × 2.5 × 2.5 = 100 feet."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A quadratic's graph is a {{parabola}}. Its turning point is the {{vertex}}, which lies {{halfway}} between the two roots.",
+   "distractors": [
+    "line",
+    "outside"
+   ],
+   "explain": "An arch, a top, and the top is in the middle.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A ball thrown up at 64 feet per second has height h = 64t − 16t². How high does it go?",
+   "options": [
+    "64 feet, after 2 seconds",
+    "64 feet, after 4 seconds",
+    "128 feet, after 2 seconds"
+   ],
+   "answer": 0,
+   "explain": "It's at zero at t = 0 and t = 4, so the top is at t = 2: 128 − 64 = 64 feet.",
+   "feedback": [
+    null,
+    "At 4 seconds it's back in your hand.",
+    "That's only the 64t part. Gravity has taken 64 feet back by then."
+   ],
+   "review": false,
+   "label": "Back to the throw"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "h = 16t(4 − t). What is h at t = 1?",
+   "answer": 48,
+   "explain": "16 × 1 × (4 − 1) = 16 × 3 = 48.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A parabola is at zero when x = 0 and when x = 8. At what x is its vertex?",
+   "answer": 4,
+   "explain": "Halfway between 0 and 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "x(x − 5) = 0. Which values of x make that true?",
+   "options": [
+    "x = 0 or x = 5",
+    "x = 0 or x = −5",
+    "Only x = 5"
+   ],
+   "answer": 0,
+   "explain": "Either x is zero, or x − 5 is zero.",
+   "feedback": [
+    null,
+    "x − 5 is zero when x is 5.",
+    "x = 0 works too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A parabola is a mirror image of itself on either side of its vertex.",
+   "answer": true,
+   "explain": "That symmetry is why the vertex sits halfway between the roots.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which of these is a quadratic?",
+   "options": [
+    "y = x² + 3x",
+    "y = 3x + 2",
+    "y = 10 − x"
+   ],
+   "answer": 0,
+   "explain": "Its highest power of x is a square.",
+   "feedback": [
+    null,
+    "Its highest power of x is 1: a straight line.",
+    "Its highest power of x is 1: a straight line."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A fountain's jet is h = 4x(6 − x) feet high, x feet from the nozzle. It lands 6 feet away, so its top is at x = 3. How high is the top?",
+   "answer": 36,
+   "explain": "4 × 3 × (6 − 3) = 4 × 3 × 3 = 36.",
+   "pool": true,
+   "review": false,
+   "unit": "feet"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Factor 10t − 5t².",
+   "options": [
+    "5t(2 − t)",
+    "5t(10 − t)",
+    "10t(1 − 5t)"
+   ],
+   "answer": 0,
+   "explain": "Both parts contain 5t: 5t × 2 = 10t and 5t × t = 5t².",
+   "feedback": [
+    null,
+    "Multiply it back out: 5t × 10 would give 50t.",
+    "Multiply it back out: 10t × 5t would give 50t²."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

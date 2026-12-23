@@ -1,0 +1,856 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sounds",
+   "type": "scene",
+   "title": "Two sounds",
+   "alt": "Two cards: talking, about 60 decibels, and a rock concert, about 110 decibels.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M42 44H146Q160 44 160 58V118Q160 132 146 132H42Q28 132 28 118V58Q28 44 42 44Z",
+     "color": "sky"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 94,
+     "y": 82,
+     "text": "talking",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "d0",
+     "shape": "text",
+     "x": 94,
+     "y": 112,
+     "text": "about 60 dB",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M194 44H298Q312 44 312 58V118Q312 132 298 132H194Q180 132 180 118V58Q180 44 194 44Z",
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 246,
+     "y": 82,
+     "text": "rock concert",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "d1",
+     "shape": "text",
+     "x": 246,
+     "y": 112,
+     "text": "about 110 dB",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "",
+     "size": 18
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Talking is about **60 decibels**. A rock concert is about **110**. So the concert is a bit under twice as loud?",
+     "set": {
+      "r": {
+       "text": "110 is not quite twice 60…"
+      }
+     }
+    },
+    {
+     "md": "Not even close. The concert's sound carries about **100,000 times** the energy. Decibels aren't counting the amount. They count something else.",
+     "set": {
+      "r": {
+       "text": "the concert: × 100,000"
+      },
+      "r2": {
+       "text": "what are decibels counting?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "type": "scene",
+   "title": "Counting the multiplying",
+   "alt": "A table: 10 has logarithm 1, 100 has 2, 1,000 has 3 and 1,000,000 has 6. The logarithm counts how many tens were multiplied.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 53.2,
+     "y": 40,
+     "text": "1,000 = 10 × 10 × 10 = 10",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 279.7,
+     "y": 32.4,
+     "text": "3",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "hd",
+     "shape": "text",
+     "x": 170,
+     "y": 84,
+     "text": "number → its log",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 155.1,
+     "y": 118,
+     "text": "10",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 182.1,
+     "y": 118,
+     "text": "→ 1",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 143.2,
+     "y": 152,
+     "text": "100",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 182.1,
+     "y": 152,
+     "text": "→ 2",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 125.4,
+     "y": 186,
+     "text": "1,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 182.1,
+     "y": 186,
+     "text": "→ 3",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 83.8,
+     "y": 220,
+     "text": "1,000,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 182.1,
+     "y": 220,
+     "text": "→ 6",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Some things range so widely that plain numbers stop being useful. So instead of the number, count **how many times you multiplied by 10** to reach it."
+    },
+    {
+     "md": "1,000 is 10 × 10 × 10: three tens. That count is the **logarithm**: log 1,000 = 3. A million is six tens: log 1,000,000 = 6.",
+     "set": {
+      "hd": {
+       "o": 1
+      },
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      },
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A logarithm is an exponent, found backward. $10^{3}$ = 1,000 asks “what do three tens make?” log 1,000 = 3 asks “how many tens make 1,000?”"
+    }
+   ]
+  },
+  {
+   "id": "log1",
+   "type": "input",
+   "prompt": "What is log 10,000? Count the tens that multiply to make it.",
+   "answer": 4,
+   "explain": "10 × 10 × 10 × 10 = 10,000: four tens.",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "Count the zeros: 10,000 has four, so it's four tens multiplied."
+    }
+   ]
+  },
+  {
+   "id": "unlog",
+   "type": "input",
+   "prompt": "log x = 3. What is x?",
+   "answer": 1000,
+   "explain": "Three tens multiplied: 10 × 10 × 10 = 1,000.",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "The log counts tens **multiplied**, not added: 10 × 10 × 10."
+    }
+   ]
+  },
+  {
+   "id": "decibels",
+   "type": "scene",
+   "title": "Decibels count tens",
+   "alt": "A scale from 60 to 110 decibels in steps of 10. Each step multiplies the sound's intensity by 10, five steps in all.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M30 150H310",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M40 143V157M92 143V157M144 143V157M196 143V157M248 143V157M300 143V157",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 40,
+     "y": 179,
+     "text": "60",
+     "size": 14
+    },
+    {
+     "id": "nl1",
+     "shape": "text",
+     "x": 92,
+     "y": 179,
+     "text": "70",
+     "size": 14
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 144,
+     "y": 179,
+     "text": "80",
+     "size": 14
+    },
+    {
+     "id": "nl3",
+     "shape": "text",
+     "x": 196,
+     "y": 179,
+     "text": "90",
+     "size": 14
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 248,
+     "y": 179,
+     "text": "100",
+     "size": 14
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 300,
+     "y": 179,
+     "text": "110",
+     "size": 14
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M40 138Q66 94 92 138M92.1 129L92 138L84 133.8",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 66,
+     "y": 86,
+     "text": "× 10",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M92 138Q118 94 144 138M144.1 129L144 138L136 133.8",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 118,
+     "y": 86,
+     "text": "× 10",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M144 138Q170 94 196 138M196.1 129L196 138L188 133.8",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 170,
+     "y": 86,
+     "text": "× 10",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M196 138Q222 94 248 138M248.1 129L248 138L240 133.8",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 222,
+     "y": 86,
+     "text": "× 10",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h4",
+     "shape": "path",
+     "d": "M248 138Q274 94 300 138M300.1 129L300 138L292 133.8",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 274,
+     "y": 86,
+     "text": "× 10",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "decibels",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "+10 dB = × 10",
+     "size": 20
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Decibels work this way. Every **+10 decibels** means the sound's intensity, the energy it carries, has been multiplied by **10**."
+    },
+    {
+     "md": "From 60 to 110 is five steps of ten. So the concert's intensity is 10 × 10 × 10 × 10 × 10 = **100,000** times that of talking.",
+     "set": {
+      "h0": {
+       "o": 1
+      },
+      "x0": {
+       "o": 1
+      },
+      "h1": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "x3": {
+       "o": 1
+      },
+      "h4": {
+       "o": 1
+      },
+      "x4": {
+       "o": 1
+      },
+      "r": {
+       "text": "five steps: × 100,000"
+      }
+     }
+    },
+    {
+     "md": "Your ears squash the scale too. As a rule of thumb, each +10 dB sounds about **twice** as loud. So the concert sounds roughly 32 times as loud, on 100,000 times the energy.",
+     "set": {
+      "r2": {
+       "text": "to the ear: about 32 times as loud"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vacuum",
+   "type": "choice",
+   "prompt": "A vacuum cleaner is about 70 dB and a quiet library about 40 dB. How many times as intense is the vacuum's sound?",
+   "options": [
+    "1,000 times",
+    "30 times",
+    "3 times"
+   ],
+   "answer": 0,
+   "explain": "30 dB is three steps of ten: 10 × 10 × 10 = 1,000.",
+   "feedback": [
+    null,
+    "The 30 is three steps of **× 10**, not a multiplier itself.",
+    "Three steps, each multiplying by 10."
+   ]
+  },
+  {
+   "id": "hundred",
+   "type": "input",
+   "prompt": "A sound's intensity is multiplied by 100. By how many decibels does its level rise?",
+   "answer": 20,
+   "explain": "100 is two tens multiplied, and each ten is +10 dB.",
+   "unit": "dB",
+   "mistakes": [
+    {
+     "answer": 100,
+     "feedback": "Decibels count the tens. 100 = 10 × 10, so two steps of 10 dB."
+    },
+    {
+     "answer": 2,
+     "feedback": "Two tens, and each one is worth 10 dB."
+    }
+   ]
+  },
+  {
+   "id": "scales",
+   "type": "scene",
+   "title": "Other scales that count tens",
+   "alt": "Three facts: one step up in earthquake magnitude is ten times the shaking; one step down in pH is ten times as acidic; and the log of 100 times 1,000 is 2 plus 3.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M38 22H302Q312 22 312 32V58Q312 68 302 68H38Q28 68 28 58V32Q28 22 38 22Z",
+     "color": "sand"
+    },
+    {
+     "id": "et",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "earthquakes: +1 magnitude = × 10 shaking",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M38 82H302Q312 82 312 92V118Q312 128 302 128H38Q28 128 28 118V92Q28 82 38 82Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 110,
+     "text": "acids: −1 on the pH scale = × 10 acidity",
+     "size": 14,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "",
+     "size": 19
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Earthquake magnitudes count tens as well. Each whole number up is 10 times the ground shaking, so a magnitude 7 shakes 100 times as hard as a 5."
+    },
+    {
+     "md": "So does the pH scale for acids: each step down is 10 times as acidic. Any time a scale has to cover a huge range, logarithms are behind it.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Logarithms turn multiplying into adding. 100 × 1,000 is two tens times three tens: five tens. So log (100 × 1,000) = 2 + 3 = 5.",
+     "set": {
+      "m": {
+       "text": "log (100 × 1,000) = 2 + 3 = 5"
+      },
+      "m2": {
+       "text": "multiply the numbers, add the logs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "quake",
+   "type": "choice",
+   "prompt": "How does the ground shaking of a magnitude 6 earthquake compare with a magnitude 4?",
+   "options": [
+    "100 times as hard",
+    "2 times as hard",
+    "20 times as hard"
+   ],
+   "answer": 0,
+   "explain": "Two steps up, each one × 10: 10 × 10 = 100.",
+   "feedback": [
+    null,
+    "Each step multiplies by 10. It doesn't add 1.",
+    "Two steps of × 10 multiply together: 10 × 10."
+   ],
+   "review": false
+  },
+  {
+   "id": "add",
+   "type": "input",
+   "prompt": "log 100 = 2 and log 1,000 = 3. What is log (100 × 1,000)?",
+   "answer": 5,
+   "explain": "Multiplying the numbers adds their logs: 2 + 3 = 5. And 100 × 1,000 = 100,000, which is five tens.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "Add the logs, don't multiply them: 2 + 3."
+    }
+   ]
+  },
+  {
+   "id": "pow2",
+   "type": "graph",
+   "md": "Logs can count any multiplier, not only tens. This is y = $2^{x}$: doubling, x times. **Slide x until the height is 32.** The x you land on is the number of doublings that make 32.",
+   "x": [
+    -0.55,
+    6.6
+   ],
+   "y": [
+    -7,
+    70
+   ],
+   "gridX": 1,
+   "gridY": 16,
+   "params": [
+    {
+     "name": "k",
+     "label": "x",
+     "min": 0,
+     "max": 6,
+     "value": 1
+    }
+   ],
+   "plots": [
+    {
+     "name": "p",
+     "expr": "2^x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "6.15"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "k",
+     "y": "p(k)",
+     "color": "#FFD98F",
+     "drag": "k",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "height",
+     "expr": "p(k)",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "p(k)",
+    "equals": 32,
+    "tolerance": 0.4,
+    "text": "Reach a height of 32"
+   },
+   "explain": "Five doublings: 2 × 2 × 2 × 2 × 2 = 32. In log language, $\\log_2 32 = 5$: the log “to base 2” counts doublings."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A logarithm is an {{exponent}}: log 1,000 = 3 because 10³ = 1,000. On a scale like decibels, each equal step up means {{multiplying}} by the same amount. Logs turn multiplying into {{adding}}.",
+   "distractors": [
+    "base",
+    "dividing"
+   ],
+   "explain": "Count the tens instead of writing the number.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A concert at 110 dB, talking at 60 dB. How many times as intense is the concert's sound?",
+   "options": [
+    "100,000 times",
+    "50 times",
+    "About twice"
+   ],
+   "answer": 0,
+   "explain": "50 dB is five steps of ten: 10 × 10 × 10 × 10 × 10.",
+   "feedback": [
+    null,
+    "50 is the gap in decibels. Each 10 of it multiplies the intensity by 10.",
+    "Decibels count tens, so the numbers themselves can't be compared like that."
+   ],
+   "review": false,
+   "label": "Back to the concert"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is log 1,000,000?",
+   "answer": 6,
+   "explain": "A million is six tens multiplied together.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "log x = 2. What is x?",
+   "answer": 100,
+   "explain": "Two tens multiplied: 10 × 10.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Multiply the tens, don't add them: 10 × 10."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A sound's level rises by 30 dB. Its intensity has been multiplied by…",
+   "options": [
+    "1,000",
+    "30",
+    "300"
+   ],
+   "answer": 0,
+   "explain": "Three steps of ten: 10 × 10 × 10.",
+   "feedback": [
+    null,
+    "30 is the gap in decibels, not the multiplier.",
+    "Three tens multiplied, not 3 × 100."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A 20 dB sound has twice the intensity of a 10 dB sound.",
+   "answer": false,
+   "explain": "+10 dB means 10 times the intensity, not twice.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "How does the ground shaking of a magnitude 8 earthquake compare with a magnitude 5?",
+   "options": [
+    "1,000 times as hard",
+    "3 times as hard",
+    "30 times as hard"
+   ],
+   "answer": 0,
+   "explain": "Three steps up: 10 × 10 × 10.",
+   "feedback": [
+    null,
+    "Each step multiplies by 10.",
+    "Three steps of × 10 multiply together."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "2 × 2 × 2 × 2 = 16. How many doublings does it take to reach 16? (That number is $\\log_2 16$.)",
+   "answer": 4,
+   "explain": "Four 2s multiplied make 16.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Why are loudness, earthquakes and acidity all measured on log scales?",
+   "options": [
+    "Their values span a huge range, and counting tens keeps the numbers small",
+    "They can't be measured exactly",
+    "They only come in whole numbers"
+   ],
+   "answer": 0,
+   "explain": "From the faintest sound to a painful one is a factor of trillions. On a log scale that's 0 to about 130.",
+   "feedback": [
+    null,
+    "They can be measured well. The range is the issue.",
+    "Magnitudes and decibels have decimals too."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
