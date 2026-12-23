@@ -72,12 +72,15 @@
       if (cur.kind !== 'lesson' && en.srsKey && E.state().srs[en.srsKey]) { P.cardMenu(); return; } // reviews: the ⋯ menu
       if (E.Flags) E.Flags.open(en, cur);
     };
+    if (E.Decks && E.Decks.is(session.cid)) $('[data-lb]', el).style.display = 'none'; // a deck has no lesson to look back at: the bar gets the room
+    var ot = $('#toast'); if (ot) ot.classList.remove('on'); // a message from the last screen doesn't follow into this one
     session.lastTouch = Date.now();
     session.timer = setInterval(tick, 1000);
     el.addEventListener('pointerdown', touch, true);
     el.addEventListener('keydown', touch, true);
     showNext();
   }
+  ['click', 'keydown', 'input'].forEach(function (t) { $('#player').addEventListener(t, function (e) { if (!cur) { e.stopPropagation(); e.preventDefault(); } }, true); }); // a tap while the player slides away does nothing
   function touch() { if (cur) cur.lastTouch = Date.now(); }
   function tick() {
     if (!cur || document.hidden) return;
@@ -143,23 +146,28 @@
   P.canUndo = canUndo;
   /* ---------- Remove the current card from reviews for good (restorable in Settings) ---------- */
   P.removeCurrent = function (flag) {
-    if (!cur || cur.checking) return;
+    if (!cur) return;
+    var shown = cur.checking; // its answer is on screen: it stays there until Continue
     var S = E.state(), en = cur.queue[cur.index], k = en && en.srsKey, it = k && S.srs[k]; if (!it) return;
     var idx = cur.index, later = [];
     for (var i = cur.queue.length - 1; i > idx; i--) if (cur.queue[i].srsKey === k) later.unshift([i, cur.queue.splice(i, 1)[0]]);
     var before = { suspended: it.suspended, removed: it.removed };
     it.suspended = true; it.removed = E.today();
+    if (shown && en._prev) { en._prev.suspended = true; en._prev.removed = it.removed; } // Unsure / Got it / Easy starts from this one
     if (E.Removed) E.Removed.add(en, k);
     if (flag && E.Flags && E.Flags.quick) E.Flags.quick(en, cur, 'unclear', 'Removed from reviews');
-    cur.index++; cur.snapNow = null;
-    E.haptic('tick'); E.save(); showNext();
+    if (!shown) { cur.index++; cur.snapNow = null; }
+    E.haptic('tick'); E.save(); if (!shown) showNext(); else setProgress();
     var session = cur;
     E.ui.actionToast(flag ? 'Removed and flagged' : 'Removed from reviews', 'Undo', function () {
-      if (before.suspended) it.suspended = before.suspended; else delete it.suspended;
-      if (before.removed) it.removed = before.removed; else delete it.removed;
+      [S.srs[k], en._prev].forEach(function (x) {
+        if (!x) return;
+        if (before.suspended) x.suspended = before.suspended; else delete x.suspended;
+        if (before.removed) x.removed = before.removed; else delete x.removed;
+      });
       if (E.Removed) E.Removed.drop(k);
       if (flag && E.Flags && E.Flags.unquick) E.Flags.unquick(en);
-      if (cur === session && !cur.finished) { later.forEach(function (p) { cur.queue.splice(p[0], 0, p[1]); }); cur.index = idx; cur.goingBack = true; showNext(); }
+      if (cur === session && !cur.finished) { later.forEach(function (p) { cur.queue.splice(p[0], 0, p[1]); }); if (shown) setProgress(); else { cur.index = idx; cur.goingBack = true; showNext(); } }
       E.save(); E.refresh && E.refresh();
     });
   };
@@ -172,13 +180,14 @@
       { label: 'Edit card', icon: 'edit', go: function () { P.editCurrent(); } },
       hasEdits ? { label: 'Undo my edits', icon: 'reset', go: function () { P.clearEdits(); } } : null,
       { label: flagged ? 'Flagged · change or remove the flag' : 'Flag for fixing', icon: 'flag', go: function () { if (E.Flags) E.Flags.open(en, cur); } },
-      { label: 'Skip until tomorrow', icon: 'clock', go: function () { P.buryCurrent(); } },
+      cur.checking ? null : { label: 'Skip until tomorrow', icon: 'clock', go: function () { P.buryCurrent(); } }, // already answered
       { label: 'Card info', icon: 'info', go: function () { P.cardInfo(); } },
       { label: 'Delete card', icon: 'trash', danger: true, go: function () { P.removeCurrent(false); } }
     ]);
   };
   P.rerender = function () { rerenderCurrent(); };
   function rerenderCurrent() {
+    if (!cur) return;
     var en = cur.queue[cur.index]; if (!en) return;
     var fresh = en.src ? mkEntry(en.src, Object.assign({}, en, { vi: en.step ? en.step._vi || 0 : 0 })) : applyEdits(Object.assign({}, en, { card: en.cardSrc || en.card }));
     cur.queue[cur.index] = fresh;
@@ -235,9 +244,9 @@
   P.buryCurrent = function () {
     if (!cur || cur.checking) return;
     var S = E.state(), en = cur.queue[cur.index], k = en && en.srsKey, it = k && S.srs[k]; if (!it) return;
-    var idx = cur.index, later = [], oldDue = it.due, d = new Date(); d.setDate(d.getDate() + 1);
+    var idx = cur.index, later = [], oldDue = it.due;
     for (var i = cur.queue.length - 1; i > idx; i--) if (cur.queue[i].srsKey === k) later.unshift([i, cur.queue.splice(i, 1)[0]]);
-    it.due = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    it.due = L.addDays(E.today(), 1);
     cur.index++; cur.snapNow = null; E.haptic('tick'); E.save(); showNext();
     var session = cur;
     E.ui.actionToast('Skipped until tomorrow', 'Undo', function () {
@@ -271,18 +280,21 @@
   };
   P.requestClose = function () {
     if (!cur) return;
-    var mid = cur.kind === 'lesson' && !cur.finished && cur.done > 0;
+    var mid = cur.kind === 'lesson' && !cur.finished && answeredCount() > 0;
     if (mid) saveResume();
     close();
     if (mid) E.ui.toast('Saved your place');
   };
   /** Remember where a lesson was left, so it can be picked up later (also survives the app being closed). */
+  /* With the answer on screen, that question is already counted: it isn't asked again. */
+  function settled() { return cur.settledAt === cur.index && !revisiting() ? 1 : 0; }
+  function answeredCount() { return cur.done + settled(); }
   function saveResume() {
-    if (!cur || cur.kind !== 'lesson' || cur.finished || cur.done < 1) return;
+    if (!cur || cur.kind !== 'lesson' || cur.finished || answeredCount() < 1) return;
     var m = E.courses()[cur.cid];
     E.state().resume = { cid: cur.cid, lid: cur.lesson.id, ver: (m && m.version) || '', ts: Date.now(),
-      rest: cur.queue.slice(Math.max(cur.index, cur.maxIndex || 0)).map(function (e) { return { k: e.src._key, r: e.retry ? 1 : 0, t: e.tries || 0 }; }),
-      done: cur.done, answered: cur.answered, correct: cur.correct, ms: cur.ms, first: cur.first };
+      rest: cur.queue.slice(Math.max(cur.index, cur.maxIndex || 0) + settled()).map(function (e) { return { k: e.src._key, r: e.retry ? 1 : 0, t: e.tries || 0 }; }),
+      done: answeredCount(), answered: cur.answered, correct: cur.correct, ms: cur.ms, first: cur.first };
     if (cur.pool) E.state().resume.pool = { row: cur.pool.row, n: cur.pool.n };
   }
   function setProgress() {
@@ -372,6 +384,7 @@
     var s = entry.step || {}, d = E.day();
     cur.answeredAny = true;
     if (revisiting()) { E.haptic(correct ? 'success' : 'error'); return; } // a second look at an earlier screen: practice only
+    cur.settledAt = cur.index;
     if (s.predict) { E.haptic(correct ? 'success' : 'tap'); return; } // a guess before being taught: never counted
     if (!entry.retry) {
       d.answered++; if (correct) d.correct++; cur.answered++; if (correct) cur.correct++;
@@ -1193,7 +1206,7 @@
           return s ? entryFor(s, x.r ? { retry: true, tries: x.t || 1, vi: x.t || 1 } : {}) : null;
         }).filter(Boolean);
         if (pool && rs.pool) { pool.row = rs.pool.row; pool.n = rs.pool.n; }
-        if (queue.length || (pool && rs.pool && rs.done)) { session.done = rs.done || 0; session.answered = rs.answered || 0; session.correct = rs.correct || 0; session.ms = rs.ms || 0; session.first = rs.first || {}; }
+        if (queue.length || (rs.done && !(rs.rest || []).length)) /* nothing left: everything was answered, so it opens on the finish */ { session.done = rs.done || 0; session.answered = rs.answered || 0; session.correct = rs.correct || 0; session.ms = rs.ms || 0; session.first = rs.first || {}; }
         else queue = null;
       }
       var resumed = !!queue;
@@ -1234,7 +1247,7 @@
   }
   P.startReview = function (cid, mode) { // mode: how a flashcard deck asks (cards, type, quiz)
     var S = E.state(), today = E.today(), C = E.courses();
-    var keys = L.dueKeys(S.srs, today, cid || null).filter(function (k) { return E.isLive(k.split('|')[0]); });
+    var keys = E.dueKeys(cid);
     // most at risk of being forgotten first
     keys.sort(function (a, b) { return L.retrievability(S.srs[a], today) - L.retrievability(S.srs[b], today); });
     if (!(cid && C[cid] && C[cid].deck)) keys = keys.slice(0, S.settings.reviewBatch); // a deck is studied whole
@@ -1248,12 +1261,12 @@
   /** "Just 2 minutes": 5 due reviews (most at risk first), or, with nothing due, 5 practice items that are fading. */
   P.startQuick = function (opts) {
     var S = E.state(), today = E.today(), n = (opts && opts.n) || 5;
-    var due = L.dueKeys(S.srs, today, null).filter(function (k) { return E.isLive(k.split('|')[0]); });
+    var due = E.dueKeys();
     due.sort(function (a, b) { return L.retrievability(S.srs[a], today) - L.retrievability(S.srs[b], today); });
     var kind = 'review', keys = due.slice(0, n);
     if (!keys.length) {
-      kind = 'practice';
-      keys = Object.keys(S.srs).filter(function (k) { var it = S.srs[k]; return !it.suspended && !L.isNew(it) && E.isLive(k.split('|')[0]); })
+      kind = 'practice'; var used = E.inUse();
+      keys = Object.keys(S.srs).filter(function (k) { var it = S.srs[k]; return !it.suspended && !L.isNew(it) && used(k); })
         .sort(function (a, b) { return L.retrievability(S.srs[a], today) - L.retrievability(S.srs[b], today); }).slice(0, n);
     }
     if (!keys.length) return E.ui.toast('Finish a lesson first: its questions become your reviews');
@@ -1265,7 +1278,7 @@
   /** Mastery run for a finished course: 15 random items from the whole course, first tries count. Doesn't change the schedule. */
   P.startMastery = function (cid) {
     var S = E.state(), pre = cid + '|';
-    var keys = L.shuffle(Object.keys(S.srs).filter(function (k) { return k.indexOf(pre) === 0 && !S.srs[k].removed; })).slice(0, 15);
+    var keys = L.shuffle(Object.keys(S.srs).filter(function (k) { return k.indexOf(pre) === 0 && !S.srs[k].suspended; })).slice(0, 15);
     if (keys.length < 5) return E.ui.toast('Not enough review items in this course yet');
     entriesFor(keys, true).then(function (entries) {
       if (!entries.length) return;

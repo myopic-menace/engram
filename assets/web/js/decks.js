@@ -15,7 +15,7 @@
   /* ---------- Data ---------- */
   D.is = function (cid) { return !!(C()[cid] && C()[cid].deck); };
   D.list = function () { return Object.keys(C()).filter(D.is).sort(function (a, b) { return ((S().meta[b] || {}).last || 0) - ((S().meta[a] || {}).last || 0) || C()[a].title.localeCompare(C()[b].title); }); };
-  function find(cid, id) { return (C()[cid].cards || []).filter(function (c) { return c.id === id; })[0]; }
+  function find(cid, id) { return ((C()[cid] || {}).cards || []).filter(function (c) { return c.id === id; })[0]; }
   function names(cid) { var seen = {}; return ready(cid).map(function (c) { return c.front; }).filter(function (f) { var k = (f || '').toLowerCase(); if (!k || seen[k]) return false; return (seen[k] = 1); }); }
   function ready(cid) { return (C()[cid].cards || []).filter(L.cardReady); }
   function write(cid) {
@@ -137,7 +137,7 @@
     var m = C()[cid];
     if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Deck not found</h1></div>';
     var due = E.dueCount(cid), ok = ready(cid).length, cards = m.cards;
-    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>' + esc(m.title) + '</h1><button class="iconbtn" data-dmenu aria-label="Deck options">' + IC.more + '</button></div>';
+    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1' + (m.title.length > 22 ? ' class="longname"' : '') + '>' + esc(m.title) + '</h1><button class="iconbtn" data-dmenu aria-label="Deck options">' + IC.more + '</button></div>';
     if (!cards.length) return html + '<div class="glass card empty">' + IC.cards + '<div class="small">Paste your class notes, write cards one at a time, or start from pictures.</div><button class="btn primary" style="margin-top:16px" data-add>' + ic('plus', 18) + 'Add cards</button></div>';
     if (m.test && m.test >= E.today()) {
       var left = daysTo(m.test), sl = solid(cid);
@@ -261,7 +261,7 @@
     root.addEventListener('click', function (e) {
       if (e.target.closest('[data-nopic]')) { read(); delete c.img; E.haptic('tick'); changed(); return; }
       if (e.target.closest('[data-pic]')) {
-        choose(false).then(function (f) { return f[0] && storePicture(cid, f[0]); }).then(function (img) { if (!img) return; read(); c.img = img; changed(); }).catch(function (x) { ui.toast(x.message, 4000); });
+        choose(false).then(function (f) { return f[0] && storePicture(cid, f[0]); }).then(function (img) { if (!img || !C()[cid]) return; read(); c.img = img; ed.save(); changed(); }).catch(function (x) { ui.toast(x.message, 4000); });
       }
     });
     root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); root.querySelector('textarea').focus(); } });
@@ -299,7 +299,7 @@
     if (del) del.onclick = function () {
       var cards = C()[cid].cards, at = cards.indexOf(c), k = key(cid, id), it = S().srs[k];
       ed.gone = true; cards.splice(at, 1); delete S().srs[k]; delete S().miss[k]; write(cid); E.save(); E.haptic('tick'); E.back();
-      ui.actionToast('Card deleted', 'Undo', function () { if (!C()[cid]) return; cards.splice(at, 0, c); if (it) S().srs[k] = it; write(cid); schedule(cid); E.refresh(); });
+      ui.actionToast('Card deleted', 'Undo', function () { if (!C()[cid]) return; if (!find(cid, id)) C()[cid].cards.splice(at, 0, c); if (it) S().srs[k] = it; write(cid); schedule(cid); E.refresh(); });
     };
     if (!id) bindTabs(v, cid);
     if (!id && !c.front && !c.img) v.querySelector('[data-f="front"]').focus({ preventScroll: true });
@@ -389,7 +389,7 @@
   D.playerMenu = function (en) {
     ui.menu('This card', [
       { label: 'Edit card', icon: 'edit', go: function () { editSheet(en.cid, en.card.id); } },
-      { label: 'Skip until tomorrow', icon: 'clock', go: function () { E.Player.buryCurrent(); } }
+      E.Player._cur().checking ? null : { label: 'Skip until tomorrow', icon: 'clock', go: function () { E.Player.buryCurrent(); } }
     ]);
   };
   function editSheet(cid, id) {

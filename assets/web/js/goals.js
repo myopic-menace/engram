@@ -10,9 +10,9 @@
   function C() { return E.courses(); }
   function today() { return E.today(); }
   function dayRec(k) { return st().days[k] || {}; }
-  function active(r) { return !!(r && (r.lessons || r.reviews || r.answered)); }
+  var active = L.active;
   function addDays(k, n) { var d = F.parseDay(k); d.setDate(d.getDate() + n); return F.dayKey(d); }
-  function dueNow() { var S = st(); return L.dueKeys(S.srs, today(), null).filter(function (k) { return E.isLive(k.split('|')[0]); }).length; }
+  function dueNow() { return E.dueCount(); }
 
   /* ================= Today's own counters ================= */
   function qday() { var f = fun(); if (!f.qday || f.qday.d !== today()) f.qday = { d: today(), combo: 0, flawless: 0, dice: 0, quick: 0 }; return f.qday; }

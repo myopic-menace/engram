@@ -243,23 +243,26 @@ public final class CourseStore {
                         }
                     }
                 }
-                File dest = new File(courses, id);
-                if (deck) {
-                    if (dest.exists()) keepOwnCards(dest, m, tmp);
-                    writeFile(new File(tmp, "course.json"), m.toString().getBytes(StandardCharsets.UTF_8));
-                }
                 String prevVersion = null;
-                boolean replaced = dest.exists();
-                if (replaced) {
-                    try {
-                        JSONObject old = new JSONObject(new String(readAll(new FileInputStream(new File(dest, "course.json"))), StandardCharsets.UTF_8));
-                        prevVersion = old.optString("version", null);
-                    } catch (Exception ignored) { }
-                    File old = new File(courses, ".old-" + Long.toHexString(rnd.nextLong()));
-                    if (!dest.renameTo(old)) throw new IOException("Could not replace the old version.");
-                    if (!tmp.renameTo(dest)) { old.renameTo(dest); throw new IOException("Could not install the course."); }
-                    deleteTree(old);
-                } else if (!tmp.renameTo(dest)) throw new IOException("Could not install the course.");
+                boolean replaced;
+                synchronized (this) { // never in the middle of a card being saved
+                    File dest = new File(courses, id);
+                    if (deck) {
+                        if (dest.exists()) keepOwnCards(dest, m, tmp);
+                        writeFile(new File(tmp, "course.json"), m.toString().getBytes(StandardCharsets.UTF_8));
+                    }
+                    replaced = dest.exists();
+                    if (replaced) {
+                        try {
+                            JSONObject old = new JSONObject(new String(readAll(new FileInputStream(new File(dest, "course.json"))), StandardCharsets.UTF_8));
+                            prevVersion = old.optString("version", null);
+                        } catch (Exception ignored) { }
+                        File old = new File(courses, ".old-" + Long.toHexString(rnd.nextLong()));
+                        if (!dest.renameTo(old)) throw new IOException("Could not replace the old version.");
+                        if (!tmp.renameTo(dest)) { old.renameTo(dest); throw new IOException("Could not install the course."); }
+                        deleteTree(old);
+                    } else if (!tmp.renameTo(dest)) throw new IOException("Could not install the course.");
+                }
                 tmp = null;
                 res.put("ok", true);
                 res.put("id", id);

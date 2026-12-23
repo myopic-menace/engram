@@ -41,6 +41,11 @@
     var day = introDay(L.addDays(E.today(), 1)); claim(day);
     s.srs[k] = L.newItem(day);
   }
+  /** Flagged with "Hold it out of reviews" before it had a place in the reviews: held from the start. */
+  function holdFlagged(k) {
+    var s = st(), it = s.srs[k];
+    if (it && !it.suspended && (s.flags || []).some(function (f) { return f.hold && f.k === k; })) { it.suspended = true; it.flagHeld = true; }
+  }
   /** first: { stepKey: grade } — how each question went on the first try in the lesson (1 missed, 2 needed a hint, 3 right). */
   E.addLessonToSrs = function (cid, lesson, first) {
     var s = st(), today = E.today(), m = C()[cid];
@@ -51,9 +56,10 @@
       var k = cid + '|' + lesson.id + '|' + step._key;
       if (s.srs[k]) return;
       var day = introDay(today); claim(day);
-      if (day !== today) { s.srs[k] = L.newItem(day); return; } // over today's cap: starts on a later day
+      if (day !== today) { s.srs[k] = L.newItem(day); holdFlagged(k); return; } // over today's cap: starts on a later day
       var g = first[step._key] || 3, it = L.review(L.newItem(today), g, today, s.settings.retention);
       s.srs[k] = g === 1 ? L.graduate(it, today) : it; // missed in the lesson: back tomorrow
+      holdFlagged(k);
       if (first[step._key]) E.logReview(k, g); // the lesson's first try is the item's first rating
     });
     (m.cards || []).forEach(function (c) { if (!c.lesson || c.lesson === lesson.id) introduceCard(cid, c); });
@@ -70,8 +76,8 @@
 
   /* ================= Weak spots ================= */
   function weakKeys() {
-    var s = st();
-    return Object.keys(s.miss).filter(function (k) { return E.isLive(k.split('|')[0]) && s.miss[k] > 0; }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
+    var s = st(), used = E.inUse();
+    return Object.keys(s.miss).filter(function (k) { return s.miss[k] > 0 && !(s.srs[k] && s.srs[k].suspended) && used(k); }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
   }
   E.weakKeys = weakKeys;
   function weakLessons() {
@@ -185,10 +191,10 @@
     html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' +
       (due > s.settings.reviewBatch ? 'No rush: ' + s.settings.reviewBatch + ' per session, the most at-risk first. Missing a day costs little.' : due ? 'Each item comes back just before you would forget it' : 'New reviews appear as you finish lessons') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
-    var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0;
+    var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0, used = E.inUse();
     Object.keys(s.srs).forEach(function (k) {
-      var cid = k.split('|')[0]; if (!cs[cid]) return; total++;
-      var it = s.srs[k], off = it.due <= today ? 0 : L.daysBetween(today, it.due);
+      var cid = k.split('|')[0], it = s.srs[k]; if (it.suspended || !used(k)) return; total++;
+      var off = it.due <= today ? 0 : L.daysBetween(today, it.due);
       if (off === 0) counts[cid] = (counts[cid] || 0) + 1;
       if (off < 7) fc[off]++;
     });

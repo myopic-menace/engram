@@ -36,8 +36,15 @@
   function folderName(fid) { var f = st().folders.filter(function (x) { return x.id === fid; })[0]; return f ? f.name : ''; }
   function liveIds() { return Object.keys(C()).filter(function (id) { return E.isLive(id) && !C()[id].deck; }); }
   function archivedIds() { return Object.keys(C()).filter(function (id) { return !E.isLive(id) && !C()[id].deck; }); }
-  function filtered() {
+  /** The chosen filter, or everything when its folder is gone or its group is empty (its chip isn't shown then). */
+  function filter() {
     var f = set().libFolder || 'all';
+    if (f === '_arch') return archivedIds().length ? f : 'all';
+    if (f === '_') return st().folders.length && liveIds().some(function (id) { return !folderName((st().meta[id] || {}).folder); }) ? f : 'all';
+    return folderName(f) ? f : 'all';
+  }
+  function filtered() {
+    var f = filter();
     if (f === '_arch') return archivedIds();
     return liveIds().filter(function (id) { var fo = (st().meta[id] || {}).folder; if (f === 'all') return true; if (f === '_') return !fo || !folderName(fo); return fo === f; });
   }
@@ -45,7 +52,7 @@
     return '<div class="hdr"><h1>Library</h1><button class="iconbtn" data-libview aria-label="Change layout">' + IC.grid + '</button><button class="iconbtn" data-act="newfolder" aria-label="New folder">' + IC.folderPlus + '</button><button class="iconbtn" data-act="import" aria-label="Import course" style="background:var(--acc);color:var(--ink);border:0">' + IC.plus + '</button></div>';
   }
   function chips() {
-    var f = set().libFolder || 'all', S = st(), has_ = liveIds().some(function (id) { var fo = (S.meta[id] || {}).folder; return !fo || !folderName(fo); });
+    var f = filter(), S = st(), has_ = liveIds().some(function (id) { var fo = (S.meta[id] || {}).folder; return !fo || !folderName(fo); });
     var list = [['all', 'All', liveIds().length]].concat(S.folders.map(function (x) { return [x.id, x.name, liveIds().filter(function (id) { return (S.meta[id] || {}).folder === x.id; }).length]; }));
     if (has_ && S.folders.length) list.push(['_', 'Unfiled', liveIds().filter(function (id) { var fo = (S.meta[id] || {}).folder; return !fo || !folderName(fo); }).length]);
     if (archivedIds().length) list.push(['_arch', 'Archived', archivedIds().length]);
@@ -102,7 +109,7 @@
     return html + '<div class="glass card llist">' + xs.map(function (x) {
       var done = x.pr.total && x.pr.done === x.pr.total;
       return '<div class="lrow tap" data-course="' + esc(x.cid) + '" data-name="' + esc(x.m.title.toLowerCase()) + '">' + ring(x.pr.pct, 44, acc(x.m)) + '<div class="grow" style="min-width:0"><div class="ltitle ellipsis">' + esc(x.m.title) + '</div><div class="muted small ellipsis">' +
-        (done ? 'Complete' : x.nx ? 'Next: ' + esc(x.nx.lesson.title) + (x.nx.lesson.minutes ? ' · ' + x.nx.lesson.minutes + ' min' : '') : '') + (x.folder && folderName(x.folder) && (set().libFolder || 'all') === 'all' ? ' · ' + esc(folderName(x.folder)) : '') + '</div></div>' + dueChip(x) + menuBtn(x.cid) + '</div>';
+        (done ? 'Complete' : x.nx ? 'Next: ' + esc(x.nx.lesson.title) + (x.nx.lesson.minutes ? ' · ' + x.nx.lesson.minutes + ' min' : '') : '') + (x.folder && folderName(x.folder) && filter() === 'all' ? ' · ' + esc(folderName(x.folder)) : '') + '</div></div>' + dueChip(x) + menuBtn(x.cid) + '</div>';
     }).join('') + '</div><div class="muted small lnone" hidden style="text-align:center;margin-top:12px">No course matches</div>';
   }
 

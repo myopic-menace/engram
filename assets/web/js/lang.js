@@ -103,13 +103,13 @@
     if (E.Bridge.native) E.Bridge.call('stopSpeech');
     else if (window.speechSynthesis) window.speechSynthesis.cancel();
   };
-  var specs = [];
+  var specs = [], specAt = {}; // every different sound once, so a button keeps its own however many are drawn
   /** HTML for a play button (+ slow button). Clicks are handled by A.bind on any container. */
   A.html = function (spec, cid, opts) {
     if (!spec) return '';
     opts = opts || {};
-    specs.push({ spec: spec, cid: cid }); var i = specs.length - 1;
-    if (specs.length > 400) specs.splice(0, 200);
+    var id = JSON.stringify([spec, cid]), i = specAt[id];
+    if (i == null) i = specAt[id] = specs.push({ spec: spec, cid: cid }) - 1;
     return '<span class="aud' + (opts.big ? ' big' : '') + '"><button class="audbtn" data-aud="' + i + '" aria-label="Play">' + IC.speaker + '</button>' +
       (opts.slow === false ? '' : '<button class="audbtn slow" data-aud="' + i + '" data-slow="1" aria-label="Play slowly">' + IC.turtle + '</button>') + '</span>';
   };

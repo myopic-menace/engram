@@ -314,6 +314,7 @@
       }, r.allowed ? 0 : 5000);
     }
   }
+  E.afterRestore = function () { if (E.Bridge.native) syncReminder(false); }; // the restored reminder setting reaches the phone's alarm at once
   function fmtClock(v) { var t = String(v || '19:00').split(':'), hh = +t[0]; return (hh % 12 || 12) + ':' + t[1] + (hh < 12 ? ' am' : ' pm'); }
   ACTIONS.remind = function () { var s = st().settings; s.remind = !s.remind; var b = document.querySelector('#view [data-act=remind]'); if (b) b.classList.toggle('on'); E.haptic('tick'); E.save(); syncReminder(true); setTimeout(E.refresh, E.motionOff() ? 0 : 200); };
   var bindSettings = BIND.settings;

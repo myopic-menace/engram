@@ -322,7 +322,7 @@
   /** The description with the answer hidden, for asking "which word is this?". */
   function hideName(text, name) {
     var w = String(name || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!w) return text;
-    return String(text).replace(new RegExp('(^|[^\\p{L}\\p{N}])' + w + '(?=$|[^\\p{L}\\p{N}])', 'giu'), '$1____');
+    return String(text).replace(new RegExp('(^|[^\\p{L}\\p{N}])' + w + '(?:e?s)?(?=$|[^\\p{L}\\p{N}])', 'giu'), '$1____'); // its plural gives it away too
   }
   /** Before a test every card gets one more look in the last five days, the shakiest closest to the test.
       items: { key: srs item }. Returns { key: earlier due day } for the ones that must move. */

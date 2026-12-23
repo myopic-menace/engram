@@ -86,7 +86,7 @@ public class WidgetProvider extends AppWidgetProvider {
                 boolean ok = alive.isEmpty() ? (activeToday || yesterday.equals(last)) : today.compareTo(alive) <= 0;
                 if (ok) streak = o.optInt("streak", 0);
                 if (today.equals(o.optString("scoreDay"))) { score = o.optInt("score", 0); tier = o.optString("tier", "Idle"); }
-                due = o.optInt("due", 0);
+                due = ReminderTime.due(o, today);
                 next = o.optString("next", "");
                 course = o.optString("course", "");
             }
