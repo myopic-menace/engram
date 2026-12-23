@@ -1,0 +1,907 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "starve",
+   "type": "scene",
+   "title": "The air is mostly nitrogen, and plants are starving for it. Why?",
+   "alt": "A pale small plant in the middle of air full of paired nitrogen dots.",
+   "items": [
+    {
+     "id": "so",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 190H346Q350 190 350 194V266Q350 270 346 270H-6Q-10 270 -10 266V194Q-10 190 -6 190Z",
+     "color": "sand",
+     "o": 0.5
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 192,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "sand",
+     "line": 6,
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "a00",
+     "shape": "ball",
+     "x": 30,
+     "y": 40,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a01",
+     "shape": "ball",
+     "x": 41,
+     "y": 40,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a10",
+     "shape": "ball",
+     "x": 90,
+     "y": 70,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a11",
+     "shape": "ball",
+     "x": 101,
+     "y": 70,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a20",
+     "shape": "ball",
+     "x": 150,
+     "y": 36,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a21",
+     "shape": "ball",
+     "x": 161,
+     "y": 36,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a30",
+     "shape": "ball",
+     "x": 214,
+     "y": 60,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a31",
+     "shape": "ball",
+     "x": 225,
+     "y": 60,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a40",
+     "shape": "ball",
+     "x": 280,
+     "y": 40,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a41",
+     "shape": "ball",
+     "x": 291,
+     "y": 40,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a50",
+     "shape": "ball",
+     "x": 50,
+     "y": 120,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a51",
+     "shape": "ball",
+     "x": 61,
+     "y": 120,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a60",
+     "shape": "ball",
+     "x": 110,
+     "y": 140,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a61",
+     "shape": "ball",
+     "x": 121,
+     "y": 140,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a70",
+     "shape": "ball",
+     "x": 238,
+     "y": 116,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a71",
+     "shape": "ball",
+     "x": 249,
+     "y": 116,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a80",
+     "shape": "ball",
+     "x": 296,
+     "y": 96,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a81",
+     "shape": "ball",
+     "x": 307,
+     "y": 96,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a90",
+     "shape": "ball",
+     "x": 284,
+     "y": 156,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a91",
+     "shape": "ball",
+     "x": 295,
+     "y": 156,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Almost **8 of every 10** molecules around this plant are nitrogen, N₂. Every protein and all DNA needs it."
+    },
+    {
+     "md": "Yet the leaves are yellow and small, because the plant can't use a single one. The two atoms hold each other too **tightly**.",
+     "set": {
+      "tt": {
+       "text": "Short of nitrogen"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-need",
+   "type": "choice",
+   "prompt": "What does a plant build with nitrogen?",
+   "options": [
+    "Proteins and DNA",
+    "Sugar and starch",
+    "Water and oxygen"
+   ],
+   "answer": 0,
+   "explain": "Every amino acid has nitrogen in it, and so does every DNA letter. No nitrogen, no green enzymes, so the leaves go yellow.",
+   "feedback": [
+    null,
+    "Those are only carbon, hydrogen and oxygen.",
+    "Water is taken up, and oxygen is a by-product."
+   ],
+   "review": false
+  },
+  {
+   "id": "nodule",
+   "type": "scene",
+   "title": "Some plants keep a workshop in their roots",
+   "alt": "A bean plant with round knobs on its roots. Bacteria inside split nitrogen from the air. The plant gives them sugar.",
+   "items": [
+    {
+     "id": "so",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 110H346Q350 110 350 114V266Q350 270 346 270H-6Q-10 270 -10 266V114Q-10 110 -6 110Z",
+     "color": "sand",
+     "o": 0.35
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 112,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "leaf",
+     "line": 6,
+     "s": 1.1,
+     "o": 1
+    },
+    {
+     "id": "rt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 112V230M170 140C140 150 120 170 110 200M170 150C200 160 224 180 232 210",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 116,
+     "y": 186,
+     "r": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 228,
+     "y": 196,
+     "r": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 170,
+     "y": 216,
+     "r": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 112,
+     "y": 182,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": 20,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 122,
+     "y": 190,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": 70,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 224,
+     "y": 192,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": 10,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 232,
+     "y": 202,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": 80,
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 166,
+     "y": 212,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": 30,
+     "o": 0
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "x": 176,
+     "y": 220,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "s": 0.6,
+     "rot": -20,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 40,
+     "y": 40,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 53,
+     "y": 40,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "su",
+     "shape": "flow",
+     "x": 164,
+     "y": 120,
+     "to": [
+      -40,
+      54
+     ],
+     "color": "amber",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "ni",
+     "shape": "flow",
+     "x": 240,
+     "y": 188,
+     "to": [
+      -52,
+      -66
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0,
+     "dot": true
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 290,
+     "y": 146,
+     "text": "",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "ts",
+     "shape": "text",
+     "x": 70,
+     "y": 146,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pull up a **bean** plant and you'll find small pink knobs on its roots.",
+     "set": {
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Bacteria** live inside. They own a rare enzyme that can split nitrogen from the air. It costs them a great deal of ATP.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "b5": {
+       "o": 1
+      },
+      "n1": {
+       "x": 92,
+       "y": 176
+      },
+      "n2": {
+       "x": 105,
+       "y": 170
+      }
+     }
+    },
+    {
+     "md": "They hand the plant usable nitrogen. The plant pays in **sugar**. Both do better together.",
+     "ask": "Why are the knobs pink?",
+     "more": "The enzyme is ruined by oxygen. So the plant wraps it in a relative of your own hemoglobin, which mops up the oxygen. Cut a knob open and it looks a little like blood.",
+     "set": {
+      "su": {
+       "o": 1
+      },
+      "ni": {
+       "o": 1
+      },
+      "tt": {
+       "text": "Nitrogen"
+      },
+      "ts": {
+       "text": "Sugar"
+      },
+      "n1": {
+       "o": 0
+      },
+      "n2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "type": "choice",
+   "prompt": "What do the bacteria get out of the deal?",
+   "options": [
+    "Sugar and a safe home",
+    "Nitrogen from the plant's leaves",
+    "Protection from the rain"
+   ],
+   "answer": 0,
+   "explain": "When both sides gain, it's called mutualism. You have one going with the microbes in your gut.",
+   "feedback": [
+    null,
+    "They're the ones who supply nitrogen.",
+    "Bacteria don't mind being wet."
+   ],
+   "pic": {
+    "scene": "nodule",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "su": {
+     "o": 1
+    },
+    "ts": {
+     "text": "Sugar"
+    },
+    "ni": {
+     "o": 1
+    },
+    "tt": {
+     "text": "Nitrogen"
+    }
+   }
+  },
+  {
+   "id": "rotate",
+   "type": "scene",
+   "title": "What the next crop gets",
+   "alt": "A field with beans one year and corn the next. The corn after beans is taller.",
+   "items": [
+    {
+     "id": "so",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 190H346Q350 190 350 194V266Q350 270 346 270H-6Q-10 270 -10 266V194Q-10 190 -6 190Z",
+     "color": "sand",
+     "o": 0.5
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "color": "sky",
+     "r": 5,
+     "n": 4,
+     "max": 30,
+     "box": [
+      16,
+      200,
+      308,
+      40
+     ],
+     "seed": 4
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 50,
+     "y": 192,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "leaf",
+     "line": 6,
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 130,
+     "y": 192,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "leaf",
+     "line": 6,
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 210,
+     "y": 192,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "leaf",
+     "line": 6,
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 290,
+     "y": 192,
+     "d": "M0 0V-60M0 -30C-20 -34 -30 -48 -30 -60C-14 -58 -2 -48 0 -34M0 -46C16 -48 28 -60 28 -74C12 -72 2 -62 0 -50",
+     "color": "leaf",
+     "line": 6,
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 50,
+     "y": 192,
+     "d": "M0 0V-130M0 -40C-20 -50 -28 -70 -30 -84M0 -60C20 -70 28 -90 30 -104M0 -90C-14 -98 -20 -112 -22 -122",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 130,
+     "y": 192,
+     "d": "M0 0V-130M0 -40C-20 -50 -28 -70 -30 -84M0 -60C20 -70 28 -90 30 -104M0 -90C-14 -98 -20 -112 -22 -122",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 210,
+     "y": 192,
+     "d": "M0 0V-130M0 -40C-20 -50 -28 -70 -30 -84M0 -60C20 -70 28 -90 30 -104M0 -90C-14 -98 -20 -112 -22 -122",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 290,
+     "y": 192,
+     "d": "M0 0V-130M0 -40C-20 -50 -28 -70 -30 -84M0 -60C20 -70 28 -90 30 -104M0 -90C-14 -98 -20 -112 -22 -122",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "This year: beans",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The beans get their own nitrogen from the air, so they take less from the soil."
+    },
+    {
+     "md": "After harvest, their roots and leaves rot, and **microbes** set the nitrogen free.",
+     "set": {
+      "b0": {
+       "o": 0.35,
+       "s": 0.5
+      },
+      "b1": {
+       "o": 0.35,
+       "s": 0.5
+      },
+      "b2": {
+       "o": 0.35,
+       "s": 0.5
+      },
+      "b3": {
+       "o": 0.35,
+       "s": 0.5
+      },
+      "n": {
+       "n": 28
+      },
+      "tt": {
+       "text": "After harvest"
+      }
+     }
+    },
+    {
+     "md": "Next spring, **corn** gets a head start. Farmers did this for thousands of years before anyone knew why.",
+     "set": {
+      "b0": {
+       "o": 0
+      },
+      "b1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "b3": {
+       "o": 0
+      },
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "n": {
+       "n": 14
+      },
+      "tt": {
+       "text": "Next year: corn"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "type": "input",
+   "prompt": "Corn needs **150 pounds** of nitrogen per acre. After soybeans, the farmer can put on **{=10*n} pounds** less. How much is still needed?",
+   "answer": "=150-10*n",
+   "unit": "pounds",
+   "explain": "150 − {=10*n} = {=150-10*n}. It saves money, and less washes into the lake.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     5
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Plants can't use nitrogen from the {{air}}. {{Bacteria}} in bean roots turn it into a form they {{can}}.",
+   "distractors": [
+    "soil",
+    "can't",
+    "Worms"
+   ],
+   "explain": "It's called nitrogen fixing. Peas, clover, lentils and peanuts do it too."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Follow a nitrogen atom.",
+   "items": [
+    "It floats in the air as N₂",
+    "Root bacteria split it",
+    "The bean builds it into protein",
+    "The plant rots and microbes free it",
+    "Corn takes it up"
+   ],
+   "explain": "Other bacteria send some back to the air, and the circle closes."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why plant beans before corn?",
+   "options": [
+    "The beans leave nitrogen the corn can use",
+    "The beans keep the soil warm for the corn",
+    "The corn climbs up the old bean stalks"
+   ],
+   "answer": 0,
+   "explain": "It also confuses pests that expect corn every year.",
+   "feedback": [
+    null,
+    "They're long gone by spring.",
+    "It's the other way around in old gardens: beans climb the corn."
+   ],
+   "label": "Back to the field"
+  },
+  {
+   "id": "factory",
+   "type": "choice",
+   "prompt": "Since the early 1900s, factories have done what the bean bacteria do, with great heat and pressure. What did that change?",
+   "options": [
+    "Far more food could be grown",
+    "Plants stopped needing any soil",
+    "The air ran short of nitrogen"
+   ],
+   "answer": 0,
+   "explain": "Close to half the people alive eat food grown with it. The price is a lot of energy, and lakes that turn green.",
+   "feedback": [
+    null,
+    "They still need everything else.",
+    "The amount taken is tiny compared with the air."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "fly",
+   "type": "choice",
+   "prompt": "A Venus flytrap makes its own sugar from sunlight. So why does it catch insects?",
+   "options": [
+    "For nitrogen, which its bog soil lacks",
+    "For sugar, on days that are too cloudy",
+    "For water, in dry summers"
+   ],
+   "answer": 0,
+   "explain": "In rich soil the traps aren't worth the cost, and few plants bother.",
+   "feedback": [
+    null,
+    "Sun gives it all the sugar it needs.",
+    "It lives in a bog, up to its neck in water."
+   ],
+   "variants": [
+    {
+     "prompt": "Mistletoe has green leaves but grows into the branches of trees. It makes its own sugar. What does it take from the tree?",
+     "options": [
+      "Water and minerals",
+      "Sunlight",
+      "Oxygen"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It has its own leaves for that.",
+      "Its leaves make more than it uses."
+     ],
+     "explain": "It has no roots in the ground, so it taps the tree's pipes."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "compost",
+   "type": "choice",
+   "prompt": "A gardener adds a mountain of sawdust to a bed. The plants turn yellow. Why?",
+   "options": [
+    "Microbes eating the wood took up the nitrogen",
+    "Sawdust keeps the sunlight off the leaves",
+    "Sawdust is poisonous to all plants"
+   ],
+   "answer": 0,
+   "explain": "Wood is nearly all carbon. To build their own proteins, the microbes grab the nitrogen first.",
+   "feedback": [
+    null,
+    "It lies on the ground, not on the leaves.",
+    "Old, rotted sawdust is fine."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "you",
+   "type": "choice",
+   "prompt": "How do **you** get your nitrogen?",
+   "options": [
+    "By eating protein",
+    "By breathing air",
+    "By drinking water"
+   ],
+   "answer": 0,
+   "explain": "You breathe in nitrogen all day and breathe it right back out. You need it already built in.",
+   "feedback": [
+    null,
+    "Your cells can't split it either.",
+    "There's hardly any in clean water."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lightning",
+   "type": "truefalse",
+   "prompt": "Lightning adds a little plant food to the soil.",
+   "answer": true,
+   "explain": "A bolt is hot enough to tear N₂ apart, and rain carries the new compounds down. Bacteria do much more, though.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "clover",
+   "type": "choice",
+   "prompt": "A lawn has patches of clover. The grass around them is greener. Why?",
+   "options": [
+    "Clover roots house nitrogen-fixing bacteria",
+    "Clover holds dew that waters the grass",
+    "Clover blocks the cold wind for the grass"
+   ],
+   "answer": 0,
+   "explain": "Clover is in the bean family. People used to sow it into lawns on purpose.",
+   "feedback": [
+    null,
+    "A little, but that isn't what greens it.",
+    "It's shorter than the grass."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

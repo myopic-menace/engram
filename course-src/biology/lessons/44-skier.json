@@ -1,0 +1,801 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "mountain",
+   "type": "scene",
+   "title": "A healthy skier doubles over in pain. Nobody hit him. What's wrong?",
+   "alt": "A snowy mountain with a skier near the top. A label marks pain on the left side.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 240L96 96L140 150L226 48L350 210V280H-10Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M226 48L196 84L214 80L228 94L244 78L264 98L226 48Z",
+     "color": "white"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 120,
+     "y": 178,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.42
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 286,
+     "y": 34,
+     "text": "11,000 feet",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "First day of the trip. A fit 26-year-old gets a sharp pain, high on the **left**, just under the ribs. It won't stop."
+    },
+    {
+     "md": "No fall, no fever. At home, near sea level, he's never been ill. “I carry some blood gene,” he says. “They told me it never matters.”",
+     "set": {
+      "n": {
+       "text": "Healthy, but a carrier"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hunch",
+   "type": "choice",
+   "prompt": "Before looking inside: which clue points away from an ordinary injury?",
+   "options": [
+    "It started high up, without any fall",
+    "He's a young man, and he's in good shape",
+    "The pain is on one side of his body"
+   ],
+   "answer": 0,
+   "explain": "What changed that day was the air. Keep that in mind.",
+   "feedback": [
+    null,
+    "Fit people get hurt too. Look at what was new that day.",
+    "An injury often hurts on one side as well."
+   ],
+   "review": false
+  },
+  {
+   "id": "spleen",
+   "type": "scene",
+   "title": "What sits under the left ribs",
+   "alt": "A chest and belly outline. The spleen glows on one side, with blood running slowly through it.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 10H240Q272 14 276 50L262 160Q258 220 268 262H72Q82 220 78 160L64 50Q68 14 100 10Z",
+     "color": "sky",
+     "o": 0.3
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 60Q170 34 228 60M104 92Q170 64 236 92M100 124Q170 98 240 124",
+     "color": "white",
+     "o": 0.4,
+     "line": 5
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M216 124C240 116 254 140 246 164C238 186 220 186 216 166C222 152 220 140 216 124Z",
+     "color": "pink"
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 170,
+     "y": 176,
+     "to": [
+      44,
+      -26
+     ],
+     "color": "coral",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 226,
+     "y": 212,
+     "text": "Spleen",
+     "size": 15,
+     "color": "pink"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "His left is on your right",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "Under those ribs sits the **spleen**. It filters the blood and takes out worn red cells."
+    },
+    {
+     "md": "Blood squeezes through tiny slots here, and it's **slow**. Oxygen runs lower than almost anywhere else in the body.",
+     "set": {
+      "f": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "jam",
+   "type": "scene",
+   "title": "Same blood, less oxygen",
+   "alt": "A narrow channel with five round red cells. With less oxygen the cells bend and jam the channel.",
+   "items": [
+    {
+     "id": "u",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 86H330",
+     "color": "pink",
+     "line": 6
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 166H330",
+     "color": "pink",
+     "line": 6
+    },
+    {
+     "id": "o",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 16,
+     "max": 18,
+     "box": [
+      24,
+      96,
+      292,
+      60
+     ],
+     "seed": 6
+    },
+    {
+     "id": "c0",
+     "shape": "cell",
+     "x": 60,
+     "y": 120,
+     "r": 20,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "c1",
+     "shape": "cell",
+     "x": 112,
+     "y": 132,
+     "r": 20,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "c2",
+     "shape": "cell",
+     "x": 164,
+     "y": 118,
+     "r": 20,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "c3",
+     "shape": "cell",
+     "x": 216,
+     "y": 132,
+     "r": 20,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "c4",
+     "shape": "cell",
+     "x": 268,
+     "y": 120,
+     "r": 20,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 60,
+     "y": 116,
+     "d": "M-24 13C-20 -16 20 -16 24 13C12 -3 -12 -3 -24 13Z",
+     "color": "coral",
+     "rot": 0,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 112,
+     "y": 138,
+     "d": "M-24 13C-20 -16 20 -16 24 13C12 -3 -12 -3 -24 13Z",
+     "color": "coral",
+     "rot": 67,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 164,
+     "y": 114,
+     "d": "M-24 13C-20 -16 20 -16 24 13C12 -3 -12 -3 -24 13Z",
+     "color": "coral",
+     "rot": 134,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 216,
+     "y": 138,
+     "d": "M-24 13C-20 -16 20 -16 24 13C12 -3 -12 -3 -24 13Z",
+     "color": "coral",
+     "rot": 201,
+     "o": 0
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "x": 268,
+     "y": 116,
+     "d": "M-24 13C-20 -16 20 -16 24 13C12 -3 -12 -3 -24 13Z",
+     "color": "coral",
+     "rot": 268,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "At home",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "He's a **carrier**. About 4 in 10 of his hemoglobin molecules are the sickle kind. With plenty of oxygen they behave."
+    },
+    {
+     "md": "At 11,000 feet, each breath brings about **a third less** oxygen. In the slow spleen, what's left runs down fast.",
+     "set": {
+      "tt": {
+       "text": "On the mountain"
+      },
+      "o": {
+       "n": 5
+      }
+     }
+    },
+    {
+     "md": "Now the sickle molecules hook together into **rods**. The cells bend, jam the slots, and part of the spleen gets no blood. That's the pain.",
+     "ask": "Does this happen to every carrier?",
+     "more": "No. Most carriers ski, fly and live at altitude and never notice. It's rare, but doctors in mountain towns know to ask about it.",
+     "set": {
+      "c0": {
+       "o": 0
+      },
+      "c1": {
+       "o": 0
+      },
+      "c2": {
+       "o": 0
+      },
+      "c3": {
+       "o": 0
+      },
+      "c4": {
+       "o": 0
+      },
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "k4": {
+       "o": 1
+      },
+      "b": {
+       "text": "Jammed"
+      },
+      "o": {
+       "n": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "What should helpers do first?",
+   "options": [
+    "Give oxygen and bring him down",
+    "Give him an antibiotic for the pain",
+    "Have him walk it off and warm up"
+   ],
+   "answer": 0,
+   "explain": "Put oxygen back and the bending stops. Fluids and pain relief help too. Most people like him heal without surgery.",
+   "feedback": [
+    null,
+    "Nothing is infected. Go back to what's missing.",
+    "Working muscles take even more oxygen from his blood."
+   ],
+   "pic": {
+    "scene": "jam",
+    "frame": 2,
+    "set": {}
+   },
+   "shows": {
+    "2": {
+     "set": {
+      "o": {
+       "n": 0
+      },
+      "b": {
+       "text": "Even less oxygen"
+      }
+     },
+     "note": "Muscles use up what little is left."
+    }
+   },
+   "after": {
+    "k0": {
+     "o": 0
+    },
+    "k1": {
+     "o": 0
+    },
+    "k2": {
+     "o": 0
+    },
+    "k3": {
+     "o": 0
+    },
+    "k4": {
+     "o": 0
+    },
+    "c0": {
+     "o": 1
+    },
+    "c1": {
+     "o": 1
+    },
+    "c2": {
+     "o": 1
+    },
+    "c3": {
+     "o": 1
+    },
+    "c4": {
+     "o": 1
+    },
+    "o": {
+     "n": 16
+    },
+    "b": {
+     "text": ""
+    },
+    "tt": {
+     "text": "With oxygen"
+    }
+   }
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "From the pain down to one letter",
+   "alt": "Five rows fill in one by one, from the pain down to the gene.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 37,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 52,
+     "y": 42,
+     "text": "Person",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 208,
+     "y": 42,
+     "text": "Pain under the left ribs",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 87,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 52,
+     "y": 92,
+     "text": "Organ",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 208,
+     "y": 92,
+     "text": "The spleen lost its blood flow",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 137,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 52,
+     "y": 142,
+     "text": "Cell",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 208,
+     "y": 142,
+     "text": "Red cells bent and jammed",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 187,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 52,
+     "y": 192,
+     "text": "Protein",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 208,
+     "y": 192,
+     "text": "Hemoglobin hooked into rods",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 170,
+     "y": 237,
+     "d": "M-150 -21.0H150Q160 -21.0 160 -11.0V11.0Q160 21.0 150 21.0H-150Q-160 21.0 -160 11.0V-11.0Q-160 -21.0 -150 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 52,
+     "y": 242,
+     "text": "Gene",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 208,
+     "y": 242,
+     "text": "One letter: A became T",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with what you can see.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A jammed vessel means no oxygen. Cells there begin to die, and that hurts.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Round cells slide through. Bent ones catch on each other.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A greasy spot on the surface fits into a dent on the next molecule, but only when oxygen is gone.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One letter changes one amino acid. That one change makes the greasy spot.",
+     "set": {
+      "x4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the case in order, from cause to pain.",
+   "items": [
+    "One letter in a gene is changed",
+    "Low oxygen lets the proteins hook up",
+    "Red cells bend",
+    "Slots in the spleen jam",
+    "Part of the spleen starves"
+   ],
+   "explain": "The letter was there from birth. It needed the mountain to matter."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "He was fine with one changed {{gene}} copy until the {{oxygen}} dropped. Many illnesses need both a gene and the right {{surroundings}}.",
+   "distractors": [
+    "sugar",
+    "muscles"
+   ],
+   "explain": "That's why two people with the same gene can live very different lives."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the mountain make him ill?",
+   "options": [
+    "Thin air let his sickle hemoglobin form rods",
+    "The cold air froze the blood in his spleen",
+    "Skiing tore a muscle under his ribs"
+   ],
+   "answer": 0,
+   "explain": "“It never matters” was nearly true. Nearly.",
+   "feedback": [
+    null,
+    "Blood stays at body temperature on any slope.",
+    "No fall, no twist, and the pain sits where the spleen is."
+   ],
+   "label": "Back to the skier"
+  },
+  {
+   "id": "sicily",
+   "type": "choice",
+   "prompt": "His grandparents all came from a hot, low-lying part of Sicily. Why isn't that surprising?",
+   "options": [
+    "Malaria was common there for ages",
+    "Sicilians live high up in the mountains",
+    "The gene comes from eating wheat"
+   ],
+   "answer": 0,
+   "explain": "Where malaria killed, carriers left more children. That isn't only a story about Africa.",
+   "feedback": [
+    null,
+    "High places had little malaria, and little of this gene.",
+    "Food doesn't write genes."
+   ],
+   "variants": [
+    {
+     "prompt": "Malaria vanished from Sicily about 70 years ago. What will happen to the sickle letter there, over many generations?",
+     "options": [
+      "It will slowly get rarer",
+      "It will vanish within a few years",
+      "It will spread to everybody"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Genes fade over many generations.",
+      "What would push it up now?"
+     ],
+     "explain": "No more benefit, but selection works over lifetimes, not years."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "kids",
+   "type": "input",
+   "prompt": "His partner is a carrier too. What is the chance, in percent, that a child gets **two** sickle letters?",
+   "answer": 25,
+   "unit": "%",
+   "explain": "Half from each parent: ½ × ½ = ¼, or 25%. Worth knowing before having children.",
+   "mistakes": [
+    {
+     "answer": 50,
+     "feedback": "That's the chance of being a carrier like them."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sister",
+   "type": "choice",
+   "prompt": "His sister was tested and has no sickle letter. How can that be, with the same parents?",
+   "options": [
+    "Each child gets one of two copies by chance",
+    "Girls can't inherit a blood gene",
+    "Her body repaired the letter as she grew up"
+   ],
+   "answer": 0,
+   "explain": "One parent carries it. Each child has an even chance of getting that copy.",
+   "feedback": [
+    null,
+    "It isn't on the X or the Y. Sons and daughters share it equally.",
+    "Bodies don't rewrite inherited letters."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stay",
+   "type": "choice",
+   "prompt": "A friend without the gene also came straight from sea level. How will the friend's body adjust in the first **days**?",
+   "options": [
+    "Faster breathing, then more red cells",
+    "Fewer red cells, to thin the blood",
+    "A new kind of gene for hemoglobin"
+   ],
+   "answer": 0,
+   "explain": "Breathing speeds up within hours. The kidney calls for more red cells, which takes weeks to matter.",
+   "feedback": [
+    null,
+    "It needs more carriers for oxygen, not fewer.",
+    "Bodies adjust. Genes don't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "test",
+   "type": "choice",
+   "prompt": "A drop of his blood is run through a test that sorts proteins. What would show that he's a **carrier**, not someone with the disease?",
+   "options": [
+    "Both kinds of hemoglobin show up",
+    "Only the sickle kind shows up",
+    "No hemoglobin shows up at all"
+   ],
+   "answer": 0,
+   "explain": "Two copies of the gene, two versions of the protein. In someone with the disease, the usual kind is missing.",
+   "feedback": [
+    null,
+    "That's what the disease looks like.",
+    "Then he couldn't carry oxygen, and couldn't live."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nothing",
+   "type": "truefalse",
+   "prompt": "A carrier's sickle letter is switched off, so his body never makes the sickle protein.",
+   "answer": false,
+   "explain": "Both copies are read. He makes both kinds, and at normal oxygen the usual kind keeps the peace.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

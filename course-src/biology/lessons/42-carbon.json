@@ -1,0 +1,549 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "rise",
+   "type": "scene",
+   "title": "There's more CO₂ in the air every year. How do we know it's ours?",
+   "alt": "A jagged line climbing from 1960 to today.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 20V214H326",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 191L70 197L100 181L130 183L160 163L190 160L220 135L250 127L280 97L312 83",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 54,
+     "y": 234,
+     "text": "1960",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 296,
+     "y": 234,
+     "text": "Today",
+     "size": 13
+    },
+    {
+     "id": "yt",
+     "shape": "text",
+     "x": 92,
+     "y": 24,
+     "text": "CO₂ in the air",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 70,
+     "y": 176,
+     "text": "315",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 290,
+     "y": 62,
+     "text": "425",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Since 1958, people have measured the air on a mountain in Hawaii. The line goes up. It also **wiggles** once a year."
+    },
+    {
+     "md": "Of every million molecules, 315 were CO₂ in 1958. Now it's about **425**. Before factories it was 280.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Volcanoes, oceans and forests give off CO₂ too. So why blame us?"
+    }
+   ]
+  },
+  {
+   "id": "wiggle",
+   "type": "choice",
+   "prompt": "The line dips every summer and rises every winter. What makes the wiggle?",
+   "options": [
+    "Leaves in the north take in CO₂ in summer",
+    "People drive less in the summer",
+    "Warm summer air has less room for CO₂"
+   ],
+   "answer": 0,
+   "explain": "You're watching a hemisphere breathe. Most of the land with forests lies in the north.",
+   "feedback": [
+    null,
+    "They drive more, if anything.",
+    "The share of CO₂ doesn't depend on that."
+   ],
+   "review": false
+  },
+  {
+   "id": "cycle",
+   "type": "scene",
+   "title": "The quick loop and the deep store",
+   "alt": "Trees and animals trade carbon with the air in a loop. Deep underground lies old carbon that a factory brings up.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 150H346Q350 150 350 154V266Q350 270 346 270H-6Q-10 270 -10 266V154Q-10 150 -6 150Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 70,
+     "y": 112,
+     "d": "M-5 40V6C-34 8 -44 -16 -26 -30C-26 -54 26 -54 26 -30C44 -16 34 8 5 6V40Z",
+     "color": "leaf"
+    },
+    {
+     "id": "dn",
+     "shape": "flow",
+     "x": 40,
+     "y": 30,
+     "to": [
+      14,
+      34
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "up",
+     "shape": "flow",
+     "x": 96,
+     "y": 66,
+     "to": [
+      18,
+      -38
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "co",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 206H270Q280 206 280 216V226Q280 236 270 236H70Q60 236 60 226V216Q60 206 70 206Z",
+     "color": "slate"
+    },
+    {
+     "id": "cc",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 20,
+     "max": 20,
+     "box": [
+      70,
+      210,
+      200,
+      22
+     ],
+     "seed": 4
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "Coal, oil and gas",
+     "size": 14
+    },
+    {
+     "id": "fa",
+     "shape": "path",
+     "x": 256,
+     "y": 110,
+     "d": "M-34 40V-6L-14 6V-6L6 6V-40H22V40Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ex",
+     "shape": "flow",
+     "x": 264,
+     "y": 64,
+     "to": [
+      -10,
+      -44
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "mi",
+     "shape": "flow",
+     "x": 256,
+     "y": 202,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "Air",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Leaves take CO₂ in. Breathing and rotting let it out. For thousands of years, the two **evened out**."
+    },
+    {
+     "md": "But some plants and plankton were buried before they could rot. Over millions of years they became **coal, oil and gas**: a store outside the loop."
+    },
+    {
+     "md": "In two centuries, we've dug up and burned a big part of what took **millions of years** to bury.",
+     "set": {
+      "fa": {
+       "o": 1
+      },
+      "ex": {
+       "o": 1
+      },
+      "mi": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath",
+   "type": "choice",
+   "prompt": "You breathe out CO₂ all day. Why doesn't that add to the rise?",
+   "options": [
+    "That carbon was in the air a year or so ago",
+    "You breathe out too little to count",
+    "You breathe in just as much as you breathe out"
+   ],
+   "answer": 0,
+   "explain": "Air to plant to you to air. It goes around the quick loop. Fuel comes from outside it.",
+   "feedback": [
+    null,
+    "Eight billion people breathe out a lot. It's where it came from that matters.",
+    "You breathe out about 100 times more."
+   ]
+  },
+  {
+   "id": "finger",
+   "type": "scene",
+   "title": "Old carbon has a fingerprint",
+   "alt": "Living carbon has a few glowing atoms. Fossil carbon has none. Mixing it into the air dilutes the glow.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "color": "white",
+     "r": 7,
+     "n": 24,
+     "max": 24,
+     "box": [
+      20,
+      50,
+      130,
+      130
+     ],
+     "seed": 4
+    },
+    {
+     "id": "ag",
+     "shape": "dots",
+     "color": "mint",
+     "r": 8,
+     "n": 5,
+     "max": 5,
+     "box": [
+      24,
+      54,
+      122,
+      122
+     ],
+     "seed": 21
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "white",
+     "r": 7,
+     "n": 24,
+     "max": 24,
+     "box": [
+      190,
+      50,
+      130,
+      130
+     ],
+     "seed": 8
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 84,
+     "y": 214,
+     "text": "Living things",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 256,
+     "y": 214,
+     "text": "Coal and oil",
+     "size": 14
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 84,
+     "y": 34,
+     "text": "Carbon-14",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A tiny share of the carbon in living things is a slowly fading kind, **carbon-14**. After death it fades: half is gone in about **5,700 years**."
+    },
+    {
+     "md": "Coal and oil are **millions** of years old. All of theirs is gone.",
+     "ask": "What about volcanoes?",
+     "more": "Their carbon has no carbon-14 either. But scientists can add up what volcanoes give off, and it's less than 1 percent of what we do. Oxygen in the air is also dropping by just the amount that burning would use."
+    },
+    {
+     "md": "And the share of carbon-14 in the air has been **falling**, as if someone were pouring in very old carbon. Someone is."
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "input",
+   "prompt": "Say people give off **{=10*n}** billion tons of carbon in some years. Oceans and plants soak up about **half**. How many billion tons stay in the air?",
+   "answer": "=5*n",
+   "unit": "billion tons",
+   "explain": "{=10*n} ÷ 2 = {=5*n}. Without that help, CO₂ would be climbing twice as fast.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Breathing and rotting return {{recent}} carbon. Burning coal, oil and gas adds {{old}} carbon from outside the {{loop}}.",
+   "distractors": [
+    "cold",
+    "lake"
+   ],
+   "explain": "The amount in the air rises because more goes in than comes out."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Follow one carbon atom through deep time.",
+   "items": [
+    "A fern takes in CO₂",
+    "The fern is buried in a swamp",
+    "It turns into coal",
+    "A power plant burns it",
+    "It floats in the air as CO₂"
+   ],
+   "explain": "The same atom, 300 million years later."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do we know the extra CO₂ is ours?",
+   "options": [
+    "It carries the mark of very old carbon, and the sums match",
+    "It has a different smell from natural CO₂",
+    "It is only found above large cities, where the most cars are"
+   ],
+   "answer": 0,
+   "explain": "Several independent clues point the same way. That's how science gets sure of something.",
+   "feedback": [
+    null,
+    "All CO₂ is odorless and works the same.",
+    "It mixes around the globe within a year or two."
+   ],
+   "label": "Back to the rising line"
+  },
+  {
+   "id": "wood",
+   "type": "choice",
+   "prompt": "Which adds **less** new carbon to the quick loop?",
+   "options": [
+    "Burning wood from a forest that regrows",
+    "Burning natural gas from deep wells",
+    "Burning coal"
+   ],
+   "answer": 0,
+   "explain": "The new trees take it back, though that takes decades. Fossil carbon has no such return trip.",
+   "feedback": [
+    null,
+    "Cleaner than coal, but still old carbon.",
+    "That's the most of the three."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "CO₂ is a tiny part of the air. How can it warm the Earth?",
+   "options": [
+    "It lets sunlight in but slows heat going out",
+    "It burns slowly high up in the air",
+    "It makes a hole up there that lets in more sun"
+   ],
+   "answer": 0,
+   "explain": "Without any, the Earth would be frozen. More of it means a thicker blanket.",
+   "feedback": [
+    null,
+    "It can't burn. It's what is left after burning.",
+    "That's the ozone hole, a separate problem."
+   ],
+   "variants": [
+    {
+     "prompt": "Why does a car parked in the sun get hotter inside than the air outside?",
+     "options": [
+      "Light gets in, but the heat can't easily get out",
+      "The seats make their own heat from the paint",
+      "The glass acts like a magnifying glass"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "They only pass on what the sun brought.",
+      "Flat glass doesn't focus light."
+     ],
+     "explain": "Not quite how CO₂ does it, since the car mostly traps warm air. But the balance is the same: in fast, out slowly."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shell",
+   "type": "choice",
+   "prompt": "About a quarter of our CO₂ dissolves in the sea and makes it more acidic. Who has trouble first?",
+   "options": [
+    "Animals that build chalky shells",
+    "Large fish with strong muscles",
+    "Seaweeds that use CO₂"
+   ],
+   "answer": 0,
+   "explain": "Acid eats at chalk. Oysters, corals and tiny drifting snails feel it early.",
+   "feedback": [
+    null,
+    "They're affected too, but less directly.",
+    "Some of those even gain a little."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soilc",
+   "type": "choice",
+   "prompt": "A forest is cleared, and the soil is plowed. CO₂ goes up even before any wood is burned. Why?",
+   "options": [
+    "Microbes in the opened soil eat the buried plants",
+    "The soil gets more sun, which turns it into CO₂",
+    "The plow's metal reacts with the air"
+   ],
+   "answer": 0,
+   "explain": "There's more carbon in soils than in all plants and air together.",
+   "feedback": [
+    null,
+    "Sunlight doesn't make CO₂. Eating does.",
+    "Steel gives off no carbon."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mummy",
+   "type": "truefalse",
+   "prompt": "Carbon-14 can tell you the age of a dinosaur bone.",
+   "answer": false,
+   "explain": "After about 50,000 years there's too little left to measure. Dinosaurs died out 66 million years ago. Older rocks have other clocks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "trees",
+   "type": "choice",
+   "prompt": "Can planting trees alone make up for burning fossil fuels?",
+   "options": [
+    "It helps, but there isn't enough land",
+    "Yes, a tree a person would do it",
+    "No, trees give off more CO₂ than they take in"
+   ],
+   "answer": 0,
+   "explain": "And a tree holds its carbon only until it burns or rots.",
+   "feedback": [
+    null,
+    "A tree takes in roughly 50 pounds a year. A person in the US adds around 15 tons.",
+    "A growing tree takes in more. You've followed that carbon into the wood."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

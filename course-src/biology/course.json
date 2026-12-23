@@ -1,10 +1,10 @@
 {
  "format": 1,
  "id": "ev.biology2",
- "version": "0.2.0",
+ "version": "1.0.0",
  "title": "Biology",
  "subtitle": "How your body and the living world work",
- "description": "Each lesson works out one real question with moving pictures.\n\n**Where it ends up:** given a real story, like a sick patient, a new virus or a dying forest, you can trace it from the whole body or landscape down to the cell and the gene, and explain why it happened.\n\n**Ready now:** how cells make energy, and how the body stays in balance.\n\n**Still to come:** fighting illness, genes and inheritance, evolution, the living world, and a last unit where you work through whole cases.",
+ "description": "Each lesson works out one real question with moving pictures.\n\n**Where it ends up:** given a real story, like a sick patient, a new virus or a dying forest, you can trace it from the whole body or landscape down to the cell and the gene, and explain why it happened.\n\n**In seven parts:** how cells make energy, how the body stays in balance, how you fight illness, how genes work, how life changes, the living world, and a last part where you work through whole cases.",
  "author": "Claude",
  "icon": "🧬",
  "accent": "#9ABFDB",
@@ -14,7 +14,6 @@
  ],
  "subject": "Biology",
  "sequential": false,
- "draft": true,
  "units": [
   {
    "id": "energy",
@@ -125,6 +124,337 @@
      "src": "lessons/12-balance-mix.json"
     }
    ]
+  },
+  {
+   "id": "defense",
+   "title": "How you fight illness",
+   "description": "Germs, antibiotics, memory, vaccines, allergies and transplants.",
+   "lessons": [
+    {
+     "id": "splinter",
+     "title": "Why a splinter makes your finger swell",
+     "minutes": 8,
+     "icon": "🩹",
+     "description": "After this you can explain redness, heat, swelling and pain as one plan.",
+     "src": "lessons/13-splinter.json"
+    },
+    {
+     "id": "antibiotic",
+     "title": "Why the pill cures one sore throat, not the other",
+     "minutes": 8,
+     "icon": "💊",
+     "description": "After this you can say what an antibiotic grips, and why a virus has nothing to grip.",
+     "src": "lessons/14-antibiotic.json"
+    },
+    {
+     "id": "chickenpox",
+     "title": "Why you get chickenpox only once",
+     "minutes": 9,
+     "icon": "🔑",
+     "description": "After this you can explain how B cells find a match and how memory works.",
+     "src": "lessons/15-chickenpox.json"
+    },
+    {
+     "id": "flu-shot",
+     "title": "Why the flu shot comes around every fall",
+     "minutes": 8,
+     "icon": "💪",
+     "description": "After this you can explain what a vaccine teaches, and why some wear out.",
+     "src": "lessons/16-flu-shot.json"
+    },
+    {
+     "id": "peanut",
+     "title": "How one peanut can stop someone's breathing",
+     "minutes": 8,
+     "icon": "🥜",
+     "description": "After this you can follow a severe allergic reaction and say why adrenaline works.",
+     "src": "lessons/17-peanut.json"
+    },
+    {
+     "id": "kidney",
+     "title": "Why the body attacks a perfect new kidney",
+     "minutes": 8,
+     "icon": "🫘",
+     "description": "After this you can explain how T cells tell your cells from a stranger's.",
+     "src": "lessons/18-kidney.json"
+    },
+    {
+     "id": "defense-mix",
+     "title": "One week with the flu",
+     "minutes": 7,
+     "icon": "🤒",
+     "description": "A mixed review. After this you can explain a week of flu, day by day.",
+     "src": "lessons/19-defense-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "genes",
+   "title": "How genes work",
+   "description": "From one letter of DNA to a trait, a family and a treatment.",
+   "lessons": [
+    {
+     "id": "one-letter",
+     "title": "How one wrong letter bends a blood cell",
+     "minutes": 9,
+     "icon": "🧬",
+     "description": "After this you can follow a gene to a protein to a symptom.",
+     "src": "lessons/20-one-letter.json"
+    },
+    {
+     "id": "same-book",
+     "title": "Same DNA, so why isn't your eye a liver?",
+     "minutes": 8,
+     "icon": "👁️",
+     "description": "After this you can explain how cells switch genes on and off.",
+     "src": "lessons/21-same-book.json"
+    },
+    {
+     "id": "carrier",
+     "title": "Healthy parents, sick child",
+     "minutes": 9,
+     "icon": "👨‍👩‍👧",
+     "description": "After this you can work out the chances when both parents are carriers.",
+     "src": "lessons/22-carrier.json"
+    },
+    {
+     "id": "siblings",
+     "title": "Why you and your siblings are so different",
+     "minutes": 8,
+     "icon": "👫",
+     "description": "After this you can explain how eggs and sperm get their mix of genes.",
+     "src": "lessons/23-siblings.json"
+    },
+    {
+     "id": "color-blind",
+     "title": "Why far more men are color blind",
+     "minutes": 8,
+     "icon": "🎨",
+     "description": "After this you can trace a gene on the X chromosome through a family.",
+     "src": "lessons/24-color-blind.json"
+    },
+    {
+     "id": "cancer",
+     "title": "How one of your own cells becomes cancer",
+     "minutes": 9,
+     "icon": "🔬",
+     "description": "After this you can say which controls fail, and why it takes years.",
+     "src": "lessons/25-cancer.json"
+    },
+    {
+     "id": "gene-editing",
+     "title": "How doctors edited a cure for sickle cell",
+     "minutes": 9,
+     "icon": "✂️",
+     "description": "After this you can explain how CRISPR finds its place and what it changed.",
+     "src": "lessons/26-gene-editing.json"
+    },
+    {
+     "id": "genes-mix",
+     "title": "Why newborns get a prick in the heel",
+     "minutes": 7,
+     "icon": "👶",
+     "description": "A mixed review. After this you can follow a genetic illness from letter to treatment.",
+     "src": "lessons/27-genes-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "evolution",
+   "title": "How life changes",
+   "description": "Natural selection, luck, new species and the evidence.",
+   "lessons": [
+    {
+     "id": "superbug",
+     "title": "How bacteria beat a drug in under two weeks",
+     "minutes": 8,
+     "icon": "🦠",
+     "description": "After this you can explain natural selection without saying that anything wanted to change.",
+     "src": "lessons/28-superbug.json"
+    },
+    {
+     "id": "milk",
+     "title": "Why some adults can drink milk",
+     "minutes": 8,
+     "icon": "🥛",
+     "description": "After this you can explain how a rare letter becomes common.",
+     "src": "lessons/29-milk.json"
+    },
+    {
+     "id": "malaria",
+     "title": "Why the sickle gene never died out",
+     "minutes": 9,
+     "icon": "🦟",
+     "description": "After this you can explain how a harmful gene can also protect.",
+     "src": "lessons/30-malaria.json"
+    },
+    {
+     "id": "peacock",
+     "title": "Why a peacock keeps that ridiculous tail",
+     "minutes": 8,
+     "icon": "🦚",
+     "description": "After this you can explain how choosy females shape males.",
+     "src": "lessons/31-peacock.json"
+    },
+    {
+     "id": "cheetah",
+     "title": "Why all cheetahs are nearly alike",
+     "minutes": 8,
+     "icon": "🐆",
+     "description": "After this you can tell what luck does to genes from what selection does.",
+     "src": "lessons/32-cheetah.json"
+    },
+    {
+     "id": "finches",
+     "title": "How one kind of finch became a dozen",
+     "minutes": 8,
+     "icon": "🐦",
+     "description": "After this you can explain how one species splits in two.",
+     "src": "lessons/33-finches.json"
+    },
+    {
+     "id": "whale",
+     "title": "Why a whale has hip bones",
+     "minutes": 8,
+     "icon": "🐋",
+     "description": "After this you can name the kinds of evidence for shared ancestors.",
+     "src": "lessons/34-whale.json"
+    },
+    {
+     "id": "evolution-mix",
+     "title": "How a wolf became a pug",
+     "minutes": 7,
+     "icon": "🐕",
+     "description": "A mixed review. After this you can tell selection, luck and choice apart.",
+     "src": "lessons/35-evolution-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "ecology",
+   "title": "The living world",
+   "description": "Who eats whom, where energy goes, and how carbon and nitrogen move.",
+   "lessons": [
+    {
+     "id": "otters",
+     "title": "How losing otters wiped out a forest",
+     "minutes": 8,
+     "icon": "🦦",
+     "description": "After this you can follow a change down a food chain.",
+     "src": "lessons/36-otters.json"
+    },
+    {
+     "id": "tigers",
+     "title": "Why tigers are always rare",
+     "minutes": 8,
+     "icon": "🐅",
+     "description": "After this you can explain where most of the energy in food goes.",
+     "src": "lessons/37-tigers.json"
+    },
+    {
+     "id": "rabbits",
+     "title": "Why rabbits didn't cover the Earth",
+     "minutes": 8,
+     "icon": "🐇",
+     "description": "After this you can explain why growth explodes, and what stops it.",
+     "src": "lessons/38-rabbits.json"
+    },
+    {
+     "id": "lake",
+     "title": "How lawn fertilizer suffocates a fish",
+     "minutes": 8,
+     "icon": "🐟",
+     "description": "After this you can trace a dead lake back to plant food.",
+     "src": "lessons/39-lake.json"
+    },
+    {
+     "id": "beans",
+     "title": "Why farmers plant beans before corn",
+     "minutes": 8,
+     "icon": "🌱",
+     "description": "After this you can follow nitrogen from the air into your muscles.",
+     "src": "lessons/40-beans.json"
+    },
+    {
+     "id": "gut",
+     "title": "Why an antibiotic can cause diarrhea",
+     "minutes": 8,
+     "icon": "🧫",
+     "description": "After this you can explain how harmless bacteria protect you.",
+     "src": "lessons/41-gut.json"
+    },
+    {
+     "id": "carbon",
+     "title": "How we know the extra CO₂ is ours",
+     "minutes": 9,
+     "icon": "🏭",
+     "description": "After this you can follow carbon around its loop and spot what was added.",
+     "src": "lessons/42-carbon.json"
+    },
+    {
+     "id": "ecology-mix",
+     "title": "A coral reef turns white",
+     "minutes": 7,
+     "icon": "🪸",
+     "description": "A mixed review. After this you can explain what holds a community together.",
+     "src": "lessons/43-ecology-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": "Whole cases",
+   "description": "Real kinds of stories, traced from what you see down to the cell and the gene.",
+   "lessons": [
+    {
+     "id": "skier",
+     "title": "The skier who doubled over in pain",
+     "minutes": 10,
+     "icon": "⛷️",
+     "description": "After this you can trace a sudden pain down to one letter of DNA.",
+     "src": "lessons/44-skier.json"
+    },
+    {
+     "id": "headaches",
+     "title": "Four people and a dog with a headache",
+     "minutes": 10,
+     "icon": "🏠",
+     "description": "After this you can explain a hidden poisoning down to the last step in the cell.",
+     "src": "lessons/45-headaches.json"
+    },
+    {
+     "id": "new-virus",
+     "title": "A virus nobody has seen before",
+     "minutes": 10,
+     "icon": "🦇",
+     "description": "After this you can follow an outbreak from one lucky change to a vaccine.",
+     "src": "lessons/46-new-virus.json"
+    },
+    {
+     "id": "dying-forest",
+     "title": "The mountainside that turned red",
+     "minutes": 10,
+     "icon": "🌲",
+     "description": "After this you can explain a dying forest from the weather down to the genes.",
+     "src": "lessons/47-dying-forest.json"
+    },
+    {
+     "id": "salty-kiss",
+     "title": "The child who tasted salty",
+     "minutes": 10,
+     "icon": "🧂",
+     "description": "After this you can tie a child's three odd symptoms to one missing gate.",
+     "src": "lessons/48-salty-kiss.json"
+    },
+    {
+     "id": "glass-of-milk",
+     "title": "Everything in one glass of milk",
+     "minutes": 10,
+     "icon": "🌎",
+     "description": "The last lesson. After this you can follow one glass of milk through everything you've learned.",
+     "src": "lessons/49-glass-of-milk.json"
+    }
+   ]
   }
  ],
  "cards": [
@@ -223,6 +553,210 @@
    "lesson": "fever",
    "front": "How is a fever different from overheating?",
    "back": "In a fever the brain **raises its target**. In overheating the target is normal and the body can't keep up."
+  },
+  {
+   "id": "inflammation",
+   "lesson": "splinter",
+   "front": "Why does an injured spot turn red and swell?",
+   "back": "Vessels there get wide and leaky, so white blood cells can get out. That's **inflammation**."
+  },
+  {
+   "id": "virus-pill",
+   "lesson": "antibiotic",
+   "front": "Why don't antibiotics work on viruses?",
+   "back": "A virus has no wall and no machinery of its own to attack. It borrows your cells'."
+  },
+  {
+   "id": "memory-cell",
+   "lesson": "chickenpox",
+   "front": "Why do you usually catch chickenpox only once?",
+   "back": "**Memory cells** stay behind and make antibodies before the virus can spread."
+  },
+  {
+   "id": "b-cell",
+   "lesson": "chickenpox",
+   "front": "How does your body find the right antibody for a new germ?",
+   "back": "Millions of B cells each have a random shape. The one that fits is copied."
+  },
+  {
+   "id": "vaccine",
+   "lesson": "flu-shot",
+   "front": "What does a vaccine do?",
+   "back": "It shows your body a germ's shape without the illness, so memory cells form."
+  },
+  {
+   "id": "allergy",
+   "lesson": "peanut",
+   "front": "What sets off a severe allergic reaction?",
+   "back": "Antibodies on alarm cells grab something harmless, and the cells spill **histamine**. Adrenaline reverses it."
+  },
+  {
+   "id": "t-cell",
+   "lesson": "kidney",
+   "front": "What do T cells check?",
+   "back": "The samples that every cell shows in its holders. A foreign one means attack."
+  },
+  {
+   "id": "gene-protein",
+   "lesson": "one-letter",
+   "front": "How does a gene become a protein?",
+   "back": "DNA is copied into **RNA**, which is read three letters at a time to build the protein."
+  },
+  {
+   "id": "switches",
+   "lesson": "same-book",
+   "front": "All your cells have the same DNA. Why do they differ?",
+   "back": "**Switch proteins** decide which genes are read."
+  },
+  {
+   "id": "carrier-cross",
+   "lesson": "carrier",
+   "front": "Both parents carry a recessive disease. What's the chance for each child?",
+   "back": "**1 in 4** has it, 2 in 4 are carriers, 1 in 4 has no broken copy."
+  },
+  {
+   "id": "meiosis",
+   "lesson": "siblings",
+   "front": "What does meiosis do?",
+   "back": "It makes eggs and sperm with one chromosome from each pair, picked at random and mixed."
+  },
+  {
+   "id": "x-linked",
+   "lesson": "color-blind",
+   "front": "Why are more men color blind than women?",
+   "back": "The gene is on the **X**. Men have only one X, so no backup."
+  },
+  {
+   "id": "cancer-hits",
+   "lesson": "cancer",
+   "front": "What has to go wrong for a cell to become cancer?",
+   "back": "Several hits in one line of cells, in genes that control dividing."
+  },
+  {
+   "id": "crispr",
+   "lesson": "gene-editing",
+   "front": "How does CRISPR find its spot?",
+   "back": "A guide **RNA** matches one place in the DNA, and the cutter cuts there."
+  },
+  {
+   "id": "natural-selection",
+   "lesson": "superbug",
+   "front": "What are the steps of natural selection?",
+   "back": "Chance makes differences. The ones that fit leave more offspring. The difference is inherited."
+  },
+  {
+   "id": "lactase",
+   "lesson": "milk",
+   "front": "What changed so that some adults can digest milk?",
+   "back": "One letter in the **switch** of the lactase gene. It never turns off."
+  },
+  {
+   "id": "sickle-balance",
+   "lesson": "malaria",
+   "front": "Why does the sickle gene stay common where malaria is?",
+   "back": "One copy protects against malaria. Two copies cause disease."
+  },
+  {
+   "id": "sexual-selection",
+   "lesson": "peacock",
+   "front": "What is sexual selection?",
+   "back": "A trait spreads because it wins mates, even if it makes life more dangerous."
+  },
+  {
+   "id": "drift",
+   "lesson": "cheetah",
+   "front": "What is genetic drift?",
+   "back": "Versions of genes are lost or spread by pure **luck**, mostly in small groups."
+  },
+  {
+   "id": "species",
+   "lesson": "finches",
+   "front": "How does one species become two?",
+   "back": "Groups are kept apart until they no longer mate and have young with each other."
+  },
+  {
+   "id": "vestigial",
+   "lesson": "whale",
+   "front": "What does a useless leftover part, like a whale's hips, tell you?",
+   "back": "That its ancestors used it."
+  },
+  {
+   "id": "cascade",
+   "lesson": "otters",
+   "front": "What is a trophic cascade?",
+   "back": "Losing a top hunter changes every step of the food chain below it."
+  },
+  {
+   "id": "ten-percent",
+   "lesson": "tigers",
+   "front": "How much energy moves up each step of a food chain?",
+   "back": "About a **tenth**. The rest leaves as heat."
+  },
+  {
+   "id": "carrying-capacity",
+   "lesson": "rabbits",
+   "front": "What is carrying capacity?",
+   "back": "The number a place can support. Growth flattens out there."
+  },
+  {
+   "id": "dead-zone",
+   "lesson": "lake",
+   "front": "How does fertilizer kill fish?",
+   "back": "Algae bloom, die and rot. The microbes that eat them use up the oxygen."
+  },
+  {
+   "id": "nitrogen-fixing",
+   "lesson": "beans",
+   "front": "How do bean plants get nitrogen from the air?",
+   "back": "Bacteria in their roots split it. The plant pays them with sugar."
+  },
+  {
+   "id": "competition",
+   "lesson": "gut",
+   "front": "How do your gut bacteria protect you?",
+   "back": "They take up the food and space that harmful ones would need."
+  },
+  {
+   "id": "fossil-carbon",
+   "lesson": "carbon",
+   "front": "How can we tell that the extra CO₂ comes from coal, oil and gas?",
+   "back": "It's very old carbon, with no **carbon-14** left, and the amounts add up."
+  },
+  {
+   "id": "sickle-altitude",
+   "lesson": "skier",
+   "front": "Why can a healthy sickle cell carrier fall ill high in the mountains?",
+   "back": "With little oxygen, the sickle hemoglobin forms rods and jams the spleen."
+  },
+  {
+   "id": "co-poisoning",
+   "lesson": "headaches",
+   "front": "How does carbon monoxide harm you, and why can a finger clip miss it?",
+   "back": "It takes oxygen's seats on hemoglobin. The blood stays bright red, so the clip reads normal."
+  },
+  {
+   "id": "spillover",
+   "lesson": "new-virus",
+   "front": "How does an animal virus get into people?",
+   "back": "By chance, a copy's tip changes to fit a **dock** on human cells."
+  },
+  {
+   "id": "stomata-drought",
+   "lesson": "dying-forest",
+   "front": "Why does a drought starve a tree of sugar?",
+   "back": "Its leaf pores shut to save water, and that keeps **CO₂** out."
+  },
+  {
+   "id": "cystic-fibrosis",
+   "lesson": "salty-kiss",
+   "front": "What goes wrong in cystic fibrosis?",
+   "back": "A salt gate is missing. Water doesn't follow, so mucus turns thick in lungs and pancreas."
+  },
+  {
+   "id": "energy-vs-atoms",
+   "lesson": "glass-of-milk",
+   "front": "Energy and atoms move through living things differently. How?",
+   "back": "Energy passes through once and leaves as heat. Atoms go around and around."
   }
  ]
 }

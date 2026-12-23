@@ -1,0 +1,587 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sibs",
+   "type": "scene",
+   "title": "Same parents, same genes to choose from. Why are you and your siblings so different?",
+   "alt": "Two parents and three children who all look different.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 120,
+     "y": 80,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.5
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 220,
+     "y": 80,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "mint",
+     "s": 0.5
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 70,
+     "y": 194,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.42
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 170,
+     "y": 194,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sand",
+     "s": 0.42
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 270,
+     "y": 194,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "coral",
+     "s": 0.42
+    }
+   ],
+   "frames": [
+    {
+     "md": "The same two people made all of you. Yet brothers and sisters can differ in height, hair, voice and health."
+    },
+    {
+     "md": "You each got **half** of what your mother has and half of what your father has. The trick is **which** half.",
+     "set": {
+      "m": {
+       "s": 0.56
+      },
+      "d": {
+       "s": 0.56
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Making an egg: one of each pair",
+   "alt": "A cell with three pairs of chromosomes. One of each pair goes into the egg. A second egg gets a different mix.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "cell",
+     "x": 92,
+     "y": 120,
+     "r": 82,
+     "color": "slate",
+     "nucleus": false,
+     "o": 0.7
+    },
+    {
+     "id": "pa0",
+     "shape": "path",
+     "x": 35,
+     "y": 120,
+     "d": "M0.0 -29.0H0.0Q6.5 -29.0 6.5 -22.5V22.5Q6.5 29.0 0.0 29.0H0.0Q-6.5 29.0 -6.5 22.5V-22.5Q-6.5 -29.0 0.0 -29.0Z",
+     "color": "lav",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "pb0",
+     "shape": "path",
+     "x": 53,
+     "y": 120,
+     "d": "M0.0 -29.0H0.0Q6.5 -29.0 6.5 -22.5V22.5Q6.5 29.0 0.0 29.0H0.0Q-6.5 29.0 -6.5 22.5V-22.5Q-6.5 -29.0 0.0 -29.0Z",
+     "color": "mint",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "pa1",
+     "shape": "path",
+     "x": 83,
+     "y": 120,
+     "d": "M0.0 -22.0H0.0Q6.5 -22.0 6.5 -15.5V15.5Q6.5 22.0 0.0 22.0H0.0Q-6.5 22.0 -6.5 15.5V-15.5Q-6.5 -22.0 0.0 -22.0Z",
+     "color": "lav",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "pb1",
+     "shape": "path",
+     "x": 101,
+     "y": 120,
+     "d": "M0.0 -22.0H0.0Q6.5 -22.0 6.5 -15.5V15.5Q6.5 22.0 0.0 22.0H0.0Q-6.5 22.0 -6.5 15.5V-15.5Q-6.5 -22.0 0.0 -22.0Z",
+     "color": "mint",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "pa2",
+     "shape": "path",
+     "x": 131,
+     "y": 120,
+     "d": "M0.0 -16.0H0.0Q6.5 -16.0 6.5 -9.5V9.5Q6.5 16.0 0.0 16.0H0.0Q-6.5 16.0 -6.5 9.5V-9.5Q-6.5 -16.0 0.0 -16.0Z",
+     "color": "lav",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "pb2",
+     "shape": "path",
+     "x": 149,
+     "y": 120,
+     "d": "M0.0 -16.0H0.0Q6.5 -16.0 6.5 -9.5V9.5Q6.5 16.0 0.0 16.0H0.0Q-6.5 16.0 -6.5 9.5V-9.5Q-6.5 -16.0 0.0 -16.0Z",
+     "color": "mint",
+     "o": 1,
+     "s": 1
+    },
+    {
+     "id": "e1",
+     "shape": "cell",
+     "x": 268,
+     "y": 56,
+     "r": 42,
+     "color": "sand",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "cell",
+     "x": 268,
+     "y": 164,
+     "r": 42,
+     "color": "sand",
+     "nucleus": false,
+     "o": 0
+    },
+    {
+     "id": "x0",
+     "shape": "path",
+     "x": 246,
+     "y": 56,
+     "d": "M0.0 -23.200000000000003H0.0Q5.5 -23.200000000000003 5.5 -17.700000000000003V17.700000000000003Q5.5 23.200000000000003 0.0 23.200000000000003H0.0Q-5.5 23.200000000000003 -5.5 17.700000000000003V-17.700000000000003Q-5.5 -23.200000000000003 0.0 -23.200000000000003Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "x": 268,
+     "y": 56,
+     "d": "M0.0 -17.6H0.0Q5.5 -17.6 5.5 -12.100000000000001V12.100000000000001Q5.5 17.6 0.0 17.6H0.0Q-5.5 17.6 -5.5 12.100000000000001V-12.100000000000001Q-5.5 -17.6 0.0 -17.6Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "x": 290,
+     "y": 56,
+     "d": "M0.0 -12.8H0.0Q5.5 -12.8 5.5 -7.300000000000001V7.300000000000001Q5.5 12.8 0.0 12.8H0.0Q-5.5 12.8 -5.5 7.300000000000001V-7.300000000000001Q-5.5 -12.8 0.0 -12.8Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "y0",
+     "shape": "path",
+     "x": 246,
+     "y": 164,
+     "d": "M0.0 -23.200000000000003H0.0Q5.5 -23.200000000000003 5.5 -17.700000000000003V17.700000000000003Q5.5 23.200000000000003 0.0 23.200000000000003H0.0Q-5.5 23.200000000000003 -5.5 17.700000000000003V-17.700000000000003Q-5.5 -23.200000000000003 0.0 -23.200000000000003Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "y1",
+     "shape": "path",
+     "x": 268,
+     "y": 164,
+     "d": "M0.0 -17.6H0.0Q5.5 -17.6 5.5 -12.100000000000001V12.100000000000001Q5.5 17.6 0.0 17.6H0.0Q-5.5 17.6 -5.5 12.100000000000001V-12.100000000000001Q-5.5 -17.6 0.0 -17.6Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "y2",
+     "shape": "path",
+     "x": 290,
+     "y": 164,
+     "d": "M0.0 -12.8H0.0Q5.5 -12.8 5.5 -7.300000000000001V7.300000000000001Q5.5 12.8 0.0 12.8H0.0Q-5.5 12.8 -5.5 7.300000000000001V-7.300000000000001Q-5.5 -12.8 0.0 -12.8Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 92,
+     "y": 238,
+     "text": "Body cell",
+     "size": 14
+    },
+    {
+     "id": "el",
+     "shape": "text",
+     "x": 262,
+     "y": 238,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your DNA is wound up into **chromosomes**. They come in pairs: one from your mother, one from your father. You have 23 pairs. Here are 3."
+    },
+    {
+     "md": "An egg or a sperm gets only **one of each pair**. Which one is a coin flip, every time.",
+     "set": {
+      "e1": {
+       "o": 1
+      },
+      "x0": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The next egg flips the coins again. This special kind of division is called **meiosis**.",
+     "ask": "Why only half?",
+     "more": "So the numbers work out. Half a set from the egg plus half from the sperm makes one full set again. Ordinary cell division, mitosis, copies everything instead.",
+     "set": {
+      "e2": {
+       "o": 1
+      },
+      "y0": {
+       "o": 1
+      },
+      "y1": {
+       "o": 1
+      },
+      "y2": {
+       "o": 1
+      },
+      "el": {
+       "text": "Two different eggs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "egg",
+   "type": "choice",
+   "prompt": "A body cell has 46 chromosomes. How many does an egg have?",
+   "options": [
+    "23, one from each pair",
+    "46, one full copy",
+    "92, twice as many"
+   ],
+   "answer": 0,
+   "explain": "The sperm brings the other 23.",
+   "feedback": [
+    null,
+    "Then each generation would have twice as many as the last.",
+    "An egg gets half, not double."
+   ]
+  },
+  {
+   "id": "mixes",
+   "type": "input",
+   "prompt": "Each pair is a coin flip, so each pair **doubles** the number of possible eggs. With **{=n} pairs**, how many different eggs are possible?",
+   "answer": "=2^n",
+   "unit": "eggs",
+   "explain": "Start with 1 and double it {=n} times: {=2^n}.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "Each pair multiplies by 2, it doesn't add 2."
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "type": "scene",
+   "title": "Then the pairs swap pieces",
+   "alt": "Two long chromosomes line up side by side and trade their lower ends.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 130,
+     "y": 120,
+     "d": "M0 -80H0Q14 -80 14 -66V2Q14 16 0 16H0Q-14 16 -14 2V-66Q-14 -80 0 -80Z",
+     "color": "lav"
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 130,
+     "y": 120,
+     "d": "M0 20H0Q14 20 14 34V70Q14 84 0 84H0Q-14 84 -14 70V34Q-14 20 0 20Z",
+     "color": "lav"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 210,
+     "y": 120,
+     "d": "M0 -80H0Q14 -80 14 -66V2Q14 16 0 16H0Q-14 16 -14 2V-66Q-14 -80 0 -80Z",
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 210,
+     "y": 120,
+     "d": "M0 20H0Q14 20 14 34V70Q14 84 0 84H0Q-14 84 -14 70V34Q-14 20 0 20Z",
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 130,
+     "y": 236,
+     "text": "From mother",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 230,
+     "y": 236,
+     "text": "From father",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Before the coin flip, the two in a pair lie side by side."
+    },
+    {
+     "md": "They break at the same spot and **trade ends**.",
+     "set": {
+      "a2": {
+       "x": 210
+      },
+      "b2": {
+       "x": 130
+      }
+     }
+    },
+    {
+     "md": "So even one chromosome is a new mix, never seen before.",
+     "set": {
+      "l1": {
+       "text": "A new mix"
+      },
+      "l2": {
+       "text": "Another one"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-swap",
+   "type": "choice",
+   "prompt": "With 23 pairs, coin flips alone give over 8 million different eggs. What does swapping pieces add?",
+   "options": [
+    "Almost endless mixes, since the cuts fall anywhere",
+    "A repair of any broken gene",
+    "Extra genes that neither of the parents had"
+   ],
+   "answer": 0,
+   "explain": "8 million from her, 8 million from him, and then the swaps. No two siblings have ever been drawn alike, except identical twins.",
+   "feedback": [
+    null,
+    "Swapping only moves pieces around.",
+    "Nothing new is added. It's reshuffled."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Eggs and sperm get {{one}} chromosome of each {{pair}}, at random. This division is called {{meiosis}}.",
+   "distractors": [
+    "mitosis",
+    "both"
+   ],
+   "explain": "Mitosis makes two identical cells, for growing and healing."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "From a parent to a new child. Put it in order.",
+   "items": [
+    "Paired chromosomes trade ends",
+    "One of each pair goes into an egg",
+    "The egg meets a sperm",
+    "The new cell copies itself by mitosis"
+   ],
+   "explain": "The first two steps shuffle. The last one copies faithfully, trillions of times."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why aren't you just like your brother or sister?",
+   "options": [
+    "Each of you got a different random half from each parent",
+    "The older child uses up the best genes the parents have",
+    "Genes blend differently in warm and cold years"
+   ],
+   "answer": 0,
+   "explain": "On average, full siblings share half their genes. In real families it runs from about 40% to 60%.",
+   "feedback": [
+    null,
+    "Nothing is used up. Each egg is a fresh draw.",
+    "Genes are dealt like cards. They don't blend."
+   ],
+   "label": "Back to the family"
+  },
+  {
+   "id": "ident",
+   "type": "choice",
+   "prompt": "Identical twins do have the same genes. How does that happen?",
+   "options": [
+    "One fertilized egg splits in two",
+    "Two eggs happen to match by luck",
+    "One sperm fertilizes two eggs"
+   ],
+   "answer": 0,
+   "explain": "No second draw, so no difference. Fraternal twins come from two eggs and are ordinary siblings.",
+   "feedback": [
+    null,
+    "With trillions of possible mixes, that never happens.",
+    "One sperm can enter only one egg."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "down",
+   "type": "choice",
+   "prompt": "People with Down syndrome have **three** copies of chromosome 21. Where does the extra one usually come from?",
+   "options": [
+    "A pair that didn't separate when the egg was made",
+    "A virus that copied the chromosome",
+    "The mother eating too much of one food in pregnancy"
+   ],
+   "answer": 0,
+   "explain": "It gets more common as eggs age, since they wait for decades to finish dividing.",
+   "feedback": [
+    null,
+    "Viruses don't do that.",
+    "Nothing eaten changes the count."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cousin",
+   "type": "input",
+   "prompt": "You share about **50%** of your genes with a full sibling, and each step further halves it. A half-sibling is **25%**. What about a first cousin, one more step?",
+   "answer": 12.5,
+   "unit": "percent",
+   "explain": "Half of 25 is 12.5. DNA tests work out family ties this way.",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "That's a half-sibling, an aunt or a grandparent. Halve it once more."
+    }
+   ],
+   "tolerance": 0.6,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ethnic",
+   "type": "choice",
+   "prompt": "Two full sisters take a DNA ancestry test. One gets 30% Irish, the other 22%. Did the lab make a mistake?",
+   "options": [
+    "Not necessarily. They got different halves",
+    "Yes, sisters must get the same numbers",
+    "Yes, they must be half-sisters"
+   ],
+   "answer": 0,
+   "explain": "Each got a random half from each parent, so the pieces differ. The tests are also only estimates.",
+   "feedback": [
+    null,
+    "Only identical twins would match closely.",
+    "Full sisters differ too. The shared amount would show if they were half-sisters."
+   ],
+   "variants": [
+    {
+     "prompt": "A father has one copy of a gene for red hair. His first child didn't get it. What about the second?",
+     "options": [
+      "It's a new coin flip: 1 in 2",
+      "It must get it this time",
+      "It can't, since the first didn't"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "A coin has no memory.",
+      "The father still has both copies to give."
+     ],
+     "explain": "Each sperm is a separate draw."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "banana",
+   "type": "truefalse",
+   "prompt": "The bananas in stores grow from cuttings, with no eggs or pollen involved. So they are nearly all genetically identical.",
+   "answer": true,
+   "explain": "No meiosis, no shuffle. It also means one disease can threaten them all.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bacteria",
+   "type": "choice",
+   "prompt": "Bacteria copy themselves by simply splitting. Where do differences between them come from, mostly?",
+   "options": [
+    "Copying mistakes, and genes passed between them",
+    "Coin flips between chromosome pairs",
+    "Half comes from a mother, half from a father"
+   ],
+   "answer": 0,
+   "explain": "They have no pairs to shuffle. But they divide so often that mistakes add up fast.",
+   "feedback": [
+    null,
+    "They have one main chromosome, with no pair.",
+    "Bacteria have only one parent."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,967 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "family",
+   "type": "scene",
+   "title": "Two healthy parents. How can their child have a serious genetic disease?",
+   "alt": "Two healthy parents and a child with cystic fibrosis. Each parent carries one broken copy.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 80,
+     "y": 86,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 0.55
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 260,
+     "y": 86,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "sky",
+     "s": 0.55
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 170,
+     "y": 176,
+     "d": "M0 -100A22 22 0 1 1 0 -56A22 22 0 1 1 0 -100ZM-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "amber",
+     "s": 0.42
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 80,
+     "y": 176,
+     "text": "Healthy",
+     "size": 14
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 260,
+     "y": 176,
+     "text": "Healthy",
+     "size": 14
+    },
+    {
+     "id": "kl",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "Cystic fibrosis",
+     "size": 14
+    },
+    {
+     "id": "q0",
+     "shape": "ball",
+     "x": 80,
+     "y": 86,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "q1",
+     "shape": "ball",
+     "x": 260,
+     "y": 86,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nobody in either family remembers anyone with it. Then a baby is born with **cystic fibrosis**: thick mucus, lung infections, trouble digesting."
+    },
+    {
+     "md": "It didn't come from nowhere. Both parents had been carrying it all along, without knowing.",
+     "set": {
+      "q0": {
+       "o": 1
+      },
+      "q1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "channel",
+   "type": "scene",
+   "title": "What the gene is for",
+   "alt": "A cell surface with a channel. Salt leaves through it and water follows. With a broken channel, the mucus on top turns thick.",
+   "items": [
+    {
+     "id": "mc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-4 40H344Q350 40 350 46V94Q350 100 344 100H-4Q-10 100 -10 94V46Q-10 40 -4 40Z",
+     "color": "mint",
+     "o": 0.35
+    },
+    {
+     "id": "mc2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-4 62H344Q350 62 350 68V94Q350 100 344 100H-4Q-10 100 -10 94V68Q-10 62 -4 62Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 110H330Q350 110 350 130V260Q350 280 330 280H10Q-10 280 -10 260V130Q-10 110 10 110Z",
+     "color": "lav",
+     "o": 0.45
+    },
+    {
+     "id": "ch1",
+     "shape": "path",
+     "x": 150,
+     "y": 116,
+     "d": "M0.0 -30.0H0.0Q8.0 -30.0 8.0 -22.0V22.0Q8.0 30.0 0.0 30.0H0.0Q-8.0 30.0 -8.0 22.0V-22.0Q-8.0 -30.0 0.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "ch2",
+     "shape": "path",
+     "x": 176,
+     "y": 116,
+     "d": "M0.0 -30.0H0.0Q8.0 -30.0 8.0 -22.0V22.0Q8.0 30.0 0.0 30.0H0.0Q-8.0 30.0 -8.0 22.0V-22.0Q-8.0 -30.0 0.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "sa",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 10,
+     "max": 12,
+     "box": [
+      40,
+      176,
+      250,
+      60
+     ],
+     "seed": 4
+    },
+    {
+     "id": "so",
+     "shape": "flow",
+     "x": 163,
+     "y": 160,
+     "to": [
+      0,
+      -86
+     ],
+     "color": "white",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "wo",
+     "shape": "flow",
+     "x": 230,
+     "y": 160,
+     "to": [
+      0,
+      -86
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "xx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 100L176 130M176 100L150 130",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 60,
+     "y": 28,
+     "text": "Thin mucus",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 60,
+     "y": 150,
+     "text": "Airway cell",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "This gene is the recipe for a **channel**, a gate that lets salt out of a cell. Water follows the salt, and mucus stays runny."
+    },
+    {
+     "md": "Break the recipe and the gate is missing or stuck. No salt out, no water out. Mucus turns to **glue**, and germs settle in.",
+     "set": {
+      "xx": {
+       "o": 1
+      },
+      "mc2": {
+       "o": 1
+      },
+      "so": {
+       "o": 0
+      },
+      "wo": {
+       "o": 0
+      },
+      "mc": {
+       "o": 0
+      },
+      "mt": {
+       "text": "Thick mucus"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "thick",
+   "type": "choice",
+   "prompt": "Why does a broken salt gate make mucus thick?",
+   "options": [
+    "Less salt goes out, so less water follows",
+    "Salt piles up in the mucus and hardens it",
+    "The gate drips slime into the airway"
+   ],
+   "answer": 0,
+   "explain": "It's osmosis again. Water goes where the salt goes.",
+   "feedback": [
+    null,
+    "The trouble is too little salt and water getting out.",
+    "The slime is normal mucus, missing its water."
+   ],
+   "pic": {
+    "scene": "channel",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "xx": {
+     "o": 1
+    },
+    "mc2": {
+     "o": 1
+    },
+    "so": {
+     "o": 0
+    },
+    "wo": {
+     "o": 0
+    },
+    "mc": {
+     "o": 0
+    },
+    "mt": {
+     "text": "Thick mucus"
+    }
+   }
+  },
+  {
+   "id": "two-copies",
+   "type": "scene",
+   "title": "You have two copies of nearly every gene",
+   "alt": "Three people, each with a pair of copies. One broken copy still leaves enough working gates.",
+   "items": [
+    {
+     "id": "ac1",
+     "shape": "path",
+     "x": 56,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "ac2",
+     "shape": "path",
+     "x": 84,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "ag1",
+     "shape": "path",
+     "x": 56,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "ag2",
+     "shape": "path",
+     "x": 84,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "bc1",
+     "shape": "path",
+     "x": 156,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "bc2",
+     "shape": "path",
+     "x": 184,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "bg1",
+     "shape": "path",
+     "x": 156,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "bg2",
+     "shape": "path",
+     "x": 184,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "cc1",
+     "shape": "path",
+     "x": 256,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "cc2",
+     "shape": "path",
+     "x": 284,
+     "y": 100,
+     "d": "M0.0 -31.0H0.0Q10.0 -31.0 10.0 -21.0V21.0Q10.0 31.0 0.0 31.0H0.0Q-10.0 31.0 -10.0 21.0V-21.0Q-10.0 -31.0 0.0 -31.0Z",
+     "color": "lav",
+     "o": 1
+    },
+    {
+     "id": "cg1",
+     "shape": "path",
+     "x": 256,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "cg2",
+     "shape": "path",
+     "x": 284,
+     "y": 94,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 70,
+     "y": 160,
+     "text": "F F",
+     "size": 17
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 160,
+     "text": "F f",
+     "size": 17
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 270,
+     "y": 160,
+     "text": "f f",
+     "size": 17
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 70,
+     "y": 196,
+     "text": "Healthy",
+     "size": 14,
+     "o": 1
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "Healthy carrier",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 270,
+     "y": 196,
+     "text": "Sick",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One copy came from your mother, one from your father. Call a working copy **F** and a broken one **f**.",
+     "set": {
+      "bc1": {
+       "o": 0.15
+      },
+      "bc2": {
+       "o": 0.15
+      },
+      "bg1": {
+       "o": 0.15
+      },
+      "bg2": {
+       "o": 0.15
+      },
+      "b1": {
+       "o": 0.15
+      },
+      "cc1": {
+       "o": 0.15
+      },
+      "cc2": {
+       "o": 0.15
+      },
+      "cg1": {
+       "o": 0.15
+      },
+      "cg2": {
+       "o": 0.15
+      },
+      "c1": {
+       "o": 0.15
+      }
+     }
+    },
+    {
+     "md": "With one of each, the good copy makes enough gates. This person is healthy but can pass on the **f**. That's a **carrier**.",
+     "set": {
+      "bc1": {
+       "o": 1
+      },
+      "bc2": {
+       "o": 1
+      },
+      "bg1": {
+       "o": 1
+      },
+      "bg2": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Only two broken copies cause the disease. A trait that hides like this is called **recessive**.",
+     "set": {
+      "cc1": {
+       "o": 1
+      },
+      "cc2": {
+       "o": 1
+      },
+      "cg1": {
+       "o": 1
+      },
+      "cg2": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "carrier",
+   "type": "choice",
+   "prompt": "A person has one working copy and one broken copy. How do they feel?",
+   "options": [
+    "Fine. One good copy makes enough",
+    "Half as sick as someone with two",
+    "Sick, but only later in life"
+   ],
+   "answer": 0,
+   "explain": "That's why it can travel through a family for generations without a sign.",
+   "feedback": [
+    null,
+    "Half the gates turn out to be plenty.",
+    "Carriers stay well all their lives."
+   ]
+  },
+  {
+   "id": "square",
+   "type": "scene",
+   "title": "What can their children get?",
+   "alt": "A two by two square. Father's F or f across the top, mother's F or f down the side. One box of four is ff.",
+   "items": [
+    {
+     "id": "ph",
+     "shape": "text",
+     "x": 194,
+     "y": 18,
+     "text": "From the father",
+     "size": 14
+    },
+    {
+     "id": "pv",
+     "shape": "text",
+     "x": 42,
+     "y": 140,
+     "text": "Mother",
+     "size": 14
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 161.0,
+     "y": 50,
+     "text": "F",
+     "size": 19,
+     "color": "sky"
+    },
+    {
+     "id": "r0",
+     "shape": "text",
+     "x": 106,
+     "y": 109.0,
+     "text": "F",
+     "size": 19,
+     "color": "pink"
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 227.0,
+     "y": 50,
+     "text": "f",
+     "size": 19,
+     "color": "sky"
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 106,
+     "y": 175.0,
+     "text": "f",
+     "size": 19,
+     "color": "pink"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 161.0,
+     "y": 103.0,
+     "d": "M-20.0 -30.0H20.0Q30.0 -30.0 30.0 -20.0V20.0Q30.0 30.0 20.0 30.0H-20.0Q-30.0 30.0 -30.0 20.0V-20.0Q-30.0 -30.0 -20.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "x": 161.0,
+     "y": 103.0,
+     "d": "M-19.0 -29.0H19.0Q29.0 -29.0 29.0 -19.0V19.0Q29.0 29.0 19.0 29.0H-19.0Q-29.0 29.0 -29.0 19.0V-19.0Q-29.0 -29.0 -19.0 -29.0Z",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k0",
+     "shape": "text",
+     "x": 161.0,
+     "y": 109.0,
+     "text": "FF",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 227.0,
+     "y": 103.0,
+     "d": "M-20.0 -30.0H20.0Q30.0 -30.0 30.0 -20.0V20.0Q30.0 30.0 20.0 30.0H-20.0Q-30.0 30.0 -30.0 20.0V-20.0Q-30.0 -30.0 -20.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "x": 227.0,
+     "y": 103.0,
+     "d": "M-19.0 -29.0H19.0Q29.0 -29.0 29.0 -19.0V19.0Q29.0 29.0 19.0 29.0H-19.0Q-29.0 29.0 -29.0 19.0V-19.0Q-29.0 -29.0 -19.0 -29.0Z",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "text",
+     "x": 227.0,
+     "y": 109.0,
+     "text": "Ff",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 161.0,
+     "y": 169.0,
+     "d": "M-20.0 -30.0H20.0Q30.0 -30.0 30.0 -20.0V20.0Q30.0 30.0 20.0 30.0H-20.0Q-30.0 30.0 -30.0 20.0V-20.0Q-30.0 -30.0 -20.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 161.0,
+     "y": 169.0,
+     "d": "M-19.0 -29.0H19.0Q29.0 -29.0 29.0 -19.0V19.0Q29.0 29.0 19.0 29.0H-19.0Q-29.0 29.0 -29.0 19.0V-19.0Q-29.0 -29.0 -19.0 -29.0Z",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "text",
+     "x": 161.0,
+     "y": 175.0,
+     "text": "Ff",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 227.0,
+     "y": 169.0,
+     "d": "M-20.0 -30.0H20.0Q30.0 -30.0 30.0 -20.0V20.0Q30.0 30.0 20.0 30.0H-20.0Q-30.0 30.0 -30.0 20.0V-20.0Q-30.0 -30.0 -20.0 -30.0Z",
+     "color": "slate"
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "x": 227.0,
+     "y": 169.0,
+     "d": "M-19.0 -29.0H19.0Q29.0 -29.0 29.0 -19.0V19.0Q29.0 29.0 19.0 29.0H-19.0Q-29.0 29.0 -29.0 19.0V-19.0Q-29.0 -29.0 -19.0 -29.0Z",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "text",
+     "x": 227.0,
+     "y": 175.0,
+     "text": "ff",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "sm",
+     "shape": "text",
+     "x": 194,
+     "y": 234,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each parent hands down just **one** of their two copies, at random. The father gives F or f. So does the mother."
+    },
+    {
+     "md": "Fill each box with one letter from the top and one from the side.",
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Four boxes, all equally likely. **One** of them is ff. So each child has a **1 in 4** chance of the disease.",
+     "set": {
+      "h3": {
+       "o": 1
+      },
+      "sm": {
+       "text": "1 in 4 has the disease"
+      }
+     }
+    },
+    {
+     "md": "Two boxes are carriers, like the parents: **2 in 4**. One box has no broken copy at all.",
+     "set": {
+      "h3": {
+       "o": 0
+      },
+      "h1": {
+       "o": 0.75
+      },
+      "h2": {
+       "o": 1
+      },
+      "sm": {
+       "text": "2 in 4 are carriers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "One parent is a carrier (F f), the other isn't (F F). Can their child have the disease?",
+   "options": [
+    "No. Every child gets at least one F",
+    "Yes, with a chance of about 1 in 4",
+    "Yes, with a chance of 1 in 2"
+   ],
+   "answer": 0,
+   "explain": "Half their children will be carriers, but nobody gets two broken copies.",
+   "feedback": [
+    null,
+    "That's for two carriers. Here one parent only has F to give.",
+    "That's the chance of being a carrier."
+   ]
+  },
+  {
+   "id": "percent",
+   "type": "input",
+   "prompt": "Two carriers have a baby. What is the chance, in **percent**, that it has the disease?",
+   "answer": 25,
+   "unit": "percent",
+   "explain": "1 box of 4 is a quarter: 25%.",
+   "mistakes": [
+    {
+     "answer": 50,
+     "feedback": "That's the chance of being a carrier. Count the ff boxes."
+    },
+    {
+     "answer": 75,
+     "feedback": "That's the chance of being healthy."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{recessive}} disease needs {{two}} broken copies. A person with one is a healthy {{carrier}}.",
+   "distractors": [
+    "dominant",
+    "host"
+   ],
+   "explain": "The opposite is dominant: one copy is enough to show. Huntington's disease works that way."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how did two healthy parents have a child with cystic fibrosis?",
+   "options": [
+    "Both were carriers, and both passed on the broken copy",
+    "The gene broke in the child in the middle of pregnancy",
+    "One parent had a mild case and never noticed"
+   ],
+   "answer": 0,
+   "explain": "About 1 in 30 white Americans carries one, and fewer in other groups. Most only find out from a test, or from a child.",
+   "feedback": [
+    null,
+    "New breaks do happen, but two carriers are by far the usual story.",
+    "Carriers don't have a mild case. They're healthy."
+   ],
+   "label": "Back to the family"
+  },
+  {
+   "id": "dice",
+   "type": "choice",
+   "prompt": "Two carriers already have one child with the disease. What's the chance for their next child?",
+   "options": [
+    "Still 1 in 4",
+    "Zero, since they've had their one",
+    "Higher than before"
+   ],
+   "answer": 0,
+   "explain": "The parents' genes haven't changed. Each child is a fresh roll of the dice.",
+   "feedback": [
+    null,
+    "Dice have no memory. Each child is a new draw.",
+    "Nothing has changed about what they can pass on."
+   ],
+   "variants": [
+    {
+     "prompt": "Two carriers have three healthy children. What's the chance that the fourth has the disease?",
+     "options": [
+      "1 in 4",
+      "Certain, since one of four must",
+      "1 in 16"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "1 in 4 is a chance for each child, not a promise.",
+      "Each child has the same 1 in 4."
+     ],
+     "explain": "Each child is a separate draw. The first three don't count."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "sibling",
+   "type": "input",
+   "prompt": "Two carriers have a **healthy** child. Three of the four boxes are healthy: FF, Ff and fF. Out of those **3**, how many are carriers?",
+   "answer": 2,
+   "unit": "of 3",
+   "explain": "Cross out ff, since the child is healthy. Two of the remaining three have one f. So a healthy sibling has a 2 in 3 chance of being a carrier.",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "Count both Ff boxes. It can come from either parent."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hd",
+   "type": "choice",
+   "prompt": "Huntington's disease is **dominant**: one broken copy is enough. One parent has a single broken copy. What's the chance for each child?",
+   "options": [
+    "1 in 2",
+    "1 in 4",
+    "Certain"
+   ],
+   "answer": 0,
+   "explain": "The parent passes on one of two copies: a coin flip. And there are no healthy carriers.",
+   "feedback": [
+    null,
+    "That's for two carriers of a recessive disease.",
+    "The parent also has a working copy to give."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cousins",
+   "type": "choice",
+   "prompt": "Why are rare recessive diseases more common when the parents are cousins?",
+   "options": [
+    "They may carry the same broken copy from a grandparent",
+    "Their genes wear out after being used twice in a family",
+    "Cousins have fewer genes to choose from"
+   ],
+   "answer": 0,
+   "explain": "Everyone carries a few broken copies. Unrelated people usually carry different ones.",
+   "feedback": [
+    null,
+    "Genes don't wear out from being passed on.",
+    "They have a full set, like anyone."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drug",
+   "type": "choice",
+   "prompt": "New drugs hold the faulty gate protein in the right shape, so it opens. Patients cough up less and breathe better. What do they still carry?",
+   "options": [
+    "The same broken gene as before",
+    "A repaired gene in every cell",
+    "No gene for the gate at all"
+   ],
+   "answer": 0,
+   "explain": "The drug works on the protein, not on the DNA. So it has to be taken every day.",
+   "feedback": [
+    null,
+    "Nothing touched the DNA.",
+    "The gene is there, with its mistake."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "skip",
+   "type": "truefalse",
+   "prompt": "A recessive trait can skip several generations and then show up again.",
+   "answer": true,
+   "explain": "It hides in carriers until two of them have a child who gets both copies.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

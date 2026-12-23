@@ -1,0 +1,698 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gift",
+   "type": "scene",
+   "title": "A new kidney works perfectly. Why would the body try to destroy it?",
+   "alt": "A person with a donated kidney that starts to fade a week later, then recovers with pills.",
+   "items": [
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 120,
+     "y": 114,
+     "d": "M-20 -52H20Q32 -52 32 -40V30Q32 38 26 38V116Q26 126 14 126Q4 126 3 116V46H-3V116Q-4 126 -14 126Q-26 126 -26 116V38Q-32 38 -32 30V-40Q-32 -52 -20 -52Z",
+     "color": "lav",
+     "s": 1.02,
+     "o": 0.6
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 120,
+     "y": 34,
+     "r": 22,
+     "color": "lav",
+     "o": 0.6
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 138,
+     "y": 130,
+     "d": "M-8 -52C28 -60 46 -30 44 2C42 40 16 60 -8 52C-26 46 -24 26 -12 14C-4 6 -4 -8 -12 -16C-26 -28 -28 -46 -8 -52Z",
+     "color": "coral",
+     "s": 0.45
+    },
+    {
+     "id": "big",
+     "shape": "path",
+     "x": 262,
+     "y": 116,
+     "d": "M-8 -52C28 -60 46 -30 44 2C42 40 16 60 -8 52C-26 46 -24 26 -12 14C-4 6 -4 -8 -12 -16C-26 -28 -28 -46 -8 -52Z",
+     "color": "coral",
+     "s": 1.05
+    },
+    {
+     "id": "kl",
+     "shape": "text",
+     "x": 262,
+     "y": 204,
+     "text": "New kidney",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "It comes from a stranger. Within hours it's cleaning blood and making urine."
+    },
+    {
+     "md": "But without strong medicine, the body would wreck it within a week or two. Nothing is wrong with the kidney.",
+     "set": {
+      "k": {
+       "o": 0.35
+      },
+      "big": {
+       "o": 0.35
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tags",
+   "type": "scene",
+   "title": "Every cell shows its papers",
+   "alt": "Cells hold up small pieces of protein. A T cell touches each. It passes the normal cell and kills the infected one.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "cell",
+     "x": 80,
+     "y": 176,
+     "r": 40,
+     "color": "lav",
+     "nucleus": false,
+     "o": 1
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "x": 80,
+     "y": 126,
+     "d": "M-9 0H9M0 0V9",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "ap",
+     "shape": "ball",
+     "x": 80,
+     "y": 118,
+     "r": 7,
+     "color": "sky",
+     "o": 1
+    },
+    {
+     "id": "b",
+     "shape": "cell",
+     "x": 250,
+     "y": 176,
+     "r": 40,
+     "color": "lav",
+     "nucleus": false,
+     "o": 1
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "x": 250,
+     "y": 126,
+     "d": "M-9 0H9M0 0V9",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "bp",
+     "shape": "ball",
+     "x": 250,
+     "y": 118,
+     "r": 7,
+     "color": "sky",
+     "o": 1
+    },
+    {
+     "id": "pk",
+     "shape": "ball",
+     "x": 250,
+     "y": 118,
+     "r": 8,
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "vv",
+     "shape": "path",
+     "x": 250,
+     "y": 184,
+     "d": "M9.9 -1.7L14.9 -1.5L14.7 -3.0L17.9 -2.2L17.9 2.2L14.7 3.0L14.9 1.5L9.9 1.7L8.6 5.0L12.4 8.4L13.2 7.2L15.1 9.8L12.3 13.1L9.3 11.7L10.5 10.7L6.5 7.6L3.4 9.4L4.1 14.4L5.5 14.0L5.2 17.2L1.0 18.0L-0.4 15.0L1.1 15.0L0.0 10.0L-3.5 9.4L-6.2 13.7L-4.8 14.2L-7.1 16.6L-10.8 14.4L-9.9 11.2L-8.8 12.2L-6.4 7.7L-8.7 5.0L-13.5 6.5L-12.8 7.8L-16.1 8.1L-17.5 4.1L-14.8 2.2L-14.5 3.7L-9.8 1.8L-9.8 -1.8L-14.5 -3.7L-14.8 -2.2L-17.5 -4.1L-16.1 -8.1L-12.8 -7.8L-13.5 -6.5L-8.7 -5.0L-6.4 -7.7L-8.8 -12.2L-9.9 -11.2L-10.8 -14.4L-7.1 -16.6L-4.8 -14.2L-6.2 -13.7L-3.5 -9.4L0.0 -10.0L1.1 -15.0L-0.4 -15.0L1.0 -18.0L5.2 -17.2L5.5 -14.0L4.1 -14.4L3.4 -9.4L6.5 -7.6L10.5 -10.7L9.3 -11.7L12.3 -13.1L15.1 -9.8L13.2 -7.2L12.4 -8.4L8.6 -5.0Z",
+     "color": "pink",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "tc",
+     "shape": "cell",
+     "x": 80,
+     "y": 46,
+     "r": 26,
+     "color": "leaf",
+     "nucleus": false
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 80,
+     "y": 76,
+     "d": "M-8 0V8M8 0V8",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 150,
+     "y": 40,
+     "text": "T cell",
+     "size": 15,
+     "color": "leaf"
+    },
+    {
+     "id": "ok",
+     "shape": "text",
+     "x": 80,
+     "y": 244,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "no",
+     "shape": "text",
+     "x": 250,
+     "y": 244,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "All your cells hold up tiny samples of the proteins they're making, in **holders** on their skin."
+    },
+    {
+     "md": "**T cells** go from cell to cell and feel each one. A normal sample? Move on.",
+     "set": {
+      "tc": {
+       "y": 76
+      },
+      "tr": {
+       "y": 106
+      },
+      "tl": {
+       "y": 70
+      },
+      "ok": {
+       "text": "Pass"
+      }
+     }
+    },
+    {
+     "md": "A piece of virus? Then that cell is a virus factory. The T cell orders it to **die**, before the copies get out.",
+     "set": {
+      "vv": {
+       "o": 1
+      },
+      "bp": {
+       "o": 0
+      },
+      "pk": {
+       "o": 1
+      },
+      "tc": {
+       "x": 250
+      },
+      "tr": {
+       "x": 250
+      },
+      "tl": {
+       "x": 180
+      },
+      "b": {
+       "wr": 1,
+       "o": 0.5
+      },
+      "no": {
+       "text": "Destroyed"
+      },
+      "ok": {
+       "text": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "factory",
+   "type": "choice",
+   "prompt": "Antibodies can't get inside a cell. How does your body deal with a virus that's already in there?",
+   "options": [
+    "T cells find the infected cell and kill it",
+    "Antibiotics soak in and clear it out",
+    "The cell traps the virus and carries on"
+   ],
+   "answer": 0,
+   "explain": "You lose a few cells and stop thousands of viruses.",
+   "feedback": [
+    null,
+    "Antibiotics don't work on viruses at all.",
+    "Few cells manage that. Most would turn into factories."
+   ],
+   "pic": {
+    "scene": "tags",
+    "frame": 0,
+    "set": {
+     "vv": {
+      "o": 1
+     },
+     "bp": {
+      "o": 0
+     },
+     "pk": {
+      "o": 1
+     }
+    }
+   },
+   "after": {
+    "tc": {
+     "x": 250,
+     "y": 76
+    },
+    "tr": {
+     "x": 250,
+     "y": 106
+    },
+    "tl": {
+     "x": 180,
+     "y": 70
+    },
+    "b": {
+     "wr": 1,
+     "o": 0.5
+    },
+    "no": {
+     "text": "Destroyed"
+    }
+   }
+  },
+  {
+   "id": "foreign",
+   "type": "scene",
+   "title": "The new kidney has the wrong holders",
+   "alt": "The donor's cells have holders of another shape. T cells attack them. With pills the T cells are quiet.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "cell",
+     "x": 60,
+     "y": 176,
+     "r": 40,
+     "color": "lav",
+     "nucleus": false,
+     "o": 1
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "x": 60,
+     "y": 126,
+     "d": "M-9 0H9M0 0V9",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "ap",
+     "shape": "ball",
+     "x": 60,
+     "y": 118,
+     "r": 7,
+     "color": "sky",
+     "o": 1
+    },
+    {
+     "id": "k0",
+     "shape": "cell",
+     "x": 170,
+     "y": 176,
+     "r": 40,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "k0h",
+     "shape": "path",
+     "x": 170,
+     "y": 128,
+     "d": "M-9 0L0 -6L9 0M0 -6V9",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "k0p",
+     "shape": "ball",
+     "x": 170,
+     "y": 114,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "k1",
+     "shape": "cell",
+     "x": 270,
+     "y": 176,
+     "r": 40,
+     "color": "coral",
+     "nucleus": false
+    },
+    {
+     "id": "k1h",
+     "shape": "path",
+     "x": 270,
+     "y": 128,
+     "d": "M-9 0L0 -6L9 0M0 -6V9",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "k1p",
+     "shape": "ball",
+     "x": 270,
+     "y": 114,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "t0",
+     "shape": "cell",
+     "x": 120,
+     "y": 36,
+     "r": 22,
+     "color": "leaf",
+     "nucleus": false
+    },
+    {
+     "id": "t1",
+     "shape": "cell",
+     "x": 210,
+     "y": 30,
+     "r": 22,
+     "color": "leaf",
+     "nucleus": false
+    },
+    {
+     "id": "t2",
+     "shape": "cell",
+     "x": 300,
+     "y": 36,
+     "r": 22,
+     "color": "leaf",
+     "nucleus": false
+    },
+    {
+     "id": "yl",
+     "shape": "text",
+     "x": 60,
+     "y": 244,
+     "text": "Yours",
+     "size": 14
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 220,
+     "y": 244,
+     "text": "The donor's",
+     "size": 14
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 40,
+     "y": 40,
+     "d": "M-9.0 -8.0H9.0Q17.0 -8.0 17.0 0.0V0.0Q17.0 8.0 9.0 8.0H-9.0Q-17.0 8.0 -17.0 0.0V0.0Q-17.0 -8.0 -9.0 -8.0Z",
+     "color": "white",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The holders themselves come in thousands of versions. Yours come from your parents. A stranger's almost never match."
+    },
+    {
+     "md": "To your T cells, a strange holder looks like an infected cell. **Every** cell in the kidney has them.",
+     "set": {
+      "t0": {
+       "x": 150,
+       "y": 88
+      },
+      "t1": {
+       "x": 196,
+       "y": 84
+      },
+      "t2": {
+       "x": 270,
+       "y": 82
+      }
+     }
+    },
+    {
+     "md": "So they attack all of it. That's **rejection**.",
+     "set": {
+      "k0": {
+       "wr": 1,
+       "o": 0.45
+      },
+      "k1": {
+       "wr": 1,
+       "o": 0.45
+      }
+     }
+    },
+    {
+     "md": "Daily pills keep T cells **quiet**. The kidney lives, but so do more germs. It's a trade.",
+     "set": {
+      "k0": {
+       "wr": 0,
+       "o": 1
+      },
+      "k1": {
+       "wr": 0,
+       "o": 1
+      },
+      "t0": {
+       "o": 0.3,
+       "y": 36,
+       "x": 120
+      },
+      "t1": {
+       "o": 0.3,
+       "y": 30,
+       "x": 210
+      },
+      "t2": {
+       "o": 0.3,
+       "y": 36,
+       "x": 300
+      },
+      "pl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sib",
+   "type": "input",
+   "prompt": "A full brother or sister has a **1 in 4** chance of having all your holders. What percent is that?",
+   "answer": 25,
+   "unit": "percent",
+   "explain": "100 ÷ 4 = 25. You each got one of two sets from each parent. That's why doctors test siblings first.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "That's the 4 in “1 in 4”. Split 100 percent into four."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{T cells}} check samples on every cell. Foreign {{holders}} set them off, and a new organ is {{rejected}}.",
+   "distractors": [
+    "Red cells",
+    "digested"
+   ],
+   "explain": "Doctors call the holders HLA. It's what “a good match” means."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put a rejection in order.",
+   "items": [
+    "A stranger's kidney is sewn in",
+    "T cells feel its holders",
+    "The holders look foreign",
+    "T cells attack the kidney's cells"
+   ],
+   "explain": "The pills step in at the third step: T cells still feel, but don't act."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why would a body destroy a perfectly good kidney?",
+   "options": [
+    "Its cells look infected to the T cells",
+    "Its blood type wears off after a week",
+    "It was damaged on the way there"
+   ],
+   "answer": 0,
+   "explain": "There's no mistake in the kidney, and none in the T cells. This is the job that saves you from viruses.",
+   "feedback": [
+    null,
+    "A blood type never changes. Doctors match that first.",
+    "A damaged one can fail too, but a perfect one gets attacked just the same."
+   ],
+   "label": "Back to the kidney"
+  },
+  {
+   "id": "twin",
+   "type": "choice",
+   "prompt": "Someone gets a kidney from an **identical twin**. What's different?",
+   "options": [
+    "The holders match, so they need little or no medicine",
+    "The kidney grows much faster than usual",
+    "The twin's T cells come along and protect the kidney"
+   ],
+   "answer": 0,
+   "explain": "Same genes, same holders. The first successful transplant, in 1954, was between identical twins.",
+   "feedback": [
+    null,
+    "Growth isn't the issue. Think about what the T cells feel.",
+    "It's the receiver's T cells that decide."
+   ],
+   "variants": [
+    {
+     "prompt": "Doctors move a patch of your own skin to cover a burn. Why isn't it rejected?",
+     "options": [
+      "It has your own holders",
+      "Skin has no cells in it",
+      "Burns switch off the T cells"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Skin is full of living cells.",
+      "The T cells are on duty. They find nothing strange."
+     ],
+     "explain": "To your T cells, it's just more of you."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "t1d",
+   "type": "choice",
+   "prompt": "In type 1 diabetes, T cells kill the cells that make insulin. What went wrong?",
+   "options": [
+    "T cells mistook the body's own cells for a threat",
+    "A stranger's cells got into the pancreas before birth",
+    "The pancreas ran out of sugar"
+   ],
+   "answer": 0,
+   "explain": "That's called an autoimmune disease. Multiple sclerosis is another, and there the target is the coating on nerves.",
+   "feedback": [
+    null,
+    "Nothing foreign is needed. The mistake is about self.",
+    "Sugar isn't what decides. T cells are."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hiv",
+   "type": "choice",
+   "prompt": "HIV destroys the T cells that direct the others. Without treatment, what makes people sick in the end?",
+   "options": [
+    "Germs that healthy people barely notice",
+    "HIV filling up their blood vessels",
+    "Too many antibodies in the blood"
+   ],
+   "answer": 0,
+   "explain": "The defense has no command. With daily drugs, T cells recover and people live a normal life span.",
+   "feedback": [
+    null,
+    "HIV does its harm by what it takes away.",
+    "Without T cell help, they make fewer good ones."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cancer",
+   "type": "choice",
+   "prompt": "Some cancers send T cells a “stand down” signal. New drugs block that signal. What then?",
+   "options": [
+    "T cells attack the cancer cells",
+    "The cancer turns back into normal tissue",
+    "The T cells turn into cancer cells"
+   ],
+   "answer": 0,
+   "explain": "It works very well in some people. The price can be T cells that attack healthy tissue too.",
+   "feedback": [
+    null,
+    "Nothing repairs the cells. T cells kill them.",
+    "They stay T cells, with the brake off."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pills",
+   "type": "truefalse",
+   "prompt": "A person on anti-rejection pills has to be more careful about infections than other people.",
+   "answer": true,
+   "explain": "The pills quiet all T cells, including the ones hunting viruses.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cornea",
+   "type": "choice",
+   "prompt": "The clear front of the eye can often be swapped with no matching at all. Why?",
+   "options": [
+    "It has no blood vessels, so few T cells get there",
+    "It isn't made of living cells",
+    "Eyes have exactly the same holders in all people"
+   ],
+   "answer": 0,
+   "explain": "No road in, few inspectors.",
+   "feedback": [
+    null,
+    "It has living cells, fed by tears and fluid.",
+    "Holders differ in every tissue. The eye is just hard to reach."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,739 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "splinter",
+   "type": "scene",
+   "title": "A splinter goes in at noon. Why is your finger red and swollen by dinner?",
+   "alt": "A fingertip with a splinter. Later the finger is swollen and red around it.",
+   "items": [
+    {
+     "id": "fg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-40 88H200Q262 88 262 140Q262 192 200 192H-40Z",
+     "color": "sand"
+    },
+    {
+     "id": "fgr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-40 74H200Q280 74 280 140Q280 206 200 206H-40Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "nl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212 104H240Q256 108 256 126Q240 134 212 130Q206 116 212 104Z",
+     "color": "white",
+     "o": 0.7
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 160,
+     "y": 90,
+     "d": "M-4 -40L6 -38L2 34Z",
+     "color": "slate",
+     "rot": 24
+    },
+    {
+     "id": "tm",
+     "shape": "text",
+     "x": 290,
+     "y": 40,
+     "text": "Noon",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's a tiny sliver of wood. It barely bled."
+    },
+    {
+     "md": "Now the finger is red, warm, puffy and sore. The wood didn't do that. **You** did.",
+     "set": {
+      "fgr": {
+       "o": 0.85
+      },
+      "fg": {
+       "o": 0
+      },
+      "tm": {
+       "text": "Dinner"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alarm",
+   "type": "scene",
+   "title": "Something sounds the alarm",
+   "alt": "Under the skin, germs beside a splinter. An alarm cell releases dots. The blood vessel below widens and leaks.",
+   "items": [
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 84H346Q350 84 350 88V110Q350 114 346 114H-6Q-10 114 -10 110V88Q-10 84 -6 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "spl",
+     "shape": "path",
+     "x": 172,
+     "y": 90,
+     "d": "M-4 -66L6 -64L3 44L-2 48Z",
+     "color": "amber",
+     "rot": 18
+    },
+    {
+     "id": "ves",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 206H350V236H-10Z",
+     "color": "coral"
+    },
+    {
+     "id": "vesw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 192H350V244H-10Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "rc",
+     "shape": "dots",
+     "color": "pink",
+     "r": 5,
+     "n": 10,
+     "max": 12,
+     "box": [
+      6,
+      210,
+      328,
+      22
+     ],
+     "seed": 5
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 150,
+     "y": 138,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 0,
+     "o": 0,
+     "s": 0.75
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 186,
+     "y": 146,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 40,
+     "o": 0,
+     "s": 0.75
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 168,
+     "y": 164,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 80,
+     "o": 0,
+     "s": 0.75
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 196,
+     "y": 170,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 120,
+     "o": 0,
+     "s": 0.75
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 140,
+     "y": 166,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 160,
+     "o": 0,
+     "s": 0.75
+    },
+    {
+     "id": "mc",
+     "shape": "cell",
+     "x": 70,
+     "y": 150,
+     "r": 20,
+     "color": "amber"
+    },
+    {
+     "id": "hi",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 0,
+     "max": 18,
+     "box": [
+      90,
+      120,
+      170,
+      76
+     ],
+     "seed": 8
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 70,
+     "y": 190,
+     "text": "Alarm cell",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "fl",
+     "shape": "dots",
+     "color": "sky",
+     "r": 6,
+     "n": 0,
+     "max": 20,
+     "box": [
+      20,
+      120,
+      300,
+      70
+     ],
+     "seed": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "The wood carried in germs from outside: **bacteria**. In here it's warm and wet, and they start to multiply.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Alarm cells live just under your skin. They sense the damage and spill a chemical called **histamine**.",
+     "set": {
+      "hi": {
+       "n": 16
+      }
+     }
+    },
+    {
+     "md": "Histamine makes the small blood vessel nearby open **wider**. More warm blood comes, so the skin turns red and hot.",
+     "set": {
+      "ves": {
+       "o": 0
+      },
+      "vesw": {
+       "o": 1
+      },
+      "rc": {
+       "n": 12
+      }
+     }
+    },
+    {
+     "md": "The vessel's wall also gets **leaky**. Fluid seeps out into the finger, and it swells.",
+     "set": {
+      "fl": {
+       "n": 18
+      },
+      "ml": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "swell",
+   "type": "choice",
+   "prompt": "What makes the finger puff up?",
+   "options": [
+    "Fluid leaking out of your own blood vessels",
+    "The germs growing until they fill it",
+    "The wood soaking up water and expanding"
+   ],
+   "answer": 0,
+   "explain": "The leak is on purpose. It lets your defenders out where they're needed.",
+   "pic": {
+    "scene": "alarm",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "b0": {
+       "o": 1,
+       "s": 1.15
+      },
+      "b1": {
+       "o": 1,
+       "s": 1.15
+      },
+      "b2": {
+       "o": 1,
+       "s": 1.15
+      },
+      "b3": {
+       "o": 1,
+       "s": 1.15
+      },
+      "b4": {
+       "o": 1,
+       "s": 1.15
+      }
+     },
+     "note": "Germs are far too small for that. Even millions would hardly take up any room."
+    },
+    "2": {
+     "set": {
+      "spl": {
+       "s": 1.25
+      }
+     },
+     "note": "A swollen sliver is still a sliver. Look around it instead."
+    }
+   },
+   "after": {
+    "ves": {
+     "o": 0
+    },
+    "vesw": {
+     "o": 1
+    },
+    "fl": {
+     "n": 18
+    },
+    "ml": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "eaters",
+   "type": "scene",
+   "title": "Here come the eaters",
+   "alt": "White cells leave the blood vessel, swallow the germs and pile up as pus.",
+   "items": [
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 20H346Q350 20 350 24V46Q350 50 346 50H-6Q-10 50 -10 46V24Q-10 20 -6 20Z",
+     "color": "sand"
+    },
+    {
+     "id": "vesw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 192H350V244H-10Z",
+     "color": "coral"
+    },
+    {
+     "id": "w0",
+     "shape": "cell",
+     "x": 60,
+     "y": 218,
+     "r": 17,
+     "color": "white"
+    },
+    {
+     "id": "w1",
+     "shape": "cell",
+     "x": 150,
+     "y": 218,
+     "r": 17,
+     "color": "white"
+    },
+    {
+     "id": "w2",
+     "shape": "cell",
+     "x": 250,
+     "y": 218,
+     "r": 17,
+     "color": "white"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 110,
+     "y": 96,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 0,
+     "s": 0.75
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 176,
+     "y": 84,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 40,
+     "s": 0.75
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 236,
+     "y": 110,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 80,
+     "s": 0.75
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 150,
+     "y": 130,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 120,
+     "s": 0.75
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 206,
+     "y": 140,
+     "d": "M-11 -7H11A7 7 0 0 1 11 7H-11A7 7 0 0 1 -11 -7Z",
+     "color": "leaf",
+     "rot": 160,
+     "s": 0.75
+    },
+    {
+     "id": "pus",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 0,
+     "max": 18,
+     "box": [
+      90,
+      62,
+      170,
+      90
+     ],
+     "seed": 3
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 290,
+     "y": 100,
+     "text": "Pus",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Riding in your blood are **white blood cells**. They pick up the scent of trouble."
+    },
+    {
+     "md": "They squeeze out through the leaky wall and crawl toward the germs.",
+     "set": {
+      "w0": {
+       "x": 112,
+       "y": 126
+      },
+      "w1": {
+       "x": 176,
+       "y": 112
+      },
+      "w2": {
+       "x": 232,
+       "y": 128
+      }
+     }
+    },
+    {
+     "md": "They **swallow** the germs whole and digest them.",
+     "set": {
+      "b0": {
+       "o": 0
+      },
+      "b1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "b3": {
+       "o": 0
+      },
+      "b4": {
+       "o": 0
+      },
+      "w0": {
+       "r": 24
+      },
+      "w1": {
+       "r": 26
+      },
+      "w2": {
+       "r": 24
+      }
+     }
+    },
+    {
+     "md": "Most of these cells die within a day or so. Dead white cells, dead germs and fluid make **pus**.",
+     "ask": "Is pus a bad sign?",
+     "more": "It means your defenses have been busy. A spreading red area, a red streak or a fever is different: it can mean the germs are getting past them, and that needs a doctor.",
+     "set": {
+      "w0": {
+       "o": 0
+      },
+      "w1": {
+       "o": 0
+      },
+      "w2": {
+       "o": 0
+      },
+      "pus": {
+       "n": 16
+      },
+      "pl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "type": "input",
+   "prompt": "Say germs double every hour. **{=n} germs** ride in on the splinter. How many are there after **3 hours**?",
+   "answer": "=8*n",
+   "unit": "germs",
+   "explain": "Double three times: {=2*n}, then {=4*n}, then {=8*n}. That's why the alarm has to be fast.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=6*n",
+     "feedback": "That adds the same amount each hour. Doubling builds on the last count."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Red, hot, swollen and sore is called {{inflammation}}. Vessels get wide and {{leaky}}, so {{white blood cells}} can get out.",
+   "distractors": [
+    "infection",
+    "red blood cells"
+   ],
+   "explain": "You can have it without any infection, because damage alone sets off the alarm."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the splinter's afternoon in order.",
+   "items": [
+    "Germs ride in on the wood",
+    "Alarm cells spill histamine",
+    "Blood vessels widen and leak",
+    "White cells crawl out",
+    "Germs get swallowed"
+   ],
+   "explain": "The redness you see is the third step. The fight comes after it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is your finger red and swollen by dinner?",
+   "options": [
+    "Your body opened its vessels to send in defenders",
+    "The germs released a red dye into your skin",
+    "Your blood rushes in to wash the splinter back out"
+   ],
+   "answer": 0,
+   "explain": "It's your own response, and it's useful, even though it hurts.",
+   "feedback": [
+    null,
+    "The red is your own blood, seen through the skin.",
+    "A little fluid helps, but it's the defenders that matter."
+   ],
+   "label": "Back to the finger"
+  },
+  {
+   "id": "ankle",
+   "type": "choice",
+   "prompt": "You twist your ankle. The skin isn't broken and no germs got in, yet it swells. Why?",
+   "options": [
+    "Damaged tissue sets off the same alarm",
+    "Germs that live inside joints have woken up",
+    "The bones have moved further apart"
+   ],
+   "answer": 0,
+   "explain": "The alarm answers to damage as well as to germs.",
+   "feedback": [
+    null,
+    "Healthy joints have no germs in them.",
+    "That can happen in a bad injury, but a simple sprain swells from leaking fluid."
+   ],
+   "variants": [
+    {
+     "prompt": "A mild sunburn turns your skin red and hot, with no germs around. What's behind it?",
+     "options": [
+      "Damaged cells set off the inflammation alarm",
+      "Heat from the sun is still stored in your skin",
+      "The sun has dyed the top layer of your skin"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That heat is gone within minutes. The burn lasts for days.",
+      "The color is blood. Press the skin and it fades for a moment."
+     ],
+     "explain": "Damage alone is enough. The vessels widen, and warm blood shows through."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "antihist",
+   "type": "choice",
+   "prompt": "A mosquito bite itches and swells. A cream that blocks histamine helps. How?",
+   "options": [
+    "Vessels stop being told to widen and leak",
+    "It kills the germs the mosquito left behind",
+    "It numbs every nerve in that patch of skin"
+   ],
+   "answer": 0,
+   "explain": "No histamine message, no leak, and less itch too.",
+   "feedback": [
+    null,
+    "Most of the itch isn't from germs. It's from your own alarm cells.",
+    "It blocks one message, not all feeling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "count",
+   "type": "choice",
+   "prompt": "A blood test shows far more white blood cells than usual. What does a doctor suspect first?",
+   "options": [
+    "The body is fighting an infection",
+    "The person has been eating too little",
+    "The person has lost a lot of blood"
+   ],
+   "answer": 0,
+   "explain": "The body builds and releases extra when there's a fight on. There are other causes, so they'll look further.",
+   "feedback": [
+    null,
+    "Food doesn't raise the count much.",
+    "Blood loss is judged from red cells and pressure."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "Ice on a fresh sprain keeps the swelling down for a while. Why would cold do that?",
+   "options": [
+    "It narrows the blood vessels",
+    "It freezes the leaked fluid",
+    "It kills the alarm cells"
+   ],
+   "answer": 0,
+   "explain": "Narrow vessels leak less. Ice helps with pain, though it may not speed up healing.",
+   "feedback": [
+    null,
+    "Your skin would freeze first.",
+    "They survive a cold pack easily."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nose",
+   "type": "truefalse",
+   "prompt": "A stuffed-up nose in a cold is mostly swollen lining, not just mucus.",
+   "answer": true,
+   "explain": "Wide, leaky vessels make the lining puff up. That's why blowing your nose doesn't always clear it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nowbc",
+   "type": "choice",
+   "prompt": "Strong cancer drugs can wipe out a person's white blood cells for a while. They get a small cut. What's different?",
+   "options": [
+    "It may stay pale and calm while germs multiply",
+    "It swells more than anyone else's would",
+    "It heals faster, since nothing gets inflamed"
+   ],
+   "answer": 0,
+   "explain": "No defenders means few signs. In that person, a fever alone is an emergency.",
+   "feedback": [
+    null,
+    "Swelling and pus depend on those cells.",
+    "Quiet isn't the same as healed. The germs are still there."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
