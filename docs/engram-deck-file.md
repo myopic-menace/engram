@@ -33,7 +33,11 @@ img/fault.png
 - `id` of the deck: lowercase letters, digits, dots and dashes, starting `deck.`. Use the same one every time to add to a deck already on the phone.
 - `id` of a card: short, unique in the deck, no `|`. Never change it later, because progress is tied to it.
 - Pictures: `.webp`, `.png`, `.jpg` or `.gif`, in `img/`, names in plain letters, digits, dots and dashes. About 1200 pixels on the long side is plenty.
-- Importing a deck again updates the cards that match by `id`, adds new ones, and keeps the cards that were added on the phone. It never removes a card.
+- Importing a deck again updates the cards that match by `id`, adds new ones, and keeps the cards that were added on the phone. It never removes a card. A test date and "what to show first" set in the app also stay.
+
+## Decks that come with the app
+
+The `course-src/deck-*` folders have `"starter": true`. Nothing in such a deck comes up for review until someone presses Study or sets a test date. When an app update brings a newer version, the name, edited cards and deleted cards on the phone win over the new file.
 
 ## Good cards
 

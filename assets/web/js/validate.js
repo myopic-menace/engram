@@ -220,7 +220,7 @@
     }
   }
   /* A moving picture: "items" are the things in it, "frames" the steps. Each frame says a little and changes a little. */
-  var SHAPES = ['ball', 'drop', 'cell', 'path', 'dots', 'text', 'arrow', 'flow', 'mol', 'gas'], COLORS = ['mint', 'lav', 'white', 'sky', 'deep', 'sand', 'amber', 'coral', 'leaf', 'slate', 'pink'], PROPS = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'text', 'v', 'bw', 'bh'];
+  var SHAPES = ['ball', 'drop', 'cell', 'path', 'dots', 'text', 'arrow', 'flow', 'mol', 'gas'], COLORS = ['mint', 'lav', 'white', 'sky', 'deep', 'sand', 'amber', 'coral', 'leaf', 'slate', 'pink', 'ink'], PROPS = ['x', 'y', 's', 'o', 'r', 'wr', 'n', 'rot', 'text', 'v', 'bw', 'bh'];
   function checkItems(s, E) {
     var ids = {};
     if (!Array.isArray(s.items) || !s.items.length) return E('scene needs "items"');

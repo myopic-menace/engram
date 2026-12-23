@@ -1,0 +1,930 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "jaw",
+   "type": "scene",
+   "title": "You find one tooth. What did its owner eat?",
+   "alt": "Three teeth: a curved blade, a thin peg and a leaf shape.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 70,
+     "y": 110,
+     "d": "M-22 -44Q0 -56 24 -44Q30 14 -34 54Q-36 58 -36 52Q-14 8 -22 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-9 -46C-3.3 -62.8 3.3 -62.8 9 -46C14.7 -29.2 10.6 -17 10 10C9.4 37 12.1 33.8 7 44C1.9 54.2 -1.9 54.2 -7 44C-12.1 33.8 -9.4 37 -10 10C-10.6 -17 -14.7 -29.2 -9 -46Z",
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 270,
+     "y": 110,
+     "d": "M-10 -46C-4.3 -55.6 4.3 -55.6 10 -46C15.7 -36.4 3.6 -29 9 -14C14.4 1 24.7 -7.4 28 4C31.3 15.4 28.4 11.4 20 24C11.6 36.6 12 46 0 46C-12 46 -11.6 36.6 -20 24C-28.4 11.4 -31.3 15.4 -28 4C-24.7 -7.4 -14.4 1 -9 -14C-3.6 -29 -15.7 -36.4 -10 -46Z",
+     "color": "white"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 70,
+     "y": 186,
+     "text": "A",
+     "size": 15
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 186,
+     "text": "B",
+     "size": 15
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 270,
+     "y": 186,
+     "text": "C",
+     "size": 15
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 70,
+     "y": 208,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "h3",
+     "shape": "text",
+     "x": 270,
+     "y": 208,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three dinosaurs, three teeth. No body, no stomach, no footprints. You can still work out dinner."
+    }
+   ]
+  },
+  {
+   "id": "blade",
+   "type": "scene",
+   "title": "Built to cut meat",
+   "alt": "A curved tooth with a saw edge, and a close-up of the notches.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 92,
+     "y": 120,
+     "d": "M-22 -44Q0 -56 24 -44Q30 14 -34 54Q-36 58 -36 52Q-14 8 -22 -44Z",
+     "color": "white",
+     "s": 1.5
+    },
+    {
+     "id": "sr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130.1 61.5L125.8 67.7L130.0 77.5L124.8 83.4L128.1 92.9L122.0 98.7L124.4 107.9L117.3 113.4L118.8 122.4L110.8 127.7L111.3 136.4L102.4 141.4L102.0 149.9L92.1 154.7L90.8 163.0L80.0 167.6L77.8 175.6L66.0 179.9",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "lens",
+     "shape": "path",
+     "x": 246,
+     "y": 112,
+     "d": "M-58 0A58 58 0 1 0 58 0A58 58 0 1 0 -58 0Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 74L232 86L216 98L234 110L218 122L236 134L220 146",
+     "color": "coral",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "zl",
+     "shape": "text",
+     "x": 246,
+     "y": 196,
+     "text": "Like a steak knife",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Curved and pointed, so struggling prey only sinks in deeper."
+    },
+    {
+     "md": "The edges carry tiny notches, like a steak knife. That's a **meat eater**.",
+     "ask": "Were T. rex's teeth the same?",
+     "more": "They were thicker, more like bananas with edges. T. rex bit through bone, and bone turns up in its droppings. With the root, its longest teeth were about a foot long.",
+     "set": {
+      "sr": {
+       "o": 1
+      },
+      "lens": {
+       "o": 1
+      },
+      "z": {
+       "o": 1
+      },
+      "zl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "serr",
+   "type": "choice",
+   "prompt": "A tooth is curved, with tiny notches down both edges. What did its owner do?",
+   "options": [
+    "Slice meat",
+    "Crush clams",
+    "Strip leaves"
+   ],
+   "answer": 0,
+   "explain": "Curve, point, saw edge: a hunter or a scavenger.",
+   "feedback": [
+    null,
+    "Crushing teeth are round and flat.",
+    "Leaf strippers have pegs or combs."
+   ],
+   "pic": {
+    "scene": "blade",
+    "frame": 1,
+    "set": {
+     "zl": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "zl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "plant",
+   "type": "scene",
+   "title": "Built for plants",
+   "alt": "A row of pegs strips a branch. A tight-packed pavement of teeth grinds.",
+   "items": [
+    {
+     "id": "jw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 60H144Q154 60 154 70V76Q154 86 144 86H34Q24 86 24 76V70Q24 60 34 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 38,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 58,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 78,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 98,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "x": 118,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "p5",
+     "shape": "path",
+     "x": 138,
+     "y": 98,
+     "d": "M-6 -16C-2.4 -23.8 2.4 -23.8 6 -16C9.6 -8.2 6.6 -1.4 6 10C5.4 21.4 7 18.4 4 22C1 25.6 -1 25.6 -4 22C-7 18.4 -5.4 21.4 -6 10C-6.6 -1.4 -9.6 -8.2 -6 -16Z",
+     "color": "white"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M14 190C27.8 181 31.2 175 60 160C88.8 145 78.8 148.4 110 140C141.2 131.6 147.8 134.4 164 132",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "lf1",
+     "shape": "path",
+     "x": 70,
+     "y": 146,
+     "d": "M0 -12C6 -12 10 -7.2 10 0C10 7.2 6 12 0 12C-6 12 -10 7.2 -10 0C-10 -7.2 -6 -12 0 -12Z",
+     "color": "leaf"
+    },
+    {
+     "id": "lf2",
+     "shape": "path",
+     "x": 104,
+     "y": 132,
+     "d": "M0 -12C6 -12 10 -7.2 10 0C10 7.2 6 12 0 12C-6 12 -10 7.2 -10 0C-10 -7.2 -6 -12 0 -12Z",
+     "color": "leaf"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 226,
+     "text": "Pegs: rake leaves",
+     "size": 14
+    },
+    {
+     "id": "jb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M208 60H308Q320 60 320 72V158Q320 170 308 170H208Q196 170 196 158V72Q196 60 208 60Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 212.0,
+     "y": 82,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 230.5,
+     "y": 90,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 249.0,
+     "y": 82,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "x": 267.5,
+     "y": 90,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g4",
+     "shape": "path",
+     "x": 286.0,
+     "y": 82,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g5",
+     "shape": "path",
+     "x": 304.5,
+     "y": 90,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g6",
+     "shape": "path",
+     "x": 212.0,
+     "y": 115,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g7",
+     "shape": "path",
+     "x": 230.5,
+     "y": 123,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g8",
+     "shape": "path",
+     "x": 249.0,
+     "y": 115,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g9",
+     "shape": "path",
+     "x": 267.5,
+     "y": 123,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g10",
+     "shape": "path",
+     "x": 286.0,
+     "y": 115,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g11",
+     "shape": "path",
+     "x": 304.5,
+     "y": 123,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g12",
+     "shape": "path",
+     "x": 212.0,
+     "y": 148,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g13",
+     "shape": "path",
+     "x": 230.5,
+     "y": 156,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g14",
+     "shape": "path",
+     "x": 249.0,
+     "y": 148,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g15",
+     "shape": "path",
+     "x": 267.5,
+     "y": 156,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g16",
+     "shape": "path",
+     "x": 286.0,
+     "y": 148,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "g17",
+     "shape": "path",
+     "x": 304.5,
+     "y": 156,
+     "d": "M0 -15L9 0L0 15L-9 0Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 258,
+     "y": 226,
+     "text": "Pavement: grind",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Long-necks** such as Diplodocus had thin pegs at the front of the mouth. They raked leaves off and swallowed them whole."
+    },
+    {
+     "md": "**Duckbills** packed hundreds of small teeth into one rough surface and ground up tough plants.",
+     "ask": "Didn't their teeth wear out?",
+     "more": "Yes, all the time. Dinosaurs kept growing new teeth all their lives. Diplodocus replaced each front tooth about once a month. That's why teeth are such common fossils.",
+     "set": {
+      "jb": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "g0": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "g4": {
+       "o": 1
+      },
+      "g5": {
+       "o": 1
+      },
+      "g6": {
+       "o": 1
+      },
+      "g7": {
+       "o": 1
+      },
+      "g8": {
+       "o": 1
+      },
+      "g9": {
+       "o": 1
+      },
+      "g10": {
+       "o": 1
+      },
+      "g11": {
+       "o": 1
+      },
+      "g12": {
+       "o": 1
+      },
+      "g13": {
+       "o": 1
+      },
+      "g14": {
+       "o": 1
+      },
+      "g15": {
+       "o": 1
+      },
+      "g16": {
+       "o": 1
+      },
+      "g17": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "peg",
+   "type": "choice",
+   "prompt": "Thin pegs at the front of the mouth, and none at the back. How did this animal eat?",
+   "options": [
+    "Raked leaves off and swallowed without chewing",
+    "Chewed each bite well",
+    "Tore meat"
+   ],
+   "answer": 0,
+   "explain": "No grinders, so no chewing. A huge gut did the rest.",
+   "feedback": [
+    null,
+    "Chewing takes teeth at the back.",
+    "Pegs like that would snap."
+   ],
+   "pic": {
+    "scene": "plant",
+    "frame": 0,
+    "set": {
+     "t1": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "t1": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "menu",
+   "type": "match",
+   "prompt": "Match the tooth to the job.",
+   "pairs": [
+    [
+     "Curved with a saw edge",
+     "Slicing meat"
+    ],
+    [
+     "Thin pegs",
+     "Raking leaves"
+    ],
+    [
+     "Hundreds packed tight",
+     "Grinding tough plants"
+    ],
+    [
+     "Beak in front, leaf shapes behind",
+     "Snipping low plants"
+    ]
+   ],
+   "explain": "Stegosaurus had that last kind: a beak, and small leaf-shaped cheek teeth."
+  },
+  {
+   "id": "clues",
+   "type": "scene",
+   "title": "Teeth aren't the only clue",
+   "alt": "A skull with eyes facing forward and one with eyes on the sides, seen from above.",
+   "items": [
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 92,
+     "y": 118,
+     "d": "M-30 40C-49.2 30.4 -35.2 25.4 -34 8C-32.8 -9.4 -33.2 -0.6 -26 -18C-18.8 -35.4 -20.8 -40.4 -10 -50C0.8 -59.6 -0.8 -59.6 10 -50C20.8 -40.4 18.8 -35.4 26 -18C33.2 -0.6 32.8 -9.4 34 8C35.2 25.4 49.2 30.4 30 40C10.8 49.6 -10.8 49.6 -30 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 74,
+     "y": 104,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 110,
+     "y": 104,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M74 104L40 20L130 20Z",
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 104L54 20L144 20Z",
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 252,
+     "y": 118,
+     "d": "M-22 40C-37.6 30.4 -29.4 25.4 -30 8C-30.6 -9.4 -29.4 -0.6 -24 -18C-18.6 -35.4 -22.8 -40.4 -12 -50C-1.2 -59.6 1.2 -59.6 12 -50C22.8 -40.4 18.6 -35.4 24 -18C29.4 -0.6 30.6 -9.4 30 8C29.4 25.4 37.6 30.4 22 40C6.4 49.6 -6.4 49.6 -22 40Z",
+     "color": "mint"
+    },
+    {
+     "id": "f1",
+     "shape": "ball",
+     "x": 222,
+     "y": 116,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "f2",
+     "shape": "ball",
+     "x": 282,
+     "y": 116,
+     "r": 8,
+     "color": "deep"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M222 116L176 60L176 170Z",
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M282 116L328 60L328 170Z",
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 92,
+     "y": 196,
+     "text": "Hunter",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 252,
+     "y": 196,
+     "text": "Hunted",
+     "size": 15
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 92,
+     "y": 218,
+     "text": "Judges distance",
+     "size": 14
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 252,
+     "y": 218,
+     "text": "Sees all around",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Seen from above. T. rex's eyes faced **forward**, so it could judge distance. Plant eaters had eyes on the **sides**, to watch for danger."
+    },
+    {
+     "md": "Claws, gut size, and bite marks on other bones all help. The best evidence is the last meal, still inside the ribs.",
+     "ask": "Has anyone found one?",
+     "more": "A young Gorgosaurus was found with the legs of two small feathered dinosaurs in its stomach. A Borealopelta, an armored dinosaur, still had its last meal of ferns."
+    }
+   ]
+  },
+  {
+   "id": "eyes",
+   "type": "choice",
+   "prompt": "A dinosaur's eyes both face forward. What did it gain?",
+   "options": [
+    "It could judge how far away something was",
+    "It could see behind itself",
+    "It could see in color"
+   ],
+   "answer": 0,
+   "explain": "Two overlapping views give depth, just like yours do. Close one eye and try to touch two fingertips.",
+   "feedback": [
+    null,
+    "That needs eyes on the sides.",
+    "Color has nothing to do with where the eyes point."
+   ],
+   "pic": {
+    "scene": "clues",
+    "frame": 0,
+    "set": {
+     "t1": {
+      "o": 0
+     },
+     "t2": {
+      "o": 0
+     },
+     "u1": {
+      "o": 0
+     },
+     "u2": {
+      "o": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Saw-edged blades mean {{meat}}. Pegs and packed grinders mean {{plants}}.",
+   "distractors": [
+    "fish",
+    "insects"
+   ],
+   "explain": "A tooth is shaped by its job."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Back to the three. Which one was the hunter?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "answer": 0,
+   "explain": "A is a blade. B is a peg for raking leaves. C is a leaf-shaped tooth for snipping plants.",
+   "feedback": [
+    null,
+    "That's a leaf raker's peg.",
+    "That one is for plants, like an iguana's."
+   ],
+   "pic": {
+    "scene": "jaw",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "h1": {
+     "text": "Meat"
+    },
+    "h2": {
+     "text": "Leaves"
+    },
+    "h3": {
+     "text": "Plants"
+    }
+   },
+   "shuffle": false,
+   "label": "Back to the teeth"
+  },
+  {
+   "id": "ph-trex",
+   "type": "choice",
+   "prompt": "![A long thick curved brown tooth on dark cloth](img/trex-tooth.webp)\n\nThis tooth is thick, curved and as long as a banana. What could it do that a thin blade couldn't?",
+   "options": [
+    "Bite through bone without snapping",
+    "Grind leaves",
+    "Float"
+   ],
+   "answer": 0,
+   "explain": "This is T. rex. Thin teeth break on bone. These didn't.",
+   "feedback": [
+    null,
+    "It has a point, not a grinding face.",
+    "Teeth sink."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ph-cama",
+   "type": "choice",
+   "prompt": "![A boxy skull with a row of chunky teeth and a large nose opening](img/camarasaurus.webp)\n\nA boxy skull with chunky, spoon-shaped teeth, on a long neck. What did it eat?",
+   "options": [
+    "Tough plants",
+    "Other dinosaurs",
+    "Fish"
+   ],
+   "answer": 0,
+   "explain": "Camarasaurus, a sauropod. Spoon-shaped teeth bit through coarser plants than pegs could.",
+   "feedback": [
+    null,
+    "There are no blades here.",
+    "Fish eaters have thin, pointed, gripping teeth."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "spino",
+   "type": "choice",
+   "prompt": "Spinosaurus had smooth, cone-shaped teeth, like a crocodile's. What do you think it ate a lot of?",
+   "options": [
+    "Fish",
+    "Ferns",
+    "Insects only"
+   ],
+   "answer": 0,
+   "explain": "Cones grip slippery things. Fish scales found in a close relative back it up.",
+   "feedback": [
+    null,
+    "Cones can't grind.",
+    "An animal that size would need a lot of insects."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "you",
+   "type": "choice",
+   "prompt": "Your mouth has both sharp front teeth and flat back teeth. What does that say about you?",
+   "options": [
+    "You eat both plants and meat",
+    "You eat only meat",
+    "You eat only plants"
+   ],
+   "answer": 0,
+   "explain": "An all-rounder's mouth. Paleontologists would read your skull the same way.",
+   "feedback": [
+    null,
+    "Then your back teeth would be blades.",
+    "Then you'd have mostly grinders."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "many",
+   "type": "truefalse",
+   "prompt": "A single dinosaur could leave behind hundreds of teeth.",
+   "answer": true,
+   "explain": "They shed and regrew teeth all their lives, so one animal could leave a long trail of them.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bite",
+   "type": "choice",
+   "prompt": "A Triceratops hip has deep round holes that match T. rex teeth, and the bone around them never healed. What happened?",
+   "options": [
+    "It was bitten as it died or after",
+    "It was bitten and lived for years",
+    "It fell on rocks"
+   ],
+   "answer": 0,
+   "explain": "Healed edges would mean it got away. No healing means it was a meal.",
+   "feedback": [
+    null,
+    "Then the bone would have grown back around the holes.",
+    "Rocks don't have the spacing of a T. rex jaw."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

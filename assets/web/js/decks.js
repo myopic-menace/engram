@@ -24,6 +24,8 @@
     if (!r || !r.ok) { ui.toast('Couldn\'t save: ' + ((r && r.error) || 'try again'), 4000); return false; }
     return true;
   }
+  /** A starter deck comes with the app. Its cards wait until its Study button is pressed, so nobody finds a pile they didn't ask for. */
+  function begun(cid) { var m = C()[cid]; return !m.starter || (m.cards || []).some(function (c) { return S().srs[key(cid, c.id)]; }); }
   /** Every finished card starts today. */
   function schedule(cid) {
     ready(cid).forEach(function (c) { var k = key(cid, c.id); if (!S().srs[k]) S().srs[k] = L.newItem(E.today()); });
@@ -31,7 +33,7 @@
   }
   /** With a test date, cards that would come back too late are moved up to the last days before it. */
   D.plan = function (only) {
-    (only ? [only] : D.list()).forEach(function (cid) {
+    (only ? [only] : D.list()).filter(begun).forEach(function (cid) {
       ready(cid).forEach(function (c) { var k = key(cid, c.id); if (!S().srs[k]) S().srs[k] = L.newItem(E.today()); });
       var t = C()[cid].test, its = {}; if (!t || t <= E.today()) return;
       ready(cid).forEach(function (c) { var it = S().srs[key(cid, c.id)]; if (it) its[key(cid, c.id)] = it; });
@@ -144,7 +146,7 @@
       html += '<div class="glass card dtest"><div class="row"><div class="grow"><b>' + (left ? n(left, 'day') : 'Today') + '</b><span>' + (left ? 'until the test' : 'is the test') + '</span></div><div><b>' + sl + '</b><span>of ' + ok + ' solid</span></div></div><div class="bar"><i style="width:' + (ok ? Math.round(sl / ok * 100) : 0) + '%"></i></div></div>';
     }
     var md = mode();
-    html += '<div class="glass card dstudy"><button class="btn primary block" data-study' + (ok ? '' : ' disabled') + '>' + ic('play', 18) + (due ? 'Study ' + n(due, 'card') : ok ? 'Practice ' + (ok === 1 ? '1 card' : 'all ' + ok) : 'Name your cards first') + '</button>' +
+    html += '<div class="glass card dstudy"><button class="btn primary block" data-study' + (ok ? '' : ' disabled') + '>' + ic('play', 18) + (due || (ok && !begun(cid)) ? 'Study ' + n(due || ok, 'card') : ok ? 'Practice ' + (ok === 1 ? '1 card' : 'all ' + ok) : 'Name your cards first') + '</button>' +
       '<div class="dmodes" role="group" aria-label="Study with">' + MODES.map(function (w) { return '<button data-mode="' + w[0] + '" aria-pressed="' + (md === w[0]) + '" class="' + (md === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div></div>';
     return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div><div class="glass card rowlist">' + cards.map(function (c) {
       return '<button class="course tap dcard" data-card="' + esc(c.id) + '">' + pic(cid, c, 'dthumb') + '<div class="grow"><div>' + (esc(c.front) || '<span class="muted">No name yet</span>') + '</div>' + (c.back ? '<div class="meta dclip">' + esc(c.back) + '</div>' : c.front ? '<div class="meta">No description yet</div>' : '') + '</div></button>';
@@ -176,6 +178,7 @@
       ]);
       return;
     }
+    if (!begun(cid)) schedule(cid);
     if (E.dueCount(cid)) E.Player.startReview(cid, mode);
     else E.Player.startPractice(ready(cid).map(function (c) { return key(cid, c.id); }), cid, mode);
   }
@@ -202,7 +205,7 @@
         var b = e.target.closest('[data-a]'); if (!b) return;
         var v = el.querySelector('input').value;
         if (b.dataset.a === '1') { if (!v || v <= E.today()) { ui.toast('Pick a day after today'); return; } m.test = v; } else delete m.test;
-        write(cid); D.plan(cid); E.save(); ui.closeSheet(); E.refresh();
+        write(cid); if (m.test) schedule(cid); D.plan(cid); E.save(); ui.closeSheet(); E.refresh();
       });
     });
   }
@@ -234,7 +237,7 @@
     go.onclick = function () {
       got.cards.forEach(function (c) { C()[cid].cards.push({ id: rid(), front: c.front, back: c.back, at: Date.now() }); });
       if (!write(cid)) return;
-      listText = got.skipped.join('\n'); schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
+      listText = got.skipped.join('\n'); if (begun(cid)) schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
       if (listText) E.refresh(); else E.back(); // lines that weren't cards stay, ready to be fixed
     };
   };
@@ -255,7 +258,7 @@
         read();
         if (JSON.stringify([c.front, c.back, c.img]) === was) return;
         if (isNew) { if (!c.front && !c.back && !c.img) return; C()[cid].cards.push(c); isNew = false; }
-        c.at = Date.now(); was = JSON.stringify([c.front, c.back, c.img]); write(cid); schedule(cid);
+        c.at = Date.now(); if (C()[cid].starter) c.mine = true; was = JSON.stringify([c.front, c.back, c.img]); write(cid); if (begun(cid)) schedule(cid);
       }
     };
     root.addEventListener('click', function (e) {
@@ -298,8 +301,8 @@
     var del = v.querySelector('[data-del]');
     if (del) del.onclick = function () {
       var cards = C()[cid].cards, at = cards.indexOf(c), k = key(cid, id), it = S().srs[k];
-      ed.gone = true; cards.splice(at, 1); delete S().srs[k]; delete S().miss[k]; write(cid); E.save(); E.haptic('tick'); E.back();
-      ui.actionToast('Card deleted', 'Undo', function () { if (!C()[cid]) return; if (!find(cid, id)) C()[cid].cards.splice(at, 0, c); if (it) S().srs[k] = it; write(cid); schedule(cid); E.refresh(); });
+      ed.gone = true; cards.splice(at, 1); if (C()[cid].starter) C()[cid].gone = (C()[cid].gone || []).concat(id); delete S().srs[k]; delete S().miss[k]; write(cid); E.save(); E.haptic('tick'); E.back();
+      ui.actionToast('Card deleted', 'Undo', function () { if (!C()[cid]) return; if (!find(cid, id)) C()[cid].cards.splice(at, 0, c); if (C()[cid].gone) C()[cid].gone = C()[cid].gone.filter(function (x) { return x !== id; }); if (it) S().srs[k] = it; write(cid); if (begun(cid)) schedule(cid); E.refresh(); });
     };
     if (!id) bindTabs(v, cid);
     if (!id && !c.front && !c.img) v.querySelector('[data-f="front"]').focus({ preventScroll: true });

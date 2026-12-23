@@ -1,0 +1,836 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gold",
+   "type": "scene",
+   "title": "You find a shiny yellow stone in a creek. Is it gold?",
+   "alt": "Two shiny yellow lumps side by side with a question mark between them.",
+   "items": [
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 176Q80 150 170 176T340 172V260H0Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 98,
+     "y": 122,
+     "d": "M-34 -10L-14 -34L16 -30L34 -6L22 24L-16 28Z",
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 242,
+     "y": 122,
+     "d": "M-30 -10C-24.6 -25 -22.8 -25 -6 -28C10.8 -31 14 -30.8 26 -20C38 -9.2 38.8 -6.4 34 8C29.2 22.4 27.4 23.8 10 28C-7.4 32.2 -12 33.4 -24 22C-36 10.6 -35.4 5 -30 -10Z",
+     "color": "amber"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "?",
+     "size": 40
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 98,
+     "y": 186,
+     "text": "",
+     "size": 15,
+     "color": "white"
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 242,
+     "y": 186,
+     "text": "",
+     "size": 15,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both of these glitter. One is worth a lot. The other is **pyrite**, called fool's gold, and it's worth almost nothing."
+    },
+    {
+     "md": "Color can fool you. So geologists test things that can't be faked. You'll do the same tests in a lab.",
+     "set": {
+      "la": {
+       "text": "Stone A"
+      },
+      "lb": {
+       "text": "Stone B"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hardness",
+   "type": "scene",
+   "title": "Test 1: What scratches it?",
+   "alt": "A scale from soft to hard, with a fingernail, a copper penny, glass and quartz marked on it.",
+   "items": [
+    {
+     "id": "bar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M37 120H303Q310 120 310 127V127Q310 134 303 134H37Q30 134 30 127V127Q30 120 37 120Z",
+     "color": "slate"
+    },
+    {
+     "id": "k0",
+     "shape": "ball",
+     "x": 30.0,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 61.1,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 92.2,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 123.30000000000001,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k4",
+     "shape": "ball",
+     "x": 154.4,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k5",
+     "shape": "ball",
+     "x": 185.5,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k6",
+     "shape": "ball",
+     "x": 216.60000000000002,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k7",
+     "shape": "ball",
+     "x": 247.70000000000002,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k8",
+     "shape": "ball",
+     "x": 278.8,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k9",
+     "shape": "ball",
+     "x": 309.90000000000003,
+     "y": 127,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 30,
+     "y": 158,
+     "text": "Soft",
+     "size": 14
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 310,
+     "y": 158,
+     "text": "Hard",
+     "size": 14
+    },
+    {
+     "id": "fn",
+     "shape": "ball",
+     "x": 76.65,
+     "y": 127,
+     "r": 10,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 76,
+     "y": 100,
+     "text": "Fingernail 2.5",
+     "size": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "gl",
+     "shape": "ball",
+     "x": 169.95000000000002,
+     "y": 127,
+     "r": 10,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 170,
+     "y": 100,
+     "text": "Glass 5.5",
+     "size": 13,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "au",
+     "shape": "ball",
+     "x": 84.42500000000001,
+     "y": 127,
+     "r": 10,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 96,
+     "y": 184,
+     "text": "Gold about 3",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "py",
+     "shape": "ball",
+     "x": 193.275,
+     "y": 127,
+     "r": 10,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 206,
+     "y": 184,
+     "text": "Pyrite about 6",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "Mohs scale: 1 talc to 10 diamond",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The harder thing always scratches the softer one. The **Mohs scale** ranks minerals from 1, talc, to 10, diamond."
+    },
+    {
+     "md": "You carry a test kit with you. Your fingernail is about 2.5, and window glass is about 5.5.",
+     "set": {
+      "fn": {
+       "o": 1
+      },
+      "fl": {
+       "o": 1
+      },
+      "gl": {
+       "o": 1
+      },
+      "gt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Pyrite scratches glass. Gold doesn't come close. It's so soft that a steel pin dents it.",
+     "set": {
+      "fn": {
+       "o": 0
+      },
+      "fl": {
+       "o": 0
+      },
+      "au": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "py": {
+       "o": 1
+      },
+      "pt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scratch",
+   "type": "choice",
+   "prompt": "Mineral X scratches glass, and quartz scratches mineral X. How hard is X?",
+   "options": [
+    "Between glass and quartz",
+    "Softer than glass",
+    "Harder than quartz"
+   ],
+   "answer": 0,
+   "explain": "Glass is about 5.5 and quartz is 7, so X is about 6 to 7. You've trapped it between two things you know.",
+   "feedback": [
+    null,
+    "It scratched the glass, so it's the harder of the two.",
+    "Quartz left a mark on it, so quartz wins."
+   ],
+   "pic": {
+    "scene": "hardness",
+    "frame": 0,
+    "set": {
+     "gl": {
+      "o": 1
+     },
+     "gt": {
+      "o": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "streak",
+   "type": "scene",
+   "title": "Test 2: What color is its dust?",
+   "alt": "A white tile with two streaks: one golden, one greenish black.",
+   "items": [
+    {
+     "id": "tile",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 96H270Q280 96 280 106V178Q280 188 270 188H70Q60 188 60 178V106Q60 96 70 96Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 104,
+     "y": 112,
+     "d": "M-20 -6L-8 -20L10 -18L20 -4L12 14L-10 16Z",
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 232,
+     "y": 112,
+     "d": "M-18 -6C-15 -14.7 -14.2 -14.2 -4 -16C6.2 -17.8 8.8 -18 16 -12C23.2 -6 23 -4.4 20 4C17 12.4 16.2 13.3 6 16C-4.2 18.7 -6.8 19.6 -14 13C-21.2 6.4 -21 2.7 -18 -6Z",
+     "color": "amber"
+    },
+    {
+     "id": "sa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 126V172",
+     "color": "slate",
+     "line": 11,
+     "o": 0
+    },
+    {
+     "id": "sb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 126V172",
+     "color": "amber",
+     "line": 11,
+     "o": 0
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 104,
+     "y": 214,
+     "text": "Pyrite",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 232,
+     "y": 214,
+     "text": "Gold",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 64,
+     "text": "A rough white tile",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drag the stone across a rough white tile. It leaves a line of powder, called its **streak**."
+    },
+    {
+     "md": "Pyrite's streak is greenish **black**. Gold's streak is **gold**. The outside can tarnish, but the powder doesn't lie.",
+     "set": {
+      "sa": {
+       "o": 1
+      },
+      "sb": {
+       "o": 1
+      },
+      "la": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "a": {
+       "y": 176
+      },
+      "b": {
+       "y": 176
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "streaktest",
+   "type": "choice",
+   "prompt": "Your yellow stone leaves a black streak. What is it?",
+   "options": [
+    "Pyrite",
+    "Gold",
+    "You can't tell"
+   ],
+   "answer": 0,
+   "explain": "Gold leaves a golden streak. Black powder rules it out at once.",
+   "pic": {
+    "scene": "streak",
+    "frame": 0,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "sb": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      }
+     },
+     "note": "This is gold's streak. Yours was black."
+    },
+    "2": {
+     "set": {},
+     "note": "The powder settles it. That's what makes streak such a good test."
+    }
+   },
+   "after": {
+    "sa": {
+     "o": 1
+    },
+    "la": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "breaks",
+   "type": "scene",
+   "title": "Test 3: How does it break?",
+   "alt": "A mineral cube splits into smaller cubes. A quartz lump breaks with a curved, uneven face.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 86,
+     "y": 110,
+     "d": "M-26 -26H26V26H-26Z",
+     "color": "mint"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 86,
+     "y": 110,
+     "d": "M-24 -26H-4Q-2 -26 -2 -24V24Q-2 26 -4 26H-24Q-26 26 -26 24V-24Q-26 -26 -24 -26Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 86,
+     "y": 110,
+     "d": "M4 -26H24Q26 -26 26 -24V24Q26 26 24 26H4Q2 26 2 24V-24Q2 -26 4 -26Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "q1",
+     "shape": "path",
+     "x": 248,
+     "y": 110,
+     "d": "M-34 -8C-32.2 -26 -27.6 -25.4 -12 -32C3.6 -38.6 4.2 -39 18 -30C31.8 -21 33.4 -19.4 34 -2C34.6 15.4 35.6 19 20 28C4.4 37 -1.8 38.8 -18 28C-34.2 17.2 -35.8 10 -34 -8Z",
+     "color": "white"
+    },
+    {
+     "id": "q2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 82C240.2 88.6 248.8 87.8 250 104C251.2 120.2 243 126.4 240 136",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "q3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M248 84C252.2 90.6 260.8 91 262 106C263.2 121 255 125.6 252 134",
+     "color": "slate",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 86,
+     "y": 190,
+     "text": "Halite (salt)",
+     "size": 15
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 248,
+     "y": 190,
+     "text": "Quartz",
+     "size": 15
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 86,
+     "y": 212,
+     "text": "Flat sides",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 248,
+     "y": 212,
+     "text": "Curved, like glass",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **mineral** is a natural solid whose atoms sit in a neat repeating pattern. That pattern decides how it breaks."
+    },
+    {
+     "md": "Salt splits along flat planes, again and again. That's **cleavage**. Quartz has none, so it **fractures** in curves.",
+     "ask": "What other tests are there?",
+     "more": "How it shines (its **luster**: metallic, glassy, dull), how heavy it feels, whether a magnet sticks (magnetite), and whether it fizzes in weak acid (calcite).",
+     "set": {
+      "c1": {
+       "o": 0
+      },
+      "c2": {
+       "o": 1,
+       "x": 76
+      },
+      "c3": {
+       "o": 1,
+       "x": 96
+      },
+      "q2": {
+       "o": 1
+      },
+      "q3": {
+       "o": 1
+      },
+      "m1": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breaktest",
+   "type": "choice",
+   "prompt": "You tap a clear mineral and it falls apart into little boxes with flat sides. What did you just see?",
+   "options": [
+    "Cleavage",
+    "Fracture",
+    "Streak"
+   ],
+   "answer": 0,
+   "explain": "Flat, repeating breaks follow the pattern of the atoms.",
+   "feedback": [
+    null,
+    "Fracture is the uneven kind of break.",
+    "Streak is the color of its powder."
+   ],
+   "pic": {
+    "scene": "breaks",
+    "frame": 0,
+    "set": {
+     "q1": {
+      "o": 0
+     },
+     "l2": {
+      "o": 0
+     },
+     "l1": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "c1": {
+     "o": 0
+    },
+    "c2": {
+     "o": 1,
+     "x": 72
+    },
+    "c3": {
+     "o": 1,
+     "x": 100
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "To name a mineral, test its {{hardness}}, its {{streak}} and how it {{breaks}}. Color comes last.",
+   "distractors": [
+    "price",
+    "size"
+   ],
+   "explain": "Quartz alone can be clear, purple, pink, brown or white."
+  },
+  {
+   "id": "tests",
+   "type": "match",
+   "prompt": "Match the mineral to its giveaway.",
+   "pairs": [
+    [
+     "Magnetite",
+     "A magnet sticks to it"
+    ],
+    [
+     "Calcite",
+     "Fizzes in weak acid"
+    ],
+    [
+     "Talc",
+     "Your nail scratches it"
+    ],
+    [
+     "Quartz",
+     "Scratches glass, no flat breaks"
+    ]
+   ],
+   "explain": "These four are in nearly every geology lab."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So, is your stone gold? What's the best first check?",
+   "options": [
+    "Rub it on a rough white tile",
+    "See how shiny it is",
+    "Look closely at the color"
+   ],
+   "answer": 0,
+   "explain": "A black streak means pyrite. A golden streak, and a stone soft enough to dent, means you should keep looking in that creek.",
+   "feedback": [
+    null,
+    "Pyrite is often shinier than gold.",
+    "That's how fool's gold got its name."
+   ],
+   "label": "Back at the creek"
+  },
+  {
+   "id": "ph-pyrite",
+   "type": "choice",
+   "prompt": "![A cluster of brassy yellow metallic crystals with sharp flat faces](img/pyrite.webp)\n\nThis has sharp, blocky crystals and a brassy shine. Which mineral?",
+   "options": [
+    "Pyrite",
+    "Gold",
+    "Sulfur"
+   ],
+   "answer": 0,
+   "explain": "Pyrite grows in cubes and other sharp shapes. Gold turns up as soft, rounded nuggets and flakes.",
+   "feedback": [
+    null,
+    "Gold is soft and rarely has crisp edges like these.",
+    "Sulfur is bright yellow but not metallic."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ph-calcite",
+   "type": "choice",
+   "prompt": "A clear mineral looks like quartz, but a drop of weak acid makes it fizz. What is it?",
+   "options": [
+    "Calcite",
+    "Quartz",
+    "Halite"
+   ],
+   "answer": 0,
+   "explain": "Calcite gives off CO₂ in acid. Limestone and marble are made of it, so they fizz too.",
+   "feedback": [
+    null,
+    "Quartz doesn't react to weak acid at all.",
+    "Halite dissolves in water, but it doesn't fizz."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ph-amethyst",
+   "type": "choice",
+   "prompt": "![A cluster of pointed purple crystals](img/amethyst.webp)\n\nAmethyst is purple quartz. What will it do to a piece of glass?",
+   "options": [
+    "Scratch it",
+    "Get scratched by it",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "It's still quartz, hardness 7. The color comes from a trace of iron.",
+   "feedback": [
+    null,
+    "Glass is only about 5.5.",
+    "One of the two is always harder."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "salt",
+   "type": "choice",
+   "prompt": "You look at table salt under a magnifier. What shape are the grains?",
+   "options": [
+    "Tiny cubes",
+    "Long needles",
+    "Round beads"
+   ],
+   "answer": 0,
+   "explain": "Salt is the mineral halite, and it breaks and grows in cubes.",
+   "feedback": [
+    null,
+    "Its atoms are stacked in a square pattern.",
+    "A round grain would have no flat breaks."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "icemin",
+   "type": "truefalse",
+   "prompt": "Coal is made from old plants, so by the usual rule it isn't a mineral.",
+   "answer": true,
+   "explain": "A mineral has a set recipe and a repeating atom pattern. Coal has neither. It's a rock.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pencil",
+   "type": "choice",
+   "prompt": "The \"lead\" in a pencil is the mineral graphite. What does writing with it use?",
+   "options": [
+    "Its streak",
+    "Its magnetism",
+    "Its hardness"
+   ],
+   "answer": 0,
+   "explain": "You're reading a streak right now if you take notes by hand.",
+   "feedback": [
+    null,
+    "Graphite isn't magnetic.",
+    "It works because it's soft, not hard."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -367,12 +367,24 @@ public final class CourseStore {
         }
     }
 
-    /** Importing a newer copy of a deck adds to it: cards that only exist on this phone stay, with their pictures. */
+    /** Importing a newer copy of a deck adds to it: cards that only exist on this phone stay, with their pictures, and so do its test date
+        and what it shows first. A deck that came with the app also keeps its name, the cards changed here, and stays without the ones deleted here. */
     private void keepOwnCards(File old, JSONObject m, File tmp) throws IOException {
         try {
             JSONObject o = readManifest(old);
             JSONArray mine = o.optJSONArray("cards"), cs = m.getJSONArray("cards");
             if (!o.optBoolean("deck", false) || mine == null) return;
+            for (String k : new String[]{"test", "ask"}) if (!m.has(k) && o.has(k)) m.put(k, o.get(k));
+            if (m.optBoolean("starter", false)) {
+                m.put("title", o.optString("title", m.getString("title")));
+                Set<String> drop = new HashSet<>();
+                JSONArray gone = o.optJSONArray("gone");
+                if (gone != null) { m.put("gone", gone); for (int i = 0; i < gone.length(); i++) drop.add(gone.getString(i)); }
+                for (int i = 0; i < mine.length(); i++) if (mine.getJSONObject(i).optBoolean("mine", false)) drop.add(mine.getJSONObject(i).optString("id"));
+                JSONArray left = new JSONArray();
+                for (int i = 0; i < cs.length(); i++) if (!drop.contains(cs.getJSONObject(i).getString("id"))) left.put(cs.getJSONObject(i));
+                m.put("cards", cs = left);
+            }
             Set<String> have = new HashSet<>();
             for (int i = 0; i < cs.length(); i++) have.add(cs.getJSONObject(i).getString("id"));
             for (int i = 0; i < mine.length(); i++) {

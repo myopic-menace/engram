@@ -108,6 +108,15 @@ public class CourseStoreTest {
         check(r.optBoolean("replaced") && dc.length() == 3 && dm.getJSONArray("units").length() == 0, "import merges own cards: " + dm);
         check(dc.getJSONObject(0).getString("id").equals("granite") && dc.getJSONObject(1).getString("id").equals("granite-2"), "steady ids: " + dc);
         check(dc.getJSONObject(2).getString("img").equals("img/2-b.webp") && other.resolve("deck.a", "img/2-b.webp") != null, "own picture kept beside a same-named one: " + dc);
+        // a deck that comes with the app: an update keeps the test date, the name, changed cards and deletions made here
+        String st0 = "{\"format\":1,\"id\":\"deck.s\",\"title\":\"Fossils\",\"deck\":true,\"starter\":true,\"version\":\"1.0.0\",\"cards\":[{\"id\":\"a\",\"front\":\"A\",\"back\":\"1\",\"img\":\"img/a.webp\"},{\"id\":\"b\",\"front\":\"B\",\"back\":\"1\"},{\"id\":\"c\",\"front\":\"C\",\"back\":\"1\"}]}";
+        s.importZip(zip(tmp, "st0.zip", new String[][]{{"course.json", st0}, {"img/a.webp", "x"}}));
+        s.saveDeck("{\"format\":1,\"id\":\"deck.s\",\"title\":\"My fossils\",\"deck\":true,\"starter\":true,\"version\":\"1.0.0\",\"test\":\"2027-02-01\",\"ask\":\"text\",\"gone\":[\"c\"],\"units\":[],\"cards\":[{\"id\":\"a\",\"front\":\"A\",\"back\":\"mine\",\"img\":\"img/a.webp\",\"mine\":true},{\"id\":\"b\",\"front\":\"B\",\"back\":\"1\"}]}");
+        r = s.importZip(zip(tmp, "st1.zip", new String[][]{{"course.json", st0.replace("1.0.0", "1.1.0").replace("\"back\":\"1\"", "\"back\":\"2\"").replace("}]}", "},{\"id\":\"d\",\"front\":\"D\",\"back\":\"2\"}]}")}, {"img/a.webp", "x"}}), true);
+        dm = new JSONObject(new String(Files.readAllBytes(s.resolve("deck.s", "course.json").toPath()), "UTF-8")); dc = dm.getJSONArray("cards");
+        StringBuilder sb = new StringBuilder(); for (int i = 0; i < dc.length(); i++) sb.append(dc.getJSONObject(i).getString("id")).append(dc.getJSONObject(i).getString("back")).append(' ');
+        check(r.optBoolean("replaced") && sb.toString().equals("b2 d2 amine ") && dm.getString("title").equals("My fossils") && dm.getString("test").equals("2027-02-01") && dm.getString("ask").equals("text") && dm.getString("version").equals("1.1.0"), "starter deck update keeps what was changed here: " + dm);
+        check(s.resolve("deck.s", dc.getJSONObject(2).getString("img")) != null, "the changed card keeps its picture"); s.delete("deck.s");
         File bk2 = new File(tmp, "backup2.zip"); try (OutputStream o = new FileOutputStream(bk2)) { s.exportBackup("{\"v\":4}", o); }
         CourseStore s5 = new CourseStore(Files.createTempDirectory("cs4").toFile()); s5.importBackup(bk2);
         check(s5.resolve("deck.a", "img/b.webp") != null && s5.resolve("deck.a", "course.json") != null, "backup carries decks and pictures");

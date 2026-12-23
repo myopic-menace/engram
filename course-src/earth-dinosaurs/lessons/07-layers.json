@@ -1,0 +1,648 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cliff",
+   "type": "scene",
+   "title": "Which happened first?",
+   "alt": "A cliff with four layers, a slanted crack, and a vertical band of dark rock.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 200H308Q310 200 310 202V232Q310 234 308 234H32Q30 234 30 232V202Q30 200 32 200Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 168H308Q310 168 310 170V198Q310 200 308 200H32Q30 200 30 198V170Q30 168 32 168Z",
+     "color": "sand"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 136H308Q310 136 310 138V166Q310 168 308 168H32Q30 168 30 166V138Q30 136 32 136Z",
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 104H308Q310 104 310 106V134Q310 136 308 136H32Q30 136 30 134V106Q30 104 32 104Z",
+     "color": "sky"
+    },
+    {
+     "id": "dk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 234L228 234L222 104L208 104Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 72H308Q310 72 310 74V102Q310 104 308 104H32Q30 104 30 102V74Q30 72 32 72Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "A cliff by the road",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Four layers of rock, stacked like blankets. Nobody was there when they formed. How could you work out the order?"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "type": "scene",
+   "title": "Rule 1: the bottom is oldest",
+   "alt": "Layers land one by one, each on top of the last.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 190H308Q310 190 310 192V222Q310 224 308 224H32Q30 224 30 222V192Q30 190 32 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 156H308Q310 156 310 158V188Q310 190 308 190H32Q30 190 30 188V158Q30 156 32 156Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 122H308Q310 122 310 124V154Q310 156 308 156H32Q30 156 30 154V124Q30 122 32 122Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 88H308Q310 88 310 90V120Q310 122 308 122H32Q30 122 30 120V90Q30 88 32 88Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 213,
+     "text": "1",
+     "size": 15
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 179,
+     "text": "2",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 170,
+     "y": 145,
+     "text": "3",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 170,
+     "y": 111,
+     "text": "4",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "old",
+     "shape": "text",
+     "x": 268,
+     "y": 213,
+     "text": "Oldest",
+     "size": 14
+    },
+    {
+     "id": "yng",
+     "shape": "text",
+     "x": 268,
+     "y": 111,
+     "text": "Youngest",
+     "size": 14,
+     "color": "ink",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sand and mud settle flat, one layer at a time. This one landed first."
+    },
+    {
+     "md": "Each new layer lands on top. You can't slide a layer in underneath.",
+     "ask": "Does this rule have a name?",
+     "more": "**Superposition.** It was written down in 1669 by Nicolas Steno, a Danish doctor who got interested in rocks after cutting up a shark's head and recognizing its teeth in stones.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      },
+      "yng": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tooth",
+   "type": "choice",
+   "prompt": "You find one tooth in layer 2 and another in layer 4. Which animal lived first?",
+   "options": [
+    "The one in layer 2",
+    "The one in layer 4",
+    "You can't tell"
+   ],
+   "answer": 0,
+   "explain": "Lower layer, earlier life.",
+   "pic": {
+    "scene": "stack",
+    "frame": 1,
+    "set": {}
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "d": {
+       "o": 0.25
+      },
+      "n4": {
+       "o": 0.3
+      }
+     },
+     "note": "Layer 4 hadn't landed yet when layer 2 was the ground."
+    },
+    "2": {
+     "set": {},
+     "note": "Look at the order they landed in: 1, 2, 3, 4."
+    }
+   }
+  },
+  {
+   "id": "cross",
+   "type": "scene",
+   "title": "Rule 2: what cuts is younger",
+   "alt": "Melted rock cuts up through three layers. Then a fourth layer covers its top.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 190H308Q310 190 310 192V222Q310 224 308 224H32Q30 224 30 222V192Q30 190 32 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 156H308Q310 156 310 158V188Q310 190 308 190H32Q30 190 30 188V158Q30 156 32 156Z",
+     "color": "sand"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 122H308Q310 122 310 124V154Q310 156 308 156H32Q30 156 30 154V124Q30 122 32 122Z",
+     "color": "coral"
+    },
+    {
+     "id": "dk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 250L172 250L168 88L154 88Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 88H308Q310 88 310 90V120Q310 122 308 122H32Q30 122 30 120V90Q30 88 32 88Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "tk",
+     "shape": "text",
+     "x": 222,
+     "y": 60,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three layers are already here."
+    },
+    {
+     "md": "Melted rock pushes up through them and hardens. It can't cut what isn't there yet, so it's **younger** than all three.",
+     "set": {
+      "dk": {
+       "o": 1
+      },
+      "tk": {
+       "text": "Youngest"
+      }
+     }
+    },
+    {
+     "md": "Then a new layer lands across the top. The band stops at it, so this layer came **last**.",
+     "ask": "What about cracks?",
+     "more": "Same rule. A crack that breaks a layer is younger than the layer. A crack where the two sides have moved is called a **fault**.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "tk": {
+       "text": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dike",
+   "type": "choice",
+   "prompt": "In this picture, what is the youngest?",
+   "options": [
+    "The top layer",
+    "The band of melted rock",
+    "The bottom layer"
+   ],
+   "answer": 0,
+   "explain": "The band is younger than what it cuts, and the top layer is younger still, because it covers the band.",
+   "feedback": [
+    null,
+    "The band stops at the top layer. If it were younger, it would cut through.",
+    "The bottom layer landed first of all."
+   ],
+   "pic": {
+    "scene": "cross",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "gap",
+   "type": "scene",
+   "title": "Rule 3: watch for missing time",
+   "alt": "Tilted layers are worn flat, then new flat layers cover them.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 70H310V240H30Z",
+     "color": "deep",
+     "o": 0.35
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-30 240L27 240L107 130L50 130Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 240L83 240L163 130L106 130Z",
+     "color": "sand",
+     "s": 1
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 240L139 240L219 130L162 130Z",
+     "color": "coral",
+     "s": 1
+    },
+    {
+     "id": "t3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M138 240L195 240L275 130L218 130Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "t4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M194 240L251 240L331 130L274 130Z",
+     "color": "sand",
+     "s": 1
+    },
+    {
+     "id": "t5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 240L307 240L387 130L330 130Z",
+     "color": "coral",
+     "s": 1
+    },
+    {
+     "id": "mk1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-20 60H30V250H-20Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 98H308Q310 98 310 100V128Q310 130 308 130H32Q30 130 30 128V100Q30 98 32 98Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 66H308Q310 66 310 68V96Q310 98 308 98H32Q30 98 30 96V68Q30 66 32 66Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "wv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 130Q60 122 100 131T180 129T250 132T310 129",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Layers start out flat. These are tilted, so something **bent them after** they formed."
+    },
+    {
+     "md": "Then weather wore their tops off. Whatever used to be up there is gone.",
+     "set": {
+      "wv": {
+       "o": 1
+      },
+      "mt": {
+       "text": "Worn flat"
+      }
+     }
+    },
+    {
+     "md": "Later, new flat layers covered the cut. That wavy line can hide millions of missing years.",
+     "ask": "What is that line called?",
+     "more": "An **unconformity**. In the Grand Canyon one of them, the Great Unconformity, hides up to a billion years or more.",
+     "set": {
+      "x": {
+       "o": 1
+      },
+      "y": {
+       "o": 1
+      },
+      "mt": {
+       "text": "New layers on top"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "type": "order",
+   "prompt": "A cliff has tilted layers, worn flat, with level layers on top. Put it in order.",
+   "items": [
+    "Flat layers settle",
+    "They get tilted",
+    "Weather wears the tops off",
+    "New flat layers settle on top"
+   ],
+   "explain": "Every tilted cliff is a story in at least these four steps."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Lower layers are {{older}}. Anything that cuts across a layer is {{younger}} than it.",
+   "distractors": [
+    "thicker",
+    "harder"
+   ],
+   "explain": "With these two rules you can put most cliffs in order."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A cliff has four layers. A crack goes through the lower three and stops at the top one. When did it crack?",
+   "options": [
+    "After the third layer and before the fourth",
+    "After all four layers",
+    "Before any layer"
+   ],
+   "answer": 0,
+   "explain": "It cuts the lower three, so it's younger than them. The fourth covers it unbroken.",
+   "feedback": [
+    null,
+    "Then it would run through the top layer too.",
+    "There was nothing there to crack yet."
+   ],
+   "label": "Back to the cliff"
+  },
+  {
+   "id": "laundry",
+   "type": "choice",
+   "prompt": "Your laundry basket has Monday's shirt at the bottom and Friday's on top. Which rock rule is that?",
+   "options": [
+    "Superposition",
+    "Cross-cutting",
+    "Cleavage"
+   ],
+   "answer": 0,
+   "explain": "The oldest thing is on the bottom, as long as nobody flips the basket.",
+   "feedback": [
+    null,
+    "Nothing is cut here. Things are stacked.",
+    "That's about how minerals break."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flip",
+   "type": "choice",
+   "prompt": "Can older rock ever end up on top of younger rock?",
+   "options": [
+    "Yes, if a collision folds or shoves it over",
+    "No, never",
+    "Only under water"
+   ],
+   "answer": 0,
+   "explain": "Mountain building can flip a stack. Geologists look for clues such as upside-down ripples and footprints.",
+   "feedback": [
+    null,
+    "The rule is about how layers land. Later events can move them.",
+    "Water doesn't matter here. Force does."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pebble",
+   "type": "choice",
+   "prompt": "A layer of conglomerate holds pebbles of pink granite. Which is older?",
+   "options": [
+    "The granite",
+    "The conglomerate",
+    "They're the same age"
+   ],
+   "answer": 0,
+   "explain": "The granite had to exist, break up and roll before its pebbles could be buried.",
+   "feedback": [
+    null,
+    "You can't build with pieces that don't exist yet.",
+    "The pieces must come first."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "road",
+   "type": "choice",
+   "prompt": "A road crew cuts through a hill, and then a paint line crosses the new road. What came last?",
+   "options": [
+    "The paint line",
+    "The road cut",
+    "The hill"
+   ],
+   "answer": 0,
+   "explain": "What crosses or covers something came after it. It works on streets as well as rocks.",
+   "feedback": [
+    null,
+    "You can't paint a road that isn't there.",
+    "The hill had to be there to be cut."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "depth",
+   "type": "truefalse",
+   "prompt": "A fossil found 10 feet down is always older than one found 5 feet down, anywhere on Earth.",
+   "answer": false,
+   "explain": "The rule only works within one stack of layers. Layers build up at different speeds in different places, and some get worn away.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fault",
+   "type": "choice",
+   "prompt": "A fault breaks a coal seam. The gravel on top isn't broken. Which is the youngest?",
+   "options": [
+    "The gravel",
+    "The fault",
+    "The coal"
+   ],
+   "answer": 0,
+   "explain": "Coal, then fault, then gravel.",
+   "feedback": [
+    null,
+    "It doesn't cut the gravel, so the gravel came after it.",
+    "The coal was broken, so it was there first."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

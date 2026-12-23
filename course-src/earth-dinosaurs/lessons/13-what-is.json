@@ -1,0 +1,696 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "who",
+   "type": "scene",
+   "title": "Which of these is a dinosaur?",
+   "alt": "Four silhouettes: a flying pterosaur, a sail-backed animal, a horned Triceratops, and a bird.",
+   "items": [
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 92,
+     "y": 62,
+     "d": "M0 -6C15.6 -6 8.6 -17.6 26 -26C43.4 -34.4 34.6 -34.6 58 -34C81.4 -33.4 99.2 -30.6 104 -24C108.8 -17.4 91.4 -18.6 74 -12C56.6 -5.4 61 -8 46 -2C31 4 34.8 2.6 24 8C13.2 13.4 16 9.4 10 16C4 22.6 8.2 25.8 4 30C-0.2 34.2 0.2 34.2 -4 30C-8.2 25.8 -4 22.6 -10 16C-16 9.4 -13.2 13.4 -24 8C-34.8 2.6 -31 4 -46 -2C-61 -8 -56.6 -5.4 -74 -12C-91.4 -18.6 -108.8 -17.4 -104 -24C-99.2 -30.6 -81.4 -33.4 -58 -34C-34.6 -34.6 -43.4 -34.4 -26 -26C-8.6 -17.6 -15.6 -6 0 -6ZM-6 -2C-9 -7.4 -1.8 -8.4 -3 -18C-4.2 -27.6 -10.3 -30.4 -10 -34C-9.7 -37.6 -6.2 -33 -2 -30C2.2 -27 -3.2 -21 4 -24C11.2 -27 20.8 -43 22 -40C23.2 -37 12.5 -26 8 -14C3.5 -2 11.2 -3.6 7 0C2.8 3.6 -3 3.4 -6 -2Z",
+     "color": "sky",
+     "s": 0.62
+    },
+    {
+     "id": "dm",
+     "shape": "path",
+     "x": 92,
+     "y": 168,
+     "d": "M-104 22C-102.2 19.6 -90 20.2 -72 16C-54 11.8 -62.6 11.6 -44 8C-25.4 4.4 -30.4 5.2 -10 4C10.4 2.8 7.8 5.8 24 4C40.2 2.2 33.8 2.8 44 -2C54.2 -6.8 47.8 -9.6 58 -12C68.2 -14.4 66.6 -13.6 78 -10C89.4 -6.4 91.2 -6.6 96 0C100.8 6.6 100.6 7.8 94 12C87.4 16.2 86 12.8 74 14C62 15.2 67.2 13 54 16C40.8 19 49.2 21 30 24C10.8 27 12.8 26 -10 26C-32.8 26 -25.6 24.6 -46 24C-66.4 23.4 -60.6 24.6 -78 24C-95.4 23.4 -105.8 24.4 -104 22ZM-42 8C-62.4 -2.2 -44.2 -12 -34 -30C-23.8 -48 -23.6 -48.4 -8 -52C7.6 -55.6 5.4 -58.8 18 -42C30.6 -25.2 52 -11 34 4C16 19 -21.6 18.2 -42 8ZM34 16C41.8 16.6 43.8 19.4 48 26C52.2 32.6 43.8 32.9 48 38C52.2 43.1 58.4 39.7 62 43C65.6 46.3 66.6 47.5 60 49C53.4 50.5 47.2 52.5 40 48C32.8 43.5 41.4 41.2 36 34C30.6 26.8 22.6 29.4 22 24C21.4 18.6 26.2 15.4 34 16ZM-34 18C-25.6 20.4 -25.6 23.4 -22 30C-18.4 36.6 -26.2 35.8 -22 40C-17.8 44.2 -11.6 41 -8 44C-4.4 47 -2.2 48.5 -10 50C-17.8 51.5 -26.2 53.8 -34 49C-41.8 44.2 -31.2 42.1 -36 34C-40.8 25.9 -50.6 26.8 -50 22C-49.4 17.2 -42.4 15.6 -34 18Z",
+     "color": "coral",
+     "s": 0.72
+    },
+    {
+     "id": "tc",
+     "shape": "path",
+     "x": 250,
+     "y": 168,
+     "d": "M-98 18C-100.4 15 -91.4 13 -80 4C-68.6 -5 -73.8 -3.6 -60 -12C-46.2 -20.4 -50.2 -19.8 -34 -24C-17.8 -28.2 -21.6 -26.6 -6 -26C9.6 -25.4 8.4 -17.8 18 -22C27.6 -26.2 19.4 -32.2 26 -40C32.6 -47.8 32.8 -48.6 40 -48C47.2 -47.4 45.2 -45.2 50 -38C54.8 -30.8 49.4 -23.4 56 -24C62.6 -24.6 62.4 -32.2 72 -40C81.6 -47.8 86.8 -53.6 88 -50C89.2 -46.4 80.2 -37.6 76 -28C71.8 -18.4 72.2 -22.2 74 -18C75.8 -13.8 77.8 -12.8 82 -14C86.2 -15.2 85.6 -23.8 88 -22C90.4 -20.2 88.2 -15.8 90 -8C91.8 -0.2 95.8 -0.8 94 4C92.2 8.8 91.8 6.2 84 8C76.2 9.8 77.6 8.8 68 10C58.4 11.2 59.8 10.2 52 12C44.2 13.8 46.2 10.6 42 16C37.8 21.4 39.2 20.1 38 30C36.8 39.9 43.4 43 38 49C32.6 55 25.4 55.1 20 50C14.6 44.9 22.4 41.6 20 32C17.6 22.4 21 21.6 12 18C3 14.4 1.4 20 -10 20C-21.4 20 -20.6 13.8 -26 18C-31.4 22.2 -28 24.4 -28 34C-28 43.6 -20.6 45.2 -26 50C-31.4 54.8 -40 55.4 -46 50C-52 44.6 -43.6 42.8 -46 32C-48.4 21.2 -46.2 19.4 -54 14C-61.8 8.6 -58.8 12.8 -72 14C-85.2 15.2 -95.6 21 -98 18ZM14 10C17.6 16 9.8 18.6 8 30C6.2 41.4 12.2 42.6 8 48C3.8 53.4 -1.8 54 -6 48C-10.2 42 -6.6 39.4 -6 28C-5.4 16.6 -10 15.4 -4 10C2 4.6 10.4 4 14 10ZM-34 10C-31.6 16.6 -44.6 16.6 -50 28C-55.4 39.4 -46.6 42 -52 48C-57.4 54 -63.8 54.6 -68 48C-72.2 41.4 -69 38.6 -66 26C-63 13.4 -67.6 10.8 -58 6C-48.4 1.2 -36.4 3.4 -34 10Z",
+     "color": "leaf",
+     "s": 0.72
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 250,
+     "y": 64,
+     "d": "M-76 -14C-71.2 -17 -66.6 -9.4 -54 -10C-41.4 -10.6 -47.8 -12.4 -34 -16C-20.2 -19.6 -23 -20.2 -8 -22C7 -23.8 5.2 -18.4 16 -22C26.8 -25.6 20.8 -28.6 28 -34C35.2 -39.4 32.8 -39.4 40 -40C47.2 -40.6 44.8 -39 52 -36C59.2 -33 63.4 -32.4 64 -30C64.6 -27.6 59.4 -31 54 -28C48.6 -25 50.8 -27.2 46 -20C41.2 -12.8 46.4 -13.6 38 -4C29.6 5.6 31.2 6.6 18 12C4.8 17.4 7.8 15.8 -6 14C-19.8 12.2 -15.4 9.6 -28 6C-40.6 2.4 -35.4 3.8 -48 2C-60.6 0.2 -61.6 4.8 -70 0C-78.4 -4.8 -80.8 -11 -76 -14Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M246 72V92M256 72V92",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 92,
+     "y": 112,
+     "text": "Pteranodon",
+     "size": 14
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 92,
+     "y": 226,
+     "text": "Dimetrodon",
+     "size": 14
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "Triceratops",
+     "size": 14
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 250,
+     "y": 112,
+     "text": "Chicken",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flier, a sail-back, a horned plant eater and a chicken. **Two** of these four are dinosaurs. The bones will tell you which."
+    }
+   ]
+  },
+  {
+   "id": "stand",
+   "type": "scene",
+   "title": "Look at how it stands",
+   "alt": "Seen from the front: one animal with legs out to the sides, one with legs straight down.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 96C46 84 46.8 83.8 60 76C73.2 68.2 72 70 90 70C108 70 106.8 68.2 120 76C133.2 83.8 134 84 134 96C134 108 133.2 108.2 120 116C106.8 123.8 108 122 90 122C72 122 73.2 123.8 60 116C46.8 108.2 46 108 46 96Z",
+     "color": "coral"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 100L28 104V176",
+     "color": "coral",
+     "line": 13
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M124 100L152 104V176",
+     "color": "coral",
+     "line": 13
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 96C206 84 206.8 83.8 220 76C233.2 68.2 232 70 250 70C268 70 266.8 68.2 280 76C293.2 83.8 294 84 294 96C294 108 293.2 108.2 280 116C266.8 123.8 268 122 250 122C232 122 233.2 123.8 220 116C206.8 108.2 206 108 206 96Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 108V176",
+     "color": "leaf",
+     "line": 13,
+     "o": 0
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 108V176",
+     "color": "leaf",
+     "line": 13,
+     "o": 0
+    },
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-9 182H349Q350 182 350 183V185Q350 186 349 186H-9Q-10 186 -10 185V183Q-10 182 -9 182Z",
+     "color": "slate"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 216,
+     "text": "Lizard",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 216,
+     "text": "Dinosaur",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 90,
+     "y": 236,
+     "text": "Legs out to the sides",
+     "size": 13
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 250,
+     "y": 236,
+     "text": "Legs straight down",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Seen from the front, a lizard's legs stick out sideways. It does a push-up with every step."
+    },
+    {
+     "md": "A dinosaur's legs go **straight down**, like yours or a horse's. They carry the weight like pillars.",
+     "ask": "Why does that help?",
+     "more": "It costs less energy to stand, and leaves room to breathe while running. It's also part of what let some dinosaurs grow to the weight of ten elephants.",
+     "set": {
+      "bb": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "br": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "legs",
+   "type": "choice",
+   "prompt": "A crocodile walks with its legs partly out to the sides. What does that tell you about dinosaurs?",
+   "options": [
+    "Crocodiles aren't dinosaurs",
+    "Crocodiles are small dinosaurs",
+    "Dinosaurs sprawled too"
+   ],
+   "answer": 0,
+   "explain": "Crocodiles are relatives, but dinosaurs carried their legs straight under them.",
+   "feedback": [
+    null,
+    "Look at the legs of the dinosaur.",
+    "The hips and footprints say otherwise: narrow tracks, legs underneath."
+   ],
+   "pic": {
+    "scene": "stand",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "hip",
+   "type": "scene",
+   "title": "The hole in the hip",
+   "alt": "A hip bone with a round hole, and a thigh bone whose head fits into it.",
+   "items": [
+    {
+     "id": "pv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 70C79.6 48.4 91 51.2 130 44C169 36.8 160.4 35.8 200 46C239.6 56.2 250.6 58.2 262 78C273.4 97.8 254.8 98.8 238 112C221.2 125.2 218.6 104.6 206 122C193.4 139.4 206.8 152.6 196 170C185.2 187.4 181.4 192 170 180C158.6 168 170.6 146.2 158 130C145.4 113.8 142.4 112.2 128 126C113.6 139.8 123.2 162.8 110 176C96.8 189.2 87.6 188 84 170C80.4 152 102.2 146 98 116C93.8 86 60.4 91.6 70 70Z",
+     "color": "sand"
+    },
+    {
+     "id": "ho",
+     "shape": "path",
+     "x": 166,
+     "y": 102,
+     "d": "M0 0h.01",
+     "color": "ink",
+     "line": 40
+    },
+    {
+     "id": "fh",
+     "shape": "path",
+     "x": 300,
+     "y": 150,
+     "d": "M-12 -14C-4.8 -21.8 -1 -21 8 -18C17 -15 16.2 -13.6 18 -4C19.8 5.6 17 3.8 14 14C11 24.2 8.6 6.6 8 30C7.4 53.4 18.6 72.8 12 92C5.4 111.2 -7.4 113.2 -14 94C-20.6 74.8 -9.4 53.8 -10 28C-10.6 2.2 -15.4 20.6 -16 8C-16.6 -4.6 -19.2 -6.2 -12 -14Z",
+     "color": "white"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "A dinosaur's hip, from the side",
+     "size": 15
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 60,
+     "y": 140,
+     "text": "Open hole",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "hk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M92 132L144 108",
+     "color": "mint",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's the best clue. A dinosaur's hip socket is an **open hole**, right through the bone. Yours is a closed cup.",
+     "set": {
+      "hl": {
+       "o": 1
+      },
+      "hk": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The top of the thigh bone turns inward and plugs into the hole. That holds the leg upright.",
+     "set": {
+      "fh": {
+       "x": 166,
+       "y": 118
+      },
+      "hl": {
+       "o": 0
+      },
+      "hk": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hipq",
+   "type": "choice",
+   "prompt": "You dig up a hip bone with a hole right through the socket. What have you found?",
+   "options": [
+    "Probably a dinosaur",
+    "A crocodile",
+    "A mammal"
+   ],
+   "answer": 0,
+   "explain": "Dinosaurs have this, and so do their living members, the birds.",
+   "feedback": [
+    null,
+    "A crocodile's socket is nearly closed.",
+    "A mammal's socket is a cup with a floor."
+   ],
+   "pic": {
+    "scene": "hip",
+    "frame": 0,
+    "set": {
+     "hl": {
+      "o": 0
+     },
+     "hk": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "hl": {
+     "o": 1
+    },
+    "hk": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "cousins",
+   "type": "scene",
+   "title": "The others that shared their world",
+   "alt": "A family tree. Dimetrodon's branch leads to mammals. Pterosaurs branch off next to dinosaurs.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 244V214",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 214L62 150V120",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 214L236 164",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 164L192 128V116",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 164L286 128V116",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "dm",
+     "shape": "path",
+     "x": 62,
+     "y": 86,
+     "d": "M-104 22C-102.2 19.6 -90 20.2 -72 16C-54 11.8 -62.6 11.6 -44 8C-25.4 4.4 -30.4 5.2 -10 4C10.4 2.8 7.8 5.8 24 4C40.2 2.2 33.8 2.8 44 -2C54.2 -6.8 47.8 -9.6 58 -12C68.2 -14.4 66.6 -13.6 78 -10C89.4 -6.4 91.2 -6.6 96 0C100.8 6.6 100.6 7.8 94 12C87.4 16.2 86 12.8 74 14C62 15.2 67.2 13 54 16C40.8 19 49.2 21 30 24C10.8 27 12.8 26 -10 26C-32.8 26 -25.6 24.6 -46 24C-66.4 23.4 -60.6 24.6 -78 24C-95.4 23.4 -105.8 24.4 -104 22ZM-42 8C-62.4 -2.2 -44.2 -12 -34 -30C-23.8 -48 -23.6 -48.4 -8 -52C7.6 -55.6 5.4 -58.8 18 -42C30.6 -25.2 52 -11 34 4C16 19 -21.6 18.2 -42 8ZM34 16C41.8 16.6 43.8 19.4 48 26C52.2 32.6 43.8 32.9 48 38C52.2 43.1 58.4 39.7 62 43C65.6 46.3 66.6 47.5 60 49C53.4 50.5 47.2 52.5 40 48C32.8 43.5 41.4 41.2 36 34C30.6 26.8 22.6 29.4 22 24C21.4 18.6 26.2 15.4 34 16ZM-34 18C-25.6 20.4 -25.6 23.4 -22 30C-18.4 36.6 -26.2 35.8 -22 40C-17.8 44.2 -11.6 41 -8 44C-4.4 47 -2.2 48.5 -10 50C-17.8 51.5 -26.2 53.8 -34 49C-41.8 44.2 -31.2 42.1 -36 34C-40.8 25.9 -50.6 26.8 -50 22C-49.4 17.2 -42.4 15.6 -34 18Z",
+     "color": "coral",
+     "s": 0.46
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 186,
+     "y": 88,
+     "d": "M0 -6C15.6 -6 8.6 -17.6 26 -26C43.4 -34.4 34.6 -34.6 58 -34C81.4 -33.4 99.2 -30.6 104 -24C108.8 -17.4 91.4 -18.6 74 -12C56.6 -5.4 61 -8 46 -2C31 4 34.8 2.6 24 8C13.2 13.4 16 9.4 10 16C4 22.6 8.2 25.8 4 30C-0.2 34.2 0.2 34.2 -4 30C-8.2 25.8 -4 22.6 -10 16C-16 9.4 -13.2 13.4 -24 8C-34.8 2.6 -31 4 -46 -2C-61 -8 -56.6 -5.4 -74 -12C-91.4 -18.6 -108.8 -17.4 -104 -24C-99.2 -30.6 -81.4 -33.4 -58 -34C-34.6 -34.6 -43.4 -34.4 -26 -26C-8.6 -17.6 -15.6 -6 0 -6ZM-6 -2C-9 -7.4 -1.8 -8.4 -3 -18C-4.2 -27.6 -10.3 -30.4 -10 -34C-9.7 -37.6 -6.2 -33 -2 -30C2.2 -27 -3.2 -21 4 -24C11.2 -27 20.8 -43 22 -40C23.2 -37 12.5 -26 8 -14C3.5 -2 11.2 -3.6 7 0C2.8 3.6 -3 3.4 -6 -2Z",
+     "color": "sky",
+     "s": 0.42
+    },
+    {
+     "id": "tx",
+     "shape": "path",
+     "x": 288,
+     "y": 84,
+     "d": "M-100 -14C-100 -15.5 -88 -14.2 -70 -16C-52 -17.8 -57.4 -16.1 -40 -20C-22.6 -23.9 -27.6 -25.7 -12 -29C3.6 -32.3 -1.2 -30.1 12 -31C25.2 -31.9 22.4 -28.1 32 -32C41.6 -35.9 37.4 -37.7 44 -44C50.6 -50.3 46.2 -50 54 -53C61.8 -56 59.8 -55.5 70 -54C80.2 -52.5 79.9 -52.2 88 -48C96.1 -43.8 94.9 -44.2 97 -40C99.1 -35.8 100.7 -36.4 95 -34C89.3 -31.6 88.5 -33.5 78 -32C67.5 -30.5 67.8 -32.6 60 -29C52.2 -25.4 56.8 -26.3 52 -20C47.2 -13.7 51.2 -14 44 -8C36.8 -2 37 -3.3 28 0C19 3.3 17 -1.2 14 3C11 7.2 19.8 7.1 18 14C16.2 20.9 11 18.2 8 26C5 33.8 3.8 33.7 8 40C12.2 46.3 18.4 43.7 22 47C25.6 50.3 27.8 49.8 20 51C12.2 52.2 3.2 54.3 -4 51C-11.2 47.7 -3.4 47.5 -4 40C-4.6 32.5 -5.4 33.8 -6 26C-6.6 18.2 -2.4 20.6 -6 14C-9.6 7.4 -7.8 10 -18 4C-28.2 -2 -24.4 -1.5 -40 -6C-55.6 -10.5 -52 -8.6 -70 -11C-88 -13.4 -100 -12.5 -100 -14ZM34 -14C38.8 -13.7 41.6 -12.2 44 -8C46.4 -3.8 40.2 -3.3 42 0C43.8 3.3 48.5 0.9 50 3C51.5 5.1 50.9 6.7 47 7C43.1 7.3 40.3 7.3 37 4C33.7 0.7 38.7 -0.1 36 -4C33.3 -7.9 28.6 -6 28 -9C27.4 -12 29.2 -14.3 34 -14ZM-2 -6C2.2 -2.4 -14.8 -2.6 -22 4C-29.2 10.6 -21.8 9.4 -26 16C-30.2 22.6 -32.4 18.8 -36 26C-39.6 33.2 -41.6 33.7 -38 40C-34.4 46.3 -27.6 43.7 -24 47C-20.4 50.3 -18.8 49.8 -26 51C-33.2 52.2 -41.7 54.9 -48 51C-54.3 47.1 -47.6 46.1 -47 38C-46.4 29.9 -48.7 31.8 -46 24C-43.3 16.2 -41 21.6 -38 12C-35 2.4 -46.8 -2.6 -36 -8C-25.2 -13.4 -6.2 -9.6 -2 -6Z",
+     "color": "leaf",
+     "s": 0.46
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 62,
+     "y": 40,
+     "text": "Dimetrodon",
+     "size": 13
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 186,
+     "y": 54,
+     "text": "Pterosaurs",
+     "size": 13
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 288,
+     "y": 40,
+     "text": "Dinosaurs",
+     "size": 13
+    },
+    {
+     "id": "mm",
+     "shape": "path",
+     "x": 40,
+     "y": 196,
+     "d": "M-86 6C-85.4 4.5 -76.6 13.2 -64 12C-51.4 10.8 -57.2 8 -44 2C-30.8 -4 -35 -5.6 -20 -8C-5 -10.4 -6 -6 6 -6C18 -6 14 -3.8 20 -8C26 -12.2 21.2 -17.6 26 -20C30.8 -22.4 28.8 -20.2 36 -16C43.2 -11.8 42.2 -11.4 50 -6C57.8 -0.6 61.4 -2.2 62 2C62.6 6.2 60.4 5 52 8C43.6 11 41.2 8.4 34 12C26.8 15.6 28 15.2 28 20C28 24.8 37 25.6 34 28C31 30.4 26.4 31 18 28C9.6 25 15.6 21 6 18C-3.6 15 -5.6 15 -14 18C-22.4 21 -14.2 25 -22 28C-29.8 31 -33.4 31.6 -40 28C-46.6 24.4 -36.2 19.3 -44 16C-51.8 12.7 -53.4 20 -66 17C-78.6 14 -86.6 7.5 -86 6Z",
+     "color": "coral",
+     "s": 0.42,
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 50,
+     "y": 230,
+     "text": "and mammals",
+     "size": 13,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Pterosaurs** flew in dinosaur times. They're close cousins, on their own branch. Their hips have no open hole."
+    },
+    {
+     "md": "**Dimetrodon** died out about 40 million years before the first dinosaur. It's on our own branch: closer to **you** than to T. rex.",
+     "ask": "What about sea monsters?",
+     "more": "Ichthyosaurs, plesiosaurs and mosasaurs were reptiles that went back to the sea. None of them were dinosaurs either.",
+     "set": {
+      "mm": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "type": "match",
+   "prompt": "Match the animal to its group.",
+   "pairs": [
+    [
+     "Pteranodon",
+     "Flying reptile"
+    ],
+    [
+     "Mosasaurus",
+     "Sea reptile"
+    ],
+    [
+     "Dimetrodon",
+     "Mammals' branch"
+    ],
+    [
+     "Stegosaurus",
+     "Dinosaur"
+    ]
+   ],
+   "explain": "Old, big and scaly isn't enough. It's about the family."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A dinosaur's legs go straight {{down}}, and its hip socket is an open {{hole}}.",
+   "distractors": [
+    "out",
+    "cup"
+   ],
+   "explain": "Birds inherited both."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So which two of the four are dinosaurs?",
+   "options": [
+    "Triceratops and the chicken",
+    "Pteranodon and Dimetrodon",
+    "Triceratops and Dimetrodon"
+   ],
+   "answer": 0,
+   "explain": "Birds come from small meat-eating dinosaurs. Look at a chicken's legs next time. There's a lesson on it soon.",
+   "feedback": [
+    null,
+    "One is a flying cousin, the other is closer to mammals.",
+    "The sail is impressive, but its legs sprawl and its family is ours."
+   ],
+   "pic": {
+    "scene": "who",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "pt": {
+     "o": 0.25
+    },
+    "dm": {
+     "o": 0.25
+    },
+    "n1": {
+     "o": 0.4
+    },
+    "n2": {
+     "o": 0.4
+    }
+   },
+   "label": "Back to the four"
+  },
+  {
+   "id": "ph-ptera",
+   "type": "choice",
+   "prompt": "![A long pointed skull with no teeth and a bony crest](img/pteranodon.webp)\n\nPteranodon had wings up to 20 feet across. What is it?",
+   "options": [
+    "A flying reptile, not a dinosaur",
+    "A flying dinosaur",
+    "The first bird"
+   ],
+   "answer": 0,
+   "explain": "A pterosaur. Its wing was skin stretched from one enormously long finger.",
+   "feedback": [
+    null,
+    "Its hips and family put it on the branch next door.",
+    "Birds come from a different branch, and they fly with feathers."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ph-dime",
+   "type": "choice",
+   "prompt": "![A mounted skeleton of a low animal with a tall sail of spines on its back](img/dimetrodon.webp)\n\nToy sets call this a dinosaur. What do its legs say?",
+   "options": [
+    "They sprawl, so it isn't one",
+    "They're straight, so it is one",
+    "Legs don't matter"
+   ],
+   "answer": 0,
+   "explain": "Dimetrodon is older than every dinosaur and closer to mammals.",
+   "feedback": [
+    null,
+    "Look at how its elbows stick out.",
+    "They're one of the best clues there is."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "nessie",
+   "type": "choice",
+   "prompt": "Plesiosaurs had long necks and four flippers. Were they dinosaurs?",
+   "options": [
+    "No, sea reptiles",
+    "Yes, swimming dinosaurs",
+    "No, they were fish"
+   ],
+   "answer": 0,
+   "explain": "They breathed air like other reptiles, but they aren't on the dinosaur branch.",
+   "feedback": [
+    null,
+    "Same time, different family.",
+    "They had lungs and reptile bones."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "small",
+   "type": "choice",
+   "prompt": "A fossil animal is the size of a crow, stood on straight legs and had an open hip socket. Is it a dinosaur?",
+   "options": [
+    "Yes",
+    "No, it's too small",
+    "Only if it ate meat"
+   ],
+   "answer": 0,
+   "explain": "Size doesn't matter. Plenty of dinosaurs were small.",
+   "feedback": [
+    null,
+    "There's no minimum size.",
+    "Most dinosaurs ate plants."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lizard",
+   "type": "truefalse",
+   "prompt": "The word dinosaur means \"terrible lizard\", but dinosaurs weren't lizards.",
+   "answer": true,
+   "explain": "Richard Owen made up the name in 1842. Dinosaurs are closer to crocodiles than to lizards.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mammoth",
+   "type": "choice",
+   "prompt": "Woolly mammoths are extinct and huge. Why aren't they dinosaurs?",
+   "options": [
+    "They're mammals, from much later",
+    "They ate plants",
+    "They had tusks"
+   ],
+   "answer": 0,
+   "explain": "Hair, milk, and a different family. They died out only about 4,000 years ago.",
+   "feedback": [
+    null,
+    "So did most dinosaurs.",
+    "Some dinosaurs had horns. Tusks aren't the reason."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

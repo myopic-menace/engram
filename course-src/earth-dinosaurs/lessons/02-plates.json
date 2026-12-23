@@ -1,0 +1,753 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fit",
+   "type": "scene",
+   "title": "Why do Africa and South America look like puzzle pieces?",
+   "alt": "Two continents apart with an ocean between them. They slide together and their edges match.",
+   "items": [
+    {
+     "id": "sea",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 0H339Q340 0 340 1V259Q340 260 339 260H1Q0 260 0 259V1Q0 0 1 0Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "sa",
+     "shape": "path",
+     "x": 92,
+     "y": 136,
+     "d": "M-20 -62C-7.4 -66.2 -9.8 -59.8 4 -52C17.8 -44.2 13.4 -46.2 26 -36C38.6 -25.8 41.8 -30 46 -18C50.2 -6 46.6 -8 40 4C33.4 16 32.4 10.6 24 22C15.6 33.4 19.8 28.8 12 42C4.2 55.2 5.8 57 -2 66C-9.8 75 -9.2 78.6 -14 72C-18.8 65.4 -15.6 61.4 -18 44C-20.4 26.6 -16.6 30.2 -22 14C-27.4 -2.2 -31.2 5.6 -36 -10C-40.8 -25.6 -42.8 -22.4 -38 -38C-33.2 -53.6 -32.6 -57.8 -20 -62Z",
+     "color": "leaf"
+    },
+    {
+     "id": "af",
+     "shape": "path",
+     "x": 256,
+     "y": 122,
+     "d": "M-30 -60C-15.6 -66 -19.2 -67.2 0 -66C19.2 -64.8 20.8 -65.6 34 -56C47.2 -46.4 36.2 -45.4 44 -34C51.8 -22.6 60 -29.4 60 -18C60 -6.6 51.2 -10.4 44 4C36.8 18.4 43.2 13.8 36 30C28.8 46.2 29.6 47.8 20 58C10.4 68.2 11.8 69.4 4 64C-3.8 58.6 -1.8 56.2 -6 40C-10.2 23.8 -5.2 23.8 -10 10C-14.8 -3.8 -11.2 -0.6 -22 -6C-32.8 -11.4 -35.8 -2.6 -46 -8C-56.2 -13.4 -55.4 -12.6 -56 -24C-56.6 -35.4 -55.8 -35.2 -48 -46C-40.2 -56.8 -44.4 -54 -30 -60Z",
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 92,
+     "y": 34,
+     "text": "South America",
+     "size": 14
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 262,
+     "y": 34,
+     "text": "Africa",
+     "size": 14
+    },
+    {
+     "id": "oc",
+     "shape": "text",
+     "x": 176,
+     "y": 236,
+     "text": "Atlantic Ocean",
+     "size": 14,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Look at the two coasts that face each other. People noticed the match as soon as there were good maps."
+    },
+    {
+     "md": "Slide them together and they fit. But plenty of shapes fit by accident. Was there other evidence?",
+     "set": {
+      "sa": {
+       "x": 148
+      },
+      "af": {
+       "x": 226
+      },
+      "oc": {
+       "o": 0
+      },
+      "s1": {
+       "x": 104
+      },
+      "s2": {
+       "x": 246
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clues",
+   "type": "scene",
+   "title": "The rocks and fossils match too",
+   "alt": "The two continents joined, with the same fossils and the same rock belt running across the join.",
+   "items": [
+    {
+     "id": "sea",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 0H339Q340 0 340 1V259Q340 260 339 260H1Q0 260 0 259V1Q0 0 1 0Z",
+     "color": "deep",
+     "o": 0.55
+    },
+    {
+     "id": "sa",
+     "shape": "path",
+     "x": 148,
+     "y": 136,
+     "d": "M-20 -62C-7.4 -66.2 -9.8 -59.8 4 -52C17.8 -44.2 13.4 -46.2 26 -36C38.6 -25.8 41.8 -30 46 -18C50.2 -6 46.6 -8 40 4C33.4 16 32.4 10.6 24 22C15.6 33.4 19.8 28.8 12 42C4.2 55.2 5.8 57 -2 66C-9.8 75 -9.2 78.6 -14 72C-18.8 65.4 -15.6 61.4 -18 44C-20.4 26.6 -16.6 30.2 -22 14C-27.4 -2.2 -31.2 5.6 -36 -10C-40.8 -25.6 -42.8 -22.4 -38 -38C-33.2 -53.6 -32.6 -57.8 -20 -62Z",
+     "color": "leaf"
+    },
+    {
+     "id": "af",
+     "shape": "path",
+     "x": 226,
+     "y": 122,
+     "d": "M-30 -60C-15.6 -66 -19.2 -67.2 0 -66C19.2 -64.8 20.8 -65.6 34 -56C47.2 -46.4 36.2 -45.4 44 -34C51.8 -22.6 60 -29.4 60 -18C60 -6.6 51.2 -10.4 44 4C36.8 18.4 43.2 13.8 36 30C28.8 46.2 29.6 47.8 20 58C10.4 68.2 11.8 69.4 4 64C-3.8 58.6 -1.8 56.2 -6 40C-10.2 23.8 -5.2 23.8 -10 10C-14.8 -3.8 -11.2 -0.6 -22 -6C-32.8 -11.4 -35.8 -2.6 -46 -8C-56.2 -13.4 -55.4 -12.6 -56 -24C-56.6 -35.4 -55.8 -35.2 -48 -46C-40.2 -56.8 -44.4 -54 -30 -60Z",
+     "color": "sand"
+    },
+    {
+     "id": "be",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 98L250 120",
+     "color": "coral",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "mz",
+     "shape": "path",
+     "x": 176,
+     "y": 166,
+     "d": "M-104 18C-102.2 16.8 -92 21.8 -74 20C-56 18.2 -62.6 16.2 -44 12C-25.4 7.8 -31.8 8.4 -12 6C7.8 3.6 4.6 5.2 22 4C39.4 2.8 32.8 5 46 2C59.2 -1 54 -4.2 66 -6C78 -7.8 76.4 -7.6 86 -4C95.6 -0.4 97.4 0.6 98 6C98.6 11.4 97.6 11 88 14C78.4 17 79.2 14.2 66 16C52.8 17.8 59.6 17.6 44 20C28.4 22.4 33.2 22.2 14 24C-5.2 25.8 -0.8 25.4 -20 26C-39.2 26.6 -32 26.6 -50 26C-68 25.4 -63.8 26.4 -80 24C-96.2 21.6 -105.8 19.2 -104 18ZM36 14C43.8 13.4 46 14.8 52 22C58 29.2 50.6 32 56 38C61.4 44 66.4 39 70 42C73.6 45 74.6 46.5 68 48C61.4 49.5 55.2 51.8 48 47C40.8 42.2 50.6 38.9 44 32C37.4 25.1 28.4 29.4 26 24C23.6 18.6 28.2 14.6 36 14ZM-34 20C-25 21.2 -23.4 22 -18 28C-12.6 34 -20.8 35.2 -16 40C-11.2 44.8 -5.6 41 -2 44C1.6 47 3.2 48.8 -4 50C-11.2 51.2 -18.8 52.8 -26 48C-33.2 43.2 -21.4 41.2 -28 34C-34.6 26.8 -46.2 28.2 -48 24C-49.8 19.8 -43 18.8 -34 20Z",
+     "color": "white",
+     "s": 0.28,
+     "o": 0
+    },
+    {
+     "id": "mz2",
+     "shape": "path",
+     "x": 212,
+     "y": 170,
+     "d": "M-104 18C-102.2 16.8 -92 21.8 -74 20C-56 18.2 -62.6 16.2 -44 12C-25.4 7.8 -31.8 8.4 -12 6C7.8 3.6 4.6 5.2 22 4C39.4 2.8 32.8 5 46 2C59.2 -1 54 -4.2 66 -6C78 -7.8 76.4 -7.6 86 -4C95.6 -0.4 97.4 0.6 98 6C98.6 11.4 97.6 11 88 14C78.4 17 79.2 14.2 66 16C52.8 17.8 59.6 17.6 44 20C28.4 22.4 33.2 22.2 14 24C-5.2 25.8 -0.8 25.4 -20 26C-39.2 26.6 -32 26.6 -50 26C-68 25.4 -63.8 26.4 -80 24C-96.2 21.6 -105.8 19.2 -104 18ZM36 14C43.8 13.4 46 14.8 52 22C58 29.2 50.6 32 56 38C61.4 44 66.4 39 70 42C73.6 45 74.6 46.5 68 48C61.4 49.5 55.2 51.8 48 47C40.8 42.2 50.6 38.9 44 32C37.4 25.1 28.4 29.4 26 24C23.6 18.6 28.2 14.6 36 14ZM-34 20C-25 21.2 -23.4 22 -18 28C-12.6 34 -20.8 35.2 -16 40C-11.2 44.8 -5.6 41 -2 44C1.6 47 3.2 48.8 -4 50C-11.2 51.2 -18.8 52.8 -26 48C-33.2 43.2 -21.4 41.2 -28 34C-34.6 26.8 -46.2 28.2 -48 24C-49.8 19.8 -43 18.8 -34 20Z",
+     "color": "white",
+     "s": 0.28,
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 176,
+     "y": 226,
+     "text": "Mesosaurus",
+     "size": 15,
+     "color": "white",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Mesosaurus** was a small reptile of shallow inland water. Its bones turn up in South America and in southern Africa, and nowhere else. It couldn't have crossed an ocean.",
+     "set": {
+      "mz": {
+       "o": 1
+      },
+      "mz2": {
+       "o": 1
+      },
+      "mt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Belts of the same old rock run up to the coast in Brazil and carry on in West Africa.",
+     "set": {
+      "be": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "In 1912 **Alfred Wegener** said the continents had once been joined. Few believed him, because he couldn't say what moved them.",
+     "ask": "What was he missing?",
+     "more": "Nobody had mapped the ocean floor yet. Wegener died in 1930, about thirty years before the answer was found there."
+    }
+   ]
+  },
+  {
+   "id": "meso",
+   "type": "choice",
+   "prompt": "Mesosaurus lived in shallow inland water. Why does it make such good evidence?",
+   "options": [
+    "It couldn't have crossed an ocean",
+    "Its bones are very old",
+    "It looks like a modern lizard"
+   ],
+   "answer": 0,
+   "explain": "The same animal on both sides means the two sides were once one place.",
+   "feedback": [
+    null,
+    "Lots of fossils are old. What's special is where it's found.",
+    "What it looks like doesn't matter here. Think about how it got to both places."
+   ],
+   "pic": {
+    "scene": "clues",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "spreading",
+   "type": "scene",
+   "title": "The answer was on the ocean floor",
+   "alt": "A cut through the ocean floor. It splits, hot rock rises and hardens, and both sides move away.",
+   "items": [
+    {
+     "id": "oc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 40H348Q350 40 350 42V128Q350 130 348 130H-8Q-10 130 -10 128V42Q-10 40 -8 40Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "ma",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 170H348Q350 170 350 172V268Q350 270 348 270H-8Q-10 270 -10 268V172Q-10 170 -8 170Z",
+     "color": "coral",
+     "o": 0.85
+    },
+    {
+     "id": "lf",
+     "shape": "path",
+     "x": 170,
+     "y": 0,
+     "d": "M-236 130H-4Q0 130 0 134V170Q0 174 -4 174H-236Q-240 174 -240 170V134Q-240 130 -236 130Z",
+     "color": "slate"
+    },
+    {
+     "id": "rt",
+     "shape": "path",
+     "x": 170,
+     "y": 0,
+     "d": "M4 130H236Q240 130 240 134V170Q240 174 236 174H4Q0 174 0 170V134Q0 130 4 130Z",
+     "color": "slate"
+    },
+    {
+     "id": "mg",
+     "shape": "path",
+     "x": 170,
+     "y": 132,
+     "d": "M-16 60Q-12 16 0 0Q12 16 16 60Z",
+     "color": "amber"
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "x": 170,
+     "y": 0,
+     "d": "M-21 130H-3Q0 130 0 133V171Q0 174 -3 174H-21Q-24 174 -24 171V133Q-24 130 -21 130Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "x": 170,
+     "y": 0,
+     "d": "M3 130H21Q24 130 24 133V171Q24 174 21 174H3Q0 174 0 171V133Q0 130 3 130Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "ol",
+     "shape": "text",
+     "x": 60,
+     "y": 62,
+     "text": "Ocean",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 70,
+     "y": 156,
+     "text": "Old floor",
+     "size": 14
+    },
+    {
+     "id": "sr",
+     "shape": "text",
+     "x": 270,
+     "y": 156,
+     "text": "Old floor",
+     "size": 14
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Hot mantle",
+     "size": 14
+    },
+    {
+     "id": "nl",
+     "shape": "text",
+     "x": 170,
+     "y": 116,
+     "text": "New floor",
+     "size": 14,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 150,
+     "y": 96,
+     "to": [
+      -50,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 190,
+     "y": 96,
+     "to": [
+      50,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A chain of undersea mountains runs down the middle of the Atlantic. Along its top, the floor is splitting."
+    },
+    {
+     "md": "Hot rock rises into the gap and hardens into **new ocean floor**. The two sides move apart.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "nl": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "lf": {
+       "x": 146
+      },
+      "rt": {
+       "x": 194
+      },
+      "sl": {
+       "x": 56
+      },
+      "sr": {
+       "x": 284
+      }
+     }
+    },
+    {
+     "md": "So floor near the ridge is young, and floor near the coasts is old. That's just what drilling found.",
+     "ask": "Is Earth getting bigger, then?",
+     "more": "No. Old ocean floor sinks back into the mantle in other places. You'll meet that in the next lesson.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "nl": {
+       "text": "Youngest"
+      },
+      "sl": {
+       "text": "Oldest"
+      },
+      "sr": {
+       "text": "Oldest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "type": "choice",
+   "prompt": "You drill into the ocean floor right beside the ridge. What do you find?",
+   "options": [
+    "The youngest rock",
+    "The oldest rock",
+    "Rock the same age as the coast"
+   ],
+   "answer": 0,
+   "explain": "New floor is made at the ridge and carried away. The farther you go, the older it gets.",
+   "pic": {
+    "scene": "spreading",
+    "frame": 0,
+    "set": {
+     "sl": {
+      "o": 0
+     },
+     "sr": {
+      "o": 0
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "sl": {
+       "o": 1,
+       "text": "Young?"
+      },
+      "sr": {
+       "o": 1,
+       "text": "Young?"
+      }
+     },
+     "note": "For this to be true, new rock would have to form at the coasts. Look where the hot rock comes up."
+    },
+    "2": {
+     "set": {},
+     "note": "The coast rock has had millions of years to travel away from here."
+    }
+   },
+   "after": {
+    "n1": {
+     "o": 1
+    },
+    "n2": {
+     "o": 1
+    },
+    "nl": {
+     "o": 1,
+     "text": "Youngest"
+    },
+    "lf": {
+     "x": 146
+    },
+    "rt": {
+     "x": 194
+    },
+    "sl": {
+     "o": 1,
+     "x": 56,
+     "text": "Oldest"
+    },
+    "sr": {
+     "o": 1,
+     "x": 284,
+     "text": "Oldest"
+    }
+   }
+  },
+  {
+   "id": "plates",
+   "type": "scene",
+   "title": "Earth's shell is cracked",
+   "alt": "A cut-open edge of Earth: a stiff plate made of crust and the top of the mantle, riding on softer hot rock.",
+   "items": [
+    {
+     "id": "soft",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 150H348Q350 150 350 152V268Q350 270 348 270H-8Q-10 270 -10 268V152Q-10 150 -8 150Z",
+     "color": "coral"
+    },
+    {
+     "id": "top",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 96H312Q320 96 320 104V144Q320 152 312 152H28Q20 152 20 144V104Q20 96 28 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 78H312Q320 78 320 86V94Q320 102 312 102H28Q20 102 20 94V86Q20 78 28 78Z",
+     "color": "sand"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 95,
+     "text": "Crust",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "Stiff top of the mantle",
+     "size": 14
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "Softer mantle, creeping",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M322 74V152M18 74V152",
+     "color": "white",
+     "line": 2,
+     "o": 0.6
+    },
+    {
+     "id": "mv",
+     "shape": "arrow",
+     "x": 120,
+     "y": 48,
+     "to": [
+      96,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "1 to 2 inches a year",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The crust and the stiff top of the mantle move as one slab, called a **plate**. Earth's shell is broken into about 15 big ones."
+    },
+    {
+     "md": "The plates slide over softer rock below, an inch or two a year. That's about as fast as your **fingernails** grow.",
+     "ask": "What pushes them?",
+     "more": "Mostly their own weight. Where an old, cold plate edge sinks into the mantle, it drags the rest of the plate behind it. Heat escaping from deep inside keeps it all going.",
+     "set": {
+      "mv": {
+       "o": 1
+      },
+      "mt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Earth's shell is broken into {{plates}}. They move about as fast as {{fingernails}} grow, and new floor forms at {{ridges}}.",
+   "distractors": [
+    "coasts",
+    "rivers"
+   ],
+   "explain": "This idea is called plate tectonics."
+  },
+  {
+   "id": "far",
+   "type": "input",
+   "prompt": "A plate moves **2 inches** a year. How many inches does it move in **{=n} years**?",
+   "answer": "=2*n",
+   "unit": "inches",
+   "explain": "2 × {=n} = {=2*n} inches. In a million years, that adds up to about 30 miles.",
+   "vars": {
+    "n": [
+     10,
+     30,
+     50
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n+2",
+     "feedback": "Multiply: 2 inches every single year."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "story",
+   "type": "order",
+   "prompt": "Put the birth of the Atlantic in order.",
+   "items": [
+    "South America and Africa are one land",
+    "The land cracks and splits",
+    "Hot rock fills the gap and hardens",
+    "New sea floor keeps pushing in",
+    "The two coasts are an ocean apart"
+   ],
+   "explain": "It began about 130 million years ago, while dinosaurs were alive."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do the two coasts match?",
+   "options": [
+    "They were one continent that split apart",
+    "Ocean waves carved them alike",
+    "It's just a coincidence"
+   ],
+   "answer": 0,
+   "explain": "The rocks and fossils match as well as the shapes, and we can measure them still moving apart by GPS.",
+   "feedback": [
+    null,
+    "Waves smooth coasts. They don't make two of them match across an ocean.",
+    "One match could be luck. Shapes, rocks and fossils together can't be."
+   ],
+   "label": "Back to the puzzle"
+  },
+  {
+   "id": "fossil-cold",
+   "type": "choice",
+   "prompt": "Fossil leaves from a warm forest are found in Antarctica. What's the best explanation?",
+   "options": [
+    "The land was somewhere warmer, in a warmer time",
+    "The leaves blew there",
+    "Trees once grew on ice"
+   ],
+   "answer": 0,
+   "explain": "Antarctica has moved, and Earth's climate has changed too. Both helped.",
+   "feedback": [
+    null,
+    "Whole forests with roots don't blow across oceans.",
+    "These trees needed a mild climate, not ice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pangea",
+   "type": "choice",
+   "prompt": "All the continents were once joined in one big land. What is it called?",
+   "options": [
+    "Pangaea",
+    "Atlantis",
+    "Antarctica"
+   ],
+   "answer": 0,
+   "explain": "Pangaea means \"all land\". It was whole when the first dinosaurs lived.",
+   "feedback": [
+    null,
+    "That's a made-up island.",
+    "That's one of the pieces."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "gps",
+   "type": "choice",
+   "prompt": "How do we know today that plates move?",
+   "options": [
+    "GPS stations slowly change position",
+    "Maps get redrawn wrong",
+    "Ships take longer to cross"
+   ],
+   "answer": 0,
+   "explain": "GPS can pick up shifts smaller than an inch.",
+   "feedback": [
+    null,
+    "Maps are fine. The land under them moves.",
+    "A few inches a year is far too little for a ship to notice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "oceanold",
+   "type": "truefalse",
+   "prompt": "The floor of the Atlantic is younger than the oldest rocks on land.",
+   "answer": true,
+   "explain": "Ocean floor is all less than about 200 million years old, apart from a few scraps. Some land rocks are 4 billion.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "iceland",
+   "type": "choice",
+   "prompt": "Iceland sits right on top of the Atlantic ridge. What is happening to it?",
+   "options": [
+    "It's being pulled apart and filled with new rock",
+    "It's sinking into the mantle",
+    "It's drifting toward Africa as one piece"
+   ],
+   "answer": 0,
+   "explain": "You can walk in the crack between two plates there, and it has many volcanoes.",
+   "feedback": [
+    null,
+    "Sinking happens where plates meet, not where they part.",
+    "The two halves are moving away from each other."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "speed",
+   "type": "choice",
+   "prompt": "Which is closest to the speed of a plate?",
+   "options": [
+    "Hair and nails growing",
+    "A snail",
+    "A glacier"
+   ],
+   "answer": 0,
+   "explain": "Inches a year. A snail does more than that in a minute.",
+   "feedback": [
+    null,
+    "A snail covers inches in a minute.",
+    "Most glaciers move many feet a year."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
