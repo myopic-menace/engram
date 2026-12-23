@@ -1222,3 +1222,5 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
 .fb > .btn { display: flex; width: 100%; }
 .digart { width: min(100%, 61vh); margin: 0 auto; }
 @media (min-width: 720px) { .collgrid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); } }
+/* 2.21.1 big windows: pages keep a centered column of 1120px. Padding, so the scrollbar and Today's picture still reach the edges. */
+@media (min-width: 1160px) { #app .view { padding-left: calc(50% - 560px); padding-right: calc(50% - 560px); } }

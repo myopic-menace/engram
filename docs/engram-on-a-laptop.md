@@ -58,4 +58,5 @@ Press `?` in Engram for this list.
 - Closing a window can end the app at once. `onPause` calls `Engram.leaving()`, which saves the state and the place in a lesson.
 - The first window size and the smallest one are in the manifest's `<layout>`.
 - Waydroid's default scale is 180 dpi, so a 1366 px wide screen is about 1214 px to the page.
+- Windows 1160 px and wider keep pages in a centered 1120 px column. It is padding on `.view` (end of `app.css`), so the scrollbar and the picture on Today still reach the edges.
 - Without a usable graphics chip Android draws with the processor, and `E.lite` drops the blur.
