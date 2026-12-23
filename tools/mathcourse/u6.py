@@ -603,7 +603,7 @@ def penny(C):
                 points=[{"x": "n", "y": "c(n)", "color": AMBER, "drag": "n", "guides": True}],
                 readouts=[{"label": "worth", "expr": "c(n)", "digits": 0, "unit": "cents"}],
                 goal={"expr": "c(n)", "equals": 1024, "tolerance": 1, "text": "Reach 1,024 cents"},
-                explain="Day 11. For ten days the curve hugs the floor, then it takes off. Every doubling after this adds more than all the days before it put together.")
+                explain="Day 11. For ten days the curve hugs the floor, then it takes off. Each day is worth more than all the days before it added together.")
     rule = cloze("rule", "A sequence that adds the same amount each step is {{arithmetic}}. One that multiplies by the same amount is {{geometric}}. Given enough steps, multiplying always beats {{adding}}.",
                  ["quadratic", "dividing"], "Lines add. Exponentials multiply.")
     back = choice("answer", "\\$1 million today, or a penny on day 1 that doubles every day until day 30?", ["The penny: day 30 alone is worth over \\$5 million", "The million: the penny only reaches about \\$10,000", "They come out about the same"],
