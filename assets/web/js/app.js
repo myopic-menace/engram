@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.19.1';
+  E.version = '2.20.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -348,6 +348,7 @@
     E._cleanup.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
     var old = $('#view');
     var top = old.scrollTop;
+    var at = document.activeElement, kept = !anim && at && old.contains(at) && at.matches(':focus-visible') ? focusables(old).indexOf(at) : -1, keptTag = at && at.tagName; // redrawn in place: the keyboard stays where it was
     var fn = VIEWS[route.name] || VIEWS.today;
     var html;
     try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; }
@@ -364,6 +365,8 @@
     v.className = 'view' + (anim ? ' enter ' + anim : '');
     v.scrollTop = anim ? (restoreTop || 0) : top;
     if (BIND[route.name]) BIND[route.name](v, route.arg);
+    if (E.reach) E.reach(v);
+    if (kept >= 0) { var same = focusables(v)[kept]; if (same && same.tagName === keptTag) same.focus({ preventScroll: true }); }
     placeSegs(v, !!anim);
     $('#bg').classList.toggle('under', route.name === 'today'); // the darker fade that meets the art
     updateTabs();
@@ -859,7 +862,7 @@
   setTimeout(function () { if (S) E.autoBackup(); }, 9000);
   document.addEventListener('visibilitychange', function () { if (S && COURSES && document.hidden) E.autoBackup(); });
   ACTIONS.restore = function () {
-    ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this phone with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
+    ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this device with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
       if (!ok) return;
       E.autoBackup(true).then(function (b) { // a copy of how things are now comes first
         return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
@@ -960,12 +963,22 @@
     render(true);
     E.handleIntent();
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { save(true); return; } // never lose the last answer if the app is killed in the background
-      E.Decks.plan(); E.day();
+      if (document.hidden) { E.leaving(); return; }
+      freshen();
+    });
+    /** Never lose the last answer or the place in a lesson if the app is killed in the background. Android calls this too, as a window closes. */
+    E.leaving = function () { if (E.Player && E.Player.keepPlace) E.Player.keepPlace(); save(true); };
+    function freshen() {
+      shown = stamp(); E.Decks.plan(); E.day();
       // someone writing keeps their words, cursor and picture: the picture picker also counts as leaving the app
       var at = document.activeElement, writing = route.name === 'card' || route.name === 'cardlist' || (at && at.closest('#view') && at.matches('input,textarea'));
-      if (!writing && !(E.Player && E.Player.isOpen())) E.refresh();
-    });
+      if (!writing && !(E.Player && E.Player.isOpen())) E.refresh(); else shown = '';
+    }
+    // a laptop window can stay open for days without ever being hidden: a new day (or a new greeting) still arrives
+    function stamp() { return E.today() + greeting(); }
+    var shown = stamp();
+    function clock() { if (document.hidden || shown === stamp() || document.querySelector('.sheet.on')) return; var day = shown.slice(0, 10) !== E.today(); freshen(); if (day) { save(); E.autoBackup(); } }
+    setInterval(clock, 30000); window.addEventListener('focus', clock); E.clock = clock;
   }
   window.__engramBoot = boot;
   if (!Bridge.native) document.addEventListener('DOMContentLoaded', function () { boot(null); });
