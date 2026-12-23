@@ -1,0 +1,657 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "clip",
+   "type": "scene",
+   "title": "How does a clip on your finger measure oxygen?",
+   "alt": "A finger in a clip with a light above and a sensor below.",
+   "items": [
+    {
+     "id": "fg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 104H190Q236 104 236 132Q236 160 190 160H-10Z",
+     "color": "sand"
+    },
+    {
+     "id": "nl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 106Q230 108 232 126H200Q192 116 196 106Z",
+     "color": "pink"
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 56H256Q270 56 270 70V82Q270 96 256 96H144Q130 96 130 82V70Q130 56 144 56Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M144 168H256Q270 168 270 182V194Q270 208 256 208H144Q130 208 130 194V182Q130 168 144 168Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "ball",
+     "x": 176,
+     "y": 92,
+     "r": 7,
+     "color": "coral"
+    },
+    {
+     "id": "i",
+     "shape": "ball",
+     "x": 206,
+     "y": 92,
+     "r": 7,
+     "color": "lav"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M176 100V164",
+     "color": "coral",
+     "line": 4,
+     "o": 0.7
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 100V164",
+     "color": "lav",
+     "line": 4,
+     "o": 0.7
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 300,
+     "y": 82,
+     "text": "97",
+     "size": 26,
+     "color": "mint"
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 300,
+     "y": 102,
+     "text": "%",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every ambulance carries one. No needle, no blood, and two seconds later it says 97%."
+    },
+    {
+     "md": "Inside are two tiny lamps, one **red**, one **infrared** (light just past red that you can't see), and a light sensor on the other side."
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "type": "scene",
+   "title": "Two bloods, two colors",
+   "alt": "Blood with oxygen lets red through; blood without oxygen stops it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 80H136Q150 80 150 94V136Q150 150 136 150H54Q40 150 40 136V94Q40 80 54 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M204 80H286Q300 80 300 94V136Q300 150 286 150H204Q190 150 190 136V94Q190 80 204 80Z",
+     "color": "pink"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M204 80H286Q300 80 300 94V136Q300 150 286 150H204Q190 150 190 136V94Q190 80 204 80Z",
+     "color": "slate",
+     "o": 0.45
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 95,
+     "y": 30,
+     "to": [
+      0,
+      42
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "b1",
+     "shape": "arrow",
+     "x": 245,
+     "y": 30,
+     "to": [
+      0,
+      42
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 95,
+     "y": 158,
+     "to": [
+      0,
+      42
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "b2",
+     "shape": "arrow",
+     "x": 245,
+     "y": 158,
+     "to": [
+      0,
+      42
+     ],
+     "color": "coral",
+     "s": 0.35,
+     "o": 0.6
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 95,
+     "y": 222,
+     "text": "With O₂",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 245,
+     "y": 222,
+     "text": "Without",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "Red light",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Blood **with** oxygen lets red light through. That's why it looks bright red. Blood **without** swallows much of the red and looks dark."
+    },
+    {
+     "md": "In infrared it's the other way around: the blood with oxygen stops more. Compare the two, and you know the mix.",
+     "set": {
+      "a2": {
+       "s": 0.35,
+       "o": 0.6
+      },
+      "b2": {
+       "s": 1,
+       "o": 1
+      },
+      "l": {
+       "text": "Infrared light: the other way round"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "type": "choice",
+   "prompt": "Why does blood low in oxygen look darker?",
+   "options": [
+    "It swallows more red light",
+    "It has more iron in it",
+    "It flows more slowly"
+   ],
+   "answer": 0,
+   "explain": "Less red comes back to your eye.",
+   "feedback": [
+    null,
+    "The iron is the same. Only the O₂ is missing.",
+    "Speed has no color."
+   ],
+   "pic": {
+    "scene": "colors",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "beer",
+   "type": "scene",
+   "title": "More stuff, less light",
+   "alt": "Light passes three equal layers and halves at each one.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M114 50H120Q124 50 124 54V166Q124 170 120 170H114Q110 170 110 166V54Q110 50 114 50Z",
+     "color": "coral",
+     "o": 0.7
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M174 50H180Q184 50 184 54V166Q184 170 180 170H174Q170 170 170 166V54Q170 50 174 50Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M234 50H240Q244 50 244 54V166Q244 170 240 170H234Q230 170 230 166V54Q230 50 234 50Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 90H102Q106 90 106 94V126Q106 130 102 130H34Q30 130 30 126V94Q30 90 34 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M132 100H164Q168 100 168 104V116Q168 120 164 120H132Q128 120 128 116V104Q128 100 132 100Z",
+     "color": "amber"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M192 105H224Q228 105 228 109V111Q228 115 224 115H192Q188 115 188 111V109Q188 105 192 105Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 107.5H286Q288 107.5 288 109.5V110.5Q288 112.5 286 112.5H250Q248 112.5 248 110.5V109.5Q248 107.5 250 107.5Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 66,
+     "y": 76,
+     "text": "100",
+     "size": 15,
+     "o": 1
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 148,
+     "y": 76,
+     "text": "50",
+     "size": 15,
+     "o": 1
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 208,
+     "y": 76,
+     "text": "25",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 268,
+     "y": 76,
+     "text": "12",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "How much light gets through tells **how much** of something is in the way. Say one layer lets half through."
+    },
+    {
+     "md": "A second layer halves it again, and so does a third: 100, 50, 25, 12. Equal layers take equal **shares**. That's **Beer's law**, and labs use it for nearly every blood test.",
+     "set": {
+      "l2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "g1": {
+       "o": 0.7
+      },
+      "g2": {
+       "o": 0.7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half-b",
+   "type": "input",
+   "prompt": "A solution lets **half** the light through. Now you use a tube **{=n} times** as thick. What percent gets through?",
+   "answer": "=100/2^n",
+   "unit": "%",
+   "explain": "Halve it {=n} times.",
+   "vars": {
+    "n": [
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "Each layer takes half of what's left, never all of it."
+    }
+   ]
+  },
+  {
+   "id": "conc-b",
+   "type": "choice",
+   "prompt": "Two blood samples in equal tubes. The second lets less light through. What does it have?",
+   "options": [
+    "More of what takes in the light",
+    "Less of what takes in the light",
+    "The same amount, but colder"
+   ],
+   "answer": 0,
+   "explain": "Read backward, darkness is a count.",
+   "feedback": [
+    null,
+    "Less would let more through.",
+    "Cold wouldn't darken it."
+   ],
+   "review": false
+  },
+  {
+   "id": "pulse",
+   "type": "scene",
+   "title": "How it ignores everything but blood",
+   "alt": "A steady wide band and a small wave on top that rises with each heartbeat.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 130H294Q300 130 300 136V204Q300 210 294 210H46Q40 210 40 204V136Q40 130 46 130Z",
+     "color": "slate"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 116Q56 70 72 116Q88 116 104 116Q120 70 136 116Q152 116 168 116Q184 70 200 116Q216 116 232 116Q248 70 264 116Q280 116 300 116",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 176,
+     "text": "Skin, bone, nail: never changes",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "Fresh blood, beat by beat",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Skin, bone and nail stop far more light than the blood does. But they stop the same amount **all the time**."
+    },
+    {
+     "md": "Only the arteries swell with each beat. The clip looks just at the part that **changes**. No pulse, no reading.",
+     "ask": "When does it read wrong?",
+     "more": "Cold hands or shock: too little pulse. Dark nail polish: it stops red light. Carbon monoxide: looks like oxygen. And on darker skin it can read a few percent too high, which has led to missed low oxygen. Treat the patient, not the number."
+    }
+   ]
+  },
+  {
+   "id": "shock",
+   "type": "choice",
+   "prompt": "A patient in shock has icy fingers. The clip shows nothing. Why?",
+   "options": [
+    "Hardly any pulse reaches the finger",
+    "There's no more oxygen in the blood",
+    "The cold has broken the red lamp"
+   ],
+   "answer": 0,
+   "explain": "No change with the beat, nothing to measure. Try an earlobe.",
+   "feedback": [
+    null,
+    "The number would be low, not missing.",
+    "It works in the cold."
+   ]
+  },
+  {
+   "id": "co-ox",
+   "type": "choice",
+   "prompt": "Rescued from a fire: headache, 100% on the clip. What do you do?",
+   "options": [
+    "Give oxygen anyway",
+    "Trust the 100% and wait",
+    "Take the clip off, all is well"
+   ],
+   "answer": 0,
+   "explain": "CO on hemoglobin lets red light through as O₂ does. The clip can't tell them apart.",
+   "feedback": [
+    null,
+    "That number may be half CO.",
+    "The headache says otherwise."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The clip compares {{red}} and infrared light. The more of something is in the way, the {{less}} light gets through, by equal {{shares}} per layer.",
+   "distractors": [
+    "green",
+    "more",
+    "sounds"
+   ],
+   "explain": "Color says which, darkness says how much."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how does a clip measure oxygen?",
+   "options": [
+    "By the color of the pulsing blood",
+    "By the warmth of the fingertip",
+    "By sucking gas in through the skin"
+   ],
+   "answer": 0,
+   "explain": "Two lights, one sensor, and a bit of arithmetic.",
+   "feedback": [
+    null,
+    "That's a thermometer.",
+    "Skin sensors for that exist, but they need heating and minutes."
+   ],
+   "review": false,
+   "label": "Back to the finger"
+  },
+  {
+   "id": "polish",
+   "type": "choice",
+   "prompt": "Why can dark nail polish spoil the reading?",
+   "options": [
+    "It stops the light on its way",
+    "It stops oxygen at the skin",
+    "It squeezes the blood away"
+   ],
+   "answer": 0,
+   "explain": "Turn the clip sideways and it reads through the finger instead.",
+   "feedback": [
+    null,
+    "The oxygen comes from the lungs.",
+    "It's far too thin."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pool-t",
+   "type": "choice",
+   "prompt": "A pool kit turns pinker with more chlorine, and you compare to a chart. Which law is that?",
+   "options": [
+    "Beer's law, more dye, less light",
+    "Boyle's law, less room, more push",
+    "Hess's law, same start, same end"
+   ],
+   "answer": 0,
+   "explain": "The eye is the sensor.",
+   "feedback": [
+    null,
+    "That's for gases.",
+    "That's for energy."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "exo",
+   "type": "choice",
+   "prompt": "Astronomers find water in the air of a far-off planet. How?",
+   "options": [
+    "Some colors are missing in its light",
+    "They send a probe down for a sample",
+    "They can see its clouds from the Earth"
+   ],
+   "answer": 0,
+   "explain": "Each molecule swallows its own colors, wherever it is.",
+   "feedback": [
+    null,
+    "It would take thousands of years.",
+    "It's a dot, at best."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "co2-ir",
+   "type": "choice",
+   "prompt": "The CO₂ monitor in an ambulance shines infrared through the patient's breath. What does it read?",
+   "options": [
+    "How much light the CO₂ swallows",
+    "How fast the patient's breath moves",
+    "How warm the patient's breath is"
+   ],
+   "answer": 0,
+   "explain": "More CO₂, less light. No CO₂ at all means the tube is in the wrong place.",
+   "feedback": [
+    null,
+    "That's another sensor.",
+    "That's another sensor."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "two-t",
+   "type": "input",
+   "prompt": "A dye lets 10% of the light through one tube. How much gets through two in a row?",
+   "answer": 1,
+   "unit": "%",
+   "explain": "10% of 10%.",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "The second tube lets 10% of the 10% through."
+    },
+    {
+     "answer": 20,
+     "feedback": "More dye can't let more light through."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "room-l",
+   "type": "truefalse",
+   "prompt": "A pulse oximeter measures the air in your lungs.",
+   "answer": false,
+   "explain": "It sees only the blood in your finger, some 20 seconds after it left the lungs.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

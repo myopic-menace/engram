@@ -1,0 +1,586 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gum",
+   "type": "scene",
+   "title": "Why do spearmint and caraway smell so different?",
+   "alt": "A mint leaf and a caraway seed with a mirror between them.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 160C30 110 60 70 120 60C130 120 100 160 50 160Z",
+     "color": "leaf"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 80C262 84 276 140 262 164C232 160 216 110 230 80Z",
+     "color": "sand"
+    },
+    {
+     "id": "mr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 40V210",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 84,
+     "y": 204,
+     "text": "Spearmint",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 204,
+     "text": "Caraway, rye bread",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Spearmint gum and rye bread. You'd never mix them up with your eyes closed."
+    },
+    {
+     "md": "Yet the main smell in each is the **same molecule**, carvone: same atoms, same bonds, same drawing. Except for one thing."
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "type": "scene",
+   "title": "Left and right",
+   "alt": "Two carbon atoms with four different groups, mirror images of each other.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "mol",
+     "x": 90,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "A",
+       0,
+       -42,
+       "coral"
+      ],
+      [
+       "B",
+       -38,
+       20,
+       "sky"
+      ],
+      [
+       "D",
+       38,
+       20,
+       "amber"
+      ],
+      [
+       "E",
+       8,
+       34,
+       "leaf"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "mol",
+     "x": 250,
+     "y": 110,
+     "atoms": [
+      [
+       "C",
+       0,
+       0
+      ],
+      [
+       "A",
+       0,
+       -42,
+       "coral"
+      ],
+      [
+       "B",
+       38,
+       20,
+       "sky"
+      ],
+      [
+       "D",
+       -38,
+       20,
+       "amber"
+      ],
+      [
+       "E",
+       -8,
+       34,
+       "leaf"
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "mr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 30V190",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a carbon with **four different** things attached. It comes in two versions, mirror images of each other."
+    },
+    {
+     "md": "Turn one any way you like, they never match. Just like your **hands**: same fingers, same order, but a left glove won't fit on the right.",
+     "set": {
+      "b": {
+       "rot": 0
+      },
+      "l": {
+       "text": "Mirror images that don't match"
+      }
+     }
+    },
+    {
+     "md": "Such a molecule is **chiral** (KY-rul), from the Greek for hand.",
+     "ask": "What if two of the four are the same?",
+     "more": "Then the mirror image is just the same molecule turned around. Water, alcohol and CO₂ have no left and right. Sugar, proteins and most drugs do."
+    }
+   ]
+  },
+  {
+   "id": "chiral",
+   "type": "choice",
+   "prompt": "Which carbon has a left and a right version?",
+   "options": [
+    "One with 4 different things on it",
+    "One with 4 identical things on it",
+    "One with 2 pairs of equal things"
+   ],
+   "answer": 0,
+   "explain": "All four must differ. Swap any two and you get the mirror image.",
+   "feedback": [
+    null,
+    "Perfectly even, so its mirror image is itself.",
+    "Turn it and it matches its mirror image."
+   ],
+   "pic": {
+    "scene": "hands",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "obj",
+   "type": "choice",
+   "prompt": "Which of these is chiral, like a hand?",
+   "options": [
+    "A shoe",
+    "A sock",
+    "A ball"
+   ],
+   "answer": 0,
+   "explain": "A left shoe never becomes a right one.",
+   "feedback": [
+    null,
+    "It fits either foot.",
+    "It looks the same in the mirror."
+   ]
+  },
+  {
+   "id": "glove",
+   "type": "scene",
+   "title": "Your body is a glove",
+   "alt": "A pocket shaped for one hand. The matching molecule fits; its mirror image does not.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 92Q40 84 48 84H78V174H134V146H106V84H142Q150 84 150 92V202Q150 210 142 210H48Q40 210 40 202Z",
+     "color": "lav"
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 62Q80 56 86 56H98Q104 56 104 62V148H132V172H86Q80 172 80 166Z",
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 95,
+     "y": 240,
+     "text": "Fits",
+     "size": 15
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 92Q196 84 204 84H234V174H290V146H262V84H298Q306 84 306 92V202Q306 210 298 210H204Q196 210 196 202Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M264 22Q264 16 258 16H246Q240 16 240 22V54H212V78H258Q264 78 264 72Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 251,
+     "y": 240,
+     "text": "Doesn't",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The receptors in your nose are proteins, and proteins are chiral. Each is a glove for one hand."
+    },
+    {
+     "md": "Right-handed carvone fits one set of gloves, left-handed carvone another. So your brain gets two different smells.",
+     "set": {
+      "p2": {
+       "o": 1
+      },
+      "j": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-smell",
+   "type": "choice",
+   "prompt": "Why can your nose tell the two carvones apart?",
+   "options": [
+    "Its receptors fit only one hand each",
+    "One of them has more atoms than the other",
+    "One of them is a gas and one is a liquid"
+   ],
+   "answer": 0,
+   "explain": "A glove tells left from right at once.",
+   "feedback": [
+    null,
+    "Same formula, same bonds.",
+    "Their boiling points are identical."
+   ],
+   "pic": {
+    "scene": "glove",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "p2": {
+     "o": 1
+    },
+    "j": {
+     "o": 1
+    },
+    "b": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "drug",
+   "type": "scene",
+   "title": "When it matters most: medicines",
+   "alt": "A pill with two halves.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 70H120A40 40 0 0 0 120 150H170Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 70H220A40 40 0 0 1 220 150H170Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 110,
+     "y": 190,
+     "text": "One hand: helps",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 238,
+     "y": 190,
+     "text": "Other hand: …",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Made in a flask, most drugs come out as half left, half right. Often only one hand works and the other is dead weight."
+    },
+    {
+     "md": "Sometimes it does harm. In the late 1950s **thalidomide** was sold for morning sickness. One hand calmed. The other damaged unborn babies: more than 10,000 were born with missing or shortened limbs.",
+     "set": {
+      "r": {
+       "text": "Other hand: harms"
+      }
+     }
+    },
+    {
+     "md": "Selling only the good hand wouldn't have saved them, because the body turns one into the other. Today both hands must be tested.",
+     "ask": "Is it still used?",
+     "more": "Yes, for leprosy and a bone marrow cancer, under very strict rules against pregnancy."
+    }
+   ]
+  },
+  {
+   "id": "pure",
+   "type": "choice",
+   "prompt": "A drug is sold as the pure left hand at half the old dose. Why half?",
+   "options": [
+    "The right hand did nothing",
+    "The left hand is twice as heavy",
+    "The pills got smaller by law"
+   ],
+   "answer": 0,
+   "explain": "The old pill was half dead weight. Escitalopram and levocetirizine are such cases.",
+   "feedback": [
+    null,
+    "Mirror images weigh the same.",
+    "No such law."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A carbon with {{four}} different groups comes in two {{mirror}} images. A body protein usually fits only {{one}} of them.",
+   "distractors": [
+    "two",
+    "color",
+    "both"
+   ],
+   "explain": "Same atoms, different hand."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what differs between spearmint and caraway?",
+   "options": [
+    "Which hand their carvone is",
+    "How much carvone is in them",
+    "What color their carvone is"
+   ],
+   "answer": 0,
+   "explain": "Left and right of one molecule. One smells of mint, the other of rye bread.",
+   "feedback": [
+    null,
+    "More of one never smells like the other.",
+    "Both are colorless."
+   ],
+   "label": "Back to the gum"
+  },
+  {
+   "id": "sugar-l",
+   "type": "choice",
+   "prompt": "Mirror-image sugar tastes sweet but gives no Calories. Why?",
+   "options": [
+    "Your enzymes can't grip it",
+    "It has no energy in its bonds",
+    "It turns to water in the mouth"
+   ],
+   "answer": 0,
+   "explain": "The tongue's glove is loose, the enzymes' gloves are not. In a flame it would give just as much heat.",
+   "feedback": [
+    null,
+    "It burns like the normal one.",
+    "It passes through unchanged."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "life-l",
+   "type": "choice",
+   "prompt": "All the amino acids in your proteins are left-handed. What if one right-handed one slipped in?",
+   "options": [
+    "The chain would fold wrongly there",
+    "The protein would glow in the dark",
+    "Nothing, the two hands are the same"
+   ],
+   "answer": 0,
+   "explain": "Shape is everything for a protein.",
+   "feedback": [
+    null,
+    "No.",
+    "To a flask maybe, not to a protein."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "same-prop",
+   "type": "choice",
+   "prompt": "Which test **can't** tell two mirror images apart?",
+   "options": [
+    "Weighing them",
+    "Smelling them",
+    "An enzyme test"
+   ],
+   "answer": 0,
+   "explain": "Same weight, same melting point, same boiling point. Only something chiral tells them apart.",
+   "feedback": [
+    null,
+    "Your nose is chiral.",
+    "Enzymes are chiral."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ibup",
+   "type": "choice",
+   "prompt": "Ibuprofen is sold as a mix of both hands, and it works fine. What must be true?",
+   "options": [
+    "The other hand does no real harm",
+    "Both hands do the very same job",
+    "It isn't chiral after all, then"
+   ],
+   "answer": 0,
+   "explain": "One hand does the work. The body even turns much of the idle one into it.",
+   "feedback": [
+    null,
+    "Only one fits the enzyme well.",
+    "It has a carbon with four different groups."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "two-c",
+   "type": "input",
+   "prompt": "Each chiral carbon has 2 versions. How many versions of a molecule with **{=n}** chiral carbons can there be at most?",
+   "answer": "=2^n",
+   "unit": "",
+   "explain": "Doubling each time.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     4
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flip",
+   "type": "truefalse",
+   "prompt": "If you turn a left-handed molecule upside down, it becomes right-handed.",
+   "answer": false,
+   "explain": "Try it with your left hand.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

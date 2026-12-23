@@ -1,0 +1,701 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "inside",
+   "type": "scene",
+   "title": "What pushes the electricity out of a battery?",
+   "alt": "A battery connected to a light bulb.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M72 130H178Q190 130 190 142V178Q190 190 178 190H72Q60 190 60 178V142Q60 130 72 130Z",
+     "color": "slate"
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M194 148H198Q202 148 202 152V168Q202 172 198 172H194Q190 172 190 168V152Q190 148 194 148Z",
+     "color": "amber"
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 168,
+     "y": 167,
+     "text": "+",
+     "size": 26
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 82,
+     "y": 167,
+     "text": "−",
+     "size": 26
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 160H34V60H140M202 160H300V60H190",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "bu",
+     "shape": "ball",
+     "x": 165,
+     "y": 56,
+     "r": 24,
+     "color": "slate"
+    },
+    {
+     "id": "gl",
+     "shape": "ball",
+     "x": 165,
+     "y": 56,
+     "r": 24,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A battery is sealed. Nothing goes in. Yet connect a wire and it pushes billions of billions of electrons around it, for months."
+    },
+    {
+     "md": "There's no motor and no magnet in there. Only two materials, and one trick.",
+     "set": {
+      "gl": {
+       "o": 1,
+       "r": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "direct",
+   "type": "scene",
+   "title": "Touching: only heat",
+   "alt": "Zinc in copper solution. Electrons jump straight across.",
+   "items": [
+    {
+     "id": "zn",
+     "shape": "ball",
+     "x": 100,
+     "y": 110,
+     "r": 34,
+     "color": "mint",
+     "text": "Zn",
+     "size": 20
+    },
+    {
+     "id": "cu",
+     "shape": "ball",
+     "x": 240,
+     "y": 110,
+     "r": 30,
+     "color": "coral",
+     "text": "Cu²⁺",
+     "size": 16
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 128,
+     "y": 96,
+     "r": 8,
+     "color": "amber",
+     "text": "−",
+     "size": 13
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 128,
+     "y": 124,
+     "r": 8,
+     "color": "amber",
+     "text": "−",
+     "size": 13
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You know this one: zinc gives electrons more easily than copper. Put zinc into a copper solution, and two electrons jump across."
+    },
+    {
+     "md": "It works, but the electrons go straight from one to the other. All you get is a bit of **heat**.",
+     "set": {
+      "e1": {
+       "x": 214,
+       "y": 96
+      },
+      "e2": {
+       "x": 214,
+       "y": 124
+      },
+      "zn": {
+       "text": "Zn²⁺"
+      },
+      "cu": {
+       "text": "Cu"
+      },
+      "l": {
+       "text": "Warm, but no light"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "detour",
+   "type": "scene",
+   "title": "The trick: make them take a detour",
+   "alt": "Two beakers, zinc in one and copper in the other. A wire joins the metals and a bridge joins the liquids.",
+   "items": [
+    {
+     "id": "la",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 120H150V208Q150 220 138 220H52Q40 220 40 208Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "ca",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 100V208Q40 220 52 220H138Q150 220 150 208V100",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "lb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 120H300V208Q300 220 288 220H202Q190 220 190 208Z",
+     "color": "sky",
+     "o": 0.8
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 100V208Q190 220 202 220H288Q300 220 300 208V100",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "zn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M89 70H101Q106 70 106 75V185Q106 190 101 190H89Q84 190 84 185V75Q84 70 89 70Z",
+     "color": "mint"
+    },
+    {
+     "id": "cu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M239 70H251Q256 70 256 75V185Q256 190 251 190H239Q234 190 234 185V75Q234 70 239 70Z",
+     "color": "coral"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M95 70V34H150M190 34H245V70",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "bu",
+     "shape": "ball",
+     "x": 170,
+     "y": 34,
+     "r": 18,
+     "color": "slate"
+    },
+    {
+     "id": "gl",
+     "shape": "ball",
+     "x": 170,
+     "y": 34,
+     "r": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 150V92Q130 82 140 82H200Q210 82 210 92V150",
+     "color": "white",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "flow",
+     "x": 104,
+     "y": 22,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "flow",
+     "x": 196,
+     "y": 22,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 70,
+     "y": 246,
+     "text": "Zinc: gives",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 246,
+     "text": "Copper: takes",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now keep them **apart**. The zinc can only reach the copper's side through a wire. The electrons still want to go, so they take the wire."
+    },
+    {
+     "md": "And on the way they do your work: a lamp, a motor, a phone. **A battery is a reaction with its two halves pulled apart.**",
+     "set": {
+      "gl": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      },
+      "e2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One more thing: ions must cross too, or charge would pile up and stop everything. A **salt bridge** or a wet paste lets them through.",
+     "ask": "Which end is which?",
+     "more": "The side that gives electrons is the **anode**, marked − on a battery. The side that takes them is the **cathode**, marked +. Anode and oxidation both start with a vowel.",
+     "set": {
+      "br": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-apart",
+   "type": "choice",
+   "prompt": "Why are the two halves of a battery kept apart?",
+   "options": [
+    "So electrons must use the wire",
+    "So the two sides stay cool",
+    "So that no ions can ever cross"
+   ],
+   "answer": 0,
+   "explain": "If they touched, the electrons would jump straight over and you'd get only heat.",
+   "feedback": [
+    null,
+    "Some heat is a waste, but not the main point.",
+    "Ions do have to cross, inside."
+   ],
+   "pic": {
+    "scene": "detour",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "gl": {
+     "o": 1
+    },
+    "e": {
+     "o": 1
+    },
+    "e2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "which-neg",
+   "type": "choice",
+   "prompt": "Which side is marked **−** on a battery?",
+   "options": [
+    "The one that gives electrons",
+    "The one that takes electrons",
+    "The one with the most copper"
+   ],
+   "answer": 0,
+   "explain": "Electrons are negative and pile up there, ready to leave.",
+   "feedback": [
+    null,
+    "That's the + side.",
+    "Copper is the taker here, so it's the + side."
+   ]
+  },
+  {
+   "id": "volts",
+   "type": "scene",
+   "title": "How hard it pushes: volts",
+   "alt": "Metals on a scale: zinc at minus 0.8, copper at plus 0.3, silver at plus 0.8. The gap is the voltage.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 150H300",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 142V158",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M178 142V158",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 142V158",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 70,
+     "y": 186,
+     "text": "Zinc",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 178,
+     "y": 186,
+     "text": "Copper",
+     "size": 15
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 250,
+     "y": 186,
+     "text": "Silver",
+     "size": 15
+    },
+    {
+     "id": "zn",
+     "shape": "text",
+     "x": 70,
+     "y": 126,
+     "text": "−0.8",
+     "size": 17
+    },
+    {
+     "id": "cn",
+     "shape": "text",
+     "x": 178,
+     "y": 126,
+     "text": "+0.3",
+     "size": 17
+    },
+    {
+     "id": "sn",
+     "shape": "text",
+     "x": 250,
+     "y": 126,
+     "text": "+0.8",
+     "size": 17
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 84V76H178V84",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "gl",
+     "shape": "text",
+     "x": 124,
+     "y": 62,
+     "text": "1.1 volts",
+     "size": 18,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each metal has a measured number for how strongly its ions take electrons. A low number is a good giver."
+    },
+    {
+     "md": "The push of a battery is the **gap** between the two: from −0.8 to 0.3 is **1.1 volts**. Farther apart, harder push.",
+     "ask": "Does a bigger battery push harder?",
+     "more": "No. A tiny AAA and a fat D both push 1.5 volts, because they hold the same materials. The big one just has more of them, so it lasts longer.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "gl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "type": "input",
+   "prompt": "Zinc is at **−0.8**, silver at **+0.8**. How many volts does a zinc and silver battery give?",
+   "answer": 1.6,
+   "unit": "volts",
+   "explain": "The gap from −0.8 to 0.8 is 1.6. Real ones are in hearing aids and watches.",
+   "mistakes": [
+    {
+     "answer": 0,
+     "feedback": "The gap between them, not the sum: from −0.8 up to +0.8."
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "type": "input",
+   "prompt": "A **9-volt** battery is made of small cells of **1.5 volts** in a row. How many are inside?",
+   "answer": 6,
+   "unit": "cells",
+   "explain": "9 ÷ 1.5 = 6. Break an old one open and you can count them.",
+   "review": false
+  },
+  {
+   "id": "dead",
+   "type": "choice",
+   "prompt": "What has happened when a battery is dead?",
+   "options": [
+    "Its giver or its taker is used up",
+    "All of its electrons have leaked out",
+    "Its wire has lost the last of its metal"
+   ],
+   "answer": 0,
+   "explain": "The reaction has run its course. The electrons are all still there, on the other side.",
+   "feedback": [
+    null,
+    "It has as many as before, only in lower places.",
+    "The wire is outside, and unchanged."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A battery is a reaction split in {{two}}. Electrons go through the {{wire}} while ions cross inside. The gap between the sides is the {{voltage}}.",
+   "distractors": [
+    "heat",
+    "weight"
+   ],
+   "explain": "Giver, taker, detour."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what pushes the electrons?",
+   "options": [
+    "One metal gives, the other takes",
+    "A tiny motor built into the case",
+    "Heat stored in it at the factory"
+   ],
+   "answer": 0,
+   "explain": "The same pull that eats zinc on a ship, sent through a wire.",
+   "feedback": [
+    null,
+    "Nothing in there moves but ions and electrons.",
+    "A cold battery works too, if slower."
+   ],
+   "review": false,
+   "label": "Back to the lamp"
+  },
+  {
+   "id": "lemon-b",
+   "type": "choice",
+   "prompt": "You stick a zinc nail and a copper coin into a lemon and get about 0.9 volts. What does the lemon do?",
+   "options": [
+    "Lets ions cross between the metals",
+    "Supplies all the energy for the lamp",
+    "Gives electrons from its vitamin C"
+   ],
+   "answer": 0,
+   "explain": "It's the wet middle. The energy comes from the zinc, which slowly dissolves.",
+   "feedback": [
+    null,
+    "The zinc does that. A salty potato works as well.",
+    "The zinc gives them."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "same-m",
+   "type": "choice",
+   "prompt": "You put two copper coins in the lemon. What do you get?",
+   "options": [
+    "No voltage at all",
+    "Twice the voltage",
+    "The same voltage"
+   ],
+   "answer": 0,
+   "explain": "No gap, no push. Two different metals are the whole idea.",
+   "feedback": [
+    null,
+    "There's no gap to double.",
+    "The gap was between zinc and copper."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-car",
+   "type": "choice",
+   "prompt": "Why do car batteries fail on the coldest morning?",
+   "options": [
+    "The reaction inside runs slower",
+    "The cold drains the electrons out",
+    "The wires shrink and break off"
+   ],
+   "answer": 0,
+   "explain": "Colder means fewer molecules over the hill, so less current, just when the engine is stiffest.",
+   "feedback": [
+    null,
+    "They stay where they are.",
+    "They hold up fine."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "leak",
+   "type": "choice",
+   "prompt": "An old battery leaks a white crust. What went wrong?",
+   "options": [
+    "Its zinc case was slowly eaten through",
+    "Its electrons leaked out and turned white",
+    "Its paste dried up and changed to salt"
+   ],
+   "answer": 0,
+   "explain": "In simple batteries the case **is** the zinc. Use it up, and the paste gets out.",
+   "feedback": [
+    null,
+    "Electrons can't be seen.",
+    "The case has to fail before it can leak."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "e-n",
+   "type": "input",
+   "prompt": "Zn → Zn²⁺ + 2 electrons. How many moles of electrons come from **{=2*n} moles** of zinc?",
+   "answer": "=4*n",
+   "unit": "moles",
+   "explain": "Two for each.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "used",
+   "type": "truefalse",
+   "prompt": "A battery's electrons get used up in the lamp.",
+   "answer": false,
+   "explain": "They go around and arrive at the other side. What they lose is energy.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "nail",
+   "type": "scene",
+   "title": "Why does iron rust but gold never?",
+   "alt": "An iron nail and a gold ring in a puddle.",
+   "items": [
+    {
+     "id": "pd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 200C20 176 320 176 320 200C320 224 20 224 20 200Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "nl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H100V100H88V190L80 204L72 190V100H60Z",
+     "color": "slate"
+    },
+    {
+     "id": "ru",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90H100V100H88V190L80 204L72 190V100H60Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "rg",
+     "shape": "path",
+     "x": 240,
+     "y": 150,
+     "d": "M-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0",
+     "color": "amber",
+     "line": 12
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 244,
+     "text": "Iron",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 240,
+     "y": 244,
+     "text": "Gold",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Leave a nail and a gold ring out in the rain. Come back in a year."
+    },
+    {
+     "md": "The nail is red and crumbling. The ring looks as it did in the shop. Rings from 5,000-year-old graves still do. What does iron do that gold won't?",
+     "set": {
+      "ru": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "give",
+   "type": "scene",
+   "title": "Rust is a trade of electrons",
+   "alt": "An iron atom hands electrons to an oxygen atom. Iron ends up plus, oxygen minus.",
+   "items": [
+    {
+     "id": "fe",
+     "shape": "ball",
+     "x": 100,
+     "y": 110,
+     "r": 36,
+     "color": "sand",
+     "text": "Fe",
+     "size": 22
+    },
+    {
+     "id": "ox",
+     "shape": "ball",
+     "x": 240,
+     "y": 110,
+     "r": 28,
+     "color": "coral",
+     "text": "O",
+     "size": 22
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 74,
+     "y": 78,
+     "r": 8,
+     "color": "amber",
+     "text": "−",
+     "size": 13
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 126,
+     "y": 142,
+     "r": 8,
+     "color": "amber",
+     "text": "−",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 190,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 240,
+     "y": 190,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Iron holds its outer electrons loosely. Oxygen wants two more to fill its shell."
+    },
+    {
+     "md": "So oxygen takes them. Iron becomes Fe²⁺, oxygen becomes O²⁻, and opposite charges stick together. That's the start of rust.",
+     "set": {
+      "e1": {
+       "x": 206,
+       "y": 92
+      },
+      "e2": {
+       "x": 206,
+       "y": 128
+      },
+      "fe": {
+       "text": "Fe²⁺",
+       "r": 32
+      },
+      "ox": {
+       "r": 32
+      },
+      "a": {
+       "text": "Lost 2"
+      },
+      "b": {
+       "text": "Gained 2"
+      }
+     }
+    },
+    {
+     "md": "Losing electrons is **oxidation**. Gaining them is **reduction**. One can't happen without the other: someone has to catch what's thrown.",
+     "ask": "How do I remember which is which?",
+     "more": "OIL RIG: **O**xidation **I**s **L**oss, **R**eduction **I**s **G**ain. The name comes from oxygen, the most common thief, but it doesn't have to be oxygen that takes them.",
+     "set": {
+      "a": {
+       "text": "Oxidized"
+      },
+      "b": {
+       "text": "Reduced"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "oil",
+   "type": "choice",
+   "prompt": "Magnesium burns and becomes Mg²⁺. What happened to it?",
+   "options": [
+    "It was oxidized",
+    "It was reduced",
+    "It lost protons"
+   ],
+   "answer": 0,
+   "explain": "It lost two electrons. Oxidation is loss.",
+   "feedback": [
+    null,
+    "That's gaining electrons. Oxygen did that.",
+    "Then it wouldn't be magnesium any more."
+   ],
+   "pic": {
+    "scene": "give",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "text": "Oxidized"
+    },
+    "b": {
+     "text": "Reduced"
+    }
+   }
+  },
+  {
+   "id": "both",
+   "type": "choice",
+   "prompt": "Copper wire sits in silver solution. Copper loses electrons. What must be true?",
+   "options": [
+    "Something else gained them",
+    "The copper wire is now silver",
+    "The electrons left the glass"
+   ],
+   "answer": 0,
+   "explain": "Silver ions took them and turned into silver metal, which grows on the wire like frost.",
+   "feedback": [
+    null,
+    "The wire is still copper. Silver grows on it.",
+    "Loose electrons don't wander off."
+   ]
+  },
+  {
+   "id": "wet",
+   "type": "scene",
+   "title": "Why it needs water",
+   "alt": "A drop of water on iron. Electrons run through the metal from the middle to the edge; ions travel through the water.",
+   "items": [
+    {
+     "id": "fe",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 150H312Q320 150 320 158V212Q320 220 312 220H28Q20 220 20 212V158Q20 150 28 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 150C90 90 250 90 260 150Z",
+     "color": "deep",
+     "o": 0.85
+    },
+    {
+     "id": "f",
+     "shape": "ball",
+     "x": 170,
+     "y": 134,
+     "r": 15,
+     "color": "sand",
+     "text": "Fe²⁺",
+     "size": 10,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "flow",
+     "x": 150,
+     "y": 184,
+     "to": [
+      -70,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 106,
+     "y": 60,
+     "atoms": [
+      [
+       "O",
+       -16,
+       0
+      ],
+      [
+       "O",
+       16,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "s": 0.7
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Dry iron hardly rusts. Rust needs a drop of **water** and some air."
+    },
+    {
+     "md": "Iron dissolves in the middle of the drop. Its electrons run through the metal to the edge, where oxygen gets in and grabs them.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      },
+      "o": {
+       "y": 120
+      }
+     }
+    },
+    {
+     "md": "**Salt** in the water makes it far faster, because its ions let charge move more easily. That's why cars rust where roads are salted.",
+     "ask": "Why does rust never stop?",
+     "more": "Rust is flaky and full of holes, so air and water get through to fresh iron. Aluminum reacts even faster than iron, but its oxide is a tight, clear skin that seals it.",
+     "set": {
+      "l": {
+       "text": "Salt water carries charge better"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fast",
+   "type": "choice",
+   "prompt": "Which nail rusts the fastest?",
+   "options": [
+    "One in salty, damp air",
+    "One in dry desert air",
+    "One under a coat of oil"
+   ],
+   "answer": 0,
+   "explain": "Water, air and salt: all three helpers.",
+   "feedback": [
+    null,
+    "No water, hardly any rust.",
+    "The oil keeps out air and water."
+   ]
+  },
+  {
+   "id": "grip",
+   "type": "scene",
+   "title": "How tightly do they hold on?",
+   "alt": "A row of metals from sodium, which gives electrons easily, to gold, which holds them tightly.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 30,
+     "y": 190,
+     "to": [
+      280,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 36,
+     "y": 220,
+     "text": "Gives easily",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 304,
+     "y": 220,
+     "text": "Holds tight",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "m0",
+     "shape": "ball",
+     "x": 44,
+     "y": 120,
+     "r": 21,
+     "color": "lav",
+     "text": "Na",
+     "size": 15
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 94,
+     "y": 120,
+     "r": 21,
+     "color": "slate",
+     "text": "Al",
+     "size": 15
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 144,
+     "y": 120,
+     "r": 21,
+     "color": "mint",
+     "text": "Zn",
+     "size": 15
+    },
+    {
+     "id": "m3",
+     "shape": "ball",
+     "x": 194,
+     "y": 120,
+     "r": 21,
+     "color": "sand",
+     "text": "Fe",
+     "size": 15
+    },
+    {
+     "id": "m4",
+     "shape": "ball",
+     "x": 244,
+     "y": 120,
+     "r": 21,
+     "color": "coral",
+     "text": "Cu",
+     "size": 15
+    },
+    {
+     "id": "m5",
+     "shape": "ball",
+     "x": 294,
+     "y": 120,
+     "r": 21,
+     "color": "amber",
+     "text": "Au",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Metals differ in how easily they give electrons away. Sodium practically throws them. Iron gives them with a little push."
+    },
+    {
+     "md": "Gold sits at the far end. Oxygen can't pull its electrons off, not even in 5,000 years.",
+     "set": {
+      "m5": {
+       "r": 27
+      },
+      "m0": {
+       "o": 0.5
+      },
+      "m1": {
+       "o": 0.5
+      },
+      "m2": {
+       "o": 0.5
+      },
+      "m4": {
+       "o": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Losing electrons is {{oxidation}}, gaining them is {{reduction}}. They always happen {{together}}.",
+   "distractors": [
+    "alone",
+    "neutralization"
+   ],
+   "explain": "OIL RIG."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does gold never rust?",
+   "options": [
+    "It won't give up its electrons",
+    "It's too heavy for oxygen to lift",
+    "It's coated with a clear plastic"
+   ],
+   "answer": 0,
+   "explain": "Its outer electrons are held too tightly for oxygen. The iron nail gives them away.",
+   "feedback": [
+    null,
+    "Weight has nothing to do with it.",
+    "Bare gold from graves shines too."
+   ],
+   "label": "Back to the puddle"
+  },
+  {
+   "id": "al",
+   "type": "choice",
+   "prompt": "Aluminum gives up electrons more easily than iron, yet foil stays shiny for years. Why?",
+   "options": [
+    "A thin oxide layer seals it",
+    "It's mixed with a bit of gold",
+    "It can't react with oxygen"
+   ],
+   "answer": 0,
+   "explain": "It rusts at once, a layer a few millionths of a millimeter thick, and that skin keeps the rest safe.",
+   "feedback": [
+    null,
+    "There's none in there.",
+    "It reacts faster than iron does."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "green",
+   "type": "choice",
+   "prompt": "The Statue of Liberty is copper but looks green. What is the green?",
+   "options": [
+    "Copper that has lost electrons",
+    "Paint added by the city in 1950",
+    "Moss that lives on the metal"
+   ],
+   "answer": 0,
+   "explain": "Copper ions with carbonate and sulfate from the air. The layer protects what's under it.",
+   "feedback": [
+    null,
+    "It turned by itself within about 30 years.",
+    "It's a mineral, not a plant."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fire",
+   "type": "choice",
+   "prompt": "A fire is also oxidation. What does the oxygen do there?",
+   "options": [
+    "Takes electrons from the fuel",
+    "Gives electrons to the fuel",
+    "Gives neutrons to the fuel"
+   ],
+   "answer": 0,
+   "explain": "Rust, fire and breathing: all are oxygen pulling electrons toward itself.",
+   "feedback": [
+    null,
+    "It's a taker.",
+    "The nucleus isn't involved."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ion-r",
+   "type": "choice",
+   "prompt": "Fe³⁺ turns into Fe²⁺. What happened to it?",
+   "options": [
+    "Reduced, it gained one",
+    "Oxidized, it lost one",
+    "Neither, it's still iron"
+   ],
+   "answer": 0,
+   "explain": "From 3+ to 2+: one more minus on board. Your gut does this to iron before taking it in.",
+   "feedback": [
+    null,
+    "Losing one would make it 4+.",
+    "Its charge changed, so electrons moved."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "e-count",
+   "type": "input",
+   "prompt": "Four iron atoms each lose **3** electrons to make rust. Each oxygen atom takes **2**. How many oxygen atoms are needed?",
+   "answer": 6,
+   "unit": "",
+   "explain": "12 electrons ÷ 2 = 6. That's why rust is Fe₂O₃: 4 iron to 6 oxygen.",
+   "hint": "First count the electrons in all.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "oxy",
+   "type": "truefalse",
+   "prompt": "Oxidation always needs oxygen.",
+   "answer": false,
+   "explain": "It only means losing electrons. Chlorine and many others can take them, too.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

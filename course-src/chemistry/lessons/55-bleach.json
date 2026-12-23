@@ -1,0 +1,581 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shirt",
+   "type": "scene",
+   "title": "How does bleach make a stain vanish?",
+   "alt": "A white shirt with a red stain.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 50L150 40Q170 62 190 40L230 50L276 100L244 124L230 108V220H110V108L96 124L64 100Z",
+     "color": "white"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 120C140 104 176 96 190 112C210 116 204 146 184 146C166 160 142 146 150 120Z",
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A splash of tomato sauce. Washing doesn't get it out. A dab of bleach does, in minutes."
+    },
+    {
+     "md": "But the stain hasn't gone anywhere. Most of its molecules are still in the cloth. So why can't you see them?",
+     "set": {
+      "st": {
+       "o": 0.06
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "color",
+   "type": "scene",
+   "title": "Break the color, not the stain",
+   "alt": "A chain of alternating double bonds gives color. Bleach breaks one and the color is gone.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 120L80 96L120 120L160 96L200 120L240 96L280 120",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M84 106L116 125M164 106L196 125M244 106L276 125",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "cut",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M166 80L194 138",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "ox",
+     "shape": "ball",
+     "x": 180,
+     "y": 50,
+     "r": 18,
+     "color": "leaf",
+     "text": "OCl",
+     "size": 13
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "Absorbs light: colored",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Colored molecules have a long stretch of **alternating double bonds**. It works like an antenna for light."
+    },
+    {
+     "md": "Bleach (hypochlorite, OCl⁻) **steals electrons** out of a double bond. The antenna breaks. Same stain, but it no longer catches visible light.",
+     "set": {
+      "cut": {
+       "o": 1
+      },
+      "b": {
+       "o": 0.25
+      },
+      "a": {
+       "o": 0.6
+      },
+      "ox": {
+       "y": 84
+      },
+      "l": {
+       "text": "Broken: no color"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "A bleached stain is held under a UV lamp. What might you see?",
+   "options": [
+    "The stain, it's still there",
+    "Nothing, it was destroyed",
+    "The bleach drying slowly"
+   ],
+   "answer": 0,
+   "explain": "Broken pieces that don't absorb visible light can still show up under UV. That's one way crime labs find old stains.",
+   "feedback": [
+    null,
+    "Most of the molecule is left. Only the color is broken.",
+    "Bleach is long gone by then."
+   ],
+   "review": false
+  },
+  {
+   "id": "numbers",
+   "type": "scene",
+   "title": "Keep the books: oxidation numbers",
+   "alt": "Chlorine in bleach is plus 1; after the reaction it is minus 1.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 90,
+     "y": 100,
+     "r": 34,
+     "color": "leaf",
+     "text": "Cl",
+     "size": 22
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 250,
+     "y": 100,
+     "r": 34,
+     "color": "leaf",
+     "text": "Cl",
+     "size": 22
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 90,
+     "y": 54,
+     "text": "+1",
+     "size": 22,
+     "color": "amber"
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 250,
+     "y": 54,
+     "text": "−1",
+     "size": 22,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 90,
+     "y": 160,
+     "text": "In bleach, OCl⁻",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 250,
+     "y": 160,
+     "text": "As salt, Cl⁻",
+     "size": 15
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 136,
+     "y": 100,
+     "to": [
+      66,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "To see who lost and who gained, chemists give each atom a number: the charge it **would** have if every bond were a full handover."
+    },
+    {
+     "md": "O almost always counts as −2, H as +1. In OCl⁻ that must add up to −1, so Cl is **+1**.",
+     "set": {
+      "l": {
+       "text": "−2 + 1 = −1"
+      }
+     }
+    },
+    {
+     "md": "Afterward it's plain Cl⁻, so −1. From +1 to −1: it **gained two electrons**. Those came from the stain.",
+     "ask": "What's the rule, exactly?",
+     "more": "All the numbers in a molecule add up to its charge. A pure element is 0. Up means oxidized, down means reduced.",
+     "set": {
+      "bn": {
+       "o": 1
+      },
+      "l": {
+       "text": "+1 → −1: gained 2 electrons"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ox1",
+   "type": "input",
+   "prompt": "In H₂O, each H counts as +1. The molecule has no charge. What is oxygen's number?",
+   "answer": -2,
+   "unit": "",
+   "explain": "2 × (+1) + O = 0, so O is −2.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "It has to cancel two plus ones, so it's negative."
+    },
+    {
+     "answer": -1,
+     "feedback": "There are two H, so +2 to cancel."
+    }
+   ]
+  },
+  {
+   "id": "ox2",
+   "type": "input",
+   "prompt": "In CO₂, each O counts as −2 and the molecule has no charge. What is carbon's number?",
+   "answer": 4,
+   "unit": "",
+   "explain": "2 × (−2) = −4, so carbon is +4. It has given away all it can, which is why CO₂ doesn't burn.",
+   "review": false
+  },
+  {
+   "id": "ch4",
+   "type": "choice",
+   "prompt": "Carbon goes from −4 in natural gas to +4 in CO₂. What happened?",
+   "options": [
+    "It was oxidized, losing 8",
+    "It was reduced, gaining 8",
+    "Nothing, it's still carbon"
+   ],
+   "answer": 0,
+   "explain": "Up by 8: eight electrons handed to oxygen. That's a flame, in numbers.",
+   "feedback": [
+    null,
+    "Up means losing.",
+    "Its electrons moved a long way."
+   ]
+  },
+  {
+   "id": "never",
+   "type": "scene",
+   "title": "The two mixes that send people to the hospital",
+   "alt": "Bleach plus ammonia gives chloramine; bleach plus acid gives chlorine gas.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M36 40H144Q156 40 156 52V84Q156 96 144 96H36Q24 96 24 84V52Q24 40 36 40Z",
+     "color": "deep"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M36 120H144Q156 120 156 132V164Q156 176 144 176H36Q24 176 24 164V132Q24 120 36 120Z",
+     "color": "deep"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 90,
+     "y": 74,
+     "text": "+ ammonia",
+     "size": 17
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 90,
+     "y": 154,
+     "text": "+ any acid",
+     "size": 17
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 164,
+     "y": 68,
+     "to": [
+      34,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "b1",
+     "shape": "arrow",
+     "x": 164,
+     "y": 148,
+     "to": [
+      34,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "ar",
+     "shape": "text",
+     "x": 270,
+     "y": 64,
+     "text": "Chloramine",
+     "size": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "as",
+     "shape": "text",
+     "x": 270,
+     "y": 84,
+     "text": "poison gas",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "br",
+     "shape": "text",
+     "x": 270,
+     "y": 144,
+     "text": "Chlorine",
+     "size": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bs",
+     "shape": "text",
+     "x": 270,
+     "y": 164,
+     "text": "poison gas",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Bleach …",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Bleach is a greedy electron thief, and it doesn't care whose. Two common cleaners set it off."
+    },
+    {
+     "md": "With **ammonia** (many glass cleaners, urine) it makes chloramine. With **acid** (toilet cleaner, vinegar) it makes chlorine. Both burn the lungs.",
+     "ask": "What if it happens?",
+     "more": "Get out, close the door behind you, breathe fresh air, call for help. Don't go back to clean it up.",
+     "set": {
+      "ar": {
+       "o": 1
+      },
+      "as": {
+       "o": 1
+      },
+      "br": {
+       "o": 1
+      },
+      "bs": {
+       "o": 1
+      },
+      "l": {
+       "text": "Never mix bleach with anything but water"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "toilet",
+   "type": "choice",
+   "prompt": "You've poured bleach in the toilet and reach for an acid limescale cleaner. What would happen?",
+   "options": [
+    "Chlorine gas would rise out",
+    "It would clean twice as well",
+    "They would turn into salt water"
+   ],
+   "answer": 0,
+   "explain": "H⁺ pushes hypochlorite over into chlorine. Flush and wait, always one cleaner at a time.",
+   "feedback": [
+    null,
+    "It cleans less, and poisons you.",
+    "Not before the gas is in the room."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Bleach takes {{electrons}} from colored molecules and breaks their double bonds. When an oxidation number goes {{down}}, the atom was {{reduced}}.",
+   "distractors": [
+    "up",
+    "oxidized",
+    "protons"
+   ],
+   "explain": "Down is gain, because electrons are negative."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where does the stain go?",
+   "options": [
+    "Nowhere, it just can't absorb light",
+    "It turns into gas and leaves the cloth",
+    "Bleach paints over it with white dye"
+   ],
+   "answer": 0,
+   "explain": "It lost electrons, its double bonds broke, and with them its color.",
+   "feedback": [
+    null,
+    "Rinsing takes some along, but not as gas.",
+    "That's what the blue-white dyes in detergent do."
+   ],
+   "label": "Back to the shirt"
+  },
+  {
+   "id": "ox-hair",
+   "type": "choice",
+   "prompt": "Hair bleach is hydrogen peroxide. What does it do to dark hair?",
+   "options": [
+    "Takes electrons from the pigment",
+    "Covers the pigment with a dye",
+    "Pulls the pigment out by its roots"
+   ],
+   "answer": 0,
+   "explain": "Another electron thief on another colored molecule. The hair itself suffers, too.",
+   "feedback": [
+    null,
+    "Dye comes after, if at all.",
+    "It stays in the hair, without color."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "kill",
+   "type": "choice",
+   "prompt": "Bleach also kills germs. How, most likely?",
+   "options": [
+    "It takes electrons from their proteins",
+    "It dries them out like salt would",
+    "It makes them too cold to live"
+   ],
+   "answer": 0,
+   "explain": "Their proteins lose shape and stop working. Your white blood cells make the same substance to kill bacteria.",
+   "feedback": [
+    null,
+    "It works under water.",
+    "There's no cooling."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "so4",
+   "type": "input",
+   "prompt": "In SO₄²⁻ (sulfate) each O is −2. All of it together is −2. What is sulfur's number?",
+   "answer": 6,
+   "unit": "",
+   "explain": "4 × (−2) = −8. To reach −2, sulfur must be +6.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "The total isn't 0. It's −2."
+    },
+    {
+     "answer": -6,
+     "feedback": "The oxygens are the negative ones."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vitc",
+   "type": "choice",
+   "prompt": "Vitamin C keeps cut fruit from browning by giving away electrons. What do we call that?",
+   "options": [
+    "An antioxidant",
+    "An oxidizer",
+    "A catalyst"
+   ],
+   "answer": 0,
+   "explain": "It gets oxidized so the fruit doesn't. The chemical version of zinc on a ship.",
+   "feedback": [
+    null,
+    "That takes electrons.",
+    "It's used up, so it isn't one."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "litter",
+   "type": "choice",
+   "prompt": "Cleaning a cat litter box with bleach is a bad idea. Why?",
+   "options": [
+    "Urine gives off ammonia",
+    "Cat hair catches fire",
+    "Litter is a strong base"
+   ],
+   "answer": 0,
+   "explain": "Bleach and ammonia make chloramine.",
+   "feedback": [
+    null,
+    "It doesn't.",
+    "It isn't, and that's not the danger."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "zero",
+   "type": "truefalse",
+   "prompt": "A lump of pure iron has the oxidation number 0.",
+   "answer": true,
+   "explain": "No one has given or taken anything yet.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

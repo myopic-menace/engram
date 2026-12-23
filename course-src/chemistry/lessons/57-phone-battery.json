@@ -1,0 +1,707 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "phone",
+   "type": "scene",
+   "title": "What happens inside a phone while it charges?",
+   "alt": "A phone with a battery bar that fills.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M138 20H202Q220 20 220 38V192Q220 210 202 210H138Q120 210 120 192V38Q120 20 138 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 34H204Q212 34 212 42V182Q212 190 204 190H136Q128 190 128 182V42Q128 34 136 34Z",
+     "color": "deep"
+    },
+    {
+     "id": "f0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M146 150H194Q200 150 200 156V172Q200 178 194 178H146Q140 178 140 172V156Q140 150 146 150Z",
+     "color": "leaf"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M146 116H194Q200 116 200 122V138Q200 144 194 144H146Q140 144 140 138V122Q140 116 146 116Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M146 82H194Q200 82 200 88V104Q200 110 194 110H146Q140 110 140 104V88Q140 82 146 82Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "f3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M146 48H194Q200 48 200 54V70Q200 76 194 76H146Q140 76 140 70V54Q140 48 146 48Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "20%",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flashlight battery dies and goes in the bin. Your phone's comes back every night, some 500 times or more."
+    },
+    {
+     "md": "What do you put in when you plug it in? Not electrons: it holds just as many when it's empty. So what is a full battery full **of**?",
+     "set": {
+      "f1": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      },
+      "f3": {
+       "o": 1
+      },
+      "l": {
+       "text": "100%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rock",
+   "type": "scene",
+   "title": "A battery that runs back and forth",
+   "alt": "Two layered blocks. Lithium ions move from the left block to the right block, and electrons go around by wire.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 80H120",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 110H120",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 140H120",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 170H120",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "g4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 200H120",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 80H310",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 110H310",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 140H310",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 170H310",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 200H310",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "li",
+     "shape": "dots",
+     "color": "lav",
+     "r": 8,
+     "n": 12,
+     "max": 12,
+     "at": [
+      [
+       45,
+       95
+      ],
+      [
+       75,
+       95
+      ],
+      [
+       105,
+       95
+      ],
+      [
+       45,
+       125
+      ],
+      [
+       75,
+       125
+      ],
+      [
+       105,
+       125
+      ],
+      [
+       45,
+       155
+      ],
+      [
+       75,
+       155
+      ],
+      [
+       105,
+       155
+      ],
+      [
+       45,
+       185
+      ],
+      [
+       75,
+       185
+      ],
+      [
+       105,
+       185
+      ]
+     ],
+     "text": "+"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M75 66V30H145M195 30H265V66",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M153 16H187Q195 16 195 24V36Q195 44 187 44H153Q145 44 145 36V24Q145 16 153 16Z",
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "e",
+     "shape": "flow",
+     "x": 84,
+     "y": 18,
+     "to": [
+      50,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "eb",
+     "shape": "flow",
+     "x": 256,
+     "y": 18,
+     "to": [
+      -50,
+      0
+     ],
+     "color": "mint",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 75,
+     "y": 234,
+     "text": "Graphite",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 265,
+     "y": 234,
+     "text": "Metal oxide",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both sides are built in **layers**, like two bookshelves. Lithium ions, Li⁺, sit between the shelves. Charged means all of them are on the graphite side."
+    },
+    {
+     "md": "Use the phone, and each lithium hands its electron to the wire and slips across as Li⁺ to the other shelf. It **wants** to be there.",
+     "set": {
+      "li": {
+       "x": 190
+      },
+      "ld": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Plug it in, and the charger forces everything **back uphill**. So a full battery is full of lithium in the wrong place.",
+     "ask": "Why lithium?",
+     "more": "It's the lightest metal and one of the most eager givers. That means a lot of push (about 3.7 volts) for very little weight.",
+     "set": {
+      "li": {
+       "x": 0
+      },
+      "ld": {
+       "o": 0.3
+      },
+      "eb": {
+       "o": 1
+      },
+      "e": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "choice",
+   "prompt": "What is a full phone battery full of?",
+   "options": [
+    "Lithium on the uphill side",
+    "Extra electrons from the wall",
+    "Tiny charged drops of water"
+   ],
+   "answer": 0,
+   "explain": "Like water pumped up a hill. Let it run down and it does work.",
+   "feedback": [
+    null,
+    "It holds as many electrons empty as full.",
+    "There's no water in it. Lithium reacts badly with it."
+   ],
+   "pic": {
+    "scene": "rock",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "charge",
+   "type": "choice",
+   "prompt": "What does the charger do?",
+   "options": [
+    "Runs the reaction backward",
+    "Puts in some new lithium",
+    "Makes the reaction faster"
+   ],
+   "answer": 0,
+   "explain": "Discharging goes by itself (ΔG is negative). Charging has to be pushed, with energy from the wall.",
+   "feedback": [
+    null,
+    "It's sealed. The same lithium goes to and fro.",
+    "It turns it around."
+   ],
+   "pic": {
+    "scene": "rock",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "li": {
+     "x": 0
+    },
+    "ld": {
+     "o": 0.3
+    },
+    "eb": {
+     "o": 1
+    },
+    "e": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "hours",
+   "type": "input",
+   "prompt": "A battery holds **{=4*n}** units of charge. The phone uses **0.5** units an hour. How many hours does it last?",
+   "answer": "=8*n",
+   "unit": "hours",
+   "explain": "{=4*n} ÷ 0.5 = {=8*n}.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "age",
+   "type": "scene",
+   "title": "Why it gets old, and when it burns",
+   "alt": "A layer of crust grows on the graphite; a needle of lithium grows across.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 60H110Q120 60 120 70V180Q120 190 110 190H50Q40 190 40 180V70Q40 60 50 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M123 60H125Q128 60 128 63V187Q128 190 125 190H123Q120 190 120 187V63Q120 60 123 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "cr2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M125 60H139Q144 60 144 65V185Q144 190 139 190H125Q120 190 120 185V65Q120 60 125 60Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 50H171Q173 50 173 52V198Q173 200 171 200H170Q168 200 168 198V52Q168 50 170 50Z",
+     "color": "white"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 60H290Q300 60 300 70V180Q300 190 290 190H230Q220 190 220 180V70Q220 60 230 60Z",
+     "color": "coral"
+    },
+    {
+     "id": "nd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 124L150 120L166 128L190 122L220 126",
+     "color": "lav",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 172,
+     "y": 150,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "A thin crust",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each charge leaves a trace of lithium stuck in a crust on the graphite. It can't work any more. After 500 rounds about a fifth is lost.",
+     "set": {
+      "cr2": {
+       "o": 1
+      },
+      "l": {
+       "text": "Thicker crust, less lithium"
+      }
+     }
+    },
+    {
+     "md": "Heat, a crush or a bad charger can push metal through the thin wall between the sides. Then they **touch**: all the energy at once, as heat.",
+     "ask": "How do you put it out?",
+     "more": "With a lot of water, for a long time, to cool it. It can flare up again hours later. Swollen battery? Stop charging it and take it outside.",
+     "set": {
+      "nd": {
+       "o": 1
+      },
+      "f": {
+       "o": 1
+      },
+      "l": {
+       "text": "A short circuit: fire"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "What wears a phone battery out fastest?",
+   "options": [
+    "Sitting at 100% in a hot car",
+    "Sitting at 50% in a cool drawer",
+    "Being charged from 40 to 80%"
+   ],
+   "answer": 0,
+   "explain": "Heat speeds up the side reactions, and a full battery pushes hardest on them.",
+   "feedback": [
+    null,
+    "That's how you'd store one.",
+    "That's gentle use."
+   ]
+  },
+  {
+   "id": "reuse",
+   "type": "choice",
+   "prompt": "Why can't you recharge a simple flashlight battery safely?",
+   "options": [
+    "Its pieces don't go back in place",
+    "It has no electrons left to move",
+    "Its zinc has turned into copper"
+   ],
+   "answer": 0,
+   "explain": "Zinc dissolves and grows back in needles, and gas builds up. The lithium shelves keep their shape.",
+   "feedback": [
+    null,
+    "It has as many as ever.",
+    "Elements stay what they are."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In use, lithium ions cross {{inside}} while electrons go through the {{wire}}. Charging pushes both {{back}}, using energy.",
+   "distractors": [
+    "outside",
+    "out of the case"
+   ],
+   "explain": "To and fro, like a rocking chair."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what do you put in when you plug it in?",
+   "options": [
+    "Energy, by moving lithium back",
+    "Electrons, to replace the lost ones",
+    "Heat, to wake the lithium again"
+   ],
+   "answer": 0,
+   "explain": "Nothing is added but energy. The battery weighs the same, full or empty.",
+   "feedback": [
+    null,
+    "For each one in at one end, one comes out at the other.",
+    "Heat harms it."
+   ],
+   "label": "Back to the bedside"
+  },
+  {
+   "id": "fire-li",
+   "type": "choice",
+   "prompt": "A phone battery is swollen like a pillow. What's in the bulge?",
+   "options": [
+    "Gas from side reactions",
+    "Water from the damp air",
+    "Lithium that has melted"
+   ],
+   "answer": 0,
+   "explain": "The liquid inside breaks down into gas. Don't press it, don't charge it.",
+   "feedback": [
+    null,
+    "It's sealed.",
+    "Lithium melts at 357 °F."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "plane",
+   "type": "choice",
+   "prompt": "Why must spare lithium batteries go in the cabin and not in the hold?",
+   "options": [
+    "A fire there can be seen and put out",
+    "The hold is too cold for their lithium",
+    "The cabin's air keeps them charged"
+   ],
+   "answer": 0,
+   "explain": "Two metal keys across the contacts can be enough. Crews train for it.",
+   "feedback": [
+    null,
+    "Cold does them no harm for a few hours.",
+    "Air doesn't charge anything."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-ph",
+   "type": "choice",
+   "prompt": "In the snow your phone drops from 30% to off. In your pocket it comes back. Why?",
+   "options": [
+    "Ions cross too slowly in the cold",
+    "The cold emptied the battery out",
+    "The screen uses more in the cold"
+   ],
+   "answer": 0,
+   "explain": "Slower crossing means the voltage sags, and the phone gives up. The lithium is still there.",
+   "feedback": [
+    null,
+    "Then it wouldn't come back.",
+    "It hardly matters."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "lithium-e",
+   "type": "choice",
+   "prompt": "Why is lithium better here than lead?",
+   "options": [
+    "It's very light and gives easily",
+    "It is the most common metal",
+    "It holds on to its electrons"
+   ],
+   "answer": 0,
+   "explain": "3 protons against 82. Per pound, a lithium battery stores about five times as much as a lead one.",
+   "feedback": [
+    null,
+    "Iron and aluminum are far more common.",
+    "That would make a poor battery."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cycles",
+   "type": "input",
+   "prompt": "A battery loses **20%** in **500** charges. At that pace, how many percent does it lose in **{=250*n}**?",
+   "answer": "=10*n",
+   "unit": "%",
+   "explain": "{=250*n} is {=n} halves of 500, 10% each.",
+   "vars": {
+    "n": [
+     1,
+     3
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weigh",
+   "type": "truefalse",
+   "prompt": "A charged phone weighs clearly more than an empty one.",
+   "answer": false,
+   "explain": "Nothing goes in but energy. The same atoms sit in different places.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

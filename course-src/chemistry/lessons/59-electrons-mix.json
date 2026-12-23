@@ -1,0 +1,274 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "jump",
+   "type": "scene",
+   "title": "The car that won't start",
+   "alt": "A car battery with two posts, one of them covered in a pale crust.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 90H258Q270 90 270 102V198Q270 210 258 210H82Q70 210 70 198V102Q70 90 82 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M105 70H121Q126 70 126 75V89Q126 94 121 94H105Q100 94 100 89V75Q100 70 105 70Z",
+     "color": "amber"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M219 70H235Q240 70 240 75V89Q240 94 235 94H219Q214 94 214 89V75Q214 70 219 70Z",
+     "color": "amber"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 76C200 60 226 52 236 60C254 62 250 86 240 92H210Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 113,
+     "y": 58,
+     "text": "+",
+     "size": 22
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 250,
+     "y": 54,
+     "text": "−",
+     "size": 24
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 156,
+     "text": "12 volts",
+     "size": 22
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's 5 °F and the car only clicks. The battery is lead and acid, a design from 1859. A pale crust covers one post."
+    },
+    {
+     "md": "Everything in this unit is under that hood. Let's get it going."
+    }
+   ]
+  },
+  {
+   "id": "cells",
+   "type": "input",
+   "prompt": "Each cell of lead and acid gives about **2 volts**. How many are inside a 12-volt battery?",
+   "answer": 6,
+   "unit": "cells",
+   "explain": "12 ÷ 2 = 6, in a row.",
+   "review": false
+  },
+  {
+   "id": "neg",
+   "type": "choice",
+   "prompt": "In use, lead turns from Pb into Pb²⁺ on the − side. What is happening to it?",
+   "options": [
+    "It's oxidized",
+    "It's reduced",
+    "It's melting"
+   ],
+   "answer": 0,
+   "explain": "It loses two electrons, and they leave by the − post.",
+   "feedback": [
+    null,
+    "That's happening on the + side.",
+    "Lead melts at 621 °F."
+   ],
+   "review": false
+  },
+  {
+   "id": "cold2",
+   "type": "choice",
+   "prompt": "Why now, on the coldest day?",
+   "options": [
+    "The reaction runs too slowly",
+    "The lead has shrunk too small",
+    "The cold air has no oxygen"
+   ],
+   "answer": 0,
+   "explain": "Fewer molecules over the hill, less current. A cold battery may give only half its usual power.",
+   "feedback": [
+    null,
+    "Only by a hair.",
+    "It has as much as ever."
+   ],
+   "review": false
+  },
+  {
+   "id": "jumper",
+   "type": "choice",
+   "prompt": "You connect a second car. What does its battery do to yours?",
+   "options": [
+    "Pushes your reaction backward",
+    "Pours fresh acid into yours",
+    "Adds new lead to the plates"
+   ],
+   "answer": 0,
+   "explain": "It charges it: electricity in, chemistry reset.",
+   "feedback": [
+    null,
+    "The cables carry only electrons.",
+    "The cables carry only electrons."
+   ],
+   "review": false
+  },
+  {
+   "id": "spark",
+   "type": "choice",
+   "prompt": "The last clamp goes on bare metal **away** from the battery. Why?",
+   "options": [
+    "Charging can give off hydrogen gas",
+    "The post gets too hot for the clamp",
+    "The acid would dissolve the clamp"
+   ],
+   "answer": 0,
+   "explain": "The current also splits water into H₂ and O₂. A spark next to that can blow the case apart.",
+   "feedback": [
+    null,
+    "Not from that.",
+    "It wouldn't in a few minutes."
+   ],
+   "review": false
+  },
+  {
+   "id": "crust",
+   "type": "choice",
+   "prompt": "What takes the acid crust off the post, safely?",
+   "options": [
+    "Baking soda and water",
+    "Strong toilet cleaner",
+    "Bleach and then ammonia"
+   ],
+   "answer": 0,
+   "explain": "A mild base. It fizzes as it takes the H⁺, then rinse.",
+   "feedback": [
+    null,
+    "That's more acid.",
+    "That makes a poison gas, and does nothing for the crust."
+   ],
+   "review": false
+  },
+  {
+   "id": "rust-body",
+   "type": "choice",
+   "prompt": "A stone chip on the door has started to rust. The body is galvanized, though. What must have run out?",
+   "options": [
+    "The zinc near the chip",
+    "The oxygen near the chip",
+    "The iron near the chip"
+   ],
+   "answer": 0,
+   "explain": "While there's zinc, it gives first. Once it's gone, iron pays.",
+   "feedback": [
+    null,
+    "There's always more.",
+    "That's what is rusting now."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pbn",
+   "type": "input",
+   "prompt": "Pb goes from 0 to **+2**. How many electrons does each lead atom give?",
+   "answer": 2,
+   "unit": "",
+   "explain": "Up by 2 means two lost.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alt",
+   "type": "choice",
+   "prompt": "While you drive, the alternator charges the battery. Where does that energy come from?",
+   "options": [
+    "The gasoline",
+    "The battery",
+    "The road"
+   ],
+   "answer": 0,
+   "explain": "Fuel to motion to electricity to chemistry, with some heat lost at each step.",
+   "feedback": [
+    null,
+    "It would be charging itself.",
+    "Rolling costs energy."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "recy",
+   "type": "choice",
+   "prompt": "In the US about 99% of car batteries get recycled. Why is lead easy to win back?",
+   "options": [
+    "It takes electrons back readily",
+    "It never lost any electrons",
+    "It's lighter than most metals"
+   ],
+   "answer": 0,
+   "explain": "Lead is low on the ladder, so carbon and heat do it.",
+   "feedback": [
+    null,
+    "Used lead is Pb²⁺.",
+    "It's among the heaviest."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "zn-cable",
+   "type": "choice",
+   "prompt": "Copper cable, steel bolt, salty slush. Which one goes first?",
+   "options": [
+    "The steel bolt",
+    "The copper cable",
+    "Both at one speed"
+   ],
+   "answer": 0,
+   "explain": "Iron is higher than copper.",
+   "feedback": [
+    null,
+    "Copper is lower, so it's spared.",
+    "The higher one pays for both."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "empty",
+   "type": "truefalse",
+   "prompt": "A flat battery has lost its electrons.",
+   "answer": false,
+   "explain": "It has lost its chemical push. The number of electrons is the same.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

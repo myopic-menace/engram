@@ -1,0 +1,626 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "Why is butter solid and olive oil liquid?",
+   "alt": "A block of butter and a bottle of oil.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 190C30 178 170 178 170 190C170 204 30 204 30 190Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 146H128L146 160V186H56Z",
+     "color": "amber"
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 70H252V104C266 112 270 122 270 134V200Q270 212 258 212H226Q214 212 214 200V134C214 122 218 112 232 104Z",
+     "color": "leaf"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 238,
+     "text": "Butter",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 242,
+     "y": 238,
+     "text": "Olive oil",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Butter and olive oil do the same job in a pan and are built from the same parts. One sits on the plate, the other runs off it."
+    },
+    {
+     "md": "The whole difference comes down to **one kink**."
+    }
+   ]
+  },
+  {
+   "id": "kink",
+   "type": "scene",
+   "title": "A kink in the chain",
+   "alt": "A straight zigzag chain and one with a double bond that bends.",
+   "items": [
+    {
+     "id": "ha",
+     "shape": "ball",
+     "x": 40,
+     "y": 70,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 74L72 62M72 62L92 74M92 74L112 62M112 62L132 74M132 74L152 62M152 62L172 74M172 74L192 62M192 62L212 74M212 74L232 62M232 62L252 74M252 74L272 62",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "hb",
+     "shape": "ball",
+     "x": 40,
+     "y": 150,
+     "r": 12,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 154L72 142M72 142L92 154M92 154L112 142M112 142L132 154M132 154L152 142M152 142L172 142M155 149L169 149M172 142L188 158M188 158L188 178M188 178L204 190M204 190L204 210",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 170,
+     "y": 110,
+     "text": "Saturated",
+     "size": 15
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 96,
+     "y": 200,
+     "text": "Unsaturated",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Fats are long carbon chains, 16 to 18 carbons. If every carbon has all the H it can hold, the chain is **saturated** (full of hydrogen) and straight."
+    },
+    {
+     "md": "Take away 2 H and two carbons share a **double bond** instead. The chain gets a stiff kink. That's **unsaturated**.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "hb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "satq",
+   "type": "choice",
+   "prompt": "What is a saturated fat full of?",
+   "options": [
+    "Hydrogen",
+    "Water",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "Every carbon holds as many H as it can, so there are no double bonds.",
+   "feedback": [
+    null,
+    "Fat has none.",
+    "It has none. That's another kind of carbon chain."
+   ]
+  },
+  {
+   "id": "packing",
+   "type": "scene",
+   "title": "Straight chains stack, bent ones don't",
+   "alt": "Straight lines packed closely, then bent lines with gaps.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 50L49 43M49 43L58 50M58 50L67 43M67 43L76 50M76 50L85 43M85 43L94 50M94 50L103 43M103 43L112 50M112 50L121 43M121 43L130 50M130 50L139 43",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 72L49 65M49 65L58 72M58 72L67 65M67 65L76 72M76 72L85 65M85 65L94 72M94 72L103 65M103 65L112 72M112 72L121 65M121 65L130 72M130 72L139 65",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 94L49 87M49 87L58 94M58 94L67 87M67 87L76 94M76 94L85 87M85 87L94 94M94 94L103 87M103 87L112 94M112 94L121 87M121 87L130 94M130 94L139 87",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 116L49 109M49 109L58 116M58 116L67 109M67 109L76 116M76 116L85 109M85 109L94 116M94 116L103 109M103 109L112 116M112 116L121 109M121 109L130 116M130 116L139 109",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "s4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 138L49 131M49 131L58 138M58 138L67 131M67 131L76 138M76 138L85 131M85 131L94 138M94 138L103 131M103 131L112 138M112 138L121 131M121 131L130 138M130 138L139 131",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "s5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 160L49 153M49 153L58 160M58 160L67 153M67 153L76 160M76 160L85 153M85 153L94 160M94 160L103 153M103 153L112 160M112 160L121 153M121 153L130 160M130 160L139 153",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 60L224 52M224 52L244 60M244 60L256 78M256 78L276 92",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 86L224 78M224 78L244 86M244 86L256 104M256 104L276 118",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 112L224 104M224 104L244 112M244 112L256 130M256 130L276 144",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 138L224 130M224 130L244 138M244 138L256 156M256 156L276 170",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 164L224 156M224 156L244 164M244 164L256 182M256 182L276 196",
+     "color": "leaf",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 214,
+     "text": "Solid: butter",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 246,
+     "y": 232,
+     "text": "Liquid: oil",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Straight chains lie side by side like pencils in a box, touching all along. That holds them together: **solid**."
+    },
+    {
+     "md": "Bent ones can't get close. Fewer contacts, less grip: **liquid**. One kink drops the melting point from 157 °F to 56 °F."
+    }
+   ]
+  },
+  {
+   "id": "melt",
+   "type": "choice",
+   "prompt": "Why does the kink make it melt so easily?",
+   "options": [
+    "Bent chains can't pack closely",
+    "Bent chains weigh much less",
+    "Bent chains hold more heat"
+   ],
+   "answer": 0,
+   "explain": "Less contact, less grip, and room temperature is enough to shake them loose.",
+   "feedback": [
+    null,
+    "Two H atoms less out of 280 or so.",
+    "They don't."
+   ],
+   "pic": {
+    "scene": "packing",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "salmon",
+   "type": "choice",
+   "prompt": "A salmon swims in water of 40 °F. What are its fats like?",
+   "options": [
+    "Full of kinks, so they stay fluid",
+    "Fully straight, so they stay warm",
+    "The same as the fats in a cow"
+   ],
+   "answer": 0,
+   "explain": "Fish oils have up to six double bonds. With beef fat a salmon would go stiff.",
+   "feedback": [
+    null,
+    "Straight ones would set like candle wax.",
+    "A cow is at 101 °F."
+   ]
+  },
+  {
+   "id": "trans",
+   "type": "scene",
+   "title": "The straight one that shouldn't be",
+   "alt": "Two double bonds: in cis, both hydrogens on the same side; in trans, on opposite sides.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 120L70 84M70 84L110 84M76 91L104 91M110 84L140 120",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 60,
+     "y": 60,
+     "r": 10,
+     "color": "white",
+     "text": "H",
+     "size": 10
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 120,
+     "y": 60,
+     "r": 10,
+     "color": "white",
+     "text": "H",
+     "size": 10
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 120L230 84M230 84L270 100M234 93L261 104M270 100L300 62",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "ball",
+     "x": 222,
+     "y": 58,
+     "r": 10,
+     "color": "white",
+     "text": "H",
+     "size": 10,
+     "o": 0
+    },
+    {
+     "id": "h4",
+     "shape": "ball",
+     "x": 278,
+     "y": 126,
+     "r": 10,
+     "color": "white",
+     "text": "H",
+     "size": 10,
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 90,
+     "y": 160,
+     "text": "cis: bent",
+     "size": 17
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 250,
+     "y": 160,
+     "text": "trans: straight",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Factories can add H to cheap oil to make it solid: **hydrogenation**. Some double bonds survive, though, and flip."
+    },
+    {
+     "md": "Then the H's sit on **opposite** sides and the chain is straight again. That's **trans fat**. It packs like butter, but it's worse for the heart than any other fat.",
+     "ask": "Why can't it flip back?",
+     "more": "A single bond turns freely, like a wheel on an axle. A double bond is like two axles: it can't turn. So cis and trans are two separate substances. The US has since banned adding partly hydrogenated oils to food.",
+     "set": {
+      "t": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "h4": {
+       "o": 1
+      },
+      "tl": {
+       "o": 1
+      },
+      "l": {
+       "text": "Same formula, other shape"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tr-q",
+   "type": "choice",
+   "prompt": "Trans fat has a double bond, like olive oil. Why is it solid?",
+   "options": [
+    "Its chain is straight anyway",
+    "Its double bonds are weaker",
+    "It has more carbon atoms in it"
+   ],
+   "answer": 0,
+   "explain": "Shape decides, not the double bond as such.",
+   "feedback": [
+    null,
+    "They're about as strong.",
+    "Same formula as the cis one."
+   ],
+   "pic": {
+    "scene": "trans",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "t": {
+     "o": 1
+    },
+    "h3": {
+     "o": 1
+    },
+    "h4": {
+     "o": 1
+    },
+    "tl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Saturated chains are {{straight}} and pack well, so the fat is {{solid}}. A cis double bond makes a {{kink}}, and the fat is liquid.",
+   "distractors": [
+    "bent",
+    "gas",
+    "ring"
+   ],
+   "explain": "One bend, a hundred degrees."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what's the difference between butter and olive oil?",
+   "options": [
+    "Olive oil's chains have a kink",
+    "Butter's chains have more water",
+    "Olive oil's chains are shorter"
+   ],
+   "answer": 0,
+   "explain": "Mostly one double bond in the middle of an 18-carbon chain.",
+   "feedback": [
+    null,
+    "Butter has some water, but it isn't in the chains.",
+    "They're about equally long."
+   ],
+   "label": "Back to the table"
+  },
+  {
+   "id": "coconut",
+   "type": "choice",
+   "prompt": "Coconut fat is from a plant but solid on a cool day. What does that say about its chains?",
+   "options": [
+    "Mostly saturated",
+    "Mostly unsaturated",
+    "Mostly made of trans"
+   ],
+   "answer": 0,
+   "explain": "Over 80% of it is. Plant or animal isn't what matters.",
+   "feedback": [
+    null,
+    "Then it would pour like olive oil.",
+    "Nature makes hardly any trans fat."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "rancid",
+   "type": "choice",
+   "prompt": "Oils with many double bonds go rancid faster than butter. Why?",
+   "options": [
+    "Oxygen attacks near the double bonds",
+    "Oil lets more light in than butter does",
+    "Double bonds make the oil hotter"
+   ],
+   "answer": 0,
+   "explain": "Those spots give electrons easily. That's why fish oil comes in dark bottles, often with vitamin E.",
+   "feedback": [
+    null,
+    "That plays a part, but the double bonds are the target.",
+    "They don't."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "membrane",
+   "type": "choice",
+   "prompt": "Your cell walls are made of these chains too. Why do they need some kinked ones?",
+   "options": [
+    "To stay soft and flexible",
+    "To keep the cell from floating",
+    "To store the cell's sugar"
+   ],
+   "answer": 0,
+   "explain": "All straight would be stiff wax, all bent would be too leaky. Cells tune the mix.",
+   "feedback": [
+    null,
+    "Floating isn't an issue.",
+    "That's done elsewhere."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "h-lost",
+   "type": "input",
+   "prompt": "A saturated chain has **36** hydrogens. The same chain has **{=n}** double bonds. How many hydrogens then?",
+   "answer": "=36-2*n",
+   "unit": "",
+   "explain": "Each double bond costs 2 H.",
+   "vars": {
+    "n": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=36-n",
+     "feedback": "Each double bond takes away two H, one from each carbon."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "label-t",
+   "type": "choice",
+   "prompt": "A label says “partially hydrogenated oil”. What might be in it?",
+   "options": [
+    "Trans fat",
+    "Extra water",
+    "Pure hydrogen"
+   ],
+   "answer": 0,
+   "explain": "Adding H halfway is what makes it.",
+   "feedback": [
+    null,
+    "Hydrogen isn't water.",
+    "It's all bonded into the chains."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cal",
+   "type": "truefalse",
+   "prompt": "Olive oil has far fewer Calories than butter fat.",
+   "answer": false,
+   "explain": "Both give about 9 a gram. The difference is in how your body handles their shape.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

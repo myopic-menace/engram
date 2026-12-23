@@ -1,0 +1,544 @@
+{
+ "finish": {
+  "inARow": 4,
+  "max": 10
+ },
+ "steps": [
+  {
+   "id": "scene",
+   "type": "scene",
+   "title": "Found in the garage",
+   "alt": "A person on the floor beside a jug of green liquid.",
+   "items": [
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 110H230V90H252V110H276Q290 110 290 126V206Q290 220 276 220H214Q200 220 200 206V126Q200 110 210 110Z",
+     "color": "leaf"
+    },
+    {
+     "id": "cp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M233 76H249Q254 76 254 81V89Q254 94 249 94H233Q228 94 228 89V81Q228 76 233 76Z",
+     "color": "slate"
+    },
+    {
+     "id": "jl",
+     "shape": "text",
+     "x": 245,
+     "y": 172,
+     "text": "?",
+     "size": 30,
+     "color": "slate"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 210Q30 190 54 190H140Q160 190 160 210Z",
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 166,
+     "y": 196,
+     "r": 16,
+     "color": "sand"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 120,
+     "y": 60,
+     "text": "Slurred, sleepy",
+     "size": 17
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 120,
+     "y": 84,
+     "text": "no smell of alcohol",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A neighbor finds him at midnight: slurred, stumbling, seems drunk. But there's no smell on his breath, and beside him stands an open jug."
+    },
+    {
+     "md": "Two hours later he's breathing fast and deep, 30 a minute, though his lungs are clear.",
+     "set": {
+      "l": {
+       "text": "Breathing 30 a minute"
+      },
+      "l2": {
+       "text": "lungs clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath",
+   "type": "choice",
+   "prompt": "Clear lungs, yet 30 deep breaths a minute. What is his body most likely doing?",
+   "options": [
+    "Blowing off CO₂ to lose acid",
+    "Taking in extra oxygen to burn",
+    "Cooling itself down after a run"
+   ],
+   "answer": 0,
+   "explain": "Fast, deep breathing with clear lungs: think acid in the blood.",
+   "feedback": [
+    null,
+    "His oxygen is normal.",
+    "He's lying on a cold floor."
+   ],
+   "review": false
+  },
+  {
+   "id": "ph-c",
+   "type": "input",
+   "prompt": "His blood is pH **7.1** instead of 7.4. A drop of 0.3 doubles the H⁺. How many times the normal H⁺ would pH **6.8** be?",
+   "answer": 4,
+   "unit": "times",
+   "explain": "Another 0.3, another doubling. People seldom survive that."
+  },
+  {
+   "id": "drink",
+   "type": "scene",
+   "title": "What was in the jug",
+   "alt": "Ethylene glycol drawn next to ethanol.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 110L90 90",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ao",
+     "shape": "text",
+     "x": 46,
+     "y": 124,
+     "text": "HO",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "ao2",
+     "shape": "text",
+     "x": 112,
+     "y": 86,
+     "text": "OH",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 110L240 90M240 90L266 106",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "bo",
+     "shape": "text",
+     "x": 288,
+     "y": 120,
+     "text": "OH",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 82,
+     "y": 160,
+     "text": "In the jug",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 250,
+     "y": 160,
+     "text": "In a beer",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The jug held antifreeze: **ethylene glycol**, two carbons with an OH on each. It's a close cousin of drinking alcohol, and tastes sweet."
+    },
+    {
+     "md": "The molecule itself mostly just makes you drunk. The danger is what the **liver** makes of it.",
+     "set": {
+      "l": {
+       "text": "Same enzyme takes both"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eg-g",
+   "type": "choice",
+   "prompt": "Which groups does the jug's molecule have?",
+   "options": [
+    "Two OH groups, an alcohol",
+    "Two COOH groups, an acid",
+    "Two NH₂ groups, an amine"
+   ],
+   "answer": 0,
+   "explain": "One OH on each carbon. That's why it mixes with water, and why it holds off freezing.",
+   "feedback": [
+    null,
+    "Not yet. The liver makes those.",
+    "There's no nitrogen in it."
+   ],
+   "pic": {
+    "scene": "drink",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "oxalate",
+   "type": "scene",
+   "title": "What the liver turns it into",
+   "alt": "Glycol becomes an acid, then oxalate, which meets calcium and forms crystals.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 50,
+     "y": 70,
+     "text": "Glycol",
+     "size": 17
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 86,
+     "y": 65,
+     "to": [
+      30,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 166,
+     "y": 70,
+     "text": "Acids",
+     "size": 17,
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 202,
+     "y": 65,
+     "to": [
+      30,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 286,
+     "y": 70,
+     "text": "Oxalate",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "ca",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 17,
+     "color": "mint",
+     "text": "Ca²⁺",
+     "size": 11,
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 200L170 160L190 200L170 240Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 214L226 184L242 214L226 244Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 70,
+     "y": 206,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Oxidized step by step, like alcohol to vinegar. First come **acids**, a lot of them, and the blood turns sour."
+    },
+    {
+     "md": "At the end stands **oxalate**. It meets calcium, and calcium oxalate hardly dissolves at all. Crystals of it fill the kidneys.",
+     "set": {
+      "ca": {
+       "o": 1
+      },
+      "x": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "type": "choice",
+   "prompt": "Crystals in the urine under a microscope. What are they?",
+   "options": [
+    "A calcium salt with a tiny Ksp",
+    "Frozen bits of the antifreeze",
+    "Sugar left over from a drink"
+   ],
+   "answer": 0,
+   "explain": "Calcium times oxalate went over the limit. The kidneys clog up, and the blood runs short of calcium.",
+   "feedback": [
+    null,
+    "Nothing freezes at 98 °F.",
+    "Sugar would stay dissolved."
+   ],
+   "pic": {
+    "scene": "oxalate",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "antidote",
+   "type": "choice",
+   "prompt": "The glycol itself is fairly harmless. What's the smartest antidote?",
+   "options": [
+    "Block the enzyme that changes it",
+    "Speed up the enzyme that changes it",
+    "Give more acid to dissolve crystals"
+   ],
+   "answer": 0,
+   "explain": "The drug fomepizole sits in the enzyme's pocket. The glycol then leaves unchanged by the kidneys, or by dialysis.",
+   "feedback": [
+    null,
+    "That makes the poison faster.",
+    "He has far too much already."
+   ]
+  },
+  {
+   "id": "vodka",
+   "type": "choice",
+   "prompt": "Before that drug, doctors gave an ordinary alcohol drip. Why did it work?",
+   "options": [
+    "The enzyme prefers ethanol",
+    "Ethanol washes the acid out",
+    "Ethanol eats up the crystals"
+   ],
+   "answer": 0,
+   "explain": "Two molecules, one pocket, and ethanol holds on about a hundred times better.",
+   "feedback": [
+    null,
+    "It does nothing to acids.",
+    "They don't dissolve in it."
+   ],
+   "review": false
+  },
+  {
+   "id": "path",
+   "type": "order",
+   "prompt": "Put his night in order.",
+   "items": [
+    "Drinks from the jug",
+    "Seems drunk",
+    "Acid builds up, breathing races",
+    "Crystals block the kidneys"
+   ],
+   "explain": "Alcohol first, acid next, crystals last. Early treatment stops it at step two.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Poison here is made by an {{enzyme}}. The body answers {{acid}} by breathing out CO₂, and calcium oxalate falls out because its {{Ksp}} is tiny.",
+   "distractors": [
+    "antibody",
+    "salt",
+    "pH"
+   ],
+   "explain": "One case, four units of this course."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what gave it away that he wasn't drunk?",
+   "options": [
+    "No smell, and breathing like that",
+    "He was found late in the evening",
+    "He was slurring his words so badly"
+   ],
+   "answer": 0,
+   "explain": "Alcohol slows the breath. Acid speeds it up.",
+   "feedback": [
+    null,
+    "So are most drunk people.",
+    "That fits both."
+   ],
+   "label": "Back to the garage"
+  },
+  {
+   "id": "dog",
+   "type": "choice",
+   "prompt": "Why are dogs so often poisoned by it?",
+   "options": [
+    "It tastes sweet, and drips under cars",
+    "It smells of meat, and glows at night",
+    "It turns to sugar once it is outside"
+   ],
+   "answer": 0,
+   "explain": "A few spoonfuls can kill. Some makers now add a bitter taste.",
+   "feedback": [
+    null,
+    "It has almost no smell.",
+    "It stays what it is."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bicarb-c",
+   "type": "choice",
+   "prompt": "He gets bicarbonate by drip. What does it do?",
+   "options": [
+    "Takes up H⁺ as a buffer",
+    "Blocks the liver enzyme",
+    "Dissolves the crystals again"
+   ],
+   "answer": 0,
+   "explain": "It buys time while the real cure works.",
+   "feedback": [
+    null,
+    "That's the antidote's job.",
+    "It hardly touches them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "safe-af",
+   "type": "choice",
+   "prompt": "“Safer” antifreeze uses propylene glycol, with one more carbon. The liver turns it into lactic acid. Why is that better?",
+   "options": [
+    "The body burns lactic acid anyway",
+    "Lactic acid isn't an acid at all",
+    "It never gets as far as the liver"
+   ],
+   "answer": 0,
+   "explain": "You make it yourself in every sprint. It's even used in food.",
+   "feedback": [
+    null,
+    "It is, but one you can handle.",
+    "It does, and that's fine."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "freeze-c",
+   "type": "choice",
+   "prompt": "Why does glycol keep a radiator from freezing?",
+   "options": [
+    "Its molecules get in the way of ice",
+    "It gives off heat when it gets cold",
+    "It makes the water heavier than ice"
+   ],
+   "answer": 0,
+   "explain": "Like salt on the road: more particles, lower freezing point.",
+   "feedback": [
+    null,
+    "It gives off none.",
+    "Weight isn't what stops ice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ca-low",
+   "type": "choice",
+   "prompt": "His blood calcium drops. What might you see?",
+   "options": [
+    "Twitching and cramps",
+    "Very strong, dense bones",
+    "Bright orange skin"
+   ],
+   "answer": 0,
+   "explain": "The same as in fast breathing: nerves short of calcium fire on their own.",
+   "feedback": [
+    null,
+    "Bones don't change in a night.",
+    "That's too many carrots."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "time-c",
+   "type": "truefalse",
+   "prompt": "Hours after drinking it, the person may look better and still be in great danger.",
+   "answer": true,
+   "explain": "The drunk phase wears off while the acid builds. Never wait and see.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

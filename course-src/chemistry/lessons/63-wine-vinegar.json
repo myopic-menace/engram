@@ -1,0 +1,670 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "open-bottle",
+   "type": "scene",
+   "title": "How does wine turn into vinegar?",
+   "alt": "An open bottle of wine, then the same bottle weeks later.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 30H184V92C204 104 210 118 210 136V214Q210 228 196 228H144Q130 228 130 214V136C130 118 136 104 156 92Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 130H204V212Q204 222 194 222H146Q136 222 136 212Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 272,
+     "y": 120,
+     "text": "Wine",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "Leave a bottle of wine open for a few weeks. Nobody adds a thing, but one day it's sour enough for a salad."
+    },
+    {
+     "md": "The alcohol is gone and an acid has taken its place. A few atoms made the difference.",
+     "set": {
+      "l": {
+       "text": "Vinegar"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "type": "scene",
+   "title": "The business end of a molecule",
+   "alt": "The two-carbon chain with different groups at the end: OH, CHO, COOH.",
+   "items": [
+    {
+     "id": "ch",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 130L110 100",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 100L150 124",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "oh",
+     "shape": "text",
+     "x": 176,
+     "y": 138,
+     "text": "OH",
+     "size": 22,
+     "color": "coral"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 100L110 54M117 93L117 61",
+     "color": "white",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 110,
+     "y": 42,
+     "text": "O",
+     "size": 22,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 250,
+     "y": 96,
+     "text": "Alcohol",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 250,
+     "y": 124,
+     "text": "ends in -ol",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The carbon chain is the handle. What a molecule **does** depends on the few atoms at its end, its **functional group**."
+    },
+    {
+     "md": "An **OH** makes it an alcohol. This one, with two carbons, is ethanol, the one in wine."
+    },
+    {
+     "md": "Take away hydrogen and add oxygen, and the end becomes **COOH**: an acid. This is acetic acid, vinegar.",
+     "ask": "Who does it?",
+     "more": "Bacteria that drift in from the air. They oxidize alcohol for energy, as you do in your liver.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "o": {
+       "o": 1
+      },
+      "n": {
+       "text": "Acid"
+      },
+      "e": {
+       "text": "gives off H⁺"
+      },
+      "l": {
+       "text": "Ethanol + O₂ → acetic acid + H₂O"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which-g",
+   "type": "choice",
+   "prompt": "A molecule ends in COOH. What can you say about it?",
+   "options": [
+    "It's an acid, it gives off H⁺",
+    "It's a base, it takes up H⁺",
+    "It's an alcohol, like wine"
+   ],
+   "answer": 0,
+   "explain": "The group tells you, whatever chain hangs behind it.",
+   "feedback": [
+    null,
+    "That's an amine, NH₂.",
+    "An alcohol has only OH, without the second O."
+   ],
+   "pic": {
+    "scene": "groups",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "Six ends worth knowing",
+   "alt": "A list of groups and what they do.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "text",
+     "x": 70,
+     "y": 40,
+     "text": "–OH",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "g1",
+     "shape": "text",
+     "x": 70,
+     "y": 74,
+     "text": "–COOH",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "g2",
+     "shape": "text",
+     "x": 70,
+     "y": 108,
+     "text": "–NH₂",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "g3",
+     "shape": "text",
+     "x": 70,
+     "y": 142,
+     "text": "C=O",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "g4",
+     "shape": "text",
+     "x": 70,
+     "y": 176,
+     "text": "–COO–",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "g5",
+     "shape": "text",
+     "x": 70,
+     "y": 210,
+     "text": "ring",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 130,
+     "y": 40,
+     "text": "Alcohol: mixes with water",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 130,
+     "y": 74,
+     "text": "Acid: gives off H⁺, sour",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 130,
+     "y": 108,
+     "text": "Amine: takes H⁺, smells of fish",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 130,
+     "y": 142,
+     "text": "Ketone: dissolves nail polish",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 130,
+     "y": 176,
+     "text": "Ester: smells of fruit",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n5",
+     "shape": "text",
+     "x": 130,
+     "y": 210,
+     "text": "Benzene ring: flat, very stable",
+     "size": 15,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A handful of groups turn up again and again. Learn the ends, and you can guess what a strange molecule will do."
+    },
+    {
+     "md": "A big molecule has several at once. An **amino acid** has both an amine and an acid. Dopamine has OH groups, a ring and an amine."
+    }
+   ]
+  },
+  {
+   "id": "pairs",
+   "type": "match",
+   "prompt": "Match the group to what it does.",
+   "pairs": [
+    [
+     "–OH",
+     "Alcohol"
+    ],
+    [
+     "–COOH",
+     "Acid"
+    ],
+    [
+     "–NH₂",
+     "Amine, a base"
+    ],
+    [
+     "–COO–",
+     "Ester, fruity"
+    ]
+   ],
+   "explain": "The four you'll meet most."
+  },
+  {
+   "id": "fish",
+   "type": "choice",
+   "prompt": "Why does lemon take away the smell of fish?",
+   "options": [
+    "Its acid adds H⁺ to the smelly amines",
+    "Its own smell is stronger than the fish",
+    "Its water washes the amines off the plate"
+   ],
+   "answer": 0,
+   "explain": "With an H⁺ they're charged, and charged molecules don't fly into your nose.",
+   "feedback": [
+    null,
+    "That helps, but real chemistry is at work.",
+    "Plain water does far less."
+   ],
+   "review": false
+  },
+  {
+   "id": "liver",
+   "type": "scene",
+   "title": "What your liver does with it",
+   "alt": "Three molecules in a row: ethanol, acetaldehyde, acetic acid.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 120L52 100M52 100L80 120",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ao",
+     "shape": "text",
+     "x": 96,
+     "y": 128,
+     "text": "OH",
+     "size": 16,
+     "color": "coral",
+     "anchor": "middle"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M142 120L170 100M170 100L170 68M177 95L177 73M170 100L188 112",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "bo",
+     "shape": "text",
+     "x": 170,
+     "y": 58,
+     "text": "O",
+     "size": 16,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "text",
+     "x": 197,
+     "y": 123,
+     "text": "H",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M248 120L276 100M276 100L276 68M283 95L283 73M276 100L300 116",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "co",
+     "shape": "text",
+     "x": 276,
+     "y": 58,
+     "text": "O",
+     "size": 16,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "ch",
+     "shape": "text",
+     "x": 316,
+     "y": 126,
+     "text": "OH",
+     "size": 16,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 56,
+     "y": 164,
+     "text": "Alcohol",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 170,
+     "y": 164,
+     "text": "Acetaldehyde",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 284,
+     "y": 164,
+     "text": "Vinegar",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your liver runs the same reaction in two steps, each with its own enzyme."
+    },
+    {
+     "md": "Step one makes **acetaldehyde**, a poison. It's behind the flushing, and part of the hangover.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bo": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "l": {
+       "text": "Step 1: poison"
+      }
+     }
+    },
+    {
+     "md": "Step two turns it into harmless acetic acid. Then your cells burn that like any food.",
+     "ask": "Why do some people flush red?",
+     "more": "About a third of people from East Asia carry a slow version of the second enzyme. The poison piles up after one drink.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "co": {
+       "o": 1
+      },
+      "ch": {
+       "o": 1
+      },
+      "cl": {
+       "o": 1
+      },
+      "l": {
+       "text": "Step 2: harmless"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ox-et",
+   "type": "choice",
+   "prompt": "Ethanol to acetic acid: gaining oxygen, losing hydrogen. What is that?",
+   "options": [
+    "Oxidation",
+    "Reduction",
+    "Neutralization"
+   ],
+   "answer": 0,
+   "explain": "The same thing as rust and fire, step by step.",
+   "feedback": [
+    null,
+    "That's the other way.",
+    "No acid meets a base here."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "What a molecule does depends on its {{functional groups}}. {{OH}} makes an alcohol, {{COOH}} makes an acid.",
+   "distractors": [
+    "length alone",
+    "NH₂",
+    "CH₃"
+   ],
+   "explain": "The chain is the handle, the group is the tool."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what happened to the wine?",
+   "options": [
+    "Its alcohol was oxidized to an acid",
+    "Its sugar was oxidized to alcohol",
+    "Its water evaporated, the sour stayed"
+   ],
+   "answer": 0,
+   "explain": "Bacteria plus air. That's why the bottle wants a tight cork.",
+   "feedback": [
+    null,
+    "That happened earlier, in the vat, without air.",
+    "The bottle is nearly as full as before."
+   ],
+   "label": "Back to the bottle"
+  },
+  {
+   "id": "methanol",
+   "type": "choice",
+   "prompt": "Methanol has one carbon less than ethanol. The same enzymes turn it into **formic acid**, which blinds. What's an old antidote?",
+   "options": [
+    "Ethanol, to keep the enzyme busy",
+    "Lemon juice, to thin out the acid",
+    "Water, to wash all of it out fast"
+   ],
+   "answer": 0,
+   "explain": "The enzyme prefers ethanol. Meanwhile the methanol leaves unchanged. Today a drug does the same job.",
+   "feedback": [
+    null,
+    "More acid is the last thing they need.",
+    "Not fast enough."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "mix-oh",
+   "type": "choice",
+   "prompt": "Ethanol mixes with water but ethane, C₂H₆, doesn't. Why?",
+   "options": [
+    "Its OH can hydrogen-bond with water",
+    "Its chain is much longer than ethane's",
+    "It's heavier, so it sinks into the water"
+   ],
+   "answer": 0,
+   "explain": "The OH end feels at home among other OH's.",
+   "feedback": [
+    null,
+    "Both have two carbons.",
+    "It's lighter than water."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "amine-h",
+   "type": "choice",
+   "prompt": "Local anesthetics such as lidocaine have an amine. They're sold with an H⁺ on it. Why?",
+   "options": [
+    "A charge lets them dissolve in water",
+    "It gives them a much better taste",
+    "It makes them burn less in the air"
+   ],
+   "answer": 0,
+   "explain": "“Lidocaine HCl” on the vial means just that. In the body some lose the H⁺ again and slip into nerves.",
+   "feedback": [
+    null,
+    "You don't drink it.",
+    "Burning isn't a concern."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ol",
+   "type": "choice",
+   "prompt": "A label says “menthol”, “retinol” and “cholesterol”. What do they share?",
+   "options": [
+    "An OH group",
+    "An acid group",
+    "A metal atom"
+   ],
+   "answer": 0,
+   "explain": "The ending -ol stands for alcohol.",
+   "feedback": [
+    null,
+    "That would end in “acid”.",
+    "None has one."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ibu",
+   "type": "choice",
+   "prompt": "Ibuprofen has a COOH group. In the pH 7.4 of blood, what does it look like?",
+   "options": [
+    "COO⁻, it has given up its H⁺",
+    "COOH, it has kept hold of its H⁺",
+    "CO₂, it has fallen to pieces"
+   ],
+   "answer": 0,
+   "explain": "Most weak acids let go when there's little H⁺ around.",
+   "feedback": [
+    null,
+    "It does that in the stomach.",
+    "It's stable."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "chain-only",
+   "type": "truefalse",
+   "prompt": "Two molecules with the same chain but different end groups behave about the same.",
+   "answer": false,
+   "explain": "Ethane is a gas, ethanol a drink, acetic acid sour. All have two carbons.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

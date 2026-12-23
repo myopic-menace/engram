@@ -1,0 +1,557 @@
+{
+ "finish": {
+  "inARow": 4,
+  "max": 10
+ },
+ "steps": [
+  {
+   "id": "shed",
+   "type": "scene",
+   "title": "The pool shed",
+   "alt": "A small shed with two buckets and a green cloud on the floor.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 100L170 40L290 100V220H50Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M134 120H206Q210 120 210 124V216Q210 220 206 220H134Q130 220 130 216V124Q130 120 134 120Z",
+     "color": "deep"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M75 180H105Q110 180 110 185V215Q110 220 105 220H75Q70 220 70 215V185Q70 180 75 180Z",
+     "color": "white"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M235 180H265Q270 180 270 185V215Q270 220 265 220H235Q230 220 230 215V185Q230 180 235 180Z",
+     "color": "coral"
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 6,
+     "n": 26,
+     "max": 26,
+     "box": [
+      60,
+      170,
+      220,
+      44
+     ],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A hot Saturday. Someone tidies the pool shed and pours the last of one bucket into another. One was **pool chlorine**, the other **acid** for the pH."
+    },
+    {
+     "md": "You get the call: two people coughing, one on the floor inside. A yellow-green haze lies ankle-deep.",
+     "set": {
+      "g": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first-c",
+   "type": "choice",
+   "prompt": "What do you do first?",
+   "options": [
+    "Stay out and call the fire crew",
+    "Run in and pull the person out",
+    "Pour water into the open bucket"
+   ],
+   "answer": 0,
+   "explain": "Without a mask of your own you'd be the next patient. It's the hardest rule of the job.",
+   "feedback": [
+    null,
+    "Most deaths in such places are would-be rescuers.",
+    "You'd have to go in, and it may splash and boil."
+   ]
+  },
+  {
+   "id": "reaction",
+   "type": "scene",
+   "title": "What happened in the bucket",
+   "alt": "OCl minus plus Cl minus plus two H plus gives Cl2 and water.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 60,
+     "y": 90,
+     "r": 24,
+     "color": "leaf",
+     "text": "OCl⁻",
+     "size": 14
+    },
+    {
+     "id": "p1",
+     "shape": "text",
+     "x": 96,
+     "y": 96,
+     "text": "+",
+     "size": 20
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 130,
+     "y": 90,
+     "r": 22,
+     "color": "leaf",
+     "text": "Cl⁻",
+     "size": 14
+    },
+    {
+     "id": "p2",
+     "shape": "text",
+     "x": 164,
+     "y": 96,
+     "text": "+",
+     "size": 20
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 196,
+     "y": 90,
+     "r": 16,
+     "color": "white",
+     "text": "2H⁺",
+     "size": 11
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 222,
+     "y": 90,
+     "to": [
+      28,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "c",
+     "shape": "mol",
+     "x": 290,
+     "y": 80,
+     "atoms": [
+      [
+       "Cl",
+       -17,
+       0
+      ],
+      [
+       "Cl",
+       17,
+       0
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 290,
+     "y": 122,
+     "text": "+ H₂O",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 60,
+     "y": 140,
+     "text": "+1",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 130,
+     "y": 140,
+     "text": "−1",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 290,
+     "y": 150,
+     "text": "0",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pool chlorine is hypochlorite, OCl⁻, the same as bleach. The acid brings H⁺ and Cl⁻."
+    },
+    {
+     "md": "Together they make **chlorine gas**, Cl₂. One chlorine comes down from +1, the other up from −1, and they meet at 0.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "w": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which-ox",
+   "type": "choice",
+   "prompt": "In OCl⁻ chlorine is at +1, and in Cl₂ at 0. What happened to it?",
+   "options": [
+    "It was reduced",
+    "It was oxidized",
+    "It was melted"
+   ],
+   "answer": 0,
+   "explain": "Down is gain: it took an electron from the chloride.",
+   "feedback": [
+    null,
+    "That's what happened to the Cl⁻ from the acid.",
+    "It was dissolved, never solid."
+   ],
+   "pic": {
+    "scene": "reaction",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "c": {
+     "o": 1
+    },
+    "w": {
+     "o": 1
+    },
+    "n1": {
+     "o": 1
+    },
+    "n2": {
+     "o": 1
+    },
+    "n3": {
+     "o": 1
+    }
+   },
+   "review": false
+  },
+  {
+   "id": "mass-c",
+   "type": "input",
+   "prompt": "A mole of Cl₂ weighs **71 grams**, a mole of air about **29**. Rounded to the nearest half: how many times as heavy is chlorine?",
+   "answer": 2.5,
+   "unit": "times",
+   "explain": "71 ÷ 29 ≈ 2.4, so about 2½.",
+   "tolerance": 0.2
+  },
+  {
+   "id": "sink",
+   "type": "choice",
+   "prompt": "So where in the shed is it worst?",
+   "options": [
+    "Down at the floor",
+    "Up under the roof",
+    "Evenly everywhere"
+   ],
+   "answer": 0,
+   "explain": "Same number of molecules per liter, but heavier ones. It pours like water into low places, right where the person lies.",
+   "feedback": [
+    null,
+    "Only a light gas would collect there.",
+    "In time, but it starts at the bottom."
+   ]
+  },
+  {
+   "id": "vol-c",
+   "type": "input",
+   "prompt": "The bucket made **2 moles** of Cl₂. How many liters of gas is that at 24 liters per mole?",
+   "answer": 48,
+   "unit": "liters",
+   "explain": "2 × 24 = 48. Air with one part in a thousand can kill, so that spoils 48,000 liters: a one-car garage's worth, and more than the shed.",
+   "review": false
+  },
+  {
+   "id": "lung",
+   "type": "scene",
+   "title": "In the lungs",
+   "alt": "Chlorine meets the wet lining of the airways and makes acid.",
+   "items": [
+    {
+     "id": "lu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 70C100 90 84 160 96 206C136 224 160 200 160 164Z",
+     "color": "pink"
+    },
+    {
+     "id": "lr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 70C240 90 256 160 244 206C204 224 180 200 180 164Z",
+     "color": "pink"
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 20V80",
+     "color": "sky",
+     "line": 12
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 5,
+     "n": 12,
+     "max": 12,
+     "box": [
+      106,
+      110,
+      120,
+      90
+     ]
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Chlorine meets the wet lining of the lungs: Cl₂ + H₂O → HCl + HOCl."
+    },
+    {
+     "md": "So **acid and bleach** form right there, on the cells. They swell and leak, and hours later fluid can fill the lungs.",
+     "set": {
+      "l": {
+       "text": "Watch them for hours, even if they feel fine"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steam",
+   "type": "choice",
+   "prompt": "What do you do for a coughing patient outside?",
+   "options": [
+    "Fresh air, oxygen, off with wet clothes",
+    "Have them sniff vinegar to cancel it",
+    "Let them breathe in dry chalk dust"
+   ],
+   "answer": 0,
+   "explain": "Then the hospital. Chlorine in clothes goes on giving off gas in a closed ambulance.",
+   "feedback": [
+    null,
+    "More acid is the last thing they need.",
+    "Nothing dry and dusty belongs in there."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Pool chlorine plus {{acid}} makes chlorine gas. It's {{heavier}} than air, so it collects {{low}} down, and turns to acid in wet lungs.",
+   "distractors": [
+    "salt",
+    "lighter",
+    "high"
+   ],
+   "explain": "Store the two apart, and never share a scoop."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What would have prevented it?",
+   "options": [
+    "Never mixing two pool products",
+    "Keeping the shed door locked at night",
+    "Buying weaker products next time"
+   ],
+   "answer": 0,
+   "explain": "Even two different kinds of pool chlorine can catch fire or give off gas when mixed.",
+   "feedback": [
+    null,
+    "It was daytime.",
+    "Weaker ones do it too, just slower."
+   ],
+   "label": "Back to the shed"
+  },
+  {
+   "id": "eyes-c",
+   "type": "choice",
+   "prompt": "Why do eyes, nose and throat burn first?",
+   "options": [
+    "They're wet, so acid forms there",
+    "They're the warmest parts of you",
+    "They have the thinnest hair on them"
+   ],
+   "answer": 0,
+   "explain": "Chlorine dissolves in the first water it meets.",
+   "feedback": [
+    null,
+    "Not by much.",
+    "Hair isn't the point."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "wind",
+   "type": "choice",
+   "prompt": "From which side do you walk up to the shed?",
+   "options": [
+    "With the wind at your back",
+    "With the wind in your face",
+    "It makes no difference at all"
+   ],
+   "answer": 0,
+   "explain": "Upwind and uphill, for any gas heavier than air.",
+   "feedback": [
+    null,
+    "Then you're breathing it.",
+    "It makes all the difference."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hot-c",
+   "type": "choice",
+   "prompt": "It was a very hot day. How did that matter?",
+   "options": [
+    "The reaction ran several times faster",
+    "The gas became heavier than before",
+    "The acid lost its strength in the heat"
+   ],
+   "answer": 0,
+   "explain": "Every 10 °C about doubles it.",
+   "feedback": [
+    null,
+    "Warm gas is lighter.",
+    "It didn't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "le-c",
+   "type": "choice",
+   "prompt": "Cl₂ + H₂O ⇌ HOCl + H⁺ + Cl⁻. A firefighter's spray uses a base, which takes the H⁺. What happens?",
+   "options": [
+    "More Cl₂ is pulled into the water",
+    "More Cl₂ comes out of the water",
+    "Nothing, water can't hold any gas"
+   ],
+   "answer": 0,
+   "explain": "Take a product away and the balance moves toward it.",
+   "feedback": [
+    null,
+    "That's what acid does. It's how this began.",
+    "It can."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ammo",
+   "type": "choice",
+   "prompt": "In another shed, bleach was mixed with a glass cleaner. Which gas?",
+   "options": [
+    "Chloramine",
+    "Hydrogen",
+    "Ozone"
+   ],
+   "answer": 0,
+   "explain": "Ammonia in the cleaner. It burns lungs just as well.",
+   "feedback": [
+    null,
+    "That's from acid on metal.",
+    "That comes from sparks and sunlight."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "odor",
+   "type": "truefalse",
+   "prompt": "If you can no longer smell the chlorine, the danger is over.",
+   "answer": false,
+   "explain": "The nose gets used to it quickly. Trust a meter.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,760 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bloods",
+   "type": "scene",
+   "title": "Red blood, blue blood",
+   "alt": "A drop of red blood and a drop of blue blood.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "drop",
+     "x": 100,
+     "y": 130,
+     "r": 40,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "drop",
+     "x": 240,
+     "y": 130,
+     "r": 40,
+     "color": "deep"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 100,
+     "y": 212,
+     "text": "You",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 240,
+     "y": 212,
+     "text": "A horseshoe crab",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your blood is red. A horseshoe crab's is **blue**, and so are an octopus's and a lobster's."
+    },
+    {
+     "md": "Both do the same job. In both, a protein carries oxygen on a metal atom. Only the metal differs: **iron** in you, **copper** in the crab.",
+     "set": {
+      "al": {
+       "text": "Iron"
+      },
+      "bl": {
+       "text": "Copper"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seat",
+   "type": "scene",
+   "title": "A metal in a chair",
+   "alt": "An iron atom in the middle with six neighbors, one of them oxygen.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 120L110 80M170 120L230 80M170 120L110 160M170 120L230 160M170 120V190",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 120V62",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "fe",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 24,
+     "color": "sand",
+     "text": "Fe",
+     "size": 17
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 110,
+     "y": 80,
+     "r": 16,
+     "color": "sky",
+     "text": "N",
+     "size": 14
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 230,
+     "y": 80,
+     "r": 16,
+     "color": "sky",
+     "text": "N",
+     "size": 14
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 110,
+     "y": 160,
+     "r": 16,
+     "color": "sky",
+     "text": "N",
+     "size": 14
+    },
+    {
+     "id": "n3",
+     "shape": "ball",
+     "x": 230,
+     "y": 160,
+     "r": 16,
+     "color": "sky",
+     "text": "N",
+     "size": 14
+    },
+    {
+     "id": "n4",
+     "shape": "ball",
+     "x": 170,
+     "y": 196,
+     "r": 16,
+     "color": "sky",
+     "text": "N",
+     "size": 14
+    },
+    {
+     "id": "o",
+     "shape": "mol",
+     "x": 60,
+     "y": 34,
+     "atoms": [
+      [
+       "O",
+       0,
+       0
+      ],
+      [
+       "O",
+       20,
+       -18
+      ]
+     ],
+     "bonds": [
+      [
+       0,
+       1
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 290,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "anchor": "end"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The iron sits in a flat ring with four nitrogens around it, and a fifth below. The sixth place is **open**."
+    },
+    {
+     "md": "That's where O₂ sits down, and leaves again. Neighbors that lend a metal their electron pairs are **ligands**, and the whole is a **complex**.",
+     "set": {
+      "o": {
+       "o": 1,
+       "x": 170,
+       "y": 56
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lig",
+   "type": "choice",
+   "prompt": "What is a ligand?",
+   "options": [
+    "A neighbor that lends a metal electrons",
+    "A metal with an extra electron on it",
+    "A cable that ties two muscles together"
+   ],
+   "answer": 0,
+   "explain": "Nitrogen, oxygen, water, CO: anything with an electron pair to spare.",
+   "feedback": [
+    null,
+    "That's an ion.",
+    "That's close to a ligament."
+   ],
+   "pic": {
+    "scene": "seat",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "cyan",
+   "type": "choice",
+   "prompt": "Cyanide and CO are both deadly because they are …",
+   "options": [
+    "very good ligands for iron",
+    "very strong acids in blood",
+    "very hot when they burn"
+   ],
+   "answer": 0,
+   "explain": "They take the seat of oxygen: CO on hemoglobin, cyanide mostly in the enzyme that uses oxygen inside your cells.",
+   "feedback": [
+    null,
+    "Neither is.",
+    "That has nothing to do with it."
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "scene",
+   "title": "Neighbors set the color",
+   "alt": "Energy levels of the metal split; a small gap takes in one color, a bigger gap another.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 50,
+     "y": 150,
+     "d": "M0 0H80",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 50,
+     "y": 100,
+     "d": "M0 0H80",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 90,
+     "y": 146,
+     "to": [
+      0,
+      -38
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 70,
+     "y": 142,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 210,
+     "y": 170,
+     "d": "M0 0H80",
+     "color": "white",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 210,
+     "y": 80,
+     "d": "M0 0H80",
+     "color": "white",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "ar2",
+     "shape": "arrow",
+     "x": 250,
+     "y": 166,
+     "to": [
+      0,
+      -78
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 230,
+     "y": 162,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 90,
+     "y": 200,
+     "text": "Small gap",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 250,
+     "y": 200,
+     "text": "Big gap",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electrons in the metal and in the ring around it can jump between levels. Light of just the right color lifts them. That color is swallowed."
+    },
+    {
+     "md": "The neighbors **set the size of the gap**. Change one, and the color changes. When O₂ sits down on your iron, dark red turns bright.",
+     "ask": "Then why do veins look blue?",
+     "more": "Your blood is never blue. Skin scatters blue light back before it gets deep, while red light goes in and is partly swallowed by the vein. So the skin over a vein sends back less red, and it looks bluish next to the rest.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "ar2": {
+       "o": 1
+      },
+      "e2": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "l": {
+       "text": "New neighbor, new gap, new color"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-ch",
+   "type": "choice",
+   "prompt": "Why does blood change color when it picks up oxygen?",
+   "options": [
+    "A new neighbor changes the gap",
+    "The iron in it rusts to red dust",
+    "The oxygen itself is bright red"
+   ],
+   "answer": 0,
+   "explain": "Other gap, other color swallowed. It's what your finger clip reads.",
+   "feedback": [
+    null,
+    "It keeps its electrons and can let go again.",
+    "The gas has no color."
+   ],
+   "pic": {
+    "scene": "gap",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "c": {
+     "o": 1
+    },
+    "d": {
+     "o": 1
+    },
+    "ar2": {
+     "o": 1
+    },
+    "e2": {
+     "o": 1
+    },
+    "bl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "gems",
+   "type": "scene",
+   "title": "The same metal, two gems",
+   "alt": "A red gem and a green gem.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 90L80 60H130L160 90L105 170Z",
+     "color": "coral"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 90L220 60H270L300 90L245 170Z",
+     "color": "leaf"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 105,
+     "y": 204,
+     "text": "Ruby",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 204,
+     "text": "Emerald",
+     "size": 15
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ruby and emerald both get their color from the same thing: a pinch of **chromium** ions, Cr³⁺."
+    },
+    {
+     "md": "In ruby the neighbors sit slightly closer, the gap is a bit bigger, and red is left over. In emerald it's green.",
+     "set": {
+      "l": {
+       "text": "Same Cr³⁺, other neighbors"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cage",
+   "type": "scene",
+   "title": "Grab it and carry it out",
+   "alt": "A claw molecule with six arms closes around a lead ion.",
+   "items": [
+    {
+     "id": "pb",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 26,
+     "color": "slate",
+     "text": "Pb²⁺",
+     "size": 14
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-92 0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0",
+     "color": "mint",
+     "line": 4,
+     "o": 0.35
+    },
+    {
+     "id": "a0",
+     "shape": "ball",
+     "x": 170.0,
+     "y": 18.0,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 249.67433714816838,
+     "y": 64.0,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 249.67433714816838,
+     "y": 156.0,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "a3",
+     "shape": "ball",
+     "x": 170.0,
+     "y": 202.0,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "a4",
+     "shape": "ball",
+     "x": 90.32566285183164,
+     "y": 156.0,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "a5",
+     "shape": "ball",
+     "x": 90.32566285183165,
+     "y": 63.99999999999999,
+     "r": 12,
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Metals love ligands, and doctors use that. **EDTA** is one molecule with six arms, all of which can hold a metal."
+    },
+    {
+     "md": "In lead poisoning it wraps the lead completely and carries it out through the kidneys. It's called **chelation**, from the Greek for claw.",
+     "set": {
+      "a0": {
+       "x": 170.0,
+       "y": 72.0
+      },
+      "a1": {
+       "x": 202.9,
+       "y": 91.0
+      },
+      "a2": {
+       "x": 202.9,
+       "y": 129.0
+      },
+      "a3": {
+       "x": 170.0,
+       "y": 148.0
+      },
+      "a4": {
+       "x": 137.1,
+       "y": 129.0
+      },
+      "a5": {
+       "x": 137.1,
+       "y": 91.0
+      },
+      "cl": {
+       "s": 0.42,
+       "o": 0.9
+      },
+      "l": {
+       "text": "Wrapped, and out it goes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-cage",
+   "type": "choice",
+   "prompt": "Why does EDTA hold lead so much better than six separate molecules?",
+   "options": [
+    "All its arms must let go at once",
+    "It's the strongest acid there is",
+    "It turns lead into another metal"
+   ],
+   "answer": 0,
+   "explain": "One arm slips, five still hold, and it grabs again.",
+   "feedback": [
+    null,
+    "It's a weak one.",
+    "Elements don't change like that."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A metal with its neighbors around it is a {{complex}}. The neighbors, called {{ligands}}, set the {{gap}}, and the gap sets the color.",
+   "distractors": [
+    "polymer",
+    "isotopes",
+    "weight"
+   ],
+   "explain": "Blood, gems and paint."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is yours red and the crab's blue?",
+   "options": [
+    "Another metal in another seat",
+    "The crab breathes another gas",
+    "The crab's blood is far colder"
+   ],
+   "answer": 0,
+   "explain": "Iron in its ring takes in mostly blue and green. Copper with oxygen takes in orange and red.",
+   "feedback": [
+    null,
+    "Oxygen too.",
+    "Warm it and it stays blue."
+   ],
+   "label": "Back to the beach"
+  },
+  {
+   "id": "chloro",
+   "type": "choice",
+   "prompt": "Chlorophyll has nearly the same ring as your blood, but with magnesium in the middle. What does the swap do?",
+   "options": [
+    "Changes the color it takes in",
+    "Turns it into another protein",
+    "Makes it far heavier than iron"
+   ],
+   "answer": 0,
+   "explain": "The ring is an old and good idea: a flat stage for a metal.",
+   "feedback": [
+    null,
+    "Neither ring is a protein.",
+    "Magnesium is lighter."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "cis",
+   "type": "choice",
+   "prompt": "Cisplatin is platinum with two ammonias and two chlorides. In a cell the chlorides leave. What does platinum grab next?",
+   "options": [
+    "The nitrogens of DNA",
+    "The fat in the cell wall",
+    "The sugar in the blood"
+   ],
+   "answer": 0,
+   "explain": "Tied up, the DNA can't be copied and the cancer cell dies. Fast-growing healthy cells suffer too.",
+   "feedback": [
+    null,
+    "Fat has no spare pair of the right kind.",
+    "It has better choices."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "copper-s",
+   "type": "choice",
+   "prompt": "Blue copper sulfate crystals turn white when heated and blue again with a drop of water. Why?",
+   "options": [
+    "Water is the neighbor that sets the color",
+    "The copper leaves and then comes back",
+    "The heat bleaches it until light returns"
+   ],
+   "answer": 0,
+   "explain": "Drive the water off and there's no gap in the visible range. It's a neat test for water.",
+   "feedback": [
+    null,
+    "All the copper stays.",
+    "It works in the dark."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "milk-tet",
+   "type": "choice",
+   "prompt": "Milk weakens the antibiotic tetracycline. Its label says to wait two hours. Why?",
+   "options": [
+    "It grabs calcium and can't get in",
+    "Milk's fat dissolves all the drug",
+    "Milk makes the stomach too cold"
+   ],
+   "answer": 0,
+   "explain": "A complex of the drug with calcium won't pass the gut wall.",
+   "feedback": [
+    null,
+    "Skim milk does the same.",
+    "It warms up in minutes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bruise",
+   "type": "choice",
+   "prompt": "A bruise goes from purple to green to yellow. What is happening?",
+   "options": [
+    "The ring is taken apart in steps",
+    "The skin makes a new green dye",
+    "The blood in it runs out of iron"
+   ],
+   "answer": 0,
+   "explain": "Heme is opened to green biliverdin, then turned into yellow bilirubin, the one behind jaundice.",
+   "feedback": [
+    null,
+    "No dye is made for it.",
+    "The iron is saved early on."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "vein",
+   "type": "truefalse",
+   "prompt": "The blood in your veins is blue until it meets air.",
+   "answer": false,
+   "explain": "It's dark red. You see it in every tube at the lab, with no air in it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

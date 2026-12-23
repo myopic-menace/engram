@@ -1,0 +1,500 @@
+{
+ "finish": {
+  "inARow": 4,
+  "max": 13
+ },
+ "steps": [
+  {
+   "id": "strike",
+   "type": "scene",
+   "title": "One match",
+   "alt": "A match, then burning.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 230V120",
+     "color": "sand",
+     "line": 12
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 170,
+     "y": 112,
+     "r": 14,
+     "color": "coral"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 122,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 1.4,
+     "o": 0
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 200H116Q120 200 120 204V226Q120 230 116 230H54Q50 230 50 226V204Q50 200 54 200Z",
+     "color": "slate"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 280,
+     "y": 60,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You've come a long way since the first atom. Here's one last thing to look at: a match."
+    },
+    {
+     "md": "Strike it, hold it, blow it out. It takes ten seconds, and **every unit** of this course is in there.",
+     "set": {
+      "f": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "head",
+   "type": "scene",
+   "title": "What's in the head",
+   "alt": "A match head magnified with three ingredients, and red phosphorus on the strip.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 130,
+     "y": 110,
+     "d": "M-74 0a74 74 0 1 0 148 0a74 74 0 1 0 -148 0",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "k",
+     "shape": "dots",
+     "color": "lav",
+     "r": 9,
+     "n": 12,
+     "max": 12,
+     "box": [
+      84,
+      70,
+      92,
+      84
+     ]
+    },
+    {
+     "id": "s",
+     "shape": "dots",
+     "color": "amber",
+     "r": 7,
+     "n": 9,
+     "max": 9,
+     "box": [
+      84,
+      70,
+      92,
+      84
+     ],
+     "seed": 4
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M231 50H261Q266 50 266 55V175Q266 180 261 180H231Q226 180 226 175V55Q226 50 231 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "p",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 10,
+     "max": 10,
+     "box": [
+      232,
+      58,
+      28,
+      112
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 116,
+     "y": 220,
+     "text": "Oxygen giver + sulfur",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 264,
+     "y": 220,
+     "text": "Red phosphorus",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "The head holds potassium chlorate, KClO₃, which **gives off oxygen** when hot, and sulfur or something else that burns. The strip on the box holds **red phosphorus**."
+    },
+    {
+     "md": "Kept apart, they can lie in a drawer for years. Rub them together and a speck of phosphorus lights."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "Why does it take a rub to light it?",
+   "options": [
+    "Friction lifts it over the hill",
+    "Friction adds the missing oxygen",
+    "Friction turns sulfur into gas"
+   ],
+   "answer": 0,
+   "explain": "Activation energy. After that, the heat it makes keeps it going.",
+   "feedback": [
+    null,
+    "The chlorate brings that along.",
+    "It burns, but that comes after."
+   ],
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "KClO₃ gives its oxygen away. In redox terms, what does it do to the sulfur?",
+   "options": [
+    "Oxidizes it",
+    "Reduces it",
+    "Neutralizes it"
+   ],
+   "answer": 0,
+   "explain": "Its chlorine takes electrons, and sulfur loses them.",
+   "feedback": [
+    null,
+    "That's what happens to the chlorine.",
+    "No acid meets a base."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "balance",
+   "prompt": "Balance how the head makes its oxygen.",
+   "reactants": [
+    "KClO3"
+   ],
+   "products": [
+    "KCl",
+    "O2"
+   ],
+   "explain": "2 KClO₃ → 2 KCl + 3 O₂.",
+   "hint": "Get an even number of O first.",
+   "review": false
+  },
+  {
+   "id": "flame",
+   "type": "scene",
+   "title": "Inside the flame",
+   "alt": "A flame with zones: dark vapor, bright yellow, and a blue edge.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "path",
+     "x": 170,
+     "y": 230,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "amber",
+     "s": 2.6
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 170,
+     "y": 226,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "slate",
+     "s": 1.1,
+     "o": 0.7
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 258V232",
+     "color": "sand",
+     "line": 10
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 74,
+     "y": 214,
+     "text": "Wood vapor",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 286,
+     "y": 130,
+     "text": "Glowing soot",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 262,
+     "y": 232,
+     "text": "",
+     "size": 14
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 80,
+     "y": 60,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Wood doesn't burn. Heat breaks its long chains, and the **vapor** burns. Bits of carbon that haven't burned yet glow yellow."
+    },
+    {
+     "md": "Higher up they meet oxygen and turn into CO₂. Put a cold spoon in the yellow part, and you catch them as **soot**.",
+     "set": {
+      "l": {
+       "text": "C + O₂ → CO₂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "Why is the flame yellow?",
+   "options": [
+    "Hot bits of carbon glow",
+    "Sulfur always burns yellow",
+    "Oxygen glows when it's hot"
+   ],
+   "answer": 0,
+   "explain": "The same as in a candle. Sulfur burns blue, which you see in the first instant.",
+   "feedback": [
+    null,
+    "It's blue.",
+    "It has no color in a flame."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Why does the heat come out at all?",
+   "options": [
+    "Bonds in CO₂ and water pay more",
+    "Bonds in wood pay as they break",
+    "Bonds in the air get used up"
+   ],
+   "answer": 0,
+   "explain": "Breaking costs, making pays, and the new bonds are stronger.",
+   "feedback": [
+    null,
+    "Breaking never pays.",
+    "O₂'s bond costs energy to break."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "input",
+   "prompt": "A match burns **0.12 grams** of carbon. At 12 grams a mole that's 0.01 moles. How many liters of CO₂ is that, at 24 liters a mole?",
+   "answer": 0.24,
+   "unit": "liters",
+   "explain": "0.01 × 24 = 0.24, about a cup.",
+   "review": false
+  },
+  {
+   "id": "m7",
+   "type": "choice",
+   "prompt": "Hold it head up and it nearly goes out. Hold it head down and it flares. Why?",
+   "options": [
+    "Hot gas rises and heats fresh wood",
+    "The head is heavier than the stick",
+    "Oxygen always sinks to the ground"
+   ],
+   "answer": 0,
+   "explain": "Hot gas spreads out, weighs less per liter and rises.",
+   "feedback": [
+    null,
+    "Weight isn't what feeds the flame.",
+    "It mixes evenly in air."
+   ],
+   "review": false
+  },
+  {
+   "id": "m8",
+   "type": "choice",
+   "prompt": "Why does the smoke never go back to being a match?",
+   "options": [
+    "Far more ways to be spread out",
+    "The atoms in it were destroyed",
+    "It's lost too much of its color"
+   ],
+   "answer": 0,
+   "explain": "Entropy. Every atom is still here.",
+   "feedback": [
+    null,
+    "Not one was.",
+    "Color has nothing to do with it."
+   ],
+   "review": false
+  },
+  {
+   "id": "m9",
+   "type": "choice",
+   "prompt": "Burning sulfur makes SO₂, which stings your nose. What does it do in the wet of your nose?",
+   "options": [
+    "Makes an acid",
+    "Makes a base",
+    "Makes a salt"
+   ],
+   "answer": 0,
+   "explain": "SO₂ + water gives sulfurous acid: H⁺ on your nerves. In rain it's acid rain.",
+   "feedback": [
+    null,
+    "Oxides of nonmetals make acids.",
+    "Not without a base."
+   ],
+   "review": false
+  },
+  {
+   "id": "mA",
+   "type": "choice",
+   "prompt": "You blow it out. What did your breath do?",
+   "options": [
+    "Carried off the hot vapor",
+    "Smothered it with CO₂",
+    "Made the wood too wet"
+   ],
+   "answer": 0,
+   "explain": "No vapor, no heat to make more. Breath still holds about 16% oxygen, enough to burn in.",
+   "feedback": [
+    null,
+    "Only 4 or 5% of it is CO₂.",
+    "There's little water in one breath."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mB",
+   "type": "choice",
+   "prompt": "Smoke curls up from the hot stick. Hold a second match to that smoke and the first relights. Why?",
+   "options": [
+    "The smoke is unburned fuel",
+    "The smoke is pure oxygen",
+    "The smoke is a catalyst"
+   ],
+   "answer": 0,
+   "explain": "It's wood vapor that never got to burn.",
+   "feedback": [
+    null,
+    "Then it would be invisible.",
+    "It gets used up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mC",
+   "type": "choice",
+   "prompt": "Damp matches won't strike. What costs the heat?",
+   "options": [
+    "Boiling off the water",
+    "Melting the red paint",
+    "Warming up the box"
+   ],
+   "answer": 0,
+   "explain": "Water takes a lot of heat to warm and far more to turn to steam.",
+   "feedback": [
+    null,
+    "There's hardly any.",
+    "The box is not involved."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mD",
+   "type": "choice",
+   "prompt": "Old matches used white phosphorus and lit on any surface. White and red are the same element. What differs?",
+   "options": [
+    "How the atoms are joined",
+    "How many protons they have",
+    "How warm they were stored"
+   ],
+   "answer": 0,
+   "explain": "Like diamond and graphite. White also rotted the jawbones of factory workers and was banned.",
+   "feedback": [
+    null,
+    "Then it wouldn't be the same element.",
+    "Storage doesn't change it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mE",
+   "type": "choice",
+   "prompt": "Grind the match head's powder finer and it burns faster. Why?",
+   "options": [
+    "More surface to touch",
+    "A lower hill to climb",
+    "More energy inside it"
+   ],
+   "answer": 0,
+   "explain": "Same stuff, more contact. (Don't try it: that's how accidents happen.)",
+   "feedback": [
+    null,
+    "That takes a catalyst.",
+    "The energy is the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mF",
+   "type": "truefalse",
+   "prompt": "After the match has burned, there are fewer atoms in the world.",
+   "answer": false,
+   "explain": "Same atoms, new partners. That's chemistry.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
