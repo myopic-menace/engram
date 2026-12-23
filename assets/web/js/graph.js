@@ -17,6 +17,7 @@
     if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—';
     var d = digits == null ? 2 : digits, s = (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d);
     if (d > 0) s = s.replace(/\.?0+$/, '');
+    if (+s === 0) s = '0'; // not "−0"
     return s.replace('-', '−');
   }
 
@@ -197,7 +198,7 @@
     function snapTo(p, v) {
       var range = p.max - p.min, r = range * 0.015;
       v = Math.max(p.min, Math.min(p.max, v));
-      if (p.step) return { v: +(Math.round((v - p.min) / p.step) * p.step + p.min).toFixed(6), snapped: false };
+      if (p.step) return { v: +Math.min(p.max, Math.round((v - p.min) / p.step) * p.step + p.min).toFixed(6), snapped: false };
       // 1) the goal: if it can be met within a hair of here, land exactly where it is best met
       if (step.goal && !goalAt(p, v)) {
         var best = null;
@@ -223,7 +224,7 @@
     }
     var lastSnap = {};
     function setParam(i, raw, exact) {
-      var p = step.params[i], r = exact ? { v: Math.max(p.min, Math.min(p.max, raw)), snapped: false } : snapTo(p, raw);
+      var p = step.params[i], r = exact ? { v: +Math.max(p.min, Math.min(p.max, raw)).toFixed(6), snapped: false } : snapTo(p, raw);
       if (r.snapped && lastSnap[i] !== r.v) hap('tick');
       lastSnap[i] = r.snapped ? r.v : null;
       params[p.name] = r.v;
@@ -237,16 +238,18 @@
     });
     // − / + : one fine step per tap; hold to keep going
     var rep = null;
+    function nudge(i, dir) { var p = step.params[i], f = fine(p), o = p.step ? p.min : 0; setParam(i, Math.round((params[p.name] + dir * f - o) / f) * f + o, true); }
     function stopRep() { clearTimeout(rep); clearInterval(rep); rep = null; }
     wrap.addEventListener('pointerdown', function (e) {
       var b = e.target.closest('[data-nd]'); if (!b) return;
       e.preventDefault();
-      var a = b.dataset.nd.split('|'), i = +a[0], dir = +a[1], p = step.params[i];
-      var go = function () { var f = fine(p); setParam(i, Math.round((params[p.name] + dir * f) / f) * f, true); };
+      var a = b.dataset.nd.split('|'), go = function () { nudge(+a[0], +a[1]); };
       go(); hap('tick'); stopRep();
       rep = setTimeout(function () { rep = setInterval(go, 70); }, 380);
+      b.addEventListener('pointerleave', stopRep, { once: true }); // a mouse can slide off and let go anywhere
+      root.addEventListener('pointerup', stopRep, { once: true }); root.addEventListener('pointercancel', stopRep, { once: true });
     });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { wrap.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('[data-nd]')) stopRep(); }); });
+    wrap.addEventListener('click', function (e) { var b = e.target.closest('[data-nd]'); if (!b || e.detail) return; var a = b.dataset.nd.split('|'); nudge(+a[0], +a[1]); hap('tick'); }); // from the keyboard
     // tap the number to type an exact value
     wrap.addEventListener('click', function (e) {
       var b = e.target.closest('.pout'); if (!b || b.querySelector('input')) return;
@@ -289,7 +292,7 @@
     var ro = root.ResizeObserver ? new ResizeObserver(function () { size(); draw(); }) : null;
     if (ro) ro.observe(box);
     size(); update();
-    return { goalMet: function () { return goalMet; }, destroy: function () { if (ro) ro.disconnect(); } };
+    return { goalMet: function () { return goalMet; }, destroy: function () { stopRep(); if (ro) ro.disconnect(); } };
   }
   root.EngramGraph = { mount: mount, fmt: fmt };
 })(typeof window !== 'undefined' ? window : globalThis);

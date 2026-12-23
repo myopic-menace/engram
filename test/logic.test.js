@@ -15,6 +15,8 @@ t('md basic', () => { const h = MD.render('# Hi\n\n**b** *i* `c`\n\n- a\n- b'); 
 t('md escapes html', () => { const h = MD.render('<img src=x onerror=alert(1)> <script>x</script>'); assert.ok(!h.includes('<img src=x') && !h.includes('<script>')); });
 t('md callout', () => { assert.ok(MD.render('> [!tip] Hey\n> body').includes('callout-tip')); });
 t('md images local only', () => { assert.ok(MD.render('![a](https://evil.com/x.png)').indexOf('evil') < 0); assert.ok(MD.render('![a](img/x.png)', '/courses/c/').includes('/courses/c/img/x.png')); assert.ok(MD.render('![a](../../x.png)', '/c/').indexOf('x.png') < 0); });
+t('md numbered list carries on after other text', () => { const h = MD.render('1. a\n\ntext\n\n2. b\n3. c'); assert.ok(h.includes('<ol><li>a') && h.includes('<ol start="2"><li>b</li><li>c'), h); });
+t('changing numbers filled into typed text', () => { assert.equal(L.fill('{=a} + {=a*2} {=oops(} {{x}}', { a: 3 }), '3 + 6 {=oops(} {{x}}'); });
 t('md table', () => { assert.ok(MD.render('| a | b |\n|---|---|\n| 1 | 2 |').includes('<td>1</td>')); });
 t('md money is not math', () => { const h = MD.render('It costs $40 and then $50 more.'); assert.ok(h.includes('$40') && h.includes('$50'), h); assert.ok(MD.render('Escaped \\$5 here').includes('$5')); });
 t('dayKey', () => { const ts = new Date(2026, 10, 15, 1, 30).getTime(); assert.equal(L.dayKey(ts, 0), '2026-11-15'); assert.equal(L.dayKey(ts, 2), '2026-11-14'); });

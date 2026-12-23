@@ -140,6 +140,16 @@ public class CourseStoreTest {
         // 8. delete
         check(s.delete("ev.nested") && s.list().length() == 1, "delete");
         check(!s.delete("../x"), "delete rejects bad id");
+        // a restore that can't save the progress (a full phone) leaves courses and progress as they were
+        File fr = Files.createTempDirectory("cfull").toFile(); CourseStore full = new CourseStore(fr);
+        full.importZip(zip(tmp, "keep.zip", new String[][]{{"course.json", manifest("ev.keep", "1")}})); full.writeState("{\"mine\":1}");
+        File theirs = zip(tmp, "other.zip", new String[][]{{"engram-backup.json", "{}"}, {"state.json", "{\"theirs\":1}"}, {"courses/ev.other/course.json", manifest("ev.other", "1")}});
+        File block = new File(fr, "state.tmp"); block.mkdirs(); new File(block, "x").mkdirs();
+        try { full.importBackup(theirs); check(false, "a restore that can't save should say so"); } catch (IOException e) { check(true, ""); }
+        check(full.resolve("ev.keep", "course.json") != null && full.resolve("ev.other", "course.json") == null, "failed restore keeps the courses");
+        check(full.readState().contains("mine"), "failed restore keeps the progress");
+        CourseStore.deleteTree(block); full.importBackup(theirs);
+        check(full.resolve("ev.other", "course.json") != null && full.readState().contains("theirs") && full.listBin().length() == 1, "the same restore works once there is room");
         System.out.println("CourseStore tests: " + passes + " passed, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);
     }
