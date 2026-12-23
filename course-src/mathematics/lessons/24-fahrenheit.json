@@ -1,0 +1,594 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "weather",
+   "type": "scene",
+   "title": "A forecast in Celsius",
+   "alt": "20 degrees Celsius equals an unknown number of degrees Fahrenheit, with the formula F = 1.8C + 32.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 94,
+     "text": "20 °C = ? °F",
+     "size": 32
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 168,
+     "text": "F = 1.8C + 32",
+     "size": 24,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A forecast in Canada says **20 °C**. The rule for turning Celsius into Fahrenheit is **F = 1.8C + 32**."
+    },
+    {
+     "md": "That handles Celsius to Fahrenheit. But what if you have Fahrenheit and want Celsius? You'd like the same formula turned **around**."
+    }
+   ]
+  },
+  {
+   "id": "forward",
+   "type": "scene",
+   "title": "Two steps, in order",
+   "alt": "Twenty is multiplied by 1.8 to give 36, then 32 is added to give 68.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M28 92H72Q82 92 82 102V132Q82 142 72 142H28Q18 142 18 132V102Q18 92 28 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 50,
+     "y": 125,
+     "text": "20",
+     "size": 21
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 50,
+     "y": 166,
+     "text": "°C",
+     "size": 13
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M148 92H192Q202 92 202 102V132Q202 142 192 142H148Q138 142 138 132V102Q138 92 148 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 170,
+     "y": 125,
+     "text": "",
+     "size": 21
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 166,
+     "text": "",
+     "size": 13
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M268 92H312Q322 92 322 102V132Q322 142 312 142H268Q258 142 258 132V102Q258 92 268 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 290,
+     "y": 125,
+     "text": "",
+     "size": 21
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 290,
+     "y": 166,
+     "text": "°F",
+     "size": 13
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 88,
+     "y": 117,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "o0",
+     "shape": "text",
+     "x": 110,
+     "y": 100,
+     "text": "× 1.8",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 208,
+     "y": 117,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "o1",
+     "shape": "text",
+     "x": 230,
+     "y": 100,
+     "text": "+ 32",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The formula is two steps in order: **times 1.8**, then **plus 32**."
+    },
+    {
+     "md": "Start from 20. 20 × 1.8 = 36, then 36 + 32 = **68 °F**. A mild day.",
+     "set": {
+      "v1": {
+       "text": "36"
+      },
+      "v2": {
+       "text": "68"
+      }
+     },
+     "more": "Double it, then take off a tenth of that. 20 doubled is 40, and 40 minus 4 is 36.",
+     "ask": "How do I do × 1.8 in my head?"
+    }
+   ]
+  },
+  {
+   "id": "fwd",
+   "type": "input",
+   "prompt": "F = 1.8C + 32. What is **{=c} °C** in Fahrenheit?",
+   "answer": "=18*c/10+32",
+   "explain": "1.8 × {=c} = {=18*c/10}. Then add 32: {=18*c/10+32}.",
+   "vars": {
+    "c": [
+     10,
+     30,
+     100
+    ]
+   },
+   "unit": "°F",
+   "mistakes": [
+    {
+     "answer": "=c+32",
+     "feedback": "Multiply by 1.8 first, then add 32."
+    }
+   ]
+  },
+  {
+   "id": "backward",
+   "type": "scene",
+   "title": "Now run it backward",
+   "alt": "Sixty-eight has 32 taken away to give 36, which is divided by 1.8 to give 20.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M28 92H72Q82 92 82 102V132Q82 142 72 142H28Q18 142 18 132V102Q18 92 28 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 50,
+     "y": 125,
+     "text": "68",
+     "size": 21
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 50,
+     "y": 166,
+     "text": "°F",
+     "size": 13
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M148 92H192Q202 92 202 102V132Q202 142 192 142H148Q138 142 138 132V102Q138 92 148 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 170,
+     "y": 125,
+     "text": "",
+     "size": 21
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 166,
+     "text": "",
+     "size": 13
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M268 92H312Q322 92 322 102V132Q322 142 312 142H268Q258 142 258 132V102Q258 92 268 92Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 290,
+     "y": 125,
+     "text": "",
+     "size": 21
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 290,
+     "y": 166,
+     "text": "°C",
+     "size": 13
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 88,
+     "y": 117,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "o0",
+     "shape": "text",
+     "x": 110,
+     "y": 100,
+     "text": "− 32",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 208,
+     "y": 117,
+     "to": [
+      44,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "o1",
+     "shape": "text",
+     "x": 230,
+     "y": 100,
+     "text": "÷ 1.8",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 22,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "To go backward, **undo the steps in reverse order**. The last thing done was + 32, so first take 32 away: 68 − 32 = 36.",
+     "set": {
+      "v1": {
+       "text": "36"
+      }
+     }
+    },
+    {
+     "md": "Then undo the × 1.8 by dividing: 36 ÷ 1.8 = 20. As a formula: **C = (F − 32) ÷ 1.8**. The brackets make the subtracting happen first.",
+     "set": {
+      "v2": {
+       "text": "20"
+      },
+      "r": {
+       "text": "C = (F − 32) ÷ 1.8"
+      }
+     }
+    },
+    {
+     "md": "This is solving an equation, with a letter where a number would be. It's called **rearranging** the formula."
+    }
+   ]
+  },
+  {
+   "id": "back1",
+   "type": "input",
+   "prompt": "C = (F − 32) ÷ 1.8. What is **{=f} °F** in Celsius?",
+   "answer": "=(f-32)*10/18",
+   "explain": "{=f} − 32 = {=f-32}. Then {=f-32} ÷ 1.8 = {=(f-32)*10/18}.",
+   "vars": {
+    "f": [
+     50,
+     68,
+     212
+    ]
+   },
+   "unit": "°C",
+   "mistakes": [
+    {
+     "answer": "=f-32",
+     "feedback": "That's F − 32. Now divide it by 1.8."
+    }
+   ]
+  },
+  {
+   "id": "order-q",
+   "type": "choice",
+   "prompt": "To turn Fahrenheit into Celsius, which step comes first?",
+   "options": [
+    "Subtract 32",
+    "Divide by 1.8",
+    "Add 32"
+   ],
+   "answer": 0,
+   "explain": "Going forward, the + 32 was done last. Going back, it's undone first.",
+   "feedback": [
+    null,
+    "That's the second step. The 32 has to come off first.",
+    "Adding 32 was the forward step. Undo it by subtracting."
+   ]
+  },
+  {
+   "id": "other",
+   "type": "scene",
+   "title": "Any formula can be turned around",
+   "alt": "Distance equals speed times time turned into time equals distance divided by speed. The plumber's formula turned around for the hours.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "d = st",
+     "size": 26
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 170,
+     "y": 96,
+     "text": "t = d ÷ s",
+     "size": 24,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 168,
+     "text": "cost = 50 + 40h",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "h = (cost − 50) ÷ 40",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Distance = speed × time: d = st. To get the time, undo the × s by dividing both sides by s: **t = d ÷ s**."
+    },
+    {
+     "md": "The plumber's cost = 50 + 40h turns into **h = (cost − 50) ÷ 40**. One rearranged formula answers every “how long was he there?” at once.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "type": "input",
+   "prompt": "t = d ÷ s. How many hours does a **{=s*t}-mile** drive take at **{=s} miles per hour**?",
+   "answer": "=t",
+   "explain": "{=s*t} ÷ {=s} = {=t}.",
+   "vars": {
+    "s": [
+     50,
+     60
+    ],
+    "t": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "hours"
+  },
+  {
+   "id": "width",
+   "type": "choice",
+   "prompt": "The area of a rectangle is A = lw. Which formula gives the width?",
+   "options": [
+    "w = A ÷ l",
+    "w = A − l",
+    "w = Al"
+   ],
+   "answer": 0,
+   "explain": "The l multiplies w, so undo it by dividing both sides by l.",
+   "feedback": [
+    null,
+    "Multiplying is undone by dividing, not subtracting.",
+    "That multiplies again. Divide to undo."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "To rearrange a formula, undo its steps in {{reverse}} order, on both sides. Undo + 32 by {{subtracting}} 32, and × 1.8 by {{dividing}} by 1.8.",
+   "distractors": [
+    "the same",
+    "adding"
+   ],
+   "explain": "Last step done, first step undone.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The forecast says 20 °C. What is that in Fahrenheit?",
+   "options": [
+    "68 °F: mild",
+    "52 °F: chilly",
+    "36 °F: near freezing"
+   ],
+   "answer": 0,
+   "explain": "20 × 1.8 = 36, then 36 + 32 = 68.",
+   "feedback": [
+    null,
+    "That adds 32 without multiplying by 1.8 first.",
+    "That multiplies by 1.8 but leaves off the + 32."
+   ],
+   "review": false,
+   "label": "Back to the forecast"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "F = 1.8C + 32. What is **0 °C**, the freezing point of water, in Fahrenheit?",
+   "answer": 32,
+   "explain": "1.8 × 0 = 0. Then add 32.",
+   "pool": true,
+   "review": false,
+   "unit": "°F"
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "C = (F − 32) ÷ 1.8. What is **32 °F** in Celsius?",
+   "answer": 0,
+   "explain": "32 − 32 = 0, and 0 ÷ 1.8 = 0.",
+   "pool": true,
+   "review": false,
+   "unit": "°C"
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The distance around a square is P = 4s, four times a side. Which formula gives the side?",
+   "options": [
+    "s = P ÷ 4",
+    "s = P − 4",
+    "s = 4P"
+   ],
+   "answer": 0,
+   "explain": "Undo the × 4 by dividing by 4.",
+   "feedback": [
+    null,
+    "Multiplying is undone by dividing.",
+    "That multiplies by 4 again."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "d = st. How far do you go in **3 hours** at **70 miles per hour**?",
+   "answer": 210,
+   "explain": "70 × 3 = 210.",
+   "pool": true,
+   "review": false,
+   "unit": "miles"
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "To undo “multiply by 5, then add 2”, you divide by 5 and then subtract 2.",
+   "answer": false,
+   "explain": "Reverse the order as well: subtract 2 first, then divide by 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "F = 1.8C + 32. What is **100 °C**, boiling water, in Fahrenheit?",
+   "answer": 212,
+   "explain": "1.8 × 100 = 180. Then add 32.",
+   "pool": true,
+   "review": false,
+   "unit": "°F"
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "There is one temperature where both thermometers show the same number. Try C = −40: what is 1.8 × (−40) + 32?",
+   "answer": -40,
+   "explain": "1.8 × (−40) = −72. Then −72 + 32 = −40. At −40, Celsius and Fahrenheit agree.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 104,
+     "feedback": "A positive times a negative is negative: −72. Then add 32."
+    }
+   ]
+  }
+ ]
+}

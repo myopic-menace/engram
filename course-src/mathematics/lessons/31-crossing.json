@@ -1,0 +1,1220 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "machine",
+   "type": "scene",
+   "title": "Café or kitchen?",
+   "alt": "Two cards. Café: nothing up front and 4 dollars a cup. Home: a 600 dollar machine, then 1 dollar a cup.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M42 46H146Q160 46 160 60V144Q160 158 146 158H42Q28 158 28 144V60Q28 46 42 46Z",
+     "color": "sky"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 94,
+     "y": 80,
+     "text": "Café",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 94,
+     "y": 112,
+     "text": "nothing up front",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 94,
+     "y": 136,
+     "text": "$4 a cup",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M194 46H298Q312 46 312 60V144Q312 158 298 158H194Q180 158 180 144V60Q180 46 194 46Z",
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 246,
+     "y": 80,
+     "text": "Home",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 246,
+     "y": 112,
+     "text": "$600 machine",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 246,
+     "y": 136,
+     "text": "$1 a cup",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "A café latte costs **\\$4**. A home espresso machine costs **\\$600**, and after that each cup costs about **\\$1** in beans and milk."
+    },
+    {
+     "md": "The machine is a lot of money up front. After how many cups has it paid for itself?",
+     "set": {
+      "r": {
+       "text": "paid off after how many cups?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-lines",
+   "type": "scene",
+   "title": "Two costs, two lines",
+   "alt": "A graph with cups across and dollars up. The café line starts at zero and climbs steeply. The home line starts at 600 and climbs slowly. They cross at 200 cups and 800 dollars.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M102.7 220V42M147.3 220V42M192 220V42M236.7 220V42M281.3 220V42M326 220V42M58 190.3H326M58 160.7H326M58 131H326M58 101.3H326M58 71.7H326M58 42H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M58 36V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 58,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 147.3,
+     "y": 236,
+     "text": "100",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 236.7,
+     "y": 236,
+     "text": "200",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "300",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 51,
+     "y": 194.5,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 51,
+     "y": 164.9,
+     "text": "400",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 51,
+     "y": 135.2,
+     "text": "600",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 51,
+     "y": 105.5,
+     "text": "800",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 51,
+     "y": 75.9,
+     "text": "1,000",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 51,
+     "y": 46.2,
+     "text": "1,200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 192,
+     "y": 254,
+     "text": "cups",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 131,
+     "text": "dollars",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cf",
+     "shape": "path",
+     "d": "M58 220L326 42",
+     "color": "sky",
+     "line": 3.5
+    },
+    {
+     "id": "cft",
+     "shape": "text",
+     "x": 270.6,
+     "y": 60.5,
+     "text": "café",
+     "size": 14,
+     "color": "sky",
+     "anchor": "end"
+    },
+    {
+     "id": "hm",
+     "shape": "path",
+     "d": "M58 131L326 86.5",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "hmt",
+     "shape": "text",
+     "x": 71.4,
+     "y": 158,
+     "text": "home",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "cg",
+     "shape": "path",
+     "d": "M236.7 220V101.3H58",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "cp",
+     "shape": "ball",
+     "x": 236.7,
+     "y": 101.3,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 246.7,
+     "y": 122.3,
+     "text": "(200, 800)",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 178,
+     "y": 24,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "qv",
+     "shape": "path",
+     "d": "M147.3 220V116.2",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "qa",
+     "shape": "ball",
+     "x": 147.3,
+     "y": 160.7,
+     "r": 6,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "qb",
+     "shape": "ball",
+     "x": 147.3,
+     "y": 116.2,
+     "r": 6,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "qta",
+     "shape": "text",
+     "x": 156.3,
+     "y": 175.7,
+     "text": "$400",
+     "size": 13,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "qtb",
+     "shape": "text",
+     "x": 138.3,
+     "y": 107.2,
+     "text": "$700",
+     "size": 13,
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Write each one as a line. The café: y = 4x. It starts at 0 and climbs \\$4 with every cup.",
+     "set": {
+      "r": {
+       "text": "café: y = 4x"
+      }
+     }
+    },
+    {
+     "md": "Home: y = x + 600. It starts at \\$600, but climbs just \\$1 a cup.",
+     "set": {
+      "hm": {
+       "o": 1
+      },
+      "hmt": {
+       "o": 1
+      },
+      "r": {
+       "text": "home: y = x + 600"
+      }
+     }
+    },
+    {
+     "md": "At first the home line is higher: you've spent more. But the café line is steeper, so it catches up. They **cross** at 200 cups.",
+     "set": {
+      "cg": {
+       "o": 1
+      },
+      "cp": {
+       "o": 1
+      },
+      "ct": {
+       "o": 1
+      },
+      "r": {
+       "text": "they cross at 200 cups"
+      }
+     }
+    },
+    {
+     "md": "At the crossing, both have cost the same: \\$800. It's the one point on **both** lines, so it fits both formulas at once.",
+     "set": {
+      "r": {
+       "text": "both have cost $800"
+      }
+     }
+    },
+    {
+     "md": "Past the crossing, the café line is on top. From then on, every cup made at home saves you \\$3.",
+     "set": {
+      "r": {
+       "text": "past 200 cups, home is cheaper"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "at-100",
+   "type": "choice",
+   "prompt": "Use the graph. After 100 cups, which has cost more?",
+   "options": [
+    "Home: \\$700 against \\$400",
+    "The café: \\$700 against \\$400",
+    "They have cost the same"
+   ],
+   "answer": 0,
+   "explain": "At 100 cups the home line is at \\$700 and the café line at \\$400. Before the crossing, home has cost more.",
+   "feedback": [
+    null,
+    "It's the home line that is higher at 100 cups.",
+    "They only match at the crossing, 200 cups."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "two-lines",
+    "frame": 1,
+    "set": {
+     "r": {
+      "text": ""
+     }
+    }
+   },
+   "after": {
+    "qv": {
+     "o": 1
+    },
+    "qa": {
+     "o": 1
+    },
+    "qb": {
+     "o": 1
+    },
+    "qta": {
+     "o": 1
+    },
+    "qtb": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "solve",
+   "type": "input",
+   "prompt": "Find the crossing with algebra. Solve **x + 600 = 4x**.",
+   "answer": 200,
+   "explain": "Take x from both sides: 600 = 3x. Divide by 3: x = 200.",
+   "mistakes": [
+    {
+     "answer": 150,
+     "feedback": "That's 600 ÷ 4. Take x from both sides first: 600 = 3x."
+    },
+    {
+     "answer": 120,
+     "feedback": "That's 600 ÷ 5. Subtract the x, don't add it: 600 = 3x."
+    }
+   ]
+  },
+  {
+   "id": "algebra",
+   "type": "scene",
+   "title": "The crossing is an equation",
+   "alt": "Working: 4x = x + 600, then 3x = 600, then x = 200. Putting 200 into 4x gives 800.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 106.8,
+     "y": 62,
+     "text": "4x",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 139.4,
+     "y": 62,
+     "text": "= x + 600",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 108.1,
+     "y": 112,
+     "text": "3x",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 139.4,
+     "y": 112,
+     "text": "= 600",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 121.3,
+     "y": 162,
+     "text": "x",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 139.4,
+     "y": 162,
+     "text": "= 200",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 236,
+     "y": 88,
+     "text": "subtract x",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 236,
+     "y": 138,
+     "text": "divide by 3",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "yl",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 21,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At the crossing, the two lines have the same y. So set the two formulas equal: 4x = x + 600."
+    },
+    {
+     "md": "Solve it. Subtract x from both sides: 3x = 600. Divide by 3: **x = 200**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "For the y, put x = 200 into either formula: 4 × 200 = **800**. The crossing is (200, 800). Two equations solved together like this are called a **system**.",
+     "set": {
+      "yl": {
+       "text": "y = 4 × 200 = 800"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cross-x",
+   "type": "input",
+   "prompt": "The lines y = 2x + 3 and y = x + 7 cross at one point. What is x there?",
+   "answer": 4,
+   "explain": "Set them equal: 2x + 3 = x + 7. Take x from both sides: x + 3 = 7. So x = 4.",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Subtract the 3 from 7, don't add it: x + 3 = 7."
+    }
+   ]
+  },
+  {
+   "id": "cross-y",
+   "type": "input",
+   "prompt": "The lines y = 2x + 3 and y = x + 7 cross where x = 4. What is y at the crossing?",
+   "answer": 11,
+   "explain": "Put x = 4 into either one: 4 + 7 = 11, or 2 × 4 + 3 = 11."
+  },
+  {
+   "id": "price",
+   "type": "graph",
+   "md": "Now the café raises its prices. A steeper café line catches the home line sooner. **Slide the café's price until the machine pays for itself after just 100 cups.**",
+   "x": [
+    -45,
+    320
+   ],
+   "y": [
+    -110,
+    1300
+   ],
+   "gridX": 50,
+   "gridY": 200,
+   "xLabel": "cups",
+   "yLabel": "dollars",
+   "params": [
+    {
+     "name": "p",
+     "label": "price",
+     "min": 2,
+     "max": 10,
+     "value": 4
+    }
+   ],
+   "plots": [
+    {
+     "expr": "x + 600",
+     "color": "#9FE9DC",
+     "label": "home",
+     "domain": [
+      "0",
+      "320"
+     ]
+    },
+    {
+     "expr": "p*x",
+     "color": "#A9D8F5",
+     "label": "café",
+     "domain": [
+      "0",
+      "320"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "600/(p-1)",
+     "y": "p*600/(p-1)",
+     "color": "#FFD98F",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "paid off after",
+     "expr": "600/(p-1)",
+     "digits": 0,
+     "unit": "cups"
+    }
+   ],
+   "goal": {
+    "expr": "600/(p-1)",
+    "equals": 100,
+    "tolerance": 1,
+    "text": "Make the lines cross at 100 cups"
+   },
+   "explain": "At \\$7 a cup, the café line gains \\$6 on the home line with every cup, and 600 ÷ 6 = 100 cups."
+  },
+  {
+   "id": "parallel",
+   "type": "scene",
+   "title": "Lines that never meet",
+   "alt": "Two lines with the same slope, y = 2x + 1 and y = 2x + 4. The gap between them is 3 everywhere.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M105.2 220V16M160.4 220V16M215.6 220V16M270.8 220V16M326 220V16M50 190.9H326M50 161.7H326M50 132.6H326M50 103.4H326M50 74.3H326M50 45.1H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 105.2,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.4,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 215.6,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 270.8,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 195.1,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 165.9,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 136.8,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 107.6,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 78.5,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 43,
+     "y": 49.3,
+     "text": "12",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay7",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "14",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M50 205.4L326 59.7",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M50 161.7L326 16",
+     "color": "sky",
+     "line": 3.5
+    },
+    {
+     "id": "e1",
+     "shape": "text",
+     "x": 320.5,
+     "y": 123.8,
+     "text": "y = 2x + 1",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "e2",
+     "shape": "text",
+     "x": 61,
+     "y": 96.1,
+     "text": "y = 2x + 4",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "gp",
+     "shape": "path",
+     "d": "M105.2 176.3V132.6M270.8 88.9V45.1",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "text",
+     "x": 113.2,
+     "y": 159.4,
+     "text": "3",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "text",
+     "x": 278.8,
+     "y": 72,
+     "text": "3",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "These two lines have the **same slope**: both rise 2 for every 1 along."
+    },
+    {
+     "md": "So the gap between them never changes. Here it is 3 everywhere. Lines like this are **parallel**, and they never cross.",
+     "set": {
+      "gp": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "In money terms: if two plans charge the same rate, the one with the smaller fee stays cheaper forever. There is no break-even point."
+    }
+   ]
+  },
+  {
+   "id": "never",
+   "type": "choice",
+   "prompt": "Which pair of lines never cross?",
+   "options": [
+    "y = 3x + 1 and y = 3x + 5",
+    "y = 3x + 1 and y = 2x + 5",
+    "y = x and y = 4x"
+   ],
+   "answer": 0,
+   "explain": "Same slope, different starting points: they're parallel.",
+   "feedback": [
+    null,
+    "Their slopes differ, so the steeper one catches the other.",
+    "Both pass through the origin, so they cross right there."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Where two lines {{cross}}, both formulas give the same y. To find that point, set the formulas {{equal}} and solve. Lines with the same {{slope}} are parallel and never cross.",
+   "distractors": [
+    "end",
+    "intercept"
+   ],
+   "explain": "One point on both lines is one answer that fits both formulas.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A \\$600 machine and \\$1 a cup, or \\$4 a cup at the café. When has the machine paid for itself?",
+   "options": [
+    "After 200 cups",
+    "After 150 cups",
+    "After 600 cups"
+   ],
+   "answer": 0,
+   "explain": "x + 600 = 4x, so 600 = 3x and x = 200.",
+   "feedback": [
+    null,
+    "That's 600 ÷ 4. Each home cup only saves \\$3, not \\$4.",
+    "That's 600 ÷ 1. Each home cup saves \\$3: 600 ÷ 3."
+   ],
+   "review": false,
+   "label": "Back to the coffee"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "At what x do the lines y = 5x and y = 2x + 12 cross?",
+   "answer": 4,
+   "explain": "Set them equal: 5x = 2x + 12. Take 2x from both sides: 3x = 12, so x = 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "The lines y = 3x + 2 and y = x + 10 cross where x = 4. What is y there?",
+   "answer": 14,
+   "explain": "Put x = 4 into either one: 4 + 10 = 14.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "The lines y = 4x + 1 and y = 4x + 9 cross exactly once.",
+   "answer": false,
+   "explain": "They have the same slope, so they're parallel and never cross.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Movers A charge 100 + 50h dollars and movers B charge 75h. Their lines cross at h = 4. What does the crossing mean?",
+   "options": [
+    "At 4 hours, both cost the same",
+    "After 4 hours, both are free",
+    "A is always the cheaper one"
+   ],
+   "answer": 0,
+   "explain": "The crossing is the one point that fits both formulas: \\$300 each at 4 hours.",
+   "feedback": [
+    null,
+    "Both lines keep climbing.",
+    "Before 4 hours B is cheaper, and after it A is."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Where do these two lines cross?",
+   "options": [
+    "(3, 5)",
+    "(5, 3)",
+    "(0, 2)"
+   ],
+   "answer": 0,
+   "explain": "They meet 3 across and 5 up.",
+   "feedback": [
+    null,
+    "Across comes first: 3 across, 5 up.",
+    "(0, 2) is where one of them starts."
+   ],
+   "pool": true,
+   "review": false,
+   "pic": {
+    "items": [
+     {
+      "id": "agd",
+      "shape": "path",
+      "d": "M103.2 222V30M122.4 222V30M141.6 222V30M160.8 222V30M180 222V30M199.2 222V30M218.4 222V30M237.6 222V30M256.8 222V30M276 222V30M84 202.8H276M84 183.6H276M84 164.4H276M84 145.2H276M84 126H276M84 106.8H276M84 87.6H276M84 68.4H276M84 49.2H276M84 30H276",
+      "color": "slate",
+      "line": 1,
+      "o": 0.5
+     },
+     {
+      "id": "aax",
+      "shape": "path",
+      "d": "M84 24V222H282",
+      "color": "white",
+      "line": 2
+     },
+     {
+      "id": "ax0",
+      "shape": "text",
+      "x": 84,
+      "y": 238,
+      "text": "0",
+      "size": 12
+     },
+     {
+      "id": "ax2",
+      "shape": "text",
+      "x": 122.4,
+      "y": 238,
+      "text": "2",
+      "size": 12
+     },
+     {
+      "id": "ax4",
+      "shape": "text",
+      "x": 160.8,
+      "y": 238,
+      "text": "4",
+      "size": 12
+     },
+     {
+      "id": "ax6",
+      "shape": "text",
+      "x": 199.2,
+      "y": 238,
+      "text": "6",
+      "size": 12
+     },
+     {
+      "id": "ax8",
+      "shape": "text",
+      "x": 237.6,
+      "y": 238,
+      "text": "8",
+      "size": 12
+     },
+     {
+      "id": "ax10",
+      "shape": "text",
+      "x": 276,
+      "y": 238,
+      "text": "10",
+      "size": 12
+     },
+     {
+      "id": "ay2",
+      "shape": "text",
+      "x": 77,
+      "y": 187.8,
+      "text": "2",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay4",
+      "shape": "text",
+      "x": 77,
+      "y": 149.4,
+      "text": "4",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay6",
+      "shape": "text",
+      "x": 77,
+      "y": 111,
+      "text": "6",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay8",
+      "shape": "text",
+      "x": 77,
+      "y": 72.6,
+      "text": "8",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "ay10",
+      "shape": "text",
+      "x": 77,
+      "y": 34.2,
+      "text": "10",
+      "size": 12,
+      "anchor": "end"
+     },
+     {
+      "id": "xn",
+      "shape": "text",
+      "x": 294,
+      "y": 227,
+      "text": "x",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "yn",
+      "shape": "text",
+      "x": 84,
+      "y": 17,
+      "text": "y",
+      "size": 15,
+      "color": "mint"
+     },
+     {
+      "id": "l1",
+      "shape": "path",
+      "d": "M84 183.6L237.6 30",
+      "color": "mint",
+      "line": 3.5
+     },
+     {
+      "id": "l2",
+      "shape": "path",
+      "d": "M84 68.4L237.6 222",
+      "color": "sky",
+      "line": 3.5
+     },
+     {
+      "id": "cg",
+      "shape": "path",
+      "d": "M141.6 222V126H84",
+      "color": "amber",
+      "line": 2,
+      "o": 0
+     },
+     {
+      "id": "cp",
+      "shape": "ball",
+      "x": 141.6,
+      "y": 126,
+      "r": 6,
+      "color": "amber",
+      "o": 0
+     }
+    ],
+    "alt": "Two lines on a grid. One rises from (0, 2). The other falls from (0, 8). They cross at (3, 5)."
+   },
+   "after": {
+    "cg": {
+     "o": 1
+    },
+    "cp": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "An e-reader costs \\$300 and then \\$5 a book. Paper books cost \\$15 each. After how many books has the e-reader paid for itself? Solve 300 + 5b = 15b.",
+   "answer": 30,
+   "explain": "Take 5b from both sides: 300 = 10b. Divide by 10: b = 30.",
+   "pool": true,
+   "review": false,
+   "unit": "books"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Line A starts lower than line B but is steeper. What happens as x grows?",
+   "options": [
+    "A catches up and crosses B once",
+    "They never cross",
+    "They cross again and again"
+   ],
+   "answer": 0,
+   "explain": "The steeper line closes the gap at a steady rate, passes, and then pulls away.",
+   "feedback": [
+    null,
+    "Only lines with the same slope never cross.",
+    "Two straight lines can cross once at most."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

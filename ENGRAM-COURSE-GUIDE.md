@@ -2,7 +2,7 @@
 
 Engram is Ev's offline Android learning app: Duolingo-style drills combined with Brilliant-style interactive explanations. **One course is one `.zip` file.** A course can be a single short intro or a whole multi-unit suite. Ev imports the zip on his phone, and the app tracks progress, streaks, a daily productivity score and spaced-repetition reviews.
 
-This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It was rewritten in December 2026, when Ev started his courses fresh: the older rules asked for 6–10 reading screens a lesson, and that made lessons dull. **Lessons now teach by showing and doing, with very little reading.** `course-src/biology` and `course-src/chemistry` are the models.
+This guide is written for any AI or person building a course. Follow it exactly. Sections 1 and 2 matter most, and **section 2.7 (the first-time-learner standard) is the test every lesson must pass**: a course that is valid but hard to follow the first time wastes Ev's time. It was rewritten in December 2026, when Ev started his courses fresh: the older rules asked for 6–10 reading screens a lesson, and that made lessons dull. **Lessons now teach by showing and doing, with very little reading.** `course-src/biology` and `course-src/chemistry` are the models, and `course-src/mathematics` for anything with numbers (its lessons are written with `tools/mathcourse/kit.py`: number lines, fraction bars, working lined up on its equals signs, raised exponents).
 
 ---
 
@@ -617,6 +617,8 @@ python3 add-strokes.py path/to/course-folder           # Chinese write steps onl
 - Every variant is checked, and questions with `vars` are sampled many times: a draw that divides by zero, leaves a placeholder unfilled or makes two options identical is reported with the numbers that caused it.
 - The validator can't judge sections 1 and 2.7 (first-time understandability, analogies, visuals, teach-first, mental math). Check those yourself, frame by frame: **re-read every screen as a first-time learner**.
 - The preview runs the real Engram UI in a browser. Play every lesson once, and check custom pages and diagrams at a phone-sized window.
+- **Every frame on one sheet:** `python3 tools/frames/shoot.py course-src/<course> <folder>` draws every frame of every scene, every question's picture and each wrong answer played out, and lists maths that fails to render and words that overlap or run off a picture. Look at every sheet: that is the check section 2.6 asks for.
+- **Every lesson played through:** `python3 test/play_course.py course-src/<course>` plays each lesson in the real app and answers from the answer key, closing questions included. A `graph` step's goal is met by moving its sliders, so a goal that can't be reached is caught too. Anything marked wrong, any page error or a lesson that doesn't reach its end is reported. `SHOTS=<folder>` with one or two lesson ids saves a phone-sized picture of every screen: use it to look at `graph` steps, which the frame sheets don't draw. It can't tell you the key itself is right: work out every answer again by hand.
 - It warns about Ev's house rules too: `explain` steps, `"checkpoint": true`, cards over ~210 words, label points too close together.
 - If you can't run tools, check carefully against this guide. Ev can also tap **⋯ → Check course** in the app after importing.
 

@@ -1,0 +1,567 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "quote",
+   "type": "scene",
+   "title": "A price with two parts",
+   "alt": "A 50 dollar call-out card, then a 40 dollar card for each of three hours.",
+   "items": [
+    {
+     "id": "fee",
+     "shape": "path",
+     "d": "M50 52H290Q300 52 300 62V92Q300 102 290 102H50Q40 102 40 92V62Q40 52 50 52Z",
+     "color": "sand"
+    },
+    {
+     "id": "feet",
+     "shape": "text",
+     "x": 170,
+     "y": 83.5,
+     "text": "$50 to come out",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M50 126H110Q120 126 120 136V162Q120 172 110 172H50Q40 172 40 162V136Q40 126 50 126Z",
+     "color": "mint"
+    },
+    {
+     "id": "h0t",
+     "shape": "text",
+     "x": 80,
+     "y": 155.5,
+     "text": "$40",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 80,
+     "y": 192,
+     "text": "hour 1",
+     "size": 13
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M140 126H200Q210 126 210 136V162Q210 172 200 172H140Q130 172 130 162V136Q130 126 140 126Z",
+     "color": "mint"
+    },
+    {
+     "id": "h1t",
+     "shape": "text",
+     "x": 170,
+     "y": 155.5,
+     "text": "$40",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "hour 2",
+     "size": 13
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M230 126H290Q300 126 300 136V162Q300 172 290 172H230Q220 172 220 162V136Q220 126 230 126Z",
+     "color": "mint"
+    },
+    {
+     "id": "h2t",
+     "shape": "text",
+     "x": 260,
+     "y": 155.5,
+     "text": "$40",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 260,
+     "y": 192,
+     "text": "hour 3",
+     "size": 13
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "a 3-hour job: 50 + 40 + 40 + 40",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "A plumber charges **\\$50** to come out, plus **\\$40** for every hour of work."
+    },
+    {
+     "md": "A 1-hour job, a 3-hour job, an all-day job: each has its own price. Is there one way to write the price of **any** job?",
+     "set": {
+      "r": {
+       "text": "any job: 50 + 40 × the hours"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "One number changes",
+   "alt": "Three jobs worked out, then the same sum with a letter h for the hours.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 57.7,
+     "y": 52,
+     "text": "1 hour",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 113.8,
+     "y": 52,
+     "text": "→ 50 + 40 × 1 = 90",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 47.7,
+     "y": 90,
+     "text": "2 hours",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 113.8,
+     "y": 90,
+     "text": "→ 50 + 40 × 2 = 130",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 48.2,
+     "y": 128,
+     "text": "3 hours",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 113.8,
+     "y": 128,
+     "text": "→ 50 + 40 × 3 = 170",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "",
+     "size": 24,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Work out a few jobs. Each time it's the same sum, and only one number changes: the **hours**."
+    },
+    {
+     "md": "Put a letter where that number goes. Call the hours **h**: the cost is 50 + 40 × h. A letter that stands for a number is called a **variable**.",
+     "set": {
+      "f": {
+       "text": "cost = 50 + 40 × h"
+      }
+     }
+    },
+    {
+     "md": "The × sign is dropped next to a letter: **50 + 40h**. “40h” means 40 times h. It doesn't mean forty-something.",
+     "set": {
+      "f": {
+       "text": "cost = 50 + 40h"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "type": "input",
+   "prompt": "Cost = 50 + 40h. What does a **{=h}-hour** job cost?",
+   "answer": "=50+40*h",
+   "explain": "40 × {=h} = {=40*h}. Then add the 50: {=50+40*h}.",
+   "vars": {
+    "h": [
+     2,
+     4,
+     5
+    ]
+   },
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": "=90*h",
+     "feedback": "Multiply first: 40 × {=h}. Then add the 50 once."
+    }
+   ]
+  },
+  {
+   "id": "meaning",
+   "type": "choice",
+   "prompt": "In the formula 50 + 40h, what does **40h** mean?",
+   "options": [
+    "40 multiplied by h",
+    "40 plus h",
+    "A two-digit number that starts with 4"
+   ],
+   "answer": 0,
+   "explain": "A number written right next to a letter is multiplied by it.",
+   "feedback": [
+    null,
+    "Adding is always written with a + sign.",
+    "The h is a separate number, not a digit."
+   ]
+  },
+  {
+   "id": "write",
+   "type": "scene",
+   "title": "Writing your own",
+   "alt": "A gym's price in two parts: 30 dollars to join and 25 dollars every month.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M46 64H150Q160 64 160 74V108Q160 118 150 118H46Q36 118 36 108V74Q36 64 46 64Z",
+     "color": "sand"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 98,
+     "y": 99.6,
+     "text": "30",
+     "size": 24,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M190 64H294Q304 64 304 74V108Q304 118 294 118H190Q180 118 180 108V74Q180 64 190 64Z",
+     "color": "mint"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 242,
+     "y": 99.6,
+     "text": "25 × m",
+     "size": 24,
+     "color": "ink"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 170,
+     "y": 100,
+     "text": "+",
+     "size": 26
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 98,
+     "y": 142,
+     "text": "paid once",
+     "size": 14
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 242,
+     "y": 142,
+     "text": "paid every month",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "",
+     "size": 26,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Most real prices have the same two pieces: a **fixed** part you pay no matter what, and a part that grows with **how many**."
+    },
+    {
+     "md": "A gym costs \\$30 to join, then \\$25 a month. After m months you've paid **30 + 25m**.",
+     "set": {
+      "r": {
+       "text": "cost = 30 + 25m"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "taxi-f",
+   "type": "choice",
+   "prompt": "A taxi charges \\$3 to get in, plus \\$2 for every mile. Which formula gives the fare for m miles?",
+   "options": [
+    "3 + 2m",
+    "2 + 3m",
+    "5m"
+   ],
+   "answer": 0,
+   "explain": "\\$3 once, and \\$2 for each of the m miles.",
+   "feedback": [
+    null,
+    "That charges \\$3 for every mile and \\$2 to get in.",
+    "That charges \\$5 for every mile and nothing to get in."
+   ]
+  },
+  {
+   "id": "taxi",
+   "type": "input",
+   "prompt": "Fare = 3 + 2m. What is the fare for **{=m} miles**?",
+   "answer": "=3+2*m",
+   "explain": "2 × {=m} = {=2*m}. Then add 3: {=3+2*m}.",
+   "review": false,
+   "vars": {
+    "m": [
+     4,
+     6,
+     10
+    ]
+   },
+   "unit": "dollars"
+  },
+  {
+   "id": "dist",
+   "type": "scene",
+   "title": "Formulas you already use",
+   "alt": "Distance equals speed times time, written d = st, then worked out for 60 miles an hour and 3 hours.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 74,
+     "text": "d = st",
+     "size": 34
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "distance = speed × time",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "d = 60 × 3 = 180 miles",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You already use formulas with letters. Distance = speed × time is written **d = st**. Two letters side by side are multiplied."
+    },
+    {
+     "md": "At 60 miles an hour for 3 hours: d = 60 × 3 = **180 miles**. Swapping letters for numbers like this is called **substituting**.",
+     "set": {
+      "c": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dist-q",
+   "type": "input",
+   "prompt": "d = st. What is d when s = 50 and t = {=t}?",
+   "answer": "=50*t",
+   "explain": "d = 50 × {=t} = {=50*t}.",
+   "vars": {
+    "t": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "miles"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A letter that stands for a number is called a {{variable}}. Writing 40h means 40 {{times}} h. To use a formula, {{substitute}} a number for the letter.",
+   "distractors": [
+    "plus",
+    "constant"
+   ],
+   "explain": "A formula is a sum with a gap in it, and the letter marks the gap.",
+   "label": "The rule"
+  },
+  {
+   "id": "half",
+   "type": "input",
+   "prompt": "Cost = 50 + 40h. A job takes **2.5 hours**. What is the bill?",
+   "answer": 150,
+   "explain": "40 × 2.5 = 100. Then add 50.",
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 225,
+     "feedback": "Multiply 40 by 2.5 first, then add the 50 once."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The plumber charges \\$50 to come out plus \\$40 an hour. Which line gives the price of any job, of h hours?",
+   "options": [
+    "50 + 40h",
+    "90h",
+    "40 + 50h"
+   ],
+   "answer": 0,
+   "explain": "\\$50 once, then \\$40 for each hour.",
+   "feedback": [
+    null,
+    "That charges the call-out fee again for every hour.",
+    "That swaps the two: \\$40 to come out and \\$50 an hour."
+   ],
+   "review": false,
+   "label": "Back to the plumber"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A streaming service costs \\$12 a month: cost = 12m. What do **6 months** cost?",
+   "answer": 72,
+   "explain": "12 × 6 = 72.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Renting a truck costs \\$40 plus \\$1 a mile. Which formula gives the cost for m miles?",
+   "options": [
+    "40 + m",
+    "40m",
+    "41m"
+   ],
+   "answer": 0,
+   "explain": "\\$1 for each mile is 1 × m, written just m.",
+   "feedback": [
+    null,
+    "That charges \\$40 for every mile.",
+    "That charges \\$41 for every mile."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Pay = 15h. What is the pay for **8 hours**?",
+   "answer": 120,
+   "explain": "15 × 8 = 120.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "In 7x, the 7 and the x are added together.",
+   "answer": false,
+   "explain": "Side by side means multiplied: 7 times x.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "The area of a rectangle is A = lw: length times width. What is A when l = 6 and w = 4?",
+   "answer": 24,
+   "explain": "6 × 4 = 24.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Concert tickets: total = 10 + 8n, a \\$10 fee plus \\$8 a ticket. What do **5 tickets** cost?",
+   "answer": 50,
+   "explain": "8 × 5 = 40. Then add the 10.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 90,
+     "feedback": "Multiply first: 8 × 5. Then add the \\$10 fee once."
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "You start with \\$200 and save \\$50 a week. After w weeks you have…",
+   "options": [
+    "200 + 50w",
+    "50 + 200w",
+    "250w"
+   ],
+   "answer": 0,
+   "explain": "\\$200 to start, plus \\$50 for each week.",
+   "feedback": [
+    null,
+    "That starts at \\$50 and adds \\$200 a week.",
+    "That adds \\$250 every week from nothing."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

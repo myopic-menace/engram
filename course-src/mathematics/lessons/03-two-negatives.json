@@ -1,0 +1,821 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gym",
+   "type": "scene",
+   "title": "A monthly payment",
+   "alt": "A number line of your balance compared with today. A marker sits at zero.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 164H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 157V171M62 157V171M98 157V171M134 157V171M170 157V171M206 157V171M242 157V171M278 157V171M314 157V171",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 193,
+     "text": "−40",
+     "size": 13
+    },
+    {
+     "id": "nl1",
+     "shape": "text",
+     "x": 62,
+     "y": 193,
+     "text": "−30",
+     "size": 13
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 98,
+     "y": 193,
+     "text": "−20",
+     "size": 13
+    },
+    {
+     "id": "nl3",
+     "shape": "text",
+     "x": 134,
+     "y": 193,
+     "text": "−10",
+     "size": 13
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 170,
+     "y": 193,
+     "text": "0",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 206,
+     "y": 193,
+     "text": "10",
+     "size": 13
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 242,
+     "y": 193,
+     "text": "20",
+     "size": 13
+    },
+    {
+     "id": "nl7",
+     "shape": "text",
+     "x": 278,
+     "y": 193,
+     "text": "30",
+     "size": 13
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 314,
+     "y": 193,
+     "text": "40",
+     "size": 13
+    },
+    {
+     "id": "cap",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "balance, compared with today",
+     "size": 13
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 170,
+     "y": 164,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "−10 every month",
+     "size": 21
+    }
+   ],
+   "frames": [
+    {
+     "md": "A gym membership takes **\\$10** out of your account every month. Each month changes your balance by **−10**."
+    },
+    {
+     "md": "Three months from now you'll be \\$30 lower than today. That part is easy. But where was your balance three months **ago**?",
+     "set": {
+      "r": {
+       "text": "3 months ago: higher or lower?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "forward",
+   "type": "scene",
+   "title": "Three months ahead",
+   "alt": "Three hops to the left, from zero to negative 30.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 164H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 157V171M62 157V171M98 157V171M134 157V171M170 157V171M206 157V171M242 157V171M278 157V171M314 157V171",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 193,
+     "text": "−40",
+     "size": 13
+    },
+    {
+     "id": "nl1",
+     "shape": "text",
+     "x": 62,
+     "y": 193,
+     "text": "−30",
+     "size": 13
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 98,
+     "y": 193,
+     "text": "−20",
+     "size": 13
+    },
+    {
+     "id": "nl3",
+     "shape": "text",
+     "x": 134,
+     "y": 193,
+     "text": "−10",
+     "size": 13
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 170,
+     "y": 193,
+     "text": "0",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 206,
+     "y": 193,
+     "text": "10",
+     "size": 13
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 242,
+     "y": 193,
+     "text": "20",
+     "size": 13
+    },
+    {
+     "id": "nl7",
+     "shape": "text",
+     "x": 278,
+     "y": 193,
+     "text": "30",
+     "size": 13
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 314,
+     "y": 193,
+     "text": "40",
+     "size": 13
+    },
+    {
+     "id": "cap",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "balance, compared with today",
+     "size": 13
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M170 150Q152 110 134 150M141.4 144.9L134 150L132.9 141.1",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M134 150Q116 110 98 150M105.4 144.9L98 150L96.9 141.1",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M98 150Q80 110 62 150M69.4 144.9L62 150L60.9 141.1",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 134,
+     "y": 164,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "1 × (−10) = −10",
+     "size": 21
+    }
+   ],
+   "frames": [
+    {
+     "md": "One month ahead is one hop of −10."
+    },
+    {
+     "md": "Three months is three hops: (−10) + (−10) + (−10). Multiplying is repeated adding, so that's 3 × (−10) = **−30**.",
+     "set": {
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "m": {
+       "x": 62.0
+      },
+      "r": {
+       "text": "3 × (−10) = −30"
+      }
+     }
+    },
+    {
+     "md": "A positive number times a negative number is **negative**.",
+     "set": {
+      "r": {
+       "text": "positive × negative = negative"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fwd",
+   "type": "input",
+   "prompt": "A streaming plan takes **\\${=p}** a month. How does your balance change in **{=n} months**? That's {=n} × (−{=p}).",
+   "answer": "=0-n*p",
+   "explain": "{=n} hops of −{=p} make −{=n*p}.",
+   "vars": {
+    "p": [
+     5,
+     10,
+     20
+    ],
+    "n": [
+     3,
+     4,
+     6
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n*p",
+     "feedback": "The money is leaving, so the change is negative."
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "Now run it backward",
+   "alt": "A column of multiplications by negative 10. The answers rise by 10 each line.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 76.1,
+     "y": 44,
+     "text": "3 × (−10)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 44,
+     "text": "= −30",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 75.6,
+     "y": 74,
+     "text": "2 × (−10)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 74,
+     "text": "= −20",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 77.9,
+     "y": 104,
+     "text": "1 × (−10)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 104,
+     "text": "= −10",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 75.2,
+     "y": 134,
+     "text": "0 × (−10)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 134,
+     "text": "= 0",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 55.6,
+     "y": 164,
+     "text": "(−1) × (−10)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 164,
+     "text": "= 10",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5l0",
+     "shape": "text",
+     "x": 53.3,
+     "y": 194,
+     "text": "(−2) × (−10)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 194,
+     "text": "= 20",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l6l0",
+     "shape": "text",
+     "x": 53.8,
+     "y": 224,
+     "text": "(−3) × (−10)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l6r0",
+     "shape": "text",
+     "x": 155.8,
+     "y": 224,
+     "text": "= 30",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 276,
+     "y": 82,
+     "text": "10 more",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 276,
+     "y": 101,
+     "text": "each line",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Count the months down toward today. Each line is one month earlier, and each answer is **10 more** than the one above it."
+    },
+    {
+     "md": "Don't stop at today. One month **ago** is month −1, and the pattern says 10 more again: (−1) × (−10) = **10**.",
+     "set": {
+      "l4l0": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Three months ago: (−3) × (−10) = **30**. You had \\$30 more than today. A negative times a negative is **positive**.",
+     "set": {
+      "l5l0": {
+       "o": 1
+      },
+      "l5r0": {
+       "o": 1
+      },
+      "l6l0": {
+       "o": 1
+      },
+      "l6r0": {
+       "o": 1
+      }
+     },
+     "more": "Each payment made your balance lower. Step back in time before a payment and that drop hasn't happened yet, so the balance is higher. Reversing a loss is a gain.",
+     "ask": "Why does going back undo it?"
+    }
+   ]
+  },
+  {
+   "id": "neg-neg",
+   "type": "choice",
+   "prompt": "What is (−4) × (−5)?",
+   "options": [
+    "20",
+    "−20",
+    "−9",
+    "9"
+   ],
+   "answer": 0,
+   "explain": "4 × 5 = 20, and two negatives give a positive.",
+   "feedback": [
+    null,
+    "The size is right, but two negatives multiply to a positive.",
+    "That's (−4) + (−5). This is multiplying.",
+    "Multiply 4 by 5, then work out the sign."
+   ]
+  },
+  {
+   "id": "signs",
+   "type": "scene",
+   "title": "All four cases",
+   "alt": "Four lines showing the sign of a product for each pair of signs.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 170,
+     "y": 58,
+     "text": "positive × positive = positive",
+     "size": 17,
+     "color": "mint",
+     "anchor": "middle"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "negative × negative = positive",
+     "size": 17,
+     "color": "mint",
+     "anchor": "middle"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 170,
+     "y": 128,
+     "text": "positive × negative = negative",
+     "size": 17,
+     "color": "sky",
+     "anchor": "middle"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 158,
+     "text": "negative × positive = negative",
+     "size": 17,
+     "color": "sky",
+     "anchor": "middle"
+    },
+    {
+     "id": "dv",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "−30 ÷ (−10) = 3",
+     "size": 20,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Same signs** give a positive. **Different signs** give a negative. That covers every case."
+    },
+    {
+     "md": "Division undoes multiplication, so it follows the same rule. −30 ÷ (−10) = **3**, because 3 × (−10) = −30.",
+     "set": {
+      "dv": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "div1",
+   "type": "input",
+   "prompt": "What is **(−24) ÷ (−6)**?",
+   "answer": 4,
+   "explain": "24 ÷ 6 = 4, and the signs are the same, so it's positive.",
+   "mistakes": [
+    {
+     "answer": -4,
+     "feedback": "Same signs give a positive."
+    }
+   ]
+  },
+  {
+   "id": "div2",
+   "type": "input",
+   "prompt": "What is **(−{=a*b}) ÷ {=b}**?",
+   "answer": "=0-a",
+   "explain": "{=a*b} ÷ {=b} = {=a}. The signs differ, so the answer is −{=a}.",
+   "review": false,
+   "vars": {
+    "a": [
+     3,
+     5,
+     6
+    ],
+    "b": [
+     2,
+     4
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a",
+     "feedback": "One number is negative and one is positive. Different signs give a negative."
+    }
+   ]
+  },
+  {
+   "id": "which-neg",
+   "type": "choice",
+   "prompt": "Which of these comes out **negative**?",
+   "options": [
+    "(−3) × 5",
+    "(−3) × (−5)",
+    "3 × 5",
+    "(−15) ÷ (−5)"
+   ],
+   "answer": 0,
+   "explain": "It's the only one where the two signs differ.",
+   "feedback": [
+    null,
+    "Same signs: positive 15.",
+    "Both are positive: 15.",
+    "Same signs: positive 3."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Multiply or divide two numbers with the {{same}} sign and the answer is positive. With {{different}} signs it is {{negative}}.",
+   "distractors": [
+    "zero",
+    "larger"
+   ],
+   "explain": "Same signs, positive. Different signs, negative.",
+   "label": "The rule"
+  },
+  {
+   "id": "three",
+   "type": "input",
+   "prompt": "What is **(−2) × (−3) × (−1)**?",
+   "answer": -6,
+   "explain": "(−2) × (−3) = 6. Then 6 × (−1) = −6. Two of the minus signs cancel and the third is left over.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "Two of the negatives pair off into a positive. The third still counts."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The membership changes your balance by −10 a month. Compared with today, where was your balance 3 months ago?",
+   "options": [
+    "\\$30 higher: (−3) × (−10) = 30",
+    "\\$30 lower: 3 × (−10) = −30",
+    "The same as today"
+   ],
+   "answer": 0,
+   "explain": "Three payments hadn't happened yet, so you still had that \\$30.",
+   "feedback": [
+    null,
+    "That's three months from now. Going back in time undoes the payments.",
+    "Three payments have left your account since then."
+   ],
+   "review": false,
+   "label": "Back to the gym"
+  },
+  {
+   "id": "diver",
+   "type": "input",
+   "prompt": "A diver sinks **4 feet every second**, a change of −4 a second. Compared with now, where is she after **5 seconds**? Use a minus sign for lower.",
+   "answer": -20,
+   "explain": "5 × (−4) = −20.",
+   "pool": true,
+   "review": false,
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "She's going down, so the change is negative."
+    }
+   ]
+  },
+  {
+   "id": "diver-ago",
+   "type": "input",
+   "prompt": "A diver sinks 4 feet every second, a change of −4 a second. How many feet **higher** was she **5 seconds ago**?",
+   "answer": 20,
+   "explain": "(−5) × (−4) = 20. Going back in time undoes the sinking.",
+   "pool": true,
+   "review": false,
+   "unit": "feet"
+  },
+  {
+   "id": "square",
+   "type": "input",
+   "prompt": "What is **(−7) × (−7)**?",
+   "answer": 49,
+   "explain": "7 × 7 = 49, and the signs match, so it's positive.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": -49,
+     "feedback": "Same signs give a positive."
+    }
+   ]
+  },
+  {
+   "id": "div-neg",
+   "type": "truefalse",
+   "prompt": "A negative number divided by a negative number is negative.",
+   "answer": false,
+   "explain": "Same signs give a positive: −30 ÷ (−10) = 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "freezer",
+   "type": "input",
+   "prompt": "A freezer cools by **3 degrees an hour**, a change of −3 an hour. It reads **0°** now. What did it read **4 hours ago**?",
+   "answer": 12,
+   "explain": "(−4) × (−3) = 12. Four hours ago it was 12 degrees warmer.",
+   "pool": true,
+   "review": false,
+   "unit": "°",
+   "mistakes": [
+    {
+     "answer": -12,
+     "feedback": "That's 4 hours from now. Earlier, it hadn't cooled yet."
+    }
+   ]
+  },
+  {
+   "id": "same-as",
+   "type": "choice",
+   "prompt": "Which has the same answer as **(−6) × (−2)**?",
+   "options": [
+    "6 × 2",
+    "(−6) × 2",
+    "6 × (−2)"
+   ],
+   "answer": 0,
+   "explain": "Both are 12. Two negatives multiply to a positive.",
+   "feedback": [
+    null,
+    "One negative: that's −12.",
+    "One negative: that's −12."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "forty",
+   "type": "input",
+   "prompt": "What is **(−40) ÷ 8**?",
+   "answer": -5,
+   "explain": "40 ÷ 8 = 5, and the signs differ, so it's −5.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "Different signs give a negative."
+    }
+   ]
+  }
+ ]
+}

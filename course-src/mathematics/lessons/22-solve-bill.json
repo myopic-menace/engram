@@ -1,0 +1,784 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bill",
+   "type": "scene",
+   "title": "The bill arrives",
+   "alt": "A plumber's bill: 50 dollars call-out, an unknown number of hours at 40 dollars, total 210 dollars.",
+   "items": [
+    {
+     "id": "rc",
+     "shape": "path",
+     "d": "M82 30H258Q270 30 270 42V176Q270 188 258 188H82Q70 188 70 176V42Q70 30 82 30Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 70,
+     "text": "Call-out",
+     "size": 17,
+     "color": "ink",
+     "anchor": "start"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 250,
+     "y": 70,
+     "text": "$50",
+     "size": 17,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 90,
+     "y": 108,
+     "text": "Hours × $40",
+     "size": 17,
+     "color": "ink",
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 250,
+     "y": 108,
+     "text": "?",
+     "size": 20,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M88 128H252",
+     "color": "ink",
+     "line": 1.5
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 90,
+     "y": 162,
+     "text": "Total",
+     "size": 19,
+     "color": "ink",
+     "anchor": "start"
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 250,
+     "y": 162,
+     "text": "$210",
+     "size": 19,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "",
+     "size": 22,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The plumber's bill is **\\$210**. You know the deal: \\$50 to come out, plus \\$40 an hour."
+    },
+    {
+     "md": "This time you know the total and want the hours. That's an **equation**: 50 + 40h = 210. Which h makes it true?",
+     "set": {
+      "r": {
+       "text": "50 + 40h = 210"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "type": "scene",
+   "title": "An equation is a balance",
+   "alt": "A balance with two boxes and three ones on the left and eleven ones on the right.",
+   "items": [
+    {
+     "id": "scst",
+     "shape": "path",
+     "d": "M144 176L196 176L175 58L165 58Z",
+     "color": "slate"
+    },
+    {
+     "id": "scbm",
+     "shape": "path",
+     "x": 170,
+     "y": 58,
+     "d": "M-96 0H96",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "scLh",
+     "shape": "path",
+     "x": 74,
+     "y": 58,
+     "d": "M0 0L-42.0 42M0 0L42.0 42",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scLp",
+     "shape": "path",
+     "x": 74,
+     "y": 58,
+     "d": "M-44.5 42H44.5Q48 42 48 45.5V45.5Q48 49 44.5 49H-44.5Q-48 49 -48 45.5V45.5Q-48 42 -44.5 42Z",
+     "color": "slate"
+    },
+    {
+     "id": "scRh",
+     "shape": "path",
+     "x": 266,
+     "y": 58,
+     "d": "M0 0L-42.0 42M0 0L42.0 42",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scRp",
+     "shape": "path",
+     "x": 266,
+     "y": 58,
+     "d": "M-44.5 42H44.5Q48 42 48 45.5V45.5Q48 49 44.5 49H-44.5Q-48 49 -48 45.5V45.5Q-48 42 -44.5 42Z",
+     "color": "slate"
+    },
+    {
+     "id": "scpv",
+     "shape": "ball",
+     "x": 170,
+     "y": 58,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "d": "M-5 -24H5Q9 -24 9 -20V-4Q9 0 5 0H-5Q-9 0 -9 -4V-20Q-9 -24 -5 -24Z",
+     "color": "amber",
+     "x": 40,
+     "y": 100
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "d": "M-5 -24H5Q9 -24 9 -20V-4Q9 0 5 0H-5Q-9 0 -9 -4V-20Q-9 -24 -5 -24Z",
+     "color": "amber",
+     "x": 62,
+     "y": 100
+    },
+    {
+     "id": "ld",
+     "shape": "dots",
+     "at": [
+      [
+       12,
+       -7
+      ],
+      [
+       26,
+       -7
+      ],
+      [
+       40,
+       -7
+      ]
+     ],
+     "n": 3,
+     "r": 6.5,
+     "color": "mint",
+     "x": 74,
+     "y": 100
+    },
+    {
+     "id": "rd",
+     "shape": "dots",
+     "at": [
+      [
+       -35,
+       -7
+      ],
+      [
+       -21,
+       -7
+      ],
+      [
+       -7,
+       -7
+      ],
+      [
+       7,
+       -7
+      ],
+      [
+       21,
+       -7
+      ],
+      [
+       35,
+       -7
+      ],
+      [
+       -28,
+       -20
+      ],
+      [
+       -14,
+       -20
+      ],
+      [
+       0,
+       -20
+      ],
+      [
+       14,
+       -20
+      ],
+      [
+       28,
+       -20
+      ]
+     ],
+     "n": 11,
+     "r": 6.5,
+     "color": "mint",
+     "x": 266,
+     "y": 100
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "2x + 3 = 11",
+     "size": 22
+    }
+   ],
+   "frames": [
+    {
+     "md": "An equation says two things are **equal**, like a scale in balance. Two boxes and 3 weigh the same as 11: 2x + 3 = 11."
+    },
+    {
+     "md": "Take 3 off the left pan only, and the scale tips. An equation only stays true if you do the same thing to **both sides**.",
+     "set": {
+      "scbm": {
+       "rot": 7
+      },
+      "scLh": {
+       "x": 74.7,
+       "y": 46.3
+      },
+      "scLp": {
+       "x": 74.7,
+       "y": 46.3
+      },
+      "x1": {
+       "x": 40.7,
+       "y": 88.3
+      },
+      "x2": {
+       "x": 62.7,
+       "y": 88.3
+      },
+      "ld": {
+       "x": 74.7,
+       "y": 88.3,
+       "n": 0
+      },
+      "scRh": {
+       "x": 265.3,
+       "y": 69.7
+      },
+      "scRp": {
+       "x": 265.3,
+       "y": 69.7
+      },
+      "rd": {
+       "x": 265.3,
+       "y": 111.7
+      },
+      "r": {
+       "text": "one side only: it tips"
+      }
+     }
+    },
+    {
+     "md": "So take 3 off the right as well. Level again: **2x = 8**.",
+     "set": {
+      "scbm": {
+       "rot": 0
+      },
+      "scLh": {
+       "x": 74,
+       "y": 58
+      },
+      "scLp": {
+       "x": 74,
+       "y": 58
+      },
+      "x1": {
+       "x": 40,
+       "y": 100
+      },
+      "x2": {
+       "x": 62,
+       "y": 100
+      },
+      "ld": {
+       "x": 74,
+       "y": 100,
+       "n": 0
+      },
+      "scRh": {
+       "x": 266,
+       "y": 58
+      },
+      "scRp": {
+       "x": 266,
+       "y": 58
+      },
+      "rd": {
+       "x": 266,
+       "y": 100,
+       "n": 8
+      },
+      "r": {
+       "text": "2x = 8"
+      }
+     }
+    },
+    {
+     "md": "Two boxes weigh 8. Halve both sides: one box weighs 4. **x = 4**.",
+     "set": {
+      "x2": {
+       "o": 0
+      },
+      "rd": {
+       "n": 4
+      },
+      "r": {
+       "text": "x = 4"
+      }
+     }
+    },
+    {
+     "md": "Always check by putting the answer back into the equation you started with: 2 × 4 + 3 = 11. It balances.",
+     "set": {
+      "r": {
+       "text": "check: 2 × 4 + 3 = 11"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-step",
+   "type": "input",
+   "prompt": "Solve **x + {=a} = {=a+b}**.",
+   "answer": "=b",
+   "explain": "Take {=a} from both sides: x = {=a+b} − {=a} = {=b}.",
+   "vars": {
+    "a": [
+     5,
+     7,
+     9
+    ],
+    "b": [
+     4,
+     6,
+     8
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*a+b",
+     "feedback": "The {=a} is added, so undo it by subtracting {=a} from both sides."
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "input",
+   "prompt": "Solve **{=a}x = {=a*b}**.",
+   "answer": "=b",
+   "explain": "{=a}x means {=a} times x. Divide both sides by {=a}: x = {=b}.",
+   "vars": {
+    "a": [
+     3,
+     4,
+     5
+    ],
+    "b": [
+     4,
+     6,
+     7
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a*b-a",
+     "feedback": "{=a}x is {=a} times x, so undo it by dividing, not subtracting."
+    }
+   ]
+  },
+  {
+   "id": "undo",
+   "type": "scene",
+   "title": "Undo it in reverse",
+   "alt": "The bill's equation solved in two steps: subtract 50, then divide by 40.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 170,
+     "y": 26,
+     "text": "+ and − undo each other",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "× and ÷ undo each other",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 48.1,
+     "y": 92,
+     "text": "50 + 40h",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 92,
+     "text": "= 210",
+     "size": 23,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 104.7,
+     "y": 140,
+     "text": "40h",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 140,
+     "text": "= 160",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 133.5,
+     "y": 188,
+     "text": "h",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 153.4,
+     "y": 188,
+     "text": "= 4",
+     "size": 23,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 232,
+     "y": 116,
+     "text": "subtract 50",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 232,
+     "y": 164,
+     "text": "divide by 40",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ck",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every operation has an opposite that undoes it. To solve 50 + 40h = 210, undo things in reverse order. The 50 was added last, so it comes off first."
+    },
+    {
+     "md": "Subtract 50 from both sides: **40h = 160**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "40h means 40 times h. Undo a times by **dividing**: h = 160 ÷ 40 = **4**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Check it in the original: 50 + 40 × 4 = 50 + 160 = 210.",
+     "set": {
+      "ck": {
+       "text": "check: 50 + 40 × 4 = 210"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-step",
+   "type": "input",
+   "prompt": "Solve **{=a}x + {=b} = {=a*c+b}**.",
+   "answer": "=c",
+   "explain": "Subtract {=b}: {=a}x = {=a*c}. Divide by {=a}: x = {=c}.",
+   "vars": {
+    "a": [
+     2,
+     3,
+     4
+    ],
+    "b": [
+     5,
+     6
+    ],
+    "c": [
+     3,
+     6,
+     7
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a*c",
+     "feedback": "That's {=a}x. Divide by {=a} to get x on its own."
+    }
+   ]
+  },
+  {
+   "id": "first-step",
+   "type": "choice",
+   "prompt": "To solve 5x − 3 = 22, what is the best first step?",
+   "options": [
+    "Add 3 to both sides",
+    "Divide both sides by 5",
+    "Subtract 3 from both sides"
+   ],
+   "answer": 0,
+   "explain": "The − 3 was done last, so undo it first: 5x = 25.",
+   "feedback": [
+    null,
+    "You can, but the 3 turns into a fraction. Undo the − 3 first.",
+    "The 3 is being subtracted. Undo it by adding."
+   ],
+   "review": false
+  },
+  {
+   "id": "minus",
+   "type": "input",
+   "prompt": "Solve **5x − 3 = 22**.",
+   "answer": 5,
+   "explain": "Add 3: 5x = 25. Divide by 5: x = 5.",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "That's 5x. Divide by 5."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An equation stays true if you do the same thing to {{both}} sides. To undo adding, {{subtract}}. To undo multiplying, {{divide}}.",
+   "distractors": [
+    "one",
+    "add"
+   ],
+   "explain": "Keep the scale level, and peel the equation back one step at a time.",
+   "label": "The rule"
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the steps for solving **3x + 4 = 19** in order.",
+   "items": [
+    "Subtract 4 from both sides: 3x = 15",
+    "Divide both sides by 3: x = 5",
+    "Check: 3 × 5 + 4 = 19"
+   ],
+   "explain": "Undo the + 4, then the × 3, then check.",
+   "review": false
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The bill was \\$210, at \\$50 plus \\$40 an hour. How long was the plumber there?",
+   "options": [
+    "4 hours",
+    "5 and a quarter hours",
+    "2 and a third hours"
+   ],
+   "answer": 0,
+   "explain": "50 + 40h = 210. Subtract 50: 40h = 160. Divide by 40: h = 4.",
+   "feedback": [
+    null,
+    "That divides the whole \\$210 by 40. Take off the \\$50 call-out first.",
+    "That divides by 90. The \\$50 is only charged once."
+   ],
+   "review": false,
+   "label": "Back to the bill"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Solve **x − 9 = 6**.",
+   "answer": 15,
+   "explain": "Add 9 to both sides.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": -3,
+     "feedback": "The 9 is subtracted, so undo it by adding 9."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A taxi fare is 3 + 2m dollars for m miles. The fare was **\\$19**. How many miles was the ride?",
+   "answer": 8,
+   "explain": "3 + 2m = 19. Subtract 3: 2m = 16. Divide by 2: m = 8.",
+   "pool": true,
+   "review": false,
+   "unit": "miles"
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Solve $\\frac{x}{4}$ = 5.",
+   "answer": 20,
+   "explain": "x is divided by 4. Undo that by multiplying both sides by 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which value of x makes 4x + 1 = 21 true?",
+   "options": [
+    "5",
+    "5.5",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "4 × 5 + 1 = 21.",
+   "feedback": [
+    null,
+    "That's 22 ÷ 4. Subtract the 1 before dividing.",
+    "4 × 4 + 1 is 17."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If 2x = 10, then x = 8.",
+   "answer": false,
+   "explain": "2x is 2 times x. Divide by 2: x = 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A gym is \\$30 to join plus \\$25 a month. You've paid **\\$180** so far. How many months have you been a member?",
+   "answer": 6,
+   "explain": "30 + 25m = 180. Subtract 30: 25m = 150. Divide by 25: m = 6.",
+   "pool": true,
+   "review": false,
+   "unit": "months"
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Solve **7 + 3x = 25**.",
+   "answer": 6,
+   "explain": "Subtract 7: 3x = 18. Divide by 3.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

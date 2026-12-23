@@ -1,0 +1,1392 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tag",
+   "type": "scene",
+   "title": "Two discounts",
+   "alt": "A 100 dollar price tag with two stickers: 30 percent off and an extra 20 percent off.",
+   "items": [
+    {
+     "id": "tg",
+     "shape": "path",
+     "d": "M50 78H158Q172 78 172 92V176Q172 190 158 190H50Q36 190 36 176V92Q36 78 50 78Z",
+     "color": "sand"
+    },
+    {
+     "id": "hole",
+     "shape": "ball",
+     "x": 58,
+     "y": 100,
+     "r": 6,
+     "color": "slate"
+    },
+    {
+     "id": "pr",
+     "shape": "text",
+     "x": 108,
+     "y": 152,
+     "text": "$100",
+     "size": 32,
+     "color": "ink"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M206 84H298Q308 84 308 94V116Q308 126 298 126H206Q196 126 196 116V94Q196 84 206 84Z",
+     "color": "amber"
+    },
+    {
+     "id": "s1t",
+     "shape": "text",
+     "x": 252,
+     "y": 111.1,
+     "text": "30% off",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M206 142H298Q308 142 308 152V174Q308 184 298 184H206Q196 184 196 174V152Q196 142 206 142Z",
+     "color": "amber"
+    },
+    {
+     "id": "s2t",
+     "shape": "text",
+     "x": 252,
+     "y": 169.1,
+     "text": "extra 20%",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "One jacket, two discounts",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **\\$100** jacket is marked **30% off**. At the register you get an **extra 20% off**."
+    },
+    {
+     "md": "30 + 20 = 50. So is it half price? The store is happy for you to think so.",
+     "set": {
+      "r": {
+       "text": "30 + 20 = 50. Half price?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "keep",
+   "type": "scene",
+   "title": "What you still pay",
+   "alt": "A bar of ten parts. Three are taken off and seven are left.",
+   "items": [
+    {
+     "id": "Bb",
+     "shape": "path",
+     "d": "M36 97H49.3Q54.3 97 54.3 102V148Q54.3 153 49.3 153H36Q31 153 31 148V102Q31 97 36 97ZM64.3 97H77.6Q82.6 97 82.6 102V148Q82.6 153 77.6 153H64.3Q59.3 153 59.3 148V102Q59.3 97 64.3 97ZM92.6 97H105.9Q110.9 97 110.9 102V148Q110.9 153 105.9 153H92.6Q87.6 153 87.6 148V102Q87.6 97 92.6 97ZM120.9 97H134.2Q139.2 97 139.2 102V148Q139.2 153 134.2 153H120.9Q115.9 153 115.9 148V102Q115.9 97 120.9 97ZM149.2 97H162.5Q167.5 97 167.5 102V148Q167.5 153 162.5 153H149.2Q144.2 153 144.2 148V102Q144.2 97 149.2 97ZM177.5 97H190.8Q195.8 97 195.8 102V148Q195.8 153 190.8 153H177.5Q172.5 153 172.5 148V102Q172.5 97 177.5 97ZM205.8 97H219.1Q224.1 97 224.1 102V148Q224.1 153 219.1 153H205.8Q200.8 153 200.8 148V102Q200.8 97 205.8 97ZM234.1 97H247.4Q252.4 97 252.4 102V148Q252.4 153 247.4 153H234.1Q229.1 153 229.1 148V102Q229.1 97 234.1 97ZM262.4 97H275.7Q280.7 97 280.7 102V148Q280.7 153 275.7 153H262.4Q257.4 153 257.4 148V102Q257.4 97 262.4 97ZM290.7 97H304Q309 97 309 102V148Q309 153 304 153H290.7Q285.7 153 285.7 148V102Q285.7 97 290.7 97Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0.8
+    },
+    {
+     "id": "Bf",
+     "shape": "path",
+     "d": "M35 96H50.3Q55.3 96 55.3 101V149Q55.3 154 50.3 154H35Q30 154 30 149V101Q30 96 35 96ZM63.3 96H78.6Q83.6 96 83.6 101V149Q83.6 154 78.6 154H63.3Q58.3 154 58.3 149V101Q58.3 96 63.3 96ZM91.6 96H106.9Q111.9 96 111.9 101V149Q111.9 154 106.9 154H91.6Q86.6 154 86.6 149V101Q86.6 96 91.6 96ZM119.9 96H135.2Q140.2 96 140.2 101V149Q140.2 154 135.2 154H119.9Q114.9 154 114.9 149V101Q114.9 96 119.9 96ZM148.2 96H163.5Q168.5 96 168.5 101V149Q168.5 154 163.5 154H148.2Q143.2 154 143.2 149V101Q143.2 96 148.2 96ZM176.5 96H191.8Q196.8 96 196.8 101V149Q196.8 154 191.8 154H176.5Q171.5 154 171.5 149V101Q171.5 96 176.5 96ZM204.8 96H220.1Q225.1 96 225.1 101V149Q225.1 154 220.1 154H204.8Q199.8 154 199.8 149V101Q199.8 96 204.8 96Z",
+     "color": "mint"
+    },
+    {
+     "id": "off",
+     "shape": "path",
+     "d": "M233.1 96H248.4Q253.4 96 253.4 101V149Q253.4 154 248.4 154H233.1Q228.1 154 228.1 149V101Q228.1 96 233.1 96ZM261.4 96H276.7Q281.7 96 281.7 101V149Q281.7 154 276.7 154H261.4Q256.4 154 256.4 149V101Q256.4 96 261.4 96ZM289.7 96H305Q310 96 310 101V149Q310 154 305 154H289.7Q284.7 154 284.7 149V101Q284.7 96 289.7 96Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 127.6,
+     "y": 82,
+     "text": "70% left",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 269.1,
+     "y": 82,
+     "text": "30% off",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "the full price: 100%",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with the full price as ten equal parts. The sticker takes away **30%**: three of them."
+    },
+    {
+     "md": "That leaves **70%**. You pay 70 cents of every dollar, so the \\$100 jacket costs \\$70.",
+     "set": {
+      "off": {
+       "o": 0.12
+      },
+      "a": {
+       "o": 1
+      },
+      "r": {
+       "text": "you pay 70%"
+      }
+     }
+    },
+    {
+     "md": "Paying 70% is **multiplying by 0.70**. A percent is a number of hundredths: 70% = $\\frac{70}{100}$ = 0.70.",
+     "set": {
+      "r": {
+       "text": "$100 × 0.70 = $70"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "type": "input",
+   "prompt": "A price is cut by **{=p}%**. What percent of the price do you still pay?",
+   "answer": "=100-p",
+   "explain": "100% − {=p}% = {=100-p}%.",
+   "vars": {
+    "p": [
+     10,
+     25,
+     40
+    ]
+   },
+   "unit": "%"
+  },
+  {
+   "id": "decimal",
+   "type": "choice",
+   "prompt": "Which multiplier takes 25% off a price?",
+   "options": [
+    "0.75",
+    "0.25",
+    "1.25"
+   ],
+   "answer": 0,
+   "explain": "25% off leaves 75%, and 75% is 0.75.",
+   "feedback": [
+    null,
+    "That leaves only 25% of the price. It takes 75% off.",
+    "That adds 25% on top."
+   ]
+  },
+  {
+   "id": "second",
+   "type": "scene",
+   "title": "The second cut is smaller",
+   "alt": "A hundred dots. Thirty go, then two from every remaining ten: 56 are left.",
+   "items": [
+    {
+     "id": "all",
+     "shape": "dots",
+     "at": [
+      [
+       84.5,
+       24
+      ],
+      [
+       84.5,
+       43
+      ],
+      [
+       84.5,
+       62
+      ],
+      [
+       84.5,
+       81
+      ],
+      [
+       84.5,
+       100
+      ],
+      [
+       84.5,
+       119
+      ],
+      [
+       84.5,
+       138
+      ],
+      [
+       84.5,
+       157
+      ],
+      [
+       103.5,
+       24
+      ],
+      [
+       103.5,
+       43
+      ],
+      [
+       103.5,
+       62
+      ],
+      [
+       103.5,
+       81
+      ],
+      [
+       103.5,
+       100
+      ],
+      [
+       103.5,
+       119
+      ],
+      [
+       103.5,
+       138
+      ],
+      [
+       103.5,
+       157
+      ],
+      [
+       122.5,
+       24
+      ],
+      [
+       122.5,
+       43
+      ],
+      [
+       122.5,
+       62
+      ],
+      [
+       122.5,
+       81
+      ],
+      [
+       122.5,
+       100
+      ],
+      [
+       122.5,
+       119
+      ],
+      [
+       122.5,
+       138
+      ],
+      [
+       122.5,
+       157
+      ],
+      [
+       141.5,
+       24
+      ],
+      [
+       141.5,
+       43
+      ],
+      [
+       141.5,
+       62
+      ],
+      [
+       141.5,
+       81
+      ],
+      [
+       141.5,
+       100
+      ],
+      [
+       141.5,
+       119
+      ],
+      [
+       141.5,
+       138
+      ],
+      [
+       141.5,
+       157
+      ],
+      [
+       160.5,
+       24
+      ],
+      [
+       160.5,
+       43
+      ],
+      [
+       160.5,
+       62
+      ],
+      [
+       160.5,
+       81
+      ],
+      [
+       160.5,
+       100
+      ],
+      [
+       160.5,
+       119
+      ],
+      [
+       160.5,
+       138
+      ],
+      [
+       160.5,
+       157
+      ],
+      [
+       179.5,
+       24
+      ],
+      [
+       179.5,
+       43
+      ],
+      [
+       179.5,
+       62
+      ],
+      [
+       179.5,
+       81
+      ],
+      [
+       179.5,
+       100
+      ],
+      [
+       179.5,
+       119
+      ],
+      [
+       179.5,
+       138
+      ],
+      [
+       179.5,
+       157
+      ],
+      [
+       198.5,
+       24
+      ],
+      [
+       198.5,
+       43
+      ],
+      [
+       198.5,
+       62
+      ],
+      [
+       198.5,
+       81
+      ],
+      [
+       198.5,
+       100
+      ],
+      [
+       198.5,
+       119
+      ],
+      [
+       198.5,
+       138
+      ],
+      [
+       198.5,
+       157
+      ],
+      [
+       84.5,
+       176
+      ],
+      [
+       84.5,
+       195
+      ],
+      [
+       103.5,
+       176
+      ],
+      [
+       103.5,
+       195
+      ],
+      [
+       122.5,
+       176
+      ],
+      [
+       122.5,
+       195
+      ],
+      [
+       141.5,
+       176
+      ],
+      [
+       141.5,
+       195
+      ],
+      [
+       160.5,
+       176
+      ],
+      [
+       160.5,
+       195
+      ],
+      [
+       179.5,
+       176
+      ],
+      [
+       179.5,
+       195
+      ],
+      [
+       198.5,
+       176
+      ],
+      [
+       198.5,
+       195
+      ],
+      [
+       217.5,
+       24
+      ],
+      [
+       217.5,
+       43
+      ],
+      [
+       217.5,
+       62
+      ],
+      [
+       217.5,
+       81
+      ],
+      [
+       217.5,
+       100
+      ],
+      [
+       217.5,
+       119
+      ],
+      [
+       217.5,
+       138
+      ],
+      [
+       217.5,
+       157
+      ],
+      [
+       217.5,
+       176
+      ],
+      [
+       217.5,
+       195
+      ],
+      [
+       236.5,
+       24
+      ],
+      [
+       236.5,
+       43
+      ],
+      [
+       236.5,
+       62
+      ],
+      [
+       236.5,
+       81
+      ],
+      [
+       236.5,
+       100
+      ],
+      [
+       236.5,
+       119
+      ],
+      [
+       236.5,
+       138
+      ],
+      [
+       236.5,
+       157
+      ],
+      [
+       236.5,
+       176
+      ],
+      [
+       236.5,
+       195
+      ],
+      [
+       255.5,
+       24
+      ],
+      [
+       255.5,
+       43
+      ],
+      [
+       255.5,
+       62
+      ],
+      [
+       255.5,
+       81
+      ],
+      [
+       255.5,
+       100
+      ],
+      [
+       255.5,
+       119
+      ],
+      [
+       255.5,
+       138
+      ],
+      [
+       255.5,
+       157
+      ],
+      [
+       255.5,
+       176
+      ],
+      [
+       255.5,
+       195
+      ]
+     ],
+     "n": 100,
+     "r": 7,
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "at": [
+      [
+       84.5,
+       24
+      ],
+      [
+       84.5,
+       43
+      ],
+      [
+       84.5,
+       62
+      ],
+      [
+       84.5,
+       81
+      ],
+      [
+       84.5,
+       100
+      ],
+      [
+       84.5,
+       119
+      ],
+      [
+       84.5,
+       138
+      ],
+      [
+       84.5,
+       157
+      ],
+      [
+       103.5,
+       24
+      ],
+      [
+       103.5,
+       43
+      ],
+      [
+       103.5,
+       62
+      ],
+      [
+       103.5,
+       81
+      ],
+      [
+       103.5,
+       100
+      ],
+      [
+       103.5,
+       119
+      ],
+      [
+       103.5,
+       138
+      ],
+      [
+       103.5,
+       157
+      ],
+      [
+       122.5,
+       24
+      ],
+      [
+       122.5,
+       43
+      ],
+      [
+       122.5,
+       62
+      ],
+      [
+       122.5,
+       81
+      ],
+      [
+       122.5,
+       100
+      ],
+      [
+       122.5,
+       119
+      ],
+      [
+       122.5,
+       138
+      ],
+      [
+       122.5,
+       157
+      ],
+      [
+       141.5,
+       24
+      ],
+      [
+       141.5,
+       43
+      ],
+      [
+       141.5,
+       62
+      ],
+      [
+       141.5,
+       81
+      ],
+      [
+       141.5,
+       100
+      ],
+      [
+       141.5,
+       119
+      ],
+      [
+       141.5,
+       138
+      ],
+      [
+       141.5,
+       157
+      ],
+      [
+       160.5,
+       24
+      ],
+      [
+       160.5,
+       43
+      ],
+      [
+       160.5,
+       62
+      ],
+      [
+       160.5,
+       81
+      ],
+      [
+       160.5,
+       100
+      ],
+      [
+       160.5,
+       119
+      ],
+      [
+       160.5,
+       138
+      ],
+      [
+       160.5,
+       157
+      ],
+      [
+       179.5,
+       24
+      ],
+      [
+       179.5,
+       43
+      ],
+      [
+       179.5,
+       62
+      ],
+      [
+       179.5,
+       81
+      ],
+      [
+       179.5,
+       100
+      ],
+      [
+       179.5,
+       119
+      ],
+      [
+       179.5,
+       138
+      ],
+      [
+       179.5,
+       157
+      ],
+      [
+       198.5,
+       24
+      ],
+      [
+       198.5,
+       43
+      ],
+      [
+       198.5,
+       62
+      ],
+      [
+       198.5,
+       81
+      ],
+      [
+       198.5,
+       100
+      ],
+      [
+       198.5,
+       119
+      ],
+      [
+       198.5,
+       138
+      ],
+      [
+       198.5,
+       157
+      ],
+      [
+       84.5,
+       176
+      ],
+      [
+       84.5,
+       195
+      ],
+      [
+       103.5,
+       176
+      ],
+      [
+       103.5,
+       195
+      ],
+      [
+       122.5,
+       176
+      ],
+      [
+       122.5,
+       195
+      ],
+      [
+       141.5,
+       176
+      ],
+      [
+       141.5,
+       195
+      ],
+      [
+       160.5,
+       176
+      ],
+      [
+       160.5,
+       195
+      ],
+      [
+       179.5,
+       176
+      ],
+      [
+       179.5,
+       195
+      ],
+      [
+       198.5,
+       176
+      ],
+      [
+       198.5,
+       195
+      ],
+      [
+       217.5,
+       24
+      ],
+      [
+       217.5,
+       43
+      ],
+      [
+       217.5,
+       62
+      ],
+      [
+       217.5,
+       81
+      ],
+      [
+       217.5,
+       100
+      ],
+      [
+       217.5,
+       119
+      ],
+      [
+       217.5,
+       138
+      ],
+      [
+       217.5,
+       157
+      ],
+      [
+       217.5,
+       176
+      ],
+      [
+       217.5,
+       195
+      ],
+      [
+       236.5,
+       24
+      ],
+      [
+       236.5,
+       43
+      ],
+      [
+       236.5,
+       62
+      ],
+      [
+       236.5,
+       81
+      ],
+      [
+       236.5,
+       100
+      ],
+      [
+       236.5,
+       119
+      ],
+      [
+       236.5,
+       138
+      ],
+      [
+       236.5,
+       157
+      ],
+      [
+       236.5,
+       176
+      ],
+      [
+       236.5,
+       195
+      ],
+      [
+       255.5,
+       24
+      ],
+      [
+       255.5,
+       43
+      ],
+      [
+       255.5,
+       62
+      ],
+      [
+       255.5,
+       81
+      ],
+      [
+       255.5,
+       100
+      ],
+      [
+       255.5,
+       119
+      ],
+      [
+       255.5,
+       138
+      ],
+      [
+       255.5,
+       157
+      ],
+      [
+       255.5,
+       176
+      ],
+      [
+       255.5,
+       195
+      ]
+     ],
+     "n": 100,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "$100: one dot per dollar",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's the \\$100 jacket as 100 dots, one for each dollar."
+    },
+    {
+     "md": "30% off removes 30 of them. **\\$70** is left.",
+     "set": {
+      "m": {
+       "n": 70
+      },
+      "r": {
+       "text": "$70 after 30% off"
+      }
+     }
+    },
+    {
+     "md": "The extra 20% comes off **what's left**, not off the original \\$100. That's 2 from every 10 still there: 14 dots, not 20.",
+     "set": {
+      "m": {
+       "n": 56
+      },
+      "r": {
+       "text": "20% of $70 is $14"
+      }
+     }
+    },
+    {
+     "md": "You pay **\\$56**. Altogether that's 44% off, not 50%. As multipliers: 100 × 0.70 × 0.80 = 56.",
+     "set": {
+      "r": {
+       "text": "$100 × 0.70 × 0.80 = $56"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shirt",
+   "type": "input",
+   "prompt": "A **\\$50** shirt is 20% off, so it's \\$40. Then you get another **10% off the new price**. What do you pay?",
+   "answer": 36,
+   "explain": "10% of \\$40 is \\$4. 40 − 4 = 36.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 35,
+     "feedback": "The 10% comes off \\$40, not off the original \\$50."
+    }
+   ]
+  },
+  {
+   "id": "multipliers",
+   "type": "choice",
+   "prompt": "Which calculation gives the price after 30% off and then 20% off?",
+   "options": [
+    "price × 0.70 × 0.80",
+    "price × 0.50",
+    "price × 0.30 × 0.20"
+   ],
+   "answer": 0,
+   "explain": "Multiply by what's left each time: 70%, then 80%.",
+   "feedback": [
+    null,
+    "That's a single 50% cut. The second discount is taken from a smaller price.",
+    "Those are the parts taken off. Multiply by the parts you still pay."
+   ],
+   "review": false
+  },
+  {
+   "id": "up",
+   "type": "scene",
+   "title": "Going up works the same way",
+   "alt": "A list of percent changes and the multiplier for each.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 78.2,
+     "y": 62,
+     "text": "10% more",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 174.4,
+     "y": 62,
+     "text": "→ × 1.10",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 76.2,
+     "y": 100,
+     "text": "25% more",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 174.4,
+     "y": 100,
+     "text": "→ × 1.25",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 109.2,
+     "y": 138,
+     "text": "8% tax",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 174.4,
+     "y": 138,
+     "text": "→ × 1.08",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 98,
+     "y": 176,
+     "text": "30% off",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 174.4,
+     "y": 176,
+     "text": "→ × 0.70",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A 10% raise means you get 100% + 10% = **110%** of your old pay. That's multiplying by **1.10**."
+    },
+    {
+     "md": "One multiplier for each change: above 1 for an increase, below 1 for a cut. For several changes in a row, multiply them together.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "raise",
+   "type": "input",
+   "prompt": "You earn **\\${=n}** an hour and get a **10% raise**. What is the new rate?",
+   "answer": "=n*11/10",
+   "explain": "10% of {=n} is {=n/10}. Add it on: {=n*11/10}. That's {=n} × 1.10.",
+   "vars": {
+    "n": [
+     20,
+     30,
+     40
+    ]
+   },
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": "=n/10",
+     "feedback": "That's the raise itself. Add it to the old rate."
+    }
+   ]
+  },
+  {
+   "id": "either-order",
+   "type": "truefalse",
+   "prompt": "Taking 20% off and then 10% off gives the same final price as 10% off and then 20% off.",
+   "answer": true,
+   "explain": "Multiplying works in either order: 0.80 × 0.90 and 0.90 × 0.80 are both 0.72.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Taking 30% off means you pay {{70%}}, which is multiplying by {{0.70}}. A second discount is taken from the {{new}} price.",
+   "distractors": [
+    "30%",
+    "original"
+   ],
+   "explain": "Turn each change into a multiplier, then multiply.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A \\$100 jacket is 30% off, then an extra 20% off. Is that half price?",
+   "options": [
+    "No. You pay \\$56, which is 44% off",
+    "Yes. 30% + 20% = 50%, so \\$50",
+    "No. You pay \\$44"
+   ],
+   "answer": 0,
+   "explain": "100 × 0.70 = 70, then 70 × 0.80 = 56.",
+   "feedback": [
+    null,
+    "The 20% is taken from \\$70, not from \\$100, so it's only \\$14.",
+    "44% is what comes off. You pay the 56% that's left."
+   ],
+   "review": false,
+   "label": "Back to the jacket"
+  },
+  {
+   "id": "tv",
+   "type": "input",
+   "prompt": "A **\\$200** TV is 10% off, then another 10% off the new price. What is the final price?",
+   "answer": 162,
+   "explain": "200 → 180 → 162. The second 10% is \\$18, not \\$20.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 160,
+     "feedback": "The second 10% comes off \\$180, so it's \\$18."
+    }
+   ]
+  },
+  {
+   "id": "up-down",
+   "type": "choice",
+   "prompt": "A store marks a price **up 50%**, then puts it on sale at **50% off**. Compared with the original, the sale price is…",
+   "options": [
+    "25% lower",
+    "the same",
+    "25% higher"
+   ],
+   "answer": 0,
+   "explain": "× 1.5 then × 0.5 is × 0.75.",
+   "feedback": [
+    null,
+    "The 50% off is taken from the higher price, so it removes more than was added.",
+    "Half of one and a half is three quarters."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "boots",
+   "type": "input",
+   "prompt": "A pair of boots is **\\$80** and 25% off. What do you pay?",
+   "answer": 60,
+   "explain": "A quarter of 80 is 20. 80 − 20 = 60.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "That's what you save. Subtract it from \\$80."
+    }
+   ]
+  },
+  {
+   "id": "tax-mult",
+   "type": "choice",
+   "prompt": "What single multiplier adds 5% sales tax?",
+   "options": [
+    "1.05",
+    "0.05",
+    "1.5"
+   ],
+   "answer": 0,
+   "explain": "100% + 5% = 105% = 1.05.",
+   "feedback": [
+    null,
+    "That gives just the tax, not the total.",
+    "That adds 50%."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "two-coupons",
+   "type": "truefalse",
+   "prompt": "Two 50%-off coupons, used one after the other, make an item free.",
+   "answer": false,
+   "explain": "The second takes half of what's left. You still pay 25%.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "meal",
+   "type": "input",
+   "prompt": "A **\\$60** meal plus a 20% tip. What is the total?",
+   "answer": 72,
+   "explain": "20% of 60 is 12. 60 + 12 = 72, the same as 60 × 1.20.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "forty-off",
+   "type": "input",
+   "prompt": "A price is cut by 40%. What decimal do you multiply the price by?",
+   "answer": 0.6,
+   "explain": "You pay 60%, and 60% is 0.60.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 0.4,
+     "feedback": "That's the part taken off. Multiply by the part you pay."
+    }
+   ]
+  }
+ ]
+}

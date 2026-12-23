@@ -1,0 +1,544 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "menu",
+   "type": "scene",
+   "title": "Two sizes on the menu",
+   "alt": "A small 8 inch pizza for 8 dollars beside a large 16 inch pizza for 20 dollars.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 84,
+     "y": 142,
+     "r": 30,
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 232,
+     "y": 124,
+     "r": 60,
+     "color": "sand"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 84,
+     "y": 198,
+     "text": "8 inch · $8",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 232,
+     "y": 212,
+     "text": "16 inch · $20",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "Which is the better deal?",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "A pizzeria sells an **8-inch** pizza for \\$8 and a **16-inch** pizza for \\$20."
+    },
+    {
+     "md": "The big one is twice as wide but costs more than twice as much. A bad deal? That depends on how much **pizza** you get, and it isn't twice as much."
+    }
+   ]
+  },
+  {
+   "id": "squares",
+   "type": "scene",
+   "title": "Count the squares",
+   "alt": "A square 2 wide holding 4 small squares, and a square 4 wide holding 16.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M45 100H63.5Q68.5 100 68.5 105V123.5Q68.5 128.5 63.5 128.5H45Q40 128.5 40 123.5V105Q40 100 45 100ZM76.5 100H95Q100 100 100 105V123.5Q100 128.5 95 128.5H76.5Q71.5 128.5 71.5 123.5V105Q71.5 100 76.5 100ZM45 131.5H63.5Q68.5 131.5 68.5 136.5V155Q68.5 160 63.5 160H45Q40 160 40 155V136.5Q40 131.5 45 131.5ZM76.5 131.5H95Q100 131.5 100 136.5V155Q100 160 95 160H76.5Q71.5 160 71.5 155V136.5Q71.5 131.5 76.5 131.5Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M175 40H193.8Q198.8 40 198.8 45V63.8Q198.8 68.8 193.8 68.8H175Q170 68.8 170 63.8V45Q170 40 175 40ZM206.8 40H225.5Q230.5 40 230.5 45V63.8Q230.5 68.8 225.5 68.8H206.8Q201.8 68.8 201.8 63.8V45Q201.8 40 206.8 40ZM238.5 40H257.2Q262.2 40 262.2 45V63.8Q262.2 68.8 257.2 68.8H238.5Q233.5 68.8 233.5 63.8V45Q233.5 40 238.5 40ZM270.2 40H289Q294 40 294 45V63.8Q294 68.8 289 68.8H270.2Q265.2 68.8 265.2 63.8V45Q265.2 40 270.2 40ZM175 71.8H193.8Q198.8 71.8 198.8 76.8V95.5Q198.8 100.5 193.8 100.5H175Q170 100.5 170 95.5V76.8Q170 71.8 175 71.8ZM206.8 71.8H225.5Q230.5 71.8 230.5 76.8V95.5Q230.5 100.5 225.5 100.5H206.8Q201.8 100.5 201.8 95.5V76.8Q201.8 71.8 206.8 71.8ZM238.5 71.8H257.2Q262.2 71.8 262.2 76.8V95.5Q262.2 100.5 257.2 100.5H238.5Q233.5 100.5 233.5 95.5V76.8Q233.5 71.8 238.5 71.8ZM270.2 71.8H289Q294 71.8 294 76.8V95.5Q294 100.5 289 100.5H270.2Q265.2 100.5 265.2 95.5V76.8Q265.2 71.8 270.2 71.8ZM175 103.5H193.8Q198.8 103.5 198.8 108.5V127.2Q198.8 132.2 193.8 132.2H175Q170 132.2 170 127.2V108.5Q170 103.5 175 103.5ZM206.8 103.5H225.5Q230.5 103.5 230.5 108.5V127.2Q230.5 132.2 225.5 132.2H206.8Q201.8 132.2 201.8 127.2V108.5Q201.8 103.5 206.8 103.5ZM238.5 103.5H257.2Q262.2 103.5 262.2 108.5V127.2Q262.2 132.2 257.2 132.2H238.5Q233.5 132.2 233.5 127.2V108.5Q233.5 103.5 238.5 103.5ZM270.2 103.5H289Q294 103.5 294 108.5V127.2Q294 132.2 289 132.2H270.2Q265.2 132.2 265.2 127.2V108.5Q265.2 103.5 270.2 103.5ZM175 135.2H193.8Q198.8 135.2 198.8 140.2V159Q198.8 164 193.8 164H175Q170 164 170 159V140.2Q170 135.2 175 135.2ZM206.8 135.2H225.5Q230.5 135.2 230.5 140.2V159Q230.5 164 225.5 164H206.8Q201.8 164 201.8 159V140.2Q201.8 135.2 206.8 135.2ZM238.5 135.2H257.2Q262.2 135.2 262.2 140.2V159Q262.2 164 257.2 164H238.5Q233.5 164 233.5 159V140.2Q233.5 135.2 238.5 135.2ZM270.2 135.2H289Q294 135.2 294 140.2V159Q294 164 289 164H270.2Q265.2 164 265.2 159V140.2Q265.2 135.2 270.2 135.2Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 70,
+     "y": 184,
+     "text": "2 wide",
+     "size": 15
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 70,
+     "y": 206,
+     "text": "2 × 2 = 4",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 232,
+     "y": 188,
+     "text": "4 wide",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 232,
+     "y": 210,
+     "text": "4 × 4 = 16",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with squares, because they're easy to count. A square 2 wide holds 2 × 2 = **4** small squares."
+    },
+    {
+     "md": "Double the width to 4 and it holds 4 × 4 = **16**. Twice as wide, but **four times** the area, because it doubled in both directions.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Multiplying a number by itself is called **squaring**. 4 × 4 is written $4^{2}$ and read “4 squared”. Now you know where the name comes from.",
+     "set": {
+      "r": {
+       "text": "4² = 16: “4 squared”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sq",
+   "type": "input",
+   "prompt": "What is ${=n}^{2}$?",
+   "answer": "=n*n",
+   "explain": "{=n} × {=n} = {=n*n}.",
+   "vars": {
+    "n": [
+     5,
+     6,
+     7,
+     9
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*n",
+     "feedback": "That's {=n} × 2. Squaring is {=n} × {=n}."
+    }
+   ]
+  },
+  {
+   "id": "triple",
+   "type": "choice",
+   "prompt": "You make a square **three times** as wide. Its area becomes…",
+   "options": [
+    "9 times as big",
+    "3 times as big",
+    "6 times as big"
+   ],
+   "answer": 0,
+   "explain": "Three times as wide and three times as tall: 3 × 3 = 9.",
+   "feedback": [
+    null,
+    "It grows in both directions, not just one.",
+    "That's 3 + 3. The two directions multiply: 3 × 3."
+   ]
+  },
+  {
+   "id": "circles",
+   "type": "scene",
+   "title": "It works for circles too",
+   "alt": "One large pizza beside four small ones: the same amount of pizza.",
+   "items": [
+    {
+     "id": "big",
+     "shape": "ball",
+     "x": 84,
+     "y": 118,
+     "r": 58,
+     "color": "sand"
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 212,
+     "y": 89,
+     "r": 29,
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 274,
+     "y": 89,
+     "r": 29,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 212,
+     "y": 151,
+     "r": 29,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 274,
+     "y": 151,
+     "r": 29,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "eq",
+     "shape": "text",
+     "x": 160,
+     "y": 128,
+     "text": "",
+     "size": 28
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 84,
+     "y": 206,
+     "text": "one 16-inch",
+     "size": 15
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 243,
+     "y": 206,
+     "text": "one 8-inch",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "It works for any shape, circles included. A pizza twice as wide is twice as far across **and** twice as far from top to bottom."
+    },
+    {
+     "md": "So the 16-inch has 2 × 2 = **4 times** the pizza of the 8-inch. Four small ones would cost \\$32. The big one is \\$20.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "eq": {
+       "text": "="
+      },
+      "lb": {
+       "text": "four 8-inch"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tv",
+   "type": "input",
+   "prompt": "A **30-inch** TV and a **60-inch** TV have the same shape. How many times the screen area does the bigger one have?",
+   "answer": 4,
+   "explain": "Twice as wide and twice as tall: 2 × 2 = 4.",
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "It's twice as wide, but also twice as tall."
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "type": "choice",
+   "prompt": "A 10-inch pizza is \\$10 and a 20-inch pizza is \\$30. Which gives more pizza for each dollar?",
+   "options": [
+    "The 20-inch: 4 times the pizza for 3 times the price",
+    "The 10-inch: the big one costs three times as much",
+    "They're the same value"
+   ],
+   "answer": 0,
+   "explain": "Twice the width is four times the pizza, and it only costs three times as much.",
+   "feedback": [
+    null,
+    "Three times the price, but four times the food.",
+    "Four times the pizza for three times the money is the better value."
+   ],
+   "review": false
+  },
+  {
+   "id": "roots",
+   "type": "scene",
+   "title": "Now run it backward",
+   "alt": "A square patio of 49 small squares, 7 along each side.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M97 30H111Q114 30 114 33V47Q114 50 111 50H97Q94 50 94 47V33Q94 30 97 30ZM119 30H133Q136 30 136 33V47Q136 50 133 50H119Q116 50 116 47V33Q116 30 119 30ZM141 30H155Q158 30 158 33V47Q158 50 155 50H141Q138 50 138 47V33Q138 30 141 30ZM163 30H177Q180 30 180 33V47Q180 50 177 50H163Q160 50 160 47V33Q160 30 163 30ZM185 30H199Q202 30 202 33V47Q202 50 199 50H185Q182 50 182 47V33Q182 30 185 30ZM207 30H221Q224 30 224 33V47Q224 50 221 50H207Q204 50 204 47V33Q204 30 207 30ZM229 30H243Q246 30 246 33V47Q246 50 243 50H229Q226 50 226 47V33Q226 30 229 30ZM97 52H111Q114 52 114 55V69Q114 72 111 72H97Q94 72 94 69V55Q94 52 97 52ZM119 52H133Q136 52 136 55V69Q136 72 133 72H119Q116 72 116 69V55Q116 52 119 52ZM141 52H155Q158 52 158 55V69Q158 72 155 72H141Q138 72 138 69V55Q138 52 141 52ZM163 52H177Q180 52 180 55V69Q180 72 177 72H163Q160 72 160 69V55Q160 52 163 52ZM185 52H199Q202 52 202 55V69Q202 72 199 72H185Q182 72 182 69V55Q182 52 185 52ZM207 52H221Q224 52 224 55V69Q224 72 221 72H207Q204 72 204 69V55Q204 52 207 52ZM229 52H243Q246 52 246 55V69Q246 72 243 72H229Q226 72 226 69V55Q226 52 229 52ZM97 74H111Q114 74 114 77V91Q114 94 111 94H97Q94 94 94 91V77Q94 74 97 74ZM119 74H133Q136 74 136 77V91Q136 94 133 94H119Q116 94 116 91V77Q116 74 119 74ZM141 74H155Q158 74 158 77V91Q158 94 155 94H141Q138 94 138 91V77Q138 74 141 74ZM163 74H177Q180 74 180 77V91Q180 94 177 94H163Q160 94 160 91V77Q160 74 163 74ZM185 74H199Q202 74 202 77V91Q202 94 199 94H185Q182 94 182 91V77Q182 74 185 74ZM207 74H221Q224 74 224 77V91Q224 94 221 94H207Q204 94 204 91V77Q204 74 207 74ZM229 74H243Q246 74 246 77V91Q246 94 243 94H229Q226 94 226 91V77Q226 74 229 74ZM97 96H111Q114 96 114 99V113Q114 116 111 116H97Q94 116 94 113V99Q94 96 97 96ZM119 96H133Q136 96 136 99V113Q136 116 133 116H119Q116 116 116 113V99Q116 96 119 96ZM141 96H155Q158 96 158 99V113Q158 116 155 116H141Q138 116 138 113V99Q138 96 141 96ZM163 96H177Q180 96 180 99V113Q180 116 177 116H163Q160 116 160 113V99Q160 96 163 96ZM185 96H199Q202 96 202 99V113Q202 116 199 116H185Q182 116 182 113V99Q182 96 185 96ZM207 96H221Q224 96 224 99V113Q224 116 221 116H207Q204 116 204 113V99Q204 96 207 96ZM229 96H243Q246 96 246 99V113Q246 116 243 116H229Q226 116 226 113V99Q226 96 229 96ZM97 118H111Q114 118 114 121V135Q114 138 111 138H97Q94 138 94 135V121Q94 118 97 118ZM119 118H133Q136 118 136 121V135Q136 138 133 138H119Q116 138 116 135V121Q116 118 119 118ZM141 118H155Q158 118 158 121V135Q158 138 155 138H141Q138 138 138 135V121Q138 118 141 118ZM163 118H177Q180 118 180 121V135Q180 138 177 138H163Q160 138 160 135V121Q160 118 163 118ZM185 118H199Q202 118 202 121V135Q202 138 199 138H185Q182 138 182 135V121Q182 118 185 118ZM207 118H221Q224 118 224 121V135Q224 138 221 138H207Q204 138 204 135V121Q204 118 207 118ZM229 118H243Q246 118 246 121V135Q246 138 243 138H229Q226 138 226 135V121Q226 118 229 118ZM97 140H111Q114 140 114 143V157Q114 160 111 160H97Q94 160 94 157V143Q94 140 97 140ZM119 140H133Q136 140 136 143V157Q136 160 133 160H119Q116 160 116 157V143Q116 140 119 140ZM141 140H155Q158 140 158 143V157Q158 160 155 160H141Q138 160 138 157V143Q138 140 141 140ZM163 140H177Q180 140 180 143V157Q180 160 177 160H163Q160 160 160 157V143Q160 140 163 140ZM185 140H199Q202 140 202 143V157Q202 160 199 160H185Q182 160 182 157V143Q182 140 185 140ZM207 140H221Q224 140 224 143V157Q224 160 221 160H207Q204 160 204 157V143Q204 140 207 140ZM229 140H243Q246 140 246 143V157Q246 160 243 160H229Q226 160 226 157V143Q226 140 229 140ZM97 162H111Q114 162 114 165V179Q114 182 111 182H97Q94 182 94 179V165Q94 162 97 162ZM119 162H133Q136 162 136 165V179Q136 182 133 182H119Q116 182 116 179V165Q116 162 119 162ZM141 162H155Q158 162 158 165V179Q158 182 155 182H141Q138 182 138 179V165Q138 162 141 162ZM163 162H177Q180 162 180 165V179Q180 182 177 182H163Q160 182 160 179V165Q160 162 163 162ZM185 162H199Q202 162 202 165V179Q202 182 199 182H185Q182 182 182 179V165Q182 162 185 162ZM207 162H221Q224 162 224 165V179Q224 182 221 182H207Q204 182 204 179V165Q204 162 207 162ZM229 162H243Q246 162 246 165V179Q246 182 243 182H229Q226 182 226 179V165Q226 162 229 162Z",
+     "color": "sky"
+    },
+    {
+     "id": "sd",
+     "shape": "text",
+     "x": 258,
+     "y": 112,
+     "text": "? feet",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "ar",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "49 square feet",
+     "size": 16
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 18,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A square patio has an area of **49 square feet**. How long is each side?"
+    },
+    {
+     "md": "You need the number that, squared, makes 49. That's 7, because 7 × 7 = 49. It's called the **square root**, written √49 = 7.",
+     "set": {
+      "sd": {
+       "text": "7 feet"
+      },
+      "r": {
+       "text": "√49 = 7"
+      }
+     }
+    },
+    {
+     "md": "Not every number has a neat root. √50 is a little more than 7, since $7^{2}$ = 49. Guessing between two neat squares is usually close enough.",
+     "set": {
+      "r": {
+       "text": "√50 is a bit more than 7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "root",
+   "type": "input",
+   "prompt": "What is **√{=n*n}**?",
+   "answer": "=n",
+   "explain": "{=n} × {=n} = {=n*n}, so the square root is {=n}.",
+   "vars": {
+    "n": [
+     5,
+     8,
+     9,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n*n/2",
+     "feedback": "Halving isn't taking a root. Which number times itself makes {=n*n}?"
+    }
+   ]
+  },
+  {
+   "id": "between",
+   "type": "choice",
+   "prompt": "√30 is between which two whole numbers?",
+   "options": [
+    "5 and 6",
+    "14 and 16",
+    "6 and 7"
+   ],
+   "answer": 0,
+   "explain": "$5^{2}$ = 25 and $6^{2}$ = 36, and 30 sits between them.",
+   "feedback": [
+    null,
+    "That's 30 ÷ 2. A square root asks which number, squared, gives 30.",
+    "$6^{2}$ is 36 and $7^{2}$ is 49, both already more than 30."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Squaring a number means multiplying it by {{itself}}. Make a shape twice as wide and its area becomes {{four}} times as big. A square root {{undoes}} squaring.",
+   "distractors": [
+    "two",
+    "doubles"
+   ],
+   "explain": "Area grows with the square of the width.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "An 8-inch pizza for \\$8, or a 16-inch pizza for \\$20. Which is the better deal?",
+   "options": [
+    "The 16-inch: 4 times the pizza for 2.5 times the price",
+    "The 8-inch: the big one costs more than double",
+    "They're the same value"
+   ],
+   "answer": 0,
+   "explain": "Twice the width is four times the pizza. Four small ones would cost \\$32.",
+   "feedback": [
+    null,
+    "More than double the price, but four times the pizza.",
+    "\\$20 against \\$32 for the same amount of pizza."
+   ],
+   "review": false,
+   "label": "Back to the menu"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is $12^{2}$?",
+   "answer": 144,
+   "explain": "12 × 12 = 144. A dozen dozen.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is **√81**?",
+   "answer": 9,
+   "explain": "9 × 9 = 81.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A square garden 10 feet on a side is enlarged to 20 feet on a side. The fence around it doubles. Its area…",
+   "options": [
+    "becomes 4 times as big",
+    "doubles too",
+    "becomes 8 times as big"
+   ],
+   "answer": 0,
+   "explain": "100 square feet becomes 400.",
+   "feedback": [
+    null,
+    "The fence is a length. Area grows with the square.",
+    "Two directions, each doubled: 2 × 2."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "√100 = 50",
+   "answer": false,
+   "explain": "A square root isn't a half. √100 = 10, because 10 × 10 = 100.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A square has an area of **36 square inches**. How long is each side?",
+   "answer": 6,
+   "explain": "6 × 6 = 36.",
+   "pool": true,
+   "review": false,
+   "unit": "inches"
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which is the best estimate of √10?",
+   "options": [
+    "A little more than 3",
+    "Exactly 5",
+    "A little less than 3"
+   ],
+   "answer": 0,
+   "explain": "$3^{2}$ = 9, just under 10.",
+   "feedback": [
+    null,
+    "That's 10 ÷ 2.",
+    "$3^{2}$ is 9, which is less than 10, so the root is a bit above 3."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "A photo print **4 inches** wide uses \\$1 of ink. A print of the same shape **8 inches** wide uses about how many dollars of ink?",
+   "answer": 4,
+   "explain": "Twice as wide and twice as tall: 4 times the area, so 4 times the ink.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  }
+ ]
+}

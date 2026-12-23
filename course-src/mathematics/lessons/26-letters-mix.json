@@ -1,0 +1,258 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "move",
+   "type": "scene",
+   "title": "Moving day",
+   "alt": "A moving truck on a road.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M20 196H320",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "box",
+     "shape": "path",
+     "d": "M80 92H220Q230 92 230 102V166Q230 176 220 176H80Q70 176 70 166V102Q70 92 80 92Z",
+     "color": "sand"
+    },
+    {
+     "id": "cab",
+     "shape": "path",
+     "d": "M242 122H278Q288 122 288 132V166Q288 176 278 176H242Q232 176 232 166V132Q232 122 242 122Z",
+     "color": "slate"
+    },
+    {
+     "id": "w1",
+     "shape": "ball",
+     "x": 112,
+     "y": 182,
+     "r": 16,
+     "color": "deep"
+    },
+    {
+     "id": "w2",
+     "shape": "ball",
+     "x": 256,
+     "y": 182,
+     "r": 16,
+     "color": "deep"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 150,
+     "y": 142,
+     "text": "moving day",
+     "size": 18,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Moving day: a truck to rent, movers to hire and an elevator with a weight limit."
+    },
+    {
+     "md": "Every question uses this unit: formulas, equations, rearranging and inequalities."
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "type": "choice",
+   "prompt": "A truck costs \\$40 for the day plus \\$2 a mile. Which formula gives the cost for m miles?",
+   "options": [
+    "40 + 2m",
+    "2 + 40m",
+    "42m"
+   ],
+   "answer": 0,
+   "explain": "\\$40 once, and \\$2 for each mile.",
+   "feedback": [
+    null,
+    "That charges \\$40 a mile.",
+    "That charges \\$42 a mile and nothing for the day."
+   ]
+  },
+  {
+   "id": "cost",
+   "type": "input",
+   "prompt": "Cost = 40 + 2m. What does a **30-mile** day cost?",
+   "answer": 100,
+   "explain": "2 × 30 = 60. Then add 40.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "miles",
+   "type": "input",
+   "prompt": "Your truck budget is \\$120. Solve **40 + 2m = 120** to find how many miles that covers.",
+   "answer": 40,
+   "explain": "Subtract 40: 2m = 80. Divide by 2.",
+   "unit": "miles",
+   "mistakes": [
+    {
+     "answer": 60,
+     "feedback": "Take off the \\$40 day charge before dividing by 2."
+    }
+   ]
+  },
+  {
+   "id": "helpers",
+   "type": "choice",
+   "prompt": "Three helpers each carry b boxes and 2 bags on a trip. Altogether that's 3(b + 2). Multiplied out, that is…",
+   "options": [
+    "3b + 6",
+    "3b + 2",
+    "b + 6"
+   ],
+   "answer": 0,
+   "explain": "The 3 multiplies both the b and the 2.",
+   "feedback": [
+    null,
+    "The 2 bags get multiplied by 3 as well.",
+    "The b boxes get multiplied by 3 as well."
+   ]
+  },
+  {
+   "id": "movers",
+   "type": "input",
+   "prompt": "Movers A charge \\$100 plus \\$50 an hour. Movers B charge \\$75 an hour. After how many hours do they cost the same? Solve 100 + 50h = 75h.",
+   "answer": 4,
+   "explain": "Take 50h from both sides: 100 = 25h. Divide by 25.",
+   "unit": "hours"
+  },
+  {
+   "id": "six-hours",
+   "type": "choice",
+   "prompt": "The move will take 6 hours. Which movers cost less?",
+   "options": [
+    "Movers A: \\$400 against \\$450",
+    "Movers B: \\$450 against \\$400",
+    "They cost the same"
+   ],
+   "answer": 0,
+   "explain": "A: 100 + 50 × 6 = 400. B: 75 × 6 = 450.",
+   "feedback": [
+    null,
+    "\\$450 is B's total, and it's the higher one.",
+    "They only match at 4 hours."
+   ],
+   "review": false
+  },
+  {
+   "id": "drive",
+   "type": "input",
+   "prompt": "t = d ÷ s. The new place is **90 miles** away and the truck averages **45 miles per hour**. How long is the drive?",
+   "answer": 2,
+   "explain": "90 ÷ 45 = 2.",
+   "review": false,
+   "unit": "hours"
+  },
+  {
+   "id": "elevator",
+   "type": "input",
+   "prompt": "The elevator carries at most 600 pounds. You weigh 150 and each box weighs 30, so 150 + 30b ≤ 600. What is the most boxes you can take on one ride?",
+   "answer": 15,
+   "explain": "Subtract 150: 30b ≤ 450. Divide by 30: b ≤ 15.",
+   "unit": "boxes",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Take your own 150 pounds off first."
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Simplify **6n + 2n**. The answer is ?n: give the number.",
+   "answer": 8,
+   "explain": "Six of them and two more.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Solve **4x − 2 = 18**.",
+   "answer": 5,
+   "explain": "Add 2: 4x = 20. Divide by 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Solve −2x < 8.",
+   "options": [
+    "x > −4",
+    "x < −4",
+    "x > 4"
+   ],
+   "answer": 0,
+   "explain": "Divide by −2 and flip the sign.",
+   "feedback": [
+    null,
+    "Dividing by a negative flips the sign.",
+    "8 ÷ (−2) is −4."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "5(x + 1) = 5x + 1",
+   "answer": false,
+   "explain": "The 5 multiplies the 1 as well: 5x + 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Solve **7x = 4x + 21**.",
+   "answer": 7,
+   "explain": "Take 4x from both sides: 3x = 21.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "F = 1.8C + 32. What is **30 °C** in Fahrenheit?",
+   "answer": 86,
+   "explain": "1.8 × 30 = 54. Then add 32.",
+   "pool": true,
+   "review": false,
+   "unit": "°F"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A job pays \\$18 an hour plus a \\$50 bonus. Which formula gives the pay for h hours?",
+   "options": [
+    "50 + 18h",
+    "18 + 50h",
+    "68h"
+   ],
+   "answer": 0,
+   "explain": "The bonus once, plus \\$18 for each hour.",
+   "feedback": [
+    null,
+    "That pays \\$50 an hour.",
+    "That pays the bonus again every hour."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

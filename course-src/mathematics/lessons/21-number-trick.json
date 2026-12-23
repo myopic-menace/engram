@@ -1,0 +1,735 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "trick",
+   "type": "scene",
+   "title": "Think of a number",
+   "alt": "The steps of a number trick, worked through starting from 5 and ending on 1.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 71.7,
+     "y": 46,
+     "text": "think of a number",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 46,
+     "text": "→ 5",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 160.5,
+     "y": 79,
+     "text": "add 3",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 79,
+     "text": "→ 8",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 137.5,
+     "y": 112,
+     "text": "double it",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 112,
+     "text": "→ 16",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 129.4,
+     "y": 145,
+     "text": "subtract 4",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 145,
+     "text": "→ 12",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 150.5,
+     "y": 178,
+     "text": "halve it",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 178,
+     "text": "→ 6",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l5l0",
+     "shape": "text",
+     "x": 29.9,
+     "y": 211,
+     "text": "take away your number",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l5r0",
+     "shape": "text",
+     "x": 209.4,
+     "y": 211,
+     "text": "→ 1",
+     "size": 17,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Think of a number. Add 3. Double it. Subtract 4. Halve it. Take away the number you started with."
+    },
+    {
+     "md": "You got **1**. So does everyone, whatever number they pick. How can a trick know the answer before you start?"
+    }
+   ]
+  },
+  {
+   "id": "box",
+   "type": "scene",
+   "title": "Put the number in a box",
+   "alt": "A box for the unknown number and dots for ones, followed through every step of the trick.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M59 84H101Q110 84 110 93V135Q110 144 101 144H59Q50 144 50 135V93Q50 84 59 84Z",
+     "color": "amber"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 80,
+     "y": 123,
+     "text": "n",
+     "size": 24,
+     "color": "ink"
+    },
+    {
+     "id": "d0",
+     "shape": "dots",
+     "at": [
+      [
+       150,
+       114
+      ],
+      [
+       200,
+       114
+      ],
+      [
+       250,
+       114
+      ]
+     ],
+     "n": 0,
+     "r": 14,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M59 160H101Q110 160 110 169V211Q110 220 101 220H59Q50 220 50 211V169Q50 160 59 160Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 80,
+     "y": 199,
+     "text": "n",
+     "size": 24,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "at": [
+      [
+       150,
+       190
+      ],
+      [
+       200,
+       190
+      ],
+      [
+       250,
+       190
+      ]
+     ],
+     "n": 0,
+     "r": 14,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "n",
+     "size": 26
+    }
+   ],
+   "frames": [
+    {
+     "md": "Let a box stand for the number you thought of. Nobody knows what's inside. Call it **n**."
+    },
+    {
+     "md": "Add 3: one box and three ones. That's **n + 3**.",
+     "set": {
+      "d0": {
+       "n": 3
+      },
+      "r": {
+       "text": "n + 3"
+      }
+     }
+    },
+    {
+     "md": "Double it: two boxes and six ones. Doubling doubles **everything**, so 2 × (n + 3) = **2n + 6**.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "d1": {
+       "n": 3
+      },
+      "r": {
+       "text": "2n + 6"
+      }
+     }
+    },
+    {
+     "md": "Subtract 4: two boxes and two ones. **2n + 2**.",
+     "set": {
+      "d0": {
+       "n": 1
+      },
+      "d1": {
+       "n": 1
+      },
+      "r": {
+       "text": "2n + 2"
+      }
+     }
+    },
+    {
+     "md": "Halve it: one box and one. **n + 1**.",
+     "set": {
+      "b1": {
+       "o": 0
+      },
+      "t1": {
+       "o": 0
+      },
+      "d1": {
+       "n": 0
+      },
+      "r": {
+       "text": "n + 1"
+      }
+     }
+    },
+    {
+     "md": "Take away the box, your number. Just **1** is left. The box is gone, so what was in it never mattered.",
+     "set": {
+      "b0": {
+       "o": 0
+      },
+      "t0": {
+       "o": 0
+      },
+      "r": {
+       "text": "1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "What is 2 × (n + 5), multiplied out?",
+   "options": [
+    "2n + 10",
+    "2n + 5",
+    "n + 10"
+   ],
+   "answer": 0,
+   "explain": "Two boxes and two fives: the 2 multiplies both parts.",
+   "feedback": [
+    null,
+    "The 5 gets doubled too.",
+    "The box gets doubled too."
+   ]
+  },
+  {
+   "id": "like",
+   "type": "scene",
+   "title": "What can be added together",
+   "alt": "Three boxes plus two boxes make five boxes. Two boxes and three ones stay separate.",
+   "items": [
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M33 76H61Q68 76 68 83V111Q68 118 61 118H33Q26 118 26 111V83Q26 76 33 76ZM83 76H111Q118 76 118 83V111Q118 118 111 118H83Q76 118 76 111V83Q76 76 83 76ZM133 76H161Q168 76 168 83V111Q168 118 161 118H133Q126 118 126 111V83Q126 76 133 76Z",
+     "color": "amber"
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "d": "M221 76H249Q256 76 256 83V111Q256 118 249 118H221Q214 118 214 111V83Q214 76 221 76ZM271 76H299Q306 76 306 83V111Q306 118 299 118H271Q264 118 264 111V83Q264 76 271 76Z",
+     "color": "amber"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 192,
+     "y": 106,
+     "text": "+",
+     "size": 26
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M71 76H99Q106 76 106 83V111Q106 118 99 118H71Q64 118 64 111V83Q64 76 71 76ZM121 76H149Q156 76 156 83V111Q156 118 149 118H121Q114 118 114 111V83Q114 76 121 76Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "hd",
+     "shape": "dots",
+     "at": [
+      [
+       196,
+       97
+      ],
+      [
+       236,
+       97
+      ],
+      [
+       276,
+       97
+      ]
+     ],
+     "n": 3,
+     "r": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "3n + 2n = 5n",
+     "size": 26
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three boxes plus two boxes is five boxes: 3n + 2n = **5n**. Parts with the same letter are called **like terms**, and they can be added."
+    },
+    {
+     "md": "But boxes and ones are different things. **2n + 3** can't be squeezed into one term. It is not 5n, because nobody knows what's in the box.",
+     "set": {
+      "g1": {
+       "o": 0
+      },
+      "g2": {
+       "o": 0
+      },
+      "pl": {
+       "o": 0
+      },
+      "h": {
+       "o": 1
+      },
+      "hd": {
+       "o": 1
+      },
+      "r": {
+       "text": "2n + 3 stays as it is"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "collect",
+   "type": "input",
+   "prompt": "Simplify **{=a}n + {=b}n**. The answer is ?n: give the number.",
+   "answer": "=a+b",
+   "explain": "{=a} boxes and {=b} boxes make {=a+b} boxes: {=a+b}n.",
+   "vars": {
+    "a": [
+     4,
+     5,
+     6
+    ],
+    "b": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "cant",
+   "type": "choice",
+   "prompt": "Which of these can be simplified to a single term?",
+   "options": [
+    "6x + 2x",
+    "6x + 2",
+    "6 + 2x"
+   ],
+   "answer": 0,
+   "explain": "Both parts count x's, so they add: 8x.",
+   "feedback": [
+    null,
+    "One part counts x's and the other is a plain number.",
+    "One part is a plain number and the other counts x's."
+   ],
+   "review": false
+  },
+  {
+   "id": "mixed",
+   "type": "choice",
+   "prompt": "Simplify 2n + 5 + 3n + 1.",
+   "options": [
+    "5n + 6",
+    "11n",
+    "5n + 5"
+   ],
+   "answer": 0,
+   "explain": "Boxes with boxes: 2n + 3n = 5n. Ones with ones: 5 + 1 = 6.",
+   "feedback": [
+    null,
+    "Only the n terms can join each other. The plain numbers stay plain.",
+    "Don't lose the + 1."
+   ]
+  },
+  {
+   "id": "expand",
+   "type": "scene",
+   "title": "Multiplying out a bracket",
+   "alt": "Three rows, each a box and two ones: three boxes and six ones in all.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M104 34H134Q142 34 142 42V72Q142 80 134 80H104Q96 80 96 72V42Q96 34 104 34Z",
+     "color": "amber"
+    },
+    {
+     "id": "d0",
+     "shape": "dots",
+     "at": [
+      [
+       186,
+       57
+      ],
+      [
+       234,
+       57
+      ]
+     ],
+     "n": 2,
+     "r": 13,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M104 92H134Q142 92 142 100V130Q142 138 134 138H104Q96 138 96 130V100Q96 92 104 92Z",
+     "color": "amber"
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "at": [
+      [
+       186,
+       115
+      ],
+      [
+       234,
+       115
+      ]
+     ],
+     "n": 2,
+     "r": 13,
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M104 150H134Q142 150 142 158V188Q142 196 134 196H104Q96 196 96 188V158Q96 150 104 150Z",
+     "color": "amber"
+    },
+    {
+     "id": "d2",
+     "shape": "dots",
+     "at": [
+      [
+       186,
+       173
+      ],
+      [
+       234,
+       173
+      ]
+     ],
+     "n": 2,
+     "r": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 50,
+     "y": 128,
+     "text": "3 ×",
+     "size": 24
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "3(n + 2)",
+     "size": 22
+    }
+   ],
+   "frames": [
+    {
+     "md": "3(n + 2) means three lots of “a box and two ones”."
+    },
+    {
+     "md": "Count them up: three boxes and six ones. **3(n + 2) = 3n + 6**. The number outside multiplies **every** term inside.",
+     "set": {
+      "r": {
+       "text": "3(n + 2) = 3n + 6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "expand-q",
+   "type": "input",
+   "prompt": "Multiply out **{=a}(n + {=b})**. It's {=a}n + ?: give the number.",
+   "answer": "=a*b",
+   "explain": "{=a} × {=b} = {=a*b}. The {=a} multiplies both the n and the {=b}.",
+   "vars": {
+    "a": [
+     2,
+     4,
+     5
+    ],
+    "b": [
+     3,
+     6
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=b",
+     "feedback": "The {=a} multiplies the {=b} as well."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Terms with the same letter are {{like}} terms, and they can be added. To multiply out a bracket, multiply {{every}} term inside by the number outside.",
+   "distractors": [
+    "unlike",
+    "one"
+   ],
+   "explain": "Boxes add to boxes, ones add to ones.",
+   "label": "The rule"
+  },
+  {
+   "id": "own",
+   "type": "order",
+   "prompt": "The trick: add 3, double, subtract 4, halve, take away n. Starting from n, put what you have after each step in order.",
+   "items": [
+    "n + 3",
+    "2n + 6",
+    "2n + 2",
+    "n + 1",
+    "1"
+   ],
+   "explain": "Each line is the one before with one step done to it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does the trick give 1 for every starting number?",
+   "options": [
+    "The steps cancel the number out: n + 1 − n = 1",
+    "Most people pick the same number",
+    "It only works for small whole numbers"
+   ],
+   "answer": 0,
+   "explain": "Follow a letter through instead of a number, and you can see the n disappear at the end.",
+   "feedback": [
+    null,
+    "It works whatever you pick. The letter n stands for all of them at once.",
+    "It works for every number, fractions and negatives included."
+   ],
+   "review": false,
+   "label": "Back to the trick"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Simplify **5x + x**. The answer is ?x: give the number.",
+   "answer": 6,
+   "explain": "An x on its own is 1x. 5 + 1 = 6.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "The lone x counts as one more: 1x."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Multiply out 2(3 + y).",
+   "options": [
+    "6 + 2y",
+    "6 + y",
+    "5 + 2y"
+   ],
+   "answer": 0,
+   "explain": "2 × 3 = 6 and 2 × y = 2y.",
+   "feedback": [
+    null,
+    "The y gets multiplied by 2 as well.",
+    "2 × 3 is 6, not 5."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Simplify **7a − 2a**. The answer is ?a: give the number.",
+   "answer": 5,
+   "explain": "Seven of them take away two of them.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "3x + 4 simplifies to 7x.",
+   "answer": false,
+   "explain": "3x counts x's and 4 is a plain number. They aren't like terms, so it stays 3x + 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A new trick: think of a number, double it, add 10, halve it, take away your number. What do you always get?",
+   "options": [
+    "5",
+    "10",
+    "Your own number back"
+   ],
+   "answer": 0,
+   "explain": "2n + 10, halved, is n + 5. Take away n and 5 is left.",
+   "feedback": [
+    null,
+    "Halving turns the 10 into 5.",
+    "The last step removes your number."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Multiply out **5(n + 2)**. It's 5n + ?: give the number.",
+   "answer": 10,
+   "explain": "5 × 2 = 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Simplify 4b + 2 + b + 3.",
+   "options": [
+    "5b + 5",
+    "10b",
+    "4b + 5"
+   ],
+   "answer": 0,
+   "explain": "4b + b = 5b, and 2 + 3 = 5.",
+   "feedback": [
+    null,
+    "Plain numbers can't join the b terms.",
+    "The lone b counts too: 4b + b is 5b."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

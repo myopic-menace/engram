@@ -1,0 +1,1009 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "door",
+   "type": "scene",
+   "title": "A door above the ground",
+   "alt": "A library door two feet above the ground, with a short, steep ramp up to it.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 196H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "porch",
+     "shape": "path",
+     "d": "M216 116H308Q312 116 312 120V192Q312 196 308 196H216Q212 196 212 192V120Q212 116 216 116Z",
+     "color": "slate"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M244 50H280Q284 50 284 54V112Q284 116 280 116H244Q240 116 240 112V54Q240 50 244 50Z",
+     "color": "sand"
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 262,
+     "y": 162,
+     "text": "2 feet up",
+     "size": 15
+    },
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M112 196L212 196L212 116Z",
+     "color": "sand"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 122,
+     "y": 138,
+     "text": "too steep",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "rl",
+     "shape": "text",
+     "x": 116,
+     "y": 60,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "ql",
+     "shape": "text",
+     "x": 116,
+     "y": 86,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "A library door is **2 feet** above the ground, and a wheelchair has to get up to it. A short ramp like this one would be far too steep."
+    },
+    {
+     "md": "US accessibility rules, the ADA standards, limit a ramp to **1 inch of rise for every 12 inches along**. How long does this ramp have to be?",
+     "set": {
+      "rp": {
+       "o": 0
+      },
+      "st": {
+       "o": 0
+      },
+      "rl": {
+       "text": "1 up for every 12 along"
+      },
+      "ql": {
+       "text": "how long a ramp?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steep",
+   "type": "scene",
+   "title": "Steepness has a number",
+   "alt": "A ramp on a grid, drawn as a right triangle. It goes 4 along and 2 up, so its slope is 2 divided by 4.",
+   "items": [
+    {
+     "id": "gd",
+     "shape": "path",
+     "d": "M70 216V96M110 216V96M150 216V96M190 216V96M230 216V96M270 216V96M70 216H270M70 176H270M70 136H270M70 96H270",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "lg0",
+     "shape": "path",
+     "d": "M70 216H230V136",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "sl0",
+     "shape": "path",
+     "d": "M70 216L230 136",
+     "color": "mint",
+     "line": 4.5
+    },
+    {
+     "id": "lg1",
+     "shape": "path",
+     "d": "M70 216H190V96",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "sl1",
+     "shape": "path",
+     "d": "M70 216L190 96",
+     "color": "mint",
+     "line": 4.5,
+     "o": 0
+    },
+    {
+     "id": "lg2",
+     "shape": "path",
+     "d": "M70 216H230V176",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "sl2",
+     "shape": "path",
+     "d": "M70 216L230 176",
+     "color": "mint",
+     "line": 4.5,
+     "o": 0
+    },
+    {
+     "id": "lg3",
+     "shape": "path",
+     "d": "M70 216H270V204",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "sl3",
+     "shape": "path",
+     "d": "M70 216L270 204",
+     "color": "mint",
+     "line": 4.5,
+     "o": 0
+    },
+    {
+     "id": "run",
+     "shape": "text",
+     "x": 150,
+     "y": 238,
+     "text": "run 4",
+     "size": 14
+    },
+    {
+     "id": "rise",
+     "shape": "text",
+     "x": 240,
+     "y": 181,
+     "text": "rise 2",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 38,
+     "text": "",
+     "size": 20
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "How steep is a ramp? Measure two things: how far it goes **up**, called the rise, and how far it goes **along**, called the run."
+    },
+    {
+     "md": "Divide them: **slope = rise ÷ run**. Up 2 for 4 along is a slope of 2 ÷ 4 = **0.5**: half a step up for every step along.",
+     "set": {
+      "lg1": {
+       "o": 0
+      },
+      "lg2": {
+       "o": 0
+      },
+      "lg3": {
+       "o": 0
+      },
+      "sl1": {
+       "o": 0
+      },
+      "sl2": {
+       "o": 0
+      },
+      "sl3": {
+       "o": 0
+      },
+      "lg0": {
+       "o": 1
+      },
+      "sl0": {
+       "o": 1
+      },
+      "run": {
+       "x": 150,
+       "text": "run 4"
+      },
+      "rise": {
+       "x": 240,
+       "y": 181,
+       "text": "rise 2"
+      },
+      "r": {
+       "text": "slope = rise ÷ run"
+      },
+      "r2": {
+       "text": "2 ÷ 4 = 0.5"
+      }
+     }
+    },
+    {
+     "md": "Up 3 for 3 along: slope = 3 ÷ 3 = **1**. The bigger the slope, the steeper the climb.",
+     "set": {
+      "lg0": {
+       "o": 0
+      },
+      "lg2": {
+       "o": 0
+      },
+      "lg3": {
+       "o": 0
+      },
+      "sl0": {
+       "o": 0
+      },
+      "sl2": {
+       "o": 0
+      },
+      "sl3": {
+       "o": 0
+      },
+      "lg1": {
+       "o": 1
+      },
+      "sl1": {
+       "o": 1
+      },
+      "run": {
+       "x": 130,
+       "text": "run 3"
+      },
+      "rise": {
+       "x": 200,
+       "y": 161,
+       "text": "rise 3"
+      },
+      "r": {
+       "text": "slope = rise ÷ run"
+      },
+      "r2": {
+       "text": "3 ÷ 3 = 1"
+      }
+     }
+    },
+    {
+     "md": "Up 1 for 4 along: slope = 1 ÷ 4 = **0.25**. A flat floor doesn't rise at all, so its slope is 0.",
+     "set": {
+      "lg0": {
+       "o": 0
+      },
+      "lg1": {
+       "o": 0
+      },
+      "lg3": {
+       "o": 0
+      },
+      "sl0": {
+       "o": 0
+      },
+      "sl1": {
+       "o": 0
+      },
+      "sl3": {
+       "o": 0
+      },
+      "lg2": {
+       "o": 1
+      },
+      "sl2": {
+       "o": 1
+      },
+      "run": {
+       "x": 150,
+       "text": "run 4"
+      },
+      "rise": {
+       "x": 240,
+       "y": 201,
+       "text": "rise 1"
+      },
+      "r": {
+       "text": "slope = rise ÷ run"
+      },
+      "r2": {
+       "text": "1 ÷ 4 = 0.25"
+      }
+     }
+    },
+    {
+     "md": "Road signs give slope as a percent, called the **grade**. A 6% grade means 6 feet up for every 100 along: a slope of 0.06.",
+     "set": {
+      "lg0": {
+       "o": 0
+      },
+      "lg1": {
+       "o": 0
+      },
+      "lg2": {
+       "o": 0
+      },
+      "sl0": {
+       "o": 0
+      },
+      "sl1": {
+       "o": 0
+      },
+      "sl2": {
+       "o": 0
+      },
+      "lg3": {
+       "o": 1
+      },
+      "sl3": {
+       "o": 1
+      },
+      "run": {
+       "x": 170,
+       "text": "100 along"
+      },
+      "rise": {
+       "x": 280,
+       "y": 215,
+       "text": "6 up"
+      },
+      "r": {
+       "text": "a 6% grade"
+      },
+      "r2": {
+       "text": "6 ÷ 100 = 0.06"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "slope1",
+   "type": "input",
+   "prompt": "A ramp rises **3 feet** over a run of **6 feet**. What is its slope?",
+   "answer": 0.5,
+   "explain": "Slope = rise ÷ run = 3 ÷ 6 = 0.5.",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That's run ÷ rise. Slope is rise ÷ run: 3 ÷ 6."
+    }
+   ]
+  },
+  {
+   "id": "steepest",
+   "type": "choice",
+   "prompt": "Which ramp is the steepest?",
+   "options": [
+    "Up 3 for every 4 along",
+    "Up 2 for every 4 along",
+    "Up 2 for every 8 along"
+   ],
+   "answer": 0,
+   "explain": "3 ÷ 4 = 0.75, the biggest slope. The others are 0.5 and 0.25.",
+   "feedback": [
+    null,
+    "2 ÷ 4 = 0.5. One of the others is steeper.",
+    "2 ÷ 8 = 0.25: the gentlest of the three."
+   ],
+   "review": false
+  },
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "Back to the door",
+   "alt": "The ramp drawn to scale: 24 feet along for 2 feet up, a long, shallow wedge.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M12 176H328",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "porch",
+     "shape": "path",
+     "d": "M264 160H322Q324 160 324 162V174Q324 176 322 176H264Q262 176 262 174V162Q262 160 264 160Z",
+     "color": "slate"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M285 104H303Q306 104 306 107V157Q306 160 303 160H285Q282 160 282 157V107Q282 104 285 104Z",
+     "color": "sand"
+    },
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M70 176L262 176L262 160Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 38,
+     "text": "1 up for every 12 along",
+     "size": 18
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "2 feet up → 24 feet along",
+     "size": 18,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 166,
+     "y": 200,
+     "text": "24 feet along",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "lu",
+     "shape": "text",
+     "x": 293,
+     "y": 200,
+     "text": "2 feet up",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The rule, 1 up for every 12 along, is a slope of 1 ÷ 12. That's about 0.08: very gentle."
+    },
+    {
+     "md": "A ratio works in any unit: 1 **foot** up needs 12 **feet** along. The door is 2 feet up, so the ramp needs 2 × 12 = **24 feet** of run.",
+     "set": {
+      "rp": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "la": {
+       "o": 1
+      },
+      "lu": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Here it is to scale: a long, shallow wedge. That's why ramps so often fold back on themselves. 24 feet in a straight line doesn't fit in front of many buildings."
+    }
+   ]
+  },
+  {
+   "id": "rule12",
+   "type": "input",
+   "prompt": "Same rule: 1 up for every 12 along. A doorway is **3 feet** off the ground. How many feet of run does its ramp need?",
+   "answer": 36,
+   "explain": "Each foot up needs 12 feet along: 3 × 12 = 36.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 15,
+     "feedback": "Multiply, don't add: every foot up needs its own 12 feet along."
+    },
+    {
+     "answer": 4,
+     "feedback": "That divides. Each foot up needs 12 feet along, so multiply."
+    }
+   ]
+  },
+  {
+   "id": "two-points",
+   "type": "scene",
+   "title": "The slope of a line on a graph",
+   "alt": "The plumber's line with two points marked, (1, 90) and (3, 170). Between them the line runs 2 along and rises 80.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M96 220V16M142 220V16M188 220V16M234 220V16M280 220V16M326 220V16M50 186H326M50 152H326M50 118H326M50 84H326M50 50H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 96,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 142,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 234,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 280,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 190.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 156.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "150",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 88.2,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 54.2,
+     "text": "250",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "300",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "cost in dollars",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 186L326 22.8",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M96 158.8H188V104.4",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "pa",
+     "shape": "ball",
+     "x": 96,
+     "y": 158.8,
+     "r": 6.5,
+     "color": "amber"
+    },
+    {
+     "id": "pb",
+     "shape": "ball",
+     "x": 188,
+     "y": 104.4,
+     "r": 6.5,
+     "color": "amber"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 96,
+     "y": 181.8,
+     "text": "(1, 90)",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 178,
+     "y": 94.4,
+     "text": "(3, 170)",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "rn",
+     "shape": "text",
+     "x": 153.5,
+     "y": 176.8,
+     "text": "run 2",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "rs",
+     "shape": "text",
+     "x": 197,
+     "y": 136.6,
+     "text": "rise 80",
+     "size": 13,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 63.8,
+     "y": 35,
+     "text": "",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A line on a graph has a slope too. Pick any two points on it. Here: (1, 90) and (3, 170)."
+    },
+    {
+     "md": "The **run** is the change in x: 3 − 1 = 2 hours. The **rise** is the change in y: 170 − 90 = 80 dollars.",
+     "set": {
+      "lg": {
+       "o": 1
+      },
+      "rn": {
+       "o": 1
+      },
+      "rs": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Slope = 80 ÷ 2 = **40**. That's the plumber's \\$40 an hour. On a graph, the slope is the **rate**: how much y changes for each 1 of x.",
+     "set": {
+      "r": {
+       "text": "slope = 80 ÷ 2 = 40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "input",
+   "prompt": "A line passes through (1, {=a}) and (3, {=a+2*m}). What is its slope?",
+   "answer": "=m",
+   "explain": "Rise: {=a+2*m} − {=a} = {=2*m}. Run: 3 − 1 = 2. Slope = {=2*m} ÷ 2 = {=m}.",
+   "vars": {
+    "a": [
+     4,
+     6,
+     10
+    ],
+    "m": [
+     3,
+     5,
+     7
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=2*m",
+     "feedback": "That's the rise. Divide it by the run, which is 2."
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "type": "choice",
+   "prompt": "A graph shows your pay against the hours you work. The line's slope is 18. What does that tell you?",
+   "options": [
+    "You earn \\$18 for each hour",
+    "You worked 18 hours",
+    "You started with \\$18"
+   ],
+   "answer": 0,
+   "explain": "Slope is the rate: how much the pay rises for each 1 hour along.",
+   "feedback": [
+    null,
+    "Hours are read along the x-axis. The slope is how fast the pay climbs.",
+    "A starting amount is where the line meets the y-axis, not its slope."
+   ]
+  },
+  {
+   "id": "tilt",
+   "type": "graph",
+   "md": "This line goes through the origin: y = mx. The slider is its slope, m. **Tilt the line until it passes through the point (4, 6).**",
+   "x": [
+    -0.7,
+    6.4
+   ],
+   "y": [
+    -0.9,
+    8.4
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "m",
+     "label": "slope",
+     "min": 0,
+     "max": 3,
+     "value": 0.5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "m*x",
+     "color": "#9FE9DC"
+    }
+   ],
+   "points": [
+    {
+     "x": "4",
+     "y": "6",
+     "color": "#FFD98F",
+     "label": "(4, 6)"
+    }
+   ],
+   "goal": {
+    "expr": "4*m",
+    "equals": 6,
+    "tolerance": 0.04,
+    "text": "Pass through (4, 6)"
+   },
+   "explain": "From the origin to (4, 6) the line rises 6 over a run of 4. Slope = 6 ÷ 4 = 1.5."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Slope = {{rise}} ÷ {{run}}. On a graph, the rise is the change in y and the run is the change in {{x}}. The slope is the rate.",
+   "distractors": [
+    "length",
+    "area"
+   ],
+   "explain": "Up divided by along. Steeper means a bigger number.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The door is 2 feet up, and the rule is 1 up for every 12 along. How long must the ramp run?",
+   "options": [
+    "24 feet",
+    "14 feet",
+    "6 feet"
+   ],
+   "answer": 0,
+   "explain": "Each foot up needs 12 feet along: 2 × 12 = 24.",
+   "feedback": [
+    null,
+    "That adds 2 and 12. Each foot up needs 12 feet along, so multiply.",
+    "That divides 12 by 2. Multiply instead: 2 × 12."
+   ],
+   "review": false,
+   "label": "Back to the ramp"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A hill climbs **30 feet** over **100 feet** along. What is its slope, as a decimal?",
+   "answer": 0.3,
+   "explain": "30 ÷ 100 = 0.3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Road signs give slope as a percent, the grade. A slope of 0.06 is a grade of…",
+   "options": [
+    "6%",
+    "0.6%",
+    "60%"
+   ],
+   "answer": 0,
+   "explain": "Multiply by 100: 6 feet up for every 100 along.",
+   "feedback": [
+    null,
+    "0.06 is 6 hundredths, which is 6%.",
+    "60% would be a slope of 0.6: far steeper than any highway."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A line passes through (0, 3) and (2, 11). What is its slope?",
+   "answer": 4,
+   "explain": "Rise: 11 − 3 = 8. Run: 2 − 0 = 2. Slope = 8 ÷ 2 = 4.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "That's the rise. Divide it by the run, 2."
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A flat road has a slope of 0.",
+   "answer": true,
+   "explain": "It doesn't rise at all: 0 ÷ any run is 0.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A line passes through (1, 5) and (4, 5). What is its slope?",
+   "options": [
+    "0",
+    "5",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "The y doesn't change, so the rise is 0. The line is flat.",
+   "feedback": [
+    null,
+    "5 is the height of the line, not how fast it climbs.",
+    "3 is the run. The rise is 0."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "The rule is 1 up for every 12 along. A ramp has **60 feet** of run. How many feet can it rise?",
+   "answer": 5,
+   "explain": "60 ÷ 12 = 5.",
+   "pool": true,
+   "review": false,
+   "unit": "feet"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A phone plan's cost line passes through (2, 50) and (5, 80): gigabytes across, dollars up. What does each extra gigabyte cost?",
+   "options": [
+    "\\$10",
+    "\\$30",
+    "\\$16"
+   ],
+   "answer": 0,
+   "explain": "Rise: 80 − 50 = 30. Run: 5 − 2 = 3. Slope = 30 ÷ 3 = 10 dollars per gigabyte.",
+   "feedback": [
+    null,
+    "That's the rise for 3 gigabytes. Divide by 3.",
+    "That's 80 ÷ 5. Use the change between the two points."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

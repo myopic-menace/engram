@@ -1,0 +1,820 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fence",
+   "type": "scene",
+   "title": "One roll of fence",
+   "alt": "A long thin garden, 18 feet by 2 feet, then a wider one, 15 feet by 5. Both use 40 feet of fence.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M111 105H229Q233 105 233 109V115Q233 119 229 119H111Q107 119 107 115V109Q107 105 111 105Z",
+     "color": "leaf"
+    },
+    {
+     "id": "f0",
+     "shape": "path",
+     "d": "M111 105H229Q233 105 233 109V115Q233 119 229 119H111Q107 119 107 115V109Q107 105 111 105Z",
+     "color": "sand",
+     "line": 3
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M121.5 94.5H218.5Q222.5 94.5 222.5 98.5V125.5Q222.5 129.5 218.5 129.5H121.5Q117.5 129.5 117.5 125.5V98.5Q117.5 94.5 121.5 94.5Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "d": "M121.5 94.5H218.5Q222.5 94.5 222.5 98.5V125.5Q222.5 129.5 218.5 129.5H121.5Q117.5 129.5 117.5 125.5V98.5Q117.5 94.5 121.5 94.5Z",
+     "color": "sand",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "dm",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "18 feet by 2 feet",
+     "size": 16
+    },
+    {
+     "id": "ar",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "36 square feet",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "40 feet of fence",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You have **40 feet** of fence for a rectangular garden. Make it 18 feet by 2 and it uses every foot, but holds just 36 square feet."
+    },
+    {
+     "md": "Make it 15 by 5 instead: the same 40 feet of fence, but 75 square feet of garden. Which rectangle holds the **most**?",
+     "set": {
+      "g0": {
+       "o": 0
+      },
+      "f0": {
+       "o": 0
+      },
+      "g1": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "dm": {
+       "text": "15 feet by 5 feet"
+      },
+      "ar": {
+       "text": "75 square feet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "type": "scene",
+   "title": "One letter is enough",
+   "alt": "A rectangle with width w and length 20 − w. Its area is w(20 − w). A table of widths and areas peaks at 100 when w is 10.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M88 40H230Q234 40 234 44V96Q234 100 230 100H88Q84 100 84 96V44Q84 40 88 40Z",
+     "color": "leaf"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M88 40H230Q234 40 234 44V96Q234 100 230 100H88Q84 100 84 96V44Q84 40 88 40Z",
+     "color": "sand",
+     "line": 3
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 72,
+     "y": 76,
+     "text": "w",
+     "size": 18,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 159,
+     "y": 30,
+     "text": "20 − w",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "fm",
+     "shape": "text",
+     "x": 170,
+     "y": 142,
+     "text": "",
+     "size": 22
+    },
+    {
+     "id": "tw0",
+     "shape": "text",
+     "x": 30,
+     "y": 192,
+     "text": "w",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ta0",
+     "shape": "text",
+     "x": 30,
+     "y": 226,
+     "text": "A",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tw1",
+     "shape": "text",
+     "x": 80,
+     "y": 192,
+     "text": "2",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta1",
+     "shape": "text",
+     "x": 80,
+     "y": 226,
+     "text": "36",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "tw2",
+     "shape": "text",
+     "x": 124,
+     "y": 192,
+     "text": "5",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta2",
+     "shape": "text",
+     "x": 124,
+     "y": 226,
+     "text": "75",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "tw3",
+     "shape": "text",
+     "x": 168,
+     "y": 192,
+     "text": "8",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta3",
+     "shape": "text",
+     "x": 168,
+     "y": 226,
+     "text": "96",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "tw4",
+     "shape": "text",
+     "x": 212,
+     "y": 192,
+     "text": "10",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta4",
+     "shape": "text",
+     "x": 212,
+     "y": 226,
+     "text": "100",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tw5",
+     "shape": "text",
+     "x": 258,
+     "y": 192,
+     "text": "12",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta5",
+     "shape": "text",
+     "x": 258,
+     "y": 226,
+     "text": "96",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "tw6",
+     "shape": "text",
+     "x": 304,
+     "y": 192,
+     "text": "15",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "ta6",
+     "shape": "text",
+     "x": 304,
+     "y": 226,
+     "text": "75",
+     "size": 16,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Call the width **w**. Two widths and two lengths make 40 feet, so one width plus one length is 20. That makes the length **20 − w**."
+    },
+    {
+     "md": "Area is width times length: **A = w(20 − w)**. Multiplied out, that's 20w − w²: a quadratic.",
+     "set": {
+      "fm": {
+       "text": "A = w(20 − w)"
+      }
+     }
+    },
+    {
+     "md": "Try some widths. The area climbs to 100, then comes back down the same way it went up. A parabola again.",
+     "set": {
+      "tw0": {
+       "o": 1
+      },
+      "ta0": {
+       "o": 1
+      },
+      "tw1": {
+       "o": 1
+      },
+      "ta1": {
+       "o": 1
+      },
+      "tw2": {
+       "o": 1
+      },
+      "ta2": {
+       "o": 1
+      },
+      "tw3": {
+       "o": 1
+      },
+      "ta3": {
+       "o": 1
+      },
+      "tw4": {
+       "o": 1
+      },
+      "ta4": {
+       "o": 1
+      },
+      "tw5": {
+       "o": 1
+      },
+      "ta5": {
+       "o": 1
+      },
+      "tw6": {
+       "o": 1
+      },
+      "ta6": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "type": "input",
+   "prompt": "A = w(20 − w). What is the area when w = {=w}?",
+   "answer": "=w*(20-w)",
+   "explain": "The length is 20 − {=w} = {=20-w}. Then {=w} × {=20-w} = {=w*(20-w)}.",
+   "vars": {
+    "w": [
+     3,
+     4,
+     6
+    ]
+   },
+   "unit": "square feet"
+  },
+  {
+   "id": "peak",
+   "type": "scene",
+   "title": "The top of the arch",
+   "alt": "A graph of area against width: an arch from 0 to 20 that peaks at a width of 10, where the area is 100 square feet.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 179.2H326M50 138.4H326M50 97.6H326M50 56.8H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "15",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 183.4,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 142.6,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 101.8,
+     "text": "60",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 61,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "width in feet",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "area in square feet",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L55.8 203.4L61.5 187.4L67.2 172.2L73 157.7L78.8 143.9L84.5 130.8L90.2 118.4L96 106.7L101.8 95.7L107.5 85.4L113.2 75.9L119 67L124.8 58.9L130.5 51.4L136.2 44.7L142 38.7L147.8 33.4L153.5 28.8L159.2 24.9L165 21.7L170.8 19.2L176.5 17.4L182.2 16.4L188 16L193.8 16.4L199.5 17.4L205.2 19.2L211 21.7L216.8 24.9L222.5 28.8L228.2 33.4L234 38.7L239.8 44.7L245.5 51.4L251.2 58.9L257 67L262.8 75.9L268.5 85.4L274.2 95.7L280 106.7L285.8 118.4L291.5 130.8L297.2 143.9L303 157.7L308.8 172.2L314.5 187.4L320.2 203.4L326 220",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "md",
+     "shape": "path",
+     "d": "M188 220V16",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "r0",
+     "shape": "ball",
+     "x": 50,
+     "y": 220,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r1",
+     "shape": "ball",
+     "x": 326,
+     "y": 220,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 188,
+     "y": 203.7,
+     "text": "no garden at 0 or at 20",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "vx",
+     "shape": "ball",
+     "x": 188,
+     "y": 16,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 197,
+     "y": 77.2,
+     "text": "10 by 10",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 197,
+     "y": 95.2,
+     "text": "100 sq ft",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot area against width. It's an arch: a parabola that opens downward."
+    },
+    {
+     "md": "Its roots are w = 0 and w = 20. No width, or no length: either way there's no garden.",
+     "set": {
+      "r0": {
+       "o": 1
+      },
+      "r1": {
+       "o": 1
+      },
+      "rt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The vertex is halfway between the roots: **w = 10**. Then the length is 10 too. The best rectangle is a **square**: 100 square feet.",
+     "set": {
+      "rt": {
+       "o": 0
+      },
+      "md": {
+       "o": 1
+      },
+      "vx": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Finding the top of a curve is how you find the **most** of something: the biggest area, the best price, the longest throw. Calculus is built on that idea."
+    }
+   ]
+  },
+  {
+   "id": "sixty",
+   "type": "input",
+   "prompt": "Now you have 60 feet of fence, so width + length = 30 and A = w(30 − w). Which width gives the biggest area?",
+   "answer": 15,
+   "explain": "The roots are w = 0 and w = 30. The vertex is halfway: w = 15.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "At w = 30 the length is 0, and so is the area. Go halfway."
+    }
+   ]
+  },
+  {
+   "id": "sixty-area",
+   "type": "input",
+   "prompt": "With 60 feet of fence the best garden is 15 feet by 15 feet. What is its area?",
+   "answer": 225,
+   "explain": "15 × 15 = 225.",
+   "review": false,
+   "unit": "square feet"
+  },
+  {
+   "id": "wall",
+   "type": "graph",
+   "md": "Build against the house and the wall is a free side: three sides of fence, so the area is w(40 − 2w). **Slide the width to get the biggest garden you can.**",
+   "x": [
+    -1.6,
+    21.6
+   ],
+   "y": [
+    -22,
+    225
+   ],
+   "gridX": 5,
+   "gridY": 50,
+   "yLabel": "sq ft",
+   "params": [
+    {
+     "name": "w",
+     "label": "width",
+     "min": 0,
+     "max": 20,
+     "value": 4
+    }
+   ],
+   "plots": [
+    {
+     "name": "a",
+     "expr": "x*(40-2x)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "20"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "w",
+     "y": "a(w)",
+     "color": "#FFD98F",
+     "drag": "w",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "area",
+     "expr": "a(w)",
+     "digits": 0,
+     "unit": "sq ft"
+    },
+    {
+     "label": "along the wall",
+     "expr": "40-2w",
+     "digits": 0,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "a(w)",
+    "above": 199.9,
+    "text": "Reach the biggest area"
+   },
+   "explain": "w(40 − 2w) is zero at w = 0 and w = 20, so its top is at w = 10: a 10 by 20 garden, 200 square feet. The free wall doubles the garden."
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why does a quadratic have a biggest value, when a rising straight line doesn't?",
+   "options": [
+    "A parabola turns around at its vertex; a line keeps going",
+    "A quadratic has bigger numbers in it",
+    "A line has no roots"
+   ],
+   "answer": 0,
+   "explain": "The arch climbs, tops out and comes back down. The top is the biggest value.",
+   "feedback": [
+    null,
+    "Size of the numbers isn't it. The shape turns around.",
+    "Lines usually do have a root. What they lack is a turning point."
+   ],
+   "review": false
+  },
+  {
+   "id": "price",
+   "type": "input",
+   "prompt": "A lemonade stand takes in x(12 − x) dollars a day when it charges x dollars a cup. What price brings in the most money?",
+   "answer": 6,
+   "explain": "x(12 − x) is zero at x = 0 and x = 12. The most is halfway between: \\$6.",
+   "unit": "dollars"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "To find the most of a quadratic like w(20 − w), find its two {{roots}}, then go {{halfway}} between them to the {{vertex}}.",
+   "distractors": [
+    "slopes",
+    "origin"
+   ],
+   "explain": "Zero at both ends, the most in the middle.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "With 40 feet of fence, which rectangle holds the most garden?",
+   "options": [
+    "A 10 by 10 square: 100 square feet",
+    "A 15 by 5 rectangle: 75 square feet",
+    "They all hold the same"
+   ],
+   "answer": 0,
+   "explain": "A = w(20 − w) peaks halfway between its roots, at w = 10.",
+   "feedback": [
+    null,
+    "That one uses the same fence but holds 25 square feet less.",
+    "Same fence, different areas: 36, 75, 96, 100."
+   ],
+   "review": false,
+   "label": "Back to the garden"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A = w(10 − w). Which w gives the biggest A?",
+   "answer": 5,
+   "explain": "The roots are 0 and 10. Halfway is 5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "y = x(8 − x) is zero at x = 0 and at x = ?",
+   "answer": 8,
+   "explain": "The second piece, 8 − x, is zero when x = 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "You have 20 feet of fence for a rectangle. What is the biggest area you can enclose?",
+   "options": [
+    "25 square feet, from a 5 by 5 square",
+    "24 square feet, from a 6 by 4",
+    "16 square feet, from an 8 by 2"
+   ],
+   "answer": 0,
+   "explain": "Width + length = 10, so A = w(10 − w), which peaks at w = 5.",
+   "feedback": [
+    null,
+    "Close, but the square beats it by 1.",
+    "Long and thin wastes the fence."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Two rectangles with the same distance around always have the same area.",
+   "answer": false,
+   "explain": "18 by 2 and 10 by 10 both use 40 feet of fence, but hold 36 and 100 square feet.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A ball's height is 16t(3 − t). When is it highest?",
+   "options": [
+    "At 1.5 seconds",
+    "At 3 seconds",
+    "At 16 seconds"
+   ],
+   "answer": 0,
+   "explain": "Halfway between the roots, 0 and 3.",
+   "feedback": [
+    null,
+    "At 3 seconds it lands.",
+    "16 is a multiplier in the formula, not a time."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Against a wall, 20 feet of fence covers three sides: A = w(20 − 2w), which is zero at w = 0 and w = 10. Which w gives the most area?",
+   "answer": 5,
+   "explain": "Halfway between 0 and 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "A = w(10 − w) is biggest at w = 5. What is that biggest area?",
+   "answer": 25,
+   "explain": "5 × (10 − 5) = 25.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

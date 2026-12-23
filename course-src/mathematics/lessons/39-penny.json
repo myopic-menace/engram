@@ -1,0 +1,820 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "offer",
+   "type": "scene",
+   "title": "Pick one",
+   "alt": "Two cards: one million dollars today, or one cent on day 1 that doubles every day until day 30.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M42 50H146Q160 50 160 64V132Q160 146 146 146H42Q28 146 28 132V64Q28 50 42 50Z",
+     "color": "sand"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 94,
+     "y": 92,
+     "text": "$1,000,000",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 94,
+     "y": 122,
+     "text": "today",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M194 50H298Q312 50 312 64V132Q312 146 298 146H194Q180 146 180 132V64Q180 50 194 50Z",
+     "color": "mint"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 246,
+     "y": 92,
+     "text": "1¢ on day 1",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 246,
+     "y": 122,
+     "text": "doubling to day 30",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pick one. **\\$1 million** today, or a single **penny** on day 1 that doubles every day until day 30."
+    },
+    {
+     "md": "Most people grab the million. Should they? To find out, you need to know how a doubling list grows.",
+     "set": {
+      "r": {
+       "text": "which is worth more?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kinds",
+   "type": "scene",
+   "title": "Two ways a list can grow",
+   "alt": "Two lists. 5, 8, 11, 14 adds 3 each step: arithmetic. 1, 2, 4, 8, 16 doubles each step: geometric.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 56,
+     "y": 82,
+     "text": "5",
+     "size": 22
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 116,
+     "y": 82,
+     "text": "8",
+     "size": 22
+    },
+    {
+     "id": "ap1",
+     "shape": "text",
+     "x": 86,
+     "y": 54,
+     "text": "+3",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 176,
+     "y": 82,
+     "text": "11",
+     "size": 22
+    },
+    {
+     "id": "ap2",
+     "shape": "text",
+     "x": 146,
+     "y": 54,
+     "text": "+3",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 236,
+     "y": 82,
+     "text": "14",
+     "size": 22
+    },
+    {
+     "id": "ap3",
+     "shape": "text",
+     "x": 206,
+     "y": 54,
+     "text": "+3",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 28,
+     "y": 116,
+     "text": "arithmetic: add the same amount",
+     "size": 13,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "g0",
+     "shape": "text",
+     "x": 56,
+     "y": 186,
+     "text": "1",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "text",
+     "x": 116,
+     "y": 186,
+     "text": "2",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "gp1",
+     "shape": "text",
+     "x": 86,
+     "y": 158,
+     "text": "× 2",
+     "size": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "text",
+     "x": 176,
+     "y": 186,
+     "text": "4",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "gp2",
+     "shape": "text",
+     "x": 146,
+     "y": 158,
+     "text": "× 2",
+     "size": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g3",
+     "shape": "text",
+     "x": 236,
+     "y": 186,
+     "text": "8",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "gp3",
+     "shape": "text",
+     "x": 206,
+     "y": 158,
+     "text": "× 2",
+     "size": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g4",
+     "shape": "text",
+     "x": 296,
+     "y": 186,
+     "text": "16",
+     "size": 22,
+     "o": 0
+    },
+    {
+     "id": "gp4",
+     "shape": "text",
+     "x": 266,
+     "y": 158,
+     "text": "× 2",
+     "size": 13,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "gn",
+     "shape": "text",
+     "x": 28,
+     "y": 220,
+     "text": "geometric: multiply by the same amount",
+     "size": 13,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A list of numbers that follows a rule is a **sequence**. Add the same amount each step, as in 5, 8, 11, 14, and it's an **arithmetic** sequence."
+    },
+    {
+     "md": "Multiply by the same amount each step, as in 1, 2, 4, 8, 16, and it's a **geometric** sequence.",
+     "set": {
+      "g0": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "gp1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "gp2": {
+       "o": 1
+      },
+      "g3": {
+       "o": 1
+      },
+      "gp3": {
+       "o": 1
+      },
+      "g4": {
+       "o": 1
+      },
+      "gp4": {
+       "o": 1
+      },
+      "gn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "An arithmetic sequence is a straight line taken one step at a time. To jump to its 10th term, start at 5 and add nine 3s: 5 + 27 = **32**."
+    },
+    {
+     "md": "A geometric sequence is an exponential curve taken one step at a time. It's the same race as before: adding against multiplying."
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which of these is a geometric sequence?",
+   "options": [
+    "3, 6, 12, 24",
+    "3, 6, 9, 12",
+    "3, 5, 8, 12"
+   ],
+   "answer": 0,
+   "explain": "Each term is the one before times 2.",
+   "feedback": [
+    null,
+    "That adds 3 each time: arithmetic.",
+    "The steps are +2, +3, +4: neither kind."
+   ]
+  },
+  {
+   "id": "next-a",
+   "type": "input",
+   "prompt": "An arithmetic sequence starts 7, 11, 15. What comes next?",
+   "answer": 19,
+   "explain": "It adds 4 each step: 15 + 4 = 19.",
+   "review": false
+  },
+  {
+   "id": "next-g",
+   "type": "input",
+   "prompt": "A geometric sequence starts 2, 6, 18. What comes next?",
+   "answer": 54,
+   "explain": "It multiplies by 3 each step: 18 × 3 = 54.",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That adds 12. This one multiplies: each term is 3 times the one before."
+    }
+   ]
+  },
+  {
+   "id": "tenth",
+   "type": "input",
+   "prompt": "An arithmetic sequence starts at 4 and adds 5 each step: 4, 9, 14, … What is its 10th term?",
+   "answer": 49,
+   "explain": "Start at 4 and add nine 5s: 4 + 45 = 49.",
+   "mistakes": [
+    {
+     "answer": 54,
+     "feedback": "The 10th term is nine steps from the first, not ten: 4 + 9 × 5."
+    }
+   ]
+  },
+  {
+   "id": "pennies",
+   "type": "scene",
+   "title": "The penny, day by day",
+   "alt": "The penny's value: 1 cent on day 1, about 10 dollars on day 11, about 10,000 dollars on day 21 and over 5 million dollars on day 30.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 53.9,
+     "y": 44,
+     "text": "day 1",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 44,
+     "text": "→ 1¢",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 51.5,
+     "y": 74,
+     "text": "day 2",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 74,
+     "text": "→ 2¢",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 52,
+     "y": 104,
+     "text": "day 3",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 104,
+     "text": "→ 4¢",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "m0l0",
+     "shape": "text",
+     "x": 45.3,
+     "y": 150,
+     "text": "day 11",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m0r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 150,
+     "text": "→ 2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m0r1",
+     "shape": "text",
+     "x": 135.7,
+     "y": 142.8,
+     "text": "10",
+     "size": 11.2,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m0r2",
+     "shape": "text",
+     "x": 153.8,
+     "y": 150,
+     "text": "¢ ≈ $10",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m1l0",
+     "shape": "text",
+     "x": 43,
+     "y": 184,
+     "text": "day 21",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m1r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 184,
+     "text": "→ 2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m1r1",
+     "shape": "text",
+     "x": 135.7,
+     "y": 176.8,
+     "text": "20",
+     "size": 11.2,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m1r2",
+     "shape": "text",
+     "x": 155.2,
+     "y": 184,
+     "text": "¢ ≈ $10,000",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m2l0",
+     "shape": "text",
+     "x": 40.8,
+     "y": 218,
+     "text": "day 30",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m2r0",
+     "shape": "text",
+     "x": 101.8,
+     "y": 218,
+     "text": "→ 2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m2r1",
+     "shape": "text",
+     "x": 135.7,
+     "y": 210.8,
+     "text": "29",
+     "size": 11.2,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "m2r2",
+     "shape": "text",
+     "x": 155.1,
+     "y": 218,
+     "text": "¢ ≈ $5 million",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The penny: 1 cent, 2 cents, 4 cents. Each day is one more doubling, so day 11 has had ten doublings: $2^{10}$ cents."
+    },
+    {
+     "md": "From the paper-folding lesson, $2^{10}$ is about a **thousand**. So day 11 is about 1,000 cents: \\$10. Not impressive yet.",
+     "set": {
+      "m0l0": {
+       "o": 1
+      },
+      "m0r0": {
+       "o": 1
+      },
+      "m0r1": {
+       "o": 1
+      },
+      "m0r2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Ten more doublings multiply by a thousand again. Day 21: about a million cents, **\\$10,000**.",
+     "set": {
+      "m1l0": {
+       "o": 1
+      },
+      "m1r0": {
+       "o": 1
+      },
+      "m1r1": {
+       "o": 1
+      },
+      "m1r2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Day 31 would be a billion cents, \\$10 million. Day 30 is half of that: over **\\$5 million**. Take the penny.",
+     "set": {
+      "m2l0": {
+       "o": 1
+      },
+      "m2r0": {
+       "o": 1
+      },
+      "m2r1": {
+       "o": 1
+      },
+      "m2r2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "day6",
+   "type": "input",
+   "prompt": "The penny sequence runs 1, 2, 4, 8, … cents. How many cents on day 6?",
+   "answer": 32,
+   "explain": "Day 5 is 16, and day 6 doubles it: 32.",
+   "unit": "cents",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "It doubles each day. It doesn't add 2."
+    }
+   ]
+  },
+  {
+   "id": "day11",
+   "type": "choice",
+   "prompt": "$2^{10}$ is about 1,000. On day 11 the penny is worth $2^{10}$ cents. About how much is that?",
+   "options": [
+    "About \\$10",
+    "About \\$1,000",
+    "About 20 cents"
+   ],
+   "answer": 0,
+   "explain": "About 1,000 cents, and 100 cents make a dollar.",
+   "feedback": [
+    null,
+    "1,000 is the number of cents, not dollars.",
+    "That's 2 × 10. $2^{10}$ means ten 2s multiplied together."
+   ]
+  },
+  {
+   "id": "day",
+   "type": "graph",
+   "md": "Here is the penny for its first 12 days. Step the day along. **Find the day it first passes \\$10: 1,024 cents.**",
+   "x": [
+    -0.9,
+    13
+   ],
+   "y": [
+    -170,
+    2300
+   ],
+   "gridX": 1,
+   "gridY": 500,
+   "xLabel": "day",
+   "yLabel": "cents",
+   "params": [
+    {
+     "name": "n",
+     "label": "day",
+     "min": 1,
+     "max": 12,
+     "value": 3,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "name": "c",
+     "expr": "2^(x-1)",
+     "color": "#9FE9DC",
+     "domain": [
+      "1",
+      "12.2"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "n",
+     "y": "c(n)",
+     "color": "#FFD98F",
+     "drag": "n",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "worth",
+     "expr": "c(n)",
+     "digits": 0,
+     "unit": "cents"
+    }
+   ],
+   "goal": {
+    "expr": "c(n)",
+    "equals": 1024,
+    "tolerance": 1,
+    "text": "Reach 1,024 cents"
+   },
+   "explain": "Day 11. For ten days the curve hugs the floor, then it takes off. Each day is worth more than all the days before it added together."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A sequence that adds the same amount each step is {{arithmetic}}. One that multiplies by the same amount is {{geometric}}. Given enough steps, multiplying always beats {{adding}}.",
+   "distractors": [
+    "quadratic",
+    "dividing"
+   ],
+   "explain": "Lines add. Exponentials multiply.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "\\$1 million today, or a penny on day 1 that doubles every day until day 30?",
+   "options": [
+    "The penny: day 30 alone is worth over \\$5 million",
+    "The million: the penny only reaches about \\$10,000",
+    "They come out about the same"
+   ],
+   "answer": 0,
+   "explain": "Day 30 is $2^{29}$ cents: half a billion cents, more than \\$5 million.",
+   "feedback": [
+    null,
+    "\\$10,000 is day 21. Nine more doublings follow.",
+    "The penny ends up more than five times ahead."
+   ],
+   "review": false,
+   "label": "Back to the offer"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "An arithmetic sequence starts 4, 9, 14, 19. What comes next?",
+   "answer": 24,
+   "explain": "It adds 5 each step.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A geometric sequence starts 5, 10, 20, 40. What comes next?",
+   "answer": 80,
+   "explain": "It doubles each step.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A sequence starts at 10 and adds 4 each step. What is its 6th term?",
+   "options": [
+    "30",
+    "34",
+    "24"
+   ],
+   "answer": 0,
+   "explain": "Start at 10 and add five 4s: 10 + 20 = 30.",
+   "feedback": [
+    null,
+    "That adds six 4s. The 6th term is five steps from the first.",
+    "That's 6 × 4. Start from 10 and add five 4s."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "1, 3, 9, 27 is an arithmetic sequence.",
+   "answer": false,
+   "explain": "It multiplies by 3 each step, so it's geometric.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A rumor: each hour, everyone who knows it tells two new people. The number who know goes 1, 3, 9, 27. What kind of sequence is that?",
+   "options": [
+    "Geometric",
+    "Arithmetic",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Each term is 3 times the one before.",
+   "feedback": [
+    null,
+    "Arithmetic would add the same amount each hour.",
+    "There's a steady rule: × 3."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "$2^{10}$ is about a thousand. About how big is $2^{20}$?",
+   "options": [
+    "About a million",
+    "About two thousand",
+    "About twenty thousand"
+   ],
+   "answer": 0,
+   "explain": "Ten more doublings multiply by about a thousand again: 1,000 × 1,000.",
+   "feedback": [
+    null,
+    "Twenty doublings, not two thousands added.",
+    "The exponents add, so the thousands multiply."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "On a \\$40,000 salary you can have a raise of \\$2,000 every year, or a raise of 5% every year. Over a long career, which pays more?",
+   "options": [
+    "The 5% raises",
+    "The \\$2,000 raises",
+    "They stay equal"
+   ],
+   "answer": 0,
+   "explain": "The first raises match, 5% of 40,000 being 2,000. After that each 5% is taken on a bigger salary, and multiplying pulls ahead of adding.",
+   "feedback": [
+    null,
+    "They match in year one, but the percent raises keep growing.",
+    "Only the first year matches."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

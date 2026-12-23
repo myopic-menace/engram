@@ -1,0 +1,846 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "start",
+   "type": "scene",
+   "title": "Seven percent a year",
+   "alt": "1,000 dollars growing 7 percent a year. Adding 70 dollars a year would take over 14 years to double. It really takes about 10.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M50 36H150Q160 36 160 46V76Q160 86 150 86H50Q40 86 40 76V46Q40 36 50 36Z",
+     "color": "sand"
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 100,
+     "y": 68.2,
+     "text": "$1,000",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M190 36H290Q300 36 300 46V76Q300 86 290 86H190Q180 86 180 76V46Q180 36 190 36Z",
+     "color": "mint"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 240,
+     "y": 67.1,
+     "text": "+7% a year",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 176,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Put **\\$1,000** into something that grows **7% a year**. The first year adds \\$70."
+    },
+    {
+     "md": "If it added \\$70 every year, doubling would take more than 14 years. It takes about **10**. Where do the missing years go?",
+     "set": {
+      "a": {
+       "text": "+$70 a year: over 14 years"
+      },
+      "b": {
+       "text": "really: about 10 years"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "compound",
+   "type": "scene",
+   "title": "Growth on the growth",
+   "alt": "Working, year by year: 1,000 becomes 1,070, then about 1,145, then about 1,225. Each year multiplies by 1.07.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 64.1,
+     "y": 56,
+     "text": "year 1",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 56,
+     "text": "→ 1,000 + 70 = 1,070",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 61.8,
+     "y": 96,
+     "text": "year 2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 96,
+     "text": "→ 1,070 + 75 = 1,145",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 62.3,
+     "y": 136,
+     "text": "year 3",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 136,
+     "text": "→ 1,145 + 80 = 1,225",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "f0",
+     "shape": "text",
+     "x": 53.4,
+     "y": 214,
+     "text": "after n years: 1,000 × 1.07",
+     "size": 19,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "text",
+     "x": 279.8,
+     "y": 206.4,
+     "text": "n",
+     "size": 11.8,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Year 1: 7% of \\$1,000 is \\$70. Now you have \\$1,070."
+    },
+    {
+     "md": "Year 2: 7% of **\\$1,070**, about \\$75. Year 3: about \\$80. The growth itself is growing. That's **compounding**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Each year multiplies what you have by **1.07**, the multiplier from the percents unit. After n years: 1,000 × $1.07^{n}$. The letter is up in the exponent, so this is **exponential** growth.",
+     "set": {
+      "f0": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mult",
+   "type": "choice",
+   "prompt": "An amount grows 5% a year. Each year it is multiplied by…",
+   "options": [
+    "1.05",
+    "0.05",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "All of it, plus 5% more: 1 + 0.05 = 1.05.",
+   "feedback": [
+    null,
+    "Multiplying by 0.05 would leave only 5% of it.",
+    "Multiplying by 5 would be 400% growth."
+   ]
+  },
+  {
+   "id": "two-years",
+   "type": "input",
+   "prompt": "\\$200 grows 10% a year. How much is there after 2 years?",
+   "answer": 242,
+   "explain": "Year 1: 200 + 20 = 220. Year 2: 10% of 220 is 22, so 220 + 22 = 242.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 240,
+     "feedback": "That adds \\$20 twice. The second year's 10% is taken on \\$220."
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "type": "scene",
+   "title": "A line against a curve",
+   "alt": "A graph over 30 years. Adding 70 dollars a year is a straight line reaching 3,100. Growing 7 percent a year is a curve reaching about 7,600.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M102.7 220V16M147.3 220V16M192 220V16M236.7 220V16M281.3 220V16M326 220V16M58 169H326M58 118H326M58 67H326M58 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M58 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 58,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 147.3,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 236.7,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "30",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 51,
+     "y": 173.2,
+     "text": "2,000",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 51,
+     "y": 122.2,
+     "text": "4,000",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 51,
+     "y": 71.2,
+     "text": "6,000",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 51,
+     "y": 20.2,
+     "text": "8,000",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 192,
+     "y": 254,
+     "text": "years",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "dollars",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M58 194.5L326 140.9",
+     "color": "sky",
+     "line": 3.5
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M58 194.5L63.6 193.4L69.2 192.2L74.8 191.1L80.3 189.8L85.9 188.5L91.5 187.1L97.1 185.7L102.7 184.2L108.2 182.7L113.8 181.1L119.4 179.4L125 177.6L130.6 175.8L136.2 173.9L141.8 171.9L147.3 169.8L152.9 167.7L158.5 165.4L164.1 163.1L169.7 160.6L175.2 158L180.8 155.4L186.4 152.6L192 149.6L197.6 146.6L203.2 143.4L208.8 140.1L214.3 136.7L219.9 133.1L225.5 129.3L231.1 125.4L236.7 121.3L242.2 117.1L247.8 112.6L253.4 108L259 103.1L264.6 98.1L270.2 92.8L275.8 87.3L281.3 81.6L286.9 75.6L292.5 69.4L298.1 62.9L303.7 56.1L309.2 49L314.8 41.6L320.4 33.9L326 25.9",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "lnt",
+     "shape": "text",
+     "x": 321.5,
+     "y": 177.9,
+     "text": "+$70 a year",
+     "size": 13,
+     "color": "sky",
+     "anchor": "end"
+    },
+    {
+     "id": "cvt",
+     "shape": "text",
+     "x": 259,
+     "y": 64.4,
+     "text": "× 1.07 a year",
+     "size": 13,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 147.3,
+     "y": 169.8,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 138.3,
+     "y": 160.8,
+     "text": "$1,970",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 236.7,
+     "y": 121.3,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 227.7,
+     "y": 112.3,
+     "text": "$3,870",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 326,
+     "y": 25.9,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 317,
+     "y": 16.9,
+     "text": "$7,610",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Adding \\$70 a year draws a straight line. Multiplying by 1.07 a year draws a curve that bends upward."
+    },
+    {
+     "md": "For the first few years you can hardly tell them apart. But by year 10 the curve has nearly doubled, to about \\$1,970.",
+     "set": {
+      "d0": {
+       "o": 1
+      },
+      "t0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It roughly doubles again by year 20, and again by year 30. Equal stretches of time, equal **multiplying**. That is what exponential means.",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "choice",
+   "prompt": "Something doubles every 10 years. After 30 years, how many times its starting size is it?",
+   "options": [
+    "8 times",
+    "6 times",
+    "30 times"
+   ],
+   "answer": 0,
+   "explain": "Three doublings: 2 × 2 × 2 = 8.",
+   "feedback": [
+    null,
+    "Doublings multiply: 2 × 2 × 2, not 2 + 2 + 2.",
+    "It doubles three times. It isn't multiplied by the number of years."
+   ]
+  },
+  {
+   "id": "rule72",
+   "type": "scene",
+   "title": "A shortcut: the rule of 72",
+   "alt": "The rule of 72: years to double is about 72 divided by the percent rate. At 6 percent that is 12 years, at 9 percent 8 years, at 3 percent 24 years.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "years to double ≈ 72 ÷ rate",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 107.3,
+     "y": 98,
+     "text": "7%",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 137.8,
+     "y": 98,
+     "text": "→ about 10 years",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 106.2,
+     "y": 134,
+     "text": "6%",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 137.8,
+     "y": 134,
+     "text": "→ 12 years",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 106.2,
+     "y": 170,
+     "text": "9%",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 137.8,
+     "y": 170,
+     "text": "→ 8 years",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 106.9,
+     "y": 206,
+     "text": "3%",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 137.8,
+     "y": 206,
+     "text": "→ 24 years",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "How long does doubling take? A handy shortcut: divide **72** by the percent growth rate. At 7%: 72 ÷ 7 is about 10 years.",
+     "more": "The exact figure comes from logarithms, two lessons on, and is nearer 69 or 70 for small rates. People use 72 because it's close, and it divides evenly by 2, 3, 4, 6, 8, 9 and 12.",
+     "ask": "Why 72?"
+    },
+    {
+     "md": "At 6%: 72 ÷ 6 = 12 years. At 9%: 8 years. At 3%: 24 years. It's a rule of thumb, but a good one for everyday rates.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "r72",
+   "type": "input",
+   "prompt": "Rule of 72: about how many years does money take to double at {=r}% a year?",
+   "answer": "=72/r",
+   "explain": "72 ÷ {=r} = {=72/r}.",
+   "vars": {
+    "r": [
+     4,
+     8,
+     12
+    ]
+   },
+   "unit": "years"
+  },
+  {
+   "id": "prices",
+   "type": "choice",
+   "prompt": "Prices rise 3% a year. By the rule of 72, about when will they have doubled?",
+   "options": [
+    "In about 24 years",
+    "In about 33 years",
+    "In about 3 years"
+   ],
+   "answer": 0,
+   "explain": "72 ÷ 3 = 24.",
+   "feedback": [
+    null,
+    "That's 100 ÷ 3. It ignores the compounding, which gets there sooner.",
+    "3 is the rate, not the time."
+   ],
+   "review": false
+  },
+  {
+   "id": "grow",
+   "type": "graph",
+   "md": "Here is \\$1,000 growing at a rate you choose. The dot marks the moment it doubles. **Find the rate that doubles your money in 12 years.**",
+   "x": [
+    -5.6,
+    42
+   ],
+   "y": [
+    -700,
+    8600
+   ],
+   "gridX": 10,
+   "gridY": 2000,
+   "xLabel": "years",
+   "yLabel": "dollars",
+   "params": [
+    {
+     "name": "r",
+     "label": "rate",
+     "min": 1,
+     "max": 12,
+     "value": 3,
+     "digits": 1
+    }
+   ],
+   "plots": [
+    {
+     "expr": "2000",
+     "color": "mist",
+     "dashed": true
+    },
+    {
+     "expr": "1000*(1+r/100)^x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "ln(2)/ln(1+r/100)",
+     "y": "2000",
+     "color": "#FFD98F",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "rate",
+     "expr": "r",
+     "digits": 1,
+     "unit": "% a year"
+    },
+    {
+     "label": "doubles in",
+     "expr": "ln(2)/ln(1+r/100)",
+     "digits": 1,
+     "unit": "years"
+    }
+   ],
+   "goal": {
+    "expr": "ln(2)/ln(1+r/100)",
+    "equals": 12,
+    "tolerance": 0.25,
+    "text": "Double in 12 years"
+   },
+   "explain": "At 6% a year, money doubles in about 12 years, just as the rule says: 72 ÷ 6 = 12."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Growing by a percent each year means {{multiplying}} by the same number each year. That is {{exponential}} growth. Rule of 72: years to double ≈ 72 ÷ the {{rate}}.",
+   "distractors": [
+    "adding",
+    "linear"
+   ],
+   "explain": "Equal times, equal multiplying.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "\\$1,000 grows 7% a year. About how long until it's \\$2,000?",
+   "options": [
+    "About 10 years",
+    "About 14 years",
+    "About 7 years"
+   ],
+   "answer": 0,
+   "explain": "72 ÷ 7 is about 10. The growth compounds, so it beats \\$70 a year.",
+   "feedback": [
+    null,
+    "That's adding a flat \\$70 a year, with no growth on the growth.",
+    "7 is the rate. Divide 72 by it."
+   ],
+   "review": false,
+   "label": "Back to the money"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "\\$100 grows 10% a year. How much is there after 2 years?",
+   "answer": 121,
+   "explain": "100 → 110 → 121. The second year's 10% is \\$11.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "The second year's 10% is taken on \\$110, so it adds \\$11."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Rule of 72: about how many years to double at 9% a year?",
+   "answer": 8,
+   "explain": "72 ÷ 9 = 8.",
+   "pool": true,
+   "review": false,
+   "unit": "years"
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A town of 10,000 people doubles every 20 years. How many people after 60 years?",
+   "options": [
+    "80,000",
+    "60,000",
+    "30,000"
+   ],
+   "answer": 0,
+   "explain": "Three doublings: 10,000 → 20,000 → 40,000 → 80,000.",
+   "feedback": [
+    null,
+    "Doubling three times multiplies by 8, not 6.",
+    "That adds 10,000 each time instead of doubling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Growing 7% a year adds the same number of dollars every year.",
+   "answer": false,
+   "explain": "Each year's 7% is taken on a bigger amount, so the dollars added keep growing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which of these grows exponentially?",
+   "options": [
+    "A balance multiplied by 1.05 every year",
+    "A balance that gains \\$50 every year",
+    "A balance that never changes"
+   ],
+   "answer": 0,
+   "explain": "The same multiplier every year is exponential growth.",
+   "feedback": [
+    null,
+    "The same amount added every year is a straight line.",
+    "That's a flat line."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A city's water use grows 4% a year. By the rule of 72, in about how many years will it double?",
+   "answer": 18,
+   "explain": "72 ÷ 4 = 18.",
+   "pool": true,
+   "review": false,
+   "unit": "years"
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "At 7% a year, money doubles about every 10 years. \\$5,000 left alone for 20 years becomes about…",
+   "options": [
+    "\\$20,000",
+    "\\$10,000",
+    "\\$12,000"
+   ],
+   "answer": 0,
+   "explain": "Two doublings: 5,000 → 10,000 → 20,000.",
+   "feedback": [
+    null,
+    "That's only one doubling. Twenty years is two.",
+    "That adds a flat \\$350 a year. Compounding does far better."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

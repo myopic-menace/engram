@@ -1,0 +1,756 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sun",
+   "type": "scene",
+   "title": "Eight light-minutes away",
+   "alt": "The Sun and the Earth, with light travelling between them.",
+   "items": [
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 60,
+     "y": 124,
+     "r": 44,
+     "color": "amber"
+    },
+    {
+     "id": "earth",
+     "shape": "ball",
+     "x": 300,
+     "y": 124,
+     "r": 11,
+     "color": "sky"
+    },
+    {
+     "id": "ray",
+     "shape": "flow",
+     "x": 112,
+     "y": 124,
+     "to": [
+      170,
+      0
+     ],
+     "color": "amber",
+     "dot": true,
+     "count": 4,
+     "size": 4
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 198,
+     "y": 92,
+     "text": "93,000,000 miles",
+     "size": 16
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 198,
+     "y": 168,
+     "text": "light: 186,000 miles a second",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "The Sun is about **93,000,000 miles** away. Light travels about **186,000 miles every second**."
+    },
+    {
+     "md": "So how old is the sunlight on your face right now? Dividing those two means juggling a lot of zeros. There's a neater way."
+    }
+   ]
+  },
+  {
+   "id": "tens",
+   "type": "scene",
+   "title": "Powers of ten",
+   "alt": "A table of powers of ten from ten up to a billion.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 56.6,
+     "y": 56,
+     "text": "10",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 78,
+     "y": 48.4,
+     "text": "1",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 90.1,
+     "y": 56,
+     "text": "= 10",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 55.1,
+     "y": 94,
+     "text": "10",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 76.5,
+     "y": 86.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 90.1,
+     "y": 94,
+     "text": "= 100",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 55.4,
+     "y": 132,
+     "text": "10",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 76.8,
+     "y": 124.4,
+     "text": "3",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 90.1,
+     "y": 132,
+     "text": "= 1,000",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 54.9,
+     "y": 170,
+     "text": "10",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 76.4,
+     "y": 162.4,
+     "text": "6",
+     "size": 11.8,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 90.1,
+     "y": 170,
+     "text": "= 1,000,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 54.9,
+     "y": 208,
+     "text": "10",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l1",
+     "shape": "text",
+     "x": 76.4,
+     "y": 200.4,
+     "text": "9",
+     "size": 11.8,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 90.1,
+     "y": 208,
+     "text": "= 1,000,000,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 316,
+     "y": 56,
+     "text": "ten",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 316,
+     "y": 94,
+     "text": "hundred",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 316,
+     "y": 132,
+     "text": "thousand",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 316,
+     "y": 170,
+     "text": "million",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 316,
+     "y": 208,
+     "text": "billion",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Powers of ten are the easy ones. The exponent counts the **zeros**: $10^{3}$ is a 1 with three zeros, one thousand."
+    },
+    {
+     "md": "A **million** is $10^{6}$ and a **billion** is $10^{9}$. Each step from thousand to million to billion is three more zeros.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l4l0": {
+       "o": 1
+      },
+      "l4l1": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "million",
+   "type": "input",
+   "prompt": "A million is 10 to what power?",
+   "answer": 6,
+   "explain": "1,000,000 has six zeros.",
+   "mistakes": [
+    {
+     "answer": 7,
+     "feedback": "Count only the zeros: there are six."
+    }
+   ]
+  },
+  {
+   "id": "ten4",
+   "type": "choice",
+   "prompt": "Which is $10^{4}$?",
+   "options": [
+    "10,000",
+    "40",
+    "1,000"
+   ],
+   "answer": 0,
+   "explain": "A 1 with four zeros.",
+   "feedback": [
+    null,
+    "That's 10 × 4. A power is repeated multiplying.",
+    "That has three zeros: it's $10^{3}$."
+   ],
+   "review": false
+  },
+  {
+   "id": "sci",
+   "type": "scene",
+   "title": "A small number times a power of ten",
+   "alt": "93 million rewritten as 9.3 times 10 to the seventh.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 72,
+     "text": "93,000,000",
+     "size": 30
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "= 9.3 × 10,000,000",
+     "size": 21
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 98.5,
+     "y": 188,
+     "text": "= 9.3 × 10",
+     "size": 28,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 231.3,
+     "y": 176.8,
+     "text": "7",
+     "size": 17.4,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Scientists write a big number as a small number **times a power of ten**. 93,000,000 is 9.3 × 10,000,000."
+    },
+    {
+     "md": "And 10,000,000 is $10^{7}$. So the Sun is **9.3 × $10^{7}$** miles away. The shortcut: count how many places the decimal point slides left. Here, 7.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      }
+     },
+     "more": "**Scientific notation**: one digit in front of the decimal point, times a power of ten. Calculators often show it as 9.3E7.",
+     "ask": "What is this way of writing called?"
+    }
+   ]
+  },
+  {
+   "id": "sci-q",
+   "type": "choice",
+   "prompt": "Light travels 186,000 miles a second. Which is that in scientific notation?",
+   "options": [
+    "1.86 × $10^{5}$",
+    "1.86 × $10^{3}$",
+    "186 × $10^{5}$"
+   ],
+   "answer": 0,
+   "explain": "The decimal point slides 5 places left to sit after the 1.",
+   "feedback": [
+    null,
+    "Count again: from the end of 186,000 to just after the 1 is five places.",
+    "186 × 100,000 would be 18,600,000."
+   ]
+  },
+  {
+   "id": "expand",
+   "type": "input",
+   "prompt": "Write **3 × $10^{4}$** as an ordinary number.",
+   "answer": 30000,
+   "explain": "3 × 10,000 = 30,000.",
+   "mistakes": [
+    {
+     "answer": 3000,
+     "feedback": "That's 3 × $10^{3}$. Four zeros this time."
+    }
+   ]
+  },
+  {
+   "id": "mult",
+   "type": "scene",
+   "title": "Multiplying and dividing",
+   "alt": "Two sums with powers of ten: adding exponents to multiply and subtracting them to divide.",
+   "items": [
+    {
+     "id": "a00",
+     "shape": "text",
+     "x": 79.5,
+     "y": 62,
+     "text": "10",
+     "size": 26,
+     "anchor": "start"
+    },
+    {
+     "id": "a01",
+     "shape": "text",
+     "x": 108.8,
+     "y": 51.6,
+     "text": "2",
+     "size": 16.1,
+     "anchor": "start"
+    },
+    {
+     "id": "a02",
+     "shape": "text",
+     "x": 126.9,
+     "y": 62,
+     "text": "× 10",
+     "size": 26,
+     "anchor": "start"
+    },
+    {
+     "id": "a03",
+     "shape": "text",
+     "x": 179.5,
+     "y": 51.6,
+     "text": "3",
+     "size": 16.1,
+     "anchor": "start"
+    },
+    {
+     "id": "a04",
+     "shape": "text",
+     "x": 197.1,
+     "y": 62,
+     "text": "= 10",
+     "size": 26,
+     "anchor": "start"
+    },
+    {
+     "id": "a05",
+     "shape": "text",
+     "x": 250.4,
+     "y": 51.6,
+     "text": "5",
+     "size": 16.1,
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 96,
+     "text": "100 × 1,000 = 100,000",
+     "size": 15
+    },
+    {
+     "id": "b00",
+     "shape": "text",
+     "x": 79.1,
+     "y": 170,
+     "text": "10",
+     "size": 26,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b01",
+     "shape": "text",
+     "x": 108.5,
+     "y": 159.6,
+     "text": "6",
+     "size": 16.1,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b02",
+     "shape": "text",
+     "x": 126.7,
+     "y": 170,
+     "text": "÷ 10",
+     "size": 26,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b03",
+     "shape": "text",
+     "x": 180.2,
+     "y": 159.6,
+     "text": "3",
+     "size": 16.1,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b04",
+     "shape": "text",
+     "x": 197.8,
+     "y": 170,
+     "text": "= 10",
+     "size": 26,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b05",
+     "shape": "text",
+     "x": 251.1,
+     "y": 159.6,
+     "text": "3",
+     "size": 16.1,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "1,000,000 ÷ 1,000 = 1,000",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "To **multiply** powers of ten, **add** the exponents: $10^{2}$ × $10^{3}$ = $10^{5}$. A hundred thousands make a hundred thousand."
+    },
+    {
+     "md": "To **divide**, **subtract** them: $10^{6}$ ÷ $10^{3}$ = $10^{3}$. Split a million into thousands and you get a thousand of them.",
+     "set": {
+      "b00": {
+       "o": 1
+      },
+      "b01": {
+       "o": 1
+      },
+      "b02": {
+       "o": 1
+      },
+      "b03": {
+       "o": 1
+      },
+      "b04": {
+       "o": 1
+      },
+      "b05": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mult-q",
+   "type": "input",
+   "prompt": "$10^{4}$ × $10^{2}$ = 10 to what power?",
+   "answer": 6,
+   "explain": "4 + 2 = 6. Ten thousand hundreds make a million.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "Add the exponents. Don't multiply them."
+    }
+   ]
+  },
+  {
+   "id": "div-q",
+   "type": "input",
+   "prompt": "$10^{9}$ ÷ $10^{6}$ = 10 to what power?",
+   "answer": 3,
+   "explain": "9 − 6 = 3. A billion divided by a million is a thousand."
+  },
+  {
+   "id": "light",
+   "type": "order",
+   "prompt": "The Sun is 93 million miles away and light covers 186 thousand miles a second. Put the steps in order.",
+   "items": [
+    "Write both with powers of ten: 93 × $10^{6}$ and 186 × $10^{3}$",
+    "Divide the front numbers: 93 ÷ 186 = 0.5",
+    "Subtract the exponents: $10^{6}$ ÷ $10^{3}$ = $10^{3}$",
+    "Multiply: 0.5 × 1,000 = 500 seconds"
+   ],
+   "explain": "93 is half of 186, and a million divided by a thousand is a thousand. Half of a thousand seconds is 500.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In a power of ten, the exponent counts the {{zeros}}. To multiply powers of ten, {{add}} the exponents. To divide, {{subtract}} them.",
+   "distractors": [
+    "digits",
+    "multiply"
+   ],
+   "explain": "Big numbers become small sums with exponents.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Sunlight has to cross 93,000,000 miles at 186,000 miles a second. How old is it when it reaches you?",
+   "options": [
+    "About 8 minutes: 500 seconds",
+    "About 8 seconds",
+    "No time at all: light arrives instantly"
+   ],
+   "answer": 0,
+   "explain": "0.5 × $10^{3}$ = 500 seconds, a little over 8 minutes. You see the Sun as it was 8 minutes ago.",
+   "feedback": [
+    null,
+    "It's 500 seconds. At 60 seconds a minute, that's just over 8 minutes.",
+    "Light is fast, but 93 million miles is a long way even for light."
+   ],
+   "review": false,
+   "label": "Back to the sunlight"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "$10^{3}$ × $10^{3}$ = 10 to what power?",
+   "answer": 6,
+   "explain": "3 + 3 = 6. A thousand thousands is a million.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which is 5,000,000 in scientific notation?",
+   "options": [
+    "5 × $10^{6}$",
+    "5 × $10^{5}$",
+    "50 × $10^{6}$"
+   ],
+   "answer": 0,
+   "explain": "Five million: six zeros.",
+   "feedback": [
+    null,
+    "That's 500,000.",
+    "That's 50 million."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Write **2 × $10^{3}$** as an ordinary number.",
+   "answer": 2000,
+   "explain": "2 × 1,000.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "The Moon is about 240,000 miles away, and light covers 186,000 miles a second. Moonlight reaches you in…",
+   "options": [
+    "a little over 1 second",
+    "about 8 minutes",
+    "a little over 1 minute"
+   ],
+   "answer": 0,
+   "explain": "240,000 ÷ 186,000 is a bit more than 1.",
+   "feedback": [
+    null,
+    "That's sunlight. The Moon is far closer.",
+    "Both numbers are hundreds of thousands, so the answer is near 1 second."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "$10^{6}$ ÷ $10^{2}$ = $10^{3}$",
+   "answer": false,
+   "explain": "Subtract the exponents: 6 − 2 = 4. A million divided by a hundred is ten thousand.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A billion divided by a thousand is 10 to what power?",
+   "answer": 6,
+   "explain": "$10^{9}$ ÷ $10^{3}$ = $10^{6}$: a million.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which is bigger: 9 × $10^{4}$ or 2 × $10^{5}$?",
+   "options": [
+    "2 × $10^{5}$",
+    "9 × $10^{4}$",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "200,000 against 90,000. The exponent matters more than the number in front.",
+   "feedback": [
+    null,
+    "9 is bigger than 2, but the power of ten is one lower.",
+    "One is 90,000 and the other 200,000."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

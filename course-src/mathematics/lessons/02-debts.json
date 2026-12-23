@@ -1,0 +1,778 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "wallet",
+   "type": "scene",
+   "title": "A debt disappears",
+   "alt": "Two cards: plus 20 in cash and minus 50 owed to a friend.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M46 96H146Q156 96 156 106V150Q156 160 146 160H46Q36 160 36 150V106Q36 96 46 96Z",
+     "color": "mint"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 96,
+     "y": 137.4,
+     "text": "+20",
+     "size": 26,
+     "color": "ink"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M194 96H294Q304 96 304 106V150Q304 160 294 160H194Q184 160 184 150V106Q184 96 194 96Z",
+     "color": "coral"
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 244,
+     "y": 137.4,
+     "text": "−50",
+     "size": 26,
+     "color": "ink"
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 96,
+     "y": 186,
+     "text": "cash in your pocket",
+     "size": 14
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 244,
+     "y": 186,
+     "text": "owed to a friend",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "What are you worth?",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "You have **\\$20** in your pocket, and you owe a friend **\\$50**."
+    },
+    {
+     "md": "Your friend says, “Forget the \\$50.” Nobody hands you a cent. Did you just get richer? And by how much?",
+     "set": {
+      "d": {
+       "o": 0.25
+      },
+      "dt": {
+       "o": 0.3
+      },
+      "dl": {
+       "o": 0.4
+      },
+      "r": {
+       "text": "Debt canceled. Richer?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "adding",
+   "type": "scene",
+   "title": "A debt is a negative",
+   "alt": "A number line. The marker goes from 20 down to negative 30.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 160H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 153V167M50 153V167M74 153V167M98 153V167M122 153V167M146 153V167M170 153V167M194 153V167M218 153V167M242 153V167M266 153V167M290 153V167M314 153V167",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 189,
+     "text": "−60",
+     "size": 14
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 74,
+     "y": 189,
+     "text": "−40",
+     "size": 14
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 122,
+     "y": 189,
+     "text": "−20",
+     "size": 14
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 170,
+     "y": 189,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 218,
+     "y": 189,
+     "text": "20",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 266,
+     "y": 189,
+     "text": "40",
+     "size": 14
+    },
+    {
+     "id": "nl12",
+     "shape": "text",
+     "x": 314,
+     "y": 189,
+     "text": "60",
+     "size": 14
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M218 146Q158 82 98 146M106.7 143.6L98 146L99.8 137.2",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 158,
+     "y": 100,
+     "text": "+ (−50)",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 218,
+     "y": 160,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 52,
+     "text": "20 in cash",
+     "size": 21
+    }
+   ],
+   "frames": [
+    {
+     "md": "A debt is a **negative** amount of money. \\$20 in cash with a \\$50 debt is 20 + (−50).",
+     "set": {
+      "r": {
+       "text": "20 + (−50)"
+      }
+     }
+    },
+    {
+     "md": "Adding a negative pulls you **left**, exactly like subtracting: 20 − 50 = **−30**. All told, you're worth −\\$30.",
+     "set": {
+      "m": {
+       "x": 98.0
+      },
+      "h": {
+       "o": 1
+      },
+      "ht": {
+       "o": 1
+      },
+      "r": {
+       "text": "20 + (−50) = −30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "add-neg",
+   "type": "input",
+   "prompt": "You have **\\${=a}** in cash and a debt of **\\${=d}**. What is {=a} + (−{=d})?",
+   "answer": "=a-d",
+   "explain": "Adding −{=d} moves {=d} to the left: {=a} − {=d} = {=a-d}.",
+   "vars": {
+    "a": [
+     10,
+     20,
+     30
+    ],
+    "d": [
+     40,
+     50,
+     70
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=d-a",
+     "feedback": "It ends below zero, so it needs a minus sign."
+    },
+    {
+     "answer": "=a+d",
+     "feedback": "A debt pulls left. Subtract it."
+    }
+   ]
+  },
+  {
+   "id": "cancel",
+   "type": "scene",
+   "title": "Taking a debt away",
+   "alt": "A number line. A minus 50 card fades and the marker moves from negative 30 up to 20.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 170H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 163V177M50 163V177M74 163V177M98 163V177M122 163V177M146 163V177M170 163V177M194 163V177M218 163V177M242 163V177M266 163V177M290 163V177M314 163V177",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 199,
+     "text": "−60",
+     "size": 14
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 74,
+     "y": 199,
+     "text": "−40",
+     "size": 14
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 122,
+     "y": 199,
+     "text": "−20",
+     "size": 14
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 170,
+     "y": 199,
+     "text": "0",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "nl8",
+     "shape": "text",
+     "x": 218,
+     "y": 199,
+     "text": "20",
+     "size": 14
+    },
+    {
+     "id": "nl10",
+     "shape": "text",
+     "x": 266,
+     "y": 199,
+     "text": "40",
+     "size": 14
+    },
+    {
+     "id": "nl12",
+     "shape": "text",
+     "x": 314,
+     "y": 199,
+     "text": "60",
+     "size": 14
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M236 22H304Q314 22 314 32V52Q314 62 304 62H236Q226 62 226 52V32Q226 22 236 22Z",
+     "color": "coral"
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 270,
+     "y": 48.8,
+     "text": "−50",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M98 156Q158 92 218 156M216.2 147.2L218 156L209.3 153.6",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 158,
+     "y": 110,
+     "text": "50 to the right",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 98,
+     "y": 170,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 26,
+     "y": 48,
+     "text": "−30 − (−50)",
+     "size": 20,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're at −30, and the −50 debt is part of what put you there. Canceling it means **taking it away**: −30 − (−50)."
+    },
+    {
+     "md": "Take away something that was pulling you left, and you move **right** by the same amount. −30 − (−50) = **20**.",
+     "set": {
+      "d": {
+       "o": 0
+      },
+      "dt": {
+       "o": 0
+      },
+      "m": {
+       "x": 218.0
+      },
+      "h": {
+       "o": 1
+      },
+      "ht": {
+       "o": 1
+      },
+      "r": {
+       "text": "−30 − (−50) = 20"
+      }
+     }
+    },
+    {
+     "md": "So **subtracting a negative is adding**. Two minus signs side by side act like one plus: −30 + 50 = 20.",
+     "set": {
+      "r": {
+       "text": "− (−50)  is  + 50"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seven",
+   "type": "choice",
+   "prompt": "What is 7 − (−2)?",
+   "options": [
+    "9",
+    "5",
+    "−9",
+    "−5"
+   ],
+   "answer": 0,
+   "explain": "Taking away −2 is adding 2: 7 + 2 = 9.",
+   "feedback": [
+    null,
+    "That's 7 − 2. The second minus sign turns it into adding.",
+    "Start at positive 7 and move 2 to the right.",
+    "Start at positive 7. Taking away a negative moves right."
+   ]
+  },
+  {
+   "id": "cancel-q",
+   "type": "input",
+   "prompt": "You're worth **−{=a}** and a debt of **{=b}** is canceled. What is −{=a} − (−{=b})?",
+   "answer": "=b-a",
+   "explain": "Taking away −{=b} is adding {=b}: −{=a} + {=b} = {=b-a}.",
+   "vars": {
+    "a": [
+     20,
+     30,
+     40
+    ],
+    "b": [
+     50,
+     60,
+     90
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=0-a-b",
+     "feedback": "That piles the debt on again. Canceling it moves you right."
+    }
+   ]
+  },
+  {
+   "id": "pattern",
+   "type": "scene",
+   "title": "Is that a trick?",
+   "alt": "Five subtractions in a column. The answers go up by one each line.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 99.8,
+     "y": 60,
+     "text": "5 − 2",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 156.7,
+     "y": 60,
+     "text": "= 3",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 102.5,
+     "y": 96,
+     "text": "5 − 1",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 156.7,
+     "y": 96,
+     "text": "= 4",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 99.3,
+     "y": 132,
+     "text": "5 − 0",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 156.7,
+     "y": 132,
+     "text": "= 5",
+     "size": 21,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 76.5,
+     "y": 168,
+     "text": "5 − (−1)",
+     "size": 21,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 156.7,
+     "y": 168,
+     "text": "= 6",
+     "size": 21,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 73.8,
+     "y": 204,
+     "text": "5 − (−2)",
+     "size": 21,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 156.7,
+     "y": 204,
+     "text": "= 7",
+     "size": 21,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 272,
+     "y": 88,
+     "text": "one more",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 272,
+     "y": 107,
+     "text": "each time",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Check it with a pattern. Each line takes away **one less** than the line before, so each answer is **one more**."
+    },
+    {
+     "md": "After taking away 0 comes taking away −1. The pattern says the answer goes up again: 5 − (−1) = **6**.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And 5 − (−2) = **7**. The rule isn't a trick. It's the only way the pattern can carry on past zero.",
+     "set": {
+      "l4l0": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "type": "input",
+   "prompt": "Keep the pattern going. What is **10 − (−{=n})**?",
+   "answer": "=10+n",
+   "explain": "Taking away −{=n} adds {=n}: 10 + {=n} = {=10+n}.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     6
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=10-n",
+     "feedback": "That's 10 − {=n}. The second minus sign flips it to adding."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Adding a negative moves {{left}}. Subtracting a negative moves {{right}}, so it is the same as {{adding}}.",
+   "distractors": [
+    "subtracting",
+    "down"
+   ],
+   "explain": "A debt added pulls you down. A debt removed lifts you by the same amount.",
+   "label": "The rule"
+  },
+  {
+   "id": "both",
+   "type": "input",
+   "prompt": "You're worth **−30**. A debt of **50** is canceled, then you borrow **10** more. What are you worth now? That's −30 − (−50) + (−10).",
+   "answer": 10,
+   "explain": "−30 + 50 = 20. Then the new debt: 20 − 10 = 10.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": -90,
+     "feedback": "Canceling the 50 moves you right, to 20. Only the new 10 pulls left."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Your friend cancels the \\$50 you owe. Nobody hands you any cash. Did you get richer?",
+   "options": [
+    "Yes, by \\$50. You went from −30 to 20",
+    "No. You still have only \\$20 in cash",
+    "No. You're \\$50 poorer"
+   ],
+   "answer": 0,
+   "explain": "What you're worth is cash plus debts. Taking away −50 moved you 50 to the right.",
+   "feedback": [
+    null,
+    "The cash didn't change, but the −50 that counted against you is gone.",
+    "A debt going away can only help."
+   ],
+   "review": false,
+   "label": "Back to the debt"
+  },
+  {
+   "id": "feels",
+   "type": "input",
+   "prompt": "The air is **10 °F**. The wind adds **−25** to how cold it feels. What does it feel like? That's 10 + (−25).",
+   "answer": -15,
+   "explain": "Adding −25 moves 25 to the left: 10 − 25 = −15.",
+   "pool": true,
+   "review": false,
+   "unit": "°F",
+   "mistakes": [
+    {
+     "answer": 15,
+     "feedback": "It ends up below zero. Don't lose the minus sign."
+    },
+    {
+     "answer": 35,
+     "feedback": "The wind makes it feel colder. Adding a negative moves left."
+    }
+   ]
+  },
+  {
+   "id": "refund",
+   "type": "input",
+   "prompt": "Your account is at **−15** dollars. The bank takes back a **35**-dollar fee it charged by mistake. What is −15 − (−35)?",
+   "answer": 20,
+   "explain": "Taking away −35 adds 35: −15 + 35 = 20.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": -50,
+     "feedback": "The fee is being removed, not charged again."
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "Which is the same as **9 − (−4)**?",
+   "options": [
+    "9 + 4",
+    "9 − 4",
+    "−9 − 4"
+   ],
+   "answer": 0,
+   "explain": "Subtracting a negative is adding.",
+   "feedback": [
+    null,
+    "One minus sign would give that. Here there are two side by side.",
+    "The 9 is positive, and so is the result: 13."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "zero",
+   "type": "input",
+   "prompt": "What is **−6 − (−6)**?",
+   "answer": 0,
+   "explain": "Take away exactly what you owe and you're at zero: −6 + 6 = 0.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": -12,
+     "feedback": "That adds another −6. Taking −6 away moves right, to zero."
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "type": "truefalse",
+   "prompt": "Subtracting a negative number always leaves you with more than you started with.",
+   "answer": true,
+   "explain": "It moves you to the right on the line, every time.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mixed",
+   "type": "input",
+   "prompt": "What is **8 + (−12)**?",
+   "answer": -4,
+   "explain": "Adding −12 moves 12 left: 8 − 12 = −4.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "You pass zero on the way, so the answer is negative."
+    },
+    {
+     "answer": 20,
+     "feedback": "Adding a negative moves left."
+    }
+   ]
+  }
+ ]
+}

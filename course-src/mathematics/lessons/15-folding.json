@@ -1,0 +1,829 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "paper",
+   "type": "scene",
+   "title": "Fold it in half",
+   "alt": "A sheet of paper folded into 2 layers, then 4.",
+   "items": [
+    {
+     "id": "L2",
+     "shape": "path",
+     "d": "M89 145H251Q254 145 254 148V149Q254 152 251 152H89Q86 152 86 149V148Q86 145 89 145ZM89 155H251Q254 155 254 158V159Q254 162 251 162H89Q86 162 86 159V158Q86 155 89 155Z",
+     "color": "white"
+    },
+    {
+     "id": "L4",
+     "shape": "path",
+     "d": "M89 135H251Q254 135 254 138V139Q254 142 251 142H89Q86 142 86 139V138Q86 135 89 135ZM89 145H251Q254 145 254 148V149Q254 152 251 152H89Q86 152 86 149V148Q86 145 89 145ZM89 155H251Q254 155 254 158V159Q254 162 251 162H89Q86 162 86 159V158Q86 155 89 155ZM89 165H251Q254 165 254 168V169Q254 172 251 172H89Q86 172 86 169V168Q86 165 89 165Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "1 fold: 2 layers",
+     "size": 20
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a sheet of paper and fold it in half. Now there are **2** layers."
+    },
+    {
+     "md": "Fold again: **4** layers. Every fold doubles the count. If you could keep going for 10 folds, how thick would the stack be?",
+     "set": {
+      "L2": {
+       "o": 0
+      },
+      "L4": {
+       "o": 1
+      },
+      "r": {
+       "text": "2 folds: 4 layers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "type": "scene",
+   "title": "Count the layers",
+   "alt": "A table of folds and layers: 2, 4, 8, 16, 32.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 100.4,
+     "y": 56,
+     "text": "1 fold",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 56,
+     "text": "→ 2 layers",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 89.3,
+     "y": 94,
+     "text": "2 folds",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 94,
+     "text": "→ 4 layers",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 89.8,
+     "y": 132,
+     "text": "3 folds",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 132,
+     "text": "→ 8 layers",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 88.8,
+     "y": 170,
+     "text": "4 folds",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 170,
+     "text": "→ 16 layers",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 89.4,
+     "y": 208,
+     "text": "5 folds",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 208,
+     "text": "→ 32 layers",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every fold multiplies the layers by 2."
+    },
+    {
+     "md": "After 5 folds there are 2 × 2 × 2 × 2 × 2 = **32** layers. Writing out all those 2s gets old fast.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l4l0": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "notation",
+   "type": "scene",
+   "title": "A shorthand for repeated multiplying",
+   "alt": "A large 2 with a small raised 5, labeled base and exponent.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 140,
+     "y": 144,
+     "text": "2",
+     "size": 84
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 190,
+     "y": 86,
+     "text": "5",
+     "size": 38,
+     "color": "amber"
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 140,
+     "y": 198,
+     "text": "base",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "le",
+     "shape": "text",
+     "x": 262,
+     "y": 82,
+     "text": "exponent",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M224 78H206",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "= 2 × 2 × 2 × 2 × 2 = 32",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "So there's a shorthand. $2^{5}$ means five 2s multiplied together. Say “2 to the power of 5”, or “2 to the fifth”."
+    },
+    {
+     "md": "The big number is the **base**: what you multiply. The small raised one is the **exponent**: how many of them. It is **not** 2 × 5.",
+     "set": {
+      "lb": {
+       "o": 1
+      },
+      "le": {
+       "o": 1
+      },
+      "ar": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cube",
+   "type": "input",
+   "prompt": "What is $2^{3}$?",
+   "answer": 8,
+   "explain": "Three 2s multiplied: 2 × 2 × 2 = 8.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "That's 2 × 3. The exponent says to multiply three 2s together."
+    }
+   ]
+  },
+  {
+   "id": "ten2",
+   "type": "input",
+   "prompt": "What is $10^{2}$?",
+   "answer": 100,
+   "explain": "Two 10s multiplied: 10 × 10 = 100.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "That's 10 × 2. Multiply two 10s together."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "What does $3^{4}$ mean?",
+   "options": [
+    "3 × 3 × 3 × 3",
+    "3 × 4",
+    "4 × 4 × 4"
+   ],
+   "answer": 0,
+   "explain": "The base, 3, is multiplied. The exponent, 4, says how many 3s.",
+   "feedback": [
+    null,
+    "An exponent isn't an ordinary times.",
+    "That's $4^{3}$: the base and exponent are swapped."
+   ]
+  },
+  {
+   "id": "thousand",
+   "type": "scene",
+   "title": "Ten folds",
+   "alt": "The doubling list carried on from 32 up to 1,024.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 129.5,
+     "y": 44,
+     "text": "2",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 142.2,
+     "y": 36,
+     "text": "5",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 44,
+     "text": "= 32",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 129.3,
+     "y": 75,
+     "text": "2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 142,
+     "y": 67,
+     "text": "6",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 75,
+     "text": "= 64",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 130,
+     "y": 106,
+     "text": "2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 142.7,
+     "y": 98,
+     "text": "7",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 106,
+     "text": "= 128",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 129.7,
+     "y": 137,
+     "text": "2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 142.4,
+     "y": 129,
+     "text": "8",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 137,
+     "text": "= 256",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 129.3,
+     "y": 168,
+     "text": "2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l1",
+     "shape": "text",
+     "x": 142,
+     "y": 160,
+     "text": "9",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 168,
+     "text": "= 512",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5l0",
+     "shape": "text",
+     "x": 123.3,
+     "y": 199,
+     "text": "2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5l1",
+     "shape": "text",
+     "x": 136,
+     "y": 191,
+     "text": "10",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l5r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 199,
+     "text": "= 1,024",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Keep doubling from 32: 64, 128, 256, 512…",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1l1": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2l1": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l4l0": {
+       "o": 1
+      },
+      "l4l1": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "…and the tenth fold makes **1,024** layers. Worth remembering: $2^{10}$ is about a **thousand**.",
+     "set": {
+      "l5l0": {
+       "o": 1
+      },
+      "l5l1": {
+       "o": 1
+      },
+      "l5r0": {
+       "o": 1
+      },
+      "r": {
+       "text": "ten doublings ≈ × 1,000"
+      }
+     }
+    },
+    {
+     "md": "A pack of 500 sheets of printer paper is about 2 inches thick. So a thousand layers is about **4 inches**.",
+     "set": {
+      "r": {
+       "text": "1,024 layers ≈ 4 inches"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eleven",
+   "type": "input",
+   "prompt": "$2^{10}$ is 1,024. What is $2^{11}$?",
+   "answer": 2048,
+   "explain": "One more doubling: 2 × 1,024 = 2,048.",
+   "mistakes": [
+    {
+     "answer": 1026,
+     "feedback": "The next power doubles it. It doesn't add 2."
+    }
+   ]
+  },
+  {
+   "id": "twenty",
+   "type": "choice",
+   "prompt": "Ten folds give about a thousand layers. About how many would **20 folds** give?",
+   "options": [
+    "About a million",
+    "About two thousand",
+    "About twenty thousand"
+   ],
+   "answer": 0,
+   "explain": "Ten more folds multiply by about a thousand again: 1,000 × 1,000.",
+   "feedback": [
+    null,
+    "That's one more fold, not ten more.",
+    "Each fold doubles everything. Ten of them multiply by about a thousand."
+   ]
+  },
+  {
+   "id": "add-exp",
+   "type": "scene",
+   "title": "Folds add up",
+   "alt": "2 cubed times 2 squared, written out as five 2s: 2 to the fifth.",
+   "items": [
+    {
+     "id": "a00",
+     "shape": "text",
+     "x": 124.7,
+     "y": 70,
+     "text": "2",
+     "size": 28,
+     "anchor": "start"
+    },
+    {
+     "id": "a01",
+     "shape": "text",
+     "x": 142.5,
+     "y": 58.8,
+     "text": "3",
+     "size": 17.4,
+     "anchor": "start"
+    },
+    {
+     "id": "a02",
+     "shape": "text",
+     "x": 161.4,
+     "y": 70,
+     "text": "× 2",
+     "size": 28,
+     "anchor": "start"
+    },
+    {
+     "id": "a03",
+     "shape": "text",
+     "x": 204.3,
+     "y": 58.8,
+     "text": "2",
+     "size": 17.4,
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 128,
+     "text": "= (2 × 2 × 2) × (2 × 2)",
+     "size": 20,
+     "o": 0
+    },
+    {
+     "id": "a20",
+     "shape": "text",
+     "x": 142.8,
+     "y": 184,
+     "text": "= 2",
+     "size": 28,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "a21",
+     "shape": "text",
+     "x": 186.3,
+     "y": 172.8,
+     "text": "5",
+     "size": 17.4,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three folds, then two more folds, is five folds in all. In symbols: $2^{3}$ × $2^{2}$."
+    },
+    {
+     "md": "Write it out and count the 2s: three of them, then two more. So $2^{3}$ × $2^{2}$ = $2^{5}$. To multiply powers of the same base, **add** the exponents.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "a20": {
+       "o": 1
+      },
+      "a21": {
+       "o": 1
+      }
+     },
+     "more": "Go down the list: 8, 4, 2. Each step back **halves** the number. One more step back from $2^{1}$ = 2 gives $2^{0}$ = 1. No folds, one layer.",
+     "ask": "What is 2 to the power 0?"
+    }
+   ]
+  },
+  {
+   "id": "addexp",
+   "type": "input",
+   "prompt": "$2^{4}$ × $2^{3}$ = 2 to what power?",
+   "answer": 7,
+   "explain": "Four 2s times three 2s is seven 2s: 4 + 3 = 7.",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "Add the exponents. Don't multiply them."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In $2^{5}$, the 2 is the {{base}} and the 5 is the {{exponent}}. It means five 2s {{multiplied}} together.",
+   "distractors": [
+    "added",
+    "root"
+   ],
+   "explain": "A power is repeated multiplying.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A sheet of paper folded 10 times. About how thick is the stack?",
+   "options": [
+    "About 4 inches: over a thousand layers",
+    "About a tenth of an inch: 20 layers",
+    "About half an inch: 100 layers"
+   ],
+   "answer": 0,
+   "explain": "$2^{10}$ = 1,024 layers, and a thousand sheets are about 4 inches. In real life the paper gets too stiff to fold after 7 or 8 folds.",
+   "feedback": [
+    null,
+    "Folding doesn't add 2 layers each time. It doubles them.",
+    "That's 10 × 10. Ten doublings is $2^{10}$."
+   ],
+   "review": false,
+   "label": "Back to the paper"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is $5^{2}$?",
+   "answer": 25,
+   "explain": "5 × 5 = 25.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's 5 × 2. Multiply two 5s."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is $3^{3}$?",
+   "answer": 27,
+   "explain": "3 × 3 × 3: 9, then 27.",
+   "pool": true,
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 9,
+     "feedback": "That's 3 × 3. There's one more 3 to multiply by."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Bacteria in a dish double every hour. Starting from 1, how many are there after **6 hours**?",
+   "options": [
+    "64",
+    "12",
+    "36"
+   ],
+   "answer": 0,
+   "explain": "$2^{6}$: 2, 4, 8, 16, 32, 64.",
+   "feedback": [
+    null,
+    "That's 6 × 2. Doubling six times is $2^{6}$.",
+    "That's $6^{2}$. The base is 2, because each hour doubles."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "$4^{2}$ and $2^{4}$ are equal.",
+   "answer": true,
+   "explain": "4 × 4 = 16, and 2 × 2 × 2 × 2 = 16. That's a coincidence: swapping the base and exponent usually changes the answer.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "What is $10^{3}$?",
+   "answer": 1000,
+   "explain": "10 × 10 × 10 = 1,000.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "$2^{5}$ × $2^{5}$ = 2 to what power?",
+   "answer": 10,
+   "explain": "5 + 5 = 10. And 32 × 32 is indeed 1,024.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which is bigger: $2^{10}$ or $10^{2}$?",
+   "options": [
+    "$2^{10}$",
+    "$10^{2}$",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "$2^{10}$ is 1,024. $10^{2}$ is 100.",
+   "feedback": [
+    null,
+    "Ten 2s multiplied come to much more than two 10s.",
+    "1,024 against 100."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

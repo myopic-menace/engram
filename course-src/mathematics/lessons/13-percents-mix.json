@@ -1,0 +1,275 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "trip",
+   "type": "scene",
+   "title": "One Saturday of shopping",
+   "alt": "Four cards: boots, rice, lemonade and lunch.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M50 60H150Q160 60 160 70V112Q160 122 150 122H50Q40 122 40 112V70Q40 60 50 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "c0t",
+     "shape": "text",
+     "x": 100,
+     "y": 97.5,
+     "text": "boots",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M190 60H290Q300 60 300 70V112Q300 122 290 122H190Q180 122 180 112V70Q180 60 190 60Z",
+     "color": "mint"
+    },
+    {
+     "id": "c1t",
+     "shape": "text",
+     "x": 240,
+     "y": 97.5,
+     "text": "rice",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M50 144H150Q160 144 160 154V196Q160 206 150 206H50Q40 206 40 196V154Q40 144 50 144Z",
+     "color": "amber"
+    },
+    {
+     "id": "c2t",
+     "shape": "text",
+     "x": 100,
+     "y": 181.5,
+     "text": "lemonade",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M190 144H290Q300 144 300 154V196Q300 206 290 206H190Q180 206 180 196V154Q180 144 190 144Z",
+     "color": "sky"
+    },
+    {
+     "id": "c3t",
+     "shape": "text",
+     "x": 240,
+     "y": 181.5,
+     "text": "lunch",
+     "size": 18,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A Saturday shopping trip: a sale rack, a grocery aisle, a party to mix for, and lunch."
+    },
+    {
+     "md": "Every question uses percents, rates or ratios. Take them one at a time."
+    }
+   ]
+  },
+  {
+   "id": "boots",
+   "type": "input",
+   "prompt": "Boots are **\\$120**, marked **25% off**. What do you pay?",
+   "answer": 90,
+   "explain": "A quarter of 120 is 30. 120 − 30 = 90.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That's the saving. Take it off the price."
+    }
+   ]
+  },
+  {
+   "id": "coupon",
+   "type": "input",
+   "prompt": "At the register a coupon takes **10% off that \\$90**. What is the final price?",
+   "answer": 81,
+   "explain": "10% of 90 is 9. 90 − 9 = 81.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "total-off",
+   "type": "choice",
+   "prompt": "25% off, then 10% off the new price. Altogether that is…",
+   "options": [
+    "less than 35% off",
+    "exactly 35% off",
+    "more than 35% off"
+   ],
+   "answer": 0,
+   "explain": "0.75 × 0.90 = 0.675, so you pay 67.5%: that's 32.5% off. The second cut comes off a smaller price.",
+   "feedback": [
+    null,
+    "The 10% is taken from \\$90, not \\$120, so it's worth less than 10% of the original.",
+    "The second cut is taken from a smaller price, so the total is less."
+   ]
+  },
+  {
+   "id": "rice",
+   "type": "choice",
+   "prompt": "Rice: **2 pounds for \\$3**, or **5 pounds for \\$6**. Which is cheaper per pound?",
+   "options": [
+    "5 pounds for \\$6, at \\$1.20 a pound",
+    "2 pounds for \\$3, at \\$1.50 a pound",
+    "They cost the same per pound"
+   ],
+   "answer": 0,
+   "explain": "3 ÷ 2 = 1.50. 6 ÷ 5 = 1.20.",
+   "feedback": [
+    null,
+    "\\$1.50 a pound is the higher price.",
+    "One is \\$1.50 a pound and the other \\$1.20."
+   ],
+   "review": false
+  },
+  {
+   "id": "lemonade",
+   "type": "input",
+   "prompt": "For a party you mix lemonade **1 part concentrate to 4 parts water**. You want **20 cups**. How many cups of concentrate?",
+   "answer": 4,
+   "explain": "5 parts in all. 20 ÷ 5 = 4 cups a part.",
+   "unit": "cups",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "There are 5 parts in all: 1 + 4. Divide 20 by 5."
+    }
+   ]
+  },
+  {
+   "id": "tip",
+   "type": "input",
+   "prompt": "Lunch is **\\$30** and you leave **20%**. How much is the tip?",
+   "answer": 6,
+   "explain": "10% is \\$3. Double it.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "rise",
+   "type": "input",
+   "prompt": "Those boots were **\\$100** last year and **\\$120** now. By what percent did the price rise?",
+   "answer": 20,
+   "explain": "The change is \\$20. 20 out of 100 is 20%.",
+   "unit": "%"
+  },
+  {
+   "id": "gas",
+   "type": "input",
+   "prompt": "Your car gets **30 miles per gallon** and the store is **15 miles** away. How many gallons does the round trip use?",
+   "answer": 1,
+   "explain": "There and back is 30 miles. 30 ÷ 30 = 1 gallon.",
+   "review": false,
+   "unit": "gallons",
+   "mistakes": [
+    {
+     "answer": 0.5,
+     "feedback": "That's one way. A round trip is 30 miles."
+    }
+   ]
+  },
+  {
+   "id": "fifteen",
+   "type": "input",
+   "prompt": "What is 15% of **\\$40**?",
+   "answer": 6,
+   "explain": "10% is \\$4. Half of that is \\$2. Together: \\$6.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "tip-mult",
+   "type": "choice",
+   "prompt": "Which multiplier adds a 20% tip to a bill?",
+   "options": [
+    "1.20",
+    "0.20",
+    "0.80"
+   ],
+   "answer": 0,
+   "explain": "100% + 20% = 120%.",
+   "feedback": [
+    null,
+    "That gives just the tip.",
+    "That takes 20% off."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fall",
+   "type": "input",
+   "prompt": "A price falls from **\\$50** to **\\$40**. What is the percent decrease?",
+   "answer": 20,
+   "explain": "10 out of 50 is a fifth: 20%.",
+   "pool": true,
+   "review": false,
+   "unit": "%"
+  },
+  {
+   "id": "sand",
+   "type": "input",
+   "prompt": "A mix is **2 : 3**, sand to gravel. In **50 pounds** of mix, how many pounds are sand?",
+   "answer": 20,
+   "explain": "5 parts in all, so 10 pounds a part. Sand is 2 parts.",
+   "pool": true,
+   "review": false,
+   "unit": "pounds"
+  },
+  {
+   "id": "ten-ten",
+   "type": "truefalse",
+   "prompt": "10% off, then another 10% off, is the same as 20% off.",
+   "answer": false,
+   "explain": "0.90 × 0.90 = 0.81. That's 19% off.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "apples",
+   "type": "input",
+   "prompt": "**3 pounds** of apples cost **\\$6**. What do **5 pounds** cost?",
+   "answer": 10,
+   "explain": "\\$2 a pound, so 5 × 2 = 10.",
+   "pool": true,
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "shirt",
+   "type": "choice",
+   "prompt": "A shirt is \\$30 after 25% off. What was the original price?",
+   "options": [
+    "\\$40",
+    "\\$37.50",
+    "\\$45"
+   ],
+   "answer": 0,
+   "explain": "\\$30 is three quarters. One quarter is \\$10, so the whole is \\$40.",
+   "feedback": [
+    null,
+    "That adds 25% of the sale price. The cut was 25% of the original.",
+    "That adds half of \\$30. Work out one quarter first: \\$10."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
