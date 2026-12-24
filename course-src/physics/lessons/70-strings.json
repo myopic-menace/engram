@@ -1,0 +1,649 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gtr",
+   "type": "scene",
+   "title": "Six strings, hundreds of notes",
+   "alt": "A guitar neck with a finger pressing a string.",
+   "items": [
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M26 90H314Q320 90 320 96V164Q320 170 314 170H26Q20 170 20 164V96Q20 90 26 90Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M60 90V170M104 90V170M144 90V170M180 90V170M212 90V170M242 90V170M268 90V170M292 90V170",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M20 100H320M20 112H320M20 124H320M20 136H320M20 148H320M20 160H320",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "fg",
+     "shape": "ball",
+     "x": 162,
+     "y": 124,
+     "r": 10,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "a guitar's neck",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "A guitar has six strings, but it can play four dozen notes."
+    },
+    {
+     "md": "The player presses a string against the neck, and the note jumps **up**. What did the finger change?",
+     "set": {
+      "fg": {
+       "o": 1
+      },
+      "t": {
+       "text": "press here: a higher note"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Half the string",
+   "alt": "A full string vibrating slowly and a half-length string vibrating twice as fast.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M30 80Q170 30 310 80M30 80Q170 130 310 80",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M30 180Q100 145 170 180M30 180Q100 215 170 180",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M30 62V98M310 62V98M30 162V198",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "d": "M170 162V198",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "whole string: 110 a second",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 190,
+     "y": 186,
+     "text": "half: 220 a second",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A plucked string swings back and forth as a whole, fixed at both ends. This one does it 110 times a second."
+    },
+    {
+     "md": "Press it in the middle, and only **half** can swing. It goes **twice** as fast: 220. We hear the same note, one **octave** higher.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "e2": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "t": {
+       "text": "half the length = one octave up"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "oct",
+   "type": "input",
+   "prompt": "An open string plays **{=f} hertz**. You press it so that it's **{=k} times** shorter. What does it play, in hertz?",
+   "answer": "=f*k",
+   "explain": "{=k} times shorter, {=k} times faster.",
+   "vars": {
+    "f": [
+     110,
+     200
+    ],
+    "k": [
+     2,
+     4
+    ]
+   },
+   "unit": "hertz"
+  },
+  {
+   "id": "three",
+   "type": "scene",
+   "title": "Three knobs",
+   "alt": "Pitch goes up with a shorter string, a tighter string or a lighter string.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 26,
+     "y": 76,
+     "text": "shorter",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 178,
+     "y": 76,
+     "text": "higher",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 316,
+     "y": 76,
+     "text": "press a fret",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 26,
+     "y": 128,
+     "text": "tighter",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 178,
+     "y": 128,
+     "text": "higher",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 316,
+     "y": 128,
+     "text": "turn the peg",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 26,
+     "y": 180,
+     "text": "thicker, heavier",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 178,
+     "y": 180,
+     "text": "lower",
+     "size": 17,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 316,
+     "y": 180,
+     "text": "bass strings",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Length is one of three knobs. Make a string shorter, and it swings faster."
+    },
+    {
+     "md": "**Tighten** it, and it's pulled back harder, so it's faster too. That's tuning. Make it **heavier**, and it's sluggish: that's why bass strings are wound with metal.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "u": {
+       "text": "4 times the pull = twice the pitch"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tune",
+   "type": "choice",
+   "prompt": "A guitar string sounds too low. What do you do?",
+   "options": [
+    "Tighten the peg",
+    "Loosen the peg",
+    "Pluck it harder"
+   ],
+   "answer": 0,
+   "explain": "More pull, faster swing, higher note.",
+   "feedback": [
+    null,
+    "It would go lower still.",
+    "It gets louder, not higher."
+   ]
+  },
+  {
+   "id": "harm",
+   "type": "scene",
+   "title": "More than one at once",
+   "alt": "A string also swings in two, three and four parts at the same time.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "path",
+     "d": "M30 60Q130 20.0 230 60M30 60Q130 100.0 230 60",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 246,
+     "y": 66,
+     "text": "110 hertz",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M30 124Q80 93.23076923076923 130 124M30 124Q80 154.76923076923077 130 124M130 124Q180 93.23076923076923 230 124M130 124Q180 154.76923076923077 230 124",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 246,
+     "y": 130,
+     "text": "220 hertz",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "d": "M30 188Q63.3 163.0 96.7 188M30 188Q63.3 213.0 96.7 188M96.7 188Q130 163.0 163.3 188M96.7 188Q130 213.0 163.3 188M163.3 188Q196.7 163.0 230 188M163.3 188Q196.7 213.0 230 188",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 246,
+     "y": 194,
+     "text": "330 hertz",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's a secret: a real string doesn't do just this."
+    },
+    {
+     "md": "At the same time it swings in **two** halves, three thirds and so on, more quietly. These extra tones are its **harmonics**.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The mix is what makes a guitar sound like a guitar and a flute like a flute, on the very same note. It's called **timbre**.",
+     "set": {
+      "u": {
+       "text": "same note, different mix"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "harm3",
+   "type": "input",
+   "prompt": "A string's main note is **{=f} hertz**. What's the frequency when it swings in **{=n} parts**?",
+   "answer": "=f*n",
+   "explain": "{=n} times the main note.",
+   "vars": {
+    "f": [
+     100,
+     110,
+     200
+    ],
+    "n": [
+     3,
+     4,
+     5
+    ]
+   },
+   "unit": "hertz"
+  },
+  {
+   "id": "box",
+   "type": "scene",
+   "title": "Why the body is hollow",
+   "alt": "A thin string moves little air; the wooden body moves much more.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M48 130a62 62 0 1 0 124 0a62 62 0 1 0 -124 0ZM154 130a46 46 0 1 0 92 0a46 46 0 1 0 -92 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 150,
+     "y": 130,
+     "r": 17,
+     "color": "ink"
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M150 130H326",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M44.2 92A76 76 0 0 1 175.8 92M32.1 85A90 90 0 0 1 187.9 85",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "the box moves the air",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A string alone is nearly silent: it's too thin to push much air. It shakes the wooden top, and that big surface **shoves the air** for it."
+    },
+    {
+     "md": "The energy is the same, only handed over faster. So a guitar is loud but dies away, while an electric one without its box can ring for ages."
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "type": "choice",
+   "prompt": "Organ pipes are strings made of air. Which one plays the deepest note?",
+   "options": [
+    "The longest pipe",
+    "The shortest pipe",
+    "The shiniest pipe"
+   ],
+   "answer": 0,
+   "explain": "Long pipe, long wave, low note. The biggest are over 10 meters tall.",
+   "feedback": [
+    null,
+    "That one squeaks.",
+    "The metal hardly matters."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A string plays higher when it's {{shorter}}, {{tighter}} or lighter. Half the length is one {{octave}} up.",
+   "distractors": [
+    "louder",
+    "looser",
+    "hertz"
+   ],
+   "explain": "Twice the frequency is always one octave.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What does pressing a guitar string do?",
+   "options": [
+    "It shortens the part that swings",
+    "It makes the string much heavier",
+    "It turns the volume up a little"
+   ],
+   "answer": 0,
+   "explain": "Each metal fret shortens it by about 6%. Twelve frets later you're at half the string.",
+   "feedback": [
+    null,
+    "It weighs the same.",
+    "The note changes, not the loudness."
+   ],
+   "review": false,
+   "label": "Back to the guitar"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Middle A is 440 hertz. What's the A one octave lower?",
+   "answer": 220,
+   "explain": "Half.",
+   "unit": "hertz",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Why does your voice go up when you're nervous?",
+   "options": [
+    "Your vocal cords are pulled tighter",
+    "Your vocal cords grow much longer",
+    "Your vocal cords become heavier"
+   ],
+   "answer": 0,
+   "explain": "Tighter means faster.",
+   "feedback": [
+    null,
+    "Longer would be lower.",
+    "That happens with a cold, and makes it lower."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Plucking a string harder makes the note noticeably higher.",
+   "answer": false,
+   "explain": "Just louder. Its frequency is its own.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Fill a bottle partway and blow across it. More water gives…",
+   "options": [
+    "a higher note",
+    "a lower note",
+    "the same note"
+   ],
+   "answer": 0,
+   "explain": "Less air above, a shorter column.",
+   "feedback": [
+    null,
+    "A shorter column is faster.",
+    "The air's length changes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A piano and a violin play the same A. What differs?",
+   "options": [
+    "The mix of harmonics",
+    "The speed of the sound",
+    "The main frequency"
+   ],
+   "answer": 0,
+   "explain": "That's timbre.",
+   "feedback": [
+    null,
+    "340 m/s for both.",
+    "Then it'd be another note."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Why are piano strings for low notes long and wrapped in copper?",
+   "options": [
+    "Long and heavy means slow",
+    "Long and heavy means loud",
+    "Long and heavy lasts longer"
+   ],
+   "answer": 0,
+   "explain": "Slow swing, low note.",
+   "feedback": [
+    null,
+    "Loudness comes from the hammer and the board.",
+    "Not the reason."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

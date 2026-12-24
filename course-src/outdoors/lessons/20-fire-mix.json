@@ -1,0 +1,295 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "evening",
+   "type": "scene",
+   "title": "Everyone is cold and it's your job",
+   "alt": "Three people beside an unlit pile of sticks in light rain.",
+   "items": [
+    {
+     "id": "rn",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 16,
+     "max": 16,
+     "box": [
+      10,
+      12,
+      320,
+      120
+     ]
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 214H336Q340 214 340 218V246Q340 250 336 250H4Q0 250 0 246V218Q0 214 4 214Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 60,
+     "y": 218,
+     "d": "M-1 -62H1Q15 -62 15 -48V-14Q15 0 1 0H-1Q-15 0 -15 -14V-48Q-15 -62 -1 -62Z",
+     "color": "sky"
+    },
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 60,
+     "y": 140,
+     "r": 13,
+     "color": "sand"
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 280,
+     "y": 218,
+     "d": "M-1 -62H1Q15 -62 15 -48V-14Q15 0 1 0H-1Q-15 0 -15 -14V-48Q-15 -62 -1 -62Z",
+     "color": "lav"
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 280,
+     "y": 140,
+     "r": 13,
+     "color": "sand"
+    },
+    {
+     "id": "db",
+     "shape": "path",
+     "x": 316,
+     "y": 218,
+     "d": "M-0.8 -49.6H0.8Q12 -49.6 12 -38.4V-11.2Q12 0 0.8 0H-0.8Q-12 0 -12 -11.2V-38.4Q-12 -49.6 -0.8 -49.6Z",
+     "color": "amber"
+    },
+    {
+     "id": "dh",
+     "shape": "ball",
+     "x": 316,
+     "y": 155.6,
+     "r": 10.4,
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 170,
+     "y": 210,
+     "d": "M-40 -5.5H40Q45 -5.5 45 -0.5V0.5Q45 5.5 40 5.5H-40Q-45 5.5 -45 0.5V-0.5Q-45 -5.5 -40 -5.5Z",
+     "color": "sand",
+     "rot": 12
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 170,
+     "y": 210,
+     "d": "M-40 -5.5H40Q45 -5.5 45 -0.5V0.5Q45 5.5 40 5.5H-40Q-45 5.5 -45 0.5V-0.5Q-45 -5.5 -40 -5.5Z",
+     "color": "sand",
+     "rot": -12
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "“Can you get a fire going?”",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's drizzling. Two people look at you. You have a knife, a ferro rod, and an hour of light."
+    },
+    {
+     "md": "It's one job after another, from the first twig to the cold ashes in the morning."
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "type": "choice",
+   "prompt": "Where do you get kindling in the drizzle?",
+   "options": [
+    "Dead twigs still on the trees",
+    "Sticks lying in the wet leaves",
+    "Fresh green branches"
+   ],
+   "answer": 0,
+   "explain": "Snap means dry.",
+   "feedback": [
+    null,
+    "They've soaked for days.",
+    "They're half water."
+   ],
+   "pic": {
+    "scene": "evening",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "It's drizzling in the forest. Where do you get dry kindling?"
+    }
+   ]
+  },
+  {
+   "id": "shave",
+   "type": "choice",
+   "prompt": "You split a log for feather sticks. Where does your other hand go?",
+   "options": [
+    "Behind the blade, never in its path",
+    "In front of it, to hold the tip of the stick",
+    "On your knee, right under the stick"
+   ],
+   "answer": 0,
+   "explain": "Ask where the blade goes if it slips.",
+   "feedback": [
+    null,
+    "That's exactly where it slips to.",
+    "Then the knife is over your leg."
+   ],
+   "variants": [
+    {
+     "prompt": "You're shaving a stick with a knife. Where does your other hand go?"
+    }
+   ]
+  },
+  {
+   "id": "lay",
+   "type": "order",
+   "prompt": "Now the fire. Put it in order.",
+   "items": [
+    "A raft of sticks on the wet ground",
+    "Fluffy tinder on top",
+    "A teepee of twigs, door to the wind",
+    "Sparks into the tinder",
+    "Thumb-thick sticks, one by one"
+   ],
+   "explain": "Then logs."
+  },
+  {
+   "id": "smoke",
+   "type": "choice",
+   "prompt": "It smokes heavily and the flame shrinks. What do you do?",
+   "options": [
+    "Lift the wood to let air in",
+    "Put on the biggest log",
+    "Cover it with leaves"
+   ],
+   "answer": 0,
+   "explain": "Air, then thin dry wood.",
+   "feedback": [
+    null,
+    "That's the end of it.",
+    "Even less air."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Fire dies without {{air}}. In the morning: drown, {{stir}}, drown, {{feel}}.",
+   "distractors": [
+    "smoke",
+    "bury"
+   ],
+   "explain": "From first twig to cold ash."
+  },
+  {
+   "id": "rod",
+   "type": "choice",
+   "prompt": "How do you strike the ferro rod?",
+   "options": [
+    "Hold the scraper still, pull the rod back",
+    "Hit the rod against a stone",
+    "Push the scraper into the tinder"
+   ],
+   "answer": 0,
+   "explain": "The tinder stays in place.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "distance",
+   "type": "choice",
+   "prompt": "How far from the tent is the fire?",
+   "options": [
+    "15 feet or more",
+    "5 feet, for warmth",
+    "Right at the door"
+   ],
+   "answer": 0,
+   "explain": "Tents melt in seconds.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nick",
+   "type": "choice",
+   "prompt": "The knife is dull and you're pushing hard. What's smart?",
+   "options": [
+    "Stop and sharpen it",
+    "Push with both hands",
+    "Cut toward yourself for control"
+   ],
+   "answer": 0,
+   "explain": "Force is what slips.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "Everyone goes to sleep. The fire is down to embers. What do you do?",
+   "options": [
+    "Put it out completely",
+    "Add a log for the night",
+    "Cover it with dry leaves"
+   ],
+   "answer": 0,
+   "explain": "Nobody is watching it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gas",
+   "type": "choice",
+   "prompt": "Someone offers lighter fluid for the smoking fire. What do you say?",
+   "options": [
+    "No, the flame can jump to the can",
+    "Yes, but only one quick squirt",
+    "Yes, if you do it from the side"
+   ],
+   "answer": 0,
+   "explain": "Never onto a burning or smoking fire.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "which-side",
+   "type": "choice",
+   "prompt": "A lid, a blanket, tightly packed logs. Which side of the triangle do they remove?",
+   "options": [
+    "Air",
+    "Heat",
+    "Fuel"
+   ],
+   "answer": 0,
+   "explain": "All three smother it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

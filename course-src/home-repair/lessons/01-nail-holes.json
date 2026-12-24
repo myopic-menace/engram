@@ -1,0 +1,631 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ghost",
+   "type": "scene",
+   "title": "You filled the hole and painted it. Why can you still see it?",
+   "alt": "A painted wall. A filled nail hole shows as a dull patch.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 20H312Q320 20 320 28V212Q320 220 312 220H28Q20 220 20 212V28Q20 20 28 20Z",
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-900 -900h.01M-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-9 -15H9Q23 -15 23 -1V1Q23 15 9 15H-9Q-23 15 -23 1V-1Q-23 -15 -9 -15Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "du",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-9 -19H9Q27 -19 27 -1V1Q27 19 9 19H-9Q-27 19 -27 1V-1Q-27 -19 -9 -19Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "A nail hole",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You take down a picture. You fill the nail hole, sand it and paint over it with the same paint."
+    },
+    {
+     "md": "When the light comes from the side, a dull spot still shows. Painters call it **flashing**. The color is right, so what's wrong?",
+     "set": {
+      "h": {
+       "o": 0
+      },
+      "du": {
+       "o": 0.5
+      },
+      "l": {
+       "text": "A dull spot"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fill",
+   "type": "scene",
+   "title": "Filling a small hole",
+   "alt": "A cut through the wall. Filler goes into the hole, shrinks, and is sanded flat.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 120H146Q150 120 150 124V186Q150 190 146 190H-6Q-10 190 -10 186V124Q-10 120 -6 120Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M194 120H346Q350 120 350 124V186Q350 190 346 190H194Q190 190 190 186V124Q190 120 194 120Z",
+     "color": "white"
+    },
+    {
+     "id": "pa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-7 110H143Q146 110 146 113V118Q146 121 143 121H-7Q-10 121 -10 118V113Q-10 110 -7 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M197 110H347Q350 110 350 113V118Q350 121 347 121H197Q194 121 194 118V113Q194 110 197 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M140 112L150 98L156 104L150 122Z",
+     "color": "white"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 112L190 98L184 104L190 122Z",
+     "color": "white"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 190V108Q170 92 190 108V190Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 190V110Q170 120 190 110V190Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "f3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 190V110H190V190Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 160,
+     "text": "Drywall",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 60,
+     "y": 98,
+     "text": "Paint",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 84,
+     "text": "Raised edge",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "Filler",
+     "size": 15,
+     "o": 0,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pulling a nail leaves a raised edge around the hole. Scrape or press it flat first, or it will always show."
+    },
+    {
+     "md": "Press **spackle** in with a putty knife and leave it a little proud, which means slightly higher than the wall.",
+     "ask": "What is spackle?",
+     "more": "A soft paste that dries hard, made for small holes. For anything under about half an inch it's all you need.",
+     "set": {
+      "r1": {
+       "o": 0
+      },
+      "r2": {
+       "o": 0
+      },
+      "t3": {
+       "o": 0
+      },
+      "f1": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It shrinks as it dries. If you had filled it level, you'd now have a dent.",
+     "set": {
+      "f1": {
+       "o": 0
+      },
+      "f2": {
+       "o": 1
+      },
+      "t4": {
+       "text": "Filled level, it dries low"
+      }
+     }
+    },
+    {
+     "md": "Filled proud, it dries high. A few light strokes with fine sandpaper bring it down flush.",
+     "set": {
+      "f2": {
+       "o": 0
+      },
+      "f3": {
+       "o": 1
+      },
+      "t4": {
+       "text": "Proud, then sanded flush"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "proud",
+   "type": "choice",
+   "prompt": "Why leave the filler a little higher than the wall?",
+   "options": [
+    "It shrinks as it dries",
+    "It sticks better when thick",
+    "It dries faster that way"
+   ],
+   "answer": 0,
+   "explain": "You can sand a bump flat. A dent needs a second fill.",
+   "pic": {
+    "scene": "fill",
+    "frame": 0,
+    "set": {
+     "r1": {
+      "o": 0
+     },
+     "r2": {
+      "o": 0
+     },
+     "t3": {
+      "o": 0
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "f1": {
+       "o": 1
+      }
+     },
+     "note": "Extra height doesn't help it grip. It grips the sides of the hole."
+    },
+    "2": {
+     "set": {
+      "f1": {
+       "o": 1
+      }
+     },
+     "note": "Thicker filler dries **slower**."
+    }
+   },
+   "after": {
+    "f3": {
+     "o": 1
+    },
+    "t4": {
+     "o": 1,
+     "text": "Room to shrink, then sand"
+    }
+   }
+  },
+  {
+   "id": "soak",
+   "type": "scene",
+   "title": "The thirsty patch",
+   "alt": "A cut through a painted wall. Wet paint sits on the old paint but sinks into the filler.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 120H146Q150 120 150 124V186Q150 190 146 190H-6Q-10 190 -10 186V124Q-10 120 -6 120Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M194 120H346Q350 120 350 124V186Q350 190 346 190H194Q190 190 190 186V124Q190 120 194 120Z",
+     "color": "white"
+    },
+    {
+     "id": "pa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-7 110H143Q146 110 146 113V118Q146 121 143 121H-7Q-10 121 -10 118V113Q-10 110 -7 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M197 110H347Q350 110 350 113V118Q350 121 347 121H197Q194 121 194 118V113Q194 110 197 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 190V110H190V190Z",
+     "color": "lav"
+    },
+    {
+     "id": "np",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-5 96H345Q350 96 350 101V104Q350 109 345 109H-5Q-10 109 -10 104V101Q-10 96 -5 96Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "flow",
+     "x": 160,
+     "y": 112,
+     "to": [
+      0,
+      58
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "flow",
+     "x": 180,
+     "y": 112,
+     "to": [
+      0,
+      58
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "pr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M148 100H192Q196 100 196 104V105Q196 109 192 109H148Q144 109 144 105V104Q144 100 148 100Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 160,
+     "text": "Drywall",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "New paint",
+     "size": 15,
+     "o": 0,
+     "color": "sky"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "Filler",
+     "size": 15,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Old paint is a sealed skin. Fresh filler is full of tiny holes, like a dry sponge."
+    },
+    {
+     "md": "Paint over both and the filler drinks the liquid out of the paint. What's left on top dries dull and thin.",
+     "set": {
+      "np": {
+       "o": 1
+      },
+      "d1": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Primer** goes on first. It soaks in, dries and seals the filler, so the paint dries the same everywhere.",
+     "ask": "Is paint-and-primer in one enough?",
+     "more": "For one or two nail holes it often gets by with two coats. For anything bigger, a separate primer is the sure way.",
+     "set": {
+      "np": {
+       "o": 0
+      },
+      "d1": {
+       "o": 0
+      },
+      "d2": {
+       "o": 0
+      },
+      "t2": {
+       "o": 1,
+       "text": "Primer"
+      },
+      "pr": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dull",
+   "type": "choice",
+   "prompt": "What makes the patch look dull?",
+   "options": [
+    "The filler soaked up the paint",
+    "The filler is a darker color",
+    "The paint is too old"
+   ],
+   "answer": 0,
+   "explain": "The filler drinks the paint's liquid, so the shine is lost there.",
+   "feedback": [
+    null,
+    "White filler or gray, the paint covers the color. It's the shine that differs.",
+    "Old paint can change shade, but this happens with fresh paint too."
+   ],
+   "pic": {
+    "scene": "soak",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Fill it {{proud}}, sand it {{flush}}, then seal it with {{primer}} before you paint.",
+   "distractors": [
+    "low",
+    "caulk"
+   ],
+   "explain": "Proud, flush, primer, paint. Skip one and the patch shows."
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the job in order.",
+   "items": [
+    "Scrape the raised edge flat",
+    "Press in the spackle",
+    "Let it dry",
+    "Sand it flush",
+    "Prime",
+    "Paint"
+   ],
+   "explain": "Sanding comes before primer, because sanding would take the seal off again."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The spot shows only when light comes from the side. What do you do now?",
+   "options": [
+    "Prime the spot, then paint again",
+    "Add more filler, then paint again",
+    "Buy a slightly darker paint"
+   ],
+   "answer": 0,
+   "explain": "The shape is fine and the color is right. It only needs a seal under the paint.",
+   "feedback": [
+    null,
+    "The surface is already flat. It's how the paint dried that differs.",
+    "The color already matches. Darker paint would make it stand out."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "roller",
+   "type": "choice",
+   "prompt": "A wall was painted with a roller. You touch up a spot with a brush, and it shows. Why?",
+   "options": [
+    "A brush leaves a different texture",
+    "Brushes hold much less color",
+    "The wall was still a little wet"
+   ],
+   "answer": 0,
+   "explain": "Rollers leave a fine bumpy surface. Touch up with a small roller to match it.",
+   "feedback": [
+    null,
+    "The paint has the same color either way.",
+    "It would show on a dry wall too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dent",
+   "type": "choice",
+   "prompt": "After drying, your filled hole is a shallow dent. What's best?",
+   "options": [
+    "Add a second thin layer",
+    "Sand the wall around it down",
+    "Hide it with thick paint"
+   ],
+   "answer": 0,
+   "explain": "It shrank. One more thin layer, left proud, fixes it.",
+   "feedback": [
+    null,
+    "That makes a wider dent.",
+    "Paint follows the shape under it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wood",
+   "type": "choice",
+   "prompt": "Bare wood gets primed before painting for the same reason. Which one?",
+   "options": [
+    "It soaks up paint unevenly",
+    "It's too smooth for paint",
+    "It's usually too wet"
+   ],
+   "answer": 0,
+   "explain": "Bare wood is thirsty too, and some parts more than others.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "same-day",
+   "type": "truefalse",
+   "prompt": "You can usually sand spackle as soon as it feels dry on top.",
+   "answer": false,
+   "explain": "The middle dries last. Sand too early and it tears out. Many spackles change color when they're ready.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "glossy",
+   "type": "choice",
+   "prompt": "Which finish hides a patch best?",
+   "options": [
+    "Flat",
+    "Satin",
+    "High gloss"
+   ],
+   "answer": 0,
+   "explain": "Shiny paint reflects every small bump. That's why most ceilings are flat.",
+   "feedback": [
+    null,
+    "Satin has some shine, so it shows more than flat.",
+    "Gloss shows everything."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "toothpaste",
+   "type": "choice",
+   "prompt": "Someone fills nail holes with toothpaste. What goes wrong?",
+   "options": [
+    "It shrinks and never hardens properly",
+    "It makes the paint over it look shiny",
+    "It slowly dissolves the drywall"
+   ],
+   "answer": 0,
+   "explain": "It works for a quick look, not for years. Spackle costs a few dollars and lasts.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

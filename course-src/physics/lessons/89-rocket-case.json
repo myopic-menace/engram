@@ -1,0 +1,448 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pad",
+   "type": "scene",
+   "title": "Three people, one ride",
+   "alt": "A rocket on the pad with its weight and thrust.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 222H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 170,
+     "y": 160,
+     "d": "M0 -40Q13 -26 13 -4V22H-13V-4Q-13 -26 0 -40ZM-13 6L-24 26H-13ZM13 6L24 26H13Z",
+     "color": "white",
+     "s": 1.9
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 200,
+     "d": "M0 0C-13 7 -9 22 0 34C9 22 13 7 0 0Z",
+     "color": "coral",
+     "o": 0,
+     "s": 0.7
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 214,
+     "y": 120,
+     "to": [
+      0,
+      70
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 224,
+     "y": 160,
+     "text": "5 million N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "arrow",
+     "x": 126,
+     "y": 190,
+     "to": [
+      0,
+      -98
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 20,
+     "y": 146,
+     "text": "7 million N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "500 tons, nine tenths of it fuel",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take three people to a space station 400 kilometers up, and bring them home alive. Your rocket: 500,000 kilograms, engines of 7 million newtons."
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "type": "input",
+   "prompt": "The rocket weighs 5 million newtons, and its engines push with 7 million. How many **million** newtons are left over to speed it up?",
+   "answer": 2,
+   "explain": "7 − 5.",
+   "review": false,
+   "unit": "million"
+  },
+  {
+   "id": "acc",
+   "type": "input",
+   "prompt": "2 million newtons speed up 500,000 kilograms. How many m/s² is that?",
+   "answer": 4,
+   "explain": "2,000,000 ÷ 500,000. It climbs off the pad quite slowly.",
+   "unit": "m/s²",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "Take off the weight first: only 2 million is left over."
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "input",
+   "prompt": "Two minutes later half the mass has burned away: 250,000 kg, weighing 2.5 million N. Same 7 million of thrust. How many m/s² now?",
+   "answer": 18,
+   "explain": "7 − 2.5 = 4.5 million, ÷ 250,000 = 18. The crew feels nearly 3 times its weight.",
+   "unit": "m/s²",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "The weight drops too, so more thrust is left over."
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "type": "choice",
+   "prompt": "Why drop the empty lower half of the rocket?",
+   "options": [
+    "So the engines needn't push dead weight",
+    "So the rocket points more easily upward",
+    "So the lower half can burn up its fuel"
+   ],
+   "answer": 0,
+   "explain": "Every kilogram not carried is speed gained.",
+   "feedback": [
+    null,
+    "Small thrusters do that.",
+    "Its fuel is already gone."
+   ]
+  },
+  {
+   "id": "orbit",
+   "type": "scene",
+   "title": "Falling around",
+   "alt": "A capsule in orbit falls toward the Earth but moves sideways fast enough to keep missing it.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 170,
+     "y": 150,
+     "r": 60,
+     "color": "sky"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M78 150a92 92 0 1 0 184 0a92 92 0 1 0 -184 0Z",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 170,
+     "y": 58,
+     "d": "M-5 -7H5Q9 -7 9 -3V3Q9 7 5 7H-5Q-9 7 -9 3V-3Q-9 -7 -5 -7Z",
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 184,
+     "y": 58,
+     "to": [
+      66,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "g",
+     "shape": "arrow",
+     "x": 170,
+     "y": 70,
+     "to": [
+      0,
+      28
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "vt",
+     "shape": "text",
+     "x": 262,
+     "y": 50,
+     "text": "8 km/s",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 160,
+     "y": 82,
+     "text": "gravity",
+     "size": 13,
+     "color": "coral",
+     "anchor": "end"
+    }
+   ],
+   "frames": [
+    {
+     "md": "400 km up, gravity is still 90% as strong. You don't stay up by being high. You stay up by going **sideways** at 8 kilometers a second."
+    },
+    {
+     "md": "You fall all the time, but the Earth curves away as fast as you drop. So everything inside floats. One lap takes 90 minutes."
+    }
+   ]
+  },
+  {
+   "id": "float",
+   "type": "choice",
+   "prompt": "Why do people float in the space station?",
+   "options": [
+    "They fall along with everything around them",
+    "They're too far away for gravity to reach",
+    "They have no mass once they leave the Earth"
+   ],
+   "answer": 0,
+   "explain": "Like an elevator with its rope cut, only it never lands.",
+   "feedback": [
+    null,
+    "Gravity there is 90% of what you feel now.",
+    "Mass goes everywhere with you."
+   ]
+  },
+  {
+   "id": "laps",
+   "type": "input",
+   "prompt": "One lap takes 90 minutes. How many sunrises does the crew see in 24 hours?",
+   "answer": 16,
+   "explain": "24 hours is 1,440 minutes; ÷ 90 = 16.",
+   "review": false,
+   "unit": "sunrises"
+  },
+  {
+   "id": "heat",
+   "type": "scene",
+   "title": "Coming home",
+   "alt": "A blunt capsule hits the air bottom first, with a cushion of hot gas in front of it.",
+   "items": [
+    {
+     "id": "k",
+     "shape": "path",
+     "d": "M140 70L200 70L230 130L110 130Z",
+     "color": "sand"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M106 130Q170 156 234 130L234 124H106Z",
+     "color": "slate"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M84 150Q170 196 256 150Q230 226 170 230Q110 226 84 150Z",
+     "color": "coral",
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M60 240L90 200M280 240L250 200",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "air in front: 1,600 °C and more",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "To land, you must lose all that speed. At 8 km a second, each kilogram carries **32 million joules**, enough to boil away 12 liters of water."
+    },
+    {
+     "md": "The air does the braking. A **blunt** bottom pushes a cushion of hot gas ahead of it, so most of the heat never touches the craft. The shield chars, and carries off the rest."
+    }
+   ]
+  },
+  {
+   "id": "blunt",
+   "type": "choice",
+   "prompt": "Why is a returning capsule blunt instead of sharp like a jet?",
+   "options": [
+    "A blunt shape keeps the hot gas off it",
+    "A blunt shape falls faster through the air",
+    "A blunt shape gives it wings to glide on"
+   ],
+   "answer": 0,
+   "explain": "In 1951 this surprised everyone. A sharp nose would melt.",
+   "feedback": [
+    null,
+    "It slows down sooner, high up, which is the point.",
+    "It has none."
+   ]
+  },
+  {
+   "id": "chute",
+   "type": "input",
+   "prompt": "The capsule weighs 60,000 newtons and hangs from 3 parachutes at a **steady** speed. How many newtons of drag does each one give?",
+   "answer": 20000,
+   "explain": "Steady speed means balance: 60,000 ÷ 3.",
+   "unit": "newtons"
+  },
+  {
+   "id": "splash",
+   "type": "choice",
+   "prompt": "At touchdown the seats slide down on crushable supports. What for?",
+   "options": [
+    "To make the stop last a little longer",
+    "To make the capsule sink more slowly",
+    "To make the seats easier to get out of"
+   ],
+   "answer": 0,
+   "explain": "Same change in speed, more time, less force. An airbag, in effect.",
+   "feedback": [
+    null,
+    "They can't change that.",
+    "Not at that moment."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Thrust 9 million N, weight 6 million N, mass 600,000 kg. How many m/s²?",
+   "answer": 5,
+   "explain": "3,000,000 ÷ 600,000.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What does a rocket push against in empty space?",
+   "options": [
+    "The gas it throws out",
+    "The thin air left there",
+    "The ground below it"
+   ],
+   "answer": 0,
+   "explain": "Newton's third law. No air needed.",
+   "feedback": [
+    null,
+    "There's none.",
+    "Only for the first instant, and not even then."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "A rocket must keep its engines on to stay in orbit.",
+   "answer": false,
+   "explain": "It coasts. Falling is free.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A capsule under parachutes comes down at a steady 7 m/s. The drag on it is…",
+   "options": [
+    "equal to its weight",
+    "more than its weight",
+    "less than its weight"
+   ],
+   "answer": 0,
+   "explain": "Balanced.",
+   "feedback": [
+    null,
+    "Then it would slow down.",
+    "Then it would speed up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Twice the speed in orbit would mean how much moving energy per kilogram?",
+   "options": [
+    "4 times",
+    "2 times",
+    "8 times"
+   ],
+   "answer": 0,
+   "explain": "Speed squared.",
+   "feedback": [
+    null,
+    "Squared.",
+    "That's cubed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Where does the capsule's energy go on the way down?",
+   "options": [
+    "Mostly into heating the air",
+    "Mostly back into its engines",
+    "Mostly into making it heavier"
+   ],
+   "answer": 0,
+   "explain": "It leaves a glowing trail across the sky.",
+   "feedback": [
+    null,
+    "They're off.",
+    "Its weight hardly changes."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

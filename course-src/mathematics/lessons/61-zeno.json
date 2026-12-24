@@ -1,0 +1,1033 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "room",
+   "type": "scene",
+   "title": "Halfway, then halfway again",
+   "alt": "A line across a room, with marks at a half, three quarters and seven eighths of the way.",
+   "items": [
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M30 150H310",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M311 84H315Q318 84 318 87V147Q318 150 315 150H311Q308 150 308 147V87Q308 84 311 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M30 142Q100 82 170 142M167.2 133.4L170 142L161.1 140.6",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 100,
+     "y": 176,
+     "text": "½",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M170 142Q205 94 240 142M239.3 133L240 142L231.7 138.6",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 205,
+     "y": 176,
+     "text": "¼",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M240 142Q257.5 106 275 142M275.9 133L275 142L267.4 137.2",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 257.5,
+     "y": 176,
+     "text": "⅛",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M275 142Q283.8 118 292.5 142M294.3 133.2L292.5 142L285.5 136.4",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 283.8,
+     "y": 176,
+     "text": "",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h4",
+     "shape": "path",
+     "d": "M292.5 142Q296.9 126 301.2 142M303.8 133.4L301.2 142L294.7 135.8",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "To cross a room you must first get halfway. Then half of what's left. Then half of that.",
+     "set": {
+      "h1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "There's always another half to go: **endlessly** many steps. So how does anyone ever reach the door? Zeno asked this about 2,450 years ago.",
+     "set": {
+      "h3": {
+       "o": 1
+      },
+      "h4": {
+       "o": 1
+      },
+      "r": {
+       "text": "½ + ¼ + ⅛ + … = ?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "type": "scene",
+   "title": "Fill a square",
+   "alt": "A square of area 1, filled by a half, a quarter, an eighth, a sixteenth and so on. The gap keeps halving.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "d": "M78 27H166Q169 27 169 30V214Q169 217 166 217H78Q75 217 75 214V30Q75 27 78 27Z",
+     "color": "mint"
+    },
+    {
+     "id": "q0",
+     "shape": "text",
+     "x": 122,
+     "y": 128,
+     "text": "½",
+     "size": 24,
+     "color": "ink"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "d": "M174 27H262Q265 27 265 30V118Q265 121 262 121H174Q171 121 171 118V30Q171 27 174 27Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "q1",
+     "shape": "text",
+     "x": 218,
+     "y": 80,
+     "text": "¼",
+     "size": 20,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "d": "M174 123H214Q217 123 217 126V214Q217 217 214 217H174Q171 217 171 214V126Q171 123 174 123Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "q2",
+     "shape": "text",
+     "x": 194,
+     "y": 176,
+     "text": "⅛",
+     "size": 16,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "d": "M222 123H262Q265 123 265 126V166Q265 169 262 169H222Q219 169 219 166V126Q219 123 222 123Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "q3",
+     "shape": "text",
+     "x": 242,
+     "y": 152,
+     "text": "1/16",
+     "size": 13,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "d": "M222 171H238Q241 171 241 174V214Q241 217 238 217H222Q219 217 219 214V174Q219 171 222 171Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "p5",
+     "shape": "path",
+     "d": "M246 171H262Q265 171 265 174V190Q265 193 262 193H246Q243 193 243 190V174Q243 171 246 171Z",
+     "color": "pink",
+     "o": 0
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "d": "M77 26H263Q266 26 266 29V215Q266 218 263 218H77Q74 218 74 215V29Q74 26 77 26Z",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Let the whole trip be a square of area 1. The first step covers **half**."
+    },
+    {
+     "md": "Then a quarter, then an eighth, then a sixteenth. Each step fills half of the gap that's left.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "q1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "q2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "q3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The gap halves every time: it never quite closes, but it gets smaller than anything you can name. The sum's limit is exactly **1**.",
+     "set": {
+      "p4": {
+       "o": 1
+      },
+      "p5": {
+       "o": 1
+      },
+      "r": {
+       "text": "½ + ¼ + ⅛ + … = 1"
+      }
+     }
+    },
+    {
+     "md": "Endlessly many numbers can add up to a finite total. And each step takes half as long as the last, so the **times** add up too. You reach the door."
+    }
+   ]
+  },
+  {
+   "id": "after3",
+   "type": "input",
+   "prompt": "After ½ + ¼ + ⅛, what fraction of the trip is left? It's 1/?: give the bottom number.",
+   "answer": 8,
+   "explain": "½ + ¼ + ⅛ = ⅞, so ⅛ is left: the same size as the last step."
+  },
+  {
+   "id": "trick",
+   "type": "scene",
+   "title": "Add up any such list",
+   "alt": "Working: let S = 1 + r + r squared and so on. Then S = 1 + rS, so S = 1 over (1 − r). For r = one half, S = 2.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 64.1,
+     "y": 40,
+     "text": "S = 1 + r + r",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 180.1,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 194.7,
+     "y": 40,
+     "text": "+ r",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd3",
+     "shape": "text",
+     "x": 222.8,
+     "y": 31.6,
+     "text": "3",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd4",
+     "shape": "text",
+     "x": 237,
+     "y": 40,
+     "text": "+ …",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 91,
+     "y": 88,
+     "text": "rS",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 116.4,
+     "y": 88,
+     "text": "= r + r",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 175,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r2",
+     "shape": "text",
+     "x": 188.9,
+     "y": 88,
+     "text": "+ r",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r3",
+     "shape": "text",
+     "x": 215.7,
+     "y": 80,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r4",
+     "shape": "text",
+     "x": 229.2,
+     "y": 88,
+     "text": "+ …",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 98.4,
+     "y": 126,
+     "text": "S",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 116.4,
+     "y": 126,
+     "text": "= 1 + rS",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 55.6,
+     "y": 164,
+     "text": "S − rS",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 116.4,
+     "y": 164,
+     "text": "= 1",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 98.4,
+     "y": 202,
+     "text": "S",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 116.4,
+     "y": 202,
+     "text": "= 1 ÷ (1 − r)",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each term is the one before times r: a geometric list. Multiply it all by r, and it just slides along by one place."
+    },
+    {
+     "md": "So S is 1 plus a copy of itself, shrunk: **S = 1 + rS**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Solve it like any equation: S − rS = 1, so S(1 − r) = 1.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**S = 1 ÷ (1 − r)**. With r = ½: 1 ÷ ½ = 2. That's 1 + ½ + ¼ + … = 2. It only works when r is between −1 and 1, so the terms shrink.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sum1",
+   "type": "input",
+   "prompt": "What does 1 + r + r² + … add up to when r = {=r}?",
+   "answer": "=1/(1-r)",
+   "explain": "1 ÷ (1 − {=r}) = 1 ÷ {=1-r} = {=1/(1-r)}.",
+   "vars": {
+    "r": [
+     0.5,
+     0.75,
+     0.8,
+     0.9
+    ]
+   },
+   "tolerance": 0.001
+  },
+  {
+   "id": "dose",
+   "type": "scene",
+   "title": "A pill every day",
+   "alt": "A column chart of the amount in the body after each daily dose of 100 milligrams, half of which wears off by the next day: 100, 150, 175, 187.5, closing in on 200.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M50 186H326M50 152H326M50 118H326M50 84H326M50 50H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 190.2,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 156.2,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "120",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 88.2,
+     "text": "160",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 54.2,
+     "text": "200",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "240",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "day",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "milligrams",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M77.7 135H95.7Q99.7 135 99.7 139V216Q99.7 220 95.7 220H77.7Q73.7 220 73.7 216V139Q73.7 135 77.7 135Z",
+     "color": "mint"
+    },
+    {
+     "id": "d0",
+     "shape": "text",
+     "x": 86.7,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 86.7,
+     "y": 129,
+     "text": "100",
+     "size": 13
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M117.1 92.5H135.1Q139.1 92.5 139.1 96.5V216Q139.1 220 135.1 220H117.1Q113.1 220 113.1 216V96.5Q113.1 92.5 117.1 92.5Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "text",
+     "x": 126.1,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 126.1,
+     "y": 86.5,
+     "text": "150",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M156.5 71.2H174.5Q178.5 71.2 178.5 75.2V216Q178.5 220 174.5 220H156.5Q152.5 220 152.5 216V75.2Q152.5 71.2 156.5 71.2Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "text",
+     "x": 165.5,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 165.5,
+     "y": 65.2,
+     "text": "175",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M195.9 60.6H213.9Q217.9 60.6 217.9 64.6V216Q217.9 220 213.9 220H195.9Q191.9 220 191.9 216V64.6Q191.9 60.6 195.9 60.6Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d3",
+     "shape": "text",
+     "x": 204.9,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "d": "M235.4 55.3H253.4Q257.4 55.3 257.4 59.3V216Q257.4 220 253.4 220H235.4Q231.4 220 231.4 216V59.3Q231.4 55.3 235.4 55.3Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d4",
+     "shape": "text",
+     "x": 244.4,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "d": "M274.8 52.7H292.8Q296.8 52.7 296.8 56.7V216Q296.8 220 292.8 220H274.8Q270.8 220 270.8 216V56.7Q270.8 52.7 274.8 52.7Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d5",
+     "shape": "text",
+     "x": 283.8,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "lm",
+     "shape": "path",
+     "d": "M50.0 50H326.0",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 57.9,
+     "y": 42,
+     "text": "200",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You take **100 mg** of a medicine every morning. By the next morning, half of what's in you has worn off."
+    },
+    {
+     "md": "Day 2: 50 left + 100 new = 150. Day 3: 75 + 100 = 175. Does it build up forever?",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "No. It's 100 × (1 + ½ + ¼ + …) = 100 × 2 = **200 mg**. It levels off, because each day you lose exactly what you add.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "b5": {
+       "o": 1
+      },
+      "lm": {
+       "o": 1
+      },
+      "lt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dose2",
+   "type": "input",
+   "prompt": "A daily pill adds **60 mg**, and half wears off by the next day. What level does it settle near, just after a pill?",
+   "answer": 120,
+   "explain": "60 × 1 ÷ (1 − ½) = 60 × 2.",
+   "unit": "mg",
+   "mistakes": [
+    {
+     "answer": 60,
+     "feedback": "That's day 1. Yesterday's leftovers add to it."
+    }
+   ]
+  },
+  {
+   "id": "harm",
+   "type": "scene",
+   "title": "Shrinking isn't always enough",
+   "alt": "One plus a half plus a third plus a quarter and so on. Grouped, each group is at least a half, so the sum grows forever.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "1 + ½ + ⅓ + ¼ + ⅕ + ⅙ + …",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 50,
+     "y": 104,
+     "text": "⅓ + ¼  is more than  ¼ + ¼ = ½",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 50,
+     "y": 138,
+     "text": "the next 4 make more than ½",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 50,
+     "y": 172,
+     "text": "the next 8 make more than ½",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 50,
+     "y": 206,
+     "text": "it never stops growing",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Careful: terms that shrink toward 0 don't always give a finite total. Look at 1 + ½ + ⅓ + ¼ + …"
+    },
+    {
+     "md": "Group them. ⅓ + ¼ beats ¼ + ¼, a half. The next four beat another half, and the next eight another.",
+     "set": {
+      "l0": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "You can add a half as often as you like, so the sum passes **any** number. The terms shrink too slowly. It takes about 12,000 terms just to pass 10.",
+     "set": {
+      "l3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "div",
+   "type": "choice",
+   "prompt": "Which of these endless sums stays finite?",
+   "options": [
+    "1 + ½ + ¼ + ⅛ + …",
+    "1 + ½ + ⅓ + ¼ + …",
+    "1 + 1 + 1 + 1 + …"
+   ],
+   "answer": 0,
+   "explain": "Each term is half the last, so it comes to 2.",
+   "feedback": [
+    null,
+    "It shrinks too slowly: groups of it keep adding a half.",
+    "The terms don't shrink at all."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An endless sum can have a finite total, its {{limit}}. If each term is the last times r, and r is less than 1, then 1 + r + r² + … = 1 ÷ ({{1 − r}}). The terms must shrink {{fast enough}}.",
+   "distractors": [
+    "1 + r",
+    "slowly"
+   ],
+   "explain": "Halving works. ½, ⅓, ¼ doesn't.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How can you finish a trip made of endlessly many steps?",
+   "options": [
+    "The steps shrink so fast that all their times add up to a finite total",
+    "You skip the last few steps, because they're too small to notice",
+    "You never quite arrive, but you get close enough not to care"
+   ],
+   "answer": 0,
+   "explain": "½ + ¼ + ⅛ + … = 1.",
+   "feedback": [
+    null,
+    "You pass through every one of them.",
+    "At any steady speed you arrive right on time."
+   ],
+   "review": false,
+   "label": "Back to the room"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What does ½ + ¼ + ⅛ + … add up to?",
+   "answer": 1,
+   "explain": "The gap keeps halving toward 0.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is 1 ÷ (1 − 0.75)?",
+   "answer": 4,
+   "explain": "1 ÷ 0.25.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "0.9 + 0.09 + 0.009 + … equals…",
+   "options": [
+    "1",
+    "0.99",
+    "a bit less than 1"
+   ],
+   "answer": 0,
+   "explain": "0.9 × 1 ÷ (1 − 0.1) = 0.9 ÷ 0.9.",
+   "feedback": [
+    null,
+    "That's only the first two terms.",
+    "The limit is exactly 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A ball drops and each bounce is half as high as the last. The first bounce is 8 feet. What do all the bounces' heights add up to?",
+   "answer": 16,
+   "explain": "8 × 2.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If the terms of a sum shrink toward 0, the total must be finite.",
+   "answer": false,
+   "explain": "1 + ½ + ⅓ + ¼ + … grows without end.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "You spend 80% of a \\$100 gift locally; whoever gets it spends 80% again, and so on. How much spending is there in all, counting the first \\$100? (1 ÷ (1 − 0.8) = 5)",
+   "answer": 500,
+   "explain": "100 × 5.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A daily medicine loses only a tenth each day instead of half. Its steady level is…",
+   "options": [
+    "higher",
+    "lower",
+    "the same"
+   ],
+   "answer": 0,
+   "explain": "1 ÷ (1 − 0.9) = 10 doses' worth instead of 2.",
+   "feedback": [
+    null,
+    "Losing less means more is left.",
+    "The amount left over each day is what changes the total."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

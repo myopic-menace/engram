@@ -1,0 +1,810 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "camp",
+   "type": "scene",
+   "title": "A weekend off the grid",
+   "alt": "A tent with a lamp, a phone and a cooler running off a battery.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M30 200L100 90L170 200Z",
+     "color": "leaf"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 204H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M216 150H284Q290 150 290 156V194Q290 200 284 200H216Q210 200 210 194V156Q210 150 216 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "d": "M224 142H232Q234 142 234 144V149Q234 151 232 151H224Q222 151 222 149V144Q222 142 224 142ZM268 142H276Q278 142 278 144V149Q278 151 276 151H268Q266 151 266 149V144Q266 142 268 142Z",
+     "color": "white"
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 250,
+     "y": 172,
+     "text": "12 V",
+     "size": 15
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 250,
+     "y": 190,
+     "text": "50 Ah",
+     "size": 15
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "how long will it last?",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're taking a lithium battery camping. The label says **12 V, 50 Ah**. You want lights, a phone, and a small cooler, from Friday to Sunday."
+    },
+    {
+     "md": "Will it last? The label tells you, once you can read it."
+    }
+   ]
+  },
+  {
+   "id": "tank",
+   "type": "scene",
+   "title": "Reading the label",
+   "alt": "50 amp-hours: 1 amp for 50 hours, or 5 amps for 10.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M70 50H140Q150 50 150 60V190Q150 200 140 200H70Q60 200 60 190V60Q60 50 70 50Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M74 60H136Q142 60 142 66V186Q142 192 136 192H74Q68 192 68 186V66Q68 60 74 60Z",
+     "color": "leaf"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 105,
+     "y": 132,
+     "text": "50 Ah",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 180,
+     "y": 84,
+     "text": "1 amp for 50 hours",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 180,
+     "y": 118,
+     "text": "5 amps for 10 hours",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 180,
+     "y": 152,
+     "text": "10 amps for 5 hours",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Amp-hours** are how much charge the battery holds. 50 Ah can give 1 amp for 50 hours."
+    },
+    {
+     "md": "Or 5 amps for 10 hours, or 10 amps for 5. **Hours = amp-hours ÷ amps**.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Multiply by the voltage, and you get energy: 12 × 50 = **600 watt-hours**. That's a 60-watt cooler for 10 hours.",
+     "set": {
+      "t": {
+       "text": "12 V × 50 Ah = 600 Wh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hours",
+   "type": "input",
+   "prompt": "A **{=i*h} Ah** battery runs a load of **{=i} amps**. How many hours does it last?",
+   "answer": "=h",
+   "explain": "{=i*h} ÷ {=i} = {=h}.",
+   "vars": {
+    "i": [
+     2,
+     4,
+     5
+    ],
+    "h": [
+     10,
+     20
+    ]
+   },
+   "unit": "hours"
+  },
+  {
+   "id": "wh",
+   "type": "input",
+   "prompt": "A battery is **{=v} V** and **{=c} Ah**. How many watt-hours does it hold?",
+   "answer": "=v*c",
+   "explain": "{=v} × {=c} = {=v*c}.",
+   "vars": {
+    "v": [
+     12,
+     24
+    ],
+    "c": [
+     10,
+     50,
+     100
+    ]
+   },
+   "unit": "Wh"
+  },
+  {
+   "id": "chem",
+   "type": "scene",
+   "title": "A pump, not a tank",
+   "alt": "Inside a lithium battery: ions cross from one side to the other through the middle while electrons go around the outside.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M46 90H124Q130 90 130 96V194Q130 200 124 200H46Q40 200 40 194V96Q40 90 46 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M216 90H294Q300 90 300 96V194Q300 200 294 200H216Q210 200 210 194V96Q210 90 216 90Z",
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M130 90H210Q210 90 210 90V200Q210 200 210 200H130Q130 200 130 200V90Q130 90 130 90Z",
+     "color": "deep",
+     "o": 0.5
+    },
+    {
+     "id": "i",
+     "shape": "dots",
+     "at": [
+      [
+       64,
+       120
+      ],
+      [
+       64,
+       146
+      ],
+      [
+       64,
+       172
+      ],
+      [
+       86,
+       120
+      ],
+      [
+       86,
+       146
+      ],
+      [
+       86,
+       172
+      ],
+      [
+       108,
+       120
+      ],
+      [
+       108,
+       146
+      ],
+      [
+       108,
+       172
+      ]
+     ],
+     "n": 9,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "j",
+     "shape": "dots",
+     "at": [
+      [
+       232,
+       120
+      ],
+      [
+       232,
+       146
+      ],
+      [
+       232,
+       172
+      ],
+      [
+       254,
+       120
+      ],
+      [
+       254,
+       146
+      ],
+      [
+       254,
+       172
+      ],
+      [
+       276,
+       120
+      ],
+      [
+       276,
+       146
+      ],
+      [
+       276,
+       172
+      ]
+     ],
+     "n": 0,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M85 90L85 40L255 40L255 90",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "bg",
+     "shape": "ball",
+     "x": 170,
+     "y": 40,
+     "r": 24,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 40,
+     "r": 15,
+     "color": "slate"
+    },
+    {
+     "id": "bf",
+     "shape": "path",
+     "d": "M161 31L179 49M161 49L179 31",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "bl",
+     "shape": "ball",
+     "x": 170,
+     "y": 40,
+     "r": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 146,
+     "y": 146,
+     "to": [
+      46,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "full",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "No electricity is stored inside. What's stored is **chemistry**. In a lithium battery, lithium sits crowded on one side and would rather be on the other."
+    },
+    {
+     "md": "Its charged atoms can cross the middle. The electrons can't, so they must go around **through your wire**, and do work on the way.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "i": {
+       "n": 5
+      },
+      "j": {
+       "n": 4
+      },
+      "t": {
+       "text": "in use"
+      }
+     }
+    },
+    {
+     "md": "When all have moved, it's flat. Charging pushes them back.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "bl": {
+       "o": 0
+      },
+      "i": {
+       "n": 0
+      },
+      "j": {
+       "n": 9
+      },
+      "t": {
+       "text": "flat"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "When a battery goes flat, what has run out?",
+   "options": [
+    "The chemicals ready to react",
+    "The electrons in the battery",
+    "The voltage stored in the wire"
+   ],
+   "answer": 0,
+   "explain": "Just as many electrons are in it as before. They've only moved to the other side.",
+   "feedback": [
+    null,
+    "Every one that leaves comes back at the other end.",
+    "Voltage isn't stuff."
+   ]
+  },
+  {
+   "id": "add",
+   "type": "scene",
+   "title": "Plan the weekend",
+   "alt": "Lights 5 watts for 10 hours: 50; phone 20; cooler 50 watts for 8 hours: 400. Total 470 of 600 watt-hours.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 40,
+     "y": 60,
+     "text": "lamp",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "w0",
+     "shape": "text",
+     "x": 130,
+     "y": 60,
+     "text": "5 W × 10 h",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 300,
+     "y": 60,
+     "text": "50 Wh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 40,
+     "y": 98,
+     "text": "phone",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "w1",
+     "shape": "text",
+     "x": 130,
+     "y": 98,
+     "text": "2 charges",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 300,
+     "y": 98,
+     "text": "30 Wh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 40,
+     "y": 136,
+     "text": "cooler",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "w2",
+     "shape": "text",
+     "x": 130,
+     "y": 136,
+     "text": "50 W × 8 h",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 300,
+     "y": 136,
+     "text": "400 Wh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M210 150H304",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 300,
+     "y": 176,
+     "text": "480 Wh",
+     "size": 19,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the plan. For each thing: **watts × hours**."
+    },
+    {
+     "md": "Together 480 of your 600 watt-hours. It fits, with a little to spare. The cooler takes nearly all of it, so that's what to turn down.",
+     "set": {
+      "ln": {
+       "o": 1
+      },
+      "s": {
+       "o": 1
+      },
+      "u": {
+       "text": "battery: 600 Wh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "type": "input",
+   "prompt": "A **{=w}-watt** fan runs **{=h} hours** a night for **{=n} nights**. How many watt-hours in all?",
+   "answer": "=w*h*n",
+   "explain": "{=w} × {=h} × {=n} = {=w*h*n}.",
+   "vars": {
+    "w": [
+     10,
+     20
+    ],
+    "h": [
+     5,
+     10
+    ],
+    "n": [
+     2,
+     3
+    ]
+   },
+   "unit": "Wh"
+  },
+  {
+   "id": "dens",
+   "type": "scene",
+   "title": "Why not a battery plane?",
+   "alt": "Energy in each kilogram: gasoline 12,000 watt-hours, lithium battery 250, car battery 40.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 40,
+     "y": 70,
+     "text": "gasoline",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M45 80H235Q240 80 240 85V93Q240 98 235 98H45Q40 98 40 93V85Q40 80 45 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 248,
+     "y": 95,
+     "text": "12,000 Wh",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 40,
+     "y": 128,
+     "text": "lithium battery",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M42 138H43Q45 138 45 140V154Q45 156 43 156H42Q40 156 40 154V140Q40 138 42 138Z",
+     "color": "mint"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 53,
+     "y": 153,
+     "text": "250 Wh",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 40,
+     "y": 186,
+     "text": "lead car battery",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M41 196H41Q42 196 42 197V213Q42 214 41 214H41Q40 214 40 213V197Q40 196 41 196Z",
+     "color": "slate"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 50,
+     "y": 211,
+     "text": "40 Wh",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "in each kilogram",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Per kilogram, gasoline holds nearly **50 times** what a good battery does. An electric motor wins some back, since it wastes far less."
+    },
+    {
+     "md": "For cars that's good enough. For a jet across the ocean, the batteries would weigh more than the plane can lift."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Amp-hours ÷ {{amps}} gives hours. {{Volts}} × amp-hours gives watt-hours, the {{energy}} it holds.",
+   "distractors": [
+    "ohms",
+    "Watts",
+    "weight"
+   ],
+   "explain": "Add up watts × hours for everything you'll run.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Will the 600 Wh battery run a 50-watt cooler all weekend, 48 hours nonstop?",
+   "options": [
+    "No, that needs 2,400 Wh",
+    "Yes, it has 120 Wh left over",
+    "Yes, but only on 6 volts"
+   ],
+   "answer": 0,
+   "explain": "50 × 48 = 2,400. It would last 12 hours. Bring ice, or a solar panel.",
+   "feedback": [
+    null,
+    "Multiply the watts by the hours.",
+    "The voltage doesn't create energy."
+   ],
+   "review": false,
+   "label": "Back to the tent"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 60 Wh laptop battery feeds a 15 W laptop. How many hours?",
+   "answer": 4,
+   "explain": "60 ÷ 15.",
+   "unit": "hours",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 100 Wh battery is 20 V. How many amp-hours?",
+   "answer": 5,
+   "explain": "100 ÷ 20.",
+   "unit": "Ah",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Two 12 V batteries in parallel give 24 volts.",
+   "answer": false,
+   "explain": "Still 12, but twice the amp-hours. In series they'd give 24.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Why does a battery act weak in deep cold?",
+   "options": [
+    "Its chemistry slows down",
+    "Its electrons freeze solid",
+    "Its wires become longer"
+   ],
+   "answer": 0,
+   "explain": "Warm it up and much of its strength returns.",
+   "feedback": [
+    null,
+    "Electrons don't freeze.",
+    "They shrink a hair, and it doesn't matter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which tells you how much energy a battery holds?",
+   "options": [
+    "Watt-hours",
+    "Volts",
+    "Amps"
+   ],
+   "answer": 0,
+   "explain": "Power times time.",
+   "feedback": [
+    null,
+    "Only the push.",
+    "Only the flow right now."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "An electric car uses 30 kWh for 100 miles. How many miles on a 75 kWh battery?",
+   "answer": 250,
+   "explain": "75 ÷ 30 = 2.5 hundreds.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

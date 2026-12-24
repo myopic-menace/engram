@@ -1,0 +1,483 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "snack",
+   "type": "scene",
+   "title": "A granola bar in the tent",
+   "alt": "A tent at night with a large animal shape nearby.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 212H336Q340 212 340 216V248Q340 252 336 252H4Q0 252 0 248V216Q0 212 4 212Z",
+     "color": "leaf"
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 212L110 110L180 212Z",
+     "color": "amber"
+    },
+    {
+     "id": "mo",
+     "shape": "ball",
+     "x": 294,
+     "y": 44,
+     "r": 18,
+     "color": "white"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M224 206C220.1 199.7 218.7 176.4 222 168C225.3 159.6 237 152.7 246 150C255 147.3 272.1 147.6 282 150C291.9 152.4 306.9 157.3 312 166C317.1 174.7 318.1 201.4 316 208C313.9 214.6 301.9 212.7 298 210C294.1 207.3 296.3 193 290 190C283.7 187 262.3 187 256 190C249.7 193 252.8 207.6 248 210C243.2 212.4 227.9 212.3 224 206Z",
+     "color": "slate"
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 224,
+     "y": 152,
+     "r": 17,
+     "color": "slate"
+    },
+    {
+     "id": "be",
+     "shape": "ball",
+     "x": 216,
+     "y": 138,
+     "r": 6,
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 130,
+     "y": 60,
+     "text": "Sniff, sniff",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Half a granola bar and some toothpaste are in your pack, at your feet. It's only a snack."
+    },
+    {
+     "md": "A bear can smell it from more than a mile away. And it won't open the zipper. What should you have done?",
+     "set": {
+      "n": {
+       "text": "A mile away"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "type": "scene",
+   "title": "Sleep here, cook there",
+   "alt": "A triangle with the tent at one corner, the kitchen at another and the food at the third, each about 100 yards apart.",
+   "items": [
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 62L66 200H274Z",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M146 66L170 30L194 66Z",
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 238,
+     "y": 50,
+     "text": "Sleep",
+     "size": 15
+    },
+    {
+     "id": "fi",
+     "shape": "path",
+     "x": 66,
+     "y": 190,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 66,
+     "y": 240,
+     "text": "Cook",
+     "size": 15,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "cn",
+     "shape": "path",
+     "x": 274,
+     "y": 192,
+     "d": "M-8 -21H8Q18 -21 18 -11V11Q18 21 8 21H-8Q-18 21 -18 11V-11Q-18 -21 -8 -21Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 274,
+     "y": 240,
+     "text": "Store",
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "100 yards",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Bears come for **smells**. So nothing that smells belongs where you sleep: food, trash, toothpaste, sunscreen."
+    },
+    {
+     "md": "Cook and eat about **100 yards** away, downwind. That's a football field.",
+     "set": {
+      "fi": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Store everything with a smell another 100 yards from the tent, in a **bear canister**, a locker, or hung properly where that's allowed.",
+     "ask": "Why does it matter so much?",
+     "more": "A bear that finds food near people once will come back, and gets bolder each time. In the end it's usually the bear that's killed. “A fed bear is a dead bear.”",
+     "set": {
+      "cn": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "y": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "type": "choice",
+   "prompt": "Which of these can stay in the tent?",
+   "options": [
+    "A flashlight",
+    "Toothpaste",
+    "An empty snack wrapper"
+   ],
+   "answer": 0,
+   "explain": "If it smells, it goes in the canister.",
+   "feedback": [
+    null,
+    "Mint smells like candy to a bear.",
+    "Empty for you, interesting for a bear."
+   ],
+   "pic": {
+    "scene": "space",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "yards",
+   "type": "input",
+   "prompt": "Tent, kitchen, and food store are each 100 yards apart. How many yards do you walk from tent to kitchen to store and back?",
+   "answer": 300,
+   "explain": "Three sides of 100.",
+   "unit": "yards",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "Don't forget the way back to the tent."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "meet",
+   "type": "scene",
+   "title": "If you meet one",
+   "alt": "A person standing tall with raised arms, facing a bear at a distance.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 212H336Q340 212 340 216V248Q340 252 336 252H4Q0 252 0 248V216Q0 212 4 212Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 70,
+     "y": 214,
+     "d": "M-1.2 -74.4H1.2Q18 -74.4 18 -57.6V-16.8Q18 0 1.2 0H-1.2Q-18 0 -18 -16.8V-57.6Q-18 -74.4 -1.2 -74.4Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 70,
+     "y": 120.4,
+     "r": 15.6,
+     "color": "sand"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 156L34 118M84 156L106 118",
+     "color": "sky",
+     "line": 9
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M224 208C220.1 201.7 218.7 178.4 222 170C225.3 161.6 237 154.7 246 152C255 149.3 272.1 149.6 282 152C291.9 154.4 306.9 159.3 312 168C317.1 176.7 318.1 203.4 316 210C313.9 216.6 301.9 214.7 298 212C294.1 209.3 296.3 195 290 192C283.7 189 262.3 189 256 192C249.7 195 252.8 209.6 248 212C243.2 214.4 227.9 214.3 224 208Z",
+     "color": "sand"
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 224,
+     "y": 154,
+     "r": 17,
+     "color": "sand"
+    },
+    {
+     "id": "be",
+     "shape": "ball",
+     "x": 216,
+     "y": 140,
+     "r": 6,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 176,
+     "y": 50,
+     "text": "Don't run",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Don't run**, and don't climb a tree. Bears do both better than you. Talk calmly, stand tall, and back away slowly."
+    },
+    {
+     "md": "If a **black bear** attacks: **fight back**, with everything, at the face.",
+     "set": {
+      "n": {
+       "text": "Black bear: fight back"
+      }
+     }
+    },
+    {
+     "md": "If a **grizzly** attacks: **play dead**. Flat on your stomach, hands behind your neck, pack on, legs apart. If it goes on and on, fight.",
+     "set": {
+      "n": {
+       "text": "Grizzly: play dead"
+      }
+     }
+    },
+    {
+     "md": "**Bear spray** stops most charges. Carry it on your belt, not in your pack. And anything that comes into your **tent** at night: always fight.",
+     "set": {
+      "n": {
+       "text": "In your tent: fight"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "type": "choice",
+   "prompt": "A bear is standing 50 yards away and looks at you. What do you do?",
+   "options": [
+    "Talk calmly and back away slowly",
+    "Run to the nearest tree",
+    "Shout, and throw a stick at it"
+   ],
+   "answer": 0,
+   "explain": "Most bears just want to know what you are.",
+   "feedback": [
+    null,
+    "Running makes you look like prey, and bears can run 30 miles an hour.",
+    "There's no need to start a fight."
+   ]
+  },
+  {
+   "id": "which",
+   "type": "match",
+   "prompt": "Match the attack to what you do.",
+   "pairs": [
+    [
+     "Black bear attacks",
+     "Fight back"
+    ],
+    [
+     "Grizzly attacks",
+     "Play dead"
+    ],
+    [
+     "Any bear in your tent",
+     "Fight hard"
+    ]
+   ],
+   "explain": "A grizzly mostly defends. A black bear that attacks, or a bear in your tent, may be after food."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Cook and store food {{100}} yards from your tent. Never {{run}}. Black bear: {{fight}}. Grizzly: play {{dead}}.",
+   "distractors": [
+    "10",
+    "talk"
+   ],
+   "explain": "The first part means you'll rarely need the rest."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Half a granola bar in the pack. What now?",
+   "options": [
+    "Get up and put it in the canister",
+    "Eat it quickly in the tent",
+    "Zip the pack closed"
+   ],
+   "answer": 0,
+   "explain": "It's cold outside, and it's worth it.",
+   "feedback": [
+    null,
+    "The crumbs and your hands still smell.",
+    "Plastic and zippers don't stop a smell."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "cub",
+   "type": "choice",
+   "prompt": "You see a cute bear cub by the trail. What does it mean?",
+   "options": [
+    "Its mother is close, leave the way you came",
+    "It's lost, so stay with it until help comes",
+    "It's safe to watch, since cubs are so small"
+   ],
+   "answer": 0,
+   "explain": "Getting between them is the most dangerous place there is.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "noise",
+   "type": "choice",
+   "prompt": "How do you avoid surprising a bear?",
+   "options": [
+    "Talk and clap where you can't see far",
+    "Walk silently in single file",
+    "Hike at dawn, alone"
+   ],
+   "answer": 0,
+   "explain": "Bears move off when they hear you.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "spray",
+   "type": "choice",
+   "prompt": "Where does your bear spray belong?",
+   "options": [
+    "On your belt, ready in seconds",
+    "At the bottom of your pack",
+    "On your clothes, like bug spray"
+   ],
+   "answer": 0,
+   "explain": "It's for the bear's face, at about 30 feet. Never spray it on yourself or your tent.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "park",
+   "type": "choice",
+   "prompt": "You're planning a trip to a park with bears. What do you check first?",
+   "options": [
+    "The park's rules for storing food",
+    "Which bears there are friendly",
+    "Whether bears sleep at night"
+   ],
+   "answer": 0,
+   "explain": "Many parks require canisters and don't allow hanging.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dishes",
+   "type": "choice",
+   "prompt": "Where do you pour your dishwater?",
+   "options": [
+    "Far from camp, scattered, and 200 feet from water",
+    "Right behind the tent, where the ground is soft",
+    "Straight into the creek, so it's carried away"
+   ],
+   "answer": 0,
+   "explain": "It smells like dinner.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "small",
+   "type": "truefalse",
+   "prompt": "Mice and raccoons are a reason for a canister, too.",
+   "answer": true,
+   "explain": "They chew through packs far more often than bears do.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

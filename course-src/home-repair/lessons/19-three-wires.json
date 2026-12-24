@@ -1,0 +1,634 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "open",
+   "type": "scene",
+   "title": "Behind the switch: three wires. Which is which?",
+   "alt": "A cable splitting into three wires.",
+   "items": [
+    {
+     "id": "jk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H90",
+     "color": "white",
+     "line": 44
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 116C140 100 160 60 220 60",
+     "color": "coral",
+     "line": 9
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 130H220",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 144C140 160 160 200 220 200",
+     "color": "leaf",
+     "line": 9
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "Colors tell you their jobs",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The old light switch has cracked. You've switched off the breaker and tested every wire. Now you're looking at colors."
+    },
+    {
+     "md": "Those colors are a language. Learn three words of it, and outlets and switches make sense."
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "type": "scene",
+   "title": "Out, back, and just in case",
+   "alt": "A cable with a black, a white and a bare wire. Each has a job.",
+   "items": [
+    {
+     "id": "jk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H90",
+     "color": "white",
+     "line": 44
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 116C140 100 160 60 220 60",
+     "color": "coral",
+     "line": 9
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 130H220",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 144C140 160 160 200 220 200",
+     "color": "leaf",
+     "line": 9
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 232,
+     "y": 58,
+     "text": "Hot",
+     "size": 17,
+     "anchor": "start",
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 232,
+     "y": 78,
+     "text": "black or red",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 232,
+     "y": 128,
+     "text": "Neutral",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 232,
+     "y": 148,
+     "text": "white",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 232,
+     "y": 198,
+     "text": "Ground",
+     "size": 17,
+     "anchor": "start",
+     "o": 0,
+     "color": "leaf"
+    },
+    {
+     "id": "d2",
+     "shape": "text",
+     "x": 232,
+     "y": 218,
+     "text": "green or bare",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 60,
+     "y": 230,
+     "text": "Drawn in coral here",
+     "size": 13,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Hot** brings the power. It's black, sometimes red. Our picture draws it in coral so that you can see it."
+    },
+    {
+     "md": "**Neutral** carries it back and closes the loop. It's white.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Ground** normally carries nothing. It's green or bare copper.",
+     "ask": "Can I trust the colors?",
+     "more": "Mostly, never completely. In some switch boxes a white wire is used as a hot one, and old houses have surprises. That's why you test every wire, whatever its color.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "match",
+   "prompt": "Match the wire to its job.",
+   "pairs": [
+    [
+     "Black",
+     "Brings the power"
+    ],
+    [
+     "White",
+     "Carries it back"
+    ],
+    [
+     "Green or bare",
+     "Waits for a fault"
+    ]
+   ],
+   "explain": "Hot, neutral, ground."
+  },
+  {
+   "id": "ground",
+   "type": "scene",
+   "title": "What the ground wire is waiting for",
+   "alt": "A toaster with a loose hot wire touching its metal case. The ground wire carries the current away and the breaker trips.",
+   "items": [
+    {
+     "id": "ts",
+     "shape": "path",
+     "x": 190,
+     "y": 110,
+     "d": "M-51 -40H51Q65 -40 65 -26V26Q65 40 51 40H-51Q-65 40 -65 26V-26Q-65 -40 -51 -40Z",
+     "color": "slate"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 90H150",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "lo",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 90L158 74",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 140H126",
+     "color": "leaf",
+     "line": 6
+    },
+    {
+     "id": "fl",
+     "shape": "flow",
+     "x": 122,
+     "y": 140,
+     "to": [
+      -96,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 190,
+     "y": 116,
+     "text": "Metal case",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 58,
+     "y": 78,
+     "text": "Hot",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 58,
+     "y": 166,
+     "text": "Ground",
+     "size": 14,
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 296,
+     "y": 206,
+     "d": "M-1 -62H1Q15 -62 15 -48V-14Q15 0 1 0H-1Q-15 0 -15 -14V-48Q-15 -62 -1 -62Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 296,
+     "y": 128,
+     "r": 13,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 160,
+     "y": 226,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The ground wire is joined to the metal case of an appliance."
+    },
+    {
+     "md": "One day a hot wire comes loose inside and touches the case. Now the whole case is live.",
+     "set": {
+      "lo": {
+       "o": 1
+      },
+      "n": {
+       "text": "Live case"
+      }
+     }
+    },
+    {
+     "md": "The ground wire gives that current an easy way out. So much flows that the breaker trips at once, before you touch it.",
+     "set": {
+      "fl": {
+       "o": 1
+      },
+      "h": {
+       "o": 0.3
+      },
+      "n": {
+       "text": "Breaker trips"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "round-pin",
+   "type": "choice",
+   "prompt": "Someone snapped off the round third pin of a plug to make it fit. What did they lose?",
+   "options": [
+    "The path that trips the breaker in a fault",
+    "A third of the power to the appliance",
+    "Nothing important, the pin is a spare"
+   ],
+   "answer": 0,
+   "explain": "The appliance still works, and that's the trap. The protection is gone.",
+   "feedback": [
+    null,
+    "Power uses the two flat pins.",
+    "It does nothing until the day it saves you."
+   ],
+   "pic": {
+    "scene": "ground",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "lo": {
+     "o": 1
+    },
+    "g": {
+     "o": 0.15
+    },
+    "d": {
+     "o": 0.2
+    },
+    "n": {
+     "text": "Case stays live"
+    }
+   }
+  },
+  {
+   "id": "swap",
+   "type": "scene",
+   "title": "Changing the switch",
+   "alt": "A switch with two brass screws holding hot wires, and a green screw for the ground.",
+   "items": [
+    {
+     "id": "sw",
+     "shape": "path",
+     "x": 170,
+     "y": 118,
+     "d": "M-30 -75H30Q42 -75 42 -63V63Q42 75 30 75H-30Q-42 75 -42 63V-63Q-42 -75 -30 -75Z",
+     "color": "white"
+    },
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 170,
+     "y": 118,
+     "d": "M-5 -24H5Q10 -24 10 -19V19Q10 24 5 24H-5Q-10 24 -10 19V-19Q-10 -24 -5 -24Z",
+     "color": "slate"
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 222,
+     "y": 80,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 222,
+     "y": 150,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 118,
+     "y": 180,
+     "r": 9,
+     "color": "leaf"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M340 60Q270 60 226 80",
+     "color": "coral",
+     "line": 7
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M340 180Q270 180 226 150",
+     "color": "coral",
+     "line": 7
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 210Q70 210 114 182",
+     "color": "leaf",
+     "line": 7
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 280,
+     "y": 120,
+     "text": "Brass: hot",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 60,
+     "y": 176,
+     "text": "Green: ground",
+     "size": 13,
+     "color": "leaf"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A simple switch sits in the hot wire, like a drawbridge. Two brass screws take the two hot wires. The green screw takes the ground."
+    },
+    {
+     "md": "Take a **photo**. Loosen the screws and move the wires over **one at a time**, each to the same place on the new switch."
+    },
+    {
+     "md": "Hook each wire around its screw **clockwise**, so tightening pulls it in. Tug every wire. A loose one gets hot.",
+     "ask": "More than two hot wires?",
+     "more": "Then the light has a second switch somewhere. That's a three-way switch, and it has one screw of a different, darker color. The wire on it must go to the dark screw of the new one. If the photo doesn't make it obvious, get help."
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the whole job in order.",
+   "items": [
+    "Breaker off, and test every wire",
+    "Take a photo",
+    "Move the wires over one at a time",
+    "Tug each wire to check it's tight",
+    "Fold the wires in and screw it down",
+    "Breaker on, and try it"
+   ],
+   "explain": "The test comes before everything else, every single time."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Hot}} brings the power, {{neutral}} takes it back, and {{ground}} catches a fault.",
+   "distractors": [
+    "Cold",
+    "spare"
+   ],
+   "explain": "Black, white, green."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The white wire is neutral. So can you touch it without testing?",
+   "options": [
+    "No, test every wire",
+    "Yes, it's only the return",
+    "Yes, if the light is off"
+   ],
+   "answer": 0,
+   "explain": "White is sometimes used as a hot wire in switch boxes, and a neutral can carry current too.",
+   "feedback": [
+    null,
+    "The return carries just as much current as the way out.",
+    "With the switch off, the hot wire is still live up to the switch."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "loose",
+   "type": "choice",
+   "prompt": "A switch plate is warm and crackles. What's likely behind it?",
+   "options": [
+    "A loose wire",
+    "A ground wire that's too long",
+    "A bulb that's too dim"
+   ],
+   "answer": 0,
+   "explain": "A poor contact makes heat and sparks. Breaker off, and get it fixed today.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "bridge",
+   "type": "choice",
+   "prompt": "Why does a switch go in the hot wire, not the neutral?",
+   "options": [
+    "So the lamp is dead when it's off",
+    "Because hot wires are shorter",
+    "So it saves more power"
+   ],
+   "answer": 0,
+   "explain": "Switch the neutral and the lamp goes dark, but its socket stays live.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "adapter",
+   "type": "choice",
+   "prompt": "An old outlet has only two slots. Your tool has a three-pin plug. What's the right fix?",
+   "options": [
+    "Have the outlet updated",
+    "Break off the round pin",
+    "Use a thinner cord"
+   ],
+   "answer": 0,
+   "explain": "An electrician can add a ground or a GFCI.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "clockwise",
+   "type": "choice",
+   "prompt": "Why hook the wire clockwise around the screw?",
+   "options": [
+    "Tightening pulls it in",
+    "It carries more current",
+    "It looks neater"
+   ],
+   "answer": 0,
+   "explain": "The other way, the screw pushes the loop out.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "photo2",
+   "type": "choice",
+   "prompt": "Halfway through, you forget which wire went where. What would have saved you?",
+   "options": [
+    "A photo at the start",
+    "A bigger screwdriver",
+    "New wire"
+   ],
+   "answer": 0,
+   "explain": "Every electrician's phone is full of them.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ground-works",
+   "type": "truefalse",
+   "prompt": "In normal use, the ground wire carries as much current as the hot wire.",
+   "answer": false,
+   "explain": "Normally it carries nothing. It's there for faults.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

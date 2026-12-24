@@ -1,0 +1,576 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Dropped and thrown",
+   "alt": "Two balls at the edge of a table. One is dropped, the other shot sideways.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "d": "M18 72H102Q106 72 106 76V80Q106 84 102 84H18Q14 84 14 80V76Q14 72 18 72ZM26 84H32Q34 84 34 86V212Q34 214 32 214H26Q24 214 24 212V86Q24 84 26 84Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 112,
+     "y": 60,
+     "r": 10,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 132,
+     "y": 60,
+     "r": 10,
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 146,
+     "y": 60,
+     "to": [
+      50,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 200,
+     "y": 238,
+     "text": "Which lands first?",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two balls leave a table at the same instant. The blue one just drops. The other is hit hard sideways."
+    },
+    {
+     "md": "The sideways one has much farther to travel. Which hits the floor first?",
+     "set": {
+      "v": {
+       "o": 0
+      },
+      "a": {
+       "y": 110
+      },
+      "b": {
+       "x": 220,
+       "y": 110
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "type": "scene",
+   "title": "Two motions at once",
+   "alt": "A strobe picture. The dropped ball and the thrown ball are always at the same height. The thrown one also moves the same distance sideways each step.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 218H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M60 36H316M60 46.5H316M60 78H316M60 130.5H316M60 204H316",
+     "color": "slate",
+     "line": 1,
+     "o": 0
+    },
+    {
+     "id": "vv",
+     "shape": "path",
+     "d": "M70 30V204M128 30V204M186 30V204M244 30V204M302 30V204",
+     "color": "amber",
+     "line": 1,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       36
+      ],
+      [
+       70,
+       46.5
+      ],
+      [
+       70,
+       78
+      ],
+      [
+       70,
+       130.5
+      ],
+      [
+       70,
+       204
+      ]
+     ],
+     "n": 5,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       36
+      ],
+      [
+       128,
+       46.5
+      ],
+      [
+       186,
+       78
+      ],
+      [
+       244,
+       130.5
+      ],
+      [
+       302,
+       204
+      ]
+     ],
+     "n": 5,
+     "r": 9,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flash photo, one flash every tenth of a second. Look at any one flash: where are the two balls?"
+    },
+    {
+     "md": "Always at the **same height**. Gravity pulls both down in just the same way.",
+     "set": {
+      "h": {
+       "o": 0.9
+      },
+      "n": {
+       "text": "down: the same"
+      }
+     }
+    },
+    {
+     "md": "Sideways, the thrown ball moves the **same distance every flash**. Nothing pushes it sideways, so nothing changes.",
+     "set": {
+      "h": {
+       "o": 0
+      },
+      "vv": {
+       "o": 0.8
+      },
+      "n": {
+       "text": "sideways: steady"
+      }
+     }
+    },
+    {
+     "md": "So a throw is two motions at once: steady sideways, falling down. Neither one cares about the other. They land **together**.",
+     "set": {
+      "h": {
+       "o": 0.5
+      },
+      "vv": {
+       "o": 0.5
+      },
+      "n": {
+       "text": "together, a curve"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "A marble rolls off a table at the same moment another is dropped beside it. Which lands first?",
+   "options": [
+    "Neither. They land together",
+    "The dropped one, by a lot",
+    "The rolling one, by a lot"
+   ],
+   "answer": 0,
+   "explain": "Both start with no downward speed, and gravity treats them alike.",
+   "feedback": [
+    null,
+    "Its path is shorter, but it moves slower along it.",
+    "Going sideways doesn't add any speed downward."
+   ],
+   "pic": {
+    "scene": "two",
+    "frame": 0,
+    "set": {
+     "q": {
+      "o": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "side",
+   "type": "choice",
+   "prompt": "While a thrown ball is in the air (and air hardly matters), what happens to its sideways speed?",
+   "options": [
+    "It stays the same",
+    "It slowly runs out",
+    "It grows as it falls"
+   ],
+   "answer": 0,
+   "explain": "Gravity only pulls down. Nothing acts sideways.",
+   "feedback": [
+    null,
+    "Something would have to push back on it. Only air does, a little.",
+    "Its downward speed grows. Sideways stays put."
+   ]
+  },
+  {
+   "id": "work",
+   "type": "scene",
+   "title": "Where will it land?",
+   "alt": "Working: the shelf is 5 meters up, so it falls for 1 second. At 8 meters per second sideways it lands 8 meters out.",
+   "items": [
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M24 60H76Q80 60 80 64V206Q80 210 76 210H24Q20 210 20 206V64Q20 60 24 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 210H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M80 60L84 60.1L88 60.3L92 60.6L96 61L100 61.6L104 62.3L108 63.2L112 64.2L116 65.3L120 66.5L124 67.9L128 69.4L132 71L136 72.8L140 74.6L144 76.7L148 78.8L152 81.1L156 83.5L160 86L164 88.7L168 91.5L172 94.4L176 97.5L180 100.7L184 104L188 107.5L192 111L196 114.8L200 118.6L204 122.6L208 126.7L212 130.9L216 135.3L220 139.8L224 144.4L228 149.1L232 154L236 159L240 164.2L244 169.4L248 174.8L252 180.4L256 186L260 191.8L264 197.8L268 203.8L272 210",
+     "color": "sand",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 80,
+     "y": 56,
+     "r": 8,
+     "color": "sand"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 50,
+     "y": 136,
+     "text": "5 m",
+     "size": 16
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 146,
+     "y": 44,
+     "text": "8 m/s",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 300,
+     "y": 100,
+     "text": "",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 176,
+     "y": 236,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A ball rolls off a 5-meter wall at 8 m/s. Where does it land? Take the two motions one at a time."
+    },
+    {
+     "md": "**Down** gives the time. Falling 5 meters takes 1 second, because 5 × 1 × 1 = 5.",
+     "set": {
+      "t": {
+       "text": "down: 1 second"
+      }
+     }
+    },
+    {
+     "md": "**Sideways** gives the distance. 8 m/s for that 1 second is **8 meters**.",
+     "set": {
+      "cv": {
+       "o": 1
+      },
+      "b": {
+       "x": 272,
+       "y": 202
+      },
+      "d": {
+       "text": "8 m/s × 1 s = 8 m"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "type": "input",
+   "prompt": "A ball leaves a cliff sideways at **{=v} m/s** and falls for **{=t} seconds**. How many meters from the cliff does it land?",
+   "answer": "=v*t",
+   "explain": "Sideways it keeps its speed: {=v} × {=t} = {=v*t}.",
+   "vars": {
+    "v": [
+     5,
+     10,
+     15
+    ],
+    "t": [
+     2,
+     3
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "A drone drops a package while flying along. Put the steps for finding the landing spot in order.",
+   "items": [
+    "Find the height",
+    "Use the height to get the falling time",
+    "Multiply the time by the sideways speed",
+    "Measure that far ahead of the drop point"
+   ],
+   "explain": "Down gives the time, and the time gives the distance."
+  },
+  {
+   "id": "angle",
+   "type": "graph",
+   "md": "A ball is thrown at 20 m/s. Slide the angle. **Which angle sends it farthest?**",
+   "x": [
+    0,
+    46
+   ],
+   "y": [
+    -3,
+    24
+   ],
+   "gridX": 10,
+   "gridY": 5,
+   "xLabel": "meters",
+   "yLabel": "height",
+   "params": [
+    {
+     "name": "t",
+     "label": "angle",
+     "min": 10,
+     "max": 80,
+     "value": 20,
+     "step": 5,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "name": "h",
+     "expr": "x*tan(t*pi/180) - 5*x^2/(400*cos(t*pi/180)^2)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "40*sin(2*t*pi/180)"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "40*sin(2*t*pi/180)",
+     "y": "0",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "lands at",
+     "expr": "40*sin(2*t*pi/180)",
+     "digits": 0,
+     "unit": "m"
+    }
+   ],
+   "goal": {
+    "expr": "40*sin(2*t*pi/180)",
+    "above": 39.9,
+    "text": "Throw it as far as you can"
+   },
+   "explain": "45 degrees: half up, half along. Steeper stays up longer but barely moves forward. Flatter moves fast but lands too soon."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A thrown object moves at a {{steady}} speed sideways while it {{falls}} just like a dropped one.",
+   "distractors": [
+    "growing",
+    "floats"
+   ],
+   "explain": "Two separate motions, one curved path.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So which ball lands first, the dropped one or the one hit sideways?",
+   "options": [
+    "Together, since both fall the same height",
+    "The dropped one, since its path is shorter",
+    "The hit one, since it's moving faster"
+   ],
+   "answer": 0,
+   "explain": "The time in the air depends only on the height.",
+   "feedback": [
+    null,
+    "The longer path is covered at a higher speed.",
+    "Its extra speed is all sideways."
+   ],
+   "review": false,
+   "label": "Back to the table"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "You're on a moving train and toss a ball straight up. Where does it come down?",
+   "options": [
+    "Back in your hand",
+    "Behind you",
+    "In front of you"
+   ],
+   "answer": 0,
+   "explain": "The ball was already moving sideways with the train, and it keeps that speed.",
+   "feedback": [
+    null,
+    "Nothing takes away its forward speed.",
+    "It has the same forward speed as you, not more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A stunt car drives off a ramp at 20 m/s and falls for 1 second. How many meters out does it land?",
+   "answer": 20,
+   "explain": "20 × 1 = 20.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A rescue plane must drop a crate onto a raft. When should it let go?",
+   "options": [
+    "Before it's over the raft",
+    "Right over the raft",
+    "Just after passing it"
+   ],
+   "answer": 0,
+   "explain": "The crate keeps moving forward with the plane's speed as it falls.",
+   "feedback": [
+    null,
+    "It would sail past, still moving at the plane's speed.",
+    "Then it would land even farther beyond."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A bullet fired level and one dropped from the same height hit flat ground at about the same time.",
+   "answer": true,
+   "explain": "Its huge speed is all sideways.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A ball rolls off a wall 20 meters high at 6 m/s. The fall takes 2 seconds. How far out does it land?",
+   "answer": 12,
+   "explain": "6 × 2 = 12.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "In basketball, a higher shot gives you…",
+   "options": [
+    "more time in the air",
+    "a faster sideways speed",
+    "less pull from gravity"
+   ],
+   "answer": 0,
+   "explain": "More height means a longer fall. The ball also drops into the hoop more steeply.",
+   "feedback": [
+    null,
+    "The extra effort went up, not sideways.",
+    "Gravity pulls just the same."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

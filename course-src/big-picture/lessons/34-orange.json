@@ -1,0 +1,546 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "orange",
+   "type": "scene",
+   "title": "Two sisters, one orange",
+   "alt": "Two people and an orange between them. It is cut, then peel and flesh go to different sisters.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 60,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 280,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "lav",
+     "s": 1.3
+    },
+    {
+     "id": "o",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 34,
+     "color": "amber"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 60,
+     "y": 180,
+     "text": "“I need it!”",
+     "size": 14
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 280,
+     "y": 180,
+     "text": "“I need it!”",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0",
+     "color": "coral",
+     "line": 7,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One orange. Both sisters want it. The fair answer seems clear: **cut it in half**."
+    },
+    {
+     "md": "So they do. One squeezes her half for juice and throws the peel away. The other grates the peel for a cake and throws away the rest.",
+     "set": {
+      "o": {
+       "s": 0.6
+      },
+      "at": {
+       "text": "Half the juice"
+      },
+      "bt": {
+       "text": "Half the peel"
+      }
+     }
+    },
+    {
+     "md": "Each could have had **all** of what she wanted. Nobody asked the one question that mattered: **why?**",
+     "set": {
+      "o": {
+       "x": 124,
+       "s": 0.7
+      },
+      "pl": {
+       "x": 216,
+       "s": 0.7,
+       "o": 1
+      },
+      "at": {
+       "text": "All the juice"
+      },
+      "bt": {
+       "text": "All the peel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "prompt": "Which single question would have saved the orange?",
+   "options": [
+    "“What do you need it for?”",
+    "“Who had the last orange?”",
+    "“Can we cut it more fairly?”"
+   ],
+   "answer": 0,
+   "explain": "Fair halves were the **worse** answer here.",
+   "feedback": [
+    null,
+    "That's about the past.",
+    "Even perfect halves waste half of it."
+   ],
+   "pic": {
+    "scene": "orange",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "iceberg",
+   "type": "scene",
+   "title": "What they say, and what they need",
+   "alt": "An iceberg. The tip is the demand, the large part under water holds the reasons.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 100H348Q350 100 350 102V268Q350 270 348 270H-8Q-10 270 -10 268V102Q-10 100 -8 100Z",
+     "color": "deep",
+     "o": 0.45
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 100L160 44L192 60L214 100Z",
+     "color": "white"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 104H236L262 160L214 236L150 226L92 166Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 272,
+     "y": 72,
+     "text": "The position",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 176,
+     "y": 160,
+     "text": "The interest",
+     "size": 16,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 60,
+     "y": 60,
+     "text": "“3% raise,",
+     "size": 13
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 60,
+     "y": 76,
+     "text": "or I leave”",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "What people demand is their **position**: “3 percent, or I'm leaving.”"
+    },
+    {
+     "md": "Under it lies their **interest**: what they need it for. Childcare on Fridays? Respect? A better title?",
+     "set": {
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Positions clash. Interests often **fit together**. You find them by asking “What would that do for you?”",
+     "set": {
+      "tp": {
+       "o": 0.35
+      },
+      "a": {
+       "o": 0.35
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "int",
+   "type": "match",
+   "prompt": "Match each demand with a possible reason underneath.",
+   "pairs": [
+    [
+     "“I must have the window seat”",
+     "Needs light to read"
+    ],
+    [
+     "“We never lend out the car”",
+     "Afraid of the repair bill"
+    ],
+    [
+     "“I want this done by Friday”",
+     "Shows it to a client on Monday"
+    ],
+    [
+     "“No parties in this house!”",
+     "Must get up at five"
+    ]
+   ],
+   "explain": "Every reason opens more than one solution."
+  },
+  {
+   "id": "window",
+   "type": "choice",
+   "prompt": "In the library one man wants the window open, another wants it shut. One wants fresh air, the other hates the draft. What now?",
+   "options": [
+    "Open a window in the next room",
+    "Open the window exactly halfway",
+    "Let them take turns every hour"
+   ],
+   "answer": 0,
+   "explain": "Air without a draft. Both get everything they need.",
+   "feedback": [
+    null,
+    "Half the air, half the draft, and two unhappy men.",
+    "Each is unhappy half the time."
+   ]
+  },
+  {
+   "id": "batna",
+   "type": "scene",
+   "title": "Your plan B is your strength",
+   "alt": "A deal compared with a plan B: take the deal only if it's better.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 200,
+     "d": "M-27.0 -90H27.0Q35.0 -90 35.0 -82V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-82Q-35.0 -90 -27.0 -90Z",
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 200,
+     "d": "M-27.0 -60H27.0Q35.0 -60 35.0 -52V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-52Q-35.0 -60 -27.0 -60Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 240,
+     "y": 200,
+     "d": "M-27.0 -130H27.0Q35.0 -130 35.0 -122V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-122Q-35.0 -130 -27.0 -130Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 100,
+     "y": 222,
+     "text": "Plan B",
+     "size": 15
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 240,
+     "y": 222,
+     "text": "This deal",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 110H300",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Before you talk, ask: if this **fails**, what will I do? That's your plan B, called a **BATNA**: your best alternative to a negotiated agreement."
+    },
+    {
+     "md": "A deal below your plan B? **Walk away**, politely.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "t": {
+       "text": "Walk away"
+      }
+     }
+    },
+    {
+     "md": "Above it? Good. The better your plan B, the calmer you are. So work on it **before** you sit down.",
+     "set": {
+      "b": {
+       "o": 0
+      },
+      "b2": {
+       "o": 1
+      },
+      "t": {
+       "text": "Take it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "type": "input",
+   "prompt": "You can sell your bike to a shop for **\\${=10*n}**. That's your plan B. A buyer offers **\\${=10*n-20}**, and picking it up saves you a **\\$10** ride to the shop. How many dollars worse is that offer than plan B?",
+   "answer": 10,
+   "unit": "dollars",
+   "explain": "The shop leaves you {=10*n} − 10 = {=10*n-10}. The buyer gives {=10*n-20}. That's 10 less, so say no or ask for more.",
+   "vars": {
+    "n": [
+     12,
+     15,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Don't forget the 10 for the ride."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Ask about {{interests}}, not only positions. Know your {{plan B}}. Take a deal only if it {{beats}} it.",
+   "distractors": [
+    "feelings",
+    "orange"
+   ],
+   "explain": "Hard on the problem, easy on the person."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "When **is** splitting it in half the right answer?",
+   "options": [
+    "When both want the same part",
+    "Always, since half is fair",
+    "Never, someone should win"
+   ],
+   "answer": 0,
+   "explain": "If both want juice, halve it. But find that out first.",
+   "feedback": [
+    null,
+    "It wasn't here.",
+    "Then the loser won't deal with you again."
+   ],
+   "label": "Back to the orange"
+  },
+  {
+   "id": "job2",
+   "type": "choice",
+   "prompt": "An employer can't pay more. You want 5,000 more a year. What's worth asking?",
+   "options": [
+    "What else could they give that you'd value?",
+    "Whether they can pay it if you get angry",
+    "How much everyone else in the office earns"
+   ],
+   "answer": 0,
+   "explain": "Days off, training, a title, working from home. It may cost them little and mean a lot to you.",
+   "feedback": [
+    null,
+    "It rarely makes money appear.",
+    "Useful once, but it doesn't open new doors."
+   ],
+   "variants": [
+    {
+     "prompt": "Your teenager wants to stay out until midnight. You want 10 p.m. What do you ask?",
+     "options": [
+      "What's happening after ten?",
+      "How about eleven, then?",
+      "Who's paying for all this?"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's cutting the orange.",
+      "That starts a fight."
+     ],
+     "explain": "Maybe it's a ride home at 10:30 that solves it. Interests first, numbers later."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "car2",
+   "type": "choice",
+   "prompt": "You need a car today, and there's just one dealer in town. Who has the stronger plan B?",
+   "options": [
+    "The dealer",
+    "You",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "He can wait for the next customer. If you can borrow a car for a week, that changes.",
+   "feedback": [
+    null,
+    "Yours is walking.",
+    "His is waiting. Yours is walking."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "first2",
+   "type": "choice",
+   "prompt": "In a talk about pay, what's wrong with saying “I have no other offers”?",
+   "options": [
+    "You've shown that your plan B is weak",
+    "It isn't polite to talk about offers",
+    "They'll think that you must be lying"
+   ],
+   "answer": 0,
+   "explain": "You don't have to lie. You don't have to bring it up either.",
+   "feedback": [
+    null,
+    "It's quite normal.",
+    "They may well believe it. That's the trouble."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "camp",
+   "type": "choice",
+   "prompt": "In 1978 Israel and Egypt both demanded the Sinai desert. Israel needed **safety**, Egypt wanted **its land back**. What was agreed?",
+   "options": [
+    "Egypt got the land, without tanks in much of it",
+    "They split the desert exactly down the middle",
+    "Neither got it, and it went to the United States"
+   ],
+   "answer": 0,
+   "explain": "The famous real-life orange: land for one, safety for the other.",
+   "feedback": [
+    null,
+    "That would have satisfied neither.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "angry",
+   "type": "choice",
+   "prompt": "The other side shouts. What usually helps most?",
+   "options": [
+    "“So you're worried it'll be late again?”",
+    "“There's no reason to shout at me”",
+    "Shouting back until they're quiet"
+   ],
+   "answer": 0,
+   "explain": "People calm down once they feel understood. You haven't agreed to a thing.",
+   "feedback": [
+    null,
+    "To them there is one.",
+    "Now there are two."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "win",
+   "type": "truefalse",
+   "prompt": "In every negotiation, what one side wins the other must lose.",
+   "answer": false,
+   "explain": "Only if both want exactly the same thing. Usually they value things differently, and that's where good deals come from.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

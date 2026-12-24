@@ -1,0 +1,544 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "movie",
+   "type": "scene",
+   "title": "The giant ant",
+   "alt": "A tiny ant, and the same ant as big as a house.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 210H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 60,
+     "y": 196,
+     "d": "M-38 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-12 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM5 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z",
+     "color": "coral",
+     "s": 0.4
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 60,
+     "y": 196,
+     "d": "M-10 4L-24 24M-4 6L-6 26M2 4L16 24",
+     "color": "coral",
+     "line": 3,
+     "s": 0.4
+    },
+    {
+     "id": "A",
+     "shape": "path",
+     "x": 200,
+     "y": 136,
+     "d": "M-38 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-12 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM5 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z",
+     "color": "coral",
+     "o": 0,
+     "s": 2.6
+    },
+    {
+     "id": "L",
+     "shape": "path",
+     "x": 200,
+     "y": 136,
+     "d": "M-10 4L-24 24M-4 6L-6 26M2 4L16 24",
+     "color": "coral",
+     "line": 3,
+     "o": 0,
+     "s": 2.6
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "lifts 20 times its weight",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An ant can carry 20 times its own weight. In the movies, a giant one throws trucks around."
+    },
+    {
+     "md": "Blow a real ant up to the size of a house, and its legs would **snap** under its own body. Why?",
+     "set": {
+      "A": {
+       "o": 1
+      },
+      "L": {
+       "o": 1
+      },
+      "t": {
+       "text": "couldn't even stand"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cube",
+   "type": "scene",
+   "title": "Bigger isn't just bigger",
+   "alt": "A small cube and one with twice the side: 4 times the area, 8 times the volume.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M50 150L90 150L90 190L50 190ZM53 147L66 137.2L105.2 137.2L89 147ZM93 149L106 138L106 176.4L93 186Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M170 110L250 110L250 190L170 190ZM173 107L202 84.4L280.4 84.4L249 107ZM253 109L282 86L282 162.8L253 186Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 78,
+     "y": 216,
+     "text": "side 1",
+     "size": 15
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 220,
+     "y": 216,
+     "text": "side 2",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 38,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with a cube. Make a copy with **twice** the side.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Each face is now 2 × 2 = **4 times** as big. But it holds 2 × 2 × 2 = **8 times** as much stuff.",
+     "set": {
+      "t": {
+       "text": "area × 4, weight × 8"
+      }
+     }
+    },
+    {
+     "md": "Strength goes with a leg's **area**. Weight goes with **volume**. So each time you scale something up, its weight outruns its strength. That's the **square-cube law**.",
+     "set": {
+      "u": {
+       "text": "twice the size, twice the stress"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vol",
+   "type": "input",
+   "prompt": "You make a solid statue **{=k} times** as tall, with the same shape. How many times as heavy is it?",
+   "answer": "=k*k*k",
+   "explain": "{=k} × {=k} × {=k} = {=k*k*k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=k",
+     "feedback": "It also gets wider and deeper."
+    },
+    {
+     "answer": "=k*k",
+     "feedback": "That's its surface. Volume needs {=k} three times."
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "type": "input",
+   "prompt": "Scaled up **{=k} times**, a statue weighs {=k*k*k} times as much, on ankles with {=k*k} times the area. How many times higher is the stress in the ankles?",
+   "answer": "=k",
+   "explain": "{=k*k*k} ÷ {=k*k} = {=k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "times"
+  },
+  {
+   "id": "legs",
+   "type": "scene",
+   "title": "Look at the legs",
+   "alt": "A mouse with thin legs, an elephant with legs like pillars.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 200H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 74,
+     "y": 186,
+     "d": "M-11 -20H11Q22 -20 22 -9V-9Q22 2 11 2H-11Q-22 2 -22 -9V-9Q-22 -20 -11 -20ZM15 -16a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM-13 0H-12Q-11 0 -11 1V13Q-11 14 -12 14H-13Q-14 14 -14 13V1Q-14 0 -13 0ZM11 0H12Q13 0 13 1V13Q13 14 12 14H11Q10 14 10 13V1Q10 0 11 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 214,
+     "y": 172,
+     "d": "M-26 -80H26Q56 -80 56 -50V-44Q56 -14 26 -14H-26Q-56 -14 -56 -44V-50Q-56 -80 -26 -80ZM38 -62a24 24 0 1 0 48 0a24 24 0 1 0 -48 0ZM-41 -30H-25Q-20 -30 -20 -25V21Q-20 26 -25 26H-41Q-46 26 -46 21V-25Q-46 -30 -41 -30ZM23 -30H39Q44 -30 44 -25V21Q44 26 39 26H23Q18 26 18 21V-25Q18 -30 23 -30ZM79 -56H80Q85 -56 85 -51V1Q85 6 80 6H79Q74 6 74 1V-51Q74 -56 79 -56Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 74,
+     "y": 232,
+     "text": "thin legs",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 214,
+     "y": 232,
+     "text": "legs like pillars",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nature knows the rule. Small animals get away with legs like toothpicks. Big ones need pillars."
+    },
+    {
+     "md": "Buildings and bridges follow it too. You can't just enlarge a small one. Its parts must get thicker **faster** than it gets taller."
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "type": "choice",
+   "prompt": "A balsa-wood model bridge holds ten times its own weight. You build the same bridge 20 times as big, from the same wood. It will…",
+   "options": [
+    "hold far less for its weight",
+    "hold just as well for its weight",
+    "hold far more for its weight"
+   ],
+   "answer": 0,
+   "explain": "20 times the size, 20 times the stress from its own weight alone.",
+   "feedback": [
+    null,
+    "Weight outruns strength as you scale up.",
+    "It's the small one that's impressive."
+   ]
+  },
+  {
+   "id": "heat",
+   "type": "scene",
+   "title": "Small things lose heat fast",
+   "alt": "A small animal has a lot of skin for its volume; a big one has little.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 80,
+     "y": 130,
+     "r": 18,
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 230,
+     "y": 130,
+     "r": 60,
+     "color": "sand"
+    },
+    {
+     "id": "x0",
+     "shape": "arrow",
+     "x": 104,
+     "y": 130,
+     "to": [
+      18,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "x1",
+     "shape": "arrow",
+     "x": 92,
+     "y": 150.8,
+     "to": [
+      9,
+      15.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "x2",
+     "shape": "arrow",
+     "x": 68,
+     "y": 150.8,
+     "to": [
+      -9,
+      15.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "x3",
+     "shape": "arrow",
+     "x": 56,
+     "y": 130,
+     "to": [
+      -18,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "x4",
+     "shape": "arrow",
+     "x": 68,
+     "y": 109.2,
+     "to": [
+      -9,
+      -15.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "x5",
+     "shape": "arrow",
+     "x": 92,
+     "y": 109.2,
+     "to": [
+      9,
+      -15.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 80,
+     "y": 214,
+     "text": "lots of skin",
+     "size": 15
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 230,
+     "y": 214,
+     "text": "little skin",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "for each pound inside",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The law cuts both ways. Small things have lots of **surface** for their volume, so they cool, dry and dissolve quickly."
+    },
+    {
+     "md": "A mouse loses heat so fast that it must eat a quarter of its weight every day. An elephant's problem is getting **rid** of heat. Hence the big ears."
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "Which cools a drink faster: one big ice cube, or the same ice crushed?",
+   "options": [
+    "Crushed ice",
+    "The big cube",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "Same ice, far more surface touching the drink.",
+   "feedback": [
+    null,
+    "It has the least surface. That's why it lasts longer.",
+    "The amount is the same, but not the surface."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Make something twice as big: its area grows {{4}} times, its weight {{8}} times. Strength follows the {{area}}, so big things struggle under their own weight.",
+   "distractors": [
+    "2",
+    "6",
+    "volume"
+   ],
+   "explain": "Areas are squared, volumes are cubed.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why can't there be an ant as big as a house?",
+   "options": [
+    "Its weight would outgrow its legs' strength",
+    "Its legs would become weaker material",
+    "Its food would run out in a few minutes"
+   ],
+   "answer": 0,
+   "explain": "1,000 times the size means 1,000 times the stress.",
+   "feedback": [
+    null,
+    "Same stuff, same strength per square inch.",
+    "It would collapse before lunch."
+   ],
+   "review": false,
+   "label": "Back to the movie"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A pizza is twice as wide as another, just as thick. How many times as much pizza?",
+   "answer": 4,
+   "explain": "Only two directions grew: 2 × 2.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A box is 3 times as long, wide and tall as another. How many small boxes fit inside?",
+   "answer": 27,
+   "explain": "3 × 3 × 3.",
+   "unit": "boxes",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why does kindling catch fire when a log won't?",
+   "options": [
+    "It has more surface for its weight",
+    "It's made of a drier kind of wood",
+    "It has more energy in each pound"
+   ],
+   "answer": 0,
+   "explain": "Heat gets in, and air gets at it, from all sides.",
+   "feedback": [
+    null,
+    "Even from the same log, it lights sooner.",
+    "Same wood, same energy."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Babies get cold faster than adults because…",
+   "options": [
+    "they have more skin for their weight",
+    "their blood is colder than an adult's",
+    "they're made of a lighter material"
+   ],
+   "answer": 0,
+   "explain": "Small body, large surface.",
+   "feedback": [
+    null,
+    "It's the same temperature.",
+    "About the same stuff."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Doubling every measurement of a water tank doubles how much it holds.",
+   "answer": false,
+   "explain": "It holds 8 times as much.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A flea can jump 100 times its height. A person-sized flea…",
+   "options": [
+    "couldn't, since weight outruns muscle",
+    "could, since it's built the same way",
+    "could jump even higher than that"
+   ],
+   "answer": 0,
+   "explain": "Muscle strength goes with area, weight with volume.",
+   "feedback": [
+    null,
+    "Same shape, but a very different balance.",
+    "It would do well to stand up."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,772 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gap",
+   "type": "scene",
+   "title": "Across the river",
+   "alt": "Three bridges: a flat stone slab that cracks, a stone arch, and a hanging bridge.",
+   "items": [
+    {
+     "id": "bk",
+     "shape": "path",
+     "d": "M20 130H68Q74 130 74 136V224Q74 230 68 230H20Q14 230 14 224V136Q14 130 20 130ZM272 130H320Q326 130 326 136V224Q326 230 320 230H272Q266 230 266 224V136Q266 130 272 130Z",
+     "color": "slate"
+    },
+    {
+     "id": "sl",
+     "shape": "path",
+     "d": "M63 116H277Q280 116 280 119V129Q280 132 277 132H63Q60 132 60 129V119Q60 116 63 116Z",
+     "color": "sand"
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "d": "M170 134L164 126L174 122L168 116",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M74 176A104 90 0 0 1 266 176",
+     "color": "sand",
+     "line": 16,
+     "o": 0
+    },
+    {
+     "id": "dk",
+     "shape": "path",
+     "d": "M63 76H277Q280 76 280 79V83Q280 86 277 86H63Q60 86 60 83V79Q60 76 63 76Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "a stone slab",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lay a long slab of stone across a river, and sooner or later it cracks, always at the **bottom**.",
+     "set": {
+      "ck": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Pile the same stone into an arch, and it can stand for 2,000 years. Why does the shape matter so much?",
+     "set": {
+      "sl": {
+       "o": 0
+      },
+      "ck": {
+       "o": 0
+      },
+      "ar": {
+       "o": 1
+      },
+      "t": {
+       "text": "a stone arch"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pp",
+   "type": "scene",
+   "title": "Pull and squeeze",
+   "alt": "Two forces: tension pulls a rope apart; compression squeezes a stone block.",
+   "items": [
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M120 80H220",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 108,
+     "y": 80,
+     "to": [
+      -56,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 232,
+     "y": 80,
+     "to": [
+      56,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "tension: pulled",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "d": "M135 152H205Q210 152 210 157V191Q210 196 205 196H135Q130 196 130 191V157Q130 152 135 152Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "arrow",
+     "x": 66,
+     "y": 174,
+     "to": [
+      54,
+      0
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "arrow",
+     "x": 274,
+     "y": 174,
+     "to": [
+      -54,
+      0
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "compression: squeezed",
+     "size": 15,
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every part of a structure is either being pulled or squeezed. Being pulled apart is **tension**. Ropes and cables are made for it."
+    },
+    {
+     "md": "Being squeezed is **compression**. Stone, brick and concrete are great at it: you can stack them a mile high.",
+     "set": {
+      "bl": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "But stone is terrible in tension: tiny cracks inside it get pulled open. And a rope can't be squeezed at all. It just goes slack."
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "type": "match",
+   "prompt": "Is each part pulled or squeezed?",
+   "pairs": [
+    [
+     "A swing's chain",
+     "Pulled"
+    ],
+    [
+     "A table's leg",
+     "Squeezed"
+    ],
+    [
+     "A guitar string",
+     "Pulled tight, end to end"
+    ],
+    [
+     "A house's foundation",
+     "Squeezed by the whole house"
+    ]
+   ],
+   "explain": "Things that hang are in tension. Things that stand are in compression."
+  },
+  {
+   "id": "bend",
+   "type": "scene",
+   "title": "What bending does",
+   "alt": "A beam sagging under a load: its top edge is squeezed shorter, its bottom edge stretched longer.",
+   "items": [
+    {
+     "id": "bm",
+     "shape": "path",
+     "d": "M40 104Q170 104 300 104V144Q170 144 40 144Z",
+     "color": "sand"
+    },
+    {
+     "id": "bs",
+     "shape": "path",
+     "d": "M40 96Q170 144 300 96L304 136Q170 190 36 136Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M40 150L26 184L54 184ZM300 150L286 184L314 184Z",
+     "color": "slate"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 170,
+     "y": 50,
+     "to": [
+      0,
+      46
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "c1",
+     "shape": "arrow",
+     "x": 100,
+     "y": 128,
+     "to": [
+      30,
+      8
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "arrow",
+     "x": 240,
+     "y": 128,
+     "to": [
+      -30,
+      8
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "arrow",
+     "x": 140,
+     "y": 160,
+     "to": [
+      -36,
+      -8
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "arrow",
+     "x": 200,
+     "y": 160,
+     "to": [
+      36,
+      -8
+     ],
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now put a load on a beam that rests on two ends."
+    },
+    {
+     "md": "It sags. Look at the edges: the top gets **shorter**, so it's squeezed. The bottom gets **longer**, so it's pulled.",
+     "set": {
+      "bm": {
+       "o": 0
+      },
+      "bs": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "s1": {
+       "y": -4
+      },
+      "f": {
+       "y": 62
+      },
+      "tt": {
+       "text": "top: squeezed"
+      },
+      "tb": {
+       "text": "bottom: pulled"
+      }
+     }
+    },
+    {
+     "md": "That's why the slab cracked from the bottom. Stone can take the squeeze up top, but not the pull below."
+    }
+   ]
+  },
+  {
+   "id": "rebar",
+   "type": "choice",
+   "prompt": "Concrete is weak in tension. Where would you put steel bars in a concrete beam that rests on two ends?",
+   "options": [
+    "Near the bottom",
+    "Near the top",
+    "Right in the middle"
+   ],
+   "answer": 0,
+   "explain": "The bottom is pulled, and steel is superb in tension. That's reinforced concrete, the most-used building material there is.",
+   "feedback": [
+    null,
+    "The top is squeezed, and concrete handles that alone.",
+    "Halfway up it's neither squeezed nor pulled."
+   ],
+   "pic": {
+    "scene": "bend",
+    "frame": 1,
+    "set": {
+     "tt": {
+      "text": ""
+     },
+     "tb": {
+      "text": ""
+     },
+     "c1": {
+      "o": 0
+     },
+     "c2": {
+      "o": 0
+     },
+     "p1": {
+      "o": 0
+     },
+     "p2": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "tb": {
+     "text": "bottom: pulled, so steel goes here"
+    }
+   }
+  },
+  {
+   "id": "arch",
+   "type": "scene",
+   "title": "The arch's trick",
+   "alt": "An arch of wedge stones. The load is passed from stone to stone as a squeeze, down to the ground.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M82 198.5L42 197.8L49 158.3L86.8 171.4ZM87.8 168.5L50.5 154.1L70.5 119.4L101.6 144.6ZM103.6 142.3L73.4 116L104.1 90.3L124.7 124.6ZM127.3 123L107.9 88L145.6 74.4L153.2 113.6ZM156.2 113.1L150 73.6L190 73.6L183.8 113.1ZM186.8 113.6L194.4 74.4L232.1 88L212.7 123ZM215.3 124.6L235.9 90.3L266.6 116L236.4 142.3ZM238.4 144.6L269.5 119.4L289.5 154.1L252.2 168.5ZM253.2 171.4L291 158.3L298 197.8L258 198.5Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 170,
+     "y": 24,
+     "to": [
+      0,
+      40
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M155 93.1A108 108 0 0 0 63.1 185",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M185 93.1A108 108 0 0 1 276.9 185",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 204H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "o1",
+     "shape": "arrow",
+     "x": 60,
+     "y": 224,
+     "to": [
+      -40,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "o2",
+     "shape": "arrow",
+     "x": 280,
+     "y": 224,
+     "to": [
+      40,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An arch is built of wedges. Push down on the top one, and it can only push **sideways** into its neighbors."
+    },
+    {
+     "md": "They pass the squeeze along, stone to stone, down to the ground. Nothing is pulled anywhere. It's **all compression**.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "t": {
+       "text": "squeezed all the way"
+      }
+     }
+    },
+    {
+     "md": "The price: the feet push **outward**. An arch needs solid banks or heavy walls beside it, or it spreads and falls.",
+     "set": {
+      "o1": {
+       "o": 1
+      },
+      "o2": {
+       "o": 1
+      },
+      "t": {
+       "text": "feet push out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathedral",
+   "type": "choice",
+   "prompt": "Why do old cathedrals have big stone props leaning against the outside walls?",
+   "options": [
+    "The arches inside push the walls outward",
+    "The stone walls are too light to stand up",
+    "The wind outside would blow the roof off"
+   ],
+   "answer": 0,
+   "explain": "Those props, flying buttresses, push back.",
+   "feedback": [
+    null,
+    "They're very heavy.",
+    "It helps against wind too, but the arches push all day long."
+   ]
+  },
+  {
+   "id": "hang",
+   "type": "scene",
+   "title": "Turn it upside down",
+   "alt": "A suspension bridge: cables in tension, towers in compression.",
+   "items": [
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M82 50H90Q92 50 92 52V208Q92 210 90 210H82Q80 210 80 208V52Q80 50 82 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M250 50H258Q260 50 260 52V208Q260 210 258 210H250Q248 210 248 208V52Q248 50 250 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "d": "M14 160L86 52Q170 200 254 52L326 160",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "dk",
+     "shape": "path",
+     "d": "M17 166H323Q326 166 326 169V172Q326 175 323 175H17Q14 175 14 172V169Q14 166 17 166Z",
+     "color": "sand"
+    },
+    {
+     "id": "hg",
+     "shape": "path",
+     "d": "M102 77.5V166M119 98.7V166M136 113.9V166M153 123V166M170 126V166M187 123V166M204 113.9V166M221 98.7V166M238 77.5V166",
+     "color": "white",
+     "line": 1.5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "cable: pulled",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 14,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Flip an arch over and you get a hanging cable, where everything is in **tension**. Steel cable loves that."
+    },
+    {
+     "md": "The road hangs from the cables, the cables pull down on the towers, and the towers are squeezed. That's a **suspension bridge**: the longest spans on Earth.",
+     "set": {
+      "b": {
+       "text": "towers: squeezed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "part",
+   "type": "choice",
+   "prompt": "In a suspension bridge, which part could you build from stone?",
+   "options": [
+    "The towers",
+    "The main cables",
+    "The hanging ropes"
+   ],
+   "answer": 0,
+   "explain": "The towers are squeezed. Everything that hangs is pulled.",
+   "feedback": [
+    null,
+    "Stone would snap in tension at once.",
+    "They're in tension too."
+   ],
+   "pic": {
+    "scene": "hang",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Pulling is {{tension}}, squeezing is {{compression}}. When a beam sags, its {{bottom}} is pulled and its top is squeezed.",
+   "distractors": [
+    "top",
+    "torque"
+   ],
+   "explain": "Match the material to the force: steel for pulling, stone and concrete for squeezing.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does the arch outlast the slab?",
+   "options": [
+    "Its stones are only ever squeezed",
+    "Its stones weigh less than a slab",
+    "Its stones are glued by strong mortar"
+   ],
+   "answer": 0,
+   "explain": "Many Roman arches use no mortar at all.",
+   "feedback": [
+    null,
+    "There's often more stone in it.",
+    "The squeeze holds it together."
+   ],
+   "review": false,
+   "label": "Back to the river"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A shelf on two brackets sags with books on it. Where would it crack first?",
+   "options": [
+    "On the underside",
+    "On the top side",
+    "At the very ends"
+   ],
+   "answer": 0,
+   "explain": "The underside is stretched.",
+   "feedback": [
+    null,
+    "The top is squeezed.",
+    "The bending is greatest in the middle."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "You can push something with a rope.",
+   "answer": false,
+   "explain": "A rope only works in tension. Push it and it goes slack.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Bend a carrot until it snaps. Where does the break start?",
+   "options": [
+    "On the outside of the curve",
+    "On the inside of the curve",
+    "Everywhere at the same time"
+   ],
+   "answer": 0,
+   "explain": "The outside is stretched, and that's where it pulls apart.",
+   "feedback": [
+    null,
+    "That side is squeezed.",
+    "It starts at one edge and runs across."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "An eggshell is hard to crush end to end because…",
+   "options": [
+    "its ends are arches in every direction",
+    "its ends are much thicker than its sides",
+    "its ends are filled with trapped air"
+   ],
+   "answer": 0,
+   "explain": "Domes and arches turn a load into squeeze.",
+   "feedback": [
+    null,
+    "The shell is about the same all over.",
+    "The air pocket is soft."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A diving board bends down under a diver. Which side is stretched?",
+   "options": [
+    "The top",
+    "The bottom",
+    "Neither side"
+   ],
+   "answer": 0,
+   "explain": "It's held at one end only, so it curves the other way. The top is longer.",
+   "feedback": [
+    null,
+    "That's for a beam held at both ends.",
+    "Bending always stretches one side."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Bicycle spokes are thin wires. How can they hold you up?",
+   "options": [
+    "They're pulled tight, and stay in tension",
+    "They're stiff enough to be pushed on",
+    "They carry only the wheel's own weight"
+   ],
+   "answer": 0,
+   "explain": "Tightened spokes all pull on the rim. The load only makes the bottom ones pull less.",
+   "feedback": [
+    null,
+    "A thin wire would buckle.",
+    "They carry you and the bike."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

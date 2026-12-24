@@ -1,0 +1,879 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "waste",
+   "type": "scene",
+   "title": "Where does the gas go?",
+   "alt": "Of every 10 dollars of gas, about 3 move the car and 7 leave as heat.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 110H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 92,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 1.4
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 170,
+     "y": 92,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 1.4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "10 dollars of gas",
+     "size": 16
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       62,
+       176
+      ],
+      [
+       86,
+       176
+      ],
+      [
+       110,
+       176
+      ],
+      [
+       134,
+       176
+      ],
+      [
+       158,
+       176
+      ],
+      [
+       182,
+       176
+      ],
+      [
+       206,
+       176
+      ],
+      [
+       230,
+       176
+      ],
+      [
+       254,
+       176
+      ],
+      [
+       278,
+       176
+      ]
+     ],
+     "n": 10,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "at": [
+      [
+       62,
+       176
+      ],
+      [
+       86,
+       176
+      ],
+      [
+       110,
+       176
+      ],
+      [
+       134,
+       176
+      ],
+      [
+       158,
+       176
+      ],
+      [
+       182,
+       176
+      ],
+      [
+       206,
+       176
+      ],
+      [
+       230,
+       176
+      ],
+      [
+       254,
+       176
+      ],
+      [
+       278,
+       176
+      ]
+     ],
+     "n": 0,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 86,
+     "y": 208,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 206,
+     "y": 208,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Buy 10 dollars of gas. How much of it moves you down the road?"
+    },
+    {
+     "md": "In a good engine, about **3 dollars** become motion. The other 7 go out as heat, through the exhaust and the radiator. Two centuries of brilliant engineers couldn't fix that. Why not?",
+     "set": {
+      "m": {
+       "n": 3
+      },
+      "a": {
+       "text": "moves you"
+      },
+      "b": {
+       "text": "leaves as heat"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "type": "scene",
+   "title": "Heat must fall",
+   "alt": "Heat flows from hot to cold through an engine; part becomes work, the rest goes on to the cold side.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M68 30H182Q190 30 190 38V58Q190 66 182 66H68Q60 66 60 58V38Q60 30 68 30Z",
+     "color": "coral"
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 125,
+     "y": 54,
+     "text": "hot: burning gas",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 125,
+     "y": 126,
+     "r": 28,
+     "color": "slate",
+     "text": "engine",
+     "size": 13
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M68 190H182Q190 190 190 198V218Q190 226 182 226H68Q60 226 60 218V198Q60 190 68 190Z",
+     "color": "sky"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 125,
+     "y": 214,
+     "text": "cold: outside air",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 125,
+     "y": 68,
+     "to": [
+      0,
+      28
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 138,
+     "y": 88,
+     "text": "10",
+     "size": 17,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 125,
+     "y": 156,
+     "to": [
+      0,
+      32
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 138,
+     "y": 178,
+     "text": "7",
+     "size": 17,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 156,
+     "y": 126,
+     "to": [
+      70,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 236,
+     "y": 131,
+     "text": "3 of work",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "An engine works like a waterwheel, but with heat. It sits between something hot and something cold."
+    },
+    {
+     "md": "As heat runs from hot to cold, the engine turns **part** of it into motion.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The rest **must** go on to the cold side, or the flow stops. No engine can turn all its heat into work. That's the **second law of thermodynamics**.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eff",
+   "type": "input",
+   "prompt": "An engine burns **{=h} joules** of fuel and does **{=w} joules** of work. How many joules leave as heat?",
+   "answer": "=h-w",
+   "explain": "Energy is never lost: {=h} − {=w} = {=h-w}.",
+   "vars": {
+    "h": [
+     100,
+     200,
+     500
+    ],
+    "w": [
+     30,
+     40
+    ]
+   },
+   "unit": "joules"
+  },
+  {
+   "id": "perc",
+   "type": "input",
+   "prompt": "A power plant takes in **{=10*k} units** of heat and makes **{=e*k} units** of electricity. What is its efficiency, in percent?",
+   "answer": "=e*10",
+   "explain": "{=e*k} out of {=10*k} is {=e*10}%.",
+   "vars": {
+    "k": [
+     10,
+     20,
+     50
+    ],
+    "e": [
+     3,
+     4,
+     6
+    ]
+   },
+   "unit": "%"
+  },
+  {
+   "id": "limit",
+   "type": "scene",
+   "title": "The best possible",
+   "alt": "Bars of absolute temperature: hot side 900 kelvin, cold side 300. At most two thirds can become work.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M40 210H300",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M74 60H126Q130 60 130 64V206Q130 210 126 210H74Q70 210 70 206V64Q70 60 74 60Z",
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M194 160H246Q250 160 250 164V206Q250 210 246 210H194Q190 210 190 206V164Q190 160 194 160Z",
+     "color": "sky"
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 100,
+     "y": 48,
+     "text": "900 K",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 220,
+     "y": 148,
+     "text": "300 K",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "counted from absolute zero",
+     "size": 14
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M74 60H126Q130 60 130 64V156Q130 160 126 160H74Q70 160 70 156V64Q70 60 74 60Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tw",
+     "shape": "text",
+     "x": 142,
+     "y": 112,
+     "text": "2/3 at best",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "How good can it get? It depends on two temperatures, counted from **absolute zero**, where atoms stop jiggling: −273 °C, or 0 kelvin."
+    },
+    {
+     "md": "Hot side 900, cold side 300. The cold side is a third of the hot, so at least a **third** is lost. At most two thirds can become work.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "tw": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Real engines also rub and leak, so they do worse. The way to improve is a **hotter** hot side. That's why jet engines run hotter than their own metal's melting point."
+    }
+   ]
+  },
+  {
+   "id": "carnot",
+   "type": "input",
+   "prompt": "An engine's hot side is **{=300*k} K** and its cold side is 300 K. At least one part in how many must be lost as heat?",
+   "answer": "=k",
+   "explain": "300 ÷ {=300*k} is one part in {=k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "unit": "parts"
+  },
+  {
+   "id": "messy",
+   "type": "scene",
+   "title": "Why it only goes one way",
+   "alt": "A neat row of balls gets mixed when shaken, and shaking never sorts it again.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       80
+      ],
+      [
+       110,
+       80
+      ],
+      [
+       150,
+       80
+      ],
+      [
+       190,
+       80
+      ],
+      [
+       230,
+       80
+      ],
+      [
+       270,
+       80
+      ],
+      [
+       70,
+       114
+      ],
+      [
+       110,
+       114
+      ],
+      [
+       150,
+       114
+      ],
+      [
+       190,
+       114
+      ],
+      [
+       230,
+       114
+      ],
+      [
+       270,
+       114
+      ]
+     ],
+     "n": 12,
+     "r": 11,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       148
+      ],
+      [
+       110,
+       148
+      ],
+      [
+       150,
+       148
+      ],
+      [
+       190,
+       148
+      ],
+      [
+       230,
+       148
+      ],
+      [
+       270,
+       148
+      ],
+      [
+       70,
+       182
+      ],
+      [
+       110,
+       182
+      ],
+      [
+       150,
+       182
+      ],
+      [
+       190,
+       182
+      ],
+      [
+       230,
+       182
+      ],
+      [
+       270,
+       182
+      ]
+     ],
+     "n": 12,
+     "r": 11,
+     "color": "sky"
+    },
+    {
+     "id": "c",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       114
+      ],
+      [
+       230,
+       148
+      ],
+      [
+       190,
+       182
+      ],
+      [
+       150,
+       148
+      ],
+      [
+       110,
+       80
+      ],
+      [
+       270,
+       80
+      ],
+      [
+       110,
+       182
+      ],
+      [
+       230,
+       114
+      ],
+      [
+       190,
+       114
+      ],
+      [
+       110,
+       148
+      ],
+      [
+       270,
+       182
+      ],
+      [
+       70,
+       148
+      ]
+     ],
+     "n": 12,
+     "r": 11,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       190,
+       80
+      ],
+      [
+       150,
+       114
+      ],
+      [
+       150,
+       182
+      ],
+      [
+       230,
+       182
+      ],
+      [
+       70,
+       80
+      ],
+      [
+       150,
+       80
+      ],
+      [
+       190,
+       148
+      ],
+      [
+       270,
+       114
+      ],
+      [
+       230,
+       80
+      ],
+      [
+       270,
+       148
+      ],
+      [
+       70,
+       182
+      ],
+      [
+       110,
+       114
+      ]
+     ],
+     "n": 12,
+     "r": 11,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "sorted: hot on top, cold below",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why can't the leftover heat be gathered up again? Think of a box of sorted balls. Shake it."
+    },
+    {
+     "md": "They mix. Keep shaking for a year, and they won't sort themselves. There are countless mixed-up arrangements and only a few neat ones.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "t": {
+       "text": "shaken: mixed"
+      }
+     }
+    },
+    {
+     "md": "Heat is energy that has been shaken into countless atoms. This spreading-out is called **entropy**, and it only ever grows."
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "type": "choice",
+   "prompt": "Which of these never happens by itself?",
+   "options": [
+    "Lukewarm tea splits into ice and steam",
+    "Hot tea and cold milk become lukewarm",
+    "A drop of ink spreads through the water"
+   ],
+   "answer": 0,
+   "explain": "It wouldn't break the law of energy, only the second law. It's just hopelessly unlikely.",
+   "feedback": [
+    null,
+    "That's every cup.",
+    "Spreading is what always happens."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "No engine can turn all its {{heat}} into work. Some must go to the {{cold}} side. A {{hotter}} hot side does better.",
+   "distractors": [
+    "speed",
+    "upper",
+    "heavier"
+   ],
+   "explain": "Electric motors aren't heat engines, so they reach 90%. But the power plant behind them may be one.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why can't a better design turn all 10 dollars of gas into motion?",
+   "options": [
+    "Heat only does work while flowing to cold",
+    "Nobody has found a slippery enough oil yet",
+    "Gas always contains some water and dirt"
+   ],
+   "answer": 0,
+   "explain": "Even a perfect, frictionless engine must dump some. Good ones use the waste to heat the cabin.",
+   "feedback": [
+    null,
+    "Friction takes a share, but the big loss isn't friction.",
+    "It's quite pure."
+   ],
+   "review": false,
+   "label": "Back to the pump"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why do power plants stand by rivers or have big cooling towers?",
+   "options": [
+    "They need a cold side for the heat",
+    "They need drinking water for workers",
+    "They need the damp air to burn fuel"
+   ],
+   "answer": 0,
+   "explain": "No cold side, no flow, no power.",
+   "feedback": [
+    null,
+    "Not that much.",
+    "Damp air burns worse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "An electric car turns 90% of its battery's energy into motion. Of 50 kWh, how many kWh move it?",
+   "answer": 45,
+   "explain": "It isn't a heat engine, so the limit doesn't apply.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Someone sells an engine that turns all its heat into work, with no waste. It could work.",
+   "answer": false,
+   "explain": "The second law forbids it, however clever the parts.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A plant is 40% efficient. It burns 200 units of fuel. How many units leave as waste heat?",
+   "answer": 120,
+   "explain": "80 become electricity, 120 don't.",
+   "unit": "units",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Engineers want a more efficient engine. What helps most?",
+   "options": [
+    "Burning hotter",
+    "Burning slower",
+    "Burning more"
+   ],
+   "answer": 0,
+   "explain": "A hotter hot side means a smaller share is lost.",
+   "feedback": [
+    null,
+    "It gives heat more time to leak.",
+    "That's more power, not better use."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Your messy room is like entropy because…",
+   "options": [
+    "there are far more messy ways than tidy ones",
+    "there is a force that throws things around",
+    "there is less energy in it when it is tidy"
+   ],
+   "answer": 0,
+   "explain": "Leave it to chance and it ends up messy. Tidying takes work.",
+   "feedback": [
+    null,
+    "No force needed, just chance.",
+    "Energy isn't what changed."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

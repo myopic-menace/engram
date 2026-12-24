@@ -1,0 +1,603 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "problem",
+   "type": "scene",
+   "title": "Too weak, too strong",
+   "alt": "A scale: on one side no government, on the other a king.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-2 -30H2V22H16V28H-16V22H-2ZM-32 -22H32V-18H-32ZM-42 0H-14Q-16 12 -28 12Q-40 12 -42 0ZM14 0H42Q40 12 28 12Q16 12 14 0Z",
+     "color": "sand",
+     "s": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 70,
+     "y": 190,
+     "text": "Too weak",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 270,
+     "y": 190,
+     "text": "Too strong",
+     "size": 16
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 70,
+     "y": 210,
+     "text": "can't pay its army",
+     "size": 12
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 270,
+     "y": 210,
+     "text": "a new king",
+     "size": 12
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "Philadelphia, 1787",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The war is won. The new country can't collect taxes, and the states quarrel like cats. Too **weak**."
+    },
+    {
+     "md": "But they've only just got rid of a king. Whoever can protect you can also crush you. Too **strong**?"
+    },
+    {
+     "md": "55 men meet in the summer heat, windows shut, so nobody can listen. How do you build a power that **holds itself back**?"
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "type": "choice",
+   "prompt": "Which one is **not** a way to solve this?",
+   "options": [
+    "Choose only good people, and trust them",
+    "Split the power among several bodies",
+    "Write down what nobody's allowed to do"
+   ],
+   "answer": 0,
+   "explain": "Good people get replaced. Good rules can outlast bad people, for a while.",
+   "feedback": [
+    null,
+    "That's one of their answers.",
+    "That became the Bill of Rights in 1791."
+   ],
+   "pic": {
+    "scene": "problem",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "branches",
+   "type": "scene",
+   "title": "Each can stop the others",
+   "alt": "Three boxes, Congress, President, Courts, with arrows both ways between them.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 54,
+     "d": "M-78.0 -18.0H78.0Q88.0 -18.0 88.0 -8.0V8.0Q88.0 18.0 78.0 18.0H-78.0Q-88.0 18.0 -88.0 8.0V-8.0Q-88.0 -18.0 -78.0 -18.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 59,
+     "text": "Congress: makes laws",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 80,
+     "y": 186,
+     "d": "M-45.0 -18.0H45.0Q55.0 -18.0 55.0 -8.0V8.0Q55.0 18.0 45.0 18.0H-45.0Q-55.0 18.0 -55.0 8.0V-8.0Q-55.0 -18.0 -45.0 -18.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 80,
+     "y": 191,
+     "text": "President",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 260,
+     "y": 186,
+     "d": "M-45.0 -18.0H45.0Q55.0 -18.0 55.0 -8.0V8.0Q55.0 18.0 45.0 18.0H-45.0Q-55.0 18.0 -55.0 8.0V-8.0Q-55.0 -18.0 -45.0 -18.0Z",
+     "color": "lav",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 260,
+     "y": 191,
+     "text": "Courts",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "arrow",
+     "x": 146,
+     "y": 78,
+     "to": [
+      -46,
+      82
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "arrow",
+     "x": 80,
+     "y": 160,
+     "to": [
+      46,
+      -82
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "arrow",
+     "x": 194,
+     "y": 78,
+     "to": [
+      46,
+      82
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "arrow",
+     "x": 260,
+     "y": 160,
+     "to": [
+      -46,
+      -82
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r5",
+     "shape": "arrow",
+     "x": 140,
+     "y": 180,
+     "to": [
+      60,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r6",
+     "shape": "arrow",
+     "x": 200,
+     "y": 194,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "James **Madison**'s idea: don't count on good people. “If men were angels, no government would be necessary.”"
+    },
+    {
+     "md": "Split the power. The president can block a law, Congress can remove the president, the courts can strike laws down.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "r3": {
+       "o": 1
+      },
+      "r4": {
+       "o": 1
+      },
+      "r5": {
+       "o": 1
+      },
+      "r6": {
+       "o": 1
+      },
+      "n": {
+       "text": "Ambition against ambition"
+      }
+     }
+    },
+    {
+     "md": "It's **slow**. It's meant to be. Each has a reason to watch the others: their own power."
+    }
+   ]
+  },
+  {
+   "id": "slow3",
+   "type": "choice",
+   "prompt": "“Congress never gets anything done!” What would Madison say?",
+   "options": [
+    "That's partly on purpose",
+    "That should never happen",
+    "That's the voters' fault"
+   ],
+   "answer": 0,
+   "explain": "A brake is annoying until you're going downhill. (Though even he may not have dreamed of this much of it.)",
+   "feedback": [
+    null,
+    "He built in the brakes.",
+    "He'd rather have looked at the rules."
+   ],
+   "pic": {
+    "scene": "branches",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "deal",
+   "type": "scene",
+   "title": "The deals",
+   "alt": "Two boxes: small states get two senators each; and the three-fifths deal.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 30H152Q166 30 166 44V196Q166 210 152 210H30Q16 210 16 196V44Q16 30 30 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 30H310Q324 30 324 44V196Q324 210 310 210H188Q174 210 174 196V44Q174 30 188 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 91,
+     "y": 60,
+     "text": "Big and small states",
+     "size": 13
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "x": 91,
+     "y": 110,
+     "d": "M-20 -30H-15V32H-20ZM-13 -28Q4 -36 14 -27Q22 -22 32 -27V0Q20 6 12 0Q2 -8 -13 -1Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 91,
+     "y": 166,
+     "text": "House: by people",
+     "size": 13
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 91,
+     "y": 186,
+     "text": "Senate: 2 each",
+     "size": 13
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 249,
+     "y": 60,
+     "text": "North and South",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "x": 249,
+     "y": 112,
+     "d": "M-32 0a14 14 0 1 1 28 0a14 14 0 1 1 -28 0ZM-24 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-6 -4H34V12H26V4H20V10H12V4H-6Z",
+     "color": "coral",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 249,
+     "y": 166,
+     "text": "Enslaved: counted 3/5,",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 249,
+     "y": 186,
+     "text": "no vote, no rights",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Small states fear the large. So there are **two** chambers: one by population, one with two seats for each state."
+    },
+    {
+     "md": "The South wants its enslaved people **counted**, for more seats, but not free. The deal: each counts as three-fifths. For the owners' power.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Without that there'd have been no union, many thought. With it, there was a bill to be paid. It came due in **1861**."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "choice",
+   "prompt": "Why did the South want enslaved people to be counted at all?",
+   "options": [
+    "More people meant more seats in Congress",
+    "It wished to prepare them for their freedom",
+    "The number was needed for a history book"
+   ],
+   "answer": 0,
+   "explain": "Because of it, the South had about a third more seats than its free people would've given it. For decades most presidents came from there.",
+   "feedback": [
+    null,
+    "The reverse.",
+    "No."
+   ],
+   "pic": {
+    "scene": "deal",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "cheese2",
+   "type": "choice",
+   "prompt": "The design is like which picture from the systems unit?",
+   "options": [
+    "Slices of cheese with holes in other places",
+    "A bank with a long line outside its door",
+    "The hotel shower with a pipe that's long"
+   ],
+   "answer": 0,
+   "explain": "President, two chambers, courts, states, press, voters. It fails only if **all** the holes line up.",
+   "feedback": [
+    null,
+    "That's what it's meant to prevent.",
+    "It's slow, too, but that's not the core."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Don't rely on {{good}} people. Split {{power}}, so that each part has a reason to {{check}} the others.",
+   "distractors": [
+    "bad",
+    "copy"
+   ],
+   "explain": "It works on paper only as well as people are willing to use it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do you build a power that holds itself back?",
+   "options": [
+    "Set its parts against one another",
+    "Look for a wise and gentle ruler",
+    "Give nobody any power whatsoever"
+   ],
+   "answer": 0,
+   "explain": "It's the oldest constitution of a nation still in use. Amended 27 times, once after a war.",
+   "feedback": [
+    null,
+    "And after him?",
+    "They'd just tried that."
+   ],
+   "label": "Back to Philadelphia"
+  },
+  {
+   "id": "cake2",
+   "type": "choice",
+   "prompt": "Two children share a piece of cake. Which rule needs no adult?",
+   "options": [
+    "One cuts, the other one chooses",
+    "The older one always decides it",
+    "Both of them promise to be fair"
+   ],
+   "answer": 0,
+   "explain": "Self-interest makes the cuts equal. That's Madison in a kitchen.",
+   "feedback": [
+    null,
+    "Guess who gets more.",
+    "If they were angels…"
+   ],
+   "variants": [
+    {
+     "prompt": "In a club, the treasurer also checks the books himself. What would Madison change?",
+     "options": [
+      "Someone else should check them",
+      "The treasurer should swear an oath",
+      "The books ought to be kept shorter"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Lovely. And then?",
+      "No."
+     ],
+     "explain": "Not because he's a thief. So that nobody ever has to wonder."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "veto",
+   "type": "choice",
+   "prompt": "The president blocks a law. What can Congress do?",
+   "options": [
+    "Pass it anyway, with two-thirds of each chamber",
+    "Nothing, since the president's always the last word",
+    "Ask the king of Great Britain to decide about it"
+   ],
+   "answer": 0,
+   "explain": "A check on the check.",
+   "feedback": [
+    null,
+    "Then he'd be a king.",
+    "No longer."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "absent",
+   "type": "choice",
+   "prompt": "Who wasn't in the room in 1787?",
+   "options": [
+    "Women, Black people, Native people, the poor",
+    "Lawyers, for they weren't allowed to enter",
+    "Anybody who'd ever owned a farm or a house"
+   ],
+   "answer": 0,
+   "explain": "“We the People” got larger only later: in 1870, 1920, 1924, 1965.",
+   "feedback": [
+    null,
+    "It was full of them.",
+    "It was full of them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "other",
+   "type": "choice",
+   "prompt": "Many countries copied the U.S. rules word for word and still got dictators. What does that tell you?",
+   "options": [
+    "Rules need people who'll stand up for them",
+    "The words must have been translated badly",
+    "Rules are therefore completely useless"
+   ],
+   "answer": 0,
+   "explain": "A slice of cheese in a drawer stops nothing.",
+   "feedback": [
+    null,
+    "Not in every case.",
+    "They help a lot, if they're used."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fed",
+   "type": "choice",
+   "prompt": "Why did they leave much of the power to the states?",
+   "options": [
+    "Another split: center against regions",
+    "The mail in those days was rather slow",
+    "The states had asked to be left alone"
+   ],
+   "answer": 0,
+   "explain": "One more slice. States can also try things out for the others.",
+   "feedback": [
+    null,
+    "It was. But it's not the reason.",
+    "Some had. But it's also a design."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "demo",
+   "type": "truefalse",
+   "prompt": "In 1787 every adult in the United States was given the vote.",
+   "answer": false,
+   "explain": "The states decided, and it was mostly white men who owned property: perhaps one person in seventeen.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

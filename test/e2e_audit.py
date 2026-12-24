@@ -1,4 +1,4 @@
-"""Regression checks from the 2.19.1 audit: saving, flashcards, reviews and lesson flow.
+"""Regression checks from the 2.19.1 and 2.26.1 audits: saving, flashcards, reviews and lesson flow.
 Starts its own preview server. Run: python3 test/e2e_audit.py [name ...]   (exits 1 when a check fails)"""
 import base64, json, multiprocessing, os, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
@@ -190,6 +190,234 @@ def tapping_while_the_player_closes(pg):
     errs = pg.evaluate('''() => { const errs = []; addEventListener('error', e => errs.push(e.message)); const b = document.querySelector('#player .opt');
       if (!b) return ['no answer to tap']; Engram.Player.requestClose(true); if (Engram.Player._cur()) return ['still open']; b.click(); return errs; }''')
     assert errs == [], errs
+
+
+# ---- Whole-app audit after 2.26: one check for each thing that was wrong ----
+def review(pg, n=3, ids=('which-question', 'warm-integral', 'more-rects', 'transfer-battery', 'mr-peak', 'mr-tank'), start=True, **item):
+    """Puts n multiple-choice questions of the calculus course into memory, due today, and opens their review. Returns their keys in order."""
+    return pg.evaluate('''async ([c, ids, n, start, item]) => { const S = Engram.state(), L = EngramLogic, t = Engram.today(), keys = []; S.settings.reviewBatch = 50;
+      for (const u of Engram.courses()[c].units) for (const l of u.lessons) { const les = await Engram.loadLesson(c, l.id);
+        S.progress[c] = S.progress[c] || {}; S.progress[c][l.id] = { done: 1, last: 1, best: 1, runs: 1 };
+        les.steps.forEach(s => { if (ids.includes(s.id) && keys.length < n) { const k = c + '|' + l.id + '|' + s._key; keys.push(k); S.srs[k] = Object.assign({ due: t, s: 5, d: 5, last: L.addDays(t, -5), reps: 3, lapses: 0 }, item); } }); }
+      if (!start) return keys;
+      Engram.Player.startReview(c); await new Promise(r => setTimeout(r, 700)); return Engram.Player._cur().queue.map(e => e.srsKey); }''', [CALC, list(ids), n, start, item])
+
+
+def answer(pg, right=True, go=True):
+    """Answers the multiple-choice question on screen, and continues."""
+    pg.wait_for_timeout(320)
+    a = pg.evaluate("Engram.Player._cur().queue[Engram.Player._cur().index].step.answer")
+    pg.click('#player .opt[data-o="%d"]' % (a if right else (a + 1) % 2)); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(400)
+    if go: pg.click('#player .fb .btn.primary'); pg.wait_for_timeout(350)
+
+
+@check
+def how_sure_only_changes_its_own_card(pg):
+    a, b, _ = review(pg); answer(pg)
+    before = st(pg, "S.srs['%s']" % a)
+    answer(pg, go=False); pg.click('#player .fb [data-conf="4"]')
+    assert st(pg, "S.srs['%s']" % a) == before, 'Easy on the second card also rescheduled the first'
+    assert st(pg, "S.revlog.slice(-2).map(r => r[2])") == [3, 4]
+
+
+@check
+def skipping_in_practice_keeps_the_later_date(pg):
+    keys = review(pg, 2, start=False); far = pg.evaluate("EngramLogic.addDays(Engram.today(), 40)")
+    pg.evaluate("([k, d]) => { k.forEach(x => Engram.state().srs[x].due = d); Engram.Player.startPractice(k); }", [keys, far]); pg.wait_for_timeout(600)
+    pg.evaluate("Engram.Player.buryCurrent()")
+    assert st(pg, "Object.keys(S.srs).map(k => S.srs[k].due)") == [far, far], 'practice pulled a card forward to tomorrow'
+
+
+@check
+def a_card_put_on_hold_stays_on_hold(pg):
+    a = review(pg)[0]; answer(pg, go=False)
+    pg.click('#player [data-flag]'); pg.wait_for_timeout(300); pg.click('.sheet.on .mopt:has-text("Flag")'); pg.wait_for_timeout(500); pg.click('.sheet.on [data-a=ok]'); pg.wait_for_timeout(600)
+    assert st(pg, "S.srs['%s'].suspended" % a)
+    pg.click('#player .fb [data-conf="2"]')
+    it = st(pg, "S.srs['%s']" % a); assert it.get('suspended') and it.get('flagHeld'), 'saying Unsure put it back into reviews'
+    pg.click('#player .fb .btn.primary'); pg.wait_for_timeout(350); assert pg.evaluate('Engram.Player.undoLast()')
+    assert st(pg, "S.srs['%s'].suspended" % a), 'undoing the answer put it back into reviews'
+
+
+@check
+def removing_a_flag_leaves_a_deleted_card_deleted(pg):
+    a = review(pg, 1, start=False)[0]
+    pg.evaluate('''k => { const S = Engram.state(); Object.assign(S.srs[k], { suspended: true, flagHeld: true, removed: Engram.today() });
+      S.flags = [{ k, cid: k.split('|')[0], hold: true, day: Engram.today(), prompt: 'q', reason: 'wrong' }]; Engram.Flags.manage(); }''', a); pg.wait_for_timeout(500)
+    pg.click('.sheet.on [data-del]'); it = st(pg, "S.srs['%s']" % a)
+    assert it.get('suspended') and not it.get('flagHeld'), it
+
+
+@check
+def a_double_tap_opens_one_session(pg):
+    review(pg, 2, start=False)
+    pg.evaluate("c => { Engram.Player.startReview(c); Engram.Player.startReview(c); }", CALC); pg.wait_for_timeout(3300)
+    ms = pg.evaluate("Engram.Player._cur().ms"); assert 2000 <= ms <= 4000, 'time counts double: %s' % ms
+
+
+@check
+def undo_a_skip_after_moving_on(pg):
+    keys = review(pg, 4); pg.evaluate("Engram.Player.buryCurrent()"); pg.wait_for_timeout(300)
+    answer(pg); pg.click('#atoast button'); pg.wait_for_timeout(300)
+    c = pg.evaluate("(() => { const c = Engram.Player._cur(); return [c.index, c.queue.map(e => e.srsKey), c.answered]; })()")
+    assert c[1][c[0]] == keys[2], 'jumped back to a question already answered'
+    assert c[1][c[0] + 1] == keys[0], 'the skipped card did not come back: %s' % c
+    while pg.evaluate("!Engram.Player._cur().finished"): answer(pg)
+    assert pg.evaluate("Engram.Player._cur().answered") == 4
+
+
+@check
+def undo_after_a_removed_card(pg):
+    keys = review(pg, 3); answer(pg); pg.evaluate("Engram.Player.removeCurrent(false)"); pg.wait_for_timeout(300)
+    assert pg.evaluate('Engram.Player.undoLast()'); pg.wait_for_timeout(300)
+    assert pg.evaluate("Engram.Player._cur().queue[Engram.Player._cur().index].srsKey") == keys[0]
+    answer(pg); assert pg.evaluate("Engram.Player._cur().queue[Engram.Player._cur().index].srsKey") == keys[2], 'the removed card was asked again'
+
+
+def step(pg, cid, sid):
+    """Opens the lesson that has a step and stands on it, as the only one left."""
+    pg.evaluate('''async ([c, sid]) => { for (const u of Engram.courses()[c].units) for (const l of u.lessons) { const les = await Engram.loadLesson(c, l.id); if (!les.steps.some(s => s.id === sid)) continue;
+      Engram.Player.startLesson(c, l.id, { fresh: true }); await new Promise(r => setTimeout(r, 400)); const p = Engram.Player._cur(); p.queue = p.queue.filter(e => e.src.id === sid); p.index = 0; Engram.Player.rerender(); return; } }''', [cid, sid]); pg.wait_for_timeout(600)
+
+
+@check
+def quick_taps_on_a_picture(pg):
+    step(pg, 'engram.sampler', 'layers-tap')
+    pg.evaluate('''() => { const b = document.querySelector('#player .lblimg'), r = b.getBoundingClientRect(); for (let i = 0; i < 6; i++) b.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 2, clientY: r.top + 2 })); }''')
+    assert pg.locator('#player .pins .pin.show, #player .pins .pin.right').count() == 1, 'later taps answered parts nobody had been asked for'
+    pg.evaluate('Engram.Player.requestClose()'); pg.wait_for_timeout(1300)
+
+
+@check
+def quick_taps_while_matching(pg):
+    step(pg, CALC, 'limit-match')
+    r = pg.evaluate('''() => { const $ = s => document.querySelector('#player ' + s), n = Engram.Player._cur().queue[0].step.pairs.length;
+      $('[data-l="0"]').click(); $('[data-r="1"]').click(); $('[data-l="1"]').click(); return [document.querySelectorAll('#player .opt.sel').length, $('[data-l="1"]').classList.contains('sel'), n]; }'''); pg.wait_for_timeout(600)
+    assert pg.evaluate("document.querySelector('#player [data-l=\"1\"]').classList.contains('sel')"), 'the tap after a mismatch was lost'
+    pg.evaluate("n => { const $ = s => document.querySelector('#player ' + s); $('[data-r=\"1\"]').click(); for (let i = 0; i < n; i++) if (i !== 1) { $('[data-l=\"' + i + '\"]').click(); $('[data-r=\"' + i + '\"]').click(); } }", r[2]); pg.wait_for_timeout(900)
+    assert '1 mismatch ' in pg.inner_text('#player .fb'), pg.inner_text('#player .fb')
+
+
+@check
+def pairs_that_share_a_side(pg):
+    pg.evaluate('''async c => { const les = await Engram.loadLesson(c, Engram.courses()[c].units.flatMap(u => u.lessons).filter(l => /limit/i.test(l.id + l.title))[0].id); const s = les.steps.filter(x => x.id === 'limit-match')[0]; s.pairs = [['a', 'warm'], ['b', 'warm'], ['c', 'cold']]; }''', CALC)
+    step(pg, CALC, 'limit-match')
+    pg.evaluate("[[0, 1], [1, 0], [2, 2]].forEach(p => { document.querySelector('#player [data-l=\"' + p[0] + '\"]').click(); document.querySelector('#player [data-r=\"' + p[1] + '\"]').click(); })"); pg.wait_for_timeout(900)
+    assert 'mismatch' not in pg.inner_text('#player .fb') and pg.evaluate('Engram.Player._cur().correct') == 1
+
+
+@check
+def editing_a_question_with_changing_numbers(pg):
+    r = pg.evaluate('''async c => { const S = Engram.state(), L = EngramLogic; let out = null;
+      for (const u of Engram.courses()[c].units) for (const l of u.lessons) { const les = await Engram.loadLesson(c, l.id), s = les.steps.filter(x => x.id === 'pr-input')[0]; if (!s) continue;
+        const k = c + '|' + l.id + '|' + s._key; S.progress[c] = {}; S.progress[c][l.id] = { done: 1 }; S.srs[k] = { due: Engram.today(), s: 5, d: 5, last: L.addDays(Engram.today(), -5), reps: 3 }; out = k; } return out; }''', CALC)
+    pg.evaluate("c => Engram.Player.startReview(c)", CALC); pg.wait_for_timeout(700); pg.evaluate("Engram.Player.editCurrent()"); pg.wait_for_timeout(500)
+    q = pg.input_value('.sheet.on [data-ed=prompt]'); assert '{=' in q, 'shows one set of numbers as if it were the question: ' + q
+    pg.fill('.sheet.on [data-ed=prompt]', 'Hey. ' + q); pg.click('.sheet.on [data-a=save]'); pg.wait_for_timeout(700)
+    seen = set()
+    for _ in range(12):
+        pg.evaluate("Engram.Player.rerender()"); s = pg.evaluate("(() => { const s = Engram.Player._cur().queue[0].step; return [s.prompt, EngramLogic.fill(Engram.Player._cur().queue[0].src.prompt, s._vals)]; })()")
+        assert s[0] == 'Hey. ' + s[1], s; seen.add(s[0])
+    assert len(seen) > 1, 'the numbers stopped changing'
+
+
+@check
+def a_second_tap_on_a_closing_menu(pg):
+    pg.evaluate("() => { window._n = 0; Engram.ui.menu('x', [{ label: 'One', icon: 'flag', go: () => window._n++ }]); }"); pg.wait_for_timeout(500)
+    b = pg.locator('.sheet.on .mopt').bounding_box(); pg.mouse.dblclick(b['x'] + 60, b['y'] + 20); pg.wait_for_timeout(300)
+    assert pg.evaluate('window._n') == 1
+
+
+@check
+def course_page_keeps_its_order_when_units_are_done(pg):
+    review(pg, 1, start=False); pg.evaluate("c => Engram.go('course', c)", CALC); pg.wait_for_timeout(500)
+    t = pg.evaluate("document.querySelector('#view .cstats').compareDocumentPosition(document.querySelector('#view .unit')) & 4")
+    assert t, 'the numbers are not above the lessons'
+
+
+@check
+def balance_answer_reads_as_an_equation(pg):
+    step(pg, 'engram.sampler', 'balance-water'); pg.click('#player [data-d="1"][data-i="2"]'); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(400)
+    got = pg.evaluate('''() => { const b = document.querySelector('#player .fb .correct b').cloneNode(true); b.querySelectorAll('.katex').forEach(k => k.replaceWith('X')); return b.textContent; }''')
+    assert got == '2 X + X → 2 X', got
+
+
+@check
+def leaving_stops_the_voice(pg):
+    pg.evaluate("window._stops = 0; const s = Engram.Audio.stop; Engram.Audio.stop = function () { window._stops++; return s.apply(this, arguments); }")
+    pg.evaluate("window._plays = 0; Engram.Audio.play = () => { window._plays++; }"); step(pg, 'engram.sampler', 'words-1')
+    n = pg.evaluate('window._stops'); pg.evaluate('window._plays = 0; Engram.Player.rerender(); Engram.Player.requestClose()'); pg.wait_for_timeout(700)
+    assert pg.evaluate('window._stops') > n and pg.evaluate('window._plays') == 0, 'it kept talking after the lesson closed'
+
+
+@check
+def today_after_back_scrolls_up(pg):
+    pg.evaluate("Engram.go('library'); Engram.back()"); pg.wait_for_timeout(400)
+    pg.evaluate("window._v = document.querySelector('#view'); Engram.go('today')")
+    assert pg.evaluate("window._v === document.querySelector('#view')"), 'Today was drawn again instead of scrolling up'
+
+
+@check
+def a_pasted_list_belongs_to_its_deck(pg):
+    a = deck(pg, [], 'A'); b = deck(pg, [], 'B'); pg.evaluate("d => Engram.go('cardlist', d)", a); pg.wait_for_timeout(300); pg.fill('#view textarea', 'Fern - A plant')
+    pg.evaluate("d => Engram.go('cardlist', d)", b); pg.wait_for_timeout(300); assert pg.input_value('#view textarea') == ''
+    pg.evaluate("d => Engram.go('cardlist', d)", a); pg.wait_for_timeout(300); assert pg.input_value('#view textarea') == 'Fern - A plant'
+    pg.evaluate("window._c = Engram.Bridge.call; Engram.Bridge.call = (m, x) => m === 'saveDeck' ? { ok: false, error: 'full' } : window._c.call(Engram.Bridge, m, x)"); pg.click('#view [data-make]')
+    pg.evaluate("Engram.Bridge.call = window._c; 0"); pg.click('#view [data-make]'); pg.wait_for_timeout(300)
+    assert pg.evaluate("d => Engram.courses()[d].cards.length", a) == 1, 'cards were added twice after a failed save'
+
+
+@check
+def notebook_search_belongs_to_its_course(pg):
+    pg.evaluate("c => Engram.go('notebook', c)", CALC); pg.wait_for_timeout(800); pg.fill('#view input[type=search]', 'area'); pg.wait_for_timeout(300)
+    pg.evaluate("c => Engram.go('notebook', c)", BIO); pg.wait_for_timeout(500); assert pg.input_value('#view input[type=search]') == ''
+
+
+@check
+def closing_a_game_right_after_an_answer(pg):
+    d = deck(pg, [{'front': n, 'back': 'About ' + str(i)} for i, n in enumerate(['Fern', 'Moss', 'Pine', 'Oak', 'Elm'])])
+    pg.evaluate("d => Engram.Player.startReview(d, 'rocks')", d); pg.wait_for_timeout(900)
+    pg.evaluate('''() => { const c = Engram.Player._cur(), f = c.queue[0].card.front; [...document.querySelectorAll('#player .opt')].filter(o => o.textContent.includes(f))[0].click(); setTimeout(() => Engram.Player.requestClose(), 600); }'''); pg.wait_for_timeout(1500)
+    assert not pg.evaluate('Engram.Player.isOpen()')
+
+
+@check
+def backup_notices_every_kind_of_change(pg):
+    r = pg.evaluate('''async () => { const S = Engram.state(), id = Engram.Decks.create('x'), sent = [], a = Engram.Bridge.async; Engram.courses()[id].cards.push({ id: 'a', front: 'A', back: 'aa' });
+      Engram.Bridge.async = (m, x) => { sent.push(m); return new Promise(r => setTimeout(() => r({ ok: true }), 30)); };
+      const day = async f => { f(); S.autoAt = null; const n = sent.length; await Promise.all([Engram.autoBackup(), Engram.autoBackup()]); return sent.length - n; };
+      const out = [await day(() => {}), await day(() => {}), await day(() => { Engram.courses()[id].cards[0].back = 'ab'; }), await day(() => { S.edits = { k: { note: 'n' } }; }), await day(() => { S.pauses = [Engram.today()]; }), await day(() => {})]; Engram.Bridge.async = a; return out; }''')
+    assert r == [1, 0, 1, 1, 1, 0], r
+
+
+@check
+def the_chosen_sky_is_there_at_once(pg):
+    pg.add_init_script("window._sky = 0; new MutationObserver(() => { const v = document.querySelector('#view'); if (v && v.children.length && !window._sky) window._sky = document.documentElement.className + ' '; }).observe(document, { childList: true, subtree: true });")
+    pg.evaluate("Engram.save(true)"); pg.reload(); pg.wait_for_function('window.Engram && Engram.state && Engram.state()'); pg.wait_for_timeout(500)
+    assert 'flame-' in pg.evaluate('window._sky'), pg.evaluate('window._sky')
+
+
+@check
+def undo_brings_back_the_place_in_a_lesson(pg):
+    pg.evaluate("c => { const S = Engram.state(); S.progress[c] = { x: { done: 1 } }; S.resume = { cid: c, lid: 'x', rest: [], done: 2 }; Engram.toBin(c); }", BIO); pg.wait_for_timeout(300)
+    assert st(pg, 'S.resume') is None
+    pg.click('#atoast button'); pg.wait_for_timeout(300); assert st(pg, 'S.resume')['done'] == 2
+
+
+@check
+def course_numbers_leave_out_what_is_gone(pg):
+    review(pg, 2, start=False); pg.evaluate("c => { Engram.state().srs[c + '|gone-lesson|x'] = { due: Engram.today(), new: 1 }; Engram.go('course', c); }", CALC); pg.wait_for_timeout(500)
+    assert pg.locator('#view .cstats > div', has_text='in memory').locator('b').inner_text() == '2'
+
+
+@check
+def graph_buttons_let_go_and_work_from_the_keyboard(pg):
+    r = pg.evaluate('''async () => { const h = document.createElement('div'); document.body.appendChild(h); EngramGraph.mount(h, { type: 'graph', x: [0, 10], y: [0, 10], plots: [{ name: 'f', expr: 'a*x' }], params: [{ name: 'a', min: 1, max: 20, step: 2, value: 1 }] }, { base: '' });
+      const plus = h.querySelector('[data-nd="0|1"]'), val = () => +h.querySelector('.pout').textContent, out = [];
+      plus.click(); out.push(val());
+      plus.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' })); out.push(val()); document.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); await new Promise(r => setTimeout(r, 700)); out.push(val());
+      h.remove(); return out.concat(EngramGraph.fmt(-0.001), EngramGraph.fmt(-1.5)); }''')
+    assert r == [3, 5, 5, '0', '−1.5'], r
 
 
 # Checks named starter_* also load a deck that comes with the app.

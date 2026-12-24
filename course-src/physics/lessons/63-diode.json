@@ -1,0 +1,785 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "led",
+   "type": "scene",
+   "title": "Ten times less power",
+   "alt": "An old bulb uses 60 watts and is hot; an LED uses 8 watts and is cool, with the same light.",
+   "items": [
+    {
+     "id": "ag",
+     "shape": "ball",
+     "x": 90,
+     "y": 100,
+     "r": 35,
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 90,
+     "y": 100,
+     "r": 26,
+     "color": "amber"
+    },
+    {
+     "id": "af",
+     "shape": "path",
+     "d": "M74.4 84.4L105.6 115.6M74.4 115.6L105.6 84.4",
+     "color": "ink",
+     "line": 2.5
+    },
+    {
+     "id": "bg",
+     "shape": "ball",
+     "x": 250,
+     "y": 100,
+     "r": 35,
+     "color": "mint",
+     "o": 0.3
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 250,
+     "y": 100,
+     "r": 26,
+     "color": "mint"
+    },
+    {
+     "id": "bf",
+     "shape": "path",
+     "d": "M234.4 84.4L265.6 115.6M234.4 115.6L265.6 84.4",
+     "color": "ink",
+     "line": 2.5
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 160,
+     "text": "old bulb",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 160,
+     "text": "LED",
+     "size": 15
+    },
+    {
+     "id": "wa",
+     "shape": "text",
+     "x": 90,
+     "y": 190,
+     "text": "60 watts",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "wb",
+     "shape": "text",
+     "x": 250,
+     "y": 190,
+     "text": "8 watts",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "the same light",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An old bulb heats a wire until it glows. Nine tenths of its power comes out as **heat**."
+    },
+    {
+     "md": "An LED gives the same light for 8 watts and stays cool enough to touch. It has no hot wire, no gas, nothing you can see. What's glowing?"
+    }
+   ]
+  },
+  {
+   "id": "si",
+   "type": "scene",
+   "title": "Neither yes nor no",
+   "alt": "A grid of silicon atoms. A few added atoms leave loose electrons, or leave holes.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M76 60H260M76 104H260M76 148H260M76 192H260M76 60V192M122 60V192M168 60V192M214 60V192M260 60V192",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "dots",
+     "at": [
+      [
+       76,
+       60
+      ],
+      [
+       122,
+       60
+      ],
+      [
+       168,
+       60
+      ],
+      [
+       214,
+       60
+      ],
+      [
+       260,
+       60
+      ],
+      [
+       76,
+       104
+      ],
+      [
+       122,
+       104
+      ],
+      [
+       168,
+       104
+      ],
+      [
+       214,
+       104
+      ],
+      [
+       260,
+       104
+      ],
+      [
+       76,
+       148
+      ],
+      [
+       122,
+       148
+      ],
+      [
+       168,
+       148
+      ],
+      [
+       214,
+       148
+      ],
+      [
+       260,
+       148
+      ],
+      [
+       76,
+       192
+      ],
+      [
+       122,
+       192
+      ],
+      [
+       168,
+       192
+      ],
+      [
+       214,
+       192
+      ],
+      [
+       260,
+       192
+      ]
+     ],
+     "n": 20,
+     "r": 12,
+     "color": "slate"
+    },
+    {
+     "id": "x",
+     "shape": "ball",
+     "x": 168,
+     "y": 104,
+     "r": 12,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 192,
+     "y": 82,
+     "r": 6,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "pure silicon: hardly conducts",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Copper has plenty of loose electrons, and glass has none. **Silicon** sits between: a semiconductor. In pure form it hardly conducts."
+    },
+    {
+     "md": "Add one odd atom per million, with an electron to spare. Now it conducts. This kind is called **n-type**, for negative.",
+     "set": {
+      "x": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      },
+      "t": {
+       "text": "n-type: a spare electron"
+      }
+     }
+    },
+    {
+     "md": "Add a different atom that's one electron **short**, and you get holes that electrons can hop into. That's **p-type**.",
+     "set": {
+      "e": {
+       "o": 0
+      },
+      "x": {
+       "o": 1
+      },
+      "t": {
+       "text": "p-type: a missing electron"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pn",
+   "type": "scene",
+   "title": "A one-way street",
+   "alt": "P-type beside n-type. Current passes one way; reversed, the middle empties and nothing passes.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M55 90H165Q170 90 170 95V165Q170 170 165 170H55Q50 170 50 165V95Q50 90 55 90Z",
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M175 90H285Q290 90 290 95V165Q290 170 285 170H175Q170 170 170 165V95Q170 90 175 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "tp",
+     "shape": "text",
+     "x": 80,
+     "y": 80,
+     "text": "p: holes",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "tn",
+     "shape": "text",
+     "x": 256,
+     "y": 80,
+     "text": "n: electrons",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       112
+      ],
+      [
+       96,
+       112
+      ],
+      [
+       122,
+       112
+      ],
+      [
+       148,
+       112
+      ],
+      [
+       70,
+       148
+      ],
+      [
+       96,
+       148
+      ],
+      [
+       122,
+       148
+      ],
+      [
+       148,
+       148
+      ]
+     ],
+     "n": 8,
+     "r": 6,
+     "color": "ink"
+    },
+    {
+     "id": "e",
+     "shape": "dots",
+     "at": [
+      [
+       192,
+       112
+      ],
+      [
+       218,
+       112
+      ],
+      [
+       244,
+       112
+      ],
+      [
+       270,
+       112
+      ],
+      [
+       192,
+       148
+      ],
+      [
+       218,
+       148
+      ],
+      [
+       244,
+       148
+      ],
+      [
+       270,
+       148
+      ]
+     ],
+     "n": 8,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "gap",
+     "shape": "path",
+     "d": "M128 90H212Q212 90 212 90V170Q212 170 212 170H128Q128 170 128 170V90Q128 90 128 90Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 90,
+     "y": 200,
+     "to": [
+      160,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "this way: current flows",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Press a p and an n together. Push current one way, and electrons and holes stream toward each other and meet in the middle."
+    },
+    {
+     "md": "Push the other way, and both are pulled **back** from the middle. It's left empty, and nothing gets through. It's a one-way valve: a **diode**.",
+     "set": {
+      "gap": {
+       "o": 1
+      },
+      "a": {
+       "o": 0
+      },
+      "t": {
+       "text": "other way: blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rev",
+   "type": "choice",
+   "prompt": "You put a battery in backward, and a gadget with a diode at its input…",
+   "options": [
+    "stays off, unharmed",
+    "runs in reverse",
+    "runs just as well"
+   ],
+   "answer": 0,
+   "explain": "The diode blocks the wrong direction. That's a cheap way to protect a circuit.",
+   "feedback": [
+    null,
+    "Nothing flows at all.",
+    "Current can't pass."
+   ]
+  },
+  {
+   "id": "rect",
+   "type": "choice",
+   "prompt": "The wall gives AC, back and forth. What does a single diode let through?",
+   "options": [
+    "Only the pushes in one direction",
+    "Only the biggest of the pushes",
+    "Nothing, as they all cancel out"
+   ],
+   "answer": 0,
+   "explain": "Four diodes in a clever square turn the other half around too. That's how chargers make DC.",
+   "feedback": [
+    null,
+    "Direction is what counts.",
+    "Half of them get through."
+   ]
+  },
+  {
+   "id": "light",
+   "type": "scene",
+   "title": "Where they meet, light",
+   "alt": "In an LED an electron falls into a hole and gives off a flash of light; a bigger fall gives bluer light.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M38 140H102M38 190H102",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "e0",
+     "shape": "ball",
+     "x": 56,
+     "y": 132,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 56,
+     "y": 144,
+     "to": [
+      0,
+      34
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M70 168L71.4 163.3L72.8 161L74.2 162.4L75.7 166.8L77.1 171.8L78.5 174.8L79.9 174.2L81.3 170.4L82.8 165.3L84.2 161.7L85.6 161.3L87 164.5L88.4 169.5L89.8 173.7L91.2 174.9L92.7 172.5L94.1 167.7L95.5 163.1L96.9 161L98.3 162.6L99.8 167.1L101.2 172L102.6 174.8L104 174.1",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 70,
+     "y": 216,
+     "text": "red",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M138 114H202M138 190H202",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "e1",
+     "shape": "ball",
+     "x": 156,
+     "y": 106,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 156,
+     "y": 118,
+     "to": [
+      0,
+      60
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M170 168L171.4 163.3L172.8 161L174.2 162.4L175.7 166.8L177.1 171.8L178.5 174.8L179.9 174.2L181.3 170.4L182.8 165.3L184.2 161.7L185.6 161.3L187 164.5L188.4 169.5L189.8 173.7L191.2 174.9L192.7 172.5L194.1 167.7L195.5 163.1L196.9 161L198.3 162.6L199.8 167.1L201.2 172L202.6 174.8L204 174.1",
+     "color": "leaf",
+     "line": 3
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "green",
+     "size": 15,
+     "color": "leaf"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M238 86H302M238 190H302",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "e2",
+     "shape": "ball",
+     "x": 256,
+     "y": 78,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 256,
+     "y": 90,
+     "to": [
+      0,
+      88
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M270 168L271.4 163.3L272.8 161L274.2 162.4L275.7 166.8L277.1 171.8L278.5 174.8L279.9 174.2L281.3 170.4L282.8 165.3L284.2 161.7L285.6 161.3L287 164.5L288.4 169.5L289.8 173.7L291.2 174.9L292.7 172.5L294.1 167.7L295.5 163.1L296.9 161L298.3 162.6L299.8 167.1L301.2 172L302.6 174.8L304 174.1",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 270,
+     "y": 216,
+     "text": "blue",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "bigger fall, bluer light",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the right material, each time an electron drops into a hole it gives up its energy as a tiny flash of **light**. That's an LED: a light-emitting diode."
+    },
+    {
+     "md": "The size of the drop sets the **color**. Red is a small drop. Blue is a big one, and so hard to make that the people who managed it won a Nobel Prize."
+    }
+   ]
+  },
+  {
+   "id": "volt",
+   "type": "choice",
+   "prompt": "Which LED needs the highest voltage to light up?",
+   "options": [
+    "Blue",
+    "Green",
+    "Red"
+   ],
+   "answer": 0,
+   "explain": "The biggest drop needs the biggest push: about 3 volts, against 2 for red.",
+   "feedback": [
+    null,
+    "In between.",
+    "The smallest drop."
+   ]
+  },
+  {
+   "id": "save",
+   "type": "input",
+   "prompt": "You swap **{=n} bulbs** of 60 watts for LEDs of 10 watts. How many watts do you save?",
+   "answer": "=n*50",
+   "explain": "50 watts each: {=n} × 50 = {=n*50}.",
+   "vars": {
+    "n": [
+     4,
+     6,
+     10
+    ]
+   },
+   "unit": "watts"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A {{diode}} lets current through one way only. In an LED, electrons fall into {{holes}} and give off light. A bigger fall gives {{bluer}} light.",
+   "distractors": [
+    "magnet",
+    "wires",
+    "slower"
+   ],
+   "explain": "Run it backward, letting light push the electrons up, and you have a solar cell.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does an LED stay so cool?",
+   "options": [
+    "It makes light directly, not by heating",
+    "It uses a very thin and cold gas inside",
+    "It has a small fan hidden in its base"
+   ],
+   "answer": 0,
+   "explain": "An old bulb must be white-hot to glow at all.",
+   "feedback": [
+    null,
+    "There's no gas.",
+    "No fan either."
+   ],
+   "review": false,
+   "label": "Back to the bulbs"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "What makes silicon useful for electronics?",
+   "options": [
+    "Its conducting can be controlled",
+    "It conducts better than copper",
+    "It never conducts anything"
+   ],
+   "answer": 0,
+   "explain": "A pinch of other atoms, or a nearby voltage, turns it from a poor conductor into a good one.",
+   "feedback": [
+    null,
+    "Far worse.",
+    "Then it'd be glass."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "An LED lights up whichever way round you connect it.",
+   "answer": false,
+   "explain": "It's a diode. Backward, no current flows.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A solar panel has a diode in its line to the battery. Why?",
+   "options": [
+    "To stop the battery draining at night",
+    "To make the panel shine after dark",
+    "To raise the battery's voltage by day"
+   ],
+   "answer": 0,
+   "explain": "Current can go in but not back out.",
+   "feedback": [
+    null,
+    "You wouldn't want that.",
+    "It can't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "White LEDs usually are…",
+   "options": [
+    "blue LEDs with a yellow coating",
+    "a tiny white-hot piece of wire",
+    "old bulbs in a smaller package"
+   ],
+   "answer": 0,
+   "explain": "Blue plus yellow looks white to your eye.",
+   "feedback": [
+    null,
+    "That's the old kind.",
+    "Quite different inside."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "An LED uses 10 W for 5 hours a day. How many watt-hours in 10 days?",
+   "answer": 500,
+   "explain": "10 × 5 × 10.",
+   "unit": "Wh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "An electron falling into a hole gives off red light in one LED and infrared in another. In which is the fall bigger?",
+   "options": [
+    "The red one",
+    "The infrared one",
+    "The same in both"
+   ],
+   "answer": 0,
+   "explain": "Infrared is past red, with less energy still. Your TV remote uses it.",
+   "feedback": [
+    null,
+    "Less energy, so a smaller fall.",
+    "Color comes from the size of the fall."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

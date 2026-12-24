@@ -1,0 +1,638 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dam",
+   "type": "scene",
+   "title": "Thick at the bottom",
+   "alt": "A dam seen from the side: thin at the top, very wide at the bottom, holding back a lake.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M16 70H188Q190 70 190 72V214Q190 216 188 216H16Q14 216 14 214V72Q14 70 16 70Z",
+     "color": "deep"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M190 56L210 56L280 216L190 216Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 218H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 100,
+     "y": 48,
+     "text": "a lake",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "q",
+     "shape": "path",
+     "d": "M196 206H270",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 232,
+     "y": 244,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A dam holds back a lake. Look at its shape from the side."
+    },
+    {
+     "md": "It's a few meters wide at the top and **enormously** thick at the bottom. The lake is the same water all the way down. So why?",
+     "set": {
+      "q": {
+       "o": 1
+      },
+      "u": {
+       "text": "45 m thick"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "col",
+   "type": "scene",
+   "title": "Water sitting on water",
+   "alt": "A column of water one centimeter square: each meter of depth adds one newton of weight.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M17 40H323Q326 40 326 43V227Q326 230 323 230H17Q14 230 14 227V43Q14 40 17 40Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M83 42H113Q116 42 116 45V95Q116 98 113 98H83Q80 98 80 95V45Q80 42 83 42Z",
+     "color": "sky"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 132,
+     "y": 76,
+     "text": "1 meter down: 1 N",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M83 100H113Q116 100 116 103V153Q116 156 113 156H83Q80 156 80 153V103Q80 100 83 100Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 132,
+     "y": 134,
+     "text": "2 meters down: 2 N",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M83 158H113Q116 158 116 161V211Q116 214 113 214H83Q80 214 80 211V161Q80 158 83 158Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 132,
+     "y": 192,
+     "text": "3 meters down: 3 N",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a column of water 1 centimeter wide each way, and 1 meter tall. It weighs 1 newton, and it presses on whatever is under it."
+    },
+    {
+     "md": "Go deeper and more water sits on top. Two meters down, every square centimeter carries 2 newtons.",
+     "set": {
+      "c1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Pressure** grows in step with depth: 1 newton per square centimeter for each meter of water.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "t": {
+       "text": "pressure = 1 N/cm² per meter"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "deep",
+   "type": "input",
+   "prompt": "A camera sits **{=d} meters** down in a lake. How many newtons does the water press on each square centimeter?",
+   "answer": "=d",
+   "explain": "One newton per square centimeter for each meter.",
+   "vars": {
+    "d": [
+     4,
+     12,
+     30
+    ]
+   },
+   "unit": "N/cm²"
+  },
+  {
+   "id": "hatch",
+   "type": "input",
+   "prompt": "A hatch of **{=a} cm²** is **{=d} meters** under water. What is the total push on it, in newtons?",
+   "answer": "=a*d",
+   "explain": "{=d} newtons on each of {=a} square centimeters: {=a*d}.",
+   "vars": {
+    "a": [
+     100,
+     500,
+     1000
+    ],
+    "d": [
+     5,
+     20
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=d",
+     "feedback": "That's on just one square centimeter."
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "type": "scene",
+   "title": "Only depth counts",
+   "alt": "Three containers of different shape, connected at the bottom, with water at the same level in each.",
+   "items": [
+    {
+     "id": "v",
+     "shape": "path",
+     "d": "M40 60H66V190H40ZM130 60H210L180 190H160ZM270 60H282V190H270Z",
+     "color": "sky",
+     "o": 0.8
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M42 190H280Q282 190 282 192V210Q282 212 280 212H42Q40 212 40 210V192Q40 190 42 190Z",
+     "color": "sky",
+     "o": 0.8
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M20 60H320",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "one pipe joins them all",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 42,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three joined tubes: one straight, one a big funnel, one a straw. Which stands highest?"
+    },
+    {
+     "md": "None. The water is level in all of them. If one pressed harder at the bottom, water would flow until they matched.",
+     "set": {
+      "l": {
+       "o": 1
+      },
+      "u": {
+       "text": "same depth, same pressure"
+      }
+     }
+    },
+    {
+     "md": "So a lake a mile long pushes on a dam no harder than a pool of the same **depth**. How far back it goes doesn't matter."
+    }
+   ]
+  },
+  {
+   "id": "pool",
+   "type": "choice",
+   "prompt": "Two dams hold water 20 meters deep. One lake is 100 meters long, the other 10 kilometers. Which dam feels more pressure?",
+   "options": [
+    "Both the same",
+    "The long lake's",
+    "The short lake's"
+   ],
+   "answer": 0,
+   "explain": "Pressure depends on depth alone.",
+   "feedback": [
+    null,
+    "The far water pushes on its own shore and bed.",
+    "The length makes no difference either way."
+   ]
+  },
+  {
+   "id": "push",
+   "type": "scene",
+   "title": "Pushing sideways",
+   "alt": "Arrows on the dam grow longer with depth. Pressure pushes in every direction.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M16 50H208Q210 50 210 52V214Q210 216 208 216H16Q14 216 14 214V52Q14 50 16 50Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M210 40L228 40L292 216L210 216Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 218H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 184,
+     "y": 72,
+     "to": [
+      20,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 152,
+     "y": 114,
+     "to": [
+      52,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 120,
+     "y": 156,
+     "to": [
+      84,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a3",
+     "shape": "arrow",
+     "x": 88,
+     "y": 198,
+     "to": [
+      116,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 90,
+     "y": 80,
+     "text": "light push",
+     "size": 14,
+     "anchor": "middle"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A fluid pushes in **every** direction, not just down. So the lake shoves sideways on the dam, harder the deeper you go."
+    },
+    {
+     "md": "At 50 meters, each square meter gets **500,000 newtons**: the weight of ten elephants. That's what the thick base is for.",
+     "set": {
+      "u": {
+       "text": "at the bottom: 10 elephants per m²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "holes",
+   "type": "choice",
+   "prompt": "A bucket has three holes in its side: high, middle, low. Which one squirts hardest?",
+   "options": [
+    "The low one",
+    "The middle one",
+    "The high one"
+   ],
+   "answer": 0,
+   "explain": "Deepest means most pressure behind it.",
+   "feedback": [
+    null,
+    "There's still water, and pressure, below it.",
+    "It has the least water above it."
+   ]
+  },
+  {
+   "id": "air",
+   "type": "scene",
+   "title": "You live at the bottom too",
+   "alt": "A person under the air, which presses with 10 newtons on each square centimeter.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 80,
+     "y": 192,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 40,
+     "y": 60,
+     "to": [
+      0,
+      60
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 80,
+     "y": 60,
+     "to": [
+      0,
+      60
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 120,
+     "y": 60,
+     "to": [
+      0,
+      60
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 80,
+     "y": 42,
+     "text": "air",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 160,
+     "y": 110,
+     "text": "10 N on every cm²",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 160,
+     "y": 150,
+     "text": "",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Air has weight too. The miles of it above you press with **10 newtons** on every square centimeter. You don't notice, because your insides push back just as hard."
+    },
+    {
+     "md": "Ten meters of water adds the same again. So a diver at 10 meters feels double the pressure at the surface. Ears notice in the first two.",
+     "set": {
+      "w": {
+       "text": "= 10 meters of water"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Pressure in water grows with {{depth}}, not with the amount of water. It pushes in {{every}} direction. Ten meters adds about {{one}} air pressure.",
+   "distractors": [
+    "width",
+    "one downward",
+    "ten"
+   ],
+   "explain": "1 meter of water: 1 newton on each square centimeter.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why is a dam so thick at the bottom?",
+   "options": [
+    "The deep water pushes far harder",
+    "The deep water is much heavier stuff",
+    "The deep water moves much faster"
+   ],
+   "answer": 0,
+   "explain": "Pressure at the bottom can be 50 times what it is a meter down.",
+   "feedback": [
+    null,
+    "Water is nearly the same weight at every depth.",
+    "It's nearly still."
+   ],
+   "review": false,
+   "label": "Back to the dam"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A water tower's surface is 30 meters higher than your tap. What's the water pressure at the tap, in N/cm²?",
+   "answer": 30,
+   "explain": "One for each meter of height above it.",
+   "unit": "N/cm²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Why are water tanks put on towers?",
+   "options": [
+    "Height gives the taps their pressure",
+    "Height keeps the water from freezing",
+    "Height makes the water weigh less"
+   ],
+   "answer": 0,
+   "explain": "The pump fills the tank, and gravity does the rest, even in a power cut.",
+   "feedback": [
+    null,
+    "It's colder up there, if anything.",
+    "Its weight is the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Your ears hurt more at the bottom of a deep narrow well than at the same depth in the sea.",
+   "answer": false,
+   "explain": "Same depth, same pressure.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A swimming pool drain of 200 cm² is 3 meters down. How many newtons of water push on it?",
+   "answer": 600,
+   "explain": "3 × 200.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A sealed bag of chips puffs up on a mountain. Why?",
+   "options": [
+    "The air outside presses less",
+    "The air inside gets heavier",
+    "The chips give off more gas"
+   ],
+   "answer": 0,
+   "explain": "Less air above you, less pressure outside. The bag's own air pushes out.",
+   "feedback": [
+    null,
+    "The amount inside is the same.",
+    "Nothing inside changed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "When you drink through a straw, what pushes the drink up?",
+   "options": [
+    "The air pressing on the drink",
+    "Your mouth pulling on the drink",
+    "The straw squeezing the drink"
+   ],
+   "answer": 0,
+   "explain": "You lower the pressure in the straw. The air outside does the pushing. That's why no straw can work above 10 meters.",
+   "feedback": [
+    null,
+    "You can't pull on a liquid. You can only push less.",
+    "It just guides it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

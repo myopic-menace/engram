@@ -1,0 +1,1060 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "field",
+   "type": "scene",
+   "title": "Two numbers, chasing",
+   "alt": "Rabbits as sand dots and foxes as coral dots on a meadow.",
+   "items": [
+    {
+     "id": "fd",
+     "shape": "path",
+     "d": "M36 24H304Q320 24 320 40V184Q320 200 304 200H36Q20 200 20 184V40Q20 24 36 24Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "rb",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       60
+      ],
+      [
+       96,
+       92
+      ],
+      [
+       140,
+       52
+      ],
+      [
+       176,
+       110
+      ],
+      [
+       70,
+       140
+      ],
+      [
+       126,
+       150
+      ],
+      [
+       210,
+       64
+      ],
+      [
+       246,
+       120
+      ],
+      [
+       190,
+       164
+      ],
+      [
+       276,
+       76
+      ],
+      [
+       104,
+       176
+      ],
+      [
+       288,
+       164
+      ]
+     ],
+     "n": 12,
+     "r": 8,
+     "color": "sand"
+    },
+    {
+     "id": "fx",
+     "shape": "dots",
+     "at": [
+      [
+       158,
+       84
+      ],
+      [
+       234,
+       158
+      ],
+      [
+       84,
+       112
+      ]
+     ],
+     "n": 3,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 110,
+     "y": 228,
+     "text": "rabbits",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 230,
+     "y": 228,
+     "text": "foxes",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A meadow with rabbits and foxes. Some years it's overrun with rabbits, and in others you hardly see one."
+    },
+    {
+     "md": "No weather, no hunters. Yet the numbers go up and down for decades. What keeps the swing going?",
+     "set": {
+      "r": {
+       "text": "what drives it?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "type": "scene",
+   "title": "One follows the other",
+   "alt": "Two waves over time: the rabbits peak first, and the foxes peak about a quarter of a cycle later.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M87.1 208V26M126.3 208V26M165.4 208V26M204.6 208V26M243.7 208V26M282.9 208V26M322 208V26M48 173H322M48 138H322M48 103H322M48 68H322M48 33H322",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M48 20V208H328",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 48,
+     "y": 224,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 87.1,
+     "y": 224,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 126.3,
+     "y": 224,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 165.4,
+     "y": 224,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 204.6,
+     "y": 224,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 243.7,
+     "y": 224,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 282.9,
+     "y": 224,
+     "text": "12",
+     "size": 12
+    },
+    {
+     "id": "ax7",
+     "shape": "text",
+     "x": 322,
+     "y": 224,
+     "text": "14",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 41,
+     "y": 177.2,
+     "text": "25",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 41,
+     "y": 142.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 41,
+     "y": 107.2,
+     "text": "75",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 41,
+     "y": 72.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 41,
+     "y": 37.2,
+     "text": "125",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 185,
+     "y": 242,
+     "text": "years",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 117,
+     "text": "how many",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M48 82L50.4 82.6L52.9 84.6L55.3 87.9L57.8 92.4L60.2 97.9L62.7 104.3L65.1 111.1L67.6 118.2L70 125.3L72.5 132.1L74.9 138.4L77.4 144.2L79.8 149.5L82.2 154.1L84.7 158.1L87.1 161.5L89.6 164.5L92 166.9L94.5 168.9L96.9 170.6L99.4 171.9L101.8 172.9L104.3 173.6L106.7 174L109.2 174.3L111.6 174.3L114.1 174L116.5 173.6L118.9 173L121.4 172.1L123.8 171.1L126.3 169.9L128.7 168.5L131.2 166.8L133.6 165L136.1 162.9L138.5 160.6L141 158.1L143.4 155.3L145.9 152.3L148.3 149L150.8 145.5L153.2 141.7L155.6 137.6L158.1 133.3L160.5 128.8L163 124L165.4 119.1L167.9 114.1L170.3 109.1L172.8 104.1L175.2 99.2L177.7 94.7L180.1 90.6L182.6 87.1L185 84.4L187.4 82.6L189.9 82L192.3 82.6L194.8 84.6L197.2 87.9L199.7 92.4L202.1 97.9L204.6 104.3L207 111.1L209.5 118.2L211.9 125.3L214.4 132.1L216.8 138.4L219.2 144.2L221.7 149.4L224.1 154.1L226.6 158.1L229 161.5L231.5 164.5L233.9 166.9L236.4 168.9L238.8 170.6L241.3 171.9L243.7 172.9L246.2 173.6L248.6 174L251.1 174.3L253.5 174.3L255.9 174L258.4 173.6L260.8 173L263.3 172.1L265.7 171.1L268.2 169.9L270.6 168.5L273.1 166.8L275.5 165L278 162.9L280.4 160.6L282.9 158.1L285.3 155.3L287.8 152.3L290.2 149L292.6 145.5L295.1 141.7L297.5 137.6L300 133.3L302.4 128.8L304.9 124L307.3 119.1L309.8 114.1L312.2 109.1L314.7 104.1L317.1 99.2L319.6 94.7L322 90.6",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M48 180L50.4 177.7L52.9 175.2L55.3 172.7L57.8 170.2L60.2 167.8L62.7 165.6L65.1 163.8L67.6 162.3L70 161.2L72.5 160.6L74.9 160.4L77.4 160.6L79.8 161.2L82.2 162.1L84.7 163.3L87.1 164.7L89.6 166.2L92 167.8L94.5 169.5L96.9 171.2L99.4 172.9L101.8 174.6L104.3 176.2L106.7 177.8L109.2 179.3L111.6 180.8L114.1 182.2L116.5 183.4L118.9 184.7L121.4 185.8L123.8 186.8L126.3 187.8L128.7 188.7L131.2 189.5L133.6 190.2L136.1 190.8L138.5 191.4L141 191.9L143.4 192.3L145.9 192.7L148.3 193L150.8 193.2L153.2 193.3L155.6 193.3L158.1 193.3L160.5 193.1L163 192.9L165.4 192.5L167.9 192L170.3 191.4L172.8 190.6L175.2 189.7L177.7 188.6L180.1 187.3L182.6 185.8L185 184.1L187.4 182.1L189.9 180L192.3 177.7L194.8 175.2L197.2 172.7L199.7 170.2L202.1 167.8L204.6 165.6L207 163.8L209.5 162.3L211.9 161.2L214.4 160.6L216.8 160.4L219.2 160.6L221.7 161.2L224.1 162.1L226.6 163.3L229 164.7L231.5 166.2L233.9 167.8L236.4 169.5L238.8 171.2L241.3 172.9L243.7 174.6L246.2 176.2L248.6 177.8L251.1 179.3L253.5 180.8L255.9 182.2L258.4 183.4L260.8 184.7L263.3 185.8L265.7 186.8L268.2 187.8L270.6 188.7L273.1 189.5L275.5 190.2L278 190.8L280.4 191.4L282.9 191.9L285.3 192.3L287.8 192.7L290.2 193L292.6 193.2L295.1 193.3L297.5 193.3L300 193.3L302.4 193.1L304.9 192.9L307.3 192.5L309.8 192L312.2 191.4L314.7 190.6L317.1 189.7L319.6 188.6L322 187.3",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 280,
+     "y": 22,
+     "text": "rabbits",
+     "size": 14,
+     "color": "sand"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 200,
+     "y": 22,
+     "text": "foxes",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The rabbits boom, crash, and boom again."
+    },
+    {
+     "md": "Now the foxes. Same rhythm, but always **late**: they peak after the rabbits do.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Plenty of rabbits, so fox families grow. Many foxes, so rabbits crash. Few rabbits, so foxes starve. Few foxes, so rabbits boom. Round it goes."
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "type": "order",
+   "prompt": "Put the cycle in order, starting from a boom.",
+   "items": [
+    "Rabbits are everywhere",
+    "Well-fed foxes multiply",
+    "Rabbits get eaten faster than they breed",
+    "Foxes starve"
+   ],
+   "explain": "And with few foxes, the rabbits boom again."
+  },
+  {
+   "id": "rules",
+   "type": "scene",
+   "title": "The two rules",
+   "alt": "Working: rabbits grow by themselves and shrink with every meeting. Foxes shrink by themselves and grow with every meeting. Rabbits hold steady at 20 foxes. Foxes hold steady at 50 rabbits.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 94.5,
+     "y": 40,
+     "text": "change per year",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 54.7,
+     "y": 88,
+     "text": "rabbits",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 88,
+     "text": "→ R × (1 − F ÷ 20)",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 68.3,
+     "y": 126,
+     "text": "foxes",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 126,
+     "text": "→ F × (R ÷ 50 − 1)",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 58.8,
+     "y": 164,
+     "text": "steady",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 164,
+     "text": "→ F = 20, R = 50",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Rabbits breed, but every fox takes a share. With this rule, their change is 0 when F = **20 foxes**."
+    },
+    {
+     "md": "Foxes die off without food and grow when it's plentiful. Their change is 0 when R = **50 rabbits**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So 50 rabbits and 20 foxes is an equilibrium: both hold steady. Away from it, they chase each other in circles.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two linked equations like these are a **system**. They were worked out in the 1920s, partly to explain fish catches in the Adriatic Sea."
+    }
+   ]
+  },
+  {
+   "id": "eq",
+   "type": "input",
+   "prompt": "A pond: herons grow in number when there are more than 80 frogs and shrink when there are fewer. At how many frogs do the herons hold steady?",
+   "answer": 80,
+   "explain": "Right at the turning point, neither up nor down.",
+   "review": false
+  },
+  {
+   "id": "now",
+   "type": "choice",
+   "prompt": "By the meadow's rules there are now 90 rabbits and 30 foxes. What happens next?",
+   "options": [
+    "Rabbits fall, foxes rise",
+    "Both rise",
+    "Rabbits rise, foxes fall"
+   ],
+   "answer": 0,
+   "explain": "Over 20 foxes: too many for the rabbits. Over 50 rabbits: plenty for the foxes.",
+   "feedback": [
+    null,
+    "More than 20 foxes means the rabbits shrink.",
+    "That's when rabbits are scarce and foxes are few."
+   ]
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "Drop the clock",
+   "alt": "Rabbits across, foxes up. The two numbers trace a closed loop around the balance point at 50 rabbits and 20 foxes.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M110.3 208V26M172.5 208V26M234.8 208V26M297.1 208V26M48 171.6H322M48 135.2H322M48 98.8H322M48 62.4H322M48 26H322",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M48 20V208H328",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 48,
+     "y": 224,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 110.3,
+     "y": 224,
+     "text": "25",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 172.5,
+     "y": 224,
+     "text": "50",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 234.8,
+     "y": 224,
+     "text": "75",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 297.1,
+     "y": 224,
+     "text": "100",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 41,
+     "y": 175.8,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 41,
+     "y": 139.4,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 41,
+     "y": 103,
+     "text": "30",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 41,
+     "y": 66.6,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 41,
+     "y": 30.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 185,
+     "y": 242,
+     "text": "rabbits",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 117,
+     "text": "foxes",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "lp",
+     "shape": "path",
+     "d": "M272.2 135.2L271.5 130.4L269.2 125.4L265.5 120.2L260.3 114.9L253.7 109.7L245.9 104.7L237.2 100L227.7 95.8L217.8 92.1L207.7 89.1L197.7 86.7L187.9 85.2L178.5 84.3L169.7 84.2L161.5 84.8L153.9 85.9L147.1 87.7L141 89.8L135.5 92.4L130.7 95.3L126.5 98.5L122.8 101.8L119.6 105.2L116.9 108.8L114.6 112.3L112.7 115.9L111.1 119.4L109.9 122.9L109 126.2L108.4 129.5L108.1 132.7L108 135.8L108.2 138.7L108.6 141.5L109.2 144.2L110.1 146.7L111.2 149.1L112.5 151.3L114 153.5L115.8 155.4L117.8 157.3L120 159L122.5 160.6L125.2 162.1L128.2 163.4L131.4 164.6L134.9 165.7L138.7 166.6L142.8 167.5L147.1 168.2L151.8 168.8L156.7 169.2L161.9 169.6L167.5 169.8L173.3 169.8L179.4 169.7L185.7 169.5L192.3 169.1L199.1 168.5L206.1 167.7L213.2 166.7L220.4 165.5L227.6 164.1L234.7 162.4L241.5 160.5L248.1 158.2L254.1 155.6L259.6 152.7L264.3 149.5L268 145.8L270.6 141.8L272 137.5L272 132.8L270.5 127.9L267.5 122.8",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "eq",
+     "shape": "ball",
+     "x": 172.5,
+     "y": 135.2,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "et",
+     "shape": "text",
+     "x": 172.5,
+     "y": 157.2,
+     "text": "balance",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 272.2,
+     "y": 135.2,
+     "r": 9,
+     "color": "white"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's a new way to draw it. Rabbits go across and foxes go up, so **one dot** shows the whole meadow. Here, many rabbits and some foxes."
+    },
+    {
+     "md": "Foxes multiply: the dot climbs, and the rabbits start to fall.",
+     "set": {
+      "m": {
+       "x": 185.5,
+       "y": 84.9
+      }
+     }
+    },
+    {
+     "md": "Rabbits crash: the dot runs left. Then the foxes starve, and it sinks.",
+     "set": {
+      "m": {
+       "x": 108.3,
+       "y": 130.5
+      }
+     }
+    },
+    {
+     "md": "Rabbits recover, and the loop closes. A repeating cycle is a **closed loop** on this map, which is called the **phase plane**.",
+     "set": {
+      "m": {
+       "x": 168,
+       "y": 169.8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "loop-q",
+   "type": "choice",
+   "prompt": "On this kind of map, with rabbits across and foxes up, what does a single dot that never moves mean?",
+   "options": [
+    "Both numbers are in balance",
+    "Both animals are extinct, always",
+    "Time has stopped"
+   ],
+   "answer": 0,
+   "explain": "An equilibrium.",
+   "feedback": [
+    null,
+    "Only if the dot sits at (0, 0).",
+    "Time goes on. Nothing changes."
+   ]
+  },
+  {
+   "id": "steer",
+   "type": "graph",
+   "md": "The curve is how fast the rabbits change per rabbit, for each number of foxes. **Slide to the number of foxes that holds the rabbits steady.**",
+   "x": [
+    -3,
+    43
+   ],
+   "y": [
+    -1.3,
+    1.3
+   ],
+   "gridX": 5,
+   "gridY": 0.5,
+   "xLabel": "foxes",
+   "yLabel": "change",
+   "params": [
+    {
+     "name": "f",
+     "label": "foxes",
+     "min": 0,
+     "max": 40,
+     "value": 5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "1-x/20",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "f",
+     "y": "1-f/20",
+     "color": "#FFD98F",
+     "drag": "f"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "rabbits change",
+     "expr": "100*(1-f/20)",
+     "digits": 0,
+     "unit": "% a year"
+    }
+   ],
+   "goal": {
+    "expr": "f",
+    "equals": 20,
+    "tolerance": 0.3,
+    "text": "Rabbits hold steady"
+   },
+   "explain": "20 foxes. Notice that the number of rabbits isn't in it: how many foxes there are decides whether rabbits grow."
+  },
+  {
+   "id": "spray",
+   "type": "scene",
+   "title": "The spray that backfired",
+   "alt": "Before: ladybugs keep the pests low. After spraying both, the pests come back in greater numbers.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "d": "M45 126H65Q70 126 70 131V181Q70 186 65 186H45Q40 186 40 181V131Q40 126 45 126Z",
+     "color": "sand"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M79 126H99Q104 126 104 131V181Q104 186 99 186H79Q74 186 74 181V131Q74 126 79 126Z",
+     "color": "coral"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 72,
+     "y": 208,
+     "text": "before",
+     "size": 14
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "d": "M143 166H163Q168 166 168 171V181Q168 186 163 186H143Q138 186 138 181V171Q138 166 143 166Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M177 172H197Q202 172 202 177V181Q202 186 197 186H177Q172 186 172 181V177Q172 172 177 172Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "just after",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "d": "M241 68H261Q266 68 266 73V181Q266 186 261 186H241Q236 186 236 181V73Q236 68 241 68Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M275 162H295Q300 162 300 167V181Q300 186 295 186H275Q270 186 270 181V167Q270 162 275 162Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 268,
+     "y": 208,
+     "text": "next year",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M24 188H316",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 110,
+     "y": 36,
+     "text": "pests",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 230,
+     "y": 36,
+     "text": "ladybugs",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now something surprising. A farmer sprays, and it kills pests **and** the ladybugs that eat them."
+    },
+    {
+     "md": "Both drop. But the pests breed fast, and hardly anyone is left to eat them.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A year later there are **more** pests than before. In a system with feedback, a push on one side comes out somewhere else.",
+     "set": {
+      "p2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "r": {
+       "text": "the spray fed the pest"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wolves",
+   "type": "choice",
+   "prompt": "Wolves return to a park where elk had eaten the young trees down. What's the likeliest chain?",
+   "options": [
+    "Fewer or warier elk, so more young trees",
+    "More elk, so fewer trees",
+    "Trees unchanged, since wolves don't eat them"
+   ],
+   "answer": 0,
+   "explain": "The effect passes through the elk. In Yellowstone, how strong it is remains debated.",
+   "feedback": [
+    null,
+    "Wolves eat elk.",
+    "Not directly. That's the point of a system."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "When two things feed on each other's {{numbers}}, they can circle around a balance point. The second one's peak comes {{later}}. A push on one side comes out on the {{other}}.",
+   "distractors": [
+    "sizes",
+    "earlier",
+    "same"
+   ],
+   "explain": "Nobody is in charge of the cycle.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What keeps the rabbits and foxes swinging?",
+   "options": [
+    "Each one's number drives the other's",
+    "Good and bad summers taking turns",
+    "Foxes deciding when to eat less"
+   ],
+   "answer": 0,
+   "explain": "The foxes always arrive late, so the numbers overshoot, like the cart on the spring.",
+   "feedback": [
+    null,
+    "Weather matters in real life, but the cycle needs none.",
+    "Nobody plans it."
+   ],
+   "review": false,
+   "label": "Back to the meadow"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Rabbits and foxes both cycle. Which peaks first?",
+   "options": [
+    "Rabbits",
+    "Foxes",
+    "Both at the same moment"
+   ],
+   "answer": 0,
+   "explain": "Foxes need the food first.",
+   "feedback": [
+    null,
+    "They grow only after the rabbits have.",
+    "The foxes lag behind."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "All the foxes are removed. At first the rabbits…",
+   "options": [
+    "boom",
+    "die out",
+    "stay the same"
+   ],
+   "answer": 0,
+   "explain": "Until food runs out: then it's the S-curve.",
+   "feedback": [
+    null,
+    "Nothing eats them now.",
+    "Foxes were holding them down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "In a cycle like this, more prey today means more predators later.",
+   "answer": true,
+   "explain": "With a delay, while they breed.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Snowshoe hares and lynx in Canada cycle about every 10 years. If hares peak in 2030, lynx probably peak…",
+   "options": [
+    "a year or two later",
+    "a few years earlier",
+    "in 2040"
+   ],
+   "answer": 0,
+   "explain": "The hunter follows the hunted.",
+   "feedback": [
+    null,
+    "They need the hares first.",
+    "That's a whole cycle later."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Shops hold steady when 300 people visit a day, and people hold steady when there are 12 shops. At balance, how many visitors a day are there per shop?",
+   "answer": 25,
+   "explain": "300 ÷ 12.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Two rival companies keep copying each other's price cuts. Each cut leads to another. This feedback…",
+   "options": [
+    "pushes away from where it started",
+    "returns to where it started",
+    "does nothing"
+   ],
+   "answer": 0,
+   "explain": "It feeds on itself, like the marble on the hill.",
+   "feedback": [
+    null,
+    "Nothing pulls prices back up here.",
+    "Each cut causes the next."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "On a map of rabbits against foxes, a repeating cycle looks like…",
+   "options": [
+    "a closed loop",
+    "a straight line up",
+    "a single dot"
+   ],
+   "answer": 0,
+   "explain": "It comes back to where it began.",
+   "feedback": [
+    null,
+    "That's foxes growing while rabbits hold still.",
+    "That's a balance."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

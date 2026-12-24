@@ -1,0 +1,638 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "prices",
+   "type": "scene",
+   "title": "House prices only go up",
+   "alt": "A curve rising to 2006, then falling by more than a quarter.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 200H320",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 170C48 165.2 54 169 90 154C126 139 117 144.6 150 120C183 95.4 177.2 91.2 200 72C222.8 52.8 218.2 60.8 226 56",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M226 56C233.2 60.8 235 54 250 72C265 90 258 101 276 116C294 131 299.8 120.2 310 122",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 44,
+     "y": 220,
+     "text": "1997",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 226,
+     "y": 220,
+     "text": "2006",
+     "size": 13
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 306,
+     "y": 220,
+     "text": "2011",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 120,
+     "y": 44,
+     "text": "“They only go up”",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "America, 2005. Houses have been getting dearer for years. So everybody wants one, so they get dearer. A **reinforcing** loop."
+    },
+    {
+     "md": "Banks lend even to people with no job and no savings. Doesn't matter! If they can't pay, you sell the house, for **more** than it cost."
+    },
+    {
+     "md": "As long as prices rise, it all works. In 2006 they stop. Then they fall, by more than a **quarter**.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "n": {
+       "text": "What if they don't?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bub",
+   "type": "choice",
+   "prompt": "What kept the prices rising?",
+   "options": [
+    "Rising prices themselves drew in new buyers",
+    "There'd suddenly been far fewer houses there",
+    "The houses were growing larger every year"
+   ],
+   "answer": 0,
+   "explain": "Until there are no new buyers left. No loop like that grows forever.",
+   "feedback": [
+    null,
+    "They were building like mad.",
+    "No."
+   ],
+   "pic": {
+    "scene": "prices",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "bundle",
+   "type": "scene",
+   "title": "From a bad loan to “very safe”",
+   "alt": "Loans flow into a bundle, sliced into layers; the top is stamped AAA.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "path",
+     "x": 40,
+     "y": 56,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "coral",
+     "s": 0.55
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "x": 84,
+     "y": 56,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 0.55
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 40,
+     "y": 108,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "coral",
+     "s": 0.55
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "x": 84,
+     "y": 108,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 0.55
+    },
+    {
+     "id": "h4",
+     "shape": "path",
+     "x": 40,
+     "y": 160,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 0.55
+    },
+    {
+     "id": "h5",
+     "shape": "path",
+     "x": 84,
+     "y": 160,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "coral",
+     "s": 0.55
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 116,
+     "y": 108,
+     "to": [
+      36,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M172 46H228Q236 46 236 54V78Q236 86 228 86H172Q164 86 164 78V54Q164 46 172 46Z",
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M172 90H228Q236 90 236 98V122Q236 130 228 130H172Q164 130 164 122V98Q164 90 172 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M172 134H228Q236 134 236 142V166Q236 174 228 174H172Q164 174 164 166V142Q164 134 172 134Z",
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 200,
+     "y": 71,
+     "text": "safe",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 200,
+     "y": 115,
+     "text": "medium",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 200,
+     "y": 159,
+     "text": "risky",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 286,
+     "y": 71,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 246,
+     "y": 154,
+     "to": [
+      30,
+      -30
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "text",
+     "x": 290,
+     "y": 110,
+     "text": "again!",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "The bank doesn't keep the loan. It sells it on, and gets its fee **right away**. Whether it's ever paid back is now someone else's worry."
+    },
+    {
+     "md": "Thousands of loans are bundled and sliced. The top slice is paid first. It'll lose only if very many fail **at the same time**. Rating agencies, paid by the sellers, say: **AAA**, as safe as the state.",
+     "set": {
+      "r": {
+       "text": "AAA"
+      }
+     }
+    },
+    {
+     "md": "Slices nobody wants are bundled **once more**. And most of that is AAA again. Magic?",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It adds up only if one house's fall has nothing to do with another's. But they were all hanging on the **same thing**.",
+     "set": {
+      "n": {
+       "text": "All houses, one price"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "incen",
+   "type": "choice",
+   "prompt": "The person who grants the loan gets a fee now, and never sees it again. What will happen?",
+   "options": [
+    "More loans, and worse ones",
+    "Fewer loans, and better ones",
+    "Just as many as there were"
+   ],
+   "answer": 0,
+   "explain": "Rats for tails. You get what you pay for.",
+   "feedback": [
+    null,
+    "Why would they be careful?",
+    "The brake's gone."
+   ],
+   "pic": {
+    "scene": "bundle",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "A thousand sailors' ships, each on its own route: a good spread. A thousand houses in one falling market?",
+   "options": [
+    "Really one big ship",
+    "Even safer than ships",
+    "Precisely as safe"
+   ],
+   "answer": 0,
+   "explain": "You know it from the shares in Amsterdam: spreading helps only against separate risks. That was the mistake in all the AAA papers.",
+   "feedback": [
+    null,
+    "Houses don't sink, but their price does.",
+    "The storm hits them all at once."
+   ],
+   "pic": {
+    "scene": "bundle",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "lever",
+   "type": "scene",
+   "title": "One dollar of your own, thirty borrowed",
+   "alt": "A tall stack of borrowed money on a thin base; a small loss eats the base.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 40H212Q220 40 220 48V182Q220 190 212 190H128Q120 190 120 182V48Q120 40 128 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M123 193H217Q220 193 220 196V198Q220 201 217 201H123Q120 201 120 198V196Q120 193 123 193Z",
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 120,
+     "text": "30 borrowed",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 272,
+     "y": 202,
+     "text": "1 of your own",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Large investment banks bought these papers. For every dollar of their own, about **30** borrowed. If the papers go up 3%, they've nearly doubled their money."
+    },
+    {
+     "md": "And if they go **down** by 4%?",
+     "set": {
+      "e": {
+       "o": 0.15
+      },
+      "n": {
+       "text": "All of their own is gone"
+      }
+     }
+    },
+    {
+     "md": "September 15, 2008: **Lehman Brothers** goes bankrupt. Nobody knows who else is holding what. So no one lends to anyone. A bank run, only among banks."
+    }
+   ]
+  },
+  {
+   "id": "lev",
+   "type": "choice",
+   "prompt": "1 of your own, 30 borrowed. The value falls 4%. What's left?",
+   "options": [
+    "Less than nothing",
+    "96% of your own",
+    "4% of your own"
+   ],
+   "answer": 0,
+   "explain": "4% of 31 is 1.24. You had 1. A lever makes everything bigger, losses included.",
+   "feedback": [
+    null,
+    "That'd be true without debt.",
+    "Work it out: 4% of 31."
+   ],
+   "pic": {
+    "scene": "lever",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "run2",
+   "type": "choice",
+   "prompt": "Healthy firms can't get loans either, and lay people off. Those stop buying. What is it?",
+   "options": [
+    "A loop that's now going around downward",
+    "A delay, after which it gets better alone",
+    "A natural experiment, set up by the banks"
+   ],
+   "answer": 0,
+   "explain": "In the U.S. one in ten was out of work. States stepped in with hundreds of billions, to stop the run.",
+   "feedback": [
+    null,
+    "It might've taken ten years.",
+    "No."
+   ],
+   "pic": {
+    "scene": "lever",
+    "frame": 2,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the dominoes in order.",
+   "items": [
+    "Loans for almost everyone",
+    "Bundled, and rated AAA",
+    "House prices fall",
+    "Lehman goes bankrupt",
+    "Nobody lends to anybody",
+    "Millions lose their jobs"
+   ],
+   "explain": "Six steps from a signature in Las Vegas to a closed factory in Spain."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Prices that rise {{because}} they rise, risks that all hang {{together}}, a lot of {{debt}}, and the wrong {{incentives}}. That's the recipe.",
+   "distractors": [
+    "apart",
+    "savings",
+    "although"
+   ],
+   "explain": "It was so in 1720 and 1929. The papers will be called something else next time."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Who was to blame?",
+   "options": [
+    "Many, each with a small, sensible-looking step",
+    "One single greedy banker, all on his own",
+    "Nobody, for it was like a kind of weather"
+   ],
+   "answer": 0,
+   "explain": "Buyers, lenders, sellers, raters, overseers. That isn't an excuse. It shows you where to put the brakes.",
+   "feedback": [
+    null,
+    "He'd have needed a few hundred thousand helpers.",
+    "Weather doesn't sign contracts."
+   ],
+   "label": "Back to the crash"
+  },
+  {
+   "id": "tip",
+   "type": "choice",
+   "prompt": "A cousin says: “Everyone's making money with this right now. You can't lose!” Two questions for them?",
+   "options": [
+    "What keeps the price up, and what if it stops?",
+    "How much have you made, and may I join you?",
+    "Which app is it, and which color's the icon?"
+   ],
+   "answer": 0,
+   "explain": "If the answer's “more buyers,” you know the loop.",
+   "feedback": [
+    null,
+    "That's how it spreads.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "You own a home, work in construction, and your savings are in house-building shares. What would you call it?",
+     "options": [
+      "One ship",
+      "A good spread",
+      "Three safe harbors"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "They all hang on the same thing.",
+      "It's the same harbor."
+     ],
+     "explain": "One storm hits all three."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "raters",
+   "type": "choice",
+   "prompt": "The rating agencies were paid by those whose papers they rated. What's that like?",
+   "options": [
+    "A teacher who's paid by the student per A",
+    "A referee who gets paid the same by both",
+    "A doctor who's paid whether you're well or not"
+   ],
+   "answer": 0,
+   "explain": "“If we're strict, they'll go to the one next door.”",
+   "feedback": [
+    null,
+    "That'd be fine.",
+    "That'd be fine."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "few",
+   "type": "choice",
+   "prompt": "A few people saw it coming, and bet on it. Some of them had to wait two years, and were laughed at. What does it show?",
+   "options": [
+    "Being right early feels like being wrong",
+    "Anyone could've made millions very easily",
+    "Laughing is a sign that someone's mistaken"
+   ],
+   "answer": 0,
+   "explain": "And many who foresee a crash every year are right once in ten. Then they're called a genius.",
+   "feedback": [
+    null,
+    "Hindsight.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fire2",
+   "type": "choice",
+   "prompt": "The state rescued banks. Critics said: “Then they'll do it again.” Supporters: “Otherwise everything will burn.” Who's right?",
+   "options": [
+    "Both, and that's why it's so hard",
+    "Only the critics, let it all burn",
+    "Only the supporters, there's no snag"
+   ],
+   "answer": 0,
+   "explain": "Put out the fire, **and** change the fire rules. Afterward banks had to hold more of their own money.",
+   "feedback": [
+    null,
+    "Your neighbor's house would've burned as well.",
+    "Whoever is always rescued gets careless."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "brake",
+   "type": "choice",
+   "prompt": "Which rule brakes the loop best?",
+   "options": [
+    "Buyers must put down some of their own money",
+    "Buyers must sign the contract with a nice pen",
+    "Banks are allowed to grant more loans per day"
+   ],
+   "answer": 0,
+   "explain": "And lenders must keep a share of the risk themselves. A balancing loop, built in.",
+   "feedback": [
+    null,
+    "No.",
+    "That's the gas pedal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "aaa",
+   "type": "truefalse",
+   "prompt": "A top rating from an expert means there's no risk.",
+   "answer": false,
+   "explain": "It means: under these assumptions, little risk. In 2008 the assumption was that not all houses would fall together.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

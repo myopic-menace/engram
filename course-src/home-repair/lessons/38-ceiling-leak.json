@@ -1,0 +1,308 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ceil",
+   "type": "scene",
+   "title": "Water is dripping from the kitchen light",
+   "alt": "A kitchen ceiling with a bulge and water dripping by a lamp. A bathroom is above it.",
+   "items": [
+    {
+     "id": "up",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 20H294Q300 20 300 26V84Q300 90 294 90H46Q40 90 40 84V26Q40 20 46 20Z",
+     "color": "deep",
+     "o": 0.5
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 50H170Q168 84 150 84H90Q72 84 70 50Z",
+     "color": "white"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 90H318Q320 90 320 92V104Q320 106 318 106H22Q20 106 20 104V92Q20 90 22 90Z",
+     "color": "white"
+    },
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 104Q216 140 262 104Z",
+     "color": "white"
+    },
+    {
+     "id": "co",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M216 118V150",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "lm",
+     "shape": "ball",
+     "x": 216,
+     "y": 162,
+     "r": 14,
+     "color": "amber"
+    },
+    {
+     "id": "dr",
+     "shape": "flow",
+     "x": 236,
+     "y": 122,
+     "to": [
+      0,
+      100
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 236,
+     "y": 60,
+     "text": "Bathroom",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 80,
+     "y": 170,
+     "text": "Kitchen",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone is showering upstairs. In the kitchen below, water runs down the lamp, and the ceiling is starting to sag."
+    },
+    {
+     "md": "Water, electricity and a heavy wet ceiling, all in one spot. What order do you do things in?"
+    }
+   ]
+  },
+  {
+   "id": "minute",
+   "type": "order",
+   "prompt": "The first five minutes. Put them in order.",
+   "items": [
+    "Get everyone out of the kitchen",
+    "Stop the shower",
+    "Switch off the kitchen's breaker",
+    "Close the main valve if it keeps dripping",
+    "Put a bucket down from the side"
+   ],
+   "explain": "People first. Then the source, then the power, before you go anywhere near the lamp."
+  },
+  {
+   "id": "switch",
+   "type": "choice",
+   "prompt": "Can you turn off the lamp at its wall switch and leave it at that?",
+   "options": [
+    "No, the wires up there can still be live",
+    "Yes, off means off everywhere",
+    "Yes, if the switch itself is dry"
+   ],
+   "answer": 0,
+   "explain": "Use the breaker. Water can carry current from any live wire in the ceiling.",
+   "feedback": [
+    null,
+    "The switch only opens one wire. Others may pass through.",
+    "The switch isn't where the water is."
+   ],
+   "pic": {
+    "scene": "ceil",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "lm": {
+     "o": 0.3
+    }
+   }
+  },
+  {
+   "id": "source",
+   "type": "choice",
+   "prompt": "The main valve is open again and nobody showers. No drip. The next shower, it drips. What's leaking?",
+   "options": [
+    "The drain or the tub's seal",
+    "A supply pipe in the wall",
+    "The roof above the bathroom"
+   ],
+   "answer": 0,
+   "explain": "Supply pipes are under pressure day and night. This one only leaks when water runs away.",
+   "feedback": [
+    null,
+    "It would drip all the time.",
+    "It isn't raining."
+   ],
+   "variants": [
+    {
+     "prompt": "A ceiling drips only while someone showers upstairs. What kind of leak is it?"
+    }
+   ]
+  },
+  {
+   "id": "caulk",
+   "type": "choice",
+   "prompt": "You find the caulk along the tub peeling and black. What's the lasting fix?",
+   "options": [
+    "Take it all out, dry, fill the tub, seal",
+    "Run a thick new line right over it",
+    "Cover it with a strip of waterproof tape"
+   ],
+   "answer": 0,
+   "explain": "Silicone doesn't stick to silicone.",
+   "feedback": [
+    null,
+    "It peels in two months.",
+    "Tape comes off in the first shower."
+   ]
+  },
+  {
+   "id": "wet-drywall",
+   "type": "choice",
+   "prompt": "The sagging piece of ceiling is soft. What do you do with it?",
+   "options": [
+    "Cut it out",
+    "Let it dry and paint it",
+    "Screw it back up"
+   ],
+   "answer": 0,
+   "explain": "Soft drywall has lost its strength for good.",
+   "feedback": [
+    null,
+    "Paint can't hold up a ceiling.",
+    "The screws pull right through."
+   ],
+   "review": false
+  },
+  {
+   "id": "rebuild",
+   "type": "order",
+   "prompt": "The leak is fixed. Put the rebuild in order.",
+   "items": [
+    "Dry the space for a few days",
+    "Screw wood strips behind the edges",
+    "Fit a new piece of drywall",
+    "Tape, then three thin coats",
+    "Prime",
+    "Paint"
+   ],
+   "explain": "Dry first, or you lock the damp in."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "People, {{water}}, {{power}}, then the ceiling. Fix the {{leak}} before the paint.",
+   "distractors": [
+    "primer",
+    "lamp"
+   ],
+   "explain": "It's always the same order."
+  },
+  {
+   "id": "before-touch",
+   "type": "choice",
+   "prompt": "You want to take down a wet ceiling lamp. The breaker is off. What do you do before you touch the wires?",
+   "options": [
+    "Live, dead, live",
+    "Dry your hands",
+    "Take a photo"
+   ],
+   "answer": 0,
+   "explain": "Test the tester, test the wires, test the tester.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "musty",
+   "type": "choice",
+   "prompt": "Two weeks later it smells musty. What probably happened?",
+   "options": [
+    "It was closed up while damp",
+    "The paint you used was too old",
+    "The new lamp gets too hot"
+   ],
+   "answer": 0,
+   "explain": "Mold can start within a day or two of getting wet.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ring",
+   "type": "choice",
+   "prompt": "After painting, a faint brown ring comes through. The ceiling is dry. What was skipped?",
+   "options": [
+    "A stain-blocking primer",
+    "A fourth coat of mud",
+    "Sanding"
+   ],
+   "answer": 0,
+   "explain": "The stain dissolves in ordinary paint.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "house-1970",
+   "type": "choice",
+   "prompt": "The house is from 1970. What do you check before cutting the ceiling?",
+   "options": [
+    "Whether it contains asbestos or lead",
+    "Whether the new color will match it",
+    "Whether the blade of the saw is new"
+   ],
+   "answer": 0,
+   "explain": "Textured ceilings from then often do. A lab can test a small sample.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ladder",
+   "type": "choice",
+   "prompt": "You need to work at the ceiling. What do you stand on?",
+   "options": [
+    "A stepladder, fully open",
+    "A chair on the counter",
+    "A closed ladder against the wall"
+   ],
+   "answer": 0,
+   "explain": "And never on its top step.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dry-fan",
+   "type": "choice",
+   "prompt": "A ceiling got wet inside. What dries it fastest?",
+   "options": [
+    "Moving air and a dehumidifier",
+    "A big bucket of salt in the room",
+    "Keeping all the windows closed"
+   ],
+   "answer": 0,
+   "explain": "The damp has to leave, not just move around.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

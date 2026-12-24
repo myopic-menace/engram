@@ -1,0 +1,462 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pop",
+   "type": "scene",
+   "title": "Something popped",
+   "alt": "A foot with a swollen ankle.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 130,
+     "y": 100,
+     "d": "M-4 -75H4Q28 -75 28 -51V51Q28 75 4 75H-4Q-28 75 -28 51V-51Q-28 -75 -4 -75Z",
+     "color": "sand"
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 160H200Q262 168 262 196Q262 210 240 210H116Q100 208 102 186Z",
+     "color": "sand"
+    },
+    {
+     "id": "sw",
+     "shape": "ball",
+     "x": 158,
+     "y": 164,
+     "r": 0,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 246,
+     "y": 80,
+     "text": "Four miles to go",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A loose stone, a twist, a pop. The ankle swells up like an egg. The car is four miles away."
+    },
+    {
+     "md": "Sprain or break? You have no X-ray. But two simple questions tell you a lot.",
+     "set": {
+      "sw": {
+       "o": 1,
+       "r": 26
+      },
+      "n": {
+       "text": "Sprain or break?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "type": "scene",
+   "title": "Four steps and a finger",
+   "alt": "The same foot with the bony bumps marked.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 130,
+     "y": 100,
+     "d": "M-4 -75H4Q28 -75 28 -51V51Q28 75 4 75H-4Q-28 75 -28 51V-51Q-28 -75 -4 -75Z",
+     "color": "sand"
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 160H200Q262 168 262 196Q262 210 240 210H116Q100 208 102 186Z",
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 252,
+     "y": 60,
+     "text": "1. Four steps?",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 132,
+     "y": 158,
+     "d": "M-17 0A17 17 0 1 0 17 0A17 17 0 1 0 -17 0Z",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 196,
+     "y": 190,
+     "d": "M-15 0A15 15 0 1 0 15 0A15 15 0 1 0 -15 0Z",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Can they take four steps**, limping allowed? Right after it happened, and now?"
+    },
+    {
+     "md": "**Does the bone hurt** when you press it? On the bumps at both sides of the ankle, or in the middle of the foot's edges?",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "n": {
+       "text": "2. Does the bone hurt?"
+      }
+     }
+    },
+    {
+     "md": "Four steps and no pain on the bone: very likely a **sprain**. Otherwise, treat it as **broken** until it's been X-rayed.",
+     "ask": "Where does that come from?",
+     "more": "Doctors use these questions, the Ottawa ankle rules, to decide who needs an X-ray. They miss very few breaks. A bent shape, a numb or blue foot, or bone you can see needs no test: get help.",
+     "set": {
+      "n": {
+       "text": "Any doubt: broken"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps4",
+   "type": "choice",
+   "prompt": "They can't take four steps, and it hurts on the bony bump. What do you assume?",
+   "options": [
+    "It's broken",
+    "It's a light sprain",
+    "It's a cramp"
+   ],
+   "answer": 0,
+   "explain": "Until an X-ray says otherwise.",
+   "feedback": [
+    null,
+    "With a sprain, most people can hobble four steps.",
+    "Cramps are in the muscle, not on the bone."
+   ],
+   "pic": {
+    "scene": "test",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "r1": {
+     "o": 1
+    },
+    "r2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "splint",
+   "type": "scene",
+   "title": "Keep it from moving",
+   "alt": "The ankle wrapped with padding and stiff sticks on both sides.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 130,
+     "y": 100,
+     "d": "M-4 -75H4Q28 -75 28 -51V51Q28 75 4 75H-4Q-28 75 -28 51V-51Q-28 -75 -4 -75Z",
+     "color": "sand"
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 160H200Q262 168 262 196Q262 210 240 210H116Q100 208 102 186Z",
+     "color": "sand"
+    },
+    {
+     "id": "pd",
+     "shape": "path",
+     "x": 134,
+     "y": 142,
+     "d": "M-18 -50H18Q42 -50 42 -26V26Q42 50 18 50H-18Q-42 50 -42 26V-26Q-42 -50 -18 -50Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 92,
+     "y": 124,
+     "d": "M-1 -75H1Q6 -75 6 -70V70Q6 75 1 75H-1Q-6 75 -6 70V-70Q-6 -75 -1 -75Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 178,
+     "y": 124,
+     "d": "M-1 -75H1Q6 -75 6 -70V70Q6 75 1 75H-1Q-6 75 -6 70V-70Q-6 -75 -1 -75Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 70H184",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 116H184",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 176H184",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 258,
+     "y": 70,
+     "text": "Support it",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Sprain:** leave the boot on for support if you must walk. Otherwise rest it, cool it, wrap it firmly, put it up."
+    },
+    {
+     "md": "**Maybe broken:** pad it with a jacket and tie something **stiff** on both sides. Hold the joints on both sides of the break still.",
+     "set": {
+      "pd": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "n": {
+       "text": "Pad and splint"
+      }
+     }
+    },
+    {
+     "md": "Then check the **toes**: warm, pink, and can they feel your touch? If not, loosen it. Don't try to straighten the leg.",
+     "set": {
+      "n": {
+       "text": "Toes warm?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "toes",
+   "type": "choice",
+   "prompt": "You've put on a splint. Ten minutes later the toes are cold and tingling. What do you do?",
+   "options": [
+    "Loosen the wrap",
+    "Tighten the wrap",
+    "Put on a warm sock"
+   ],
+   "answer": 0,
+   "explain": "Too tight cuts off the blood. Check every quarter hour.",
+   "feedback": [
+    null,
+    "Even less blood would get through.",
+    "It hides the problem."
+   ]
+  },
+  {
+   "id": "bent",
+   "type": "choice",
+   "prompt": "The leg is bent where there's no joint. What do you do?",
+   "options": [
+    "Splint it the way it is, call for help",
+    "Pull it straight first, then splint it well",
+    "Let them try to stand on it for a moment"
+   ],
+   "answer": 0,
+   "explain": "Moving it can cut nerves and blood vessels.",
+   "feedback": [
+    null,
+    "Leave that to people with training.",
+    "That makes a bad break worse."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Maybe broken. Put your help in order.",
+   "items": [
+    "Stop, and sit them down",
+    "Look: shape, color, bleeding",
+    "Check whether the toes feel your touch",
+    "Pad it and splint it",
+    "Check the toes again"
+   ],
+   "explain": "Before and after, or you won't know what changed."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Four}} steps and no pain on the {{bone}}: probably a sprain. If in doubt, {{splint}} it and check the {{toes}}.",
+   "distractors": [
+    "Ten",
+    "walk"
+   ],
+   "explain": "Two questions, one splint."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Four miles to the car. It's a mild sprain. How do they get out?",
+   "options": [
+    "Boot on, poles, slowly, no pack",
+    "Boot off, and barefoot over the grass",
+    "Quickly, before the ankle swells up"
+   ],
+   "answer": 0,
+   "explain": "The others carry the pack.",
+   "feedback": [
+    null,
+    "The boot is their best support, and it may not go back on.",
+    "Hurry is how the first one happened."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "boot",
+   "type": "choice",
+   "prompt": "Why not take the boot off just to look, if they have to walk out?",
+   "options": [
+    "It may not go back on",
+    "It gets dirty inside",
+    "It's bad for the boot"
+   ],
+   "answer": 0,
+   "explain": "Swelling fills it. If you suspect a break or numb toes, you do need to look.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "what-splint",
+   "type": "choice",
+   "prompt": "What makes a decent splint in the woods?",
+   "options": [
+    "A rolled sleeping pad or straight sticks",
+    "Two thin green twigs that bend easily",
+    "A wet T-shirt wrapped around it twice"
+   ],
+   "answer": 0,
+   "explain": "Stiff, long enough, and padded.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "How do you cool a sprain at a creek?",
+   "options": [
+    "Wet cloth, 15 to 20 minutes at a time",
+    "Snow right on the skin for an hour",
+    "Foot in the ice water until it's numb"
+   ],
+   "answer": 0,
+   "explain": "Never put ice or snow straight on the skin.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "arm",
+   "type": "choice",
+   "prompt": "It's a wrist this time. What's the easiest support?",
+   "options": [
+    "A sling from a jacket or scarf",
+    "Letting the arm hang straight down",
+    "Holding it up over the head"
+   ],
+   "answer": 0,
+   "explain": "Tuck the hand into a buttoned shirt if you've nothing else.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "head",
+   "type": "choice",
+   "prompt": "They also hit their head, and now they vomit and seem confused. What changes?",
+   "options": [
+    "It's an emergency now",
+    "Nothing, look after the ankle first",
+    "They should lie down and sleep"
+   ],
+   "answer": 0,
+   "explain": "Head injuries that get worse can't wait.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "walk-off",
+   "type": "truefalse",
+   "prompt": "The best cure for a twisted ankle is to walk it off.",
+   "answer": false,
+   "explain": "Not with pain on the bone. You could turn a crack into a break.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,476 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shelf",
+   "type": "scene",
+   "title": "You measured from the floor. The shelf is crooked.",
+   "alt": "A shelf on a wall, sloping, with equal distances to a sloping floor.",
+   "items": [
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 214L330 236L330 250L10 250Z",
+     "color": "slate"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "x": 170,
+     "y": 104,
+     "d": "M-106 -6H106Q110 -6 110 -2V2Q110 6 106 6H-106Q-110 6 -110 2V-2Q-110 -6 -106 -6Z",
+     "color": "sand",
+     "rot": 4
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 104V212",
+     "color": "mint",
+     "line": 2
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M260 118V226",
+     "color": "mint",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 50,
+     "y": 162,
+     "text": "48 in",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 292,
+     "y": 178,
+     "text": "48 in",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You measured 48 inches up on the left and 48 on the right. You even checked twice. And still it slopes."
+    },
+    {
+     "md": "Your measuring was perfect. The **floor** isn't level. Few floors are.",
+     "set": {
+      "fl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "type": "scene",
+   "title": "Let the bubble decide",
+   "alt": "A level with a bubble. When the bubble sits between the two lines, the shelf is level.",
+   "items": [
+    {
+     "id": "lv",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-112 -20H112Q120 -20 120 -12V12Q120 20 112 20H-112Q-120 20 -120 12V-12Q-120 -20 -112 -20Z",
+     "color": "amber"
+    },
+    {
+     "id": "vi",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-28 -11H28Q38 -11 38 -1V1Q38 11 28 11H-28Q-38 11 -38 1V-1Q-38 -11 -28 -11Z",
+     "color": "mint"
+    },
+    {
+     "id": "bu",
+     "shape": "ball",
+     "x": 194,
+     "y": 120,
+     "r": 9,
+     "color": "white"
+    },
+    {
+     "id": "ml",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M157 108V132M183 108V132",
+     "color": "ink",
+     "line": 3
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "Bubble right: the right end is too high",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **level** has a curved tube with a bubble in it. The bubble always floats to the highest point."
+    },
+    {
+     "md": "Off to the right? The right end is too high. Lower it.",
+     "set": {
+      "bu": {
+       "x": 194
+      }
+     }
+    },
+    {
+     "md": "Between the two lines, it's **level**: flat, whatever the floor does.",
+     "ask": "And for straight up and down?",
+     "more": "That's called plumb. Turn the level upright and use the small tube at its end. Your phone has a level too, good enough for a picture.",
+     "set": {
+      "bu": {
+       "x": 170
+      },
+      "n": {
+       "text": "In the middle: level"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bubble",
+   "type": "choice",
+   "prompt": "The bubble sits to the left. What do you do?",
+   "options": [
+    "Lower the left end",
+    "Raise the left end",
+    "Turn the level over"
+   ],
+   "answer": 0,
+   "explain": "The bubble floats to the high side.",
+   "feedback": [
+    null,
+    "It's already the high side.",
+    "It would still show the same tilt."
+   ],
+   "pic": {
+    "scene": "level",
+    "frame": 2,
+    "set": {
+     "bu": {
+      "x": 147
+     },
+     "n": {
+      "text": "Bubble to the left"
+     }
+    }
+   },
+   "shows": {
+    "1": {
+     "set": {
+      "bu": {
+       "x": 141
+      },
+      "n": {
+       "text": "Even further off"
+      }
+     },
+     "note": "Raising the high side sends the bubble farther away."
+    }
+   },
+   "after": {
+    "bu": {
+     "x": 170
+    },
+    "n": {
+     "text": "Left end down, bubble back to the middle"
+    }
+   }
+  },
+  {
+   "id": "reference",
+   "type": "choice",
+   "prompt": "What do you measure from when you hang a long shelf?",
+   "options": [
+    "A level line drawn on the wall",
+    "The floor, at both ends",
+    "The ceiling, at both ends"
+   ],
+   "answer": 0,
+   "explain": "Mark one end, draw a line with the level, then measure from the line.",
+   "feedback": [
+    null,
+    "Floors slope.",
+    "So do ceilings."
+   ]
+  },
+  {
+   "id": "square",
+   "type": "scene",
+   "title": "3, 4, 5",
+   "alt": "A triangle with sides 3, 4 and 5 feet in the corner of a deck.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 210H240",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 210V90",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 90L240 210",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 160,
+     "y": 238,
+     "text": "4 feet",
+     "size": 15
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 48,
+     "y": 154,
+     "text": "3 feet",
+     "size": 15
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 190,
+     "y": 136,
+     "text": "5 feet?",
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 192H96Q98 192 98 194V208Q98 210 96 210H82Q80 210 80 208V194Q80 192 82 192Z",
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're building a frame, and the corner has to be **square**, exactly like the corner of a sheet of paper."
+    },
+    {
+     "md": "Measure 3 feet along one side and 4 feet along the other. Now measure straight across.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Exactly **5 feet**? Then the corner is square. Less than 5, and it's too closed. More, and it's too open.",
+     "ask": "Why does it work?",
+     "more": "It's the Pythagorean theorem: 3 × 3 + 4 × 4 = 25, and 5 × 5 = 25. It works with 6, 8 and 10 as well, which is more accurate for something big.",
+     "set": {
+      "cr": {
+       "o": 1
+      },
+      "l3": {
+       "text": "5 feet!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diag",
+   "type": "input",
+   "prompt": "You mark 6 feet on one side and 8 feet on the other. How far across, if the corner is square?",
+   "answer": 10,
+   "explain": "Twice 3, 4, 5 is 6, 8, 10.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "That's 6 + 8, the way around. Straight across is shorter."
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "type": "choice",
+   "prompt": "Across measures a bit less than 5 feet. What does that mean?",
+   "options": [
+    "The corner is too closed",
+    "The corner is square",
+    "The corner is too open"
+   ],
+   "answer": 0,
+   "explain": "Push the ends apart until it reads 5.",
+   "feedback": [
+    null,
+    "Only exactly 5 is square.",
+    "Open it wider and the distance grows. Yours is too short."
+   ],
+   "pic": {
+    "scene": "square",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "l3": {
+     "text": "Under 5"
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The bubble goes to the {{high}} side. A corner is square when 3 and 4 give {{5}}.",
+   "distractors": [
+    "low",
+    "7"
+   ],
+   "explain": "Trust the bubble, not the floor."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How should you have hung the shelf?",
+   "options": [
+    "One end by height, the other by the level",
+    "Both ends by their height above the floor",
+    "By eye, from across the room"
+   ],
+   "answer": 0,
+   "explain": "One measurement, then let the bubble find the other end.",
+   "feedback": [
+    null,
+    "That copies the slope of the floor.",
+    "Eyes are fooled by a sloping ceiling."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "fridge",
+   "type": "choice",
+   "prompt": "A fridge door won't stay closed. How might you fix it?",
+   "options": [
+    "Raise the front feet a little",
+    "Raise the back feet a little",
+    "Leave a level inside the door"
+   ],
+   "answer": 0,
+   "explain": "Tilt it slightly back, and the door falls shut by itself.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "frames",
+   "type": "choice",
+   "prompt": "Two identical pictures side by side. How do you get them level with each other?",
+   "options": [
+    "Hang both from one level line",
+    "Measure each from the ceiling",
+    "Hang them by eye"
+   ],
+   "answer": 0,
+   "explain": "Remember that the hook may sit lower than the top of the frame.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "washer",
+   "type": "choice",
+   "prompt": "A washing machine walks across the floor when it spins. What do you check?",
+   "options": [
+    "Whether it stands level",
+    "Whether it's full",
+    "Whether the door is closed"
+   ],
+   "answer": 0,
+   "explain": "Turn its feet until all four stand firm and the bubble is centered.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gutter",
+   "type": "choice",
+   "prompt": "Which of these should not be level?",
+   "options": [
+    "A gutter",
+    "A shelf",
+    "A pool table"
+   ],
+   "answer": 0,
+   "explain": "It needs a slight slope to the downspout.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nine",
+   "type": "input",
+   "prompt": "On a big deck you mark 9 feet and 12 feet. How far across for a square corner?",
+   "answer": 15,
+   "explain": "Three times 3, 4, 5.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 21,
+     "feedback": "That's 9 + 12."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "twice",
+   "type": "truefalse",
+   "prompt": "Measure twice, cut once, because you can't put wood back.",
+   "answer": true,
+   "explain": "A second look costs ten seconds.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

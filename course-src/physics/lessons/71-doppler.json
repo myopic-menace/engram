@@ -1,0 +1,659 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "siren",
+   "type": "scene",
+   "title": "Eeeeee-ohhhhh",
+   "alt": "An ambulance passes a person on the sidewalk.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 190H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 172,
+     "d": "M-39 -30H7Q12 -30 12 -25V5Q12 10 7 10H-39Q-44 10 -44 5V-25Q-44 -30 -39 -30ZM15 -20H28Q31 -20 33 -17L42 -5Q44 -3 44 0V7Q44 10 41 10H15Z",
+     "color": "white"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 90,
+     "y": 172,
+     "d": "M-38 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-18 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM21 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M66 156H84M75 147V165",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 220,
+     "y": 168,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M159 149.3A14 14 0 0 1 159 170.7M166.7 140.1A26 26 0 0 1 166.7 179.9",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "coming: high",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "An ambulance races toward you, its siren wailing high."
+    },
+    {
+     "md": "The moment it passes, the pitch **drops**. The driver hears no change at all. What happened to the sound?",
+     "set": {
+      "a": {
+       "x": 290
+      },
+      "aw": {
+       "x": 290
+      },
+      "cr": {
+       "x": 200
+      },
+      "w": {
+       "o": 0
+      },
+      "m": {
+       "x": 160
+      },
+      "t": {
+       "text": "going: low"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "circ",
+   "type": "scene",
+   "title": "Bunched in front",
+   "alt": "Rings of sound from a moving source are close together ahead and spread out behind.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M154 126a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM134 126a36 36 0 1 0 72 0a36 36 0 1 0 -72 0ZM114 126a56 56 0 1 0 112 0a56 56 0 1 0 -112 0ZM94 126a76 76 0 1 0 152 0a76 76 0 1 0 -152 0ZM74 126a96 96 0 1 0 192 0a96 96 0 1 0 -192 0Z",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 126,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M171.2 126a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM140.2 126a36 36 0 1 0 72 0a36 36 0 1 0 -72 0ZM109.2 126a56 56 0 1 0 112 0a56 56 0 1 0 -112 0ZM78.2 126a76 76 0 1 0 152 0a76 76 0 1 0 -152 0ZM47.2 126a96 96 0 1 0 192 0a96 96 0 1 0 -192 0Z",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "bm",
+     "shape": "ball",
+     "x": 196,
+     "y": 126,
+     "r": 8,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 208,
+     "y": 126,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 44,
+     "y": 132,
+     "text": "",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "standing still: even rings",
+     "size": 15
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 268,
+     "y": 40,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A siren sends out squeezes, one after another. Standing still, they spread in even rings."
+    },
+    {
+     "md": "Now it moves. Each new ring starts a bit farther along, so the rings **bunch up** in front and stretch out behind.",
+     "set": {
+      "s": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "m": {
+       "o": 1
+      },
+      "bm": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      },
+      "t": {
+       "text": "behind: stretched · ahead: bunched"
+      }
+     }
+    },
+    {
+     "md": "Ahead, more rings reach your ear each second: a **higher** note. Behind, fewer: a lower one. That's the **Doppler effect**.",
+     "set": {
+      "f": {
+       "text": "more per second"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "type": "choice",
+   "prompt": "You drive toward a parked car whose horn is stuck on. You hear a note that's…",
+   "options": [
+    "higher than normal",
+    "lower than normal",
+    "exactly normal"
+   ],
+   "answer": 0,
+   "explain": "You meet the squeezes sooner. It doesn't matter which of you moves.",
+   "feedback": [
+    null,
+    "That's when driving away.",
+    "Your own motion counts too."
+   ]
+  },
+  {
+   "id": "pass",
+   "type": "choice",
+   "prompt": "A race car goes by. When exactly does its pitch drop?",
+   "options": [
+    "As it passes you",
+    "As it speeds up",
+    "As it gets far off"
+   ],
+   "answer": 0,
+   "explain": "Coming turns into going.",
+   "feedback": [
+    null,
+    "The engine does change then, but that's another matter.",
+    "By then it's low and just getting quieter."
+   ]
+  },
+  {
+   "id": "radar",
+   "type": "scene",
+   "title": "The speed gun",
+   "alt": "A radar gun sends waves at a car; they return bunched up because the car moves toward it.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 180H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 270,
+     "y": 162,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 270,
+     "y": 162,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M30 126H70V146H54L48 172H36L40 146H30Z",
+     "color": "slate"
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M80 110L83 103.8L86.1 99.3L89.1 98L92.2 100.2L95.2 105.2L98.3 111.6L101.3 117.6L104.3 121.3L107.4 121.7L110.4 118.8L113.5 113.2L116.5 106.8L119.6 101.2L122.6 98.3L125.7 98.7L128.7 102.4L131.7 108.4L134.8 114.8L137.8 119.8L140.9 122L143.9 120.7L147 116.2L150 110L153 103.8L156.1 99.3L159.1 98L162.2 100.2L165.2 105.2L168.3 111.6L171.3 117.6L174.3 121.3L177.4 121.7L180.4 118.8L183.5 113.2L186.5 106.8L189.6 101.2L192.6 98.3L195.7 98.7L198.7 102.4L201.7 108.4L204.8 114.8L207.8 119.8L210.9 122L213.9 120.7L217 116.2L220 110",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M80 146L83 137.7L86.1 134L89.1 137L92.2 145L95.2 153.6L98.3 157.9L101.3 155.6L104.3 148L107.4 139.2L110.4 134.3L113.5 135.8L116.5 143.1L119.6 152L122.6 157.5L125.7 156.7L128.7 149.9L131.7 140.9L134.8 134.8L137.8 134.9L140.9 141.2L143.9 150.2L147 156.8L150 157.4L153 151.7L156.1 142.8L159.1 135.7L162.2 134.3L165.2 139.5L168.3 148.3L171.3 155.8L174.3 157.9L177.4 153.3L180.4 144.7L183.5 136.8L186.5 134L189.6 137.9L192.6 146.3L195.7 154.5L198.7 158L201.7 154.8L204.8 146.7L207.8 138.2L210.9 134.1L213.9 136.6L217 144.4L220 153.1",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 236,
+     "y": 166,
+     "to": [
+      -30,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 150,
+     "y": 84,
+     "text": "sent",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 150,
+     "y": 220,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A police radar gun does it with radio waves. It sends a wave at your car."
+    },
+    {
+     "md": "The wave bounces off and comes back **bunched up**. The faster you come, the more it's bunched. The gun does the arithmetic, and you get a ticket.",
+     "set": {
+      "i": {
+       "o": 1
+      },
+      "t2": {
+       "text": "back: bunched by your speed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shift",
+   "type": "input",
+   "prompt": "A radar gun reads 70 more hertz for each mph of speed. The echo is **{=70*v} hertz** higher than what was sent. How fast is the car going, in mph?",
+   "answer": "=v",
+   "explain": "{=70*v} ÷ 70 = {=v}.",
+   "vars": {
+    "v": [
+     30,
+     50,
+     60,
+     80
+    ]
+   },
+   "unit": "mph"
+  },
+  {
+   "id": "boom",
+   "type": "scene",
+   "title": "Faster than its own sound",
+   "alt": "A plane faster than sound outruns its rings, which pile up into a cone: the sonic boom.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M186 100a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM146 100a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM106 100a46 46 0 1 0 92 0a46 46 0 1 0 -92 0ZM66 100a60 60 0 1 0 120 0a60 60 0 1 0 -120 0ZM26 100a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 252,
+     "y": 100,
+     "d": "M-44 0Q-44 -7 -30 -7H26Q44 -7 44 1Q44 7 26 7H-28Q-44 7 -44 0ZM-44 -4L-52 -24H-42L-30 -5ZM-8 2L-24 24H-14L14 2Z",
+     "color": "white",
+     "s": 0.6
+    },
+    {
+     "id": "cn",
+     "shape": "path",
+     "d": "M262 100L60 10M262 100L36 200",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 202H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "What if you fly **faster** than sound? Then you outrun your own rings."
+    },
+    {
+     "md": "They pile up along a cone, all pressed into one wall of sound. When it sweeps over you: **boom**. It follows the plane the whole way.",
+     "set": {
+      "cn": {
+       "o": 1
+      },
+      "t": {
+       "text": "the wall reaches the ground"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "type": "choice",
+   "prompt": "Light has a color instead of a pitch. Light from distant galaxies is shifted toward red, the low end. So they are…",
+   "options": [
+    "moving away from us",
+    "moving toward us",
+    "standing still in space"
+   ],
+   "answer": 0,
+   "explain": "Nearly all of them. That's how we learned that the universe is growing.",
+   "feedback": [
+    null,
+    "That would shift it to blue.",
+    "Then nothing would shift."
+   ]
+  },
+  {
+   "id": "heart",
+   "type": "scene",
+   "title": "Listening to blood",
+   "alt": "An ultrasound probe hears the shift from moving blood.",
+   "items": [
+    {
+     "id": "v",
+     "shape": "path",
+     "d": "M40 120H300Q310 120 310 130V160Q310 170 300 170H40Q30 170 30 160V130Q30 120 40 120Z",
+     "color": "coral",
+     "o": 0.5
+    },
+    {
+     "id": "c",
+     "shape": "dots",
+     "at": [
+      [
+       50,
+       134
+      ],
+      [
+       82,
+       145
+      ],
+      [
+       114,
+       156
+      ],
+      [
+       146,
+       134
+      ],
+      [
+       178,
+       145
+      ],
+      [
+       210,
+       156
+      ],
+      [
+       242,
+       134
+      ],
+      [
+       274,
+       145
+      ]
+     ],
+     "n": 8,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M138 40H158Q166 40 166 48V92Q166 100 158 100H138Q130 100 130 92V48Q130 40 138 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 166,
+     "y": 98,
+     "d": "M0 0L1.8 -4.9L3.7 -5.6L5.5 -1.6L7.3 3.9L9.2 6L11 3L12.8 -2.5L14.7 -5.9L16.5 -4.2L18.3 1L20.2 5.4L22 5.2L23.8 0.5L25.7 -4.6L27.5 -5.8L29.3 -2.1L31.2 3.4L33 6L34.8 3.4L36.7 -2.1L38.5 -5.8L40.3 -4.6L42.2 0.5L44 5.2",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 120,
+     "y": 200,
+     "to": [
+      100,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "faster flow, bigger shift",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Doctors aim ultrasound at an artery. The echo from the moving blood is shifted, and the shift gives its speed. The *whoosh* of an unborn baby's heart is a Doppler shift you can hear."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "When a source comes {{toward}} you, its waves bunch up and the pitch is {{higher}}. Going away, they {{stretch}} and it's lower.",
+   "distractors": [
+    "past",
+    "louder",
+    "bunch"
+   ],
+   "explain": "The source itself never changes its note.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does the siren drop as it passes?",
+   "options": [
+    "Its waves go from bunched to stretched",
+    "Its driver switches to a lower siren",
+    "Its waves slow down as they reach you"
+   ],
+   "answer": 0,
+   "explain": "At 60 mph, a siren drops by about 2 or 3 notes.",
+   "feedback": [
+    null,
+    "The driver hears one steady tone.",
+    "Sound keeps its speed."
+   ],
+   "review": false,
+   "label": "Back to the sidewalk"
+  },
+  {
+   "id": "p1",
+   "type": "truefalse",
+   "prompt": "A person riding in the ambulance hears the siren drop too.",
+   "answer": false,
+   "explain": "They move along with it, so nothing bunches or stretches.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A train whistles while moving away from you. You hear…",
+   "options": [
+    "a lower note",
+    "a higher note",
+    "a louder note"
+   ],
+   "answer": 0,
+   "explain": "Stretched waves.",
+   "feedback": [
+    null,
+    "That's coming.",
+    "It fades."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The pitch of a bee doesn't change as it hovers in place because…",
+   "options": [
+    "it isn't moving toward or away",
+    "it's much too small to be heard",
+    "it flaps at a different speed"
+   ],
+   "answer": 0,
+   "explain": "No motion between you, no shift.",
+   "feedback": [
+    null,
+    "You hear it well.",
+    "Its flapping sets the note, not a change."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A weather radar can tell wind speed in a storm because…",
+   "options": [
+    "raindrops shift the echo as they move",
+    "raindrops glow brighter in the wind",
+    "raindrops get much colder in the wind"
+   ],
+   "answer": 0,
+   "explain": "Two neighboring spots, one coming and one going, warn of a tornado.",
+   "feedback": [
+    null,
+    "They don't glow.",
+    "Radar can't feel that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "You stand still, and 400 squeezes a second leave a parked horn. How many reach you each second?",
+   "answer": 400,
+   "explain": "No motion, no change.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "When does a jet flying faster than sound make its boom?",
+   "options": [
+    "All along its path",
+    "Only as it crosses that speed",
+    "Only when it slows down again"
+   ],
+   "answer": 0,
+   "explain": "Everyone it passes hears one.",
+   "feedback": [
+    null,
+    "A common belief, but the cone trails it all the way.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

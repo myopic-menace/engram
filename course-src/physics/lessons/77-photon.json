@@ -1,0 +1,609 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "panel",
+   "type": "scene",
+   "title": "Bright isn't enough",
+   "alt": "A solar cell under a strong infrared heater gives nothing; under a weak blue lamp it gives current.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M93 160H247Q250 160 250 163V173Q250 176 247 176H93Q90 176 90 173V163Q90 160 93 160Z",
+     "color": "deep"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M100 176V210H150M240 176V210H190",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 170,
+     "y": 210,
+     "r": 20,
+     "color": "slate"
+    },
+    {
+     "id": "ne",
+     "shape": "path",
+     "x": 170,
+     "y": 214,
+     "d": "M0 0V-14",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 170,
+     "y": 60,
+     "r": 30,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M130 90L112 150M170 98V150M210 90L228 150",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 60,
+     "r": 14,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M160 80L150 150M180 80L190 150",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 214,
+     "y": 64,
+     "text": "a big heater",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 250,
+     "y": 216,
+     "text": "nothing",
+     "size": 16,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hold a big electric heater, hot but not yet glowing, close to a solar cell. Hundreds of watts of infrared pour onto it. The meter reads **nothing**."
+    },
+    {
+     "md": "Now try a feeble blue lamp. The needle **jumps**. Less light, more electricity. What does the cell see that you don't?",
+     "set": {
+      "h": {
+       "o": 0
+      },
+      "r": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "ne": {
+       "rot": 50
+      },
+      "t": {
+       "text": "dim blue lamp"
+      },
+      "u": {
+       "text": "current!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "scene",
+   "title": "Light comes in lumps",
+   "alt": "Light arrives as packets: infrared packets are small, blue ones carry more energy each.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "dots",
+     "at": [
+      [
+       40,
+       80
+      ],
+      [
+       70,
+       80
+      ],
+      [
+       100,
+       80
+      ],
+      [
+       130,
+       80
+      ],
+      [
+       160,
+       80
+      ],
+      [
+       190,
+       80
+      ],
+      [
+       220,
+       80
+      ],
+      [
+       250,
+       80
+      ],
+      [
+       280,
+       80
+      ]
+     ],
+     "n": 9,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       160
+      ],
+      [
+       160,
+       160
+      ],
+      [
+       250,
+       160
+      ]
+     ],
+     "n": 3,
+     "r": 13,
+     "color": "sky"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 54,
+     "text": "infrared: many small packets",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "blue: few big packets",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1905 Einstein explained it. Light isn't a smooth stream. It arrives in separate packets, **photons**."
+    },
+    {
+     "md": "What sets a photon's energy is its **color**. Blue ones carry more than red ones, and red more than infrared. Brighter light just means **more** of them.",
+     "set": {
+      "u": {
+       "text": "color = size of each packet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "step",
+   "type": "scene",
+   "title": "One photon, one electron",
+   "alt": "An electron needs a full jump up a step; small photons fail, one big enough succeeds.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M30 200H160V110H320",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 130,
+     "y": 190,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M20 160L23 155.4L26 153.1L29 154.2L32 158.3L35 163.3L38 166.5L41 166.5L44 163.3L47 158.3L50 154.2L53 153.1L56 155.4L59 160L62 164.6L65 166.9L68 165.8L71 161.7L74 156.7L77 153.5L80 153.5L83 156.7L86 161.7L89 165.8L92 166.9L95 164.6L98 160L101 155.4L104 153.1",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M20 160L23 151.1L26 157.8L29 168.4L32 164.2L35 152.6L38 154L41 166L44 167.4L47 155.8L50 151.6L53 162.2L56 168.9L59 160L62 151.1L65 157.8L68 168.4L71 164.2L74 152.6L77 154L80 166L83 167.4L86 155.8L89 151.6L92 162.2L95 168.9L98 160L101 151.1L104 157.8",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 172,
+     "y": 160,
+     "text": "a step of fixed height",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "too small: nothing happens",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In silicon, an electron must jump a step before it can flow. One photon hits one electron. If it's too small, the electron just drops back."
+    },
+    {
+     "md": "It can't save up. A **million** small photons do nothing. A single big enough one does the job.",
+     "set": {
+      "w1": {
+       "o": 0
+      },
+      "w2": {
+       "o": 1
+      },
+      "e": {
+       "x": 240,
+       "y": 100
+      },
+      "t": {
+       "text": "big enough: free to flow"
+      }
+     }
+    },
+    {
+     "md": "Then a built-in one-way valve, a **diode**, sweeps the freed electron off through the wire. That's a **solar cell**: an LED run backward."
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "type": "choice",
+   "prompt": "Red light is too weak in color to free electrons from a certain metal. You make the red light 100 times brighter. Now…",
+   "options": [
+    "still no electrons come out",
+    "100 times the electrons come out",
+    "a few electrons start to come out"
+   ],
+   "answer": 0,
+   "explain": "100 times as many packets, each still too small.",
+   "feedback": [
+    null,
+    "100 times zero is zero.",
+    "Not one of them has enough."
+   ]
+  },
+  {
+   "id": "count",
+   "type": "input",
+   "prompt": "Under blue light a cell frees **{=n} million** electrons a second. You make the light **{=k} times** as bright, same color. How many million now?",
+   "answer": "=n*k",
+   "explain": "{=k} times the photons, {=k} times the electrons.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     8
+    ],
+    "k": [
+     2,
+     3,
+     5
+    ]
+   },
+   "unit": "million"
+  },
+  {
+   "id": "eff",
+   "type": "scene",
+   "title": "Where the sunlight goes",
+   "alt": "Of 100 parts of sunlight: about 20 become electricity, 20 have photons too small, 30 is excess energy, 30 other losses.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M43 50H81Q84 50 84 53V76Q84 79 81 79H43Q40 79 40 76V53Q40 50 43 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 98,
+     "y": 70,
+     "text": "20  photons too small",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M43 82H81Q84 82 84 85V124Q84 127 81 127H43Q40 127 40 124V85Q40 82 43 82Z",
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 98,
+     "y": 110,
+     "text": "30  photons too big: extra is heat",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M43 130H81Q84 130 84 133V168.8Q84 171.8 81 171.8H43Q40 171.8 40 168.8V133Q40 130 43 130Z",
+     "color": "sand"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 98,
+     "y": 156.4,
+     "text": "28  other losses",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M43 174.8H81Q84 174.8 84 177.8V204Q84 207 81 207H43Q40 207 40 204V177.8Q40 174.8 43 174.8Z",
+     "color": "mint"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 98,
+     "y": 196.4,
+     "text": "22  electricity",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "of 100 parts of sunlight",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sunlight is a mix. Photons that are too small pass by. Big ones free an electron too, but their **extra** energy just becomes heat."
+    },
+    {
+     "md": "So one plain silicon cell can never beat about a third. Good roof panels reach 22%. Stacking layers for different colors does better, and that's what satellites use."
+    }
+   ]
+  },
+  {
+   "id": "panel1",
+   "type": "input",
+   "prompt": "Strong sun gives 1,000 watts on each square meter. A panel is 20% efficient and **{=a} m²**. How many watts does it make?",
+   "answer": "=a*200",
+   "explain": "20% of 1,000 is 200 per square meter: {=a} × 200 = {=a*200}.",
+   "vars": {
+    "a": [
+     2,
+     5,
+     10
+    ]
+   },
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": "=a*1000",
+     "feedback": "That's the sunlight. Take 20% of it."
+    }
+   ]
+  },
+  {
+   "id": "hot",
+   "type": "choice",
+   "prompt": "A solar panel on a blazing hot day gives…",
+   "options": [
+    "a little less than on a cool sunny day",
+    "far more than on a cool sunny day",
+    "nothing at all until it cools down"
+   ],
+   "answer": 0,
+   "explain": "It runs on light, not heat. Hot silicon gives a lower voltage.",
+   "feedback": [
+    null,
+    "Heat doesn't help it.",
+    "It loses about a tenth."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Light comes in packets called {{photons}}. The {{color}} sets each one's energy. Brighter light means {{more}} of them.",
+   "distractors": [
+    "electrons",
+    "speed",
+    "bigger"
+   ],
+   "explain": "Too small a photon does nothing, however many there are.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why did the big heater make no current?",
+   "options": [
+    "Each of its photons was too small",
+    "Each of its photons was too slow",
+    "It gave off too few photons in all"
+   ],
+   "answer": 0,
+   "explain": "It gave far more photons than the blue lamp, all below the step.",
+   "feedback": [
+    null,
+    "All light goes at one speed.",
+    "It gave plenty."
+   ],
+   "review": false,
+   "label": "Back to the solar cell"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which photon carries the most energy?",
+   "options": [
+    "Violet",
+    "Yellow",
+    "Red"
+   ],
+   "answer": 0,
+   "explain": "The shorter the wave, the bigger the packet.",
+   "feedback": [
+    null,
+    "In between.",
+    "The least of the three."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Turning up a red lamp makes each of its photons stronger.",
+   "answer": false,
+   "explain": "It sends more of them. Each stays the same.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Old photo labs used red light because…",
+   "options": [
+    "its photons couldn't affect the paper",
+    "its photons were easier on the eyes",
+    "its photons were cheaper to produce"
+   ],
+   "answer": 0,
+   "explain": "The paper needed bigger packets. Dim red was harmless.",
+   "feedback": [
+    null,
+    "A side benefit.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A 400-watt panel gets 5 good sun hours. How many watt-hours a day?",
+   "answer": 2000,
+   "explain": "400 × 5.",
+   "unit": "Wh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A sunburn comes from UV and not from a warm heater because…",
+   "options": [
+    "UV photons are big enough to break molecules",
+    "UV photons come in much greater numbers",
+    "UV photons are hotter when they touch you"
+   ],
+   "answer": 0,
+   "explain": "It takes a big enough packet.",
+   "feedback": [
+    null,
+    "There are far fewer of them.",
+    "Photons don't have a temperature you'd feel."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Double the brightness on a solar cell. Its current…",
+   "options": [
+    "about doubles",
+    "stays the same",
+    "drops by half"
+   ],
+   "answer": 0,
+   "explain": "Twice the photons, twice the electrons.",
+   "feedback": [
+    null,
+    "Its voltage nearly does.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

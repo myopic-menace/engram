@@ -1,0 +1,1247 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dots",
+   "type": "scene",
+   "title": "Ice cream and drowning",
+   "alt": "A scatter plot of weekly ice cream sales against drownings. The dots climb together.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M105.2 220V16M160.4 220V16M215.6 220V16M270.8 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 105.2,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.4,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 215.6,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 270.8,
+     "y": 236,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "ice cream sold (thousands)",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "drownings",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       94.2,
+       171.6
+      ],
+      [
+       110.7,
+       148.6
+      ],
+      [
+       130,
+       158.8
+      ],
+      [
+       143.8,
+       128.2
+      ],
+      [
+       163.2,
+       130.8
+      ],
+      [
+       177,
+       102.7
+      ],
+      [
+       196.3,
+       107.8
+      ],
+      [
+       212.8,
+       82.3
+      ],
+      [
+       229.4,
+       84.8
+      ],
+      [
+       246,
+       54.2
+      ],
+      [
+       265.3,
+       61.9
+      ],
+      [
+       281.8,
+       33.8
+      ]
+     ],
+     "n": 12,
+     "r": 6.5,
+     "color": "mint"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M72.1 181.8L303.9 26.2",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each dot is a week in an imaginary beach town. In weeks when more **ice cream** is sold, more people **drown**."
+    },
+    {
+     "md": "The dots climb together. Should the town ban ice cream?",
+     "set": {
+      "ln": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "r",
+   "type": "scene",
+   "title": "How closely do they move together?",
+   "alt": "Three scatter plots: close to a rising line, r near 1; a shapeless cloud, r near 0; close to a falling line, r near −1.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M22 80V168H112",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "d0",
+     "shape": "dots",
+     "at": [
+      [
+       28,
+       154.2
+      ],
+      [
+       33.8,
+       147.3
+      ],
+      [
+       39.7,
+       141.4
+      ],
+      [
+       45.5,
+       134
+      ],
+      [
+       51.4,
+       132.4
+      ],
+      [
+       57.2,
+       124.4
+      ],
+      [
+       63.1,
+       134.4
+      ],
+      [
+       68.9,
+       122.1
+      ],
+      [
+       74.8,
+       109.1
+      ],
+      [
+       80.6,
+       109.1
+      ],
+      [
+       86.5,
+       99.9
+      ],
+      [
+       92.3,
+       108.1
+      ],
+      [
+       98.2,
+       97.2
+      ],
+      [
+       104,
+       95.9
+      ]
+     ],
+     "n": 14,
+     "r": 4.5,
+     "color": "mint"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 67,
+     "y": 196,
+     "text": "r ≈ 0.9",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M126 80V168H216",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "at": [
+      [
+       175.6,
+       121
+      ],
+      [
+       148.5,
+       157.3
+      ],
+      [
+       201.6,
+       139.1
+      ],
+      [
+       144.1,
+       105.8
+      ],
+      [
+       142.5,
+       103.7
+      ],
+      [
+       141.6,
+       116
+      ],
+      [
+       198.2,
+       158.1
+      ],
+      [
+       148.4,
+       143.9
+      ],
+      [
+       198.3,
+       91
+      ],
+      [
+       205.1,
+       138.4
+      ],
+      [
+       183.5,
+       121.3
+      ],
+      [
+       203.5,
+       144.2
+      ],
+      [
+       205.5,
+       111
+      ],
+      [
+       154.7,
+       97.1
+      ]
+     ],
+     "n": 14,
+     "r": 4.5,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 171,
+     "y": 196,
+     "text": "r ≈ 0",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M230 80V168H320",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "dots",
+     "at": [
+      [
+       236,
+       94
+      ],
+      [
+       241.8,
+       102.3
+      ],
+      [
+       247.7,
+       107.6
+      ],
+      [
+       253.5,
+       113.9
+      ],
+      [
+       259.4,
+       114.9
+      ],
+      [
+       265.2,
+       114.8
+      ],
+      [
+       271.1,
+       129.8
+      ],
+      [
+       276.9,
+       123.5
+      ],
+      [
+       282.8,
+       134.2
+      ],
+      [
+       288.6,
+       139.6
+      ],
+      [
+       294.5,
+       136.1
+      ],
+      [
+       300.3,
+       146.7
+      ],
+      [
+       306.2,
+       154.4
+      ],
+      [
+       312,
+       156.6
+      ]
+     ],
+     "n": 14,
+     "r": 4.5,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 275,
+     "y": 196,
+     "text": "r ≈ −0.9",
+     "size": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "correlation, r",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "When two things rise and fall together, they're **correlated**. The strength is a number called **r**. Near 1, the dots hug a rising line."
+    },
+    {
+     "md": "Near 0, there's no pattern. Near −1, they hug a **falling** line: as one goes up, the other goes down.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "d1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "r tells you how **tightly** the dots follow a line. It doesn't tell you **why**."
+    }
+   ]
+  },
+  {
+   "id": "rneg",
+   "type": "choice",
+   "prompt": "The older a car is, the lower its price. The correlation r is…",
+   "options": [
+    "negative",
+    "positive",
+    "zero"
+   ],
+   "answer": 0,
+   "explain": "One goes up as the other goes down.",
+   "feedback": [
+    null,
+    "Positive means they rise together.",
+    "Zero would mean age tells you nothing about price."
+   ]
+  },
+  {
+   "id": "lurk",
+   "type": "scene",
+   "title": "The hidden third thing",
+   "alt": "Hot weather points to both ice cream sales and swimming, and swimming leads to drownings.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M120 26H220Q230 26 230 36V62Q230 72 220 72H120Q110 72 110 62V36Q110 26 120 26Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 170,
+     "y": 54.8,
+     "text": "hot weather",
+     "size": 16,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M28 140H132Q142 140 142 150V176Q142 186 132 186H28Q18 186 18 176V150Q18 140 28 140Z",
+     "color": "sand"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 80,
+     "y": 168.8,
+     "text": "ice cream",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M208 140H312Q322 140 322 150V176Q322 186 312 186H208Q198 186 198 176V150Q198 140 208 140Z",
+     "color": "sky"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 260,
+     "y": 168.8,
+     "text": "drownings",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M146 163H194",
+     "color": "coral",
+     "line": 2.5
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "?",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M140 76L88 134M98.4 130.3L88 134L90.5 123.3",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "d": "M200 76L252 134M249.5 123.3L252 134L241.6 130.3",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "sw",
+     "shape": "text",
+     "x": 262,
+     "y": 108,
+     "text": "swimming",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Does ice cream cause drowning? Does drowning sell ice cream? Neither makes sense."
+    },
+    {
+     "md": "**Hot weather** does both. It sells ice cream, and it sends people swimming. A hidden third thing like this is called a **confounder**.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "ht": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "sw": {
+       "o": 1
+      },
+      "e": {
+       "o": 0
+      },
+      "q": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Compare only weeks that were equally hot, and the link disappears. **Correlation isn't causation.**",
+     "set": {
+      "r": {
+       "text": "correlation isn't causation"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shoes",
+   "type": "choice",
+   "prompt": "Children with bigger shoes read better. Why?",
+   "options": [
+    "They're older",
+    "Big feet help reading",
+    "Reading makes feet grow"
+   ],
+   "answer": 0,
+   "explain": "Age drives both.",
+   "feedback": [
+    null,
+    "Buy a six-year-old big shoes and see.",
+    "Then adults who read would need new shoes every year."
+   ]
+  },
+  {
+   "id": "reverse",
+   "type": "choice",
+   "prompt": "Towns with more police tend to have more crime. Which is the best explanation?",
+   "options": [
+    "Towns with more crime hire more police",
+    "Police cause crime",
+    "It must be a coincidence"
+   ],
+   "answer": 0,
+   "explain": "Sometimes the arrow points the other way.",
+   "feedback": [
+    null,
+    "Check the direction first: which one came first?",
+    "A steady pattern across many towns needs a reason."
+   ]
+  },
+  {
+   "id": "trial",
+   "type": "scene",
+   "title": "How to find out for sure",
+   "alt": "Forty people split at random by coin flip into two equal groups; only one gets the treatment.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "at": [
+      [
+       40,
+       60
+      ],
+      [
+       58,
+       60
+      ],
+      [
+       76,
+       60
+      ],
+      [
+       94,
+       60
+      ],
+      [
+       112,
+       60
+      ],
+      [
+       130,
+       60
+      ],
+      [
+       40,
+       82
+      ],
+      [
+       58,
+       82
+      ],
+      [
+       76,
+       82
+      ],
+      [
+       94,
+       82
+      ],
+      [
+       112,
+       82
+      ],
+      [
+       130,
+       82
+      ],
+      [
+       40,
+       104
+      ],
+      [
+       58,
+       104
+      ],
+      [
+       76,
+       104
+      ],
+      [
+       94,
+       104
+      ],
+      [
+       112,
+       104
+      ],
+      [
+       130,
+       104
+      ],
+      [
+       40,
+       126
+      ],
+      [
+       58,
+       126
+      ],
+      [
+       76,
+       126
+      ],
+      [
+       94,
+       126
+      ],
+      [
+       112,
+       126
+      ],
+      [
+       130,
+       126
+      ],
+      [
+       40,
+       148
+      ],
+      [
+       58,
+       148
+      ],
+      [
+       76,
+       148
+      ],
+      [
+       94,
+       148
+      ],
+      [
+       112,
+       148
+      ],
+      [
+       130,
+       148
+      ]
+     ],
+     "n": 30,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "at": [
+      [
+       212,
+       60
+      ],
+      [
+       230,
+       60
+      ],
+      [
+       248,
+       60
+      ],
+      [
+       266,
+       60
+      ],
+      [
+       284,
+       60
+      ],
+      [
+       302,
+       60
+      ],
+      [
+       212,
+       82
+      ],
+      [
+       230,
+       82
+      ],
+      [
+       248,
+       82
+      ],
+      [
+       266,
+       82
+      ],
+      [
+       284,
+       82
+      ],
+      [
+       302,
+       82
+      ],
+      [
+       212,
+       104
+      ],
+      [
+       230,
+       104
+      ],
+      [
+       248,
+       104
+      ],
+      [
+       266,
+       104
+      ],
+      [
+       284,
+       104
+      ],
+      [
+       302,
+       104
+      ],
+      [
+       212,
+       126
+      ],
+      [
+       230,
+       126
+      ],
+      [
+       248,
+       126
+      ],
+      [
+       266,
+       126
+      ],
+      [
+       284,
+       126
+      ],
+      [
+       302,
+       126
+      ],
+      [
+       212,
+       148
+      ],
+      [
+       230,
+       148
+      ],
+      [
+       248,
+       148
+      ],
+      [
+       266,
+       148
+      ],
+      [
+       284,
+       148
+      ],
+      [
+       302,
+       148
+      ]
+     ],
+     "n": 30,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 85,
+     "y": 184,
+     "text": "new pill",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 257,
+     "y": 184,
+     "text": "dummy pill",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "a coin flip decides",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "To show that a pill **works**, flip a coin for each person: new pill, or dummy pill."
+    },
+    {
+     "md": "Chance spreads everything evenly: age, wealth, diet, and things nobody thought of. The groups differ in **one** way only.",
+     "set": {
+      "r": {
+       "text": "same mix of people on both sides"
+      }
+     }
+    },
+    {
+     "md": "So if one group does better by more than luck explains, the pill did it. It's called a **randomized trial**, and it's the best tool there is for telling cause from coincidence."
+    }
+   ]
+  },
+  {
+   "id": "trial-q",
+   "type": "choice",
+   "prompt": "People who take vitamins are healthier. To learn whether the vitamins do it, you should…",
+   "options": [
+    "assign vitamins by coin flip and compare",
+    "survey more vitamin takers",
+    "ask them why they take vitamins"
+   ],
+   "answer": 0,
+   "explain": "Otherwise you're mostly comparing people who already look after themselves.",
+   "feedback": [
+    null,
+    "More of the same people keeps the same hidden differences.",
+    "Interesting, but it can't separate the pill from the person."
+   ]
+  },
+  {
+   "id": "fit",
+   "type": "graph",
+   "md": "Dots with a line through them can **predict**, even without a cause. **Tilt and raise the line until it runs through all four dots.**",
+   "x": [
+    -0.6,
+    9.6
+   ],
+   "y": [
+    -1,
+    11
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "m",
+     "label": "slope",
+     "min": 0,
+     "max": 2,
+     "value": 0.2
+    },
+    {
+     "name": "b",
+     "label": "start",
+     "min": 0,
+     "max": 6,
+     "value": 5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "m*x+b",
+     "color": "#9FE9DC"
+    }
+   ],
+   "points": [
+    {
+     "x": "1",
+     "y": "2.5",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "3",
+     "y": "3.5",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "6",
+     "y": "5",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "8",
+     "y": "6",
+     "color": "#FFD98F"
+    }
+   ],
+   "goal": {
+    "expr": "abs(m-0.5)+abs(b-2)",
+    "below": 0.06,
+    "text": "Through all four dots"
+   },
+   "explain": "y = 0.5x + 2. Real dots never line up this neatly, so a computer picks the line with the smallest total of squared misses: the **line of best fit**."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Two things that move together are {{correlated}}. That could be cause, a hidden {{third}} thing, or the arrow running backward. A {{randomized}} trial can tell.",
+   "distractors": [
+    "equal",
+    "larger"
+   ],
+   "explain": "Together isn't because.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Should the town ban ice cream to prevent drownings?",
+   "options": [
+    "No: hot weather drives both",
+    "Yes: the correlation is strong",
+    "Yes, but only on hot days"
+   ],
+   "answer": 0,
+   "explain": "Lifeguards on hot days would help. Ice cream bans wouldn't.",
+   "feedback": [
+    null,
+    "Strong, but it isn't a cause.",
+    "On a hot day it's the swimming that matters."
+   ],
+   "review": false,
+   "label": "Back to the beach"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "r = −0.95 describes dots that…",
+   "options": [
+    "lie close to a falling line",
+    "have almost no pattern",
+    "lie close to a rising line"
+   ],
+   "answer": 0,
+   "explain": "The sign is the direction, the size is the tightness.",
+   "feedback": [
+    null,
+    "That's r near 0.",
+    "The minus means falling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "If two things are strongly correlated, one must cause the other.",
+   "answer": false,
+   "explain": "There may be a hidden third thing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Hospitals are full of sick people. Do hospitals make people sick?",
+   "options": [
+    "No, being sick brings people in",
+    "Yes, as the numbers clearly show",
+    "There's no link between the two"
+   ],
+   "answer": 0,
+   "explain": "Check which way the arrow points.",
+   "feedback": [
+    null,
+    "Compare sick people who go with sick people who don't.",
+    "There is, and it runs backward."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Coffee drinkers once seemed to get more lung cancer. The hidden cause was…",
+   "options": [
+    "smoking",
+    "caffeine",
+    "hot cups"
+   ],
+   "answer": 0,
+   "explain": "Smokers drank more coffee.",
+   "feedback": [
+    null,
+    "Among non-smokers the link vanished.",
+    "The heat reaches the throat, not the lungs."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A line of best fit is y = 3x + 10. What does it predict when x = 5?",
+   "answer": 25,
+   "explain": "15 + 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Why flip a coin to split people in a trial?",
+   "options": [
+    "It spreads hidden differences evenly",
+    "It's faster",
+    "It makes the pill stronger"
+   ],
+   "answer": 0,
+   "explain": "Even the ones nobody thought of.",
+   "feedback": [
+    null,
+    "Speed isn't the reason.",
+    "The pill doesn't know."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "r = 0 between shoe size and salary among adults means…",
+   "options": [
+    "neither predicts the other",
+    "everyone earns the same pay",
+    "everyone wears the same size"
+   ],
+   "answer": 0,
+   "explain": "No straight-line pattern.",
+   "feedback": [
+    null,
+    "Salaries can vary widely.",
+    "Sizes can vary too."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

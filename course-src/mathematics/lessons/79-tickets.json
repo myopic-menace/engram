@@ -1,0 +1,875 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "box",
+   "type": "scene",
+   "title": "Count the adults",
+   "alt": "A ticket stub: 10 tickets sold for 62 dollars. Adults 8, kids 5.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M74 34H266Q280 34 280 48V152Q280 166 266 166H74Q60 166 60 152V48Q60 34 74 34Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 72,
+     "text": "10 tickets sold",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 104,
+     "text": "total: $62",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 142,
+     "text": "adult $8 · kid $5",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The till says 10 tickets sold, for \\$62 in all. Adults pay \\$8 and kids pay \\$5."
+    },
+    {
+     "md": "Nobody wrote down who came. But the two numbers together already know.",
+     "set": {
+      "r": {
+       "text": "how many adults?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "elim",
+   "type": "scene",
+   "title": "Make one letter vanish",
+   "alt": "Working: a + k = 10 and 8a + 5k = 62. Five times the first is 5a + 5k = 50. Subtract: 3a = 12, so a = 4 and k = 6.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 81.7,
+     "y": 48,
+     "text": "8a + 5k",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 48,
+     "text": "= 62",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 105.2,
+     "y": 90,
+     "text": "a + k",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 90,
+     "text": "= 10",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 81.4,
+     "y": 132,
+     "text": "5a + 5k",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 132,
+     "text": "= 50",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 128.4,
+     "y": 174,
+     "text": "3a",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 174,
+     "text": "= 12",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 139.9,
+     "y": 216,
+     "text": "a",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 156.4,
+     "y": 216,
+     "text": "= 4,  so k = 6",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two unknowns, two facts. 8a + 5k = 62 counts the money, and a + k = 10 counts the people."
+    },
+    {
+     "md": "Multiply the second fact by 5, so that the k's match: 5a + 5k = 50.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now **subtract** it from the first. The k's vanish: 3a = 12.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So a = 4, and the other 6 are kids. Check: 32 + 30 = 62. This is called **elimination**.",
+     "set": {
+      "l4l0": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "elim-q",
+   "type": "input",
+   "prompt": "x + y = 9 and 3x + y = 19. Subtract the first from the second. What is x?",
+   "answer": 5,
+   "explain": "2x = 10, so x = 5 (and y = 4).",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's 2x."
+    },
+    {
+     "answer": 4,
+     "feedback": "That's y."
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "type": "input",
+   "prompt": "2 coffees and 1 muffin cost \\$11. 1 coffee and 1 muffin cost \\$7. What does a coffee cost, in dollars?",
+   "answer": 4,
+   "explain": "Take one order from the other: one coffee is 11 − 7 = 4. The muffin is \\$3.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "That's the muffin."
+    }
+   ]
+  },
+  {
+   "id": "cows",
+   "type": "input",
+   "prompt": "A farm has chickens and cows: 7 heads and 20 legs. How many cows?",
+   "answer": 3,
+   "explain": "If all 7 were chickens, there'd be 14 legs. The 6 extra legs come two per cow: 3 cows.",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "4 cows and 3 chickens make 22 legs."
+    },
+    {
+     "answer": 5,
+     "feedback": "5 cows have 20 legs with no chickens at all."
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "type": "scene",
+   "title": "When two facts aren't two",
+   "alt": "First, 2a + 2b = 14 next to a + b = 7, the same line. Then a + b = 7 next to a + b = 9, two parallel lines that never meet.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M80.4 214V32M116.8 214V32M153.2 214V32M189.6 214V32M226 214V32M44 177.6H226M44 141.2H226M44 104.8H226M44 68.4H226M44 32H226",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M44 26V214H232",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 44,
+     "y": 230,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 80.4,
+     "y": 230,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 116.8,
+     "y": 230,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 153.2,
+     "y": 230,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 189.6,
+     "y": 230,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 226,
+     "y": 230,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 37,
+     "y": 181.8,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 37,
+     "y": 145.4,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 37,
+     "y": 109,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 37,
+     "y": 72.6,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 37,
+     "y": 36.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 135,
+     "y": 248,
+     "text": "a",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 123,
+     "text": "b",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M44 86.6L171.4 214",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M44 86.6L171.4 214",
+     "color": "sky",
+     "line": 1.8
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "d": "M44 50.2L207.8 214",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 236,
+     "y": 66,
+     "text": "a + b = 7",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 236,
+     "y": 92,
+     "text": "2a + 2b = 14",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 236,
+     "y": 92,
+     "text": "a + b = 9",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 236,
+     "y": 130,
+     "text": "one line",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sometimes the second fact is no help. “2 of each cost \\$14” is just “1 of each costs \\$7” said twice. **Endless** answers fit."
+    },
+    {
+     "md": "Or the facts fight: one receipt says a + b is 7, another says 9. The lines are parallel. **No** answer fits.",
+     "set": {
+      "l2": {
+       "o": 0
+      },
+      "t2": {
+       "o": 0
+      },
+      "l3": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "r": {
+       "text": "never meet"
+      }
+     }
+    },
+    {
+     "md": "Put the numbers beside the letters in a matrix. In both cases its **determinant is 0**. If it isn't 0, there's exactly one answer.",
+     "set": {
+      "r": {
+       "text": "1 − 1 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "howmany",
+   "type": "choice",
+   "prompt": "3x + 6y = 12 and x + 2y = 4. How many answers?",
+   "options": [
+    "Endlessly many",
+    "None at all",
+    "Exactly one"
+   ],
+   "answer": 0,
+   "explain": "The first is 3 times the second. Determinant: 3 × 2 − 6 × 1 = 0.",
+   "feedback": [
+    null,
+    "They'd have to disagree. These two agree completely.",
+    "That needs two different facts."
+   ]
+  },
+  {
+   "id": "par",
+   "type": "graph",
+   "md": "The dashed line is x + y = 6. Yours starts at height 3. **Tilt your line until the two have no answer in common.**",
+   "x": [
+    -1,
+    8
+   ],
+   "y": [
+    -3,
+    8
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "m",
+     "label": "slope",
+     "min": -2,
+     "max": 1,
+     "value": 0.5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "6-x",
+     "color": "mist",
+     "dashed": true
+    },
+    {
+     "expr": "3+m*x",
+     "color": "#9FE9DC"
+    }
+   ],
+   "points": [
+    {
+     "x": "3/(m+1.000001)",
+     "y": "3+m*3/(m+1.000001)",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "slope",
+     "expr": "m",
+     "digits": 2
+    }
+   ],
+   "goal": {
+    "expr": "m",
+    "equals": -1,
+    "tolerance": 0.015,
+    "text": "Never meet"
+   },
+   "explain": "At slope −1 the lines are parallel. Just before that, the crossing races off toward infinity."
+  },
+  {
+   "id": "scan",
+   "type": "scene",
+   "title": "Seeing inside",
+   "alt": "A 2 by 2 grid of hidden numbers. The rows add to 7 and 4, the columns to 6 and 5, and one diagonal to 8. Together they force 5, 2, 1 and 3.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M104 40H150Q158 40 158 48V94Q158 102 150 102H104Q96 102 96 94V48Q96 40 104 40Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 127,
+     "y": 79,
+     "text": "?",
+     "size": 24
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M170 40H216Q224 40 224 48V94Q224 102 216 102H170Q162 102 162 94V48Q162 40 170 40Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 193,
+     "y": 79,
+     "text": "?",
+     "size": 24
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M104 106H150Q158 106 158 114V160Q158 168 150 168H104Q96 168 96 160V114Q96 106 104 106Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 127,
+     "y": 145,
+     "text": "?",
+     "size": 24
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M170 106H216Q224 106 224 114V160Q224 168 216 168H170Q162 168 162 160V114Q162 106 170 106Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 193,
+     "y": 145,
+     "text": "?",
+     "size": 24
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 262,
+     "y": 78,
+     "text": "→ 7",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 262,
+     "y": 144,
+     "text": "→ 4",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "k1",
+     "shape": "text",
+     "x": 127,
+     "y": 194,
+     "text": "6",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "k2",
+     "shape": "text",
+     "x": 193,
+     "y": 194,
+     "text": "5",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "dg",
+     "shape": "path",
+     "d": "M88 32L232 176",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 244,
+     "y": 194,
+     "text": "8",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A CT scanner does this too. It can't see inside you. It sends X-rays through, and each one reports only a **total** along its path."
+    },
+    {
+     "md": "Here are the totals for a tiny body of 4 cells. Rows and columns alone leave several answers."
+    },
+    {
+     "md": "Add one diagonal, 8, and just one fits: 5, 2, 1, 3. Real scans solve hundreds of thousands of unknowns this way.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "dg": {
+       "o": 0.45
+      },
+      "n0": {
+       "text": "5"
+      },
+      "n1": {
+       "text": "2"
+      },
+      "n2": {
+       "text": "1"
+      },
+      "n3": {
+       "text": "3"
+      },
+      "r": {
+       "text": "many shadows, one picture"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scan-q",
+   "type": "input",
+   "prompt": "Three hidden weights: A + B = 10, B + C = 7, and A + B + C = 12. What is C?",
+   "answer": 2,
+   "explain": "A + B is 10 of the 12.",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "That's B."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Two unknowns need two {{different}} facts. Scale one so that a letter matches, then {{subtract}} to make it vanish. If the determinant is {{0}}, there isn't exactly one answer.",
+   "distractors": [
+    "large",
+    "divide",
+    "1"
+   ],
+   "explain": "One letter at a time.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "10 tickets, \\$62, adults \\$8 and kids \\$5. A shortcut: if all 10 were kids, the till would have \\$50. So the number of adults is…",
+   "options": [
+    "12 ÷ 3 = 4",
+    "12 ÷ 8, so 1 or 2",
+    "62 ÷ 8, about 8"
+   ],
+   "answer": 0,
+   "explain": "Each adult instead of a kid adds \\$3. The missing \\$12 is 4 of them.",
+   "feedback": [
+    null,
+    "Each swap adds 3 dollars, not 8.",
+    "That ignores the kids."
+   ],
+   "review": false,
+   "label": "Back to the till"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "x + y = 12 and x − y = 2. What is x?",
+   "answer": 7,
+   "explain": "Add the two: 2x = 14.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "3 pens and 2 pads cost \\$12. 3 pens and 1 pad cost \\$9. How many dollars is a pad?",
+   "answer": 3,
+   "explain": "One extra pad, \\$3 more.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "x + y = 5 and x + y = 8. How many answers?",
+   "options": [
+    "None",
+    "One",
+    "Endless"
+   ],
+   "answer": 0,
+   "explain": "The same sum can't be both.",
+   "feedback": [
+    null,
+    "No pair makes both 5 and 8.",
+    "They'd have to say the same thing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A bat and a ball cost \\$110. The bat costs \\$100 more than the ball. How many dollars is the ball?",
+   "answer": 5,
+   "explain": "Ball b, bat b + 100: 2b + 100 = 110. The tempting answer is 10.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Then the bat would be 110, and together they'd be 120."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Bikes and trikes: 6 riders, 14 wheels. How many trikes?",
+   "answer": 2,
+   "explain": "6 bikes would have 12 wheels, and there are 2 more.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "To find 3 unknowns, how many different facts do you usually need?",
+   "options": [
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "One for each unknown.",
+   "feedback": [
+    null,
+    "Two leave one unknown free.",
+    "One can't pin down three."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which second fact helps with x + 3y = 10?",
+   "options": [
+    "2x + 3y = 14",
+    "2x + 6y = 20",
+    "3x + 9y = 30"
+   ],
+   "answer": 0,
+   "explain": "It's new. The others are the first one, scaled.",
+   "feedback": [
+    null,
+    "That's the first fact doubled.",
+    "That's the first fact tripled."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

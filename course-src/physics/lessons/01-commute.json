@@ -1,0 +1,737 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "trip",
+   "type": "scene",
+   "title": "Late again",
+   "alt": "Two cars on the same 20-mile road. The one at 60 miles per hour takes 20 minutes, the one at 80 takes 15.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M20 103H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 20,
+     "y": 58,
+     "text": "60 mph",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "m0",
+     "shape": "text",
+     "x": 320,
+     "y": 58,
+     "text": "",
+     "size": 15,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M20 189H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 20,
+     "y": 144,
+     "text": "80 mph",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 320,
+     "y": 144,
+     "text": "",
+     "size": 15,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 54,
+     "y": 84,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 54,
+     "y": 84,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 54,
+     "y": 170,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 54,
+     "y": 170,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "20 miles to work",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're running late for work, 20 miles away. The limit is 60 miles per hour. You're tempted to do 80."
+    },
+    {
+     "md": "How many minutes would that really save?",
+     "set": {
+      "a": {
+       "x": 210
+      },
+      "aw": {
+       "x": 210
+      },
+      "b": {
+       "x": 286
+      },
+      "bw": {
+       "x": 286
+      },
+      "m0": {
+       "text": "? minutes"
+      },
+      "m1": {
+       "text": "? minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "type": "scene",
+   "title": "What a speed is",
+   "alt": "A road cut into equal pieces. Each minute at 60 miles per hour covers one mile.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M20 140H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M20 134V146M70 134V146M120 134V146M170 134V146M220 134V146M270 134V146M320 134V146",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 70,
+     "y": 164,
+     "text": "1 mi",
+     "size": 12
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 120,
+     "y": 164,
+     "text": "2 mi",
+     "size": 12
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 164,
+     "text": "3 mi",
+     "size": 12
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 220,
+     "y": 164,
+     "text": "4 mi",
+     "size": 12
+    },
+    {
+     "id": "t5",
+     "shape": "text",
+     "x": 270,
+     "y": 164,
+     "text": "5 mi",
+     "size": 12
+    },
+    {
+     "id": "t6",
+     "shape": "text",
+     "x": 320,
+     "y": 164,
+     "text": "6 mi",
+     "size": 12
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 24,
+     "y": 121,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky",
+     "s": 0.6
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 24,
+     "y": 121,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.6
+    },
+    {
+     "id": "tm",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "0 minutes",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Speed** says how far you go in each bit of time. 60 miles per hour means 60 miles in every hour, if you keep it up."
+    },
+    {
+     "md": "An hour is 60 minutes. So 60 miles per hour is **1 mile every minute**.",
+     "set": {
+      "c": {
+       "x": 70
+      },
+      "cw": {
+       "x": 70
+      },
+      "tm": {
+       "text": "1 minute"
+      }
+     }
+    },
+    {
+     "md": "Six minutes, six miles. Distance is speed × time.",
+     "set": {
+      "c": {
+       "x": 312
+      },
+      "cw": {
+       "x": 312
+      },
+      "tm": {
+       "text": "6 minutes"
+      },
+      "f": {
+       "text": "distance = speed × time"
+      }
+     }
+    },
+    {
+     "md": "Turn it around to get the time: **time = distance ÷ speed**. At 1 mile a minute, 20 miles takes 20 minutes.",
+     "set": {
+      "tm": {
+       "text": "20 miles ÷ 1 = 20 minutes"
+      },
+      "f": {
+       "text": "time = distance ÷ speed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "time60",
+   "type": "input",
+   "prompt": "At **60 miles per hour** you cover 1 mile a minute. How many minutes does a **{=d}-mile** drive take?",
+   "answer": "=d",
+   "explain": "One mile a minute, so {=d} miles takes {=d} minutes.",
+   "vars": {
+    "d": [
+     15,
+     25,
+     35,
+     45
+    ]
+   },
+   "unit": "minutes"
+  },
+  {
+   "id": "time30",
+   "type": "input",
+   "prompt": "At **30 miles per hour**, how many minutes does a 10-mile drive take?",
+   "answer": 20,
+   "explain": "30 miles per hour is half a mile a minute, or 2 minutes for each mile. 10 × 2 = 20.",
+   "hint": "How long does one mile take at half of 60?",
+   "unit": "minutes",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's at 60 miles per hour. At 30, each mile takes twice as long."
+    },
+    {
+     "answer": 5,
+     "feedback": "Slower takes longer, not less."
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "type": "scene",
+   "title": "The time you save",
+   "alt": "Bars for a 20-mile trip. At 20 mph it takes 60 minutes, at 40 it takes 30, at 60 it takes 20, at 80 it takes 15. The savings shrink.",
+   "items": [
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 72,
+     "y": 57,
+     "text": "20 mph",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M91 40H269Q276 40 276 47V57Q276 64 269 64H91Q84 64 84 57V47Q84 40 91 40Z",
+     "color": "sky"
+    },
+    {
+     "id": "m0",
+     "shape": "text",
+     "x": 284,
+     "y": 57,
+     "text": "60 min",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 72,
+     "y": 103,
+     "text": "40 mph",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M91 86H173Q180 86 180 93V103Q180 110 173 110H91Q84 110 84 103V93Q84 86 91 86Z",
+     "color": "sky"
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 188,
+     "y": 103,
+     "text": "30 min",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 72,
+     "y": 149,
+     "text": "60 mph",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M91 132H141Q148 132 148 139V149Q148 156 141 156H91Q84 156 84 149V139Q84 132 91 132Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 156,
+     "y": 149,
+     "text": "20 min",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 72,
+     "y": 195,
+     "text": "80 mph",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M91 178H125Q132 178 132 185V195Q132 202 125 202H91Q84 202 84 195V185Q84 178 91 178Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m3",
+     "shape": "text",
+     "x": 140,
+     "y": 195,
+     "text": "15 min",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Saved: 30 minutes",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Same 20 miles at different speeds. Going from 20 to 40 miles per hour saves a huge **30 minutes**."
+    },
+    {
+     "md": "From 40 to 60 is the same 20 extra miles per hour, but it saves only 10.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "n": {
+       "text": "Saved: 10 more minutes"
+      }
+     }
+    },
+    {
+     "md": "From 60 to 80 saves just **5**. There's less time left to cut, so each extra bit of speed buys you less.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "m3": {
+       "o": 1
+      },
+      "n": {
+       "text": "Saved: 5 more minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where does going 10 miles per hour faster save the most time on a trip?",
+   "options": [
+    "On the slowest stretch",
+    "On the fastest stretch",
+    "The same on every stretch"
+   ],
+   "answer": 0,
+   "explain": "Slow miles eat the most minutes, so that's where there's time to win back.",
+   "feedback": [
+    null,
+    "Fast miles already take little time. There's not much left to save.",
+    "The 20-to-40 step saved 30 minutes. The 60-to-80 step saved 5."
+   ],
+   "pic": {
+    "scene": "save",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "avg",
+   "type": "scene",
+   "title": "Average speed",
+   "alt": "A one-hour trip of 40 miles with a stop in traffic. The needle jumps around, but the average is 40 miles per hour.",
+   "items": [
+    {
+     "id": "dial",
+     "shape": "path",
+     "d": "M80 150A90 90 0 0 1 260 150",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "nd",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M0 0V-72",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "hub",
+     "shape": "ball",
+     "x": 170,
+     "y": 150,
+     "r": 8,
+     "color": "white"
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 66,
+     "y": 172,
+     "text": "0",
+     "size": 14
+    },
+    {
+     "id": "mx",
+     "shape": "text",
+     "x": 274,
+     "y": 172,
+     "text": "80",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "40 mph right now",
+     "size": 17
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your speedometer shows your speed right now. In real traffic it swings about: 70, then 0 at a light, then 35.",
+     "set": {
+      "nd": {
+       "rot": 67
+      },
+      "n": {
+       "text": "70 mph right now"
+      }
+     }
+    },
+    {
+     "md": "**Average speed** smooths that out: the whole distance ÷ the whole time. Go 40 miles in 1 hour, stops and all, and your average is **40 miles per hour**.",
+     "set": {
+      "nd": {
+       "rot": 0
+      },
+      "n": {
+       "text": "average: 40 mph"
+      },
+      "k": {
+       "text": "40 miles ÷ 1 hour"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "average",
+   "type": "input",
+   "prompt": "A trip of **{=v*2} miles** takes **2 hours**, stops included. What was your average speed?",
+   "answer": "=v",
+   "explain": "{=v*2} miles ÷ 2 hours = {=v} miles per hour.",
+   "vars": {
+    "v": [
+     30,
+     40,
+     45,
+     50
+    ]
+   },
+   "unit": "mph",
+   "mistakes": [
+    {
+     "answer": "=v*4",
+     "feedback": "Divide the miles by the hours. Don't multiply."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Speed is distance divided by {{time}}. The faster you already go, the {{less}} time each extra bit of speed saves.",
+   "distractors": [
+    "more",
+    "weight"
+   ],
+   "explain": "60 to 80 saved only 5 minutes on 20 miles.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It's 20 miles. How much does doing 80 instead of 60 save, on a perfectly clear road?",
+   "options": [
+    "About 5 minutes",
+    "About 20 minutes",
+    "About 10 minutes"
+   ],
+   "answer": 0,
+   "explain": "20 minutes becomes 15. One red light can eat that.",
+   "feedback": [
+    null,
+    "That's the whole trip at 60.",
+    "At 80 it still takes 15 of the 20 minutes."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "save",
+    "frame": 1,
+    "set": {
+     "n": {
+      "text": ""
+     }
+    }
+   },
+   "after": {
+    "b3": {
+     "o": 1
+    },
+    "m3": {
+     "o": 1
+    },
+    "n": {
+     "text": "Saved: 5 minutes"
+    }
+   },
+   "label": "Back to the road"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "You walk at 3 miles per hour for 2 hours. How many miles?",
+   "answer": 6,
+   "explain": "3 × 2 = 6.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A train covers 150 miles in 3 hours. What's its average speed?",
+   "answer": 50,
+   "explain": "150 ÷ 3 = 50.",
+   "unit": "mph",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Two cars drive 5 miles across town, one at 30 mph and one at 60. The faster one arrives…",
+   "options": [
+    "5 minutes sooner",
+    "30 minutes sooner",
+    "1 minute sooner"
+   ],
+   "answer": 0,
+   "explain": "At 30: 10 minutes. At 60: 5 minutes.",
+   "feedback": [
+    null,
+    "The whole trip takes only 10 minutes at 30.",
+    "10 minutes against 5."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A car's average speed can be 40 mph even if it was stopped for part of the trip.",
+   "answer": true,
+   "explain": "The average only looks at total distance and total time.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Lightning flashes, and 5 seconds later you hear thunder. Sound goes about 1 mile in 5 seconds. How many miles away was it?",
+   "answer": 1,
+   "explain": "Light arrives almost at once, so the 5 seconds is the sound's trip: 1 mile.",
+   "unit": "mile",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A delivery van needs to finish its route sooner. What helps most?",
+   "options": [
+    "Shorter stops and less crawling in town",
+    "Going 75 on the highway instead of 70",
+    "Braking later at the off-ramp"
+   ],
+   "answer": 0,
+   "explain": "Slow and stopped time is where the minutes are.",
+   "feedback": [
+    null,
+    "That shaves about one minute off 20 miles.",
+    "That changes a few seconds."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

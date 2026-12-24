@@ -1,0 +1,479 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "eggs",
+   "type": "scene",
+   "title": "The kitchen smells of rotten eggs",
+   "alt": "A kitchen with a stove, a light switch and gas drifting through the room.",
+   "items": [
+    {
+     "id": "rm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 20H308Q320 20 320 32V218Q320 230 308 230H32Q20 230 20 218V32Q20 20 32 20Z",
+     "color": "deep",
+     "o": 0.35
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M48 160H112Q120 160 120 168V222Q120 230 112 230H48Q40 230 40 222V168Q40 160 48 160Z",
+     "color": "slate"
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 6,
+     "n": 10,
+     "max": 34,
+     "box": [
+      40,
+      60,
+      250,
+      90
+     ]
+    },
+    {
+     "id": "sw",
+     "shape": "path",
+     "x": 286,
+     "y": 130,
+     "d": "M-6 -18H6Q11 -18 11 -13V13Q11 18 6 18H-6Q-11 18 -11 13V-13Q-11 -18 -6 -18Z",
+     "color": "white"
+    },
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 286,
+     "y": 130,
+     "d": "M-1.5 -7.5H1.5Q3.5 -7.5 3.5 -5.5V5.5Q3.5 7.5 1.5 7.5H-1.5Q-3.5 7.5 -3.5 5.5V-5.5Q-3.5 -7.5 -1.5 -7.5Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 200,
+     "text": "Stove",
+     "size": 14
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "",
+     "size": 17,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Natural gas has no smell. The gas company adds a chemical that stinks like **rotten eggs**, so that you notice a leak."
+    },
+    {
+     "md": "It's dark, and your hand goes to the light switch. **Stop.** Why?",
+     "set": {
+      "g": {
+       "n": 34
+      },
+      "q": {
+       "text": "Don't touch the switch"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spark",
+   "type": "scene",
+   "title": "All it needs is a spark",
+   "alt": "Gas filling a room, a light switch making a tiny spark, and a flame.",
+   "items": [
+    {
+     "id": "rm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 20H308Q320 20 320 32V218Q320 230 308 230H32Q20 230 20 218V32Q20 20 32 20Z",
+     "color": "deep",
+     "o": 0.35
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 6,
+     "n": 34,
+     "max": 34,
+     "box": [
+      40,
+      40,
+      250,
+      170
+     ]
+    },
+    {
+     "id": "sw",
+     "shape": "path",
+     "x": 270,
+     "y": 130,
+     "d": "M-9 -24H9Q15 -24 15 -18V18Q15 24 9 24H-9Q-15 24 -15 18V-18Q-15 -24 -9 -24Z",
+     "color": "white"
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M252 112L238 100M250 130H232M252 148L238 160",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 150,
+     "y": 130,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 2.6,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "Gas and air, mixed",
+     "size": 15,
+     "color": "leaf"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Gas mixed with air burns all at once if anything lights it."
+    },
+    {
+     "md": "Every switch makes a tiny **spark** inside when it opens or closes. So do doorbells, phones, plugs and motors.",
+     "set": {
+      "sp": {
+       "o": 1
+      },
+      "n": {
+       "text": "A switch sparks inside"
+      }
+     }
+    },
+    {
+     "md": "On or off makes no difference. **Leave every switch as it is.**",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "n": {
+       "text": "Don't switch on, don't switch off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "off",
+   "type": "choice",
+   "prompt": "The light is already on, and you smell gas. Do you turn it off?",
+   "options": [
+    "No, leave it on",
+    "Yes, it's safer dark",
+    "Yes, but quickly"
+   ],
+   "answer": 0,
+   "explain": "Switching off sparks just like switching on.",
+   "feedback": [
+    null,
+    "The danger isn't the light, it's the spark in the switch.",
+    "A spark takes no time at all."
+   ],
+   "pic": {
+    "scene": "spark",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "sp": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "out",
+   "type": "scene",
+   "title": "Walk out, then call",
+   "alt": "A person walking out of a house and calling from far away.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 210L30 120L20 120L90 76L160 120L150 120L150 210Z",
+     "color": "deep"
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 5,
+     "n": 12,
+     "max": 12,
+     "box": [
+      44,
+      130,
+      92,
+      70
+     ]
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 120,
+     "y": 210,
+     "d": "M-0.7 -43.4H0.7Q10.5 -43.4 10.5 -33.6V-9.8Q10.5 0 0.7 0H-0.7Q-10.5 0 -10.5 -9.8V-33.6Q-10.5 -43.4 -0.7 -43.4Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 120,
+     "y": 155.4,
+     "r": 9.1,
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 222,
+     "y": 180,
+     "to": [
+      40,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "mo",
+     "shape": "path",
+     "x": 303,
+     "y": 158,
+     "d": "M-2.5 -10H2.5Q5.5 -10 5.5 -7V7Q5.5 10 2.5 10H-2.5Q-5.5 10 -5.5 7V-7Q-5.5 -10 -2.5 -10Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 262,
+     "y": 116,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Get everyone out, pets too. Leave the door open behind you. Don't go looking for the leak.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "pb": {
+       "x": 200
+      },
+      "ph": {
+       "x": 200
+      }
+     }
+    },
+    {
+     "md": "Call the gas company or 911 **from outside, well away from the house**. A phone can spark too.",
+     "set": {
+      "w": {
+       "o": 0
+      },
+      "pb": {
+       "x": 284
+      },
+      "ph": {
+       "x": 284
+      },
+      "mo": {
+       "o": 1
+      },
+      "n": {
+       "text": "Call from here"
+      }
+     }
+    },
+    {
+     "md": "Stay out until they say it's safe. They come at any hour.",
+     "ask": "What about a faint whiff at the stove?",
+     "more": "If a burner knob was bumped open and the smell is faint, close it and air the room without touching switches. If it's strong, if you can't find the reason, or if you hear hissing, leave. When in doubt, leave."
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "type": "choice",
+   "prompt": "Shouldn't you find the leak first, so you can tell them where it is?",
+   "options": [
+    "No, get out and let them find it",
+    "Yes, start by looking behind the stove",
+    "Yes, but take a flashlight with you"
+   ],
+   "answer": 0,
+   "explain": "They have meters that find it safely. Every minute inside is a risk.",
+   "feedback": [
+    null,
+    "Moving a stove can make the leak worse.",
+    "A flashlight's switch sparks too."
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put it in order.",
+   "items": [
+    "Leave the switches alone",
+    "Get everyone outside",
+    "Walk well away from the house",
+    "Call the gas company or 911",
+    "Wait until they say it's safe"
+   ],
+   "explain": "Out first, phone second."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Smell gas? Touch no {{switches}}, go {{outside}}, and {{call}} from there.",
+   "distractors": [
+    "windows",
+    "search"
+   ],
+   "explain": "Three things, and none of them is finding the leak."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why not switch on the light?",
+   "options": [
+    "The switch makes a spark",
+    "The bulb is too hot",
+    "The light draws the gas"
+   ],
+   "answer": 0,
+   "explain": "A tiny spark you never see. In a room full of gas, it's enough.",
+   "feedback": [
+    null,
+    "A bulb could be a risk too, but the switch sparks first.",
+    "Gas drifts with the air. Light doesn't pull it."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "doorbell",
+   "type": "choice",
+   "prompt": "A neighbor's house reeks of gas. How do you warn them?",
+   "options": [
+    "Knock on the door",
+    "Ring the doorbell",
+    "Phone from their porch"
+   ],
+   "answer": 0,
+   "explain": "A doorbell is a switch, and it sparks.",
+   "feedback": [
+    null,
+    "The button makes a spark right at the door.",
+    "Move away from the house before you use a phone."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "propane",
+   "type": "choice",
+   "prompt": "Propane, the gas in tanks, is heavier than air. Where does it collect?",
+   "options": [
+    "In low places like basements",
+    "Up under the ceiling",
+    "Evenly through the whole house"
+   ],
+   "answer": 0,
+   "explain": "Natural gas rises, propane sinks. The rule is the same for both: get out and call.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "valve",
+   "type": "choice",
+   "prompt": "After the leak is fixed, who turns the house's gas back on?",
+   "options": [
+    "The gas company",
+    "You do",
+    "Any neighbor"
+   ],
+   "answer": 0,
+   "explain": "They check every pilot light and appliance. Don't reopen the main gas valve yourself.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dig",
+   "type": "choice",
+   "prompt": "You're about to plant a tree in the yard. What's the free call to make first, in the US?",
+   "options": [
+    "811, to have pipes marked",
+    "911, to report the hole",
+    "The water company"
+   ],
+   "answer": 0,
+   "explain": "Someone comes and marks buried gas lines and cables. Digging blind is a common cause of leaks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dead-grass",
+   "type": "choice",
+   "prompt": "Bubbles rise from a puddle in the yard and there's a smell. What is it?",
+   "options": [
+    "A leaking gas pipe",
+    "A burst water pipe",
+    "Worms"
+   ],
+   "answer": 0,
+   "explain": "Keep away, and call the gas company from a distance.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nose",
+   "type": "truefalse",
+   "prompt": "Your nose can get used to the smell, so a fading smell doesn't prove the leak is gone.",
+   "answer": true,
+   "explain": "The same thing happens with perfume. Trust the first whiff.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

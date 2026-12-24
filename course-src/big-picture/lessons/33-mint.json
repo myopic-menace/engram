@@ -1,0 +1,637 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "mints",
+   "type": "scene",
+   "title": "One mint, two mints",
+   "alt": "A bill with a mint, then two, and the tip going up.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 84,
+     "y": 110,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "white",
+     "s": 1.8
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 150,
+     "y": 150,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 176,
+     "y": 150,
+     "r": 12,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 236,
+     "y": 200,
+     "d": "M-12.0 -24H12.0Q20.0 -24 20.0 -16V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-16Q-20.0 -24 -12.0 -24Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 290,
+     "y": 200,
+     "d": "M-12.0 -120H12.0Q20.0 -120 20.0 -112V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-112Q-20.0 -120 -12.0 -120Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 236,
+     "y": 224,
+     "text": "One",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 290,
+     "y": 224,
+     "text": "Two",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 236,
+     "y": 168,
+     "text": "+3%",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 290,
+     "y": 72,
+     "text": "+14%",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 36,
+     "text": "Tips",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The bill comes. In a study, some waiters laid a **mint** beside it."
+    },
+    {
+     "md": "One mint per guest: tips went up about **3%**.",
+     "set": {
+      "m1": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      },
+      "al": {
+       "o": 1
+      },
+      "an": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two mints: up **14%**. The mints cost a few cents. What did the guests think they were paying for?",
+     "set": {
+      "m2": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "owe",
+   "type": "choice",
+   "prompt": "Why did a few cents of candy raise the tips?",
+   "options": [
+    "Guests felt that they owed something back",
+    "Guests thought the food had been better",
+    "Guests wanted to buy a few more mints"
+   ],
+   "answer": 0,
+   "explain": "It works even with gifts you didn't ask for. Especially then.",
+   "feedback": [
+    null,
+    "The food was the same.",
+    "They weren't for sale."
+   ],
+   "pic": {
+    "scene": "mints",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "levers",
+   "type": "scene",
+   "title": "Four levers that work on almost everyone",
+   "alt": "Four labeled boxes, each with a small picture.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 14H152Q166 14 166 28V110Q166 124 152 124H30Q16 124 16 110V28Q16 14 30 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 91,
+     "y": 60,
+     "d": "M0 24C-34 2 -28 -24 -12 -24C-4 -24 0 -16 0 -12C0 -16 4 -24 12 -24C28 -24 34 2 0 24Z",
+     "color": "coral",
+     "s": 0.8,
+     "o": 1
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 91,
+     "y": 112,
+     "text": "Give first",
+     "size": 14,
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 14H310Q324 14 324 28V110Q324 124 310 124H188Q174 124 174 110V28Q174 14 188 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 249,
+     "y": 60,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sky",
+     "s": 0.8,
+     "o": 0.15
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 249,
+     "y": 112,
+     "text": "Others do it",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 134H152Q166 134 166 148V230Q166 244 152 244H30Q16 244 16 230V148Q16 134 30 134Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 91,
+     "y": 180,
+     "d": "M-30 -11H30A11 11 0 0 1 30 11H-30A11 11 0 0 1 -30 -11ZM-2 -11V11H1V-11Z",
+     "color": "amber",
+     "s": 0.8,
+     "o": 0.15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 91,
+     "y": 232,
+     "text": "Small yes",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 134H310Q324 134 324 148V230Q324 244 310 244H188Q174 244 174 230V148Q174 134 188 134Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "x": 249,
+     "y": 180,
+     "d": "M-28 0a28 28 0 1 1 56 0a28 28 0 1 1 -56 0ZM-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0ZM-2 -16H2V-1L12 8L9 11L-2 2Z",
+     "color": "lav",
+     "s": 0.8,
+     "o": 0.15
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 249,
+     "y": 232,
+     "text": "Almost gone",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Reciprocity.** Someone gives you something, and you feel you owe them. Hence the mint, the free sample, the “gift” with the charity letter."
+    },
+    {
+     "md": "**Social proof.** “Most guests reuse their towels.” When unsure, we do what others do.",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Commitment.** Say yes to something small, and the next, larger yes comes easier. You want to stay the person who said yes.",
+     "set": {
+      "g2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Scarcity.** “Only 2 left!” What's nearly gone seems worth more. A cousin of loss aversion.",
+     "set": {
+      "g3": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lev",
+   "type": "match",
+   "prompt": "Which lever is each one pulling?",
+   "pairs": [
+    [
+     "“Sale ends at midnight”",
+     "Scarcity"
+    ],
+    [
+     "“10 million users love it”",
+     "Social proof"
+    ],
+    [
+     "“Try a free slice!”",
+     "Reciprocity"
+    ],
+    [
+     "“You said you like nature, so…”",
+     "Commitment"
+    ]
+   ],
+   "explain": "Name the lever, and half its force is gone."
+  },
+  {
+   "id": "sign",
+   "type": "scene",
+   "title": "The ugly sign in the front yard",
+   "alt": "Two houses. After a small sticker, many more agree to a large sign.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 90,
+     "y": 100,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 1.3
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 250,
+     "y": 100,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 1.3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 170,
+     "text": "Asked at once",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 170,
+     "text": "Small sticker first",
+     "size": 14
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 90,
+     "y": 206,
+     "text": "17%",
+     "size": 22,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 250,
+     "y": 206,
+     "text": "76%",
+     "size": 22,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 250,
+     "y": 64,
+     "d": "M-7 -8H7Q10 -8 10 -5V5Q10 8 7 8H-7Q-10 8 -10 5V-5Q-10 -8 -7 -8Z",
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "California, 1966. A volunteer asks people to put a huge, ugly “DRIVE CAREFULLY” sign on their lawn. Asked straight out, **17%** say yes.",
+     "set": {
+      "an": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Other people were first asked to stick a **tiny** safety sticker in the window. Nearly all did.",
+     "set": {
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two weeks later they were asked about the big sign. **76%** said yes. They now saw themselves as people who care about safe driving.",
+     "set": {
+      "bn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It's called **foot in the door**. The guard: treat each request as if it were the first one."
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "type": "choice",
+   "prompt": "A website asks for your email “just to see the price.” Then your phone, then your card. What is it doing?",
+   "options": [
+    "Foot in the door",
+    "A price war with others",
+    "Keeping your data safe"
+   ],
+   "answer": 0,
+   "explain": "Each step is small. Ask yourself: would I give all of it at once?",
+   "feedback": [
+    null,
+    "You're the only one there.",
+    "It's collecting it."
+   ],
+   "pic": {
+    "scene": "sign",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Watch for four levers: a {{gift}} first, what {{others}} do, a small {{yes}}, and “almost {{gone}}.”",
+   "distractors": [
+    "doctors",
+    "shout"
+   ],
+   "explain": "The levers aren't evil. A true “only 2 left” is useful. A made-up one is a trick."
+  },
+  {
+   "id": "guard",
+   "type": "choice",
+   "prompt": "You feel a sudden urge to sign. What's the best guard?",
+   "options": [
+    "Leave, and decide tomorrow",
+    "Ask for a slightly lower price",
+    "Sign, since you can cancel later"
+   ],
+   "answer": 0,
+   "explain": "Nearly every lever loses its grip overnight. If the offer can't survive one night, it wasn't good.",
+   "feedback": [
+    null,
+    "Then you're bargaining about something you may not want.",
+    "You'll be the person who signed."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what were the guests paying for?",
+   "options": [
+    "The feeling of having been given something",
+    "Candy worth more than they had thought",
+    "The bill, which had been worked out wrongly"
+   ],
+   "answer": 0,
+   "explain": "Knowing this, you can enjoy the mint **and** tip what you meant to.",
+   "feedback": [
+    null,
+    "Four cents' worth.",
+    "It was correct."
+   ],
+   "label": "Back to the table"
+  },
+  {
+   "id": "towel",
+   "type": "choice",
+   "prompt": "Which hotel card gets the most guests to reuse towels?",
+   "options": [
+    "“Most guests here reuse theirs”",
+    "“Please help us save the planet”",
+    "“Washing towels is expensive”"
+   ],
+   "answer": 0,
+   "explain": "In the best-known study, about a quarter more people joined in. The effect varies from hotel to hotel.",
+   "feedback": [
+    null,
+    "Everyone agrees, and drops the towel.",
+    "That's the hotel's problem, they think."
+   ],
+   "variants": [
+    {
+     "prompt": "A park puts up a sign: “**Many** visitors steal our stones. Please don't.” Theft goes up. Why?",
+     "options": [
+      "It tells people that stealing is normal",
+      "It shows thieves where the stones are",
+      "People don't read any signs in parks"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "They were lying around already.",
+      "They read it. That was the trouble."
+     ],
+     "explain": "Social proof, pointing the wrong way."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "street2",
+   "type": "choice",
+   "prompt": "A stranger gives you a flower in the street, then holds out a collection box. What do you do about the uneasy feeling?",
+   "options": [
+    "Notice it, and hand the flower back",
+    "Pay, since you do owe her something",
+    "Take a second flower to be polite"
+   ],
+   "answer": 0,
+   "explain": "It was a tool, not a gift. You owe nothing.",
+   "feedback": [
+    null,
+    "You never asked for it.",
+    "Now it's worse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "door",
+   "type": "choice",
+   "prompt": "Someone first asks for 500 dollars. You laugh. “Then maybe 20?” You give 20. What happened?",
+   "options": [
+    "The big ask made 20 look like a favor",
+    "You had planned to give 20 from the start",
+    "Twenty is what everybody has to give"
+   ],
+   "answer": 0,
+   "explain": "He “gave in,” so you do too. And 500 was an anchor.",
+   "feedback": [
+    null,
+    "Had you?",
+    "There's no such rule."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "good2",
+   "type": "choice",
+   "prompt": "You want a friend to come running with you. Which use of a lever is **honest**?",
+   "options": [
+    "“Come for just five minutes on Monday”",
+    "“Everybody at work already runs daily”",
+    "“The park closes forever next week”"
+   ],
+   "answer": 0,
+   "explain": "A small first step, plainly stated, and it's true.",
+   "feedback": [
+    null,
+    "Is that so?",
+    "Is that so?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "expert",
+   "type": "choice",
+   "prompt": "An ad shows a man in a white coat: “Recommended by doctors.” Which question matters?",
+   "options": [
+    "How many doctors, and who paid them?",
+    "How long has he worn a white coat?",
+    "Is the coat clean and does it fit him?"
+   ],
+   "answer": 0,
+   "explain": "Authority is a lever as well. You met it at Milgram's switchboard.",
+   "feedback": [
+    null,
+    "He may be an actor.",
+    "Not quite."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "immune",
+   "type": "truefalse",
+   "prompt": "People who know these tricks are immune to them.",
+   "answer": false,
+   "explain": "Knowing helps you notice. But the pull is still there, so give yourself a night to decide.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

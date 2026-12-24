@@ -1,0 +1,246 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kitlist",
+   "type": "scene",
+   "title": "One weekend, five emergencies",
+   "alt": "A first aid kit with five situations listed.",
+   "items": [
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 26H286Q300 26 300 40V212Q300 226 286 226H54Q40 226 40 212V40Q40 26 54 26Z",
+     "color": "white"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 44V76M154 60H186",
+     "color": "coral",
+     "line": 9
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 170,
+     "y": 108,
+     "text": "Deep cut",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "Swollen ankle",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 160,
+     "text": "Hot soup on a wrist",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 186,
+     "text": "Tick on the neck",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "Someone collapses",
+     "size": 15,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Twelve people, one lake, one weekend. You're the one who took the first aid course."
+    },
+    {
+     "md": "Five things happen. For some you have all the time in the world, for one you have less than a minute."
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "type": "order",
+   "prompt": "Which can't wait? Most urgent first.",
+   "items": [
+    "Not breathing",
+    "Blood spurting from an arm",
+    "Hot soup on a wrist",
+    "A swollen ankle",
+    "A tick"
+   ],
+   "explain": "Breath, blood, burn, bone, bug."
+  },
+  {
+   "id": "cut",
+   "type": "choice",
+   "prompt": "The cut soaks through the cloth you're pressing on it. What now?",
+   "options": [
+    "Another cloth on top, press harder",
+    "Take off the wet one and look",
+    "Rinse it under the tap"
+   ],
+   "answer": 0,
+   "explain": "And get the tourniquet ready.",
+   "feedback": [
+    null,
+    "You'd tear off the clot.",
+    "Later, when it has stopped."
+   ],
+   "variants": [
+    {
+     "prompt": "You're pressing a cloth on a bad cut, and blood soaks through. What do you do?"
+    }
+   ]
+  },
+  {
+   "id": "soup",
+   "type": "choice",
+   "prompt": "Hot soup on a wrist, and she's wearing a bracelet. What do you do?",
+   "options": [
+    "Bracelet off, cool water for 10 minutes",
+    "Ice cubes in a towel, bracelet stays",
+    "Cream first, then a tight bandage"
+   ],
+   "answer": 0,
+   "explain": "Before it swells.",
+   "feedback": [
+    null,
+    "Too cold, and soon too tight.",
+    "It keeps the heat in."
+   ],
+   "variants": [
+    {
+     "prompt": "Hot soup spills on the wrist of someone wearing a bracelet. What do you do first?"
+    }
+   ]
+  },
+  {
+   "id": "cpr",
+   "type": "input",
+   "prompt": "At least how many inches deep do you push in CPR on an adult?",
+   "answer": 2,
+   "explain": "At least 2, and let the chest rise again.",
+   "unit": "inches"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Bleeding: {{press}}. Burn: cool {{water}}. Ankle: {{four}} steps. No breath: {{push}}.",
+   "distractors": [
+    "ice",
+    "wait"
+   ],
+   "explain": "Four problems, four words."
+  },
+  {
+   "id": "tick",
+   "type": "choice",
+   "prompt": "The tick is on the neck. What do you use?",
+   "options": [
+    "Tweezers, straight out",
+    "A drop of cooking oil",
+    "The tip of a hot needle"
+   ],
+   "answer": 0,
+   "explain": "Close to the skin, slowly.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ankle",
+   "type": "choice",
+   "prompt": "He limps five steps and the bone doesn't hurt. What is it, most likely?",
+   "options": [
+    "A sprain",
+    "A break",
+    "A snakebite"
+   ],
+   "answer": 0,
+   "explain": "Rest, cool, wrap, raise.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tq-time",
+   "type": "choice",
+   "prompt": "You've put on a tourniquet. What do you write down?",
+   "options": [
+    "The time",
+    "The blood type",
+    "The weather"
+   ],
+   "answer": 0,
+   "explain": "On the strap or on their forehead.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "snake",
+   "type": "choice",
+   "prompt": "A child comes running: “Something bit me in the grass!” Two holes, and it's swelling. What do you do?",
+   "options": [
+    "Keep them calm and still, call 911",
+    "Tie off the leg over the bite",
+    "Search the grass for the snake"
+   ],
+   "answer": 0,
+   "explain": "And carry them. Don't let them run.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "collapse",
+   "type": "choice",
+   "prompt": "Someone collapses and isn't breathing. There's an AED at the ranger station. Who goes?",
+   "options": [
+    "Someone else, while you push",
+    "You, as you know where it is",
+    "Nobody, it takes too long"
+   ],
+   "answer": 0,
+   "explain": "Pushing doesn't stop.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kit",
+   "type": "choice",
+   "prompt": "What belongs in a first aid kit for the woods?",
+   "options": [
+    "Gauze, tape, tourniquet, tweezers, gloves",
+    "Butter, a razor blade and a bottle of whiskey",
+    "Only a pack of small bandages"
+   ],
+   "answer": 0,
+   "explain": "And know how to use each of them.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

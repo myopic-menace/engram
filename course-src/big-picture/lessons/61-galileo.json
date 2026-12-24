@@ -1,0 +1,589 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "jupiter",
+   "type": "scene",
+   "title": "January 1610",
+   "alt": "A bright planet with little stars in a line beside it; night after night they change places.",
+   "items": [
+    {
+     "id": "j",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 24,
+     "color": "sand"
+    },
+    {
+     "id": "m0",
+     "shape": "ball",
+     "x": 100,
+     "y": 110,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 124,
+     "y": 110,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 222,
+     "y": 110,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "m3",
+     "shape": "ball",
+     "x": 266,
+     "y": 110,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "January 7",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Padua. **Galileo** turns his new telescope on Jupiter. Next to it are little stars, all in a line."
+    },
+    {
+     "md": "The next night they've **moved**. He draws them, night after night.",
+     "set": {
+      "m0": {
+       "x": 216
+      },
+      "m1": {
+       "x": 240
+      },
+      "m2": {
+       "x": 268
+      },
+      "m3": {
+       "x": 110
+      },
+      "t": {
+       "text": "January 8 and after"
+      }
+     }
+    },
+    {
+     "md": "They aren't stars. They're **moons**, going around Jupiter. So not everything goes around the Earth.",
+     "set": {
+      "m0": {
+       "x": 84
+      },
+      "m1": {
+       "x": 206
+      },
+      "m2": {
+       "x": 130
+      },
+      "m3": {
+       "x": 250
+      },
+      "t": {
+       "text": "Four moons of Jupiter"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "type": "choice",
+   "prompt": "What do Jupiter's moons prove?",
+   "options": [
+    "Not everything goes around the Earth",
+    "The Earth goes around the Sun",
+    "The Bible is wrong about the stars"
+   ],
+   "answer": 0,
+   "explain": "Only this. But one counterexample is enough to break an “everything.”",
+   "feedback": [
+    null,
+    "Not yet. They only make it easier to believe.",
+    "They say nothing about it."
+   ],
+   "pic": {
+    "scene": "jupiter",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "models",
+   "type": "scene",
+   "title": "Which one is in the middle?",
+   "alt": "Two diagrams side by side: Earth in the middle, and the Sun in the middle.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 90,
+     "y": 110,
+     "d": "M-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 90,
+     "y": 110,
+     "d": "M-46 0a46 46 0 1 0 92 0a46 46 0 1 0 -92 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 90,
+     "y": 110,
+     "d": "M-66 0a66 66 0 1 0 132 0a66 66 0 1 0 -132 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "ae",
+     "shape": "ball",
+     "x": 90,
+     "y": 110,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "am",
+     "shape": "ball",
+     "x": 116,
+     "y": 110,
+     "r": 4,
+     "color": "white"
+    },
+    {
+     "id": "as",
+     "shape": "ball",
+     "x": 90,
+     "y": 64,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "aj",
+     "shape": "ball",
+     "x": 24,
+     "y": 110,
+     "r": 6,
+     "color": "sand"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 250,
+     "y": 110,
+     "d": "M-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 250,
+     "y": 110,
+     "d": "M-46 0a46 46 0 1 0 92 0a46 46 0 1 0 -92 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 250,
+     "y": 110,
+     "d": "M-66 0a66 66 0 1 0 132 0a66 66 0 1 0 -132 0",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "bs",
+     "shape": "ball",
+     "x": 250,
+     "y": 110,
+     "r": 11,
+     "color": "amber"
+    },
+    {
+     "id": "bv",
+     "shape": "ball",
+     "x": 276,
+     "y": 110,
+     "r": 5,
+     "color": "sand"
+    },
+    {
+     "id": "be",
+     "shape": "ball",
+     "x": 250,
+     "y": 64,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "bj",
+     "shape": "ball",
+     "x": 184,
+     "y": 110,
+     "r": 6,
+     "color": "sand"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 204,
+     "text": "Old: Earth",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 204,
+     "text": "Copernicus: Sun",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "For 1,400 years, the learned were sure: the Earth stands **still** in the middle. It makes sense. Do you feel it move?"
+    },
+    {
+     "md": "In 1543 **Copernicus** proposed that the Sun's in the middle. It was a neat idea. Hardly anyone believed it."
+    },
+    {
+     "md": "Then Galileo sees **Venus** go through phases, like our Moon, from thin to full. In the old picture that's impossible.",
+     "set": {
+      "n": {
+       "text": "Venus shows all its phases"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "venus",
+   "type": "choice",
+   "prompt": "Why was Venus stronger evidence than the moons?",
+   "options": [
+    "The old model said it couldn't look like that",
+    "Venus is much brighter than Jupiter's moons",
+    "The Church had asked him to look at Venus"
+   ],
+   "answer": 0,
+   "explain": "A good test is one that a wrong idea can **fail**. Remember 2, 4, 6.",
+   "feedback": [
+    null,
+    "Being bright proves nothing.",
+    "Certainly not."
+   ],
+   "pic": {
+    "scene": "models",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "trial",
+   "type": "scene",
+   "title": "Rome, 1633",
+   "alt": "Galileo, seventy years old, before the court.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 80,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.4
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 200,
+     "y": 104,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "s": 1.2
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 246,
+     "y": 104,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "s": 1.2
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 292,
+     "y": 104,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "s": 1.2
+    },
+    {
+     "id": "tg",
+     "shape": "text",
+     "x": 80,
+     "y": 176,
+     "text": "Galileo, 69",
+     "size": 14
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 246,
+     "y": 160,
+     "text": "The Inquisition",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1633 the Church makes him take it all back, on his knees. He spends his last eight years under **house arrest**."
+    },
+    {
+     "md": "Was it simply faith against science? It's more tangled. He lacked a final **proof**, and one of his arguments, from the tides, was wrong. Some astronomers doubted him as well."
+    },
+    {
+     "md": "And he'd put the pope's favorite argument in the mouth of a character called **Simplicio**. Facts, power and hurt pride.",
+     "ask": "Did he really say that?",
+     "more": "The line “And yet it moves” first shows up much later. It's too good to be true, so be careful with it.",
+     "set": {
+      "n": {
+       "text": "“And yet it moves”?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "doubt",
+   "type": "choice",
+   "prompt": "“If the Earth flew around the Sun, the stars would seem to shift during the year. They don't.” What was right about that objection?",
+   "options": [
+    "They do shift, but far too little to be seen then",
+    "Nothing, it was made up by enemies of science",
+    "The Earth really does stand still all the year"
+   ],
+   "answer": 0,
+   "explain": "It was measured in 1838. The stars are much farther away than anyone had dreamed. Good questions can stay open for 200 years.",
+   "feedback": [
+    null,
+    "Serious astronomers raised it.",
+    "It moves."
+   ],
+   "pic": {
+    "scene": "models",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "sci",
+   "type": "order",
+   "prompt": "How a picture of the world changes.",
+   "items": [
+    "Someone sees something that doesn't fit",
+    "Others look and see it, too",
+    "A new idea explains more than the old",
+    "The next generation learns it at school"
+   ],
+   "explain": "The physicist Max Planck put it more sharply: science advances one funeral at a time."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "One solid {{exception}} breaks an “always.” The best tests are those a wrong idea would {{fail}}. Power can slow a truth, not {{undo}} it.",
+   "distractors": [
+    "pass",
+    "law"
+   ],
+   "explain": "In 1992 the Church said formally that Galileo had been right."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what did the four dots do?",
+   "options": [
+    "They made a crack in the old picture",
+    "They proved the new picture by themselves",
+    "They changed everybody's mind that year"
+   ],
+   "answer": 0,
+   "explain": "Then came Venus, then Kepler, then Newton. A crack's enough to begin with.",
+   "feedback": [
+    null,
+    "They needed help.",
+    "Some refused even to look through the telescope."
+   ],
+   "label": "Back to Jupiter"
+  },
+  {
+   "id": "author2",
+   "type": "choice",
+   "prompt": "“Aristotle said so, 2,000 years ago.” What kind of argument is that?",
+   "options": [
+    "An appeal to authority",
+    "A test by experiment",
+    "An outside view"
+   ],
+   "answer": 0,
+   "explain": "It's fine as a starting point. As a full stop, it isn't.",
+   "feedback": [
+    null,
+    "Nobody tested it.",
+    "That would compare cases."
+   ],
+   "variants": [
+    {
+     "prompt": "Someone claims: “All swans are white.” What helps you more?",
+     "options": [
+      "Looking for a black one",
+      "Counting a thousand more",
+      "Asking who said it first"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "The next may be black.",
+      "That's for the footnote."
+     ],
+     "explain": "In 1697 Dutch sailors saw black swans in Australia."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "Why don't we feel the Earth moving at 67,000 miles an hour?",
+   "options": [
+    "Everything around us moves along evenly",
+    "The Earth is much too heavy to be felt",
+    "It stops moving while we're standing still"
+   ],
+   "answer": 0,
+   "explain": "As in a smooth airplane. Galileo explained it with a ship.",
+   "feedback": [
+    null,
+    "Weight has nothing to do with it.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tool",
+   "type": "choice",
+   "prompt": "What did it take besides genius?",
+   "options": [
+    "A new tool: the telescope",
+    "A royal order from Spain",
+    "A very long life in peace"
+   ],
+   "answer": 0,
+   "explain": "It had been invented in Holland in 1608. New tools often come before new ideas.",
+   "feedback": [
+    null,
+    "No.",
+    "He didn't get one."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "crank",
+   "type": "choice",
+   "prompt": "“They laughed at Galileo, and they laugh at me. So I'm right.” What's wrong with it?",
+   "options": [
+    "They laughed at many who were wrong",
+    "Nobody ever laughed at Galileo",
+    "Laughing people are always right"
+   ],
+   "answer": 0,
+   "explain": "We remember the one who was right. The survivors again.",
+   "feedback": [
+    null,
+    "Some did.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ein",
+   "type": "choice",
+   "prompt": "What would have been the **fairest** answer to Galileo in 1615?",
+   "options": [
+    "“Interesting. What would prove it for sure?”",
+    "“Everyone knows that you must be wrong”",
+    "“Great, we'll change all the books today”"
+   ],
+   "answer": 0,
+   "explain": "Open to it, and still strict.",
+   "feedback": [
+    null,
+    "Everyone knew it wrong.",
+    "A little too quick."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flat",
+   "type": "truefalse",
+   "prompt": "Before Galileo, educated people thought the Earth was flat.",
+   "answer": false,
+   "explain": "They'd known since the ancient Greeks that it's round. The quarrel was about whether it moves.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

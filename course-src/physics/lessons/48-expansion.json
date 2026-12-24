@@ -1,0 +1,743 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gap",
+   "type": "scene",
+   "title": "A gap in the bridge",
+   "alt": "A bridge deck with a toothed metal joint and a gap between its sections.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M17 104H137Q140 104 140 107V205Q140 208 137 208H17Q14 208 14 205V107Q14 104 17 104Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M203 104H323Q326 104 326 107V205Q326 208 323 208H203Q200 208 200 205V107Q200 104 203 104Z",
+     "color": "slate"
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M142 110H162Q164 110 164 112V117Q164 119 162 119H142Q140 119 140 117V112Q140 110 142 110ZM142 134H162Q164 134 164 136V141Q164 143 162 143H142Q140 143 140 141V136Q140 134 142 134ZM142 158H162Q164 158 164 160V165Q164 167 162 167H142Q140 167 140 165V160Q140 158 142 158ZM142 182H162Q164 182 164 184V189Q164 191 162 191H142Q140 191 140 189V184Q140 182 142 182Z",
+     "color": "white"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M178 122H198Q200 122 200 124V129Q200 131 198 131H178Q176 131 176 129V124Q176 122 178 122ZM178 146H198Q200 146 200 148V153Q200 155 198 155H178Q176 155 176 153V148Q176 146 178 146ZM178 170H198Q200 170 200 172V177Q200 179 198 179H178Q176 179 176 177V172Q176 170 178 170ZM178 194H198Q200 194 200 196V201Q200 203 198 203H178Q176 203 176 201V196Q176 194 178 194Z",
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 76,
+     "text": "seen from above",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drive over a long bridge and you hear it: *ka-dunk*. There's a gap in the road, with steel teeth across it."
+    },
+    {
+     "md": "On a cold winter day the gap is wide. In July it's nearly shut. Who's moving the bridge?",
+     "set": {
+      "b": {
+       "x": -20
+      },
+      "t2": {
+       "x": -20
+      },
+      "u": {
+       "text": "July: the gap closes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "type": "scene",
+   "title": "Hot things grow",
+   "alt": "Atoms in a bar jiggle harder when hot and take more room, so the bar gets longer.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       100
+      ],
+      [
+       88,
+       100
+      ],
+      [
+       116,
+       100
+      ],
+      [
+       144,
+       100
+      ],
+      [
+       172,
+       100
+      ],
+      [
+       200,
+       100
+      ],
+      [
+       228,
+       100
+      ],
+      [
+       60,
+       126
+      ],
+      [
+       88,
+       126
+      ],
+      [
+       116,
+       126
+      ],
+      [
+       144,
+       126
+      ],
+      [
+       172,
+       126
+      ],
+      [
+       200,
+       126
+      ],
+      [
+       228,
+       126
+      ],
+      [
+       60,
+       152
+      ],
+      [
+       88,
+       152
+      ],
+      [
+       116,
+       152
+      ],
+      [
+       144,
+       152
+      ],
+      [
+       172,
+       152
+      ],
+      [
+       200,
+       152
+      ],
+      [
+       228,
+       152
+      ]
+     ],
+     "n": 21,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       100
+      ],
+      [
+       93,
+       100
+      ],
+      [
+       126,
+       100
+      ],
+      [
+       159,
+       100
+      ],
+      [
+       192,
+       100
+      ],
+      [
+       225,
+       100
+      ],
+      [
+       258,
+       100
+      ],
+      [
+       60,
+       126
+      ],
+      [
+       93,
+       126
+      ],
+      [
+       126,
+       126
+      ],
+      [
+       159,
+       126
+      ],
+      [
+       192,
+       126
+      ],
+      [
+       225,
+       126
+      ],
+      [
+       258,
+       126
+      ],
+      [
+       60,
+       152
+      ],
+      [
+       93,
+       152
+      ],
+      [
+       126,
+       152
+      ],
+      [
+       159,
+       152
+      ],
+      [
+       192,
+       152
+      ],
+      [
+       225,
+       152
+      ],
+      [
+       258,
+       152
+      ]
+     ],
+     "n": 21,
+     "r": 9,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M48 70V180M240 70V180",
+     "color": "white",
+     "line": 2,
+     "o": 0.6
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "cool",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each atom in steel jiggles in its own spot."
+    },
+    {
+     "md": "Heat it, and each jiggles wider and shoves its neighbors a little farther off. The whole bar gets **longer**.",
+     "set": {
+      "c": {
+       "o": 0
+      },
+      "h": {
+       "o": 1
+      },
+      "t": {
+       "text": "hot (drawn far too big)"
+      }
+     }
+    },
+    {
+     "md": "It's a tiny change: steel grows about **1 millimeter for every 100 meters, for each degree** Celsius. On something long, that adds up.",
+     "set": {
+      "t": {
+       "text": "1 mm per 100 m per °C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rail",
+   "type": "input",
+   "prompt": "Steel grows 1 mm per 100 m per °C. A **{=n*100}-meter** bridge warms by **{=t} °C** from winter to summer. How many mm longer does it get?",
+   "answer": "=n*t",
+   "explain": "{=n} hundreds of meters × {=t} degrees = {=n*t} mm.",
+   "vars": {
+    "n": [
+     2,
+     5,
+     10
+    ],
+    "t": [
+     30,
+     40,
+     50
+    ]
+   },
+   "unit": "mm",
+   "mistakes": [
+    {
+     "answer": "=t",
+     "feedback": "That's for 100 meters."
+    }
+   ]
+  },
+  {
+   "id": "stuck",
+   "type": "scene",
+   "title": "And if it can't grow?",
+   "alt": "A rail held at both ends has nowhere to grow, so it bends sideways.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M17 80H37Q40 80 40 83V177Q40 180 37 180H17Q14 180 14 177V83Q14 80 17 80Z",
+     "color": "slate"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M303 80H323Q326 80 326 83V177Q326 180 323 180H303Q300 180 300 177V83Q300 80 303 80Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M40 130H300",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M40 130C110 130 110 90 170 90S230 130 300 130",
+     "color": "coral",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "a rail with no gaps",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now fix both ends so the rail can't get longer, and heat it."
+    },
+    {
+     "md": "It pushes on the ends with **huge** force, hundreds of tons in a rail. If the ends hold, the rail buckles sideways. Trains slow down on very hot days for this.",
+     "set": {
+      "r": {
+       "o": 0
+      },
+      "r2": {
+       "o": 1
+      },
+      "t": {
+       "text": "too hot: it buckles"
+      }
+     }
+    },
+    {
+     "md": "So engineers leave room: gaps in bridges, loops in steam pipes, sagging power lines, a strip of tar between slabs of concrete."
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "type": "choice",
+   "prompt": "Power lines sag more on a hot day because…",
+   "options": [
+    "the wires get a little longer",
+    "the wires get a little heavier",
+    "the poles lean toward each other"
+   ],
+   "answer": 0,
+   "explain": "And workers who hang them in summer must leave slack for winter, when they tighten.",
+   "feedback": [
+    null,
+    "Same metal, same weight.",
+    "The poles stay put."
+   ]
+  },
+  {
+   "id": "bi",
+   "type": "scene",
+   "title": "Put it to work",
+   "alt": "A strip of two metals. When warm, the brass side grows more, so the strip curls and breaks a contact.",
+   "items": [
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M60 120H240",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "d": "M60 128H240",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M60 120Q170 118 232 170",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M60 128Q166 128 224 176",
+     "color": "slate",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M43 96H59Q62 96 62 99V153Q62 156 59 156H43Q40 156 40 153V99Q40 96 43 96Z",
+     "color": "slate"
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 250,
+     "y": 112,
+     "r": 7,
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 150,
+     "y": 100,
+     "text": "brass grows more",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 150,
+     "y": 156,
+     "text": "steel grows less",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "cool: touching, heater on",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Glue a strip of brass to a strip of steel. Brass grows almost **twice** as much."
+    },
+    {
+     "md": "When it warms, the brass side gets longer and the strip has to **curl**. It lets go of the contact, and the heater clicks off. That's an old thermostat.",
+     "set": {
+      "a1": {
+       "o": 0
+      },
+      "a2": {
+       "o": 0
+      },
+      "n2": {
+       "o": 0
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t": {
+       "text": "warm: bent away, heater off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "jar",
+   "type": "choice",
+   "prompt": "A metal lid is stuck on a glass jar. You run hot water over it. Why does that help?",
+   "options": [
+    "The metal grows more than the glass",
+    "The glass grows more than the metal",
+    "The water makes the metal softer"
+   ],
+   "answer": 0,
+   "explain": "Metal grows about twice as much as glass, and it warms first.",
+   "feedback": [
+    null,
+    "Then it would jam tighter.",
+    "Hot tap water is nowhere near soft-metal hot."
+   ]
+  },
+  {
+   "id": "glass",
+   "type": "choice",
+   "prompt": "Boiling water poured into a thick cold glass can crack it. Why?",
+   "options": [
+    "The inside grows before the outside",
+    "The water is too heavy for the glass",
+    "The steam pushes the glass apart"
+   ],
+   "answer": 0,
+   "explain": "Glass passes heat slowly. The hot inside swells, and the cold outside is pulled until it cracks.",
+   "feedback": [
+    null,
+    "Cold water doesn't do it.",
+    "The steam escapes upward."
+   ]
+  },
+  {
+   "id": "water",
+   "type": "scene",
+   "title": "Water breaks the rule",
+   "alt": "Ice floats: water grows as it freezes. A pipe full of ice splits.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M48 90H292Q300 90 300 98V132Q300 140 292 140H48Q40 140 40 132V98Q40 90 48 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M53 98H287Q292 98 292 103V127Q292 132 287 132H53Q48 132 48 127V103Q48 98 53 98Z",
+     "color": "deep"
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "d": "M160 90L172 78L166 70M176 90L190 80",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 186,
+     "text": "water at 4 °C",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nearly everything shrinks as it cools. Water does too, until 4 °C. Then it starts to **grow**, and as it freezes it swells by 9%."
+    },
+    {
+     "md": "That's why ice floats, why frost breaks up roads, and why a frozen pipe **bursts**.",
+     "set": {
+      "ck": {
+       "o": 1
+      },
+      "i": {
+       "o": 0.95
+      },
+      "t": {
+       "text": "ice: 9% bigger"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Most things get {{longer}} when they warm. If they have no room to grow, they push with great {{force}}. Freezing water is odd: it {{swells}}.",
+   "distractors": [
+    "heavier",
+    "speed",
+    "shrinks"
+   ],
+   "explain": "So leave a gap.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What closes the gap in the bridge in July?",
+   "options": [
+    "The warm deck gets longer",
+    "The heavy traffic pushes it",
+    "The river pulls on the piers"
+   ],
+   "answer": 0,
+   "explain": "A 1-kilometer bridge can change by half a meter between winter and summer.",
+   "feedback": [
+    null,
+    "Traffic runs both ways, summer and winter.",
+    "Not by season."
+   ],
+   "review": false,
+   "label": "Back to the bridge"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "The Eiffel Tower is about 300 m tall. How many mm taller is it when 40 °C warmer? Steel: 1 mm per 100 m per °C.",
+   "answer": 120,
+   "explain": "3 × 40. About the width of a hand.",
+   "unit": "mm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A metal ring gets a smaller hole when you heat it.",
+   "answer": false,
+   "explain": "The hole grows along with everything else. That's how tight rings are fitted onto shafts: heat, slip on, let cool.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Dentists choose filling material that…",
+   "options": [
+    "grows about as much as a tooth does",
+    "never warms up in your mouth at all",
+    "grows much more than the tooth does"
+   ],
+   "answer": 0,
+   "explain": "Otherwise every hot coffee would work it loose or crack the tooth.",
+   "feedback": [
+    null,
+    "Everything warms.",
+    "That would crack it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which grows the most on a hot day?",
+   "options": [
+    "A 1 km steel pipe",
+    "A 1 m steel pipe",
+    "A 1 cm steel pipe"
+   ],
+   "answer": 0,
+   "explain": "The growth is a share of the length.",
+   "feedback": [
+    null,
+    "A thousandth as much.",
+    "Hardly at all."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Why does an unopened can of soda burst in the freezer?",
+   "options": [
+    "The water in it swells as it freezes",
+    "The metal shrinks tightly around it",
+    "The bubbles grow larger in the cold"
+   ],
+   "answer": 0,
+   "explain": "9% more room needed, and none to be had.",
+   "feedback": [
+    null,
+    "It shrinks only by hairs.",
+    "Gas shrinks in the cold."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Steel bars in concrete don't tear it apart in summer because…",
+   "options": [
+    "steel and concrete grow almost equally",
+    "steel is kept cool inside the concrete",
+    "concrete is soft enough to give way"
+   ],
+   "answer": 0,
+   "explain": "A lucky match that makes reinforced concrete possible.",
+   "feedback": [
+    null,
+    "It warms too, given time.",
+    "It would crack."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

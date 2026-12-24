@@ -1,0 +1,647 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cart",
+   "type": "scene",
+   "title": "Full cart, empty cart",
+   "alt": "An empty shopping cart and a full one, given the same push.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M14 114H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 100,
+     "y": 90,
+     "d": "M-34 -26H-24L-16 6H22L30 -20H-22M-15 16a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM11 16a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "f0",
+     "shape": "arrow",
+     "x": 14,
+     "y": 76,
+     "to": [
+      44,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "d0",
+     "shape": "dots",
+     "at": [
+      [
+       0,
+       0
+      ]
+     ],
+     "n": 0,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 100,
+     "y": 90,
+     "d": "M-17 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "m0",
+     "shape": "text",
+     "x": 100,
+     "y": 52,
+     "text": "10 kg",
+     "size": 14
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 100,
+     "y": 190,
+     "d": "M-34 -26H-24L-16 6H22L30 -20H-22M-15 16a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM11 16a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "f1",
+     "shape": "arrow",
+     "x": 14,
+     "y": 176,
+     "to": [
+      44,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "at": [
+      [
+       0,
+       0
+      ]
+     ],
+     "n": 0,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 100,
+     "y": 190,
+     "d": "M-17 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-8 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM1 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM10 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM19 -6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-17 -15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-8 -15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM1 -15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM10 -15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM19 -15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 100,
+     "y": 152,
+     "text": "50 kg",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two shopping carts, one nearly empty and one piled high. You give both the same push."
+    },
+    {
+     "md": "After a second the empty one is flying and the full one has barely moved. How much harder must you push the full one?",
+     "set": {
+      "c0": {
+       "x": 280
+      },
+      "l0": {
+       "x": 280
+      },
+      "m0": {
+       "x": 280
+      },
+      "c1": {
+       "x": 136
+      },
+      "l1": {
+       "x": 136
+      },
+      "m1": {
+       "x": 136
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "type": "scene",
+   "title": "Force, mass and acceleration",
+   "alt": "A block pushed by an arrow. One newton on one kilogram gives one meter per second squared.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 176H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 120,
+     "y": 150,
+     "d": "M-18 -24H18Q24 -24 24 -18V18Q24 24 18 24H-18Q-24 24 -24 18V-18Q-24 -24 -18 -24Z",
+     "color": "sand"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 120,
+     "y": 154.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 120,
+     "y": 102,
+     "d": "M-18 -24H18Q24 -24 24 -18V18Q24 24 18 24H-18Q-24 24 -24 18V-18Q-24 -24 -18 -24Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "b2t",
+     "shape": "text",
+     "x": 120,
+     "y": 106.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 36,
+     "y": 150,
+     "to": [
+      54,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 63,
+     "y": 138,
+     "text": "2 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "middle"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 158,
+     "y": 150,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 230,
+     "y": 155,
+     "text": "2 m/s²",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 19,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Mass** is how much stuff there is, in kilograms (kg). One kilogram is about 2 pounds. Push 1 kg with 2 newtons, and it gains 2 m/s every second."
+    },
+    {
+     "md": "Double the push, and the acceleration doubles.",
+     "set": {
+      "f": {
+       "s": 1.35,
+       "x": 18
+      },
+      "fl": {
+       "text": "4 N",
+       "x": 46
+      },
+      "a": {
+       "s": 1.5
+      },
+      "al": {
+       "text": "4 m/s²",
+       "x": 258
+      }
+     }
+    },
+    {
+     "md": "Keep that push but double the mass, and the acceleration halves again.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "b2t": {
+       "o": 1
+      },
+      "a": {
+       "s": 1
+      },
+      "al": {
+       "text": "2 m/s²",
+       "x": 230
+      }
+     }
+    },
+    {
+     "md": "Put together: **force = mass × acceleration**, or F = m × a. 2 kg × 2 m/s² = 4 N.",
+     "set": {
+      "r": {
+       "text": "F = m × a"
+      },
+      "n": {
+       "text": "4 N = 2 kg × 2 m/s²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "force",
+   "type": "input",
+   "prompt": "How much net force makes a **{=m} kg** cart gain **{=a} m/s** every second?",
+   "answer": "=m*a",
+   "explain": "F = m × a = {=m} × {=a} = {=m*a} N.",
+   "vars": {
+    "m": [
+     10,
+     20,
+     50
+    ],
+    "a": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "accel",
+   "type": "input",
+   "prompt": "A net force of **{=m*a} N** acts on a **{=m} kg** sled. What is its acceleration?",
+   "answer": "=a",
+   "explain": "a = F ÷ m = {=m*a} ÷ {=m} = {=a}.",
+   "hint": "Force = mass × acceleration. Turn it around: acceleration = force ÷ mass.",
+   "vars": {
+    "m": [
+     10,
+     20,
+     40
+    ],
+    "a": [
+     2,
+     3,
+     5
+    ]
+   },
+   "unit": "m/s²",
+   "mistakes": [
+    {
+     "answer": "=m*a*m",
+     "feedback": "Divide the force by the mass."
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "A pickup carries a load that doubles its total mass. With the same engine push, it now takes…",
+   "options": [
+    "twice as long to reach 60",
+    "half as long to reach 60",
+    "the same time to reach 60"
+   ],
+   "answer": 0,
+   "explain": "Same force, twice the mass: half the acceleration, so double the time.",
+   "feedback": [
+    null,
+    "More mass is harder to speed up.",
+    "The push is the same, but it has more to move."
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "scene",
+   "title": "What makes a car quick",
+   "alt": "A car and a truck with their mass, their force and their acceleration.",
+   "items": [
+    {
+     "id": "v0",
+     "shape": "path",
+     "x": 60,
+     "y": 70,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "v0w",
+     "shape": "path",
+     "x": 60,
+     "y": 70,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 60,
+     "y": 110,
+     "text": "1,500 kg",
+     "size": 14
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 180,
+     "y": 75,
+     "text": "6,000 N",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 276,
+     "y": 75,
+     "text": "4 m/s²",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "x": 60,
+     "y": 170,
+     "d": "M-39 -30H7Q12 -30 12 -25V5Q12 10 7 10H-39Q-44 10 -44 5V-25Q-44 -30 -39 -30ZM15 -20H28Q31 -20 33 -17L42 -5Q44 -3 44 0V7Q44 10 41 10H15Z",
+     "color": "sky"
+    },
+    {
+     "id": "v1w",
+     "shape": "path",
+     "x": 60,
+     "y": 170,
+     "d": "M-38 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-18 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM21 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 60,
+     "y": 210,
+     "text": "15,000 kg",
+     "size": 14
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 180,
+     "y": 175,
+     "text": "15,000 N",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 276,
+     "y": 175,
+     "text": "1 m/s²",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 180,
+     "y": 34,
+     "text": "push",
+     "size": 14
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 276,
+     "y": 34,
+     "text": "gains",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The truck's engine pushes harder: 15,000 newtons against the car's 6,000. Which one gains speed faster?"
+    },
+    {
+     "md": "Divide by the mass. Car: 6,000 ÷ 1,500 = **4 m/s²**. Truck: 15,000 ÷ 15,000 = **1 m/s²**.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "What counts is force **for each kilogram**. That's why a light motorcycle beats a powerful truck off the line."
+    }
+   ]
+  },
+  {
+   "id": "moto",
+   "type": "choice",
+   "prompt": "Which gains speed fastest?",
+   "options": [
+    "200 kg with a 1,600 N push",
+    "1,000 kg with a 4,000 N push",
+    "2,000 kg with a 6,000 N push"
+   ],
+   "answer": 0,
+   "explain": "1,600 ÷ 200 = 8 m/s². The others get 4 and 3.",
+   "feedback": [
+    null,
+    "4,000 ÷ 1,000 = 4.",
+    "6,000 ÷ 2,000 = 3. The biggest push, but the most to move."
+   ]
+  },
+  {
+   "id": "brake",
+   "type": "input",
+   "prompt": "A **1,000 kg** car brakes at **{=a} m/s²**. How many newtons do its brakes need?",
+   "answer": "=1000*a",
+   "explain": "1,000 × {=a} = {=1000*a} N, pointing backward.",
+   "vars": {
+    "a": [
+     5,
+     6,
+     8
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Force = {{mass}} × {{acceleration}}. The same push on twice the mass gives {{half}} the acceleration.",
+   "distractors": [
+    "speed",
+    "double"
+   ],
+   "explain": "This is Newton's second law, the most used line in engineering.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "input",
+   "prompt": "The empty cart is **10 kg**, the full one **50 kg**. How many times harder must you push the full one to get it moving just as briskly?",
+   "answer": 5,
+   "explain": "Same acceleration with 5 times the mass needs 5 times the force.",
+   "review": false,
+   "label": "Back to the store",
+   "unit": "times"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 2 kg ball is kicked with a net force of 60 N. What's its acceleration?",
+   "answer": 30,
+   "explain": "60 ÷ 2 = 30.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "An 80 kg skater speeds up at 2 m/s². What net force is that?",
+   "answer": 160,
+   "explain": "80 × 2 = 160.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Race cars are made as light as the rules allow because…",
+   "options": [
+    "less mass gains more speed from the same push",
+    "light cars feel less pull from the engine",
+    "less mass makes the engine push harder"
+   ],
+   "answer": 0,
+   "explain": "Acceleration is force ÷ mass. Shrink the mass and it grows.",
+   "feedback": [
+    null,
+    "The push is the same.",
+    "The engine doesn't know the car's mass."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A 10 N push and a 10 N friction act on a 5 kg box, opposite ways. Its acceleration is…",
+   "options": [
+    "0 m/s²",
+    "2 m/s²",
+    "4 m/s²"
+   ],
+   "answer": 0,
+   "explain": "Use the **net** force: 10 − 10 = 0.",
+   "feedback": [
+    null,
+    "That forgets the friction.",
+    "They point opposite ways, so they don't add."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A rocket's net push is 3,000 N and it gains 10 m/s each second. What's its mass?",
+   "answer": 300,
+   "explain": "m = F ÷ a = 3,000 ÷ 10.",
+   "unit": "kg",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Something with more mass is harder to stop as well as harder to start.",
+   "answer": true,
+   "explain": "Stopping is an acceleration too, and F = m × a doesn't care which way.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

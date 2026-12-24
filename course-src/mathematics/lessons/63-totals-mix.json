@@ -1,0 +1,249 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pool",
+   "type": "scene",
+   "title": "Pool day",
+   "alt": "A swimming pool being filled by a hose.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M50 128H290Q300 128 300 138V196Q300 206 290 206H50Q40 206 40 196V138Q40 128 50 128Z",
+     "color": "sky"
+    },
+    {
+     "id": "wl",
+     "shape": "path",
+     "d": "M34 96V196Q34 212 50 212H290Q306 212 306 196V96",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "hs",
+     "shape": "path",
+     "d": "M320 40H262Q246 40 246 56V74",
+     "color": "leaf",
+     "line": 9
+    },
+    {
+     "id": "fl",
+     "shape": "flow",
+     "x": 246,
+     "y": 80,
+     "to": [
+      0,
+      44
+     ],
+     "color": "sky",
+     "size": 5,
+     "count": 3
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "a new pool, start to finish",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Filling a pool, keeping it clean, and getting everyone home. Lots of rates, and lots of totals."
+    },
+    {
+     "md": "Every question uses this unit: areas under graphs, slices, running a slope backward, volumes and endless sums."
+    }
+   ]
+  },
+  {
+   "id": "fill",
+   "type": "input",
+   "prompt": "The hose runs at 10 gallons a minute for 30 minutes, then 20 gallons a minute for 15. How many gallons is that?",
+   "answer": 600,
+   "explain": "300 + 300.",
+   "unit": "gallons"
+  },
+  {
+   "id": "open",
+   "type": "input",
+   "prompt": "A valve opens steadily from 0 to 40 gallons a minute over 6 minutes. How many gallons come through?",
+   "answer": 120,
+   "explain": "A triangle: half of 6 × 40.",
+   "unit": "gallons",
+   "mistakes": [
+    {
+     "answer": 240,
+     "feedback": "That's the full box. The flow was still building."
+    }
+   ]
+  },
+  {
+   "id": "anti2",
+   "type": "input",
+   "prompt": "Which function has the slope 8x?",
+   "answer": "4x^2",
+   "explain": "8x² ÷ 2.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "That's the slope of 8x. Go the other way."
+    }
+   ],
+   "math": true
+  },
+  {
+   "id": "drain",
+   "type": "input",
+   "prompt": "The pool drains at 2t gallons a minute, so t² gallons are gone by minute t. How many drain between minutes 5 and 10?",
+   "answer": 75,
+   "explain": "100 − 25.",
+   "unit": "gallons"
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "A second pool is twice as long, twice as wide and twice as deep. How much more water does it need?",
+   "options": [
+    "8 times as much",
+    "2 times as much",
+    "6 times as much"
+   ],
+   "answer": 0,
+   "explain": "2 × 2 × 2.",
+   "feedback": [
+    null,
+    "It's bigger in all three directions.",
+    "Multiply the 2s, don't add them."
+   ]
+  },
+  {
+   "id": "chlorine",
+   "type": "input",
+   "prompt": "Each day you add 30 grams of cleaner, and half of what's there breaks down overnight. What level does it settle near, just after adding?",
+   "answer": 60,
+   "explain": "30 × 2.",
+   "unit": "grams"
+  },
+  {
+   "id": "integral-steps",
+   "type": "order",
+   "prompt": "Put the steps in order: finding an exact area under a curve.",
+   "items": [
+    "Find a function whose slope is the curve",
+    "Put in the end value",
+    "Put in the start value",
+    "Subtract: end minus start"
+   ],
+   "explain": "The fundamental theorem, step by step.",
+   "review": false
+  },
+  {
+   "id": "curved",
+   "type": "choice",
+   "prompt": "The pool's side is curved. How do you find its area?",
+   "options": [
+    "Add up thin strips across it",
+    "Length × width",
+    "Measure around the edge"
+   ],
+   "answer": 0,
+   "explain": "Slices work for any shape.",
+   "feedback": [
+    null,
+    "That's only right for a rectangle.",
+    "That gives you the fence, not the water."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is the area under y = 4 from x = 0 to x = 7?",
+   "answer": 28,
+   "explain": "A rectangle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What does 1 + ½ + ¼ + ⅛ + … add up to?",
+   "answer": 2,
+   "explain": "1 ÷ (1 − ½).",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Slopes and areas…",
+   "options": [
+    "undo each other",
+    "are always equal",
+    "have nothing to do with each other"
+   ],
+   "answer": 0,
+   "explain": "The fundamental theorem.",
+   "feedback": [
+    null,
+    "They're opposites, not equals.",
+    "They're the two halves of calculus."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A cylinder holds 21 cups. A cone of the same width and height holds how many?",
+   "answer": 7,
+   "explain": "A third.",
+   "unit": "cups",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "The ∫ sign means…",
+   "options": [
+    "add up the slices",
+    "find the slope",
+    "multiply everything"
+   ],
+   "answer": 0,
+   "explain": "A stretched S, for sum.",
+   "feedback": [
+    null,
+    "That's the derivative.",
+    "Each slice is a product, but then they're added."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Area below the axis on a speed graph means you slowed down.",
+   "answer": false,
+   "explain": "It means going backward.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "What is the area under y = 2x from 0 to 6? (x² has the slope 2x.)",
+   "answer": 36,
+   "explain": "6².",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

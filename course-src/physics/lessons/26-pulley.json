@@ -1,0 +1,714 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sail",
+   "type": "scene",
+   "title": "One person, one engine",
+   "alt": "A person pulling a rope that lifts a heavy engine block through pulleys.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M43 20H297Q300 20 300 23V29Q300 32 297 32H43Q40 32 40 29V23Q40 20 43 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 130,
+     "y": 170,
+     "d": "M-39 -30H39Q45 -30 45 -24V24Q45 30 39 30H-39Q-45 30 -45 24V-24Q-45 -30 -39 -30Z",
+     "color": "slate"
+    },
+    {
+     "id": "et",
+     "shape": "text",
+     "x": 130,
+     "y": 174.9,
+     "text": "150 kg",
+     "size": 14
+    },
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M112 60V120M148 60V120M148 60L240 150",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 130,
+     "y": 60,
+     "r": 18,
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 130,
+     "y": 122,
+     "r": 18,
+     "color": "sky"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 252,
+     "y": 180,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M200 202H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 100,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A mechanic lifts a 150 kg engine out of a car alone, with one hand on a rope."
+    },
+    {
+     "md": "The engine weighs 1,500 newtons, far more than they could pull. How does the rope help?",
+     "set": {
+      "t": {
+       "text": "1,500 N?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "type": "scene",
+   "title": "Ropes share the load",
+   "alt": "One pulley on the ceiling: pull 1,200 newtons. With a second, moving pulley, two ropes hold the load, so pull 600.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M23 14H317Q320 14 320 17V21Q320 24 317 24H23Q20 24 20 21V17Q20 14 23 14Z",
+     "color": "slate"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M92 60V170M56 60V150",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 74,
+     "y": 56,
+     "r": 18,
+     "color": "sky"
+    },
+    {
+     "id": "la",
+     "shape": "path",
+     "x": 56,
+     "y": 172,
+     "d": "M-24 -22H24Q30 -22 30 -16V16Q30 22 24 22H-24Q-30 22 -30 16V-16Q-30 -22 -24 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "lat",
+     "shape": "text",
+     "x": 56,
+     "y": 176.6,
+     "text": "1,200 N",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "fa",
+     "shape": "arrow",
+     "x": 92,
+     "y": 170,
+     "to": [
+      0,
+      40
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 92,
+     "y": 236,
+     "text": "pull 1,200",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M196 24V130M232 60V130M268 60V170",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 250,
+     "y": 56,
+     "r": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 214,
+     "y": 130,
+     "r": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "path",
+     "x": 214,
+     "y": 186,
+     "d": "M-24 -22H24Q30 -22 30 -16V16Q30 22 24 22H-24Q-30 22 -30 16V-16Q-30 -22 -24 -22Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "lbt",
+     "shape": "text",
+     "x": 214,
+     "y": 190.6,
+     "text": "1,200 N",
+     "size": 13,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "hk",
+     "shape": "path",
+     "d": "M214 148V166",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "fb",
+     "shape": "arrow",
+     "x": 268,
+     "y": 170,
+     "to": [
+      0,
+      40
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 276,
+     "y": 236,
+     "text": "pull 600",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One wheel on the ceiling only turns the rope around. You still pull with the full 1,200 newtons, but **down**, which is easier."
+    },
+    {
+     "md": "Add a second pulley that moves **with the load**. Now two stretches of rope hold it up, and each carries half: 600. You pull on one of them.",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "lbt": {
+       "o": 1
+      },
+      "hk": {
+       "o": 1
+      },
+      "fb": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "input",
+   "prompt": "**Two** stretches of rope hold up a **{=w} N** load. How hard do you pull, without friction?",
+   "answer": "=w/2",
+   "explain": "They share it: {=w} ÷ 2 = {=w/2}.",
+   "vars": {
+    "w": [
+     400,
+     1000,
+     1600
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "catch",
+   "type": "scene",
+   "title": "What it costs",
+   "alt": "To lift the load 1 meter, both ropes must shorten by a meter, so you pull 2 meters.",
+   "items": [
+    {
+     "id": "ru",
+     "shape": "path",
+     "d": "M60 210V80M54 210H66M54 145H66M54 80H66",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 130,
+     "y": 188,
+     "d": "M-24 -22H24Q30 -22 30 -16V16Q30 22 24 22H-24Q-30 22 -30 16V-16Q-30 -22 -24 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 130,
+     "y": 192.6,
+     "text": "1,200 N",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "lm",
+     "shape": "text",
+     "x": 36,
+     "y": 150,
+     "text": "1 m",
+     "size": 15
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 250,
+     "y": 60,
+     "to": [
+      0,
+      60
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 262,
+     "y": 96,
+     "text": "",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "w1",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Half the force sounds free. Lift the load 1 meter, and watch your hand."
+    },
+    {
+     "md": "Both ropes have to get 1 meter shorter, so you pull in **2 meters** of rope.",
+     "set": {
+      "l": {
+       "y": 123
+      },
+      "lt": {
+       "y": 128
+      },
+      "lm": {
+       "y": 180
+      },
+      "f": {
+       "s": 2
+      },
+      "ft": {
+       "text": "2 m"
+      }
+     }
+    },
+    {
+     "md": "600 N × 2 m = 1,200 N × 1 m. **Same work.** You swap strength for rope, as with the ramp.",
+     "set": {
+      "w1": {
+       "text": "600 × 2 = 1,200 × 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rope",
+   "type": "input",
+   "prompt": "Four stretches of rope hold a load. You lift it **{=h} meters**. How many meters of rope do you pull in?",
+   "answer": "=4*h",
+   "explain": "Each of the 4 stretches gets {=h} m shorter: 4 × {=h} = {=4*h}.",
+   "vars": {
+    "h": [
+     1,
+     2,
+     3
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "ma",
+   "type": "scene",
+   "title": "Counting ropes",
+   "alt": "Load 1,500 newtons. With 1 rope 1,500, 2 ropes 750, 5 ropes 300.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M66 40V120",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 66,
+     "y": 142,
+     "d": "M-29 -22H29Q35 -22 35 -16V16Q35 22 29 22H-29Q-35 22 -35 16V-16Q-35 -22 -29 -22Z",
+     "color": "slate"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 66,
+     "y": 192,
+     "text": "1 rope",
+     "size": 15
+    },
+    {
+     "id": "f0",
+     "shape": "text",
+     "x": 66,
+     "y": 218,
+     "text": "1,500 N",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M164.5 40V120M175.5 40V120",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 170,
+     "y": 142,
+     "d": "M-29 -22H29Q35 -22 35 -16V16Q35 22 29 22H-29Q-35 22 -35 16V-16Q-35 -22 -29 -22Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "2 ropes",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "f1",
+     "shape": "text",
+     "x": 170,
+     "y": 218,
+     "text": "750 N",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M252 40V120M263 40V120M274 40V120M285 40V120M296 40V120",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 274,
+     "y": 142,
+     "d": "M-29 -22H29Q35 -22 35 -16V16Q35 22 29 22H-29Q-35 22 -35 16V-16Q-35 -22 -29 -22Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 274,
+     "y": 192,
+     "text": "5 ropes",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "text",
+     "x": 274,
+     "y": 218,
+     "text": "300 N",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M23 30H317Q320 30 320 33V37Q320 40 317 40H23Q20 40 20 37V33Q20 30 23 30Z",
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "So you can choose how strong to be. Just count the ropes holding the load."
+    },
+    {
+     "md": "With 5, the mechanic's 1,500-newton engine needs only 300 newtons, a pull most adults can manage.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "f2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "How many times a machine multiplies your force is its **mechanical advantage**. Here it's 5."
+    }
+   ]
+  },
+  {
+   "id": "ma-q",
+   "type": "input",
+   "prompt": "A hoist has a mechanical advantage of **{=n}**. What load can a **{=f} N** pull hold up?",
+   "answer": "=n*f",
+   "explain": "{=n} × {=f} = {=n*f} N.",
+   "vars": {
+    "n": [
+     3,
+     4,
+     6
+    ],
+    "f": [
+     100,
+     200,
+     300
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "why-not",
+   "type": "choice",
+   "prompt": "Why not use a hoist with 100 ropes?",
+   "options": [
+    "You'd pull in 100 meters for each meter up",
+    "The load would become 100 times as heavy",
+    "It would create energy, which can't be done"
+   ],
+   "answer": 0,
+   "explain": "And every pulley adds friction, so past a point it's not worth it.",
+   "feedback": [
+    null,
+    "The load never changes.",
+    "The work stays the same, so no rule is broken. It's just slow."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "The more stretches of {{rope}} hold a load, the {{less}} you pull, and the {{farther}} you pull it.",
+   "distractors": [
+    "more",
+    "faster"
+   ],
+   "explain": "Force goes down, distance goes up, work stays the same.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How does the mechanic lift a 1,500 N engine by hand?",
+   "options": [
+    "Several ropes share its weight",
+    "The pulleys make it weigh less",
+    "The pulleys add energy of their own"
+   ],
+   "answer": 0,
+   "explain": "Five stretches carry 300 newtons each, and they pull on just one.",
+   "feedback": [
+    null,
+    "It weighs the same. The ceiling now carries it all.",
+    "Every joule still comes from the mechanic."
+   ],
+   "review": false,
+   "label": "Back to the garage"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Three stretches of rope hold a 900 N load. How hard do you pull?",
+   "answer": 300,
+   "explain": "900 ÷ 3.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A flagpole has one pulley at the top. What does it do for you?",
+   "options": [
+    "Lets you pull down to lift the flag",
+    "Halves the pull needed for the flag",
+    "Makes the flag rise twice as fast"
+   ],
+   "answer": 0,
+   "explain": "It only turns the rope around.",
+   "feedback": [
+    null,
+    "One rope holds the flag, so no halving.",
+    "Rope in equals flag up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A lever lifts a rock with a fifth of the force. Your hand moves…",
+   "options": [
+    "five times as far as the rock",
+    "a fifth as far as the rock",
+    "exactly as far as the rock"
+   ],
+   "answer": 0,
+   "explain": "Same deal: less force, more distance.",
+   "feedback": [
+    null,
+    "That would be less force **and** less distance: free energy.",
+    "Then the force would be the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "You pull 6 meters of rope to raise a load 2 meters. How many ropes hold it?",
+   "answer": 3,
+   "explain": "6 ÷ 2 = 3.",
+   "unit": "ropes",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A pulley system reduces the work needed to lift something.",
+   "answer": false,
+   "explain": "It cuts the force and lengthens the pull. The work is the same, plus a bit for friction.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which of these also trades distance for force?",
+   "options": [
+    "A car jack",
+    "A flashlight",
+    "A mirror"
+   ],
+   "answer": 0,
+   "explain": "Many strokes of the handle raise the car an inch.",
+   "feedback": [
+    null,
+    "It turns electricity into light.",
+    "It just turns light around."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

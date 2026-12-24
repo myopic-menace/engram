@@ -1,0 +1,535 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "last",
+   "type": "scene",
+   "title": "You have one match left",
+   "alt": "A single match beside a heap of twigs.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 180L118 122",
+     "color": "sand",
+     "line": 7
+    },
+    {
+     "id": "mh",
+     "shape": "ball",
+     "x": 120,
+     "y": 120,
+     "r": 9,
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 210,
+     "y": 90,
+     "text": "One match",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V246Q340 250 336 250H4Q0 250 0 246V226Q0 222 4 222Z",
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The wind picks up. Your fingers are stiff. This one has to work."
+    },
+    {
+     "md": "People fail here because they light first and arrange later. What has to be ready before you strike it?",
+     "set": {
+      "n": {
+       "text": "What's ready?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "teepee",
+   "type": "scene",
+   "title": "Build it so the flame climbs",
+   "alt": "A teepee of twigs over tinder with a gap on the windy side.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V246Q340 250 336 250H4Q0 250 0 246V226Q0 222 4 222Z",
+     "color": "slate"
+    },
+    {
+     "id": "ti",
+     "shape": "dots",
+     "color": "amber",
+     "r": 3,
+     "n": 22,
+     "max": 22,
+     "box": [
+      144,
+      186,
+      54,
+      30
+     ]
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M206 220L170 106",
+     "color": "sand",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 220L170 106",
+     "color": "sand",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M252 220L170 106",
+     "color": "sand",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M124 220L170 106",
+     "color": "sand",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 220L170 106",
+     "color": "sand",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "flow",
+     "x": 12,
+     "y": 180,
+     "to": [
+      96,
+      0
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "lw",
+     "shape": "text",
+     "x": 58,
+     "y": 160,
+     "text": "Wind",
+     "size": 14,
+     "o": 0,
+     "color": "sky"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 168,
+     "y": 184,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "A fist of tinder",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A loose ball of tinder, as big as your fist, on something dry."
+    },
+    {
+     "md": "Thin twigs around it like a **teepee**. Flames climb, so the wood has to be **over** them. Leave a door.",
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "k4": {
+       "o": 1
+      },
+      "n": {
+       "text": "Twigs over it, with a door"
+      }
+     }
+    },
+    {
+     "md": "Put the door on the **windy** side, and kneel there with your body as a wall. A soft breeze then pushes the flame into the twigs.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "lw": {
+       "o": 1
+      },
+      "n": {
+       "text": "Door toward the wind"
+      }
+     }
+    },
+    {
+     "md": "Light the tinder at the **bottom**, and hold the match with its head down. Add twigs one at a time, never a handful.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "w": {
+       "o": 0
+      },
+      "lw": {
+       "o": 0
+      },
+      "n": {
+       "text": "Light it low"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "over",
+   "type": "choice",
+   "prompt": "Why does the kindling go over the flame and not beside it?",
+   "options": [
+    "Heat rises, so flames climb",
+    "It keeps the rain off the match",
+    "It hides the flame from the wind"
+   ],
+   "answer": 0,
+   "explain": "An inch higher is much hotter than an inch to the side.",
+   "feedback": [
+    null,
+    "It may, a little. The climb is what counts.",
+    "The wind goes right through it."
+   ],
+   "pic": {
+    "scene": "teepee",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "door",
+   "type": "choice",
+   "prompt": "Which side do you light it from?",
+   "options": [
+    "The windy side, with your back as a wall",
+    "The side away from the wind",
+    "From the top, so it burns down slowly"
+   ],
+   "answer": 0,
+   "explain": "The breeze carries the flame into the wood.",
+   "feedback": [
+    null,
+    "It would blow the flame away from the wood and at you.",
+    "A match on top heats only air."
+   ],
+   "pic": {
+    "scene": "teepee",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "w": {
+     "o": 1
+    },
+    "lw": {
+     "o": 1
+    },
+    "n": {
+     "text": "Door toward the wind"
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "You have one match. Put everything in order.",
+   "items": [
+    "Collect tinder, kindling and logs",
+    "Build the teepee with a door",
+    "Kneel with your back to the wind",
+    "Strike, head down, and light it low",
+    "Feed it twig by twig"
+   ],
+   "explain": "The match is step four, not step one."
+  },
+  {
+   "id": "ferro",
+   "type": "scene",
+   "title": "Sparks that work wet",
+   "alt": "A dark metal rod touching tinder with a scraper pulling sparks from it.",
+   "items": [
+    {
+     "id": "ti",
+     "shape": "dots",
+     "color": "amber",
+     "r": 3,
+     "n": 26,
+     "max": 26,
+     "box": [
+      190,
+      160,
+      90,
+      40
+     ]
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 90L206 176",
+     "color": "slate",
+     "line": 14
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 90L104 140",
+     "color": "white",
+     "line": 7
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 96,
+     "y": 70,
+     "to": [
+      -46,
+      -28
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "sp",
+     "shape": "dots",
+     "color": "amber",
+     "r": 5,
+     "n": 0,
+     "max": 10,
+     "box": [
+      150,
+      130,
+      70,
+      50
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 236,
+     "y": 60,
+     "text": "Ferro rod",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Matches get wet and lighters run dry. A **ferro rod** is a metal stick that throws sparks of about 5,000 degrees, wet or dry."
+    },
+    {
+     "md": "Press its tip into the tinder. Hold the scraper **still** and pull the **rod back**. That way you don't knock over your tinder.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "sp": {
+       "n": 10
+      },
+      "n": {
+       "text": "Pull the rod back"
+      }
+     }
+    },
+    {
+     "md": "Sparks last less than a second. They only catch in very **fine, fluffy** tinder. So carry three ways to make fire, in different pockets.",
+     "set": {
+      "n": {
+       "text": "Lighter, matches, rod"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rod",
+   "type": "choice",
+   "prompt": "With a ferro rod, what moves?",
+   "options": [
+    "The rod, pulled back",
+    "The scraper, pushed forward",
+    "Both, as fast as possible"
+   ],
+   "answer": 0,
+   "explain": "The scraper stays right over the tinder.",
+   "feedback": [
+    null,
+    "It hits your tinder pile and scatters it.",
+    "Aim beats speed."
+   ],
+   "pic": {
+    "scene": "ferro",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "o": 1
+    },
+    "sp": {
+     "n": 10
+    },
+    "n": {
+     "text": "Pull the rod back"
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Have {{everything}} ready first. Light it {{low}}, on the {{windy}} side, and feed it slowly.",
+   "distractors": [
+    "one log",
+    "high"
+   ],
+   "explain": "Get ready, then strike."
+  },
+  {
+   "id": "fuzz",
+   "type": "choice",
+   "prompt": "Sparks from the rod land on a twig and die. What do you change?",
+   "options": [
+    "Use finer, fluffier tinder",
+    "Use a thicker twig",
+    "Strike from farther away"
+   ],
+   "answer": 0,
+   "explain": "Dryer lint or shredded bark catches a spark.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "three",
+   "type": "choice",
+   "prompt": "Why carry three ways to make fire?",
+   "options": [
+    "One gets lost, one gets wet",
+    "Three of them make a hotter flame",
+    "Rangers require three of them by law"
+   ],
+   "answer": 0,
+   "explain": "Two is one, and one is none.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "handful",
+   "type": "choice",
+   "prompt": "The twigs are crackling. You throw on a whole handful. What happens?",
+   "options": [
+    "It loses its air and dies down",
+    "It burns three times as high",
+    "Nothing at all changes"
+   ],
+   "answer": 0,
+   "explain": "One at a time until it roars.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gas",
+   "type": "choice",
+   "prompt": "Can you help it along with gasoline?",
+   "options": [
+    "Never, the vapor explodes",
+    "Yes, with just a capful",
+    "Yes, before you light it"
+   ],
+   "answer": 0,
+   "explain": "It's one of the most common causes of campfire burns.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold",
+   "type": "choice",
+   "prompt": "Your lighter won't light in the cold. What do you do?",
+   "options": [
+    "Warm it in your armpit",
+    "Shake it hard",
+    "Dip it in water"
+   ],
+   "answer": 0,
+   "explain": "The gas needs a bit of warmth to flow.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wet-rod",
+   "type": "truefalse",
+   "prompt": "A ferro rod still works after it has been in water.",
+   "answer": true,
+   "explain": "Wipe it and scrape. Your tinder has to be dry, though.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

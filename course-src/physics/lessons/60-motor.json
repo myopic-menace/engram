@@ -1,0 +1,594 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "drill",
+   "type": "scene",
+   "title": "It just wants to spin",
+   "alt": "A cordless drill beside a battery, a coil of wire and a magnet.",
+   "items": [
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M104 70H226Q240 70 240 84V106Q240 120 226 120H104Q90 120 90 106V84Q90 70 104 70ZM118 116H142Q150 116 150 124V192Q150 200 142 200H118Q110 200 110 192V124Q110 116 118 116ZM106 190H156Q162 190 162 196V210Q162 216 156 216H106Q100 216 100 210V196Q100 190 106 190Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M240 90H262V84L306 95L262 106V100H240Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M258 80A30 30 0 1 1 273.7 123.2M279 130.5L273.7 123.2L282.5 121",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "inside: wire, magnets, a battery",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pull the trigger on a cordless drill. A battery just pushes charge around a wire."
+    },
+    {
+     "md": "So how does a **push along a wire** turn into something that spins hard enough to drive a screw through oak?"
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "type": "scene",
+   "title": "A current makes a magnet",
+   "alt": "A coil of wire with current through it has a north and a south end, just like a bar magnet.",
+   "items": [
+    {
+     "id": "co",
+     "shape": "path",
+     "d": "M64 112H264Q268 112 268 116V132Q268 136 264 136H64Q60 136 60 132V116Q60 112 64 112Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M80 150C80 90 104 90 104 150M104 150C104 90 128 90 128 150M128 150C128 90 152 90 152 150M152 150C152 90 176 90 176 150M176 150C176 90 200 90 200 150M200 150C200 90 224 90 224 150M224 150C224 90 248 90 248 150",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 40,
+     "y": 136,
+     "text": "N",
+     "size": 20,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 300,
+     "y": 136,
+     "text": "S",
+     "size": 20,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "a coil, current off",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1820 a teacher noticed a compass needle twitch beside a wire. Electric current makes **magnetism**. Wind the wire into a coil, and it adds up."
+    },
+    {
+     "md": "Switch it on, and the coil has a north and a south end, like any magnet. Switch off: gone. Reverse the current, and north and south **swap**.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "s": {
+       "o": 1
+      },
+      "t": {
+       "text": "current on: a magnet"
+      }
+     }
+    },
+    {
+     "md": "Slip an iron core inside and it's hundreds of times stronger. That's an **electromagnet**. It can lift a car, and drop it at the flick of a switch.",
+     "set": {
+      "co": {
+       "o": 1
+      },
+      "t": {
+       "text": "with an iron core"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "type": "choice",
+   "prompt": "What makes an electromagnet stronger?",
+   "options": [
+    "More turns of wire, and more current",
+    "A longer wire laid out in a straight line",
+    "A plastic core instead of an iron one"
+   ],
+   "answer": 0,
+   "explain": "Each turn adds its bit, and each amp makes every turn stronger.",
+   "feedback": [
+    null,
+    "Straightened out, the effect spreads thin.",
+    "Plastic does nothing for it."
+   ]
+  },
+  {
+   "id": "spin",
+   "type": "scene",
+   "title": "Push, turn, flip",
+   "alt": "A coil between two magnets: its north side is pushed around by the fixed north magnet until the current is flipped.",
+   "items": [
+    {
+     "id": "mn",
+     "shape": "path",
+     "d": "M25 80H65Q70 80 70 85V175Q70 180 65 180H25Q20 180 20 175V85Q20 80 25 80Z",
+     "color": "coral"
+    },
+    {
+     "id": "mnt",
+     "shape": "text",
+     "x": 45,
+     "y": 136,
+     "text": "N",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "ms",
+     "shape": "path",
+     "d": "M275 80H315Q320 80 320 85V175Q320 180 315 180H275Q270 180 270 175V85Q270 80 275 80Z",
+     "color": "sky"
+    },
+    {
+     "id": "mst",
+     "shape": "text",
+     "x": 295,
+     "y": 136,
+     "text": "S",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-65 -14H-5Q0 -14 0 -9V9Q0 14 -5 14H-65Q-70 14 -70 9V-9Q-70 -14 -65 -14Z",
+     "color": "coral"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M5 -14H65Q70 -14 70 -9V9Q70 14 65 14H5Q0 14 0 9V-9Q0 -14 5 -14Z",
+     "color": "sky"
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-65 -14H-5Q0 -14 0 -9V9Q0 14 -5 14H-65Q-70 14 -70 9V-9Q-70 -14 -65 -14Z",
+     "color": "coral",
+     "o": 0,
+     "rot": -10
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M5 -14H65Q70 -14 70 -9V9Q70 14 65 14H5Q0 14 0 9V-9Q0 -14 5 -14Z",
+     "color": "sky",
+     "o": 0,
+     "rot": -10
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 8,
+     "color": "white"
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M93.8 86A88 88 0 0 1 154.7 43.3M146.5 39.6L154.7 43.3L148.3 49.6",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M246.2 174A88 88 0 0 1 185.3 216.7M193.5 220.4L185.3 216.7L191.7 210.4",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "like poles push apart",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now put the coil on an axle, between two fixed magnets. Its north end faces north. Like poles **push apart**, so it swings away."
+    },
+    {
+     "md": "Its north is drawn to the fixed south. A half turn, and it would stop there, stuck.",
+     "set": {
+      "c": {
+       "rot": 170
+      },
+      "c2": {
+       "rot": 170
+      },
+      "t1": {
+       "o": 0
+      },
+      "t2": {
+       "o": 0
+      },
+      "t": {
+       "text": "opposite poles: it wants to stay"
+      }
+     }
+    },
+    {
+     "md": "Unless you **flip the current** at that very moment. Now north faces north again, and it gets pushed on. Flip every half turn, and it never stops.",
+     "set": {
+      "c": {
+       "o": 0
+      },
+      "c2": {
+       "o": 0
+      },
+      "e": {
+       "o": 1
+      },
+      "e2": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t": {
+       "text": "flip the current: pushed on again"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flip",
+   "type": "choice",
+   "prompt": "What would a simple motor do if the current never flipped?",
+   "options": [
+    "Turn halfway and stop",
+    "Spin at double the speed",
+    "Spin the opposite way"
+   ],
+   "answer": 0,
+   "explain": "It would settle with north next to south, like a compass needle.",
+   "feedback": [
+    null,
+    "Nothing would keep pushing it on.",
+    "It would swing once and stay."
+   ]
+  },
+  {
+   "id": "rev",
+   "type": "choice",
+   "prompt": "How can a drill run backward?",
+   "options": [
+    "Reverse the battery's connection",
+    "Turn down the battery's voltage",
+    "Use a longer coil on the inside"
+   ],
+   "answer": 0,
+   "explain": "Reverse the current, and every push reverses.",
+   "feedback": [
+    null,
+    "That only slows it.",
+    "That's not something a switch can do."
+   ]
+  },
+  {
+   "id": "force",
+   "type": "scene",
+   "title": "Where the strength comes from",
+   "alt": "Force on a wire equals field strength times current times length.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 50,
+     "y": 76,
+     "text": "stronger magnets",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 290,
+     "y": 76,
+     "text": "× 2",
+     "size": 19,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 50,
+     "y": 120,
+     "text": "more current",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 290,
+     "y": 120,
+     "text": "× 2",
+     "size": 19,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 50,
+     "y": 164,
+     "text": "more turns of wire",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 290,
+     "y": 164,
+     "text": "× 2",
+     "size": 19,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The twist of a motor grows in step with three things. Stronger magnets."
+    },
+    {
+     "md": "More current. More turns of wire. Double all three, and the motor twists **8 times** as hard.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t": {
+       "text": "twist × 8"
+      }
+     }
+    },
+    {
+     "md": "Bear down on the drill and it slows, then draws more current to push back. Jam it, and the current soars until it smokes.",
+     "set": {
+      "t": {
+       "text": "harder work = more current"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tq",
+   "type": "input",
+   "prompt": "A motor gives **{=t} newton-meters** at 5 amps. What does it give at **{=5*k} amps**?",
+   "answer": "=t*k",
+   "explain": "{=k} times the current, {=k} times the twist.",
+   "vars": {
+    "t": [
+     2,
+     3,
+     4
+    ],
+    "k": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "N·m"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A current makes a {{magnet}}. Like poles {{push}} apart. Flip the current every {{half}} turn, and the motor keeps spinning.",
+   "distractors": [
+    "battery",
+    "pull",
+    "tenth"
+   ],
+   "explain": "Modern motors do the flipping with electronics, thousands of times a second.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What spins the drill?",
+   "options": [
+    "Magnets pushing on a coil with current in it",
+    "Charge blowing on the blades like the wind",
+    "Heat from the battery pushing on a piston"
+   ],
+   "answer": 0,
+   "explain": "The same thing spins fans, disk drives, washing machines and electric cars.",
+   "feedback": [
+    null,
+    "Electrons weigh next to nothing.",
+    "That's an engine."
+   ],
+   "review": false,
+   "label": "Back to the drill"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A junkyard crane lifts cars with an electromagnet. To drop one, the driver…",
+   "options": [
+    "switches off the current",
+    "turns up the current",
+    "turns the magnet over"
+   ],
+   "answer": 0,
+   "explain": "No current, no magnet.",
+   "feedback": [
+    null,
+    "It would hold tighter.",
+    "The other pole pulls iron just as well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Two north poles pull on each other.",
+   "answer": false,
+   "explain": "Like poles push apart. Opposite ones pull.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A loudspeaker is a coil glued to a paper cone, near a magnet. Changing current makes the cone…",
+   "options": [
+    "shake back and forth",
+    "spin faster and faster",
+    "glow with a dim light"
+   ],
+   "answer": 0,
+   "explain": "Push, pull, push, pull: sound. It's a motor that never turns.",
+   "feedback": [
+    null,
+    "It isn't on an axle.",
+    "It isn't a lamp."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "Twice the current and twice the magnet strength. How many times the twist?",
+   "answer": 4,
+   "explain": "2 × 2.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A fan's motor is jammed by a toy. Why does it get hot?",
+   "options": [
+    "It draws far more current when stopped",
+    "It stops drawing any current when stopped",
+    "It turns the air around it into heat"
+   ],
+   "answer": 0,
+   "explain": "Unplug it before you reach in.",
+   "feedback": [
+    null,
+    "Then it would cool.",
+    "The air isn't moving."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which metal does a magnet pull on strongly?",
+   "options": [
+    "Iron",
+    "Aluminum",
+    "Copper"
+   ],
+   "answer": 0,
+   "explain": "Also nickel and cobalt.",
+   "feedback": [
+    null,
+    "Barely at all.",
+    "Barely at all."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "museum",
+   "type": "scene",
+   "title": "The puzzle museum",
+   "alt": "A museum front with four columns and a sign: enter if you can prove it.",
+   "items": [
+    {
+     "id": "rf",
+     "shape": "path",
+     "d": "M40 82L170 26L300 82Z",
+     "color": "sand"
+    },
+    {
+     "id": "bs",
+     "shape": "path",
+     "d": "M43 180H297Q300 180 300 183V191Q300 194 297 194H43Q40 194 40 191V183Q40 180 43 180Z",
+     "color": "sand"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M64 86H78Q82 86 82 90V174Q82 178 78 178H64Q60 178 60 174V90Q60 86 64 86Z",
+     "color": "white"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M130 86H144Q148 86 148 90V174Q148 178 144 178H130Q126 178 126 174V90Q126 86 130 86Z",
+     "color": "white"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M196 86H210Q214 86 214 90V174Q214 178 210 178H196Q192 178 192 174V90Q192 86 196 86Z",
+     "color": "white"
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M262 86H276Q280 86 280 90V174Q280 178 276 178H262Q258 178 258 174V90Q258 86 262 86Z",
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 74,
+     "text": "PROVE IT",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "the puzzle museum",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The puzzle museum. A guard at every door asks a question, and “it looks that way” won't get you in."
+    },
+    {
+     "md": "Every question uses this unit: ifs, contradictions, dominoes, remainders, primes, networks, infinity and symmetry."
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "type": "choice",
+   "prompt": "A sign says: “If the light is red, the door is locked.” The door is **not** locked. What follows?",
+   "options": [
+    "The light isn't red",
+    "The light is red",
+    "Nothing at all"
+   ],
+   "answer": 0,
+   "explain": "The contrapositive.",
+   "feedback": [
+    null,
+    "Red would mean locked.",
+    "Something does: red always means locked."
+   ]
+  },
+  {
+   "id": "claim",
+   "type": "choice",
+   "prompt": "The guide says: “n² + n + 11 is prime for every n. I checked 1 to 9.” What about n = 11?",
+   "options": [
+    "It divides by 11, so it's not prime",
+    "It must be prime like the others",
+    "Nobody can know without a computer"
+   ],
+   "answer": 0,
+   "explain": "11 × 13 = 143. One counterexample is enough.",
+   "feedback": [
+    null,
+    "Nine cases prove nothing about the tenth or eleventh.",
+    "You can: every part has an 11 in it."
+   ]
+  },
+  {
+   "id": "tiles",
+   "type": "input",
+   "prompt": "A wall is built in corners of 1, 3, 5, 7… tiles. How many tiles are there after 12 corners?",
+   "answer": 144,
+   "explain": "12²."
+  },
+  {
+   "id": "clockroom",
+   "type": "choice",
+   "prompt": "A clock in the museum shows 3 o'clock. Its 12-hour hand is moved on by 1,000 hours. What does it show?",
+   "options": [
+    "7",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "1,000 = 83 × 12 + 4, and 3 + 4 = 7.",
+   "feedback": [
+    null,
+    "That needs a multiple of 12.",
+    "4 is the remainder. Start from 3."
+   ]
+  },
+  {
+   "id": "euclid",
+   "type": "input",
+   "prompt": "The guard says: “2, 3, 7 are the only primes.” Which number do you say back, by Euclid's trick?",
+   "answer": 43,
+   "explain": "2 × 3 × 7 + 1. It's prime."
+  },
+  {
+   "id": "rooms",
+   "type": "choice",
+   "prompt": "Five rooms have 2, 4, 3, 3 and 2 doors to other rooms. Can you walk through each door exactly once?",
+   "options": [
+    "Yes, starting in a room with 3 doors",
+    "No, two rooms are odd",
+    "Yes, starting anywhere"
+   ],
+   "answer": 0,
+   "explain": "Two odd rooms: the start and the end.",
+   "feedback": [
+    null,
+    "Two is allowed.",
+    "Start in an even room, and you'll get stuck in an odd one."
+   ]
+  },
+  {
+   "id": "endless",
+   "type": "choice",
+   "prompt": "The museum's endless corridor is full of paintings, one per hook. Endlessly many more arrive. What do you do?",
+   "options": [
+    "Move painting n to hook 2n",
+    "Move every painting up one hook",
+    "Turn them away"
+   ],
+   "answer": 0,
+   "explain": "That frees all the odd hooks.",
+   "feedback": [
+    null,
+    "That frees just one hook.",
+    "No need. Endless has room."
+   ],
+   "review": false
+  },
+  {
+   "id": "star",
+   "type": "input",
+   "prompt": "The floor has a regular five-pointed star. How many symmetries does it have, turns and flips together?",
+   "answer": 10,
+   "explain": "5 turns, counting “stay”, and 5 flips.",
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which kind of proof starts with “suppose it were false”?",
+   "options": [
+    "Contradiction",
+    "Induction",
+    "Counterexample"
+   ],
+   "answer": 0,
+   "explain": "Then it runs into a wall.",
+   "feedback": [
+    null,
+    "That starts with the first case.",
+    "That disproves a claim."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is 1 + 2 + … + 30?",
+   "answer": 465,
+   "explain": "30 × 31 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "What is the remainder of 1,000 ÷ 7? (994 is a multiple of 7.)",
+   "answer": 6,
+   "explain": "1,000 − 994.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "√3 is a fraction with very large top and bottom numbers.",
+   "answer": false,
+   "explain": "It's irrational, by the same kind of proof as √2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "0.24999… equals…",
+   "options": [
+    "¼",
+    "0.24",
+    "0.2499"
+   ],
+   "answer": 0,
+   "explain": "No gap to 0.25.",
+   "feedback": [
+    null,
+    "It has endless nines after that.",
+    "It has endlessly more nines."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which is the bigger infinity?",
+   "options": [
+    "The decimals between 0 and 1",
+    "The whole numbers",
+    "The even numbers"
+   ],
+   "answer": 0,
+   "explain": "They can't be put in a list.",
+   "feedback": [
+    null,
+    "Those can be listed.",
+    "There are as many as whole numbers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "In a group of 7 friends, each has shaken hands with 4 others. How many handshakes?",
+   "answer": 14,
+   "explain": "7 × 4 ÷ 2.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

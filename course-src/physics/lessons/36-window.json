@@ -1,0 +1,532 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "comet",
+   "type": "scene",
+   "title": "The first jet airliner",
+   "alt": "A 1950s jet with square windows, and one with round ones.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M70 90H270Q310 90 310 130V130Q310 170 270 170H70Q30 170 30 130V130Q30 90 70 90Z",
+     "color": "white"
+    },
+    {
+     "id": "sq",
+     "shape": "path",
+     "d": "M81 112H103Q104 112 104 113V137Q104 138 103 138H81Q80 138 80 137V113Q80 112 81 112ZM127 112H149Q150 112 150 113V137Q150 138 149 138H127Q126 138 126 137V113Q126 112 127 112ZM173 112H195Q196 112 196 113V137Q196 138 195 138H173Q172 138 172 137V113Q172 112 173 112ZM219 112H241Q242 112 242 113V137Q242 138 241 138H219Q218 138 218 137V113Q218 112 219 112Z",
+     "color": "ink"
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "d": "M91 110H91Q102 110 102 121V129Q102 140 91 140H91Q80 140 80 129V121Q80 110 91 110ZM137 110H137Q148 110 148 121V129Q148 140 137 140H137Q126 140 126 129V121Q126 110 137 110ZM183 110H183Q194 110 194 121V129Q194 140 183 140H183Q172 140 172 129V121Q172 110 183 110ZM229 110H229Q240 110 240 121V129Q240 140 229 140H229Q218 140 218 129V121Q218 110 229 110Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M104 112L116 98L126 92",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "1952: square windows",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1952 the Comet became the first jet airliner. It had big, squarish windows."
+    },
+    {
+     "md": "Within two years, two of them broke up in the air. Every airliner since has **rounded** windows. What did the corners do?",
+     "set": {
+      "cr": {
+       "o": 1
+      },
+      "t": {
+       "text": "cracks grew from the corners"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "type": "scene",
+   "title": "Stress flows like water",
+   "alt": "Lines of force run through a plate. Around a sharp notch they crowd together.",
+   "items": [
+    {
+     "id": "pt",
+     "shape": "path",
+     "d": "M44 40H296Q300 40 300 44V216Q300 220 296 220H44Q40 220 40 216V44Q40 40 44 40Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M44 50H296M44 70H296M44 90H296M44 110H296M44 130H296M44 150H296M44 170H296M44 190H296M44 210H296",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M44 50C120 50 130 116 170 116S220 50 296 50M44 70C120 70 130 128 170 128S220 70 296 70M44 90C120 90 130 140 170 140S220 90 296 90M44 110C120 110 130 152 170 152S220 110 296 110M44 130C120 130 130 164 170 164S220 130 296 130M44 150C120 150 130 176 170 176S220 150 296 150M44 170C120 170 130 188 170 188S220 170 296 170M44 190C120 190 130 200 170 200S220 190 296 190M44 210C120 210 130 212 170 212S220 210 296 210",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M160 38H180L170 110Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "a plate being pulled",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pull on a metal plate, and picture the force as lines running through it, evenly spread."
+    },
+    {
+     "md": "Now cut a **sharp notch**. The lines have to squeeze around its tip. They crowd together there: many times the stress of anywhere else.",
+     "set": {
+      "l0": {
+       "o": 0
+      },
+      "l1": {
+       "o": 1
+      },
+      "n": {
+       "o": 1
+      },
+      "h": {
+       "o": 1
+      },
+      "t": {
+       "text": "crowded at the tip"
+      }
+     }
+    },
+    {
+     "md": "That crowding is called a **stress concentration**. The sharper the corner, the worse it gets. A smooth curve lets the lines slide around."
+    }
+   ]
+  },
+  {
+   "id": "bag",
+   "type": "choice",
+   "prompt": "Why does a snack bag have a little notch at the edge?",
+   "options": [
+    "A tear starts easily at a sharp tip",
+    "It lets some air out of the bag",
+    "It shows where the bag is glued"
+   ],
+   "answer": 0,
+   "explain": "Your pull crowds at the tip and rips it. No notch, and you're wrestling with it.",
+   "feedback": [
+    null,
+    "It doesn't reach the inside.",
+    "It isn't a mark. It does a job."
+   ]
+  },
+  {
+   "id": "drill",
+   "type": "choice",
+   "prompt": "A crack is creeping across a metal panel. A mechanic drills a round hole at its tip. Why?",
+   "options": [
+    "To spread out the stress at the tip",
+    "To let the pressure out of the metal",
+    "To see how deep the crack has gone"
+   ],
+   "answer": 0,
+   "explain": "A round hole is far gentler than a crack's needle-sharp end. It can stop the crack for a while.",
+   "feedback": [
+    null,
+    "There's no pressure in there.",
+    "It's about stopping it."
+   ]
+  },
+  {
+   "id": "fat",
+   "type": "scene",
+   "title": "Tired metal",
+   "alt": "A paper clip bent back and forth: it breaks after about 20 bends, though no single bend was hard.",
+   "items": [
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M60 130H280",
+     "color": "white",
+     "line": 7
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M60 130H170L262 78",
+     "color": "white",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M60 130H170L262 182",
+     "color": "white",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "d": "M60 130H160M182 136L272 184",
+     "color": "white",
+     "line": 7,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The Comet's windows didn't fail on the first flight. Bend a paper clip once and it's fine.",
+     "set": {
+      "w0": {
+       "o": 0
+      },
+      "w1": {
+       "o": 1
+      },
+      "t": {
+       "text": "1 bend: fine"
+      }
+     }
+    },
+    {
+     "md": "Bend it back. And forth. Each time a tiny crack at the bend grows a little.",
+     "set": {
+      "w1": {
+       "o": 0
+      },
+      "w2": {
+       "o": 1
+      },
+      "k": {
+       "o": 1
+      },
+      "t": {
+       "text": "10 bends: still whole"
+      }
+     }
+    },
+    {
+     "md": "Around the 20th bend it snaps, though no bend was harder than the first. That's **fatigue**: many small loads doing what one couldn't.",
+     "set": {
+      "w2": {
+       "o": 0
+      },
+      "w0": {
+       "o": 0
+      },
+      "w1": {
+       "o": 0
+      },
+      "k": {
+       "o": 0
+      },
+      "t": {
+       "text": "20 bends: broken"
+      },
+      "br": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cabin",
+   "type": "choice",
+   "prompt": "An airliner's cabin is pumped up at every flight and let down again. Why do engineers count **flights**, not just years?",
+   "options": [
+    "Each flight is one more bend of the metal",
+    "Each flight makes the metal a bit colder",
+    "Each flight wears away some of the paint"
+   ],
+   "answer": 0,
+   "explain": "Pressure on, pressure off: one cycle. After a set number, parts are inspected or replaced.",
+   "feedback": [
+    null,
+    "Cold isn't what does it.",
+    "Paint doesn't hold the plane together."
+   ]
+  },
+  {
+   "id": "test",
+   "type": "scene",
+   "title": "How they found out",
+   "alt": "A Comet body in a water tank, pressurized again and again until it burst at a window corner.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M30 70V210H310V70",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M34 90H306Q308 90 308 92V206Q308 208 306 208H34Q32 208 32 206V92Q32 90 34 90Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M90 120H250Q280 120 280 150V150Q280 180 250 180H90Q60 180 60 150V150Q60 120 90 120Z",
+     "color": "white"
+    },
+    {
+     "id": "sq",
+     "shape": "path",
+     "d": "M101 138H117Q118 138 118 139V155Q118 156 117 156H101Q100 156 100 155V139Q100 138 101 138ZM141 138H157Q158 138 158 139V155Q158 156 157 156H141Q140 156 140 155V139Q140 138 141 138ZM181 138H197Q198 138 198 139V155Q198 156 197 156H181Q180 156 180 155V139Q180 138 181 138ZM221 138H237Q238 138 238 139V155Q238 156 237 156H221Q220 156 220 155V139Q220 138 221 138Z",
+     "color": "ink"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M118 138L128 128L136 122",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "pressure on, off, on, off…",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "To learn the truth, engineers sank a whole Comet in a tank and pumped its cabin up and down, over and over, like flight after flight."
+    },
+    {
+     "md": "After the equal of about 3,000 flights it split, starting at the corner of an opening. The lesson is now built into everything that flies.",
+     "set": {
+      "cr": {
+       "o": 1
+      },
+      "t": {
+       "text": "split at a corner"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "Which change helps **most** against cracks at a door opening in a metal box?",
+   "options": [
+    "Rounding its corners",
+    "Painting its corners",
+    "Making its corners sharper"
+   ],
+   "answer": 0,
+   "explain": "A gentle curve spreads the stress.",
+   "feedback": [
+    null,
+    "Paint slows rust, but the stress is still crowded.",
+    "The opposite of what you want."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Stress crowds together at sharp {{corners}} and cracks. Many small loads can break a part by {{fatigue}}. So {{round}} the corners.",
+   "distractors": [
+    "curves",
+    "friction",
+    "sharpen"
+   ],
+   "explain": "Cracks start where the stress is highest.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why are airplane windows rounded?",
+   "options": [
+    "So stress can't crowd at a corner",
+    "So passengers have a better view",
+    "So the windows weigh less overall"
+   ],
+   "answer": 0,
+   "explain": "No corner, no crowding, no crack.",
+   "feedback": [
+    null,
+    "Bigger square ones would beat them for that.",
+    "The difference in weight is tiny."
+   ],
+   "review": false,
+   "label": "Back to the plane"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A chocolate bar breaks neatly along its grooves because…",
+   "options": [
+    "stress crowds in the grooves",
+    "the grooves are colder inside",
+    "the chocolate there is softer"
+   ],
+   "answer": 0,
+   "explain": "Thin spot plus notch.",
+   "feedback": [
+    null,
+    "Same temperature all over.",
+    "It's the same chocolate."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Glass cutters just scratch the glass, then snap it. The scratch…",
+   "options": [
+    "gives the crack a place to start",
+    "melts a thin line in the glass",
+    "cuts all the way through it"
+   ],
+   "answer": 0,
+   "explain": "The stress does the rest, right along the line.",
+   "feedback": [
+    null,
+    "No heat needed.",
+    "It's only skin deep."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "If a bolt held a load yesterday, it will hold the same load forever.",
+   "answer": false,
+   "explain": "Repeated loading can grow a crack until one day it snaps.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A bike's crank arm breaks after years of normal riding. The likeliest reason?",
+   "options": [
+    "Fatigue",
+    "Rust on the paint",
+    "One very cold day"
+   ],
+   "answer": 0,
+   "explain": "Millions of pedal strokes, each harmless alone.",
+   "feedback": [
+    null,
+    "Rust can start a crack, but the strokes grow it.",
+    "Possible for some metals, but rare."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Inside corners on a machine part are made with a small curve, called a fillet. It…",
+   "options": [
+    "lowers the stress at the corner",
+    "makes the part look a bit nicer",
+    "saves the cost of extra metal"
+   ],
+   "answer": 0,
+   "explain": "Same reason as the windows.",
+   "feedback": [
+    null,
+    "A bonus, not the reason.",
+    "It adds a bit of metal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Your T-shirt has a small rip at the hem. Why does it grow so fast when pulled?",
+   "options": [
+    "The pull crowds at the rip's tip",
+    "The cloth there has become wet",
+    "The threads there were thinner"
+   ],
+   "answer": 0,
+   "explain": "Every thread at the tip takes far more than its share.",
+   "feedback": [
+    null,
+    "Dry ones rip just as well.",
+    "They were the same as the rest."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

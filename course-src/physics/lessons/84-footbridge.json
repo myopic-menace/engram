@@ -1,0 +1,471 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "river",
+   "type": "scene",
+   "title": "A bridge for the park",
+   "alt": "A river 20 meters wide with a path on each side.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M92 170H248Q250 170 250 172V214Q250 216 248 216H92Q90 216 90 214V172Q90 170 92 170Z",
+     "color": "deep"
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "d": "M14 130H90V216H14ZM250 130H326V216H250Z",
+     "color": "leaf"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "d": "M80 122H260V132H80Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M92 156H248M92 150V162M248 150V162",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "20 m",
+     "size": 16
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 110,
+     "y": 100,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 150,
+     "y": 100,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 190,
+     "y": 100,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 230,
+     "y": 100,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The city wants a footbridge over a river, 20 meters across. You have steel, concrete, and one chance to get it right."
+    },
+    {
+     "md": "The worst day is the fireworks: people shoulder to shoulder, **100** of them, all stopped in the middle to look up. Design for that.",
+     "set": {
+      "br": {
+       "o": 1
+      },
+      "p0": {
+       "o": 1
+      },
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "t": {
+       "text": "100 people at 800 newtons each"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "load",
+   "type": "input",
+   "prompt": "100 people weigh about 800 newtons each. How many newtons must the bridge hold, besides itself?",
+   "answer": 80000,
+   "explain": "100 × 800.",
+   "review": false,
+   "unit": "newtons"
+  },
+  {
+   "id": "each",
+   "type": "input",
+   "prompt": "Two steel beams share the 80,000 newtons of people and 40,000 newtons of bridge equally. How many newtons does each beam carry?",
+   "answer": 60000,
+   "explain": "120,000 ÷ 2.",
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": 40000,
+     "feedback": "Don't forget the bridge's own weight."
+    }
+   ]
+  },
+  {
+   "id": "sag",
+   "type": "scene",
+   "title": "The first try",
+   "alt": "A thin beam sags 80 millimeters under the crowd.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M40 100Q170 160 300 100V110Q170 170 40 110Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M43 96H297Q300 96 300 99V115Q300 118 297 118H43Q40 118 40 115V99Q40 96 43 96Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M40 122L28 150L52 150ZM300 122L288 150L312 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "sags 80 mm",
+     "size": 18,
+     "color": "coral"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "the rule allows 20 mm",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You pick a beam from the catalog and run the numbers. It's strong enough, but it sags **80 millimeters**. Walkers would feel seasick. The rule allows 20."
+    }
+   ]
+  },
+  {
+   "id": "deep",
+   "type": "input",
+   "prompt": "The beam sags 80 mm. You swap it for one **twice as deep**. How many mm does it sag now?",
+   "answer": 10,
+   "explain": "Twice as deep is 2 × 2 × 2 = 8 times as stiff: 80 ÷ 8.",
+   "pic": {
+    "scene": "sag",
+    "frame": 0,
+    "set": {
+     "t": {
+      "text": "sags 80 mm"
+     }
+    }
+   },
+   "after": {
+    "a": {
+     "o": 0
+    },
+    "b": {
+     "o": 1
+    },
+    "t": {
+     "text": "sags 10 mm"
+    }
+   },
+   "unit": "mm",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "Stiffness goes with the depth cubed, not just doubled."
+    },
+    {
+     "answer": 20,
+     "feedback": "That's squared. Depth counts three times over."
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "type": "choice",
+   "prompt": "The deep solid beam is far too heavy. How do you lose weight but keep the stiffness?",
+   "options": [
+    "Use an I-shape or a truss",
+    "Use a beam half as deep",
+    "Use a softer kind of steel"
+   ],
+   "answer": 0,
+   "explain": "Keep the steel at the top and bottom, where the pull and squeeze are.",
+   "feedback": [
+    null,
+    "That's 8 times as bendy.",
+    "Softer means weaker."
+   ]
+  },
+  {
+   "id": "pad",
+   "type": "input",
+   "prompt": "Each of the four corners presses down with 30,000 newtons. The soil can safely take 10 newtons per square centimeter. How many cm² must each concrete foot cover?",
+   "answer": 3000,
+   "explain": "Area = force ÷ allowed pressure: 30,000 ÷ 10. A square 55 cm wide does it.",
+   "unit": "cm²",
+   "mistakes": [
+    {
+     "answer": 300000,
+     "feedback": "Divide the force by the pressure."
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "input",
+   "prompt": "Steel grows 1 mm per 100 meters for each °C. From winter to summer it's 50 °C. How many mm longer does your 20-meter bridge get?",
+   "answer": 10,
+   "explain": "A fifth of 100 meters, so 50 ÷ 5 = 10 mm. One end sits on a sliding pad.",
+   "unit": "mm",
+   "mistakes": [
+    {
+     "answer": 50,
+     "feedback": "That's for 100 meters. Yours is 20."
+    }
+   ]
+  },
+  {
+   "id": "bounce",
+   "type": "scene",
+   "title": "Opening day",
+   "alt": "The finished bridge bobs under walkers' steps at two bobs per second.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M30 120Q170 96 310 120",
+     "color": "sand",
+     "line": 9,
+     "o": 0.4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M30 120Q170 150 310 120",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 90,
+     "y": 108,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 144,
+     "y": 114,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 198,
+     "y": 114,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky"
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 252,
+     "y": 108,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "bobs 2 times a second",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "people take 2 steps a second",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "On opening day it holds easily. But it **bobs**, twice a second, and people start to walk in time with it. Each step makes it worse."
+    }
+   ]
+  },
+  {
+   "id": "wobble",
+   "type": "choice",
+   "prompt": "A new footbridge bobs in time with people's steps, more and more. What's the fix?",
+   "options": [
+    "Add dampers under the deck",
+    "Add thicker paint on the deck",
+    "Ask people to walk in step"
+   ],
+   "answer": 0,
+   "explain": "Resonance. London's Millennium Bridge closed two days after opening in 2000 and got 91 dampers.",
+   "feedback": [
+    null,
+    "No effect.",
+    "That's exactly what makes it worse."
+   ],
+   "pic": {
+    "scene": "bounce",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "factor",
+   "type": "input",
+   "prompt": "Each bolt breaks at 90,000 newtons. The most it will ever carry is 30,000. What's the safety factor?",
+   "answer": 3,
+   "explain": "90,000 ÷ 30,000.",
+   "unit": "times"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which side of a sagging beam needs the best steel in tension?",
+   "options": [
+    "The bottom",
+    "The top",
+    "The middle"
+   ],
+   "answer": 0,
+   "explain": "It's stretched.",
+   "feedback": [
+    null,
+    "Squeezed.",
+    "Neither."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "You halve the span of a beam that sags 24 mm. How many mm now?",
+   "answer": 3,
+   "explain": "8 times less.",
+   "unit": "mm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The railing posts wobble sideways. The cheapest cure is…",
+   "options": [
+    "a diagonal brace",
+    "a heavier rail",
+    "a second coat"
+   ],
+   "answer": 0,
+   "explain": "Triangles again.",
+   "feedback": [
+    null,
+    "Still a rectangle.",
+    "Looks nicer, wobbles the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Doubling the bridge's length with the same beams doubles the sag.",
+   "answer": false,
+   "explain": "8 times, for the same load.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A foot of 2,000 cm² carries 18,000 N. How many N on each cm²?",
+   "answer": 9,
+   "explain": "18,000 ÷ 2,000.",
+   "unit": "N/cm²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Why not bolt both ends of the bridge down tight?",
+   "options": [
+    "It would push or buckle when it warms",
+    "It would get too heavy for the banks",
+    "It would sag more in the middle"
+   ],
+   "answer": 0,
+   "explain": "It needs room to grow.",
+   "feedback": [
+    null,
+    "Bolts weigh little.",
+    "Fixed ends would sag less, if anything."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

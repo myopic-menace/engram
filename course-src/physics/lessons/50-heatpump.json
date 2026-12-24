@@ -1,0 +1,602 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "open",
+   "type": "scene",
+   "title": "Leave the fridge open",
+   "alt": "A fridge with its door open in a hot kitchen.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M128 50H196Q204 50 204 58V206Q204 214 196 214H128Q120 214 120 206V58Q120 50 128 50Z",
+     "color": "white"
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "d": "M132 60H192Q196 60 196 64V200Q196 204 192 204H132Q128 204 128 200V64Q128 60 132 60Z",
+     "color": "sky"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M204 54L262 70V200L204 210Z",
+     "color": "white"
+    },
+    {
+     "id": "co",
+     "shape": "path",
+     "d": "M100 80h14m-14 20h14m-14 20h14m-14 20h14m-14 20h14",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "85 °F in here",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 126,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's a hot day and your air conditioner died. Someone suggests: leave the fridge open. It's full of cold!"
+    },
+    {
+     "md": "Feel behind the fridge first. It's **warm** back there. Where does that heat come from?",
+     "set": {
+      "co": {
+       "o": 1
+      },
+      "a": {
+       "text": "warm back"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "type": "scene",
+   "title": "It moves heat, uphill",
+   "alt": "A pump takes 3 units of heat from inside, adds 1 unit of electricity, and gives off 4 outside.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M28 70H102Q110 70 110 78V172Q110 180 102 180H28Q20 180 20 172V78Q20 70 28 70Z",
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M238 70H312Q320 70 320 78V172Q320 180 312 180H238Q230 180 230 172V78Q230 70 238 70Z",
+     "color": "coral"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 65,
+     "y": 60,
+     "text": "cold inside",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 275,
+     "y": 60,
+     "text": "warm room",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 170,
+     "y": 126,
+     "r": 26,
+     "color": "slate",
+     "text": "pump",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 112,
+     "y": 126,
+     "to": [
+      28,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 200,
+     "y": 126,
+     "to": [
+      28,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "arrow",
+     "x": 170,
+     "y": 200,
+     "to": [
+      0,
+      -42
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 65,
+     "y": 130,
+     "text": "3 out",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 275,
+     "y": 130,
+     "text": "",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat flows from hot to cold by itself. A fridge does the opposite: it carries heat **out** of a cold box and into a warm room."
+    },
+    {
+     "md": "Going uphill takes work. For every 3 joules moved, the pump uses about 1 joule of **electricity**.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "n3": {
+       "text": "1 electricity"
+      }
+     }
+    },
+    {
+     "md": "Energy is never lost, so all of it ends up in the room: 3 + 1 = **4 joules** out the back.",
+     "set": {
+      "n2": {
+       "text": "4 in"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "type": "input",
+   "prompt": "Each minute a fridge takes **{=q} kJ** out of the food and uses **{=w} kJ** of electricity. How many kJ does it give off into the kitchen?",
+   "answer": "=q+w",
+   "explain": "{=q} + {=w} = {=q+w}. It all ends up in the kitchen.",
+   "vars": {
+    "q": [
+     6,
+     9,
+     12
+    ],
+    "w": [
+     2,
+     3
+    ]
+   },
+   "unit": "kJ",
+   "mistakes": [
+    {
+     "answer": "=q-w",
+     "feedback": "The electricity becomes heat too, so add it."
+    },
+    {
+     "answer": "=q",
+     "feedback": "Plus the electricity it used."
+    }
+   ]
+  },
+  {
+   "id": "openq",
+   "type": "choice",
+   "prompt": "So what happens if you leave the fridge door open all day?",
+   "options": [
+    "The kitchen gets warmer",
+    "The kitchen gets cooler",
+    "The kitchen stays the same"
+   ],
+   "answer": 0,
+   "explain": "It moves heat from the front to the back of the same room, and adds its electricity on top.",
+   "feedback": [
+    null,
+    "A cool spot by the door, but more heat behind.",
+    "It would, if the pump ran for free."
+   ]
+  },
+  {
+   "id": "how",
+   "type": "scene",
+   "title": "How to carry heat",
+   "alt": "A loop: liquid boils in the cold side and takes in heat; squeezed gas turns hot and gives off heat on the warm side.",
+   "items": [
+    {
+     "id": "lp",
+     "shape": "path",
+     "d": "M80 60H260Q280 60 280 80V170Q280 190 260 190H80Q60 190 60 170V80Q60 60 80 60Z",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M40 86H80Q86 86 86 92V158Q86 164 80 164H40Q34 164 34 158V92Q34 86 40 86Z",
+     "color": "sky"
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "d": "M260 86H300Q306 86 306 92V158Q306 164 300 164H260Q254 164 254 158V92Q254 86 260 86Z",
+     "color": "coral"
+    },
+    {
+     "id": "cm",
+     "shape": "ball",
+     "x": 170,
+     "y": 60,
+     "r": 18,
+     "color": "slate"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 170,
+     "y": 32,
+     "text": "squeeze",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "vl",
+     "shape": "path",
+     "d": "M158 180L158 200L182 180L182 200Z",
+     "color": "white"
+    },
+    {
+     "id": "tv",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "let expand",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 98,
+     "y": 130,
+     "text": "boils",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 242,
+     "y": 130,
+     "text": "condenses",
+     "size": 14,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M120 60l-9 -6m9 6l-9 6M220 190l9 -6m-9 6l9 6",
+     "color": "white",
+     "line": 3
+    }
+   ],
+   "frames": [
+    {
+     "md": "The trick is a fluid that boils far below freezing. In the cold side it **boils**, and boiling soaks up heat, as sweat does on your skin."
+    },
+    {
+     "md": "Then a compressor **squeezes** the gas. Squeezed gas gets hot, hotter than the room, so it gives off its heat and turns back into liquid."
+    },
+    {
+     "md": "It passes through a tiny opening, expands, goes icy cold, and starts again. Fridges, freezers, air conditioners: all one machine."
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "type": "choice",
+   "prompt": "A bike pump gets warm as you pump. Why?",
+   "options": [
+    "Squeezing a gas heats it",
+    "The tire sends back heat",
+    "Your hands warm the tube"
+   ],
+   "answer": 0,
+   "explain": "You're doing work on the air. The reverse is a spray can getting cold as gas rushes out.",
+   "feedback": [
+    null,
+    "The tire's air came from the pump.",
+    "It's warmest at the far end, away from your hand."
+   ]
+  },
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "Turn it around",
+   "alt": "A heat pump warms a house: 3 units of heat from the cold outdoors plus 1 of electricity give 4 indoors.",
+   "items": [
+    {
+     "id": "hs",
+     "shape": "path",
+     "x": 240,
+     "y": 200,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 1.8
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 204H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 60,
+     "y": 150,
+     "to": [
+      100,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 100,
+     "y": 136,
+     "text": "3 from outside",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 240,
+     "y": 172,
+     "text": "4 inside",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 100,
+     "y": 190,
+     "text": "+ 1 electricity",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Point the warm side **into** a house, and you have a heat pump. Even freezing air has heat to take."
+    },
+    {
+     "md": "For 1 unit of electricity you get 3 or 4 units of heat. A plain electric heater gives **1 for 1**, and that's the best it can ever do.",
+     "set": {
+      "t": {
+       "text": "plain heater: 1 in, 1 out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cop",
+   "type": "input",
+   "prompt": "A heat pump gives **{=k} units** of heat for each unit of electricity. A house needs **{=k*e} kWh** of heat today. How many kWh of electricity does the pump use?",
+   "answer": "=e",
+   "explain": "{=k*e} ÷ {=k} = {=e}.",
+   "vars": {
+    "k": [
+     3,
+     4
+    ],
+    "e": [
+     10,
+     15,
+     20
+    ]
+   },
+   "unit": "kWh",
+   "mistakes": [
+    {
+     "answer": "=k*e",
+     "feedback": "That's what a plain heater would use."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A fridge doesn't make cold. It {{moves}} heat, and that takes {{work}}. The warm side gives off the heat moved {{plus}} the electricity used.",
+   "distractors": [
+    "destroys",
+    "gravity",
+    "minus"
+   ],
+   "explain": "Turned around, the same machine heats your house.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why must an air conditioner hang partly outside the window?",
+   "options": [
+    "It needs somewhere to dump the heat",
+    "It needs fresh cold air from outside",
+    "It needs the rain to keep itself cool"
+   ],
+   "answer": 0,
+   "explain": "Same as the fridge, but with its warm back pointing out of your room.",
+   "feedback": [
+    null,
+    "It works even when it's hotter outside.",
+    "Not needed."
+   ],
+   "review": false,
+   "label": "Back to the hot kitchen"
+  },
+  {
+   "id": "p1",
+   "type": "truefalse",
+   "prompt": "A fridge puts more heat into the kitchen than it takes from the food.",
+   "answer": true,
+   "explain": "The heat it moved, plus its electricity.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "An air conditioner takes 9 kWh of heat out of a house and uses 3 kWh. How many kWh does it dump outside?",
+   "answer": 12,
+   "explain": "9 + 3.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why does sweat cool you?",
+   "options": [
+    "Turning to vapor takes heat from you",
+    "Sweat is always colder than your skin",
+    "Sweat stops the sun from reaching you"
+   ],
+   "answer": 0,
+   "explain": "Boiling and drying both soak up energy. A fridge uses the same thing.",
+   "feedback": [
+    null,
+    "It comes out warm.",
+    "It's clear."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A heat pump works less well when it's very cold outside because…",
+   "options": [
+    "it must lift the heat further uphill",
+    "there is no heat left in freezing air",
+    "its electricity becomes much weaker"
+   ],
+   "answer": 0,
+   "explain": "The bigger the temperature gap, the more work per joule moved.",
+   "feedback": [
+    null,
+    "There's plenty, all the way down to −273 °C.",
+    "The current is the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A plain electric heater uses 1,500 W. How many watts of heat does it give?",
+   "answer": 1500,
+   "explain": "All of it becomes heat. No more, no less, whatever the ad says.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A dehumidifier in a closed room makes the room…",
+   "options": [
+    "drier and warmer",
+    "drier and cooler",
+    "drier only"
+   ],
+   "answer": 0,
+   "explain": "Its warm side is in the same room, so its electricity adds heat.",
+   "feedback": [
+    null,
+    "That's an air conditioner, with its back outside.",
+    "Its energy has to go somewhere."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,810 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "box",
+   "type": "scene",
+   "title": "The black box",
+   "alt": "A crashed car and a small box that recorded its speed.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 180H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 110,
+     "y": 161,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 110,
+     "y": 161,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "wall",
+     "shape": "path",
+     "d": "M154 100H168Q172 100 172 104V176Q172 180 168 180H154Q150 180 150 176V104Q150 100 154 100Z",
+     "color": "slate"
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 262,
+     "y": 120,
+     "d": "M-26 -22H26Q32 -22 32 -16V16Q32 22 26 22H-26Q-32 22 -32 16V-16Q-32 -22 -26 -22Z",
+     "color": "amber"
+    },
+    {
+     "id": "bxt",
+     "shape": "text",
+     "x": 262,
+     "y": 124.9,
+     "text": "REC",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 262,
+     "y": 168,
+     "text": "speed, each second",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "A driver hits a wall and says, “I was only going 30, and I braked the whole way.” The car's black box recorded its **speed**, second by second."
+    },
+    {
+     "md": "It didn't record distance. Can you still tell how far back they started braking?",
+     "set": {
+      "t": {
+       "text": "how far?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "scene",
+   "title": "Reading a speed graph",
+   "alt": "A graph of speed against time: flat at 20, then sloping down to 0.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "5",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "15",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "speed in m/s",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M50 16L188 16",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M188 16L326 220",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 119,
+     "y": 36,
+     "text": "steady",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 275.9,
+     "y": 107.8,
+     "text": "slowing",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Time runs across, speed runs up. A **flat** line means the speed isn't changing: a steady 20 m/s."
+    },
+    {
+     "md": "A line sloping **down** means slowing. Here the speed falls from 20 to 0 in 4 seconds.",
+     "set": {
+      "l2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The steepness is the acceleration: 20 m/s lost in 4 seconds is **5 m/s²** of braking. A steeper line means harder braking.",
+     "set": {
+      "n2": {
+       "text": "−5 m/s²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "On a speed graph, what does a flat line at 15 m/s mean?",
+   "options": [
+    "Moving at a steady 15 m/s",
+    "Standing still for a while",
+    "Speeding up at 15 m/s²"
+   ],
+   "answer": 0,
+   "explain": "The height is the speed. Flat means it isn't changing.",
+   "feedback": [
+    null,
+    "Standing still would be a line along the bottom, at 0.",
+    "Speeding up is a line that climbs."
+   ]
+  },
+  {
+   "id": "slope",
+   "type": "input",
+   "prompt": "A speed graph climbs from 0 to **{=a*t} m/s** in **{=t} seconds**. What is the acceleration?",
+   "answer": "=a",
+   "explain": "{=a*t} ÷ {=t} = {=a}.",
+   "vars": {
+    "a": [
+     2,
+     3,
+     5
+    ],
+    "t": [
+     2,
+     4,
+     5
+    ]
+   },
+   "unit": "m/s²"
+  },
+  {
+   "id": "area",
+   "type": "scene",
+   "title": "Distance is hiding in the graph",
+   "alt": "The area under the flat line is a rectangle, 20 tall and 4 wide: 80 meters. The area under the slope is a triangle: 40 meters.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "5",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "15",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "speed in m/s",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M54 16H184Q187 16 187 19V216Q187 219 184 219H54Q51 219 51 216V19Q51 16 54 16Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M189 16L326 219L189 219Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M50 16L188 16L326 220",
+     "color": "white",
+     "line": 3.5
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 119,
+     "y": 128.2,
+     "text": "",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 231.1,
+     "y": 169,
+     "text": "",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 252,
+     "y": 44,
+     "text": "",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Look at the steady part. 20 meters every second, for 4 seconds, is 20 × 4 = **80 meters**."
+    },
+    {
+     "md": "That's also the rectangle's height times its width. The **area under a speed graph is the distance**.",
+     "set": {
+      "r": {
+       "o": 0.85
+      },
+      "rt": {
+       "text": "20 × 4 = 80 m"
+      }
+     }
+    },
+    {
+     "md": "The braking part is a triangle: half of a 20-by-4 rectangle. So braking used **40 meters**.",
+     "set": {
+      "tr": {
+       "o": 0.85
+      },
+      "tt": {
+       "text": "40 m"
+      }
+     },
+     "more": "While slowing steadily from 20 to 0, the average speed is 10. And 10 × 4 = 40: exactly half of 20 × 4.",
+     "ask": "Why half?"
+    }
+   ]
+  },
+  {
+   "id": "rect",
+   "type": "input",
+   "prompt": "A car holds **{=v} m/s** for **{=t} seconds**. On its speed graph, how many meters is the area under that flat line?",
+   "answer": "=v*t",
+   "explain": "{=v} × {=t} = {=v*t}. Height times width.",
+   "vars": {
+    "v": [
+     10,
+     15,
+     25
+    ],
+    "t": [
+     2,
+     4,
+     6
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "tri",
+   "type": "input",
+   "prompt": "A car brakes steadily from **30 m/s** to 0 in **4 seconds**. How many meters does it cover?",
+   "answer": 60,
+   "explain": "A triangle: half of 30 × 4 = 60.",
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "That's the full rectangle, as if it never slowed. Take half."
+    },
+    {
+     "answer": 30,
+     "feedback": "Half of 30 × 4 is 60."
+    }
+   ]
+  },
+  {
+   "id": "case",
+   "type": "scene",
+   "title": "The driver's record",
+   "alt": "The recorded graph: 25 meters per second for 2 seconds, then a drop to 15 in 1 second, and then the crash at 15.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 152H326M50 84H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 156.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 88.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "30",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds before and up to the crash",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "speed in m/s",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M50 50L257 50L326 118",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M326 118V220",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 180,
+     "y": 34,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here is the real record. Steady at 25 m/s, about 56 miles per hour. Then a drop. Then it falls straight to 0: the wall."
+    },
+    {
+     "md": "Braking lasted only the **last second**, and the car still hit at 15 m/s, about 34 miles per hour.",
+     "set": {
+      "n": {
+       "text": "braking: 1 second"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "claim",
+   "type": "choice",
+   "prompt": "The driver says, “I was going 30 miles per hour and braked the whole way.” What does the record show?",
+   "options": [
+    "Going about 56, and braking only at the end",
+    "Going 30, and braking the whole way",
+    "Going about 56, and never braking"
+   ],
+   "answer": 0,
+   "explain": "Flat at 25 m/s for 3 seconds, then one second of braking.",
+   "feedback": [
+    null,
+    "The line is flat, high up, for 3 seconds.",
+    "The slope in the last second is braking."
+   ],
+   "pic": {
+    "scene": "case",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "On a speed graph, the {{slope}} is the acceleration and the {{area}} underneath is the distance.",
+   "distractors": [
+    "height",
+    "color"
+   ],
+   "explain": "Steepness is how fast the speed changes. Speed × time piles up into distance.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "In that last second the speed fell from 25 to 15 m/s. How far from the wall did braking start?",
+   "options": [
+    "20 meters",
+    "15 meters",
+    "40 meters"
+   ],
+   "answer": 0,
+   "explain": "The average of 25 and 15 is 20 m/s, for 1 second: 20 meters. No distance was ever recorded, but it was in the graph.",
+   "feedback": [
+    null,
+    "That's the lowest speed in that second, not the average.",
+    "It lasted 1 second, at 25 m/s or less."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "case",
+    "frame": 1,
+    "set": {}
+   },
+   "label": "Back to the crash"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A runner holds 6 m/s for 10 seconds. How many meters?",
+   "answer": 60,
+   "explain": "6 × 10 = 60.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "An elevator slows from 4 m/s to 0 in 3 seconds. How many meters does it travel while slowing?",
+   "answer": 6,
+   "explain": "Half of 4 × 3 = 6.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Two cars brake from the same speed. Car A has a steeper line on a speed graph than car B. Car A…",
+   "options": [
+    "stops in less time and less distance",
+    "takes longer to come to a stop",
+    "was going faster to begin with"
+   ],
+   "answer": 0,
+   "explain": "A steeper drop means more speed lost each second, and a thinner triangle underneath.",
+   "feedback": [
+    null,
+    "Steeper means it reaches 0 sooner.",
+    "Both lines start at the same height."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "On a speed graph, a line sloping down means the car is rolling backward.",
+   "answer": false,
+   "explain": "It's still going forward, just slower, until the line reaches 0.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Your fitness watch shows speed against time. How could it work out how far you ran?",
+   "options": [
+    "Add up the area under the line",
+    "Read the highest point of the line",
+    "Measure how steep the line is"
+   ],
+   "answer": 0,
+   "explain": "Speed × time, slice by slice, is the distance.",
+   "feedback": [
+    null,
+    "That's only your top speed.",
+    "That's how hard you sped up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A bus goes from 0 to 12 m/s in 6 seconds. What's its acceleration?",
+   "answer": 2,
+   "explain": "12 ÷ 6 = 2.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

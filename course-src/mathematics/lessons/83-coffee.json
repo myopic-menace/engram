@@ -1,0 +1,834 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cup",
+   "type": "scene",
+   "title": "Milk now, or later?",
+   "alt": "A mug of hot coffee and a jug of cold milk.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M176 104C226 96 226 164 172 158",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M92 88H164Q180 88 180 104V172Q180 188 164 188H92Q76 188 76 172V104Q76 88 92 88Z",
+     "color": "sand"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M91 96H165Q170 96 170 101V103Q170 108 165 108H91Q86 108 86 103V101Q86 96 91 96Z",
+     "color": "deep"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M108 78C98 62 118 54 108 38M132 78C122 62 142 54 132 38",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "j",
+     "shape": "path",
+     "d": "M260 120H290Q300 120 300 130V178Q300 188 290 188H260Q250 188 250 178V130Q250 120 260 120Z",
+     "color": "white"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 128,
+     "y": 214,
+     "text": "170°F",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 275,
+     "y": 214,
+     "text": "40°F",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hot coffee, and a phone that's ringing. You'll be back in **10 minutes**, and you want it as warm as possible then."
+    },
+    {
+     "md": "Do you pour the cold milk in **now**, or when you get back?",
+     "set": {
+      "r": {
+       "text": "now or later?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "Fast, then slow",
+   "alt": "Coffee cooling from 170 toward the room's 70 degrees: 120 after 10 minutes, 95 after 20, 82.5 after 30. The curve flattens toward 70.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M120.5 210V24M187 210V24M253.5 210V24M320 210V24M54 179H320M54 148H320M54 117H320M54 86H320M54 55H320M54 24H320",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M54 18V210H326",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 54,
+     "y": 226,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 120.5,
+     "y": 226,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 187,
+     "y": 226,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 253.5,
+     "y": 226,
+     "text": "30",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 320,
+     "y": 226,
+     "text": "40",
+     "size": 12
+    },
+    {
+     "id": "ay0",
+     "shape": "text",
+     "x": 47,
+     "y": 214.2,
+     "text": "60",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 47,
+     "y": 183.2,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 47,
+     "y": 152.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 47,
+     "y": 121.2,
+     "text": "120",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 47,
+     "y": 90.2,
+     "text": "140",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 47,
+     "y": 59.2,
+     "text": "160",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 47,
+     "y": 28.2,
+     "text": "180",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 187,
+     "y": 244,
+     "text": "minutes",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 117,
+     "text": "°F",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "rm",
+     "shape": "path",
+     "d": "M54 194.5L320 194.5",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 313.4,
+     "y": 206.5,
+     "text": "room, 70",
+     "size": 12,
+     "color": "sky",
+     "anchor": "end"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M54 39.5L59.5 48.2L65.1 56.4L70.6 64.2L76.2 71.5L81.7 78.4L87.2 84.9L92.8 91L98.3 96.9L103.9 102.3L109.4 107.5L115 112.4L120.5 117L126 121.3L131.6 125.5L137.1 129.3L142.7 133L148.2 136.4L153.8 139.7L159.3 142.8L164.8 145.7L170.4 148.4L175.9 151L181.5 153.4L187 155.8L192.5 157.9L198.1 160L203.6 161.9L209.2 163.7L214.7 165.5L220.2 167.1L225.8 168.6L231.3 170.1L236.9 171.5L242.4 172.8L248 174L253.5 175.1L259 176.2L264.6 177.2L270.1 178.2L275.7 179.1L281.2 180L286.8 180.8L292.3 181.6L297.8 182.3L303.4 183L308.9 183.6L314.5 184.2L320 184.8",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M57 39.5V194.5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 63,
+     "y": 109.2,
+     "text": "100",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M120.5 117V194.5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 129.5,
+     "y": 151.9,
+     "text": "50",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "d": "M187 155.8V194.5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 180,
+     "y": 177.2,
+     "text": "25",
+     "size": 15,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Coffee loses heat fast at first, then more and more slowly. It never drops past the room's 70°F."
+    },
+    {
+     "md": "Don't watch the temperature. Watch the **gap** to the room. It starts at 100.",
+     "set": {
+      "g0": {
+       "o": 1
+      },
+      "n0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "After 10 minutes the gap is 50. After 20 it's 25. In equal times the gap **halves**, like caffeine in your blood.",
+     "set": {
+      "g1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "input",
+   "prompt": "Tea is 80° warmer than the room. Its gap halves every 10 minutes. What is the gap after 30 minutes, in degrees?",
+   "answer": 10,
+   "explain": "80, 40, 20, 10.",
+   "unit": "degrees",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "That's after 20 minutes. Halve once more."
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "type": "scene",
+   "title": "The law behind it",
+   "alt": "Working: the rate of cooling is 0.07 times the gap. At a gap of 100 it's 7 degrees a minute, at 50 it's 3.5, and at 0 it stops.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 87.1,
+     "y": 40,
+     "text": "rate = 0.07 × gap",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 65.9,
+     "y": 88,
+     "text": "gap 100",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 88,
+     "text": "→ 7° a minute",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 76,
+     "y": 126,
+     "text": "gap 50",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 126,
+     "text": "→ 3.5° a minute",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 87.9,
+     "y": 164,
+     "text": "gap 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 164,
+     "text": "→ no change",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why halving? Because the speed of cooling depends on the gap itself. For this mug, it loses 7% of the gap each minute."
+    },
+    {
+     "md": "Half the gap, half the speed. The cooler it gets, the slower it cools.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "No gap, no change. An equation that ties a quantity to its **own rate of change** is called a **differential equation**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Its solution isn't a number but a whole curve: gap = 100 × $e^{-0.07t}$. That's the curve you just saw."
+    }
+   ]
+  },
+  {
+   "id": "sauce",
+   "type": "choice",
+   "prompt": "A pan at 270° and a pan at 170° stand in a 70° kitchen. How much faster does the hotter one lose heat at first?",
+   "options": [
+    "Twice as fast",
+    "About 1.6 times as fast",
+    "At the same speed"
+   ],
+   "answer": 0,
+   "explain": "The gaps are 200 and 100.",
+   "feedback": [
+    null,
+    "That's 270 ÷ 170. Compare the gaps to the room, not the temperatures.",
+    "The speed goes with the gap."
+   ]
+  },
+  {
+   "id": "growth",
+   "type": "choice",
+   "prompt": "Which of these also follows “rate = a number × the amount itself”?",
+   "options": [
+    "Money earning interest",
+    "A candle burning down an inch an hour",
+    "A car at a steady 60 mph"
+   ],
+   "answer": 0,
+   "explain": "More money, more interest per year. That's exponential growth, with a plus instead of a minus.",
+   "feedback": [
+    null,
+    "A steady inch an hour, however tall the candle is.",
+    "The speed doesn't depend on how far you've gone."
+   ]
+  },
+  {
+   "id": "milk",
+   "type": "scene",
+   "title": "Run both",
+   "alt": "Two columns of working. Milk now: the gap goes from 100 to 74, then halves to 37. Milk later: 100 halves to 50, then milk brings it to 34.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 90,
+     "y": 44,
+     "text": "milk now",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "l00",
+     "shape": "text",
+     "x": 90,
+     "y": 84,
+     "text": "gap 100",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "l01",
+     "shape": "text",
+     "x": 90,
+     "y": 124,
+     "text": "milk → 74",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "l02",
+     "shape": "text",
+     "x": 90,
+     "y": 164,
+     "text": "10 min → 37",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 250,
+     "y": 44,
+     "text": "milk later",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "l10",
+     "shape": "text",
+     "x": 250,
+     "y": 84,
+     "text": "gap 100",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "l11",
+     "shape": "text",
+     "x": 250,
+     "y": 124,
+     "text": "10 min → 50",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "l12",
+     "shape": "text",
+     "x": 250,
+     "y": 164,
+     "text": "milk → 34",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "dv",
+     "shape": "path",
+     "d": "M170 28V182",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Four parts coffee, one part milk. Fridge milk is 30° **below** the room, so its gap is −30. Mixing averages the gaps."
+    },
+    {
+     "md": "Milk now: (4 × 100 − 30) ÷ 5 = 74. Ten minutes halve it: **37**.",
+     "set": {
+      "l00": {
+       "o": 1
+      },
+      "l01": {
+       "o": 1
+      },
+      "l02": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Milk later: 100 halves to 50 first. Then (4 × 50 − 30) ÷ 5 = **34**.",
+     "set": {
+      "l10": {
+       "o": 1
+      },
+      "l11": {
+       "o": 1
+      },
+      "l12": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Milk now wins by 3°. The cooler cup loses heat more slowly while you're away.",
+     "set": {
+      "r": {
+       "text": "pour it now"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fit",
+   "type": "graph",
+   "md": "The dots are measurements of a cooling soup: its gap to the room. The slider is the share of the gap lost each minute. **Run the curve through all three.**",
+   "x": [
+    -3,
+    33
+   ],
+   "y": [
+    -9,
+    112
+   ],
+   "gridX": 5,
+   "gridY": 20,
+   "xLabel": "minutes",
+   "yLabel": "gap",
+   "params": [
+    {
+     "name": "k",
+     "label": "% lost",
+     "min": 1,
+     "max": 20,
+     "value": 3
+    }
+   ],
+   "plots": [
+    {
+     "expr": "100*exp(-k*x/100)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "33"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "7",
+     "y": "49.7",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "14",
+     "y": "24.7",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "21",
+     "y": "12.2",
+     "color": "#FFD98F"
+    }
+   ],
+   "goal": {
+    "expr": "k",
+    "equals": 10,
+    "tolerance": 0.15,
+    "text": "Through all three"
+   },
+   "explain": "10% of the gap each minute. Notice the half-life: about 7 minutes, just like money at 10% doubles in about 7 years."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Things cool at a rate that goes with the {{gap}} to their surroundings. An equation linking a quantity to its own rate of change is a {{differential}} equation, and its solution is a {{curve}}.",
+   "distractors": [
+    "temperature",
+    "linear",
+    "number"
+   ],
+   "explain": "The present decides the speed.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Milk now or later, for the warmest coffee in 10 minutes?",
+   "options": [
+    "Now: a smaller gap loses heat more slowly",
+    "Later: the coffee stays hot longer on its own",
+    "It makes no difference"
+   ],
+   "answer": 0,
+   "explain": "37° above the room, against 34°.",
+   "feedback": [
+    null,
+    "It also throws away more heat while it's that hot.",
+    "It would, if the milk were at room temperature. Fridge milk tips it."
+   ],
+   "review": false,
+   "label": "Back to the coffee"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A gap of 60° halves every 5 minutes. What is it after 10 minutes?",
+   "answer": 15,
+   "explain": "60, 30, 15.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A drink at exactly room temperature…",
+   "options": [
+    "stays there",
+    "keeps cooling slowly",
+    "warms up"
+   ],
+   "answer": 0,
+   "explain": "No gap, no change.",
+   "feedback": [
+    null,
+    "The rate is 0 when the gap is 0.",
+    "It would need something warmer around it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "An iced drink warms up fastest…",
+   "options": [
+    "right after you take it out",
+    "just before it reaches room temperature",
+    "halfway"
+   ],
+   "answer": 0,
+   "explain": "That's when the gap is biggest.",
+   "feedback": [
+    null,
+    "The gap is tiny then.",
+    "The gap has already halved."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A mug loses 5% of its gap each minute. The gap is 80°. How many degrees does it lose per minute right now?",
+   "answer": 4,
+   "explain": "5% of 80.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "What is the solution of a differential equation?",
+   "options": [
+    "A curve over time",
+    "A single number",
+    "A true or false"
+   ],
+   "answer": 0,
+   "explain": "It says what happens at every moment.",
+   "feedback": [
+    null,
+    "One number would be one moment.",
+    "It's a prediction, not a claim."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "To save on heating, turn the heat down while you're out. This works because a cooler house…",
+   "options": [
+    "leaks heat more slowly",
+    "holds its heat inside",
+    "needs no reheating"
+   ],
+   "answer": 0,
+   "explain": "Smaller gap, smaller leak, all day long.",
+   "feedback": [
+    null,
+    "It leaks too, just more slowly.",
+    "It does, but that costs less than the leak would have."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "Something cooling from 100° to 90° takes as long as from 80° to 70°, in the same room at 60°.",
+   "answer": false,
+   "explain": "The first starts with twice the gap, so it goes faster.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

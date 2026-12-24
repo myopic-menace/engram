@@ -1,0 +1,677 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "click",
+   "type": "scene",
+   "title": "Click. Dark.",
+   "alt": "A space heater and a hair dryer on one outlet, and a breaker that trips.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M48 110H112Q120 110 120 118V192Q120 200 112 200H48Q40 200 40 192V118Q40 110 48 110Z",
+     "color": "coral"
+    },
+    {
+     "id": "hg",
+     "shape": "path",
+     "d": "M54 130H106M54 150H106M54 170H106",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M208 110H252Q270 110 270 128V132Q270 150 252 150H208Q190 150 190 132V128Q190 110 208 110ZM220 146H228Q234 146 234 152V194Q234 200 228 200H220Q214 200 214 194V152Q214 146 220 146Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 222,
+     "text": "heater",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 230,
+     "y": 222,
+     "text": "hair dryer",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 80,
+     "y": 96,
+     "text": "1,500 W",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 230,
+     "y": 96,
+     "text": "1,200 W",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "",
+     "size": 24,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cold morning. The space heater is on. You turn on the hair dryer."
+    },
+    {
+     "md": "**Click.** Everything goes dark. Neither one is broken. What did you do wrong?",
+     "set": {
+      "h": {
+       "o": 0.3
+      },
+      "hg": {
+       "o": 0.3
+      },
+      "d": {
+       "o": 0.3
+      },
+      "a2": {
+       "o": 0.3
+      },
+      "b2": {
+       "o": 0.3
+      },
+      "t": {
+       "text": "click"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pow",
+   "type": "scene",
+   "title": "Watts",
+   "alt": "Power is voltage times current: 120 volts times 10 amps is 1,200 watts.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 80,
+     "text": "volts",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "amps",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 280,
+     "y": 80,
+     "text": "watts",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 60,
+     "y": 120,
+     "text": "120",
+     "size": 28,
+     "color": "sky"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 115,
+     "y": 118,
+     "text": "×",
+     "size": 22
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 120,
+     "text": "10",
+     "size": 28,
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 225,
+     "y": 118,
+     "text": "=",
+     "size": 22
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 280,
+     "y": 120,
+     "text": "1,200",
+     "size": 28,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 184,
+     "text": "a hair dryer",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "How fast does a device use energy? That's its **power**, in watts. It's the push times the flow: **watts = volts × amps**."
+    },
+    {
+     "md": "Turn it around to get the current: **amps = watts ÷ volts**. A 1,200-watt hair dryer on 120 volts draws 10 amps.",
+     "set": {
+      "t": {
+       "text": "1,200 ÷ 120 = 10 amps"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "draw",
+   "type": "input",
+   "prompt": "On **120 volts**, how many amps does a **{=120*i}-watt** device draw?",
+   "answer": "=i",
+   "explain": "{=120*i} ÷ 120 = {=i}.",
+   "vars": {
+    "i": [
+     2,
+     5,
+     10,
+     15
+    ]
+   },
+   "unit": "amps"
+  },
+  {
+   "id": "limit",
+   "type": "scene",
+   "title": "The wire has a limit",
+   "alt": "A wire's heat grows with the square of the current: 10 amps gives 1, 20 amps gives 4.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M40 90H200",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M40 170H200",
+     "color": "coral",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 120,
+     "y": 68,
+     "text": "10 amps",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 120,
+     "y": 148,
+     "text": "20 amps",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 220,
+     "y": 95,
+     "text": "heat: 1",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 220,
+     "y": 175,
+     "text": "heat: 4",
+     "size": 17,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Current warms every wire it runs through. Twice the current makes **four times** the heat: twice the flow, and each bit pushed twice as hard.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Inside your walls the wires are hidden and can't cool well. A typical circuit is safe up to **15 amps**. Beyond that, insulation cooks and houses burn.",
+     "set": {
+      "t": {
+       "text": "heat = current² × resistance"
+      }
+     }
+    },
+    {
+     "md": "So a **breaker** sits at the start of each circuit. Too many amps, and it snaps the loop open. It protects the wire, not you.",
+     "set": {
+      "t": {
+       "text": "15 A breaker: click"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heatq",
+   "type": "input",
+   "prompt": "A wire makes **{=h} watts** of heat at 5 amps. How many watts at **{=5*k} amps**?",
+   "answer": "=h*k*k",
+   "explain": "{=k} times the current: {=k} × {=k} = {=k*k} times the heat.",
+   "vars": {
+    "h": [
+     2,
+     3
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": "=h*k",
+     "feedback": "Heat goes with the current **squared**."
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "scene",
+   "title": "Add up the morning",
+   "alt": "Heater 12.5 amps plus hair dryer 10 amps is 22.5, over the limit of 15.",
+   "items": [
+    {
+     "id": "bk",
+     "shape": "path",
+     "d": "M36 110H304Q310 110 310 116V134Q310 140 304 140H36Q30 140 30 134V116Q30 110 36 110Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M36 110H164Q170 110 170 116V134Q170 140 164 140H36Q30 140 30 134V116Q30 110 36 110Z",
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M178 110H278Q284 110 284 116V134Q284 140 278 140H178Q172 140 172 134V116Q172 110 178 110Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M198 96V154",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 198,
+     "y": 86,
+     "text": "limit: 15",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 166,
+     "text": "heater 12.5",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 236,
+     "y": 166,
+     "text": "dryer 10",
+     "size": 14,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The heater alone: 1,500 ÷ 120 = **12.5 amps**. Under the limit of 15."
+    },
+    {
+     "md": "Add the hair dryer's 10, and the wire carries **22.5**. The breaker did its job.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "t": {
+       "text": "22.5 amps: too much"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "How do you run both safely?",
+   "options": [
+    "Plug one into a different circuit",
+    "Swap the breaker for a bigger one",
+    "Join them with a power strip"
+   ],
+   "answer": 0,
+   "explain": "Another room is usually on another breaker.",
+   "feedback": [
+    null,
+    "Never. The wire in the wall would overheat with nothing to stop it.",
+    "Same circuit, same total, same click."
+   ]
+  },
+  {
+   "id": "gfci",
+   "type": "scene",
+   "title": "The outlet that watches for you",
+   "alt": "Current going out and coming back should match; if some leaks, the outlet cuts off.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 70,
+     "text": "out",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 70,
+     "text": "back",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "arrow",
+     "x": 40,
+     "y": 100,
+     "to": [
+      100,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "y",
+     "shape": "arrow",
+     "x": 300,
+     "y": 100,
+     "to": [
+      -100,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 90,
+     "y": 134,
+     "text": "5.000 A",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 250,
+     "y": 134,
+     "text": "5.000 A",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "equal: all is well",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A breaker won't save you from a shock: a deadly 0.1 amps is far below 15. Bathroom outlets have something else, a **GFCI**."
+    },
+    {
+     "md": "It compares the current going out with the current coming back. If even **0.005 amps** goes missing, perhaps through you, it cuts off in a fortieth of a second.",
+     "set": {
+      "b1": {
+       "text": "4.990 A"
+      },
+      "t": {
+       "text": "some is leaking: cut off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "type": "input",
+   "prompt": "Energy is power × time. A **{=p},000-watt** oven runs for **{=h} hours**. How many kilowatt-hours is that?",
+   "answer": "=p*h",
+   "explain": "{=p} kilowatts × {=h} hours = {=p*h}.",
+   "vars": {
+    "p": [
+     2,
+     3
+    ],
+    "h": [
+     2,
+     3,
+     5
+    ]
+   },
+   "unit": "kWh"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Watts = volts × {{amps}}. A wire's heat grows with the current {{squared}}. A breaker opens to protect the {{wire}}.",
+   "distractors": [
+    "ohms",
+    "halved",
+    "person"
+   ],
+   "explain": "1,500 watts on 120 volts is 12.5 amps.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why did the lights go out?",
+   "options": [
+    "Together they drew too much current",
+    "Together they lowered the voltage to zero",
+    "Together they used up the day's power"
+   ],
+   "answer": 0,
+   "explain": "Two big heaters on one 15-amp circuit is one too many.",
+   "feedback": [
+    null,
+    "The breaker cut it, on purpose.",
+    "There's no daily limit."
+   ],
+   "review": false,
+   "label": "Back to the cold morning"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "How many watts does a 12 V, 5 A pump use?",
+   "answer": 60,
+   "explain": "12 × 5.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which likely trips a 15 A, 120 V circuit?",
+   "options": [
+    "A heater and a toaster oven",
+    "A laptop and a television",
+    "Ten LED bulbs and a fan"
+   ],
+   "answer": 0,
+   "explain": "Each is over 10 amps. Anything that makes heat is hungry.",
+   "feedback": [
+    null,
+    "About 2 amps.",
+    "Under 2 amps."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "What's the most power, in watts, on a 15 A circuit at 120 V?",
+   "answer": 1800,
+   "explain": "15 × 120.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A breaker protects you from getting a shock.",
+   "answer": false,
+   "explain": "It guards the wires. A GFCI guards you.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "In Europe outlets give 230 V. A kettle of the same power draws…",
+   "options": [
+    "about half the current",
+    "about twice the current",
+    "the very same current"
+   ],
+   "answer": 0,
+   "explain": "Twice the volts, half the amps for the same watts.",
+   "feedback": [
+    null,
+    "The other way around.",
+    "Watts are the same, so amps must drop."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A 10-watt LED runs 100 hours. How many kWh?",
+   "answer": 1,
+   "explain": "10 × 100 = 1,000 watt-hours.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

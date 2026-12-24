@@ -1,0 +1,728 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "reading",
+   "type": "scene",
+   "title": "“This describes me perfectly!”",
+   "alt": "A sheet of paper with a personality reading and a row of stars.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 84,
+     "y": 110,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "white",
+     "s": 2.2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 240,
+     "y": 54,
+     "text": "“You need people",
+     "size": 14
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 240,
+     "y": 72,
+     "text": "to like you.”",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 240,
+     "y": 106,
+     "text": "“At times you doubt",
+     "size": 14
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 240,
+     "y": 124,
+     "text": "your decisions.”",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 240,
+     "y": 158,
+     "text": "“You have talents",
+     "size": 14
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 240,
+     "y": 176,
+     "text": "you haven't used.”",
+     "size": 14
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1948, a professor gives his students a personality test. A week later each gets a **personal** result. They're amazed at how well it fits."
+    },
+    {
+     "md": "They rate it **4.3 out of 5**.",
+     "set": {
+      "s": {
+       "text": "4.3 out of 5 for accuracy"
+      }
+     }
+    },
+    {
+     "md": "Then he asks them to swap papers. Everyone got **the same text**, copied from a newsstand astrology book.",
+     "set": {
+      "s": {
+       "text": "Everyone got the same page"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why did the text fit every student so well?",
+   "options": [
+    "It says things true of nearly everyone",
+    "The students were all very similar",
+    "The professor knew his students well"
+   ],
+   "answer": 0,
+   "explain": "“At times you're unsure.” Who isn't? This is called the **Barnum effect**.",
+   "feedback": [
+    null,
+    "It would fit you too.",
+    "He gave everybody the same page."
+   ],
+   "pic": {
+    "scene": "reading",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "test",
+   "type": "choice",
+   "prompt": "How can you test whether a horoscope says anything about **you**?",
+   "options": [
+    "Mix twelve signs up and see if you can find yours",
+    "Read it carefully and look for things that fit",
+    "Ask a friend with the same sign if theirs fits"
+   ],
+   "answer": 0,
+   "explain": "When people try this, they do no better than guessing.",
+   "feedback": [
+    null,
+    "You'll find plenty. That's confirmation bias.",
+    "It'll fit them too. It fits everyone."
+   ]
+  },
+  {
+   "id": "dials",
+   "type": "scene",
+   "title": "Not a box. Five dials.",
+   "alt": "Five sliders, each with a knob somewhere between low and high.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 24,
+     "y": 36,
+     "text": "Openness",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 31H316",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "k0",
+     "shape": "ball",
+     "x": 272.2,
+     "y": 31,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 24,
+     "y": 84,
+     "text": "Conscientiousness",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 79H316",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 235.7,
+     "y": 79,
+     "r": 10,
+     "color": "sky"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 24,
+     "y": 132,
+     "text": "Extraversion",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 127H316",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 213.8,
+     "y": 127,
+     "r": 10,
+     "color": "amber"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 24,
+     "y": 180,
+     "text": "Agreeableness",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 175H316",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 257.6,
+     "y": 175,
+     "r": 10,
+     "color": "lav"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 24,
+     "y": 228,
+     "text": "Neuroticism",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 223H316",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "k4",
+     "shape": "ball",
+     "x": 243.0,
+     "y": 223,
+     "r": 10,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Decades of testing found that people differ along five main lines. They're called the **Big Five**. Think of dials, not boxes."
+    },
+    {
+     "md": "**Openness:** loves new ideas or sticks with what works. **Conscientiousness:** orderly and on time, or easygoing.",
+     "set": {
+      "t2": {
+       "o": 0.25
+      },
+      "t3": {
+       "o": 0.25
+      },
+      "t4": {
+       "o": 0.25
+      },
+      "l2": {
+       "o": 0.25
+      },
+      "l3": {
+       "o": 0.25
+      },
+      "l4": {
+       "o": 0.25
+      },
+      "k2": {
+       "o": 0.25
+      },
+      "k3": {
+       "o": 0.25
+      },
+      "k4": {
+       "o": 0.25
+      }
+     }
+    },
+    {
+     "md": "**Extraversion:** gets energy from people or needs quiet. **Agreeableness:** puts harmony first or speaks bluntly.",
+     "set": {
+      "t0": {
+       "o": 0.25
+      },
+      "t1": {
+       "o": 0.25
+      },
+      "l0": {
+       "o": 0.25
+      },
+      "l1": {
+       "o": 0.25
+      },
+      "k0": {
+       "o": 0.25
+      },
+      "k1": {
+       "o": 0.25
+      },
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Neuroticism:** worries easily or stays calm. Nobody is a “type.” Each dial can sit **anywhere**.",
+     "set": {
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      },
+      "l0": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "l4": {
+       "o": 1
+      },
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "k4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "type": "match",
+   "prompt": "Match each dial to a sign that it's turned **high**.",
+   "pairs": [
+    [
+     "Openness",
+     "Tries a strange new food"
+    ],
+    [
+     "Conscientiousness",
+     "Packs three days early"
+    ],
+    [
+     "Extraversion",
+     "Leaves the party last"
+    ],
+    [
+     "Agreeableness",
+     "Gives in to keep the peace"
+    ],
+    [
+     "Neuroticism",
+     "Lies awake over an email"
+    ]
+   ],
+   "explain": "The first letters spell OCEAN."
+  },
+  {
+   "id": "bell",
+   "type": "scene",
+   "title": "Most people are in the middle",
+   "alt": "A bell curve from quiet to outgoing. A line down the middle cuts two near-identical people into two types.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 200C40.8 195.8 48.2 213 80 186C111.8 159 103 146.6 130 110C157 73.4 146 64 170 64C194 64 183 73.4 210 110C237 146.6 228.2 159 260 186C291.8 213 299.2 195.8 316 200",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 206H320",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 56,
+     "y": 234,
+     "text": "Quiet",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 284,
+     "y": 234,
+     "text": "Outgoing",
+     "size": 14
+    },
+    {
+     "id": "cut",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 44V206",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 156,
+     "y": 186,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 186,
+     "y": 186,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "mint",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 80,
+     "y": 40,
+     "text": "“Introvert”",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 262,
+     "y": 40,
+     "text": "“Extravert”",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Measure thousands of people on one dial, and you get this. A few at the ends, **most in the middle**."
+    },
+    {
+     "md": "Tests that sort you into **types** cut it in half. These two are nearly the same person, and get opposite labels.",
+     "set": {
+      "cut": {
+       "o": 1
+      },
+      "m": {
+       "o": 1
+      },
+      "n": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Take such a test again a few weeks later, and a good part of people land in **another** type. The person didn't change. The cut was just too close."
+    }
+   ]
+  },
+  {
+   "id": "typ",
+   "type": "choice",
+   "prompt": "A test says you're an “INTJ.” A month later, an “ENTJ.” What's the best explanation?",
+   "options": [
+    "You're near the middle on that dial",
+    "You turned outgoing within a month",
+    "You answered dishonestly the first time"
+   ],
+   "answer": 0,
+   "explain": "The dial barely moved. The label jumped.",
+   "feedback": [
+    null,
+    "Personality changes slowly, over years.",
+    "No need for that. The cut is the problem."
+   ],
+   "pic": {
+    "scene": "bell",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Real personality is measured on {{dials}}, not in boxes. A text that fits {{everyone}} tells you {{nothing}}.",
+   "distractors": [
+    "everything",
+    "children"
+   ],
+   "explain": "Good test for any description: would it also be true of your neighbor?"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do horoscopes feel so accurate?",
+   "options": [
+    "They're vague, and we fill in the rest",
+    "The month of birth shapes a personality",
+    "The writers study each of the signs closely"
+   ],
+   "answer": 0,
+   "explain": "And we remember the hits. Two old friends: confirmation bias and the missing comparison.",
+   "feedback": [
+    null,
+    "Large studies find no link worth mentioning.",
+    "The same page is often used again."
+   ],
+   "label": "Back to the classroom"
+  },
+  {
+   "id": "job",
+   "type": "choice",
+   "prompt": "Which dial best predicts how well people do at most jobs?",
+   "options": [
+    "Conscientiousness",
+    "Extraversion",
+    "Openness"
+   ],
+   "answer": 0,
+   "explain": "Showing up, planning and finishing helps nearly everywhere. The link is real but modest.",
+   "feedback": [
+    null,
+    "It helps in sales, less elsewhere.",
+    "It helps in some creative work."
+   ],
+   "variants": [
+    {
+     "prompt": "Which statement would a **useful** personality report make?",
+     "options": [
+      "“You're more orderly than 80% of people”",
+      "“You're sometimes tidy, sometimes messy”",
+      "“You like some order in your life”"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's true of everyone.",
+      "That's true of nearly everyone."
+     ],
+     "explain": "It could be wrong about someone, so it says something."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "genes",
+   "type": "choice",
+   "prompt": "Identical twins raised **apart** turn out rather alike in personality. What does that suggest?",
+   "options": [
+    "Genes play a real part",
+    "Upbringing plays no part",
+    "Twins can read each other"
+   ],
+   "answer": 0,
+   "explain": "Roughly half of the differences between people go with genes. The rest is life, chance and unmeasured things.",
+   "feedback": [
+    null,
+    "They're alike, not the same.",
+    "No sign of that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "change",
+   "type": "choice",
+   "prompt": "Between 20 and 60, most people slowly become…",
+   "options": [
+    "More reliable and calmer",
+    "Much more nervous and wild",
+    "Exactly the same as before"
+   ],
+   "answer": 0,
+   "explain": "On average. The dials turn slowly, over years.",
+   "feedback": [
+    null,
+    "Quite the opposite, on average.",
+    "They move, though not fast."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "situ",
+   "type": "choice",
+   "prompt": "A “shy” man sings loudly with old friends. Is the shyness fake?",
+   "options": [
+    "No, the situation matters a lot too",
+    "Yes, a shy person never sings aloud",
+    "Yes, he's really an extravert"
+   ],
+   "answer": 0,
+   "explain": "Dials describe your average across many days, not every moment.",
+   "feedback": [
+    null,
+    "They do, in the right company.",
+    "One evening doesn't set the dial."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "psychic",
+   "type": "choice",
+   "prompt": "A “psychic” says to a crowd: “I'm sensing someone with a J… John, or Jim?” Why does it work?",
+   "options": [
+    "Someone in any crowd knows a J",
+    "The dead mostly have J names",
+    "Psychics have very sharp ears"
+   ],
+   "answer": 0,
+   "explain": "Vague guess, large crowd, and the misses are forgotten.",
+   "feedback": [
+    null,
+    "It's among the most common letters.",
+    "The ears can come later, when someone answers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "intro",
+   "type": "truefalse",
+   "prompt": "An introvert is a person who is afraid of people.",
+   "answer": false,
+   "explain": "Fear of people is social anxiety, something else. Introverts may like people very much, in smaller doses.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

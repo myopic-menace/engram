@@ -84,14 +84,14 @@
       }
       if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
         para(buf); buf = [];
-        var ordered = /^\s*\d/.test(l), items = [];
+        var ordered = /^\s*(\d+)/.exec(l), items = []; // a list broken up by other text carries on counting
         while (i < lines.length && /^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) {
           var item = lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ''); i++;
           while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) item += ' ' + lines[i++].trim();
           var task = /^\[( |x)\]\s+(.*)$/i.exec(item);
           items.push(task ? '<li class="task' + (task[1] !== ' ' ? ' done' : '') + '">' + inline(task[2], base) + '</li>' : '<li>' + inline(item, base) + '</li>');
         }
-        out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>')); continue;
+        out.push((ordered ? '<ol' + (+ordered[1] !== 1 ? ' start="' + +ordered[1] + '"' : '') + '>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>')); continue;
       }
       if (/^\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1])) {
         para(buf); buf = [];

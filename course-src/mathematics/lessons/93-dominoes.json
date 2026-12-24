@@ -1,0 +1,792 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "row",
+   "type": "scene",
+   "title": "An endless row",
+   "alt": "A row of dominoes running off to the right. The first one tips and the rest follow.",
+   "items": [
+    {
+     "id": "d0",
+     "shape": "path",
+     "d": "M29 90H35Q38 90 38 93V159Q38 162 35 162H29Q26 162 26 159V93Q26 90 29 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "d1",
+     "shape": "path",
+     "d": "M63 90H69Q72 90 72 93V159Q72 162 69 162H63Q60 162 60 159V93Q60 90 63 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d2",
+     "shape": "path",
+     "d": "M97 90H103Q106 90 106 93V159Q106 162 103 162H97Q94 162 94 159V93Q94 90 97 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d3",
+     "shape": "path",
+     "d": "M131 90H137Q140 90 140 93V159Q140 162 137 162H131Q128 162 128 159V93Q128 90 131 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d4",
+     "shape": "path",
+     "d": "M165 90H171Q174 90 174 93V159Q174 162 171 162H165Q162 162 162 159V93Q162 90 165 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d5",
+     "shape": "path",
+     "d": "M199 90H205Q208 90 208 93V159Q208 162 205 162H199Q196 162 196 159V93Q196 90 199 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d6",
+     "shape": "path",
+     "d": "M233 90H239Q242 90 242 93V159Q242 162 239 162H233Q230 162 230 159V93Q230 90 233 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d7",
+     "shape": "path",
+     "d": "M267 90H273Q276 90 276 93V159Q276 162 273 162H267Q264 162 264 159V93Q264 90 267 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "d8",
+     "shape": "path",
+     "d": "M301 90H307Q310 90 310 93V159Q310 162 307 162H301Q298 162 298 159V93Q298 90 301 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M10 164H334",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 326,
+     "y": 130,
+     "text": "…",
+     "size": 24
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "An endless row of dominoes. You want to be sure that **every single one** falls. You can't watch forever."
+    },
+    {
+     "md": "What do you need to check? Just two things.",
+     "set": {
+      "r": {
+       "text": "two checks, endless dominoes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "scene",
+   "title": "Patterns can lie",
+   "alt": "Dots on a circle joined by lines cut it into regions: 2 dots 2, 3 dots 4, 4 dots 8, 5 dots 16, and 6 dots 31, not 32.",
+   "items": [
+    {
+     "id": "ci",
+     "shape": "path",
+     "d": "M18 116A78 78 0 1 1 174 116A78 78 0 1 1 18 116Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M96 38L167.8 85.5M96 38L158.3 162.9M96 38L85.1 193.2M96 38L18.8 105.1M96 38L35.4 66.9M167.8 85.5L158.3 162.9M167.8 85.5L85.1 193.2M167.8 85.5L18.8 105.1M167.8 85.5L35.4 66.9M158.3 162.9L85.1 193.2M158.3 162.9L18.8 105.1M158.3 162.9L35.4 66.9M85.1 193.2L18.8 105.1M85.1 193.2L35.4 66.9M18.8 105.1L35.4 66.9",
+     "color": "mint",
+     "line": 1.6
+    },
+    {
+     "id": "dt",
+     "shape": "dots",
+     "at": [
+      [
+       96,
+       38
+      ],
+      [
+       167.8,
+       85.5
+      ],
+      [
+       158.3,
+       162.9
+      ],
+      [
+       85.1,
+       193.2
+      ],
+      [
+       18.8,
+       105.1
+      ],
+      [
+       35.4,
+       66.9
+      ]
+     ],
+     "n": 6,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 200,
+     "y": 58,
+     "text": "2 dots → 2 pieces",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 200,
+     "y": 88,
+     "text": "3 dots → 4",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 200,
+     "y": 118,
+     "text": "4 dots → 8",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 200,
+     "y": 148,
+     "text": "5 dots → 16",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 200,
+     "y": 178,
+     "text": "6 dots → ?",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why bother with proof? Put dots on a circle, join them all, and count the pieces: 2, 4, 8, 16. So 6 dots give 32, surely."
+    },
+    {
+     "md": "Count them: **31**. The pattern looked perfect and was wrong. A few cases are never enough.",
+     "set": {
+      "l4": {
+       "text": "6 dots → 31!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "odd",
+   "type": "scene",
+   "title": "Odd numbers build squares",
+   "alt": "A 4 by 4 square of dots, built from corners of 1, 3, 5 and 7 dots.",
+   "items": [
+    {
+     "id": "k0",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       40
+      ]
+     ],
+     "n": 1,
+     "r": 11,
+     "color": "amber"
+    },
+    {
+     "id": "k1",
+     "shape": "dots",
+     "at": [
+      [
+       94,
+       40
+      ],
+      [
+       94,
+       74
+      ],
+      [
+       60,
+       74
+      ]
+     ],
+     "n": 3,
+     "r": 11,
+     "color": "sky"
+    },
+    {
+     "id": "k2",
+     "shape": "dots",
+     "at": [
+      [
+       128,
+       40
+      ],
+      [
+       128,
+       74
+      ],
+      [
+       128,
+       108
+      ],
+      [
+       60,
+       108
+      ],
+      [
+       94,
+       108
+      ]
+     ],
+     "n": 5,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "k3",
+     "shape": "dots",
+     "at": [
+      [
+       162,
+       40
+      ],
+      [
+       162,
+       74
+      ],
+      [
+       162,
+       108
+      ],
+      [
+       162,
+       142
+      ],
+      [
+       60,
+       142
+      ],
+      [
+       94,
+       142
+      ],
+      [
+       128,
+       142
+      ]
+     ],
+     "n": 7,
+     "r": 11,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "k4",
+     "shape": "dots",
+     "at": [
+      [
+       196,
+       40
+      ],
+      [
+       196,
+       74
+      ],
+      [
+       196,
+       108
+      ],
+      [
+       196,
+       142
+      ],
+      [
+       196,
+       176
+      ],
+      [
+       60,
+       176
+      ],
+      [
+       94,
+       176
+      ],
+      [
+       128,
+       176
+      ],
+      [
+       162,
+       176
+      ]
+     ],
+     "n": 9,
+     "r": 11,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 284,
+     "y": 74,
+     "text": "1 + 3 + 5",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 284,
+     "y": 102,
+     "text": "= 9 = 3²",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Try this one: 1 + 3 + 5 = 9, which is 3². Do the first n odd numbers **always** add up to n²?"
+    },
+    {
+     "md": "Add the next odd number, 7. It fits around the corner: 3 on one side, 3 on the other, 1 in the corner. Now it's 4².",
+     "set": {
+      "k3": {
+       "o": 1
+      },
+      "a": {
+       "text": "1 + 3 + 5 + 7"
+      },
+      "b": {
+       "text": "= 16 = 4²"
+      }
+     }
+    },
+    {
+     "md": "That works at **any** size: around an n × n square go n + n + 1 = 2n + 1 dots, exactly the next odd number.",
+     "set": {
+      "k4": {
+       "o": 1
+      },
+      "a": {
+       "text": "+ 9"
+      },
+      "b": {
+       "text": "= 25 = 5²"
+      },
+      "r": {
+       "text": "n² + (2n + 1) = (n + 1)²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "The two checks",
+   "alt": "Two cards. First: the first domino falls. Second: each falling domino knocks over the next.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M40 40H300Q310 40 310 50V84Q310 94 300 94H40Q30 94 30 84V50Q30 40 40 40Z",
+     "color": "amber"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 73.5,
+     "text": "1. The first one falls",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M40 112H300Q310 112 310 122V156Q310 166 300 166H40Q30 166 30 156V122Q30 112 40 112Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 145.5,
+     "text": "2. Each one knocks over the next",
+     "size": 18,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "That's a proof, in two checks. The **first** case holds: 1 = 1²."
+    },
+    {
+     "md": "And **if** it holds for some n, it holds for n + 1. We didn't check any n in particular. We showed the push gets passed on.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Together they cover every number: 1 gives 2, 2 gives 3, and so on without end. It's called **induction**.",
+     "set": {
+      "r": {
+       "text": "so all of them fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "odds",
+   "type": "input",
+   "prompt": "What do the first 10 odd numbers add up to: 1 + 3 + … + 19?",
+   "answer": 100,
+   "explain": "10².",
+   "mistakes": [
+    {
+     "answer": 361,
+     "feedback": "Count how many numbers there are, not the last one: ten of them."
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "type": "choice",
+   "prompt": "A proof shows that if it works for n, it works for n + 1. It forgets something. What?",
+   "options": [
+    "Checking that it works for the first number",
+    "Checking that it works for the last number",
+    "Checking a million cases"
+   ],
+   "answer": 0,
+   "explain": "A row of dominoes that nobody pushes just stands there.",
+   "feedback": [
+    null,
+    "There is no last number.",
+    "The passing-on step already covers them."
+   ]
+  },
+  {
+   "id": "stamps",
+   "type": "choice",
+   "prompt": "With 3-cent and 5-cent stamps you can make 8, 9 and 10 cents. Why can you make every amount from there on?",
+   "options": [
+    "Add a 3-cent stamp to reach the next three, and so on",
+    "Every number is a multiple of 3 or 5",
+    "Bigger numbers are always easier"
+   ],
+   "answer": 0,
+   "explain": "8, 9, 10 → 11, 12, 13 → … Three first dominoes, each knocking over the one three places on.",
+   "feedback": [
+    null,
+    "11 is neither, but 8 + 3 works.",
+    "That's a feeling. The 3-cent step is the reason."
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "scene",
+   "title": "The sum to n",
+   "alt": "Working: 1 to n adds to n times n + 1 over 2. Adding n + 1 gives n + 1 times n + 2 over 2: the same rule one step on.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 36.1,
+     "y": 40,
+     "text": "1 + 2 + … + n = n(n + 1) ÷ 2",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 85.7,
+     "y": 88,
+     "text": "n = 1",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 88,
+     "text": "→ 1 × 2 ÷ 2 = 1, true",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 38.1,
+     "y": 126,
+     "text": "add (n + 1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 126,
+     "text": "→ n(n + 1)/2 + (n + 1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 164,
+     "text": "→ (n + 1)(n + 2)/2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Another famous one: 1 + 2 + … + n. For n = 1 the rule gives 1. The first domino falls."
+    },
+    {
+     "md": "Suppose it works for n. Add the next number, n + 1.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Both parts have n + 1 in them. Take it out, and you get the same rule with n + 1 in place of n. The push is passed on.",
+     "set": {
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gauss",
+   "type": "input",
+   "prompt": "What is 1 + 2 + 3 + … + 20?",
+   "answer": 210,
+   "explain": "20 × 21 ÷ 2 = 210.",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "Times n + 1, not n: 20 × 21 ÷ 2."
+    },
+    {
+     "answer": 420,
+     "feedback": "Halve it."
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "type": "input",
+   "prompt": "The Tower of Hanoi puzzle takes 1 move for 1 disk. Each extra disk takes twice as many moves, plus 1. How many moves for 5 disks?",
+   "answer": 31,
+   "explain": "1, 3, 7, 15, 31: always one less than a power of 2.",
+   "mistakes": [
+    {
+     "answer": 32,
+     "feedback": "One less: 2⁵ − 1."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Induction: show that the {{first}} case holds, and that {{if}} it holds for n, it holds for {{n + 1}}. Then it holds for every whole number.",
+   "distractors": [
+    "last",
+    "because",
+    "n − 1"
+   ],
+   "explain": "Push the first. Pass it on.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How can you be sure that all of the endless dominoes fall?",
+   "options": [
+    "The first falls, and each knocks over the next",
+    "The first hundred fell, so the rest will too",
+    "They're all the same size and weight"
+   ],
+   "answer": 0,
+   "explain": "Two checks cover infinitely many.",
+   "feedback": [
+    null,
+    "6 dots on a circle: a pattern can break.",
+    "That doesn't tell you that they reach each other."
+   ],
+   "review": false,
+   "label": "Back to the dominoes"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What do the first 6 odd numbers add up to?",
+   "answer": 36,
+   "explain": "6².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is 1 + 2 + … + 9?",
+   "answer": 45,
+   "explain": "9 × 10 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "“All horses have the same color: it's true for 1 horse, and I assume it for the rest.” What's missing?",
+   "options": [
+    "The step from n to n + 1",
+    "The first case, one horse",
+    "Testing many more horses"
+   ],
+   "answer": 0,
+   "explain": "Assuming it for all is just the claim again.",
+   "feedback": [
+    null,
+    "One horse does match itself.",
+    "Counting horses won't give a reason."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "You climb a ladder. You can reach the third rung, and from any rung the next. What's the lowest rung you're **sure** to reach?",
+   "answer": 3,
+   "explain": "The first domino is rung 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If a rule holds for n = 1, 2, 3 and 4, it holds for every n.",
+   "answer": false,
+   "explain": "Think of the 31 pieces.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "8 people each shake hands once with every other: 7 + 6 + … + 1. How many handshakes?",
+   "answer": 28,
+   "explain": "7 × 8 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "In induction, you assume the claim for n in order to…",
+   "options": [
+    "show that n + 1 follows",
+    "avoid proving anything",
+    "show that n is large"
+   ],
+   "answer": 0,
+   "explain": "It's an “if”: the push from one to the next.",
+   "feedback": [
+    null,
+    "You still have to show the step.",
+    "n can be anything."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,564 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "plane",
+   "type": "scene",
+   "title": "Silence at 30,000 feet",
+   "alt": "A passenger with headphones in a roaring plane.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M20 120L23.1 109L26.1 100.1L29.2 94.9L32.2 94.4L35.3 98.7L38.3 107L41.4 117.7L44.4 128.9L47.5 138.4L50.6 144.4L53.6 145.9L56.7 142.5L59.7 134.9L62.8 124.5L65.8 113.3L68.9 103.3L71.9 96.4L75 94L78.1 96.4L81.1 103.3L84.2 113.3L87.2 124.5L90.3 134.9L93.3 142.5L96.4 145.9L99.4 144.4L102.5 138.4L105.6 128.9L108.6 117.7L111.7 107L114.7 98.7L117.8 94.4L120.8 94.9L123.9 100.1L126.9 109L130 120",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M176 110a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M164.9 100.3A56 56 0 0 1 275.1 100.3",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M169 90H173Q182 90 182 99V125Q182 134 173 134H169Q160 134 160 125V99Q160 90 169 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "d": "M267 90H271Q280 90 280 99V125Q280 134 271 134H267Q258 134 258 125V99Q258 90 267 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M190 160H250Q274 160 274 184V196Q274 220 250 220H190Q166 220 166 196V184Q166 160 190 160Z",
+     "color": "leaf"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 74,
+     "y": 180,
+     "text": "engine roar",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A jet cabin roars. You press a button on your headphones, and the roar melts away."
+    },
+    {
+     "md": "The trick isn't thick padding. The headphones are making **more** sound. How can sound plus sound make silence?",
+     "set": {
+      "t": {
+       "text": "roar + ? = quiet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "type": "scene",
+   "title": "Waves add up",
+   "alt": "Two waves in step add to a bigger wave; two exactly out of step cancel to nothing.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M30 60L33 56L36 52.1L39 48.5L42 45.5L45.1 43L48.1 41.2L51.1 40.2L54.1 40L57.1 40.7L60.1 42.1L63.1 44.3L66.1 47.1L69.1 50.5L72.2 54.2L75.2 58.2L78.2 62.3L81.2 66.2L84.2 69.9L87.2 73.2L90.2 76L93.2 78.1L96.2 79.4L99.2 80L102.3 79.7L105.3 78.6L108.3 76.8L111.3 74.2L114.3 71.1L117.3 67.5L120.3 63.6L123.3 59.5L126.3 55.5L129.4 51.7L132.4 48.2L135.4 45.2L138.4 42.8L141.4 41.1L144.4 40.2L147.4 40.1L150.4 40.8L153.4 42.3L156.5 44.6L159.5 47.5L162.5 50.9L165.5 54.6L168.5 58.6L171.5 62.7L174.5 66.6L177.5 70.3L180.5 73.6L183.5 76.3L186.6 78.3L189.6 79.5L192.6 80L195.6 79.6L198.6 78.5L201.6 76.5L204.6 73.9L207.6 70.7L210.6 67.1L213.7 63.2L216.7 59.1L219.7 55.1L222.7 51.3L225.7 47.8L228.7 44.9L231.7 42.5L234.7 40.9L237.7 40.1L240.8 40.1L243.8 40.9L246.8 42.5L249.8 44.9L252.8 47.8L255.8 51.3L258.8 55.1L261.8 59.1L264.8 63.1L267.8 67.1L270.9 70.7L273.9 73.9L276.9 76.5L279.9 78.5L282.9 79.6L285.9 80L288.9 79.5L291.9 78.3L294.9 76.3L298 73.6L301 70.3L304 66.7L307 62.7L310 58.6",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M30 120L33 116L36 112.1L39 108.5L42 105.5L45.1 103L48.1 101.2L51.1 100.2L54.1 100L57.1 100.7L60.1 102.1L63.1 104.3L66.1 107.1L69.1 110.5L72.2 114.2L75.2 118.2L78.2 122.3L81.2 126.2L84.2 129.9L87.2 133.2L90.2 136L93.2 138.1L96.2 139.4L99.2 140L102.3 139.7L105.3 138.6L108.3 136.8L111.3 134.2L114.3 131.1L117.3 127.5L120.3 123.6L123.3 119.5L126.3 115.5L129.4 111.7L132.4 108.2L135.4 105.2L138.4 102.8L141.4 101.1L144.4 100.2L147.4 100.1L150.4 100.8L153.4 102.3L156.5 104.6L159.5 107.5L162.5 110.9L165.5 114.6L168.5 118.6L171.5 122.7L174.5 126.6L177.5 130.3L180.5 133.6L183.5 136.3L186.6 138.3L189.6 139.5L192.6 140L195.6 139.6L198.6 138.5L201.6 136.5L204.6 133.9L207.6 130.7L210.6 127.1L213.7 123.2L216.7 119.1L219.7 115.1L222.7 111.3L225.7 107.8L228.7 104.9L231.7 102.5L234.7 100.9L237.7 100.1L240.8 100.1L243.8 100.9L246.8 102.5L249.8 104.9L252.8 107.8L255.8 111.3L258.8 115.1L261.8 119.1L264.8 123.1L267.8 127.1L270.9 130.7L273.9 133.9L276.9 136.5L279.9 138.5L282.9 139.6L285.9 140L288.9 139.5L291.9 138.3L294.9 136.3L298 133.6L301 130.3L304 126.7L307 122.7L310 118.6",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M30 120L33 124L36 127.9L39 131.5L42 134.5L45.1 137L48.1 138.8L51.1 139.8L54.1 140L57.1 139.3L60.1 137.9L63.1 135.7L66.1 132.9L69.1 129.5L72.2 125.8L75.2 121.8L78.2 117.7L81.2 113.8L84.2 110.1L87.2 106.8L90.2 104L93.2 101.9L96.2 100.6L99.2 100L102.3 100.3L105.3 101.4L108.3 103.2L111.3 105.8L114.3 108.9L117.3 112.5L120.3 116.4L123.3 120.5L126.3 124.5L129.4 128.3L132.4 131.8L135.4 134.8L138.4 137.2L141.4 138.9L144.4 139.8L147.4 139.9L150.4 139.2L153.4 137.7L156.5 135.4L159.5 132.5L162.5 129.1L165.5 125.4L168.5 121.4L171.5 117.3L174.5 113.4L177.5 109.7L180.5 106.4L183.5 103.7L186.6 101.7L189.6 100.5L192.6 100L195.6 100.4L198.6 101.5L201.6 103.5L204.6 106.1L207.6 109.3L210.6 112.9L213.7 116.8L216.7 120.9L219.7 124.9L222.7 128.7L225.7 132.2L228.7 135.1L231.7 137.5L234.7 139.1L237.7 139.9L240.8 139.9L243.8 139.1L246.8 137.5L249.8 135.1L252.8 132.2L255.8 128.7L258.8 124.9L261.8 120.9L264.8 116.9L267.8 112.9L270.9 109.3L273.9 106.1L276.9 103.5L279.9 101.5L282.9 100.4L285.9 100L288.9 100.5L291.9 101.7L294.9 103.7L298 106.4L301 109.7L304 113.3L307 117.3L310 121.4",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M30 190L33 183.1L36 176.5L39 170.5L42 165.3L45.1 161.1L48.1 158.1L51.1 156.4L54.1 156.1L57.1 157.1L60.1 159.6L63.1 163.3L66.1 168.1L69.1 173.8L72.2 180.2L75.2 186.9L78.2 193.8L81.2 200.6L84.2 206.9L87.2 212.5L90.2 217.2L93.2 220.8L96.2 223L99.2 224L102.3 223.5L105.3 221.7L108.3 218.5L111.3 214.2L114.3 208.9L117.3 202.7L120.3 196.1L123.3 189.2L126.3 182.4L129.4 175.8L132.4 169.9L135.4 164.8L138.4 160.7L141.4 157.8L144.4 156.3L147.4 156.1L150.4 157.3L153.4 159.9L156.5 163.8L159.5 168.7L162.5 174.5L165.5 180.9L168.5 187.7L171.5 194.6L174.5 201.3L177.5 207.5L180.5 213.1L183.5 217.6L186.6 221.1L189.6 223.2L192.6 224L195.6 223.4L198.6 221.4L201.6 218.1L204.6 213.6L207.6 208.2L210.6 202L213.7 195.4L216.7 188.5L219.7 181.6L222.7 175.2L225.7 169.3L228.7 164.3L231.7 160.3L234.7 157.6L237.7 156.2L240.8 156.2L243.8 157.6L246.8 160.3L249.8 164.3L252.8 169.3L255.8 175.1L258.8 181.6L261.8 188.5L264.8 195.3L267.8 202L270.9 208.2L273.9 213.6L276.9 218.1L279.9 221.4L282.9 223.4L285.9 224L288.9 223.2L291.9 221.1L294.9 217.6L298 213.1L301 207.6L304 201.3L307 194.6L310 187.7",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M30 190H310",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "in step: twice as big",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 14,
+     "y": 96,
+     "text": "+",
+     "size": 18
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 14,
+     "y": 160,
+     "text": "=",
+     "size": 18
+    }
+   ],
+   "frames": [
+    {
+     "md": "When two waves meet, their pushes simply **add**. In step, crest on crest, they make a wave twice as tall."
+    },
+    {
+     "md": "Now shift one by half a wave, so that crests meet **dips**. One pushes while the other pulls. The sum is **nothing**.",
+     "set": {
+      "b": {
+       "o": 0
+      },
+      "s": {
+       "o": 0
+      },
+      "b2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "t": {
+       "text": "out of step: gone"
+      }
+     }
+    },
+    {
+     "md": "This is **interference**. It happens to sound, water, radio and light. The energy isn't destroyed; it goes elsewhere, or is never let out."
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "input",
+   "prompt": "Two equal waves, each **{=h} cm** high, meet exactly in step. How high is the sum, in cm?",
+   "answer": "=2*h",
+   "explain": "{=h} + {=h}.",
+   "vars": {
+    "h": [
+     3,
+     5,
+     8
+    ]
+   },
+   "unit": "cm"
+  },
+  {
+   "id": "diff",
+   "type": "input",
+   "prompt": "A wave **{=h} cm** high meets one of **{=k} cm**, exactly out of step. How high is what's left, in cm?",
+   "answer": "=h-k",
+   "explain": "{=h} − {=k} = {=h-k}. They cancel fully only when equal.",
+   "vars": {
+    "h": [
+     7,
+     9,
+     10
+    ],
+    "k": [
+     2,
+     4,
+     6
+    ]
+   },
+   "unit": "cm"
+  },
+  {
+   "id": "head",
+   "type": "scene",
+   "title": "Listen, flip, play",
+   "alt": "A headphone's microphone hears the noise, a chip flips it, and the speaker plays the flipped wave.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M60 30H280Q290 30 290 40V56Q290 66 280 66H60Q50 66 50 56V40Q50 30 60 30Z",
+     "color": "coral"
+    },
+    {
+     "id": "c0t",
+     "shape": "text",
+     "x": 170,
+     "y": 53.4,
+     "text": "a tiny mic hears the roar",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M60 84H280Q290 84 290 94V110Q290 120 280 120H60Q50 120 50 110V94Q50 84 60 84Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "c1t",
+     "shape": "text",
+     "x": 170,
+     "y": 107.4,
+     "text": "a chip flips it upside down",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M60 138H280Q290 138 290 148V164Q290 174 280 174H60Q50 174 50 164V148Q50 138 60 138Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c2t",
+     "shape": "text",
+     "x": 170,
+     "y": 161.4,
+     "text": "the speaker plays the flip",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M60 192H280Q290 192 290 202V218Q290 228 280 228H60Q50 228 50 218V202Q50 192 60 192Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c3t",
+     "shape": "text",
+     "x": 170,
+     "y": 215.4,
+     "text": "in your ear: near silence",
+     "size": 15,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M170 68v12m0 0l-5 -6m5 6l5 -6M170 122v12m0 0l-5 -6m5 6l5 -6M170 176v12m0 0l-5 -6m5 6l5 -6",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A microphone on the outside hears the roar an instant before you do.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c0t": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A chip works out the **upside-down** wave, and the speaker plays it just as the roar arrives. All in less than a thousandth of a second.",
+     "set": {
+      "ar": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c1t": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c2t": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c3t": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "type": "choice",
+   "prompt": "These headphones wipe out engine hum but not a baby's cry. Why?",
+   "options": [
+    "Low steady waves are easier to match in time",
+    "High waves are too strong for a small speaker",
+    "The chip is told to let all of the voices past"
+   ],
+   "answer": 0,
+   "explain": "A high wave is so short that being a hair late ruins the match. Padding handles those instead.",
+   "feedback": [
+    null,
+    "It isn't strength.",
+    "Some have such a mode, but the limit is timing."
+   ]
+  },
+  {
+   "id": "film",
+   "type": "scene",
+   "title": "Colors on a bubble",
+   "alt": "Light reflects from the front and back of a thin film; for some colors the two reflections cancel.",
+   "items": [
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M30 130H310Q310 130 310 130V170Q310 170 310 170H30Q30 170 30 170V130Q30 130 30 130Z",
+     "color": "sky",
+     "o": 0.5
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M60 40L130 130",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M130 130L200 40",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M130 130L150 170L170 130L240 40",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "a soap film, 100 times thinner than a hair",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Light does it too. Some bounces off the front of a soap film and some off the back, and the two meet again."
+    },
+    {
+     "md": "Depending on the film's thickness, some **colors** cancel and others grow. That's the shimmer on bubbles and oil puddles.",
+     "set": {
+      "u": {
+       "text": "some colors cancel, some grow"
+      }
+     }
+    },
+    {
+     "md": "Glasses and camera lenses wear a film of exactly the right thickness, so that reflections **cancel**. What doesn't bounce goes through.",
+     "set": {
+      "u": {
+       "text": "no reflection, clearer view"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dead",
+   "type": "choice",
+   "prompt": "Two loudspeakers play the same steady tone. As you walk across the room, it gets louder and softer. Why?",
+   "options": [
+    "In some spots the two waves are out of step",
+    "In some spots the air is a little bit thicker",
+    "In some spots your ears get tired of the tone"
+   ],
+   "answer": 0,
+   "explain": "Walk on and you're back in step. Builders of concert halls fight these dead spots.",
+   "feedback": [
+    null,
+    "The air is even.",
+    "It would fade steadily, not come and go."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "When waves meet, they {{add}}. In step they grow, and exactly out of step they {{cancel}}. This is {{interference}}.",
+   "distractors": [
+    "stop",
+    "break",
+    "friction"
+   ],
+   "explain": "Noise canceling plays the roar upside down.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do the headphones make quiet?",
+   "options": [
+    "They play the roar's exact opposite",
+    "They play music that hides the roar",
+    "They pump the air out of your ears"
+   ],
+   "answer": 0,
+   "explain": "Push meets pull, and your eardrum stays still.",
+   "feedback": [
+    null,
+    "It works with no music at all.",
+    "That would hurt."
+   ],
+   "review": false,
+   "label": "Back to the cabin"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Two equal waves meet crest on dip. You get…",
+   "options": [
+    "nothing",
+    "a wave twice as tall",
+    "two separate waves"
+   ],
+   "answer": 0,
+   "explain": "They cancel.",
+   "feedback": [
+    null,
+    "That's crest on crest.",
+    "Where they overlap, they add."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Two lights shining on the same wall can cancel and leave it dark, using ordinary lamps.",
+   "answer": false,
+   "explain": "Ordinary light is a jumble that never stays in step. A laser split in two can do it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Stealth planes wear a coating that…",
+   "options": [
+    "makes radar echoes cancel or fade",
+    "makes the plane fly a bit quieter",
+    "makes the plane hard to see by day"
+   ],
+   "answer": 0,
+   "explain": "Reflections from the front and back of the layer cancel.",
+   "feedback": [
+    null,
+    "Not its job.",
+    "That's just paint."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Camera lenses often look purple or green because…",
+   "options": [
+    "their coating cancels only the middle colors",
+    "their glass is made from a colored kind of sand",
+    "their coating is there to look nice in the shop"
+   ],
+   "answer": 0,
+   "explain": "What little still bounces is the leftover color.",
+   "feedback": [
+    null,
+    "The glass is clear.",
+    "It has a real job."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Waves of 6 cm and 6 cm meet exactly out of step. How many cm are left?",
+   "answer": 0,
+   "explain": "6 − 6.",
+   "unit": "cm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "One speaker of a stereo is wired backward. The bass sounds…",
+   "options": [
+    "thin and weak",
+    "deep and loud",
+    "just the same"
+   ],
+   "answer": 0,
+   "explain": "One pushes while the other pulls, and long waves cancel best.",
+   "feedback": [
+    null,
+    "The opposite.",
+    "You'd hear it at once."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

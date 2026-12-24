@@ -1,0 +1,691 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "storm",
+   "type": "scene",
+   "title": "A storm that builds",
+   "alt": "A cloud with rain and an empty rain gauge.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M90 72A30 30 0 1 1 150 72A30 30 0 1 1 90 72ZM120 58A38 38 0 1 1 196 58A38 38 0 1 1 120 58ZM170 74A30 30 0 1 1 230 74A30 30 0 1 1 170 74Z",
+     "color": "slate"
+    },
+    {
+     "id": "dr",
+     "shape": "dots",
+     "at": [
+      [
+       104,
+       126
+      ],
+      [
+       132,
+       140
+      ],
+      [
+       160,
+       124
+      ],
+      [
+       188,
+       142
+      ],
+      [
+       214,
+       126
+      ],
+      [
+       118,
+       168
+      ],
+      [
+       146,
+       176
+      ],
+      [
+       174,
+       166
+      ],
+      [
+       202,
+       178
+      ]
+     ],
+     "n": 9,
+     "r": 4.5,
+     "color": "sky"
+    },
+    {
+     "id": "gg",
+     "shape": "path",
+     "d": "M268 100H290Q296 100 296 106V198Q296 204 290 204H268Q262 204 262 198V106Q262 100 268 100Z",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "rate = t² mm an hour",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A storm keeps getting heavier. After t hours, rain is falling at **t²** millimeters an hour: 1 at one hour, 4 at two, 9 at three."
+    },
+    {
+     "md": "How much rain falls in the first 3 hours? It's the area under the graph. But the top is **curved**, and there's no simple formula for that shape."
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "type": "scene",
+   "title": "Cut it into slices",
+   "alt": "The area under y = t squared from 0 to 3, filled with bars. Three bars give 5 or 14. Six give about 6.9 or 11.4. Thirty give about 8.6 or 9.5.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M142 220V16M234 220V16M326 220V16M50 179.2H326M50 138.4H326M50 97.6H326M50 56.8H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 142,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 234,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 183.4,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 142.6,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 101.8,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 61,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "mm an hour",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M50.4 220L50.4 199.6L141.6 199.6L141.6 220ZM142.4 220L142.4 138.4L233.6 138.4L233.6 220ZM234.4 220L234.4 36.4L325.6 36.4L325.6 220Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "d": "M142.4 220L142.4 199.6L233.6 199.6L233.6 220ZM234.4 220L234.4 138.4L325.6 138.4L325.6 220Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l6",
+     "shape": "path",
+     "d": "M96.4 220L96.4 214.9L141.6 214.9L141.6 220ZM142.4 220L142.4 199.6L187.6 199.6L187.6 220ZM188.4 220L188.4 174.1L233.6 174.1L233.6 220ZM234.4 220L234.4 138.4L279.6 138.4L279.6 220ZM280.4 220L280.4 92.5L325.6 92.5L325.6 220Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l30",
+     "shape": "path",
+     "d": "M59.6 220L59.6 219.8L68 219.8L68 220ZM68.8 220L68.8 219.2L77.2 219.2L77.2 220ZM78 220L78 218.2L86.4 218.2L86.4 220ZM87.2 220L87.2 216.7L95.6 216.7L95.6 220ZM96.4 220L96.4 214.9L104.8 214.9L104.8 220ZM105.6 220L105.6 212.7L114 212.7L114 220ZM114.8 220L114.8 210L123.2 210L123.2 220ZM124 220L124 206.9L132.4 206.9L132.4 220ZM133.2 220L133.2 203.5L141.6 203.5L141.6 220ZM142.4 220L142.4 199.6L150.8 199.6L150.8 220ZM151.6 220L151.6 195.3L160 195.3L160 220ZM160.8 220L160.8 190.6L169.2 190.6L169.2 220ZM170 220L170 185.5L178.4 185.5L178.4 220ZM179.2 220L179.2 180L187.6 180L187.6 220ZM188.4 220L188.4 174.1L196.8 174.1L196.8 220ZM197.6 220L197.6 167.8L206 167.8L206 220ZM206.8 220L206.8 161L215.2 161L215.2 220ZM216 220L216 153.9L224.4 153.9L224.4 220ZM225.2 220L225.2 146.4L233.6 146.4L233.6 220ZM234.4 220L234.4 138.4L242.8 138.4L242.8 220ZM243.6 220L243.6 130L252 130L252 220ZM252.8 220L252.8 121.3L261.2 121.3L261.2 220ZM262 220L262 112.1L270.4 112.1L270.4 220ZM271.2 220L271.2 102.5L279.6 102.5L279.6 220ZM280.4 220L280.4 92.5L288.8 92.5L288.8 220ZM289.6 220L289.6 82.1L298 82.1L298 220ZM298.8 220L298.8 71.3L307.2 71.3L307.2 220ZM308 220L308 60.1L316.4 60.1L316.4 220ZM317.2 220L317.2 48.4L325.6 48.4L325.6 220Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L55.8 219.9L61.5 219.7L67.2 219.3L73 218.7L78.8 218L84.5 217.1L90.2 216.1L96 214.9L101.8 213.5L107.5 212L113.2 210.4L119 208.5L124.8 206.5L130.5 204.4L136.2 202.1L142 199.6L147.8 197L153.5 194.2L159.2 191.2L165 188.1L170.8 184.9L176.5 181.4L182.2 177.8L188 174.1L193.8 170.2L199.5 166.1L205.2 161.9L211 157.5L216.8 153L222.5 148.3L228.2 143.4L234 138.4L239.8 133.2L245.5 127.9L251.2 122.4L257 116.7L262.8 110.9L268.5 104.9L274.2 98.8L280 92.5L285.8 86L291.5 79.4L297.2 72.7L303 65.7L308.8 58.6L314.5 51.4L320.2 44L326 36.4",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 61,
+     "y": 34.4,
+     "text": "",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 61,
+     "y": 62.9,
+     "text": "",
+     "size": 16,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You do know rectangles. Cut the 3 hours into three slices, and pretend the rate stays put during each one."
+    },
+    {
+     "md": "Use the rate at the **start** of each hour: 0 + 1 + 4 = **5** mm. Too little, because the rain was building the whole time.",
+     "set": {
+      "l3": {
+       "o": 1
+      },
+      "r": {
+       "text": "too little: 5"
+      }
+     }
+    },
+    {
+     "md": "Use the rate at the **end** of each hour: 1 + 4 + 9 = **14**. Too much. The truth is trapped in between.",
+     "set": {
+      "h3": {
+       "o": 1
+      },
+      "r2": {
+       "text": "too much: 14"
+      }
+     }
+    },
+    {
+     "md": "Now use half-hour slices. Too little: about 6.9. Too much: about 11.4. The gap is closing.",
+     "set": {
+      "h3": {
+       "o": 0
+      },
+      "l3": {
+       "o": 0
+      },
+      "l6": {
+       "o": 1
+      },
+      "r": {
+       "text": "too little: 6.9"
+      },
+      "r2": {
+       "text": "too much: 11.4"
+      }
+     }
+    },
+    {
+     "md": "Thirty slices: 8.6 and 9.5. The bars hug the curve. Keep going, and both close in on **9 mm**.",
+     "set": {
+      "l6": {
+       "o": 0
+      },
+      "l30": {
+       "o": 1
+      },
+      "r": {
+       "text": "too little: 8.6"
+      },
+      "r2": {
+       "text": "too much: 9.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lower",
+   "type": "input",
+   "prompt": "Water flows at t² gallons an hour. Estimate the total from hour 0 to hour 4 with 1-hour slices, using the rate at the **start** of each hour.",
+   "answer": 14,
+   "explain": "0 + 1 + 4 + 9 = 14.",
+   "unit": "gallons",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That uses the end of each hour: 1 + 4 + 9 + 16."
+    }
+   ]
+  },
+  {
+   "id": "thin",
+   "type": "choice",
+   "prompt": "Why do thinner slices give a better answer?",
+   "options": [
+    "The rate barely changes within a thin slice",
+    "Thin slices have less area",
+    "There's less adding up to do"
+   ],
+   "answer": 0,
+   "explain": "So pretending it's constant costs almost nothing.",
+   "feedback": [
+    null,
+    "Each has less, but there are more of them.",
+    "There's more adding, not less."
+   ]
+  },
+  {
+   "id": "sign",
+   "type": "scene",
+   "title": "The sign for it",
+   "alt": "The integral of t squared from 0 to 3 is 9. The stretched S stands for sum, t squared is the height of a slice, and dt its width.",
+   "items": [
+    {
+     "id": "S",
+     "shape": "text",
+     "x": 92,
+     "y": 128,
+     "text": "∫",
+     "size": 84,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 116,
+     "y": 66,
+     "text": "3",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 116,
+     "y": 160,
+     "text": "0",
+     "size": 16
+    },
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 128,
+     "y": 118,
+     "text": "t",
+     "size": 34,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 138.2,
+     "y": 104.4,
+     "text": "2",
+     "size": 21.1,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 178,
+     "y": 118,
+     "text": "dt",
+     "size": 34,
+     "color": "sand",
+     "anchor": "start"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 228,
+     "y": 118,
+     "text": "= 9",
+     "size": 34,
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The answer the slices close in on is called the **integral**. It has its own sign, read “the integral from 0 to 3 of t² dt”."
+    },
+    {
+     "md": "The ∫ is a stretched **S**, for sum. It says: add up every slice from 0 to 3.",
+     "set": {
+      "r": {
+       "text": "∫ : add up all the slices"
+      }
+     }
+    },
+    {
+     "md": "**t²** is a slice's height. **dt** is its width: a tiny bit of t. Height × width, added up.",
+     "set": {
+      "r": {
+       "text": "height × tiny width"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "type": "match",
+   "prompt": "Match each part of the integral sign to its meaning.",
+   "pairs": [
+    [
+     "∫",
+     "Add up the slices"
+    ],
+    [
+     "t²",
+     "Height of a slice"
+    ],
+    [
+     "dt",
+     "Width of a slice"
+    ],
+    [
+     "0 and 3",
+     "Where to start and stop"
+    ]
+   ],
+   "explain": "Sum of heights × tiny widths, from start to stop."
+  },
+  {
+   "id": "slices",
+   "type": "graph",
+   "md": "The bars sit under y = x². **Add slices until the bars hold more than 8.7 of the 9.**",
+   "x": [
+    -0.25,
+    3.3
+   ],
+   "y": [
+    -1.3,
+    10.4
+   ],
+   "gridX": 1,
+   "gridY": 2,
+   "params": [
+    {
+     "name": "n",
+     "label": "slices",
+     "min": 1,
+     "max": 60,
+     "value": 3,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "name": "f",
+     "expr": "x^2",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "3"
+     ]
+    }
+   ],
+   "riemann": [
+    {
+     "fn": "f",
+     "from": "0",
+     "to": "3",
+     "n": "n",
+     "rule": "left",
+     "color": "sky"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "bars hold",
+     "expr": "4.5*(n-1)*(2n-1)/n^2",
+     "digits": 2
+    }
+   ],
+   "goal": {
+    "expr": "4.5*(n-1)*(2n-1)/n^2",
+    "above": 8.7,
+    "text": "More than 8.7"
+   },
+   "explain": "It takes about 45 slices. The gap keeps shrinking, but slicing is slow. The next lesson has the shortcut."
+  },
+  {
+   "id": "which-int",
+   "type": "choice",
+   "prompt": "A pump's flow is r(t) gallons a minute. What does the integral of r from 0 to 10 tell you?",
+   "options": [
+    "The gallons pumped by minute 10",
+    "The flow at exactly minute 10",
+    "The average flow over 10 minutes"
+   ],
+   "answer": 0,
+   "explain": "Rate × tiny time, added up over 10 minutes.",
+   "feedback": [
+    null,
+    "That's r(10), one height.",
+    "You'd get that by dividing the integral by 10."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An {{integral}} is the limit of adding up thin slices: each one's {{height}} × its tiny {{width}}.",
+   "distractors": [
+    "derivative",
+    "slope"
+   ],
+   "explain": "Rectangles, thinner and thinner.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you measure an area with a curved top?",
+   "options": [
+    "Fill it with thin rectangles, and see what the total closes in on",
+    "Multiply the width by the height at the very middle",
+    "Measure all the way around the edge and square it"
+   ],
+   "answer": 0,
+   "explain": "That limit is the integral.",
+   "feedback": [
+    null,
+    "A good guess, but the slices get it exactly.",
+    "The distance around doesn't tell you what's inside."
+   ],
+   "review": false,
+   "label": "Back to the storm"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Estimate the area under y = x² from 0 to 3 with three slices, using the right-hand heights 1, 4 and 9.",
+   "answer": 14,
+   "explain": "1 + 4 + 9.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Slices are 0.5 wide, with heights 2, 4 and 6. What is their total area?",
+   "answer": 6,
+   "explain": "0.5 × 12 = 6.",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "Each height is multiplied by the width, 0.5."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Your under-estimate is 19.8 and your over-estimate is 20.3. The true area is…",
+   "options": [
+    "between them",
+    "exactly 20",
+    "bigger than both"
+   ],
+   "answer": 0,
+   "explain": "Trapped from both sides.",
+   "feedback": [
+    null,
+    "Likely close, but you only know it's between.",
+    "The over-estimate is too big."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "The ∫ sign comes from the letter S, for “sum”.",
+   "answer": true,
+   "explain": "Leibniz stretched it in the 1670s.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "You want the total electricity used in a day from a graph of power against time. You need…",
+   "options": [
+    "the integral",
+    "the slope",
+    "the highest point"
+   ],
+   "answer": 0,
+   "explain": "Power × time, added up.",
+   "feedback": [
+    null,
+    "That's how fast the demand is changing.",
+    "That's the peak demand."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "What is the integral of the constant 5 from 0 to 4?",
+   "answer": 20,
+   "explain": "A 4 by 5 rectangle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Medical scanners build a 3D picture from thin flat ones. What idea is that?",
+   "options": [
+    "Adding up slices",
+    "Finding a slope",
+    "Taking a limit of speeds"
+   ],
+   "answer": 0,
+   "explain": "Volume from thin slices.",
+   "feedback": [
+    null,
+    "Slopes are about change.",
+    "There's no speed here. It's about the whole made of slices."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

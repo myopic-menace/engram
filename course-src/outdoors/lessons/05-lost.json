@@ -1,0 +1,552 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gone",
+   "type": "scene",
+   "title": "The trail isn't there anymore",
+   "alt": "A person at the end of a path that fades out between trees.",
+   "items": [
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 236Q90 220 130 190T168 150",
+     "color": "sand",
+     "line": 14
+    },
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 60,
+     "y": 170,
+     "d": "M-2 -30H2Q5 -30 5 -27V-3Q5 0 2 0H-2Q-5 0 -5 -3V-27Q-5 -30 -2 -30Z",
+     "color": "sand"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 60,
+     "y": 170,
+     "d": "M0 -118L30 -70L18 -70L38 -26L-38 -26L-18 -70L-30 -70Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 236,
+     "y": 150,
+     "d": "M-2 -30H2Q5 -30 5 -27V-3Q5 0 2 0H-2Q-5 0 -5 -3V-27Q-5 -30 -2 -30Z",
+     "color": "sand"
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 236,
+     "y": 150,
+     "d": "M0 -118L30 -70L18 -70L38 -26L-38 -26L-18 -70L-30 -70Z",
+     "color": "leaf"
+    },
+    {
+     "id": "dt",
+     "shape": "path",
+     "x": 292,
+     "y": 214,
+     "d": "M-3 -36H3Q6 -36 6 -33V-3Q6 0 3 0H-3Q-6 0 -6 -3V-33Q-6 -36 -3 -36Z",
+     "color": "sand"
+    },
+    {
+     "id": "dl",
+     "shape": "path",
+     "x": 292,
+     "y": 214,
+     "d": "M0 -141.6L36 -84L21.6 -84L45.6 -31.2L-45.6 -31.2L-21.6 -84L-36 -84Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 176,
+     "y": 170,
+     "d": "M-0.8 -49.6H0.8Q12 -49.6 12 -38.4V-11.2Q12 0 0.8 0H-0.8Q-12 0 -12 -11.2V-38.4Q-12 -49.6 -0.8 -49.6Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 176,
+     "y": 107.6,
+     "r": 10.4,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 236,
+     "y": 236,
+     "text": "No trail",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ten minutes ago there was a path. Now every direction looks the same. Your heart is pounding."
+    },
+    {
+     "md": "Your legs want to **run**. That's the moment that turns ten minutes of lost into three days.",
+     "set": {
+      "n": {
+       "text": "Run?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "scene",
+   "title": "S, T, O, P",
+   "alt": "Four cards: Stop, Think, Observe, Plan.",
+   "items": [
+    {
+     "id": "cS",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M36 62H78Q90 62 90 74V142Q90 154 78 154H36Q24 154 24 142V74Q24 62 36 62Z",
+     "color": "deep",
+     "o": 1
+    },
+    {
+     "id": "lS",
+     "shape": "text",
+     "x": 57,
+     "y": 108,
+     "text": "S",
+     "size": 30,
+     "o": 1,
+     "color": "amber"
+    },
+    {
+     "id": "wS",
+     "shape": "text",
+     "x": 57,
+     "y": 138,
+     "text": "Stop",
+     "size": 13,
+     "o": 1
+    },
+    {
+     "id": "cT",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 62H154Q166 62 166 74V142Q166 154 154 154H112Q100 154 100 142V74Q100 62 112 62Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "lT",
+     "shape": "text",
+     "x": 133,
+     "y": 108,
+     "text": "T",
+     "size": 30,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "wT",
+     "shape": "text",
+     "x": 133,
+     "y": 138,
+     "text": "Think",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "cO",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 62H230Q242 62 242 74V142Q242 154 230 154H188Q176 154 176 142V74Q176 62 188 62Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "lO",
+     "shape": "text",
+     "x": 209,
+     "y": 108,
+     "text": "O",
+     "size": 30,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "wO",
+     "shape": "text",
+     "x": 209,
+     "y": 138,
+     "text": "Observe",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "cP",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M264 62H306Q318 62 318 74V142Q318 154 306 154H264Q252 154 252 142V74Q252 62 264 62Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "lP",
+     "shape": "text",
+     "x": 285,
+     "y": 108,
+     "text": "P",
+     "size": 30,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "wP",
+     "shape": "text",
+     "x": 285,
+     "y": 138,
+     "text": "Plan",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "Sit down. Breathe. Drink.",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Stop.** Sit down, drink something, breathe slowly. Nothing gets worse in ten minutes."
+    },
+    {
+     "md": "**Think.** When were you last sure where you were? What did you pass since then?",
+     "set": {
+      "cT": {
+       "o": 1
+      },
+      "lT": {
+       "o": 1
+      },
+      "wT": {
+       "o": 1
+      },
+      "n": {
+       "text": "Where was I last sure?"
+      }
+     }
+    },
+    {
+     "md": "**Observe.** Look, listen, check the map, the sun, your phone. What's in your pack? How long is it light?",
+     "set": {
+      "cO": {
+       "o": 1
+      },
+      "lO": {
+       "o": 1
+      },
+      "wO": {
+       "o": 1
+      },
+      "n": {
+       "text": "Map, sounds, light, pack"
+      }
+     }
+    },
+    {
+     "md": "**Plan.** Only now decide. If you aren't sure of the way, or it's getting dark, or you're hurt: **stay where you are**.",
+     "set": {
+      "cP": {
+       "o": 1
+      },
+      "lP": {
+       "o": 1
+      },
+      "wP": {
+       "o": 1
+      },
+      "n": {
+       "text": "Not sure? Stay."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop-q",
+   "type": "order",
+   "prompt": "Put the four steps in order.",
+   "items": [
+    "Stop: sit down and breathe",
+    "Think: where was I last sure?",
+    "Observe: map, sounds, light, pack",
+    "Plan: only now decide"
+   ],
+   "explain": "S, T, O, P."
+  },
+  {
+   "id": "dusk",
+   "type": "choice",
+   "prompt": "You're not sure of the way and it'll be dark in an hour. What's the plan?",
+   "options": [
+    "Stay and get ready for the night",
+    "Hurry down the nearest slope",
+    "Climb until you see some lights"
+   ],
+   "answer": 0,
+   "explain": "At night, falls hurt more people than being lost does.",
+   "feedback": [
+    null,
+    "Slopes end in cliffs and thick brush.",
+    "You'd be higher, colder and tired in the dark."
+   ]
+  },
+  {
+   "id": "circle",
+   "type": "scene",
+   "title": "Why staying gets you found",
+   "alt": "A search area that grows as a lost person keeps walking.",
+   "items": [
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 170,
+     "y": 132,
+     "d": "M-34 0A34 34 0 1 0 34 0A34 34 0 1 0 -34 0Z",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 170,
+     "y": 132,
+     "d": "M-74 0A74 74 0 1 0 74 0A74 74 0 1 0 -74 0Z",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 170,
+     "y": 132,
+     "d": "M-112 0A112 112 0 1 0 112 0A112 112 0 1 0 -112 0Z",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 170,
+     "y": 132,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 188,
+     "text": "1 hour",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Searchers start from where you were last seen. If you stay, the area is small."
+    },
+    {
+     "md": "Walk twice as far, and the area they have to search is **four** times as big.",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "n": {
+       "text": "2 hours: 4 times the area",
+       "y": 226
+      },
+      "r3": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "So stay put, and make yourself **big and loud**: bright clothes in the open, and three of anything. Three whistle blasts mean help.",
+     "ask": "What if nobody knows I'm gone?",
+     "more": "That's why you tell someone before you go: where, which trail, and when you'll be back. It's the best survival tool there is, and it weighs nothing. If nobody knows and your phone has any signal, call or text 911. A text can get through where a call can't.",
+     "set": {
+      "r2": {
+       "o": 0
+      },
+      "n": {
+       "text": "Three blasts, then listen",
+       "y": 190
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "type": "input",
+   "prompt": "Searchers have a circle 1 mile across to search. You walk on, and it becomes 3 miles across. How many times bigger is the area?",
+   "answer": 9,
+   "explain": "3 × 3 = 9. Area grows with the square.",
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "The width is 3 times as big. The area grows both ways: 3 × 3."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "choice",
+   "prompt": "How do you signal for help so that it isn't mistaken for noise?",
+   "options": [
+    "Three blasts, a pause, three blasts",
+    "One long blast, over and over",
+    "Shouting until your voice is gone"
+   ],
+   "answer": 0,
+   "explain": "Three of anything means distress. A whistle carries much farther than a voice.",
+   "feedback": [
+    null,
+    "That can sound like someone calling a dog.",
+    "Your voice gives out in half an hour. A whistle doesn't."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Stop}}, think, {{observe}}, plan. If you aren't sure of the way, {{stay}} put and signal in {{threes}}.",
+   "distractors": [
+    "Run",
+    "pairs"
+   ],
+   "explain": "Easy to find beats far away."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Your legs want to run. What do you do instead?",
+   "options": [
+    "Sit down and drink something",
+    "Walk fast in a straight line",
+    "Turn left at every tree"
+   ],
+   "answer": 0,
+   "explain": "Ten calm minutes are worth more than ten miles.",
+   "feedback": [
+    null,
+    "Nobody walks straight without a landmark.",
+    "That's how you make circles."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "tell",
+   "type": "choice",
+   "prompt": "What's the most useful thing you can do before a hike?",
+   "options": [
+    "Tell someone where and when you'll be back",
+    "Pack an extra knife and a very long rope",
+    "Learn which of the wild plants you can eat"
+   ],
+   "answer": 0,
+   "explain": "Then someone starts looking.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "phone",
+   "type": "choice",
+   "prompt": "You have 12% battery and no signal. What's smart?",
+   "options": [
+    "Airplane mode, then try from high open spots",
+    "Leave it searching for a signal all night long",
+    "Use it as a flashlight while you're waiting"
+   ],
+   "answer": 0,
+   "explain": "Searching for signal eats the battery. Text 911 if a bar appears.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "clearing",
+   "type": "choice",
+   "prompt": "Where should you wait so that a helicopter can see you?",
+   "options": [
+    "In a clearing with bright things spread out",
+    "Under the thickest trees you can find",
+    "In the cool shade at the foot of a cliff"
+   ],
+   "answer": 0,
+   "explain": "From above, forest is one green carpet.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stream",
+   "type": "choice",
+   "prompt": "“Follow a stream downhill and you'll find people.” Good advice?",
+   "options": [
+    "Only as a last resort",
+    "Yes, always do that first",
+    "Yes, above all at night"
+   ],
+   "answer": 0,
+   "explain": "Streams lead over waterfalls and through thick brush. Staying is better.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kids",
+   "type": "choice",
+   "prompt": "What do you teach a child about getting lost in the woods?",
+   "options": [
+    "Hug a tree: stay and make noise",
+    "Walk until you find a road",
+    "Hide until you hear your name"
+   ],
+   "answer": 0,
+   "explain": "Searchers can walk right past a hiding child.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "answer-whistle",
+   "type": "truefalse",
+   "prompt": "Once you've whistled three times, keep whistling without a break so they find you faster.",
+   "answer": false,
+   "explain": "Pause and listen, or you'll drown out the answer.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

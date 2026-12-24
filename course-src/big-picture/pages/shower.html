@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .big { font: 500 46px Jost, system-ui, sans-serif; text-align: center; font-variant-numeric: tabular-nums; }
+  .say { text-align: center; min-height: 24px; }
+  canvas { width: 100%; height: 130px; display: block; margin: 8px 0; border-radius: 12px; background: rgba(0,0,0,.28); }
+  .turn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .turn .e-btn { padding: 0; min-height: 52px; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <h3>The hotel shower</h3>
+  <p class="e-small e-muted" id="how">Keep the water <b style="color:var(--text)">between 98° and 106°</b> for five seconds. The pipe is long: what you turn arrives <b style="color:var(--text)">four seconds later</b>.</p>
+  <div class="e-glass">
+    <div class="big" id="now">60°</div>
+    <div class="say e-small" id="say">Freezing</div>
+    <canvas id="cv" width="640" height="260" aria-label="Water temperature over time, with the comfortable band marked"></canvas>
+    <div class="turn"><button class="e-btn" data-d="-20" aria-label="Much colder">−20</button><button class="e-btn" data-d="-5" aria-label="A bit colder">−5</button><button class="e-btn" data-d="5" aria-label="A bit warmer">+5</button><button class="e-btn" data-d="20" aria-label="Much warmer">+20</button></div>
+    <button class="e-btn primary" id="go" style="width:100%;margin-top:12px">Turn on the water</button>
+    <p id="end" hidden style="margin:12px 0 0"></p>
+  </div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, LO = 98, HI = 106, LAG = 40, set = 60, q = [], hist = [], ok = 0, n = 0, turns = 0, swings = 0, was = 0, iv = 0, first = 0;
+  function reset() { set = 60; q = []; hist = []; ok = n = turns = swings = was = 0; for (var i = 0; i < LAG; i++) q.push(60); }
+  function draw() {
+    var c = $('cv').getContext('2d'), W = 640, H = 260, y = function (t) { return H - 12 - (t - 40) / 120 * (H - 24); }, s = Math.max(0, hist.length - 320);
+    c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(159,233,220,.22)'; c.fillRect(0, y(HI), W, y(LO) - y(HI));
+    c.beginPath(); for (var i = s; i < hist.length; i++) c.lineTo((i - s) * 2, y(hist[i])); c.strokeStyle = '#FFB59F'; c.lineWidth = 5; c.lineJoin = 'round'; c.stroke();
+  }
+  function tick() {
+    n++; q.push(set); var t = q.shift(), h = hist.length ? hist[hist.length - 1] : 60; t = h + (t - h) * .45; hist.push(t);
+    var side = t > HI + 4 ? 1 : t < LO - 4 ? -1 : 0; if (side && was && side !== was) swings++; if (side) was = side;
+    ok = t >= LO - .5 && t <= HI + .5 ? ok + 1 : 0;
+    $('now').textContent = Math.round(t) + '°'; $('say').textContent = ok ? 'Just right… ' + Math.ceil((50 - ok) / 10) : t > 130 ? 'Boiling!' : t > HI ? 'Too hot' : t < 75 ? 'Freezing' : 'Too cold'; draw();
+    if (ok >= 50) stop(true); else if (n === 900) stop(false);
+  }
+  function stop(won) {
+    clearInterval(iv); iv = 0; var s = Math.round(n / 10); $('go').hidden = false; $('go').textContent = 'Try once more'; $('end').hidden = false;
+    $('end').innerHTML = won ? '<b>' + s + ' seconds</b> and ' + turns + ' turns. ' + (swings ? 'The water swung from one side to the other ' + (swings === 1 ? 'once' : swings + ' times') + '. Try again with this trick: turn, then take your hand off and count to five.' : 'No wild swings. You waited for what was already in the pipe.') : 'It never settled. Try this trick: one turn, then take your hand off and count to five.';
+    if (won) Engram.haptic('success'); if (!first) { first = 1; Engram.save({ s: s }); Engram.complete({ correct: true }); }
+  }
+  document.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { if (!iv) return; set = Math.max(45, Math.min(155, set + +b.dataset.d)); turns++; Engram.haptic('tick'); }; });
+  $('go').onclick = function () { reset(); $('go').hidden = true; $('end').hidden = true; iv = setInterval(tick, 100); };
+  reset(); draw(); Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

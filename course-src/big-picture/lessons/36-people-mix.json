@@ -1,0 +1,346 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "office",
+   "type": "scene",
+   "title": "Monday, nine o'clock",
+   "alt": "An office with five people and a door.",
+   "items": [
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 70,
+     "y": 110,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1.1
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 130,
+     "y": 96,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1.1
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 200,
+     "y": 96,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1.1
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 262,
+     "y": 110,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1.1
+    },
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 170,
+     "y": 180,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 1.3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "You, first day",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A new job. New faces, new rules nobody tells you about."
+    },
+    {
+     "md": "By noon you've met everything in this unit.",
+     "set": {
+      "b": {
+       "text": "“That's how we do it here”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "Everyone skips the safety check. “We always do.” You feel silly asking. What do you feel?",
+   "options": [
+    "The pull to fit in",
+    "The lack of a plan B",
+    "A straw man argument"
+   ],
+   "answer": 0,
+   "explain": "Ask one person quietly: “Is that okay?” You may find your ally.",
+   "feedback": [
+    null,
+    "That's for bargaining.",
+    "Nobody has twisted your words."
+   ],
+   "pic": {
+    "scene": "office",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "A manager says: “Just sign that you did the check.” What helps you refuse?",
+   "options": [
+    "A line you've drawn beforehand",
+    "Waiting to see what he asks next",
+    "Thinking that it's his fault, not yours"
+   ],
+   "answer": 0,
+   "explain": "Small first step, person in charge: Milgram's board.",
+   "feedback": [
+    null,
+    "The next step will be easier for him.",
+    "It's your name on the paper."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "Tom snaps at you. By lunch you've decided he's a nasty man. What have you skipped?",
+   "options": [
+    "His situation",
+    "His position",
+    "His plan B"
+   ],
+   "answer": 0,
+   "explain": "His daughter is in the hospital, it turns out.",
+   "feedback": [
+    null,
+    "That's what he demands.",
+    "He isn't bargaining."
+   ],
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "You send “Can anyone show me the system?” to all twelve. No reply. What now?",
+   "options": [
+    "Ask one person by name",
+    "Send it again with “URGENT”",
+    "Decide that they're all unfriendly"
+   ],
+   "answer": 0,
+   "explain": "Eleven of them think someone else has answered.",
+   "feedback": [
+    null,
+    "Now it's urgent for nobody.",
+    "Attribution error, times twelve."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "The day team and the night team hate each other. The boss wants a contest between them. Your thought?",
+   "options": [
+    "Better one goal that needs both",
+    "Good idea, contests build teams",
+    "Better to keep them fully apart"
+   ],
+   "answer": 0,
+   "explain": "Remember the truck.",
+   "feedback": [
+    null,
+    "Two teams, yes. Enemies, too.",
+    "They share the same machines."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "Two people fight over the meeting room at two o'clock. What do you ask?",
+   "options": [
+    "“What do you each need it for?”",
+    "“Who has been here longer?”",
+    "“Why not take half an hour each?”"
+   ],
+   "answer": 0,
+   "explain": "One needs the screen, the other only quiet.",
+   "feedback": [
+    null,
+    "That finds a winner, not a solution.",
+    "Half an orange."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When people act strangely, look at the {{situation}} first. When a group is silent, look for an {{ally}}. When two sides clash, look for the {{interests}}.",
+   "distractors": [
+    "weather",
+    "winner"
+   ],
+   "explain": "Three glances that explain a lot of Mondays."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "On Friday you say in a meeting: “I think we should do the safety check.” There's a pause. What probably happens?",
+   "options": [
+    "Someone says: “I've been thinking that too”",
+    "Everyone laughs, and you're soon let go",
+    "Nothing at all, since they didn't hear it"
+   ],
+   "answer": 0,
+   "explain": "It doesn't always go well. But the silence was thinner than it looked.",
+   "feedback": [
+    null,
+    "That's the fear that keeps rooms silent.",
+    "They heard."
+   ],
+   "label": "Friday"
+  },
+  {
+   "id": "x1",
+   "type": "choice",
+   "prompt": "“Only three spots left in this training!” Which lever is that?",
+   "options": [
+    "Scarcity",
+    "Reciprocity",
+    "Social proof"
+   ],
+   "answer": 0,
+   "explain": "Would you want it if there were three hundred?",
+   "feedback": [
+    null,
+    "Nothing was given.",
+    "That would be “everyone's going.”"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x2",
+   "type": "choice",
+   "prompt": "A coworker brings you coffee every day for a week. Then she asks you to cover her weekend. What do you do?",
+   "options": [
+    "Decide on the weekend by itself",
+    "Say yes, since you owe her",
+    "Stop drinking coffee at work"
+   ],
+   "answer": 0,
+   "explain": "Thank her for the coffee. Then ask yourself if you'd have said yes without it.",
+   "feedback": [
+    null,
+    "That's the mint.",
+    "That's a bit much."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x3",
+   "type": "choice",
+   "prompt": "“People who are late don't respect others.” You were late yesterday. Why?",
+   "options": [
+    "“There was an accident on the bridge”",
+    "“I don't respect other people”",
+    "“I'm just a lazy sort of person”"
+   ],
+   "answer": 0,
+   "explain": "Situation for me, character for them.",
+   "feedback": [
+    null,
+    "Funny how we never say that.",
+    "Funny how we never say that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x4",
+   "type": "choice",
+   "prompt": "The group agrees within two minutes. What should a good leader ask?",
+   "options": [
+    "“What could go wrong with this?”",
+    "“Then we're all agreed, yes?”",
+    "“Who was the first to agree?”"
+   ],
+   "answer": 0,
+   "explain": "It gives people permission to disagree.",
+   "feedback": [
+    null,
+    "Nobody will say no to that.",
+    "It doesn't matter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x5",
+   "type": "choice",
+   "prompt": "You want a raise. What do you do **first**?",
+   "options": [
+    "Find out what other firms pay",
+    "Tell your boss that you're unhappy",
+    "Ask for twice as much as you want"
+   ],
+   "answer": 0,
+   "explain": "That gives you a plan B and an anchor of your own.",
+   "feedback": [
+    null,
+    "Then you have a mood, not a case.",
+    "Too wild an anchor ends the talk."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x6",
+   "type": "choice",
+   "prompt": "A colleague is sure the new system is terrible. You like it. Your best first sentence?",
+   "options": [
+    "“What's gone wrong with it for you?”",
+    "“Actually, most people love it here”",
+    "“You just have to get used to it”"
+   ],
+   "answer": 0,
+   "explain": "Then say it back, and only then add your view.",
+   "feedback": [
+    null,
+    "Social proof as a club.",
+    "Advice before listening."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

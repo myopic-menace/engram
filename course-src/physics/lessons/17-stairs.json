@@ -1,0 +1,627 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "move",
+   "type": "scene",
+   "title": "Third floor, no elevator",
+   "alt": "A crate at the bottom of a building and at the third floor.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M173 200H307Q310 200 310 203V205Q310 208 307 208H173Q170 208 170 205V203Q170 200 173 200ZM173 140H307Q310 140 310 143V145Q310 148 307 148H173Q170 148 170 145V143Q170 140 173 140ZM173 80H307Q310 80 310 83V85Q310 88 307 88H173Q170 88 170 85V83Q170 80 173 80ZM173 20H307Q310 20 310 23V25Q310 28 307 28H173Q170 28 170 25V23Q170 20 173 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 208H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 90,
+     "y": 184,
+     "d": "M-16 -22H16Q22 -22 22 -16V16Q22 22 16 22H-16Q-22 22 -22 16V-16Q-22 -22 -16 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 90,
+     "y": 188.9,
+     "text": "20 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 130,
+     "y": 186,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "20 kg of books",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're moving. A 20 kg box of books has to get from the street to the third floor."
+    },
+    {
+     "md": "You could carry it up the stairs, haul it on a rope or wheel it up a long ramp. Which way takes the least **energy**?",
+     "set": {
+      "c": {
+       "x": 240,
+       "y": 58
+      },
+      "ct": {
+       "x": 240,
+       "y": 63
+      },
+      "m": {
+       "x": 280,
+       "y": 58
+      },
+      "t": {
+       "text": "Up 6 meters"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "type": "scene",
+   "title": "Paying with a push",
+   "alt": "A box lifted 1 meter with 200 newtons, and then 6 meters.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M60 220H200",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "ru",
+     "shape": "path",
+     "d": "M230 220V40M224 220H236M224 190H236M224 160H236M224 130H236M224 100H236M224 70H236M224 40H236",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 246,
+     "y": 195,
+     "text": "1 m",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "n6",
+     "shape": "text",
+     "x": 246,
+     "y": 45,
+     "text": "6 m",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 120,
+     "y": 198,
+     "d": "M-16 -22H16Q22 -22 22 -16V16Q22 22 16 22H-16Q-22 22 -22 16V-16Q-22 -22 -16 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 120,
+     "y": 202.9,
+     "text": "20 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 160,
+     "y": 198,
+     "to": [
+      0,
+      -50
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 170,
+     "y": 176,
+     "text": "200 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 20,
+     "y": 60,
+     "text": "",
+     "size": 18,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 20,
+     "y": 86,
+     "text": "",
+     "size": 15,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The box weighs 200 newtons, so that's the push you need. How much energy you spend depends on the push **and** how far you keep it up."
+    },
+    {
+     "md": "Lift it 1 meter: 200 newtons × 1 meter = **200 joules**. The joule, J, is the unit of energy. A push over a distance is called **work**.",
+     "set": {
+      "c": {
+       "x": 120,
+       "y": 168
+      },
+      "ct": {
+       "x": 120,
+       "y": 172.9
+      },
+      "f": {
+       "y": 168
+      },
+      "fl": {
+       "y": 146
+      },
+      "r": {
+       "text": "200 J"
+      },
+      "r2": {
+       "text": "200 N × 1 m"
+      }
+     }
+    },
+    {
+     "md": "Six meters up takes six times as much: 200 × 6 = **1,200 joules**.",
+     "set": {
+      "c": {
+       "x": 120,
+       "y": 40
+      },
+      "ct": {
+       "x": 120,
+       "y": 44.9
+      },
+      "f": {
+       "y": 96
+      },
+      "fl": {
+       "y": 70
+      },
+      "r": {
+       "text": "1,200 J",
+       "y": 120
+      },
+      "r2": {
+       "text": "200 N × 6 m",
+       "y": 146
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "type": "input",
+   "prompt": "How much work does it take to lift a **{=m} kg** box **{=h} meters**? (Its weight is {=10*m} N.)",
+   "answer": "=10*m*h",
+   "explain": "{=10*m} N × {=h} m = {=10*m*h} J.",
+   "vars": {
+    "m": [
+     10,
+     20,
+     30
+    ],
+    "h": [
+     2,
+     3,
+     5
+    ]
+   },
+   "unit": "joules",
+   "mistakes": [
+    {
+     "answer": "=m*h",
+     "feedback": "Use the weight in newtons, {=10*m}, not the mass."
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "type": "choice",
+   "prompt": "You hold a heavy box still for five minutes. How much work do you do **on the box**?",
+   "options": [
+    "None, since it doesn't move",
+    "A lot, since it's heavy",
+    "A lot, since it takes so long"
+   ],
+   "answer": 0,
+   "explain": "Work needs a push **and** a distance. Your muscles burn energy just to stay tense, but none of it goes into the box. A shelf holds it for free.",
+   "feedback": [
+    null,
+    "A shelf could hold it all year without using any energy.",
+    "Time doesn't count, only distance."
+   ]
+  },
+  {
+   "id": "ramp",
+   "type": "scene",
+   "title": "A longer, gentler way",
+   "alt": "A ramp 12 meters long rising 6 meters. The push is only 100 newtons, but over twice the distance.",
+   "items": [
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M30 200L300 200L300 74Z",
+     "color": "slate"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 100,
+     "y": 146,
+     "d": "M-12 -18H12Q18 -18 18 -12V12Q18 18 12 18H-12Q-18 18 -18 12V-12Q-18 -18 -12 -18Z",
+     "color": "sand",
+     "rot": -25
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 60,
+     "y": 184,
+     "to": [
+      34,
+      -16
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 54,
+     "y": 150,
+     "text": "100 N",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 160,
+     "y": 226,
+     "text": "12 meters along, 6 meters up",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 130,
+     "y": 50,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now a smooth ramp: 12 meters long, rising 6. You only need **100 newtons**. Half the push!"
+    },
+    {
+     "md": "But you push for **twice the distance**: 100 × 12 = 1,200 joules. Exactly the same.",
+     "set": {
+      "c": {
+       "x": 262,
+       "y": 70
+      },
+      "f": {
+       "x": 214,
+       "y": 112
+      },
+      "fl": {
+       "x": 208,
+       "y": 78
+      },
+      "t": {
+       "text": "100 N × 12 m = 1,200 J"
+      }
+     }
+    },
+    {
+     "md": "That's the deal with every ramp, lever and pulley: less push, more distance, **same work**. Real ones cost a bit extra, for friction."
+    }
+   ]
+  },
+  {
+   "id": "ramp-q",
+   "type": "input",
+   "prompt": "Lifting a piano straight up takes 3,000 N over 1 meter. On a smooth ramp **{=l} meters** long to the same height, what push is needed?",
+   "answer": "=3000/l",
+   "explain": "Same 3,000 joules, spread over {=l} meters: 3,000 ÷ {=l} = {=3000/l} N.",
+   "vars": {
+    "l": [
+     3,
+     5,
+     6,
+     10
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "trade",
+   "type": "choice",
+   "prompt": "A ramp lets you use half the force. What do you give up?",
+   "options": [
+    "You push for twice the distance",
+    "You do twice as much work",
+    "Nothing, it's free energy"
+   ],
+   "answer": 0,
+   "explain": "Force × distance stays the same.",
+   "feedback": [
+    null,
+    "The work is the same, or a little more with friction.",
+    "Energy never comes free."
+   ]
+  },
+  {
+   "id": "store",
+   "type": "scene",
+   "title": "The energy isn't gone",
+   "alt": "A box high on a ledge holds 1,200 joules, which come back when it falls.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M174 90H296Q300 90 300 94V98Q300 102 296 102H174Q170 102 170 98V94Q170 90 174 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 220H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 230,
+     "y": 68,
+     "d": "M-16 -22H16Q22 -22 22 -16V16Q22 22 16 22H-16Q-22 22 -22 16V-16Q-22 -22 -16 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 230,
+     "y": 72.9,
+     "text": "20 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 90,
+     "y": 80,
+     "text": "1,200 J stored",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Where did your 1,200 joules go? Into the box's height. It's called **potential energy**: energy stored by being up high."
+    },
+    {
+     "md": "Let it fall, and they all come back out: into speed, then noise, dents and a little heat.",
+     "set": {
+      "c": {
+       "x": 130,
+       "y": 198
+      },
+      "ct": {
+       "x": 130,
+       "y": 202.9
+      },
+      "t": {
+       "text": "1,200 J let go"
+      }
+     }
+    },
+    {
+     "md": "Energy stored in height = **weight × height**, or m × g × h.",
+     "set": {
+      "c": {
+       "x": 230,
+       "y": 68
+      },
+      "ct": {
+       "x": 230,
+       "y": 72.9
+      },
+      "t": {
+       "text": "200 N × 6 m"
+      },
+      "f": {
+       "text": "stored energy = m × g × h"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "type": "input",
+   "prompt": "A **{=m} kg** flowerpot sits on a sill **{=h} meters** up. How many joules are stored?",
+   "answer": "=10*m*h",
+   "explain": "{=m} × 10 × {=h} = {=10*m*h} J.",
+   "vars": {
+    "m": [
+     2,
+     3,
+     5
+    ],
+    "h": [
+     4,
+     10,
+     20
+    ]
+   },
+   "unit": "joules"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Work is force × {{distance}}, measured in {{joules}}. Lifting something stores that energy in its {{height}}.",
+   "distractors": [
+    "time",
+    "newtons"
+   ],
+   "explain": "Lifting 20 kg by 6 meters: 200 N × 6 m = 1,200 J.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Which way of getting the box upstairs puts the least energy into the box?",
+   "options": [
+    "They're all the same",
+    "The ramp, since it's easy",
+    "The rope, since it's quick"
+   ],
+   "answer": 0,
+   "explain": "Same weight, same height: 1,200 joules. (Carrying it also means lifting yourself, which costs you a lot more.)",
+   "feedback": [
+    null,
+    "It needs less push, but over more distance.",
+    "Speed doesn't change the total."
+   ],
+   "review": false,
+   "label": "Back to the move"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "You push a shopping cart with 20 N for 50 meters. How much work is that?",
+   "answer": 1000,
+   "explain": "20 × 50 = 1,000.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Why do mountain roads zigzag?",
+   "options": [
+    "A longer path needs less push at each point",
+    "A longer path uses much less energy overall",
+    "A longer path makes the mountain less high"
+   ],
+   "answer": 0,
+   "explain": "Same climb, same work, spread out so engines and brakes can handle it.",
+   "feedback": [
+    null,
+    "The energy for the climb is the same.",
+    "The top is just as high."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A 60 kg hiker climbs 100 meters. How many joules go into height?",
+   "answer": 60000,
+   "explain": "600 N × 100 m = 60,000. That's about 14 food Calories.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Carrying a suitcase along a flat hallway at a steady speed does no work against gravity.",
+   "answer": true,
+   "explain": "Its height never changes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Lifting a load takes 800 J. A pulley system halves the force. How many joules does it take now, without friction?",
+   "answer": 800,
+   "explain": "Half the force, twice the rope. Same work.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Water behind a dam is up high. That means it holds…",
+   "options": [
+    "stored energy",
+    "extra mass",
+    "extra heat"
+   ],
+   "answer": 0,
+   "explain": "Let it down through turbines and you get that energy back as electricity.",
+   "feedback": [
+    null,
+    "Height doesn't add mass.",
+    "It's as cold as the lake."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

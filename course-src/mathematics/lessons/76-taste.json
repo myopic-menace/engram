@@ -1,0 +1,681 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "movies",
+   "type": "scene",
+   "title": "Two numbers for taste",
+   "alt": "You like jokes 4 and action 1. Two movies: Boom, with jokes 1 and action 5, and Giggle, with jokes 5 and action 1.",
+   "items": [
+    {
+     "id": "y",
+     "shape": "path",
+     "d": "M110 16H230Q240 16 240 26V66Q240 76 230 76H110Q100 76 100 66V26Q100 16 110 16Z",
+     "color": "mint"
+    },
+    {
+     "id": "yt",
+     "shape": "text",
+     "x": 170,
+     "y": 51.8,
+     "text": "",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "yt1",
+     "shape": "text",
+     "x": 170,
+     "y": 42,
+     "text": "you",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "yt2",
+     "shape": "text",
+     "x": 170,
+     "y": 64,
+     "text": "jokes 4, action 1",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M26 118H152Q162 118 162 128V176Q162 186 152 186H26Q16 186 16 176V128Q16 118 26 118Z",
+     "color": "sand"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 89,
+     "y": 157.8,
+     "text": "",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "at1",
+     "shape": "text",
+     "x": 89,
+     "y": 146,
+     "text": "Boom",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "at2",
+     "shape": "text",
+     "x": 89,
+     "y": 170,
+     "text": "jokes 1, action 5",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M188 118H314Q324 118 324 128V176Q324 186 314 186H188Q178 186 178 176V128Q178 118 188 118Z",
+     "color": "sky"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 251,
+     "y": 157.8,
+     "text": "",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "bt1",
+     "shape": "text",
+     "x": 251,
+     "y": 146,
+     "text": "Giggle",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "bt2",
+     "shape": "text",
+     "x": 251,
+     "y": 170,
+     "text": "jokes 5, action 1",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A streaming app keeps two numbers about you: how much you like **jokes** and how much you like **action**. Every movie gets the same two."
+    },
+    {
+     "md": "How does it turn those lists into one score, so it can put the best match on top?",
+     "set": {
+      "r": {
+       "text": "which one first?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dot",
+   "type": "scene",
+   "title": "Multiply the matches, add them up",
+   "alt": "Working: you dot Boom is 4 × 1 + 1 × 5, 9. You dot Giggle is 4 × 5 + 1 × 1, 21.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 115.8,
+     "y": 40,
+     "text": "you = (4, 1)",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 49.2,
+     "y": 88,
+     "text": "Boom (1, 5)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 147.8,
+     "y": 88,
+     "text": "→ 4 × 1 + 1 × 5 = 9",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 40.4,
+     "y": 132,
+     "text": "Giggle (5, 1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 147.8,
+     "y": 132,
+     "text": "→ 4 × 5 + 1 × 1 = 21",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Jokes with jokes, action with action: multiply, then add. For Boom, 4 × 1 + 1 × 5 = 9."
+    },
+    {
+     "md": "For Giggle, 4 × 5 + 1 × 1 = **21**. It goes on top.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "This is the **dot product**, written u · v. Two lists go in, and a single number comes out."
+    }
+   ]
+  },
+  {
+   "id": "dot-q",
+   "type": "input",
+   "prompt": "What is (2, 3) · (4, 1)?",
+   "answer": 11,
+   "explain": "2 × 4 + 3 × 1 = 11.",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Multiply inside each pair before adding: 8 + 3."
+    },
+    {
+     "answer": 24,
+     "feedback": "Multiply inside each pair, then add the two results."
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "type": "input",
+   "prompt": "Prices are (2, 5, 10) dollars. You buy (3, 2, 1) of them. The bill is the dot product. How much?",
+   "answer": 26,
+   "explain": "6 + 10 + 10 = 26. Any receipt is a dot product.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "angle",
+   "type": "scene",
+   "title": "What the sign says",
+   "alt": "Two arrows from one point. Pointing alike, the dot product is positive. At a right angle it is 0. Pointing apart, it is negative.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M70 220V20M95 220V20M120 220V20M145 220V20M170 220V20M195 220V20M220 220V20M245 220V20M270 220V20M70 220H270M70 195H270M70 170H270M70 145H270M70 120H270M70 95H270M70 70H270M70 45H270M70 20H270",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M64 120H276M170 14V226",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "v0",
+     "shape": "path",
+     "d": "M170 120L245 95M234.2 93L245 95L237.5 103.1",
+     "color": "sky",
+     "line": 5
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "d": "M170 120L120 20M119.6 31L120 20L129 26.3",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "d": "M170 120L95 170M106 169L95 170L100.1 160.3",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "path",
+     "d": "M170 120L220 95M209 94.6L220 95L213.7 104",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "(2, 1) · (3, 1) = 7",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "As arrows, it measures **agreement**. These point nearly the same way: (2, 1) · (3, 1) = 6 + 1 = 7. Positive."
+    },
+    {
+     "md": "Turn the second to a right angle: (2, 1) · (−2, 4) = −4 + 4 = **0**. Zero means perpendicular: nothing in common.",
+     "set": {
+      "v0": {
+       "o": 0
+      },
+      "v1": {
+       "o": 1
+      },
+      "r": {
+       "text": "(2, 1) · (−2, 4) = 0"
+      }
+     }
+    },
+    {
+     "md": "Pointing away: (2, 1) · (−3, −2) = −6 − 2 = −8. **Negative**: opposite tastes.",
+     "set": {
+      "v1": {
+       "o": 0
+      },
+      "v2": {
+       "o": 1
+      },
+      "r": {
+       "text": "(2, 1) · (−3, −2) = −8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "perp",
+   "type": "choice",
+   "prompt": "Which vector is at a right angle to (3, 2)?",
+   "options": [
+    "(−2, 3)",
+    "(3, −2)",
+    "(2, 3)"
+   ],
+   "answer": 0,
+   "explain": "3 × (−2) + 2 × 3 = 0. Swap the parts and flip one sign.",
+   "feedback": [
+    null,
+    "9 − 4 = 5, not 0.",
+    "6 + 6 = 12, not 0."
+   ]
+  },
+  {
+   "id": "turn",
+   "type": "graph",
+   "md": "The mint arrow points at 45°. The slider turns the other one. **Turn it until the dot product is 0.**",
+   "x": [
+    -5,
+    5
+   ],
+   "y": [
+    -1.4,
+    5.2
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "t",
+     "label": "angle",
+     "min": 5,
+     "max": 175,
+     "value": 20,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "3"
+     ],
+     "width": 4
+    },
+    {
+     "expr": "x*sin(t*pi/180)/cos(t*pi/180)",
+     "color": "#A9D8F5",
+     "domain": [
+      "min(0,4*cos(t*pi/180))",
+      "max(0,4*cos(t*pi/180))"
+     ],
+     "width": 4
+    }
+   ],
+   "points": [
+    {
+     "x": "3",
+     "y": "3",
+     "color": "#9FE9DC"
+    },
+    {
+     "x": "4*cos(t*pi/180)",
+     "y": "4*sin(t*pi/180)",
+     "color": "#A9D8F5"
+    },
+    {
+     "x": "0",
+     "y": "0",
+     "color": "mist"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "dot product",
+     "expr": "12*cos(t*pi/180)+12*sin(t*pi/180)",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "abs(12*cos(t*pi/180)+12*sin(t*pi/180))",
+    "below": 0.2,
+    "text": "Dot product 0"
+   },
+   "explain": "135°, which is 45° + 90°. The score falls smoothly as the arrows part, reaches 0 at a right angle, then goes negative."
+  },
+  {
+   "id": "cos",
+   "type": "scene",
+   "title": "Fair to quiet people",
+   "alt": "Working: the dot product equals the two lengths times the cosine of the angle. For (3, 4) and (4, 3) the cosine is 24 over 25, 0.96.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 39,
+     "y": 40,
+     "text": "u · v = length × length × cos",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 50.9,
+     "y": 88,
+     "text": "(3, 4) · (4, 3)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 161.8,
+     "y": 88,
+     "text": "→ 12 + 12 = 24",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 69.5,
+     "y": 126,
+     "text": "the lengths",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 161.8,
+     "y": 126,
+     "text": "→ 5 and 5",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 105.2,
+     "y": 164,
+     "text": "cosine",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 161.8,
+     "y": 164,
+     "text": "→ 24 ÷ 25 = 0.96",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "One catch: someone who gives everything high numbers gets high scores with everybody. Long arrows win."
+    },
+    {
+     "md": "So divide by both lengths. What's left is the **cosine** of the angle between them.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "1 means the same direction, 0 a right angle, −1 opposite. Here 0.96: nearly the same taste. This is called **cosine similarity**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "AI models use this too. Each word becomes a list of hundreds of numbers, and words with close meanings point in close directions."
+    }
+   ]
+  },
+  {
+   "id": "cos-q",
+   "type": "choice",
+   "prompt": "Two people's taste vectors have a cosine similarity of −1. What does that mean?",
+   "options": [
+    "One loves what the other hates",
+    "They have identical taste",
+    "Their tastes are unrelated"
+   ],
+   "answer": 0,
+   "explain": "The arrows point in opposite directions.",
+   "feedback": [
+    null,
+    "That would be 1.",
+    "That would be 0."
+   ]
+  },
+  {
+   "id": "scaled",
+   "type": "choice",
+   "prompt": "Ana's tastes are (1, 2). Ben's are (3, 6). What's their cosine similarity?",
+   "options": [
+    "1",
+    "15",
+    "0.33"
+   ],
+   "answer": 0,
+   "explain": "Ben's arrow is three times as long and points the same way.",
+   "feedback": [
+    null,
+    "That's the dot product. Divide by the lengths.",
+    "Length doesn't count here. Only direction does."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Dot product: multiply the matching parts, then {{add}}. At a right angle it is {{0}}. Divided by both lengths, it's the {{cosine}} of the angle.",
+   "distractors": [
+    "subtract",
+    "1",
+    "area"
+   ],
+   "explain": "One number for agreement.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "You're (jokes 4, action 1). Which movie should be on top?",
+   "options": [
+    "Doodle (4, 3): score 19",
+    "Crash (2, 5): score 13",
+    "Drone (1, 8): score 12"
+   ],
+   "answer": 0,
+   "explain": "16 + 3 = 19.",
+   "feedback": [
+    null,
+    "8 + 5 = 13.",
+    "4 + 8 = 12. All that action hardly counts for you."
+   ],
+   "review": false,
+   "label": "Back to the couch"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "(1, 0) · (0, 1) = ?",
+   "answer": 0,
+   "explain": "East and north are at a right angle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "(5, 2) · (2, −3) = ?",
+   "answer": 4,
+   "explain": "10 − 6.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Two arrows have a dot product of −20. The angle between them is…",
+   "options": [
+    "more than 90°",
+    "less than 90°",
+    "exactly 90°"
+   ],
+   "answer": 0,
+   "explain": "Negative means pointing apart.",
+   "feedback": [
+    null,
+    "Then it would be positive.",
+    "Then it would be 0."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "You work 3 hours at \\$20 and 5 hours at \\$10. (3, 5) · (20, 10) gives your pay. How many dollars?",
+   "answer": 110,
+   "explain": "60 + 50.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "The dot product of a vector with itself is its length squared.",
+   "answer": true,
+   "explain": "(3, 4) · (3, 4) = 9 + 16 = 25 = 5².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which has nothing in common with (1, 1)?",
+   "options": [
+    "(4, −4)",
+    "(4, 4)",
+    "(−4, −4)"
+   ],
+   "answer": 0,
+   "explain": "4 − 4 = 0.",
+   "feedback": [
+    null,
+    "Same direction.",
+    "Exactly opposite: that's −8, not 0."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Two arrows of length 10 have a cosine of 0.5. What is their dot product?",
+   "answer": 50,
+   "explain": "10 × 10 × 0.5.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

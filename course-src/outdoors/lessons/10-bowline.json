@@ -1,0 +1,484 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "slip",
+   "type": "scene",
+   "title": "The loop that must not close",
+   "alt": "A person holding a loop of rope around the chest.",
+   "items": [
+    {
+     "id": "rp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 134V6",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 170,
+     "y": 236,
+     "d": "M-1.6 -99.2H1.6Q24 -99.2 24 -76.8V-22.4Q24 0 1.6 0H-1.6Q-24 0 -24 -22.4V-76.8Q-24 -99.2 -1.6 -99.2Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 170,
+     "y": 111.2,
+     "r": 20.8,
+     "color": "sand"
+    },
+    {
+     "id": "lp",
+     "shape": "path",
+     "x": 170,
+     "y": 176,
+     "d": "M-42 0A42 42 0 1 0 42 0A42 42 0 1 0 -42 0Z",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 268,
+     "y": 70,
+     "text": "It must not tighten",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone has slipped down a bank. You throw them a rope with a loop for around the chest."
+    },
+    {
+     "md": "An ordinary slip knot would close like a noose when you pull. You need a loop that keeps its size, and still opens easily after a heavy pull.",
+     "set": {
+      "n": {
+       "text": "What knot?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bowl",
+   "type": "scene",
+   "title": "The rabbit, the hole and the tree",
+   "alt": "Tying a bowline: a small loop, the end up through it, around behind the long rope, and back down.",
+   "items": [
+    {
+     "id": "a_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M238 186C234.4 181.8 221.2 165.8 214 158C206.8 150.2 195.1 140.3 190 134C184.9 127.7 181.5 118.7 180 116",
+     "color": "ink",
+     "line": 15,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M238 186C234.4 181.8 221.2 165.8 214 158C206.8 150.2 195.1 140.3 190 134C184.9 127.7 181.5 118.7 180 116",
+     "color": "amber",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "tl_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M166 112C166 115.6 166.9 128.8 166 136C165.1 143.2 163 152.5 160 160C157 167.5 148.1 182.1 146 186",
+     "color": "ink",
+     "line": 15,
+     "o": 0
+    },
+    {
+     "id": "tl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M166 112C166 115.6 166.9 128.8 166 136C165.1 143.2 163 152.5 160 160C157 167.5 148.1 182.1 146 186",
+     "color": "amber",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "bh_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M192 62C190.2 59.9 184.8 51 180 48C175.2 45 166 42 160 42C154 42 144.2 45 140 48C135.8 51 133.2 59.9 132 62",
+     "color": "ink",
+     "line": 15,
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M192 62C190.2 59.9 184.8 51 180 48C175.2 45 166 42 160 42C154 42 144.2 45 140 48C135.8 51 133.2 59.9 132 62",
+     "color": "amber",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "st_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 6C160 11.1 160.3 28.3 160 40C159.7 51.7 158.9 73.2 158 84C157.1 94.8 153.1 104.2 154 112C154.9 119.8 159.8 131.5 164 136C168.2 140.5 179.3 141.1 182 142",
+     "color": "ink",
+     "line": 15
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 6C160 11.1 160.3 28.3 160 40C159.7 51.7 158.9 73.2 158 84C157.1 94.8 153.1 104.2 154 112C154.9 119.8 159.8 131.5 164 136C168.2 140.5 179.3 141.1 182 142",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "lp_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M182 142C185 140.5 198.7 137.4 202 132C205.3 126.6 206.4 112.6 204 106C201.6 99.4 192.9 90.7 186 88C179.1 85.3 167 84.4 158 88C149 91.6 134.1 101.2 126 112C117.9 122.8 105.5 144.7 104 160C102.5 175.3 106.4 202 116 214C125.6 226 152.4 238.5 168 240C183.6 241.5 209.5 232.1 220 224C230.5 215.9 235.3 191.7 238 186",
+     "color": "ink",
+     "line": 15
+    },
+    {
+     "id": "lp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M182 142C185 140.5 198.7 137.4 202 132C205.3 126.6 206.4 112.6 204 106C201.6 99.4 192.9 90.7 186 88C179.1 85.3 167 84.4 158 88C149 91.6 134.1 101.2 126 112C117.9 122.8 105.5 144.7 104 160C102.5 175.3 106.4 202 116 214C125.6 226 152.4 238.5 168 240C183.6 241.5 209.5 232.1 220 224C230.5 215.9 235.3 191.7 238 186",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "up_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 116C180.6 113 181.9 101.7 184 96C186.1 90.3 192.8 83.1 194 78C195.2 72.9 192.3 64.4 192 62",
+     "color": "ink",
+     "line": 15,
+     "o": 0
+    },
+    {
+     "id": "up",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 116C180.6 113 181.9 101.7 184 96C186.1 90.3 192.8 83.1 194 78C195.2 72.9 192.3 64.4 192 62",
+     "color": "amber",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "dn_",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M132 62C132.6 65.3 133 78.3 136 84C139 89.7 147.5 95.8 152 100C156.5 104.2 163.9 110.2 166 112",
+     "color": "ink",
+     "line": 15,
+     "o": 0
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M132 62C132.6 65.3 133 78.3 136 84C139 89.7 147.5 95.8 152 100C156.5 104.2 163.9 110.2 166 112",
+     "color": "amber",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 180,
+     "y": 116,
+     "r": 5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 262,
+     "y": 30,
+     "text": "Tree",
+     "size": 14
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 26H174",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 276,
+     "y": 116,
+     "text": "Hole",
+     "size": 14
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M254 112H212",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 286,
+     "y": 200,
+     "text": "Rabbit",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The long rope is the **tree**. Make a small loop in it: that's the rabbit **hole**. The short end is the **rabbit**."
+    },
+    {
+     "md": "The rabbit comes **up** out of the hole.",
+     "set": {
+      "a_": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      },
+      "up_": {
+       "o": 1
+      },
+      "up": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It runs **around behind** the tree.",
+     "set": {
+      "bh_": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And goes back **down** the same hole. Hold the rabbit's end and its side of the loop together, and pull the tree tight.",
+     "set": {
+      "dn_": {
+       "o": 1
+      },
+      "dn": {
+       "o": 1
+      },
+      "tl_": {
+       "o": 1
+      },
+      "tl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's a **bowline**. It doesn't slip, and after a heavy pull you can bend its back and it opens again.",
+     "ask": "How do I check it?",
+     "more": "Two strands of the end lie side by side in the small loop, and the end hugs the tree like a collar. Leave a tail as long as your hand: a bowline can shake loose when there's no pull on it. For climbing, people use a different knot."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Tie a bowline. Put the moves in order.",
+   "items": [
+    "Make a small loop in the long rope",
+    "Bring the end up through it",
+    "Pass the end around behind the long rope",
+    "Bring it back down through the loop",
+    "Pull tight and check the tail"
+   ],
+   "explain": "Hole, up, around, down, tight."
+  },
+  {
+   "id": "next",
+   "type": "choice",
+   "prompt": "The rabbit has come up out of the hole. Where does it go now?",
+   "options": [
+    "Around behind the tree",
+    "Straight back down the hole",
+    "Around the big loop"
+   ],
+   "answer": 0,
+   "explain": "Going around the long rope is what locks it.",
+   "feedback": [
+    null,
+    "Then it just falls out again.",
+    "That's not part of this knot."
+   ],
+   "pic": {
+    "scene": "bowl",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "bh_": {
+     "o": 1
+    },
+    "bh": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "why-bow",
+   "type": "choice",
+   "prompt": "Why not a slip knot for a person?",
+   "options": [
+    "It tightens until they can't breathe",
+    "It takes much longer to tie and to check",
+    "It only works with a much thicker rope"
+   ],
+   "answer": 0,
+   "explain": "Fixed loops for people, always.",
+   "feedback": [
+    null,
+    "It's quicker, in fact. That's the temptation.",
+    "Any rope can choke."
+   ]
+  },
+  {
+   "id": "tail",
+   "type": "truefalse",
+   "prompt": "A bowline can come loose when the rope is slack and moving, so leave a long tail.",
+   "answer": true,
+   "explain": "At least a hand's length."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The rabbit comes {{up}} the hole, goes around {{behind}} the tree, and back {{down}} the hole.",
+   "distractors": [
+    "over",
+    "through"
+   ],
+   "explain": "Say it while you tie it."
+  },
+  {
+   "id": "use1",
+   "type": "choice",
+   "prompt": "Which job suits a bowline?",
+   "options": [
+    "Tying a line around a tree",
+    "Joining two shoelaces",
+    "Closing a bag tightly"
+   ],
+   "answer": 0,
+   "explain": "It holds the tree without crushing it, and comes off easily.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "jam",
+   "type": "choice",
+   "prompt": "Your bowline held a heavy load all night. How do you open it?",
+   "options": [
+    "Bend the collar back, then loosen it",
+    "Cut the rope close beside the knot",
+    "Pull even harder on the long end"
+   ],
+   "answer": 0,
+   "explain": "That's its great strength: it doesn't jam.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fell",
+   "type": "choice",
+   "prompt": "You pull, and your knot falls apart. What's the most likely mistake?",
+   "options": [
+    "The end didn't go behind the tree",
+    "The rope was too long",
+    "The loop was too large"
+   ],
+   "answer": 0,
+   "explain": "No turn around the long rope, no lock.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "practice",
+   "type": "choice",
+   "prompt": "What's the best way to learn it for good?",
+   "options": [
+    "Tie it ten times a day for a week",
+    "Read about it once more",
+    "Watch someone else do it"
+   ],
+   "answer": 0,
+   "explain": "Then try it with your eyes closed. A shoelace is enough.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "climb",
+   "type": "choice",
+   "prompt": "Would you climb a cliff on a bowline you just learned?",
+   "options": [
+    "No, climbing needs training and other knots",
+    "Yes, a bowline never slips under any load",
+    "Yes, as long as the rope is thick enough"
+   ],
+   "answer": 0,
+   "explain": "For a person on a cliff you need instruction and the proper gear.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bearbag",
+   "type": "choice",
+   "prompt": "You want a loop at the end of a line to clip things to. Which knot?",
+   "options": [
+    "A bowline",
+    "A shoelace bow",
+    "A slip knot"
+   ],
+   "answer": 0,
+   "explain": "Fixed size, easy to undo.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

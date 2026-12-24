@@ -1,0 +1,445 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "London, 1850: breakfast",
+   "alt": "A breakfast table with tea, sugar, a cloth, bread and a newspaper.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 150H314Q320 150 320 156V158Q320 164 314 164H26Q20 164 20 158V156Q20 150 26 150Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 70,
+     "y": 120,
+     "d": "M-20 -20H16V-14H26Q32 -14 32 -4Q32 10 14 10Q10 22 0 22H-6Q-20 22 -20 4ZM17 -8V2H26V-8Z",
+     "color": "white",
+     "s": 0.85
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 130,
+     "y": 116,
+     "d": "M-14 -30H14V-24H10Q26 -10 22 10Q18 30 0 30Q-18 30 -22 10Q-26 -10 -10 -24H-14Z",
+     "color": "white",
+     "s": 0.7
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 190,
+     "y": 116,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.9
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 254,
+     "y": 112,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "white",
+     "s": 0.85
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 190,
+     "text": "tea",
+     "size": 14
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 130,
+     "y": 190,
+     "text": "sugar",
+     "size": 14
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 190,
+     "y": 190,
+     "text": "bread",
+     "size": 14
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 254,
+     "y": 190,
+     "text": "news",
+     "size": 14
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 70,
+     "y": 212,
+     "text": "China",
+     "size": 12.5,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 130,
+     "y": 212,
+     "text": "Cuba",
+     "size": 12.5,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 190,
+     "y": 212,
+     "text": "Odessa",
+     "size": 12.5,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 254,
+     "y": 212,
+     "text": "steam",
+     "size": 12.5,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "London, 1850, a quarter past eight. A clerk has **breakfast**. Tea, two spoons of sugar, bread on a cotton cloth, the paper."
+    },
+    {
+     "md": "The tea's from **China**, the sugar from **Cuba**, the wheat from the **Black Sea**. The paper was printed by **steam** last night.",
+     "set": {
+      "x0": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "x3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The tablecloth: spun in Manchester, from cotton picked by enslaved people in **Mississippi**. It costs a tenth of what his grandfather paid.",
+     "set": {
+      "n": {
+       "text": "Cloth: Mississippi and Manchester"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "How did Britain pay China for all that tea?",
+   "options": [
+    "With opium grown in India",
+    "With gold from the king's crown",
+    "With cheese and wool from Wales"
+   ],
+   "answer": 0,
+   "explain": "Eight years earlier it had won a war for the right to do so.",
+   "feedback": [
+    null,
+    "No.",
+    "China didn't want any."
+   ],
+   "pic": {
+    "scene": "table",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "Why's the cloth so cheap?",
+   "options": [
+    "Machines that burn coal, and stolen work",
+    "The weavers in India had worked for free",
+    "People hardly needed any cloth at the time"
+   ],
+   "answer": 0,
+   "explain": "Britain had freed its own slaves in 1833. It went on buying the cotton.",
+   "feedback": [
+    null,
+    "They'd lost their trade.",
+    "More than ever."
+   ],
+   "pic": {
+    "scene": "table",
+    "frame": 2,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "The paper reports from Ireland: a million dead, although food was being shipped out. A lord writes: “The Irish are lazy.” What do you call that?",
+   "options": [
+    "Blaming character and skipping the situation",
+    "A fair summary of what happened in Ireland",
+    "The bullwhip effect in a potato's supply chain"
+   ],
+   "answer": 0,
+   "explain": "One potato, one disease, one owner far away.",
+   "feedback": [
+    null,
+    "Look at the ships.",
+    "No."
+   ],
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "The clerk has eight children. How many would you expect to live to 15, in London in 1850?",
+   "options": [
+    "Five or six",
+    "All eight",
+    "One or two"
+   ],
+   "answer": 0,
+   "explain": "Better than before, worse than in the country. The water comes from the Thames. We'll see that in the last unit.",
+   "feedback": [
+    null,
+    "Not before 1950.",
+    "It wasn't quite so bad."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "He may not vote: he rents and earns too little. In 1848 half of Europe rose up. Why was London quieter?",
+   "options": [
+    "Bread was cheaper, and reforms came bit by bit",
+    "The English don't know what it's like to be angry",
+    "Nobody in London had heard about it in the paper"
+   ],
+   "answer": 0,
+   "explain": "The corn tolls fell in 1846. Slow brakes and small repairs can prevent a crash.",
+   "feedback": [
+    null,
+    "Millions had signed petitions.",
+    "It was on his table."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "His boss says: “Machines will soon do your work.” He's a copyist. Is he right?",
+   "options": [
+    "Yes, but it'll take fifty years or so",
+    "No, machines can't ever do such work",
+    "Yes, by the beginning of next week"
+   ],
+   "answer": 0,
+   "explain": "Typewriters and carbon paper came. And with them far **more** office jobs than before.",
+   "feedback": [
+    null,
+    "You've read a printed page today.",
+    "First it has to pay."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put them in order.",
+   "items": [
+    "Newcomen's pump",
+    "U.S. Constitution",
+    "Storming of the Bastille",
+    "Britain bans slavery",
+    "U.S. Civil War"
+   ],
+   "explain": "1712, 1787, 1789, 1833, 1861."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Behind {{cheap}} things stood coal, {{machines}} and people without {{rights}}. And at the same time more {{children}} lived.",
+   "distractors": [
+    "tea",
+    "ships",
+    "kings"
+   ],
+   "explain": "If you leave out one of the two halves, you don't understand the century."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The clerk says: “We live in the greatest age of all time.” What do you reply?",
+   "options": [
+    "For whom? And who's paying for it?",
+    "Quite right, there's nothing to add",
+    "Quite wrong, it's the very worst ever"
+   ],
+   "answer": 0,
+   "explain": "He'd have a point, too: his children go to school, and he can read the paper. Two true sentences.",
+   "feedback": [
+    null,
+    "Ask in Mississippi. Ask in Bengal.",
+    "Ask his grandfather."
+   ],
+   "label": "Back to the table"
+  },
+  {
+   "id": "x1",
+   "type": "choice",
+   "prompt": "A law says every factory needs an inspector. Paid by the factory. What's the flaw?",
+   "options": [
+    "He'll go easy on those who pay him",
+    "He won't have a desk in the factory",
+    "He'll come far more often than needed"
+   ],
+   "answer": 0,
+   "explain": "Madison: he needs a reason to check, not a reason to look away.",
+   "feedback": [
+    null,
+    "No.",
+    "If only."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x2",
+   "type": "choice",
+   "prompt": "A speech from 1900: “We brought them civilization.” What do you ask?",
+   "options": [
+    "Who's saying this, and what do they gain by it?",
+    "How many people have applauded the speech?",
+    "Was it a long or was it rather a short speech?"
+   ],
+   "answer": 0,
+   "explain": "And then you read what “they” wrote.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x3",
+   "type": "choice",
+   "prompt": "Which one is a **trigger** and not a deep cause?",
+   "options": [
+    "The bad harvest of 1788",
+    "The king's mountain of debt",
+    "The unfair way of voting"
+   ],
+   "answer": 0,
+   "explain": "The match, not the wood.",
+   "feedback": [
+    null,
+    "Had grown for decades.",
+    "Had stood for centuries."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x4",
+   "type": "choice",
+   "prompt": "In 1800, 3 in 100 people lived in cities. In 1900 it was 14, and today it's 57. What got it going?",
+   "options": [
+    "Factories, and farms needing fewer hands",
+    "A law that forbade living in the country",
+    "A fashion for tall houses among farmers"
+   ],
+   "answer": 0,
+   "explain": "Push from the land, pull from the city.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x5",
+   "type": "choice",
+   "prompt": "Around 1870 a telegram crossed the Atlantic in minutes, a letter took ten days. What changed most?",
+   "options": [
+    "Prices and news were the same everywhere",
+    "People stopped writing each other letters",
+    "Ships were no longer needed for anything"
+   ],
+   "answer": 0,
+   "explain": "For the first time in history, a message went faster than a messenger.",
+   "feedback": [
+    null,
+    "They wrote more.",
+    "Whole fleets."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x6",
+   "type": "choice",
+   "prompt": "Which sentence about 1850 is true?",
+   "options": [
+    "Never before had so many children lived",
+    "Slavery had been ended in all countries",
+    "Women could vote in most countries"
+   ],
+   "answer": 0,
+   "explain": "And three million people were enslaved in the United States.",
+   "feedback": [
+    null,
+    "Not in the U.S., Cuba or Brazil.",
+    "In none."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

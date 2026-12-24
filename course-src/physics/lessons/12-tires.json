@@ -1,0 +1,685 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "slide",
+   "type": "scene",
+   "title": "Locked wheels",
+   "alt": "Two cars braking from the same speed. The one with rolling wheels stops sooner than the one that skids.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M14 99H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 20,
+     "y": 52,
+     "text": "wheels still turning",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M14 199H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 20,
+     "y": 152,
+     "text": "wheels locked, skidding",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 50,
+     "y": 80,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "mint"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 50,
+     "y": 80,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 50,
+     "y": 180,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 50,
+     "y": 180,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "d": "M70 201H240",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two cars brake hard from the same speed. One slams the brakes until the wheels lock and it skids. The other keeps its wheels turning."
+    },
+    {
+     "md": "The skidding car goes **farther**. Isn't it braking harder?",
+     "set": {
+      "a": {
+       "x": 190
+      },
+      "aw": {
+       "x": 190
+      },
+      "b": {
+       "x": 270
+      },
+      "bw": {
+       "x": 270
+      },
+      "sk": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "type": "scene",
+   "title": "Two kinds of friction",
+   "alt": "Pushing a heavy crate. Friction matches the push up to 200 newtons, then the crate slides and friction drops to 150.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 180H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 180,
+     "y": 146,
+     "d": "M-28 -34H28Q34 -34 34 -28V28Q34 34 28 34H-28Q-34 34 -34 28V-28Q-34 -34 -28 -34Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 180,
+     "y": 150.9,
+     "text": "crate",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "p",
+     "shape": "arrow",
+     "x": 70,
+     "y": 140,
+     "to": [
+      60,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 100,
+     "y": 128,
+     "text": "100 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "middle"
+    },
+    {
+     "id": "r",
+     "shape": "arrow",
+     "x": 290,
+     "y": 170,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "rl",
+     "shape": "text",
+     "x": 262,
+     "y": 160,
+     "text": "100 N",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "It won't budge",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Push a heavy crate with 100 newtons. It doesn't move, so something pushes back with 100: **friction**, the grip between two surfaces."
+    },
+    {
+     "md": "Push with 150, and friction gives 150. It matches you, up to a limit. For this crate the limit is **200**.",
+     "set": {
+      "p": {
+       "s": 1.2,
+       "x": 58
+      },
+      "pl": {
+       "text": "200 N"
+      },
+      "r": {
+       "s": 1.2
+      },
+      "rl": {
+       "text": "200 N"
+      },
+      "s": {
+       "text": "At the limit"
+      }
+     }
+    },
+    {
+     "md": "Push past the limit and it breaks loose. Once it's **sliding**, the grip drops, to about 150. That's why things jerk when they start to move.",
+     "set": {
+      "c": {
+       "x": 196
+      },
+      "ct": {
+       "x": 196
+      },
+      "pl": {
+       "text": "210 N"
+      },
+      "r": {
+       "s": 0.9,
+       "x": 304
+      },
+      "rl": {
+       "text": "150 N",
+       "x": 276
+      },
+      "s": {
+       "text": "Sliding: less grip"
+      }
+     },
+     "more": "Even smooth surfaces are bumpy up close. At rest, the bumps settle into each other and cling. Sliding, they skip over the top.",
+     "ask": "Why does the grip drop?"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "input",
+   "prompt": "A sofa's grip limit is 300 N. You push with **{=f} N** and it stays put. How hard is friction pushing back?",
+   "answer": "=f",
+   "explain": "It isn't moving, so the forces cancel: {=f} N each way. Friction only gives what it needs to, up to the limit.",
+   "vars": {
+    "f": [
+     120,
+     180,
+     250
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": 300,
+     "feedback": "That's the most it can give. Right now it only has to match you."
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "type": "choice",
+   "prompt": "You push a stuck fridge harder and harder until it slides. Then…",
+   "options": [
+    "it gets easier to keep moving",
+    "it gets harder to keep moving",
+    "you need exactly the same push"
+   ],
+   "answer": 0,
+   "explain": "Sliding friction is less than the grip at rest.",
+   "feedback": [
+    null,
+    "The hardest moment is just before it moves.",
+    "The grip drops once it starts to slide."
+   ]
+  },
+  {
+   "id": "mu",
+   "type": "scene",
+   "title": "What sets the grip",
+   "alt": "A 1,000 newton load on dry road grips with 800 newtons, on wet road 500 and on ice 100.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 86,
+     "y": 74,
+     "text": "dry road",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M104 58H252Q258 58 258 64V76Q258 82 252 82H104Q98 82 98 76V64Q98 58 104 58Z",
+     "color": "sand"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 266,
+     "y": 75,
+     "text": "800 N",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 86,
+     "y": 124,
+     "text": "wet road",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M104 108H192Q198 108 198 114V126Q198 132 192 132H104Q98 132 98 126V114Q98 108 104 108Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 206,
+     "y": 125,
+     "text": "500 N",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 86,
+     "y": 174,
+     "text": "ice",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M104 158H112Q118 158 118 164V176Q118 182 112 182H104Q98 182 98 176V164Q98 158 104 158Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 126,
+     "y": 175,
+     "text": "100 N",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "Most grip, for 1,000 N of car",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two things set the grip. First, how hard the surfaces are **pressed together**: here, 1,000 newtons of car."
+    },
+    {
+     "md": "Second, what they are. Rubber on dry road can grip with about 0.8 of that. On wet road, about half. On ice, a tenth.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That fraction is the **friction coefficient**. Grip = coefficient × the force pressing the surfaces together.",
+     "set": {
+      "r": {
+       "text": "0.8 × 1,000 N = 800 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grip",
+   "type": "input",
+   "prompt": "A crate presses down with **{=w} N**. The friction coefficient is **{=u}**. What's the biggest grip it can have?",
+   "answer": "=w*u",
+   "explain": "{=u} × {=w} = {=w*u} N.",
+   "vars": {
+    "w": [
+     100,
+     200,
+     1000
+    ],
+    "u": [
+     0.5,
+     0.2,
+     0.4
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "sandbags",
+   "type": "choice",
+   "prompt": "Why do people in snowy places put sandbags over a pickup's back wheels?",
+   "options": [
+    "To press the tires down harder",
+    "To make the truck slide more easily",
+    "To raise the friction coefficient"
+   ],
+   "answer": 0,
+   "explain": "More force pressing down means more grip. (The coefficient stays that of rubber on snow.)",
+   "feedback": [
+    null,
+    "The opposite: they want it to grip.",
+    "That depends on the two surfaces, not the load."
+   ]
+  },
+  {
+   "id": "roll",
+   "type": "scene",
+   "title": "Why a rolling tire grips better",
+   "alt": "A rolling wheel: the bit touching the road is still for an instant. A locked wheel drags along it.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 196H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 140,
+     "d": "M-54 0a54 54 0 1 0 108 0a54 54 0 1 0 -108 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ws",
+     "shape": "path",
+     "x": 170,
+     "y": 140,
+     "d": "M0 0L51 0M0 0L15.8 48.5M0 0L-41.3 30M0 0L-41.3 -30M0 0L15.8 -48.5",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "pt",
+     "shape": "ball",
+     "x": 170,
+     "y": 194,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 236,
+     "y": 140,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "fr",
+     "shape": "arrow",
+     "x": 150,
+     "y": 212,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's the surprise. When a tire rolls, the patch touching the road isn't sliding. For that instant it's **standing still** on the road.",
+     "set": {
+      "t": {
+       "text": "Touching, not sliding"
+      }
+     }
+    },
+    {
+     "md": "So a rolling tire gets the stronger, at-rest grip. Lock the wheel, and the rubber drags: only the weaker **sliding** grip.",
+     "set": {
+      "fr": {
+       "o": 1
+      },
+      "t": {
+       "text": "Locked: dragging, with less grip"
+      },
+      "pt": {
+       "o": 0
+      }
+     },
+     "more": "It feels a wheel about to lock and lets go of the brake for an instant, many times a second. That keeps the tires near their best grip, and lets you still steer.",
+     "ask": "What does ABS do?"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Friction matches your push up to a {{limit}}. That limit grows with the force {{pressing}} the surfaces together, and drops once they {{slide}}.",
+   "distractors": [
+    "stop",
+    "heating"
+   ],
+   "explain": "Grip = friction coefficient × pressing force.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does the skidding car take longer to stop?",
+   "options": [
+    "Sliding rubber grips less than rolling rubber",
+    "Locked brakes stop pushing on the wheels",
+    "A skidding car weighs less on the road"
+   ],
+   "answer": 0,
+   "explain": "The road does the stopping, and only through the tires' grip.",
+   "feedback": [
+    null,
+    "They hold the wheels tight. The slip is between tire and road.",
+    "Its weight doesn't change."
+   ],
+   "review": false,
+   "label": "Back to the brakes"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why does oil make an engine's parts last longer?",
+   "options": [
+    "It keeps the metal surfaces apart",
+    "It presses the parts together harder",
+    "It makes the metal parts lighter"
+   ],
+   "answer": 0,
+   "explain": "Less touching, less friction, less wear.",
+   "feedback": [
+    null,
+    "That would make more friction.",
+    "Their weight has nothing to do with it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 500 N dresser has a friction coefficient of 0.4 on the floor. What push gets it moving?",
+   "answer": 200,
+   "explain": "0.4 × 500 = 200, and a touch more to break it loose.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "You empty the drawers before moving that dresser. Why does it help?",
+   "options": [
+    "Less force presses it on the floor",
+    "The floor gets smoother under it",
+    "It keeps its balance more easily"
+   ],
+   "answer": 0,
+   "explain": "Half the weight, half the grip.",
+   "feedback": [
+    null,
+    "The floor is the same.",
+    "Maybe, but that doesn't change the push you need."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Without friction, you couldn't walk.",
+   "answer": true,
+   "explain": "Your foot pushes back on the floor, and friction pushes you forward. Try it on ice.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "You push a box with 60 N. It slides at a steady speed. How big is the friction?",
+   "answer": 60,
+   "explain": "Steady speed means the forces cancel.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "On an icy hill, spinning your wheels makes things worse because…",
+   "options": [
+    "spinning tires slide, and sliding grips less",
+    "spinning tires weigh less on the ice",
+    "spinning tires push the car backward"
+   ],
+   "answer": 0,
+   "explain": "Ease off until the tires turn without slipping.",
+   "feedback": [
+    null,
+    "The weight on them is the same.",
+    "They still push the right way, just weakly."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

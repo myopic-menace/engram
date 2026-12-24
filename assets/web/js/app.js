@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.24.0';
+  E.version = '2.26.1';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -243,7 +243,7 @@
   ui.closeSheet = function () {
     var el = sheetStack.pop(); if (!el) return false;
     if (el._onClose) { try { el._onClose(); } catch (e) {} }
-    el.classList.remove('on');
+    el.classList.remove('on'); el.setAttribute('inert', ''); // a second tap while it slides away does nothing
     setTimeout(function () { el.remove(); }, 500);
     if (!sheetStack.length) $('#scrim').classList.remove('on');
     sheetInert();
@@ -339,7 +339,7 @@
     if (ui.closeSheet()) return true;
     if (E.Player && E.Player.isOpen()) { if (!E.Player.stepBack()) E.Player.requestClose(); return true; }
     if (history.length) { route = history.pop(); render('pop', route.top); return true; }
-    if (route.name !== 'today') { route = { name: 'today' }; render('back'); return true; }
+    if (route.name !== 'today') { route = { name: 'today', arg: null }; render('back'); return true; }
     return false;
   };
   E.refresh = function () { render(false); };
@@ -593,11 +593,13 @@
     var o = {};
     PER_KEY.forEach(function (b) { o[b] = {}; Object.keys(S[b] || {}).forEach(function (k) { if (k.split('|')[0] === cid) o[b][k] = S[b][k]; }); });
     PER_COURSE.forEach(function (b) { if (S[b] && S[b][cid]) o[b] = S[b][cid]; });
+    if (S.resume && S.resume.cid === cid) o.resume = S.resume; // the place in a lesson
     return JSON.parse(JSON.stringify(o));
   }
   function putInfo(cid, o) {
     PER_KEY.forEach(function (b) { S[b] = Object.assign(S[b] || {}, o[b] || {}); });
     PER_COURSE.forEach(function (b) { if (o[b]) { S[b] = S[b] || {}; S[b][cid] = o[b]; } });
+    if (o.resume && !S.resume) S.resume = o.resume;
     if (S.meta[cid] && S.meta[cid].folder && !S.folders.some(function (f) { return f.id === S.meta[cid].folder; })) S.meta[cid].folder = null;
   }
   E.toBin = function (cid) {
@@ -630,14 +632,25 @@
     });
   };
   /* One full backup a day, saved to Download/Engram, so it is still there if the app is removed. Only when something changed. */
+  var backing = false;
+  /** A short fingerprint of everything the learner made or did: it differs as soon as any of it does. */
+  function changeMark() {
+    var t = JSON.stringify([Object.keys(COURSES).sort(), S.srs, S.progress, S.edits, S.flags, S.removed, S.folders, S.meta, S.pauses, S.settings,
+      Object.keys(COURSES).filter(function (c) { return COURSES[c].deck; }).sort().map(function (c) { var m = COURSES[c]; return [m.title, m.test, m.ask, m.cards]; })]);
+    for (var i = 0, a = 5381, b = 52711; i < t.length; i++) { var c = t.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31) ^ c; }
+    return t.length + '.' + (a >>> 0).toString(36) + (b >>> 0).toString(36);
+  }
   E.autoBackup = function (now) {
     if (S.settings.autoBackup === false && !now) return Promise.resolve();
     var decks = Object.keys(COURSES).some(function (c) { return COURSES[c].deck; });
     if (!decks && !Object.keys(S.progress).length) return Promise.resolve(); // nothing of the learner's own yet
-    var mark = [Object.keys(COURSES).sort().join(), Object.keys(S.srs).length, S.revlog.length, JSON.stringify(S.progress).length, Object.keys(COURSES).reduce(function (n, c) { return n + (COURSES[c].deck ? JSON.stringify(COURSES[c].cards).length : 0); }, 0)].join('/');
-    if (!now && (S.autoAt === E.today() || S.autoMark === mark)) return Promise.resolve();
+    if (!now && (S.autoAt === E.today() || backing)) return Promise.resolve();
+    var mark = changeMark();
+    if (!now && S.autoMark === mark) return Promise.resolve();
+    backing = true;
     var stamp = E.today() + (now ? '-' + Date.now() : '');
     return Bridge.async('autoBackup', { state: JSON.stringify(S), name: 'engram-auto-' + stamp + '.zip' }).then(function (r) {
+      backing = false;
       if (r && r.ok) { S.autoAt = E.today(); S.autoMark = mark; S.autoErr = null; } else S.autoErr = (r && r.error) || 'failed';
       save(); return r;
     });
@@ -961,6 +974,7 @@
       var dk = S.settings.openTo === 2 && E.Decks.list()[0]; if (dk) { history = [route]; route = { name: 'deck', arg: dk }; }
     }
     if (E.Decks) E.Decks.plan();
+    if (E.Fun && E.Fun.applyLook) E.Fun.applyLook(); // the chosen sky is there from the first screen
     render(true);
     E.handleIntent();
     document.addEventListener('visibilitychange', function () {

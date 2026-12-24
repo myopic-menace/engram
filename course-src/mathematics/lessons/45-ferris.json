@@ -1,0 +1,1004 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "wheel",
+   "type": "scene",
+   "title": "Where are you now?",
+   "alt": "A Ferris wheel. Its center is 50 feet up and its radius is 40 feet.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 232H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M118 122L70 232M118 122L166 232",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "rm",
+     "shape": "path",
+     "d": "M34 122A84 84 0 1 1 202 122A84 84 0 1 1 34 122Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "d": "M118 122L202 122M118 122L177.4 62.6M118 122L118 38M118 122L58.6 62.6M118 122L34 122M118 122L58.6 181.4M118 122L118 206M118 122L177.4 181.4",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c0",
+     "shape": "ball",
+     "x": 202,
+     "y": 122,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 177.4,
+     "y": 62.6,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 118,
+     "y": 38,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 58.6,
+     "y": 62.6,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c4",
+     "shape": "ball",
+     "x": 34,
+     "y": 122,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c5",
+     "shape": "ball",
+     "x": 58.6,
+     "y": 181.4,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c6",
+     "shape": "ball",
+     "x": 118,
+     "y": 206,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "c7",
+     "shape": "ball",
+     "x": 177.4,
+     "y": 181.4,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 226,
+     "y": 84,
+     "text": "radius 40 ft",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 226,
+     "y": 110,
+     "text": "center 50 ft up",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 226,
+     "y": 150,
+     "text": "",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A Ferris wheel has a radius of **40 feet**, and its center is **50 feet** up. You're in the amber seat."
+    },
+    {
+     "md": "As the wheel turns, your height rises and falls. How high are you at any moment?",
+     "set": {
+      "t3": {
+       "text": "your height?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "type": "scene",
+   "title": "Sine, all the way around",
+   "alt": "A circle with a radius line at an angle. Its height above the center is radius times sine. Past 180 degrees the point is below the center and the sine is negative.",
+   "items": [
+    {
+     "id": "rm",
+     "shape": "path",
+     "d": "M34 122A84 84 0 1 1 202 122A84 84 0 1 1 34 122Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M22 122H214M118 26V218",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M118 122L190.7 80",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M190.7 122V80",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M118 122L118 38",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M118 122L45.3 80",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M45.3 122V80",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M118 122L45.3 164",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M45.3 122V164",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "ball",
+     "x": 190.7,
+     "y": 80,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 226,
+     "y": 60,
+     "text": "turned 30°",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 226,
+     "y": 90,
+     "text": "sin 30° = 0.5",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 226,
+     "y": 120,
+     "text": "up 40 × 0.5 = 20",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Measure the turn from the three o'clock position. After 30°, there's a right triangle: you're 40 × sin 30° = **20 feet** above the center."
+    },
+    {
+     "md": "At 90° you're at the top. sin 90° = 1, so you're the full 40 feet above the center.",
+     "set": {
+      "r0": {
+       "o": 0
+      },
+      "r2": {
+       "o": 0
+      },
+      "r3": {
+       "o": 0
+      },
+      "h0": {
+       "o": 0
+      },
+      "h2": {
+       "o": 0
+      },
+      "h3": {
+       "o": 0
+      },
+      "r1": {
+       "o": 1
+      },
+      "pt": {
+       "x": 118,
+       "y": 38
+      },
+      "a1": {
+       "text": "turned 90°"
+      },
+      "a2": {
+       "text": "sin 90° = 1"
+      },
+      "a3": {
+       "text": "up 40"
+      }
+     }
+    },
+    {
+     "md": "Past the top the triangle flips over, but the height still counts. At 150° you're as high as you were at 30°: sin 150° = 0.5.",
+     "set": {
+      "r0": {
+       "o": 0
+      },
+      "r1": {
+       "o": 0
+      },
+      "r3": {
+       "o": 0
+      },
+      "h0": {
+       "o": 0
+      },
+      "h3": {
+       "o": 0
+      },
+      "r2": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "pt": {
+       "x": 45.3,
+       "y": 80
+      },
+      "a1": {
+       "text": "turned 150°"
+      },
+      "a2": {
+       "text": "sin 150° = 0.5"
+      },
+      "a3": {
+       "text": "up 20"
+      }
+     }
+    },
+    {
+     "md": "Below the center, the sine goes **negative**. At 210°, sin 210° = −0.5: you're 20 feet below the center.",
+     "set": {
+      "r0": {
+       "o": 0
+      },
+      "r1": {
+       "o": 0
+      },
+      "r2": {
+       "o": 0
+      },
+      "h0": {
+       "o": 0
+      },
+      "h2": {
+       "o": 0
+      },
+      "r3": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "pt": {
+       "x": 45.3,
+       "y": 164
+      },
+      "a1": {
+       "text": "turned 210°"
+      },
+      "a2": {
+       "text": "sin 210° = −0.5"
+      },
+      "a3": {
+       "text": "down 20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "type": "choice",
+   "prompt": "You've turned 270°, straight down from the center. What is sin 270°?",
+   "options": [
+    "−1",
+    "0",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "You're a full radius **below** the center.",
+   "feedback": [
+    null,
+    "Zero would be level with the center, at 0° or 180°.",
+    "That's the top, at 90°."
+   ]
+  },
+  {
+   "id": "formula",
+   "type": "scene",
+   "title": "One formula for the whole ride",
+   "alt": "Working: height = 50 + 40 sin(angle). At 90 degrees it is 90, at 30 degrees 70, at 210 degrees 30 and at 270 degrees 10.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 31.6,
+     "y": 40,
+     "text": "height = 50 + 40 × sin(angle)",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 72.6,
+     "y": 88,
+     "text": "90°",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 105.8,
+     "y": 88,
+     "text": "→ 50 + 40 = 90 ft",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 73.2,
+     "y": 126,
+     "text": "30°",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 105.8,
+     "y": 126,
+     "text": "→ 50 + 20 = 70 ft",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 64.2,
+     "y": 164,
+     "text": "210°",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 105.8,
+     "y": 164,
+     "text": "→ 50 − 20 = 30 ft",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 62.7,
+     "y": 202,
+     "text": "270°",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 105.8,
+     "y": 202,
+     "text": "→ 50 − 40 = 10 ft",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your height is the center's 50 feet, plus or minus how far you are from it. At the top: 50 + 40 = **90 feet**."
+    },
+    {
+     "md": "At 30° the sine is 0.5, so you're at 50 + 20 = **70 feet**. At 210° it's −0.5: 50 − 20 = **30**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At the bottom, 270°, the sine is −1: 50 − 40 = **10 feet**, right at the boarding platform.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "height30",
+   "type": "input",
+   "prompt": "A smaller wheel: radius 20 feet, center 25 feet up. How high are you after turning 30°? (sin 30° = 0.5)",
+   "answer": 35,
+   "explain": "25 + 20 × 0.5 = 25 + 10 = 35.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's how far above the **center** you are. Add the center's height."
+    }
+   ]
+  },
+  {
+   "id": "lowest",
+   "type": "input",
+   "prompt": "Radius 20 feet, center 25 feet up. What is the lowest you ever get?",
+   "answer": 5,
+   "explain": "The sine goes down to −1: 25 − 20 = 5.",
+   "review": false,
+   "unit": "feet"
+  },
+  {
+   "id": "wave",
+   "type": "scene",
+   "title": "Unroll the ride",
+   "alt": "A graph of height against angle turned: a smooth wave that starts at 50, peaks at 90 feet, falls to 10 and returns to 50 after 360 degrees.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M84.5 220V16M119 220V16M153.5 220V16M188 220V16M222.5 220V16M257 220V16M291.5 220V16M326 220V16M50 199.6H326M50 179.2H326M50 158.8H326M50 138.4H326M50 118H326M50 97.6H326M50 77.2H326M50 56.8H326M50 36.4H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "180",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "360",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "540",
+     "size": 12
+    },
+    {
+     "id": "ax8",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "720",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 203.8,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay9",
+     "shape": "text",
+     "x": 43,
+     "y": 40.6,
+     "text": "90",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "angle turned (degrees)",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "height in feet",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "md",
+     "shape": "path",
+     "d": "M50 118H326",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M50 118L52.3 109.5L54.6 101L56.9 92.8L59.2 84.8L61.5 77.2L63.8 70L66.1 63.4L68.4 57.4L70.7 52L73 47.3L75.3 43.5L77.6 40.4L79.9 38.2L82.2 36.8L84.5 36.4L86.8 36.8L89.1 38.2L91.4 40.4L93.7 43.5L96 47.3L98.3 52L100.6 57.4L102.9 63.4L105.2 70L107.5 77.2L109.8 84.8L112.1 92.8L114.4 101L116.7 109.5L119 118L121.3 126.5L123.6 135L125.9 143.2L128.2 151.2L130.5 158.8L132.8 166L135.1 172.6L137.4 178.6L139.7 184L142 188.7L144.3 192.5L146.6 195.6L148.9 197.8L151.2 199.2L153.5 199.6L155.8 199.2L158.1 197.8L160.4 195.6L162.7 192.5L165 188.7L167.3 184L169.6 178.6L171.9 172.6L174.2 166L176.5 158.8L178.8 151.2L181.1 143.2L183.4 135L185.7 126.5L188 118",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M188 118L190.3 109.5L192.6 101L194.9 92.8L197.2 84.8L199.5 77.2L201.8 70L204.1 63.4L206.4 57.4L208.7 52L211 47.3L213.3 43.5L215.6 40.4L217.9 38.2L220.2 36.8L222.5 36.4L224.8 36.8L227.1 38.2L229.4 40.4L231.7 43.5L234 47.3L236.3 52L238.6 57.4L240.9 63.4L243.2 70L245.5 77.2L247.8 84.8L250.1 92.8L252.4 101L254.7 109.5L257 118L259.3 126.5L261.6 135L263.9 143.2L266.2 151.2L268.5 158.8L270.8 166L273.1 172.6L275.4 178.6L277.7 184L280 188.7L282.3 192.5L284.6 195.6L286.9 197.8L289.2 199.2L291.5 199.6L293.8 199.2L296.1 197.8L298.4 195.6L300.7 192.5L303 188.7L305.3 184L307.6 178.6L309.9 172.6L312.2 166L314.5 158.8L316.8 151.2L319.1 143.2L321.4 135L323.7 126.5L326 118",
+     "color": "mint",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 50,
+     "y": 118,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 84.5,
+     "y": 36.4,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 119,
+     "y": 118,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 153.5,
+     "y": 199.6,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "d4",
+     "shape": "ball",
+     "x": 188,
+     "y": 118,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "am",
+     "shape": "path",
+     "d": "M84.5 118V40.5",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 92.5,
+     "y": 89.4,
+     "text": "40",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "pr",
+     "shape": "path",
+     "d": "M84.5 24.2H222.5",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 153.5,
+     "y": 50.7,
+     "text": "one full turn",
+     "size": 13,
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot your height against how far the wheel has turned. Start level with the center, up to the top, back through the middle, down, and back."
+    },
+    {
+     "md": "Join them: a smooth **sine wave**. Keep turning and it repeats, turn after turn.",
+     "set": {
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "How far it swings from the middle is its **amplitude**: 40, the radius. How long before it repeats is its **period**: one full turn, 360°.",
+     "set": {
+      "md": {
+       "o": 1
+      },
+      "am": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "pr": {
+       "o": 1
+      },
+      "pt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "amp",
+   "type": "choice",
+   "prompt": "The tide at a dock rises to 9 feet and falls to 1 foot, in a smooth wave around 5 feet. What is the wave's amplitude?",
+   "options": [
+    "4 feet",
+    "8 feet",
+    "5 feet"
+   ],
+   "answer": 0,
+   "explain": "From the middle, 5, up to 9.",
+   "feedback": [
+    null,
+    "That's from bottom to top. Amplitude is measured from the middle.",
+    "That's the middle level, not the swing."
+   ]
+  },
+  {
+   "id": "ride",
+   "type": "graph",
+   "md": "One turn of the wheel. **Slide to a moment when you're exactly 70 feet up.** There are two.",
+   "x": [
+    -24,
+    384
+   ],
+   "y": [
+    -14,
+    106
+   ],
+   "gridX": 90,
+   "gridY": 20,
+   "xLabel": "degrees",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "a",
+     "label": "angle",
+     "min": 0,
+     "max": 360,
+     "value": 90,
+     "snap": 10
+    }
+   ],
+   "plots": [
+    {
+     "name": "h",
+     "expr": "50+40*sin(x*pi/180)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "360"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "a",
+     "y": "h(a)",
+     "color": "#FFD98F",
+     "drag": "a",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "height",
+     "expr": "h(a)",
+     "digits": 0,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "h(a)",
+    "equals": 70,
+    "tolerance": 0.7,
+    "text": "70 feet up"
+   },
+   "explain": "70 is 50 + 20, so the sine must be 0.5: at 30° on the way up, and at 150° on the way down."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Anything that turns in a circle at a steady speed goes up and down in a {{sine}} wave. The {{amplitude}} is how far it swings from the middle. The {{period}} is how long until it repeats.",
+   "distractors": [
+    "slope",
+    "center"
+   ],
+   "explain": "A circle, unrolled.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Radius 40 feet, center 50 feet up. What does 50 + 40 × sin(angle) give you?",
+   "options": [
+    "Your height at any point of the ride",
+    "How far you've traveled along the rim",
+    "How fast you're moving"
+   ],
+   "answer": 0,
+   "explain": "Center height, plus how far above or below it you are.",
+   "feedback": [
+    null,
+    "That needs the distance around the circle. This is only up and down.",
+    "Speed is a different question. This says where, not how fast."
+   ],
+   "review": false,
+   "label": "Back to the wheel"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "What is sin 180°?",
+   "options": [
+    "0",
+    "1",
+    "−1"
+   ],
+   "answer": 0,
+   "explain": "Half a turn: level with the center again.",
+   "feedback": [
+    null,
+    "That's 90°, the top.",
+    "That's 270°, the bottom."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A wheel with radius 30 feet and center 35 feet up. What's the highest you get?",
+   "answer": 65,
+   "explain": "35 + 30 = 65.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A wheel turns once every 6 minutes. After how many minutes have you gone around 3 times?",
+   "answer": 18,
+   "explain": "The period is 6 minutes: 3 × 6 = 18.",
+   "unit": "minutes",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "sin 150° is the same as sin 30°.",
+   "answer": true,
+   "explain": "Both points are the same height on the circle, one on each side.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which of these follows a sine wave most closely?",
+   "options": [
+    "Hours of daylight through the year",
+    "Your age through the year",
+    "Water in a draining tub"
+   ],
+   "answer": 0,
+   "explain": "It swings above and below 12 hours and repeats every year.",
+   "feedback": [
+    null,
+    "That only goes up.",
+    "That only goes down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A wave swings between 2 and 10. What is its amplitude?",
+   "answer": 4,
+   "explain": "The middle is 6, and it swings 4 each way.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "h = 30 + 25 × sin(angle). What does the 30 tell you?",
+   "options": [
+    "The height of the center",
+    "The radius",
+    "The highest point"
+   ],
+   "answer": 0,
+   "explain": "When the sine is 0, you're level with the center: 30.",
+   "feedback": [
+    null,
+    "The radius is the 25 that multiplies the sine.",
+    "The highest is 30 + 25 = 55."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

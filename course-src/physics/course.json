@@ -1,0 +1,1798 @@
+{
+ "format": 1,
+ "id": "ev.physics",
+ "version": "1.0.0",
+ "title": "Physics",
+ "subtitle": "How things move, hold, flow and work",
+ "description": "Physics from the ground up, leaning toward engineering. Each lesson starts from one real puzzle: why bridges have gaps, what holds a plane up, why the breaker trips. Twelve units go from motion, forces and energy through structures, water, heat, electricity, electronics and waves to solar cells and GPS. In the last unit you do whole jobs: size a footbridge, reconstruct a crash, power a cabin, bring an island back to life. No physics needed to start, and the math stays small enough to do in your head.",
+ "author": "Claude",
+ "icon": "🏗️",
+ "accent": "#9ABFDB",
+ "suggestedFolder": "Fundamentals",
+ "tags": [
+  "physics",
+  "engineering"
+ ],
+ "subject": "Physics",
+ "sequential": false,
+ "units": [
+  {
+   "id": "motion",
+   "title": "How things move",
+   "description": "Speed, acceleration, falling and throwing: where something will be, and when.",
+   "lessons": [
+    {
+     "id": "commute",
+     "title": "Does speeding get you there much sooner?",
+     "minutes": 8,
+     "icon": "🚗",
+     "description": "After this you can work out speed, distance or time from the other two, and say why going even faster saves so little.",
+     "src": "lessons/01-commute.json"
+    },
+    {
+     "id": "merge",
+     "title": "How long does an on-ramp have to be?",
+     "minutes": 9,
+     "icon": "🛣️",
+     "description": "After this you can say what acceleration is, and work out a speed, a time and a distance from it.",
+     "src": "lessons/02-merge.json"
+    },
+    {
+     "id": "black-box",
+     "title": "What can a car's black box prove?",
+     "minutes": 9,
+     "icon": "📈",
+     "description": "After this you can read a graph of speed against time: its slope is the acceleration, and the area under it is the distance.",
+     "src": "lessons/03-black-box.json"
+    },
+    {
+     "id": "well",
+     "title": "How deep is that well?",
+     "minutes": 8,
+     "icon": "🪨",
+     "description": "After this you can say how fast something falls and how far, from the time alone.",
+     "src": "lessons/04-well.json"
+    },
+    {
+     "id": "thrown",
+     "title": "Which lands first, dropped or thrown?",
+     "minutes": 9,
+     "icon": "🎱",
+     "description": "After this you can split a throw into a steady sideways part and a falling part, and work out where it lands.",
+     "src": "lessons/05-thrown.json"
+    },
+    {
+     "id": "flight",
+     "title": "Why is the flight home slower?",
+     "minutes": 9,
+     "icon": "✈️",
+     "description": "After this you can add velocities that point the same way, opposite ways, or at right angles.",
+     "src": "lessons/06-flight.json"
+    },
+    {
+     "id": "motion-mix",
+     "title": "One drive to the airport",
+     "minutes": 7,
+     "icon": "🧳",
+     "description": "A mixed review. After this you can use speed, acceleration, falling and wind together on one trip.",
+     "src": "lessons/07-motion-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "forces",
+   "title": "Forces",
+   "description": "What pushes and pulls do: starting, stopping, gripping, turning, and flying to space.",
+   "lessons": [
+    {
+     "id": "seatbelt",
+     "title": "Why do you fly forward when the bus brakes?",
+     "minutes": 8,
+     "icon": "🚌",
+     "description": "After this you can say what a force does and doesn't do, and find the net force on something.",
+     "src": "lessons/08-seatbelt.json"
+    },
+    {
+     "id": "cart",
+     "title": "Why is a full cart so hard to get going?",
+     "minutes": 8,
+     "icon": "🛒",
+     "description": "After this you can use force = mass × acceleration, forward and backward.",
+     "src": "lessons/09-cart.json"
+    },
+    {
+     "id": "moon",
+     "title": "Would you lose weight on the Moon?",
+     "minutes": 8,
+     "icon": "🌕",
+     "description": "After this you can tell mass from weight, and turn one into the other.",
+     "src": "lessons/10-moon.json"
+    },
+    {
+     "id": "elevator",
+     "title": "Why do you feel heavier when an elevator starts?",
+     "minutes": 8,
+     "icon": "🛗",
+     "description": "After this you can say what a scale really measures, and work out what it reads when you speed up or fall.",
+     "src": "lessons/11-elevator.json"
+    },
+    {
+     "id": "tires",
+     "title": "Why do skidding cars take longer to stop?",
+     "minutes": 9,
+     "icon": "🛞",
+     "description": "After this you can tell gripping from sliding friction, and work out how much grip there is.",
+     "src": "lessons/12-tires.json"
+    },
+    {
+     "id": "rocket",
+     "title": "What does a rocket push against in space?",
+     "minutes": 8,
+     "icon": "🚀",
+     "description": "After this you can find the partner of any force, and say when a rocket lifts off and how fast.",
+     "src": "lessons/13-rocket.json"
+    },
+    {
+     "id": "skydiver",
+     "title": "Why don't skydivers keep speeding up?",
+     "minutes": 8,
+     "icon": "🪂",
+     "description": "After this you can say how air drag grows with speed, and what sets the fastest fall.",
+     "src": "lessons/14-skydiver.json"
+    },
+    {
+     "id": "bend",
+     "title": "Why is a bend so much worse at double the speed?",
+     "minutes": 9,
+     "icon": "🌀",
+     "description": "After this you can say what bends a path, and how much more force a faster or tighter turn needs.",
+     "src": "lessons/15-bend.json"
+    },
+    {
+     "id": "forces-mix",
+     "title": "Towing a trailer home",
+     "minutes": 7,
+     "icon": "🛻",
+     "description": "A mixed review. After this you can use net force, mass, weight, friction and turning together on one trip.",
+     "src": "lessons/16-forces-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "title": "Energy",
+   "description": "What it takes to lift, move, stop and run things, and where all of it goes.",
+   "lessons": [
+    {
+     "id": "stairs",
+     "title": "What does it take to get a box upstairs?",
+     "minutes": 8,
+     "icon": "📦",
+     "description": "After this you can work out the energy a lift takes, and say what a ramp trades.",
+     "src": "lessons/17-stairs.json"
+    },
+    {
+     "id": "coaster",
+     "title": "How does a roller coaster make it over the last hill?",
+     "minutes": 8,
+     "icon": "🎢",
+     "description": "After this you can follow energy as it changes between height, motion and heat.",
+     "src": "lessons/18-coaster.json"
+    },
+    {
+     "id": "crash",
+     "title": "How much worse is a crash at 60 than at 30?",
+     "minutes": 9,
+     "icon": "💥",
+     "description": "After this you can work out the energy of anything moving, and say how brakes and crumple zones deal with it.",
+     "src": "lessons/19-crash.json"
+    },
+    {
+     "id": "power",
+     "title": "What's really running up your electric bill?",
+     "minutes": 8,
+     "icon": "🔌",
+     "description": "After this you can tell energy from power, and work out what an appliance uses.",
+     "src": "lessons/20-power.json"
+    },
+    {
+     "id": "gas",
+     "title": "How much of your gas money moves the car?",
+     "minutes": 8,
+     "icon": "⛽",
+     "description": "After this you can work out an efficiency, and say where the rest of the energy goes.",
+     "src": "lessons/21-gas.json"
+    },
+    {
+     "id": "egg",
+     "title": "How do you catch an egg without breaking it?",
+     "minutes": 8,
+     "icon": "🥚",
+     "description": "After this you can use momentum to say how hard a stop is, and what happens when things collide.",
+     "src": "lessons/22-egg.json"
+    },
+    {
+     "id": "energy-mix",
+     "title": "One day on the ski slope",
+     "minutes": 7,
+     "icon": "⛷️",
+     "description": "A mixed review. After this you can follow energy, power and stopping forces through one day outdoors.",
+     "src": "lessons/23-energy-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "machines",
+   "title": "Machines",
+   "description": "Levers, cranes, hoists, gears and spinning things: how small forces do big jobs.",
+   "lessons": [
+    {
+     "id": "wrench",
+     "title": "Why does a longer wrench loosen a stuck bolt?",
+     "minutes": 8,
+     "icon": "🔧",
+     "description": "After this you can work out a torque, and say where to push for the most turning power.",
+     "src": "lessons/24-wrench.json"
+    },
+    {
+     "id": "crane",
+     "title": "Why doesn't a tower crane fall over?",
+     "minutes": 9,
+     "icon": "🏗️",
+     "description": "After this you can balance torques on two sides, and say when something will tip.",
+     "src": "lessons/25-crane.json"
+    },
+    {
+     "id": "pulley",
+     "title": "How can one person lift an engine?",
+     "minutes": 8,
+     "icon": "🪝",
+     "description": "After this you can count the ropes in a hoist to find the pull you need, and say what it costs.",
+     "src": "lessons/26-pulley.json"
+    },
+    {
+     "id": "bike",
+     "title": "What do bike gears really do?",
+     "minutes": 9,
+     "icon": "🚲",
+     "description": "After this you can work out how gears trade speed for torque, one pair or several.",
+     "src": "lessons/27-bike.json"
+    },
+    {
+     "id": "skater",
+     "title": "Why do skaters spin faster with their arms in?",
+     "minutes": 9,
+     "icon": "⛸️",
+     "description": "After this you can say why mass far from the middle is hard to spin, and what stays the same when a spinner changes shape.",
+     "src": "lessons/28-skater.json"
+    },
+    {
+     "id": "orbit",
+     "title": "Why doesn't the space station fall down?",
+     "minutes": 9,
+     "icon": "🛰️",
+     "description": "After this you can explain an orbit as falling and missing, and say how gravity fades with distance.",
+     "src": "lessons/29-orbit.json"
+    },
+    {
+     "id": "machines-mix",
+     "title": "Fixing up the old barn",
+     "minutes": 7,
+     "icon": "🏚️",
+     "description": "A mixed review. After this you can use torque, balance, pulleys and gears together on one job.",
+     "src": "lessons/30-machines-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "structures",
+   "title": "Structures",
+   "description": "Bridges, beams and cables: what holds things up, and what makes them break.",
+   "lessons": [
+    {
+     "id": "arch",
+     "title": "Why do stone arches stand for 2,000 years?",
+     "minutes": 9,
+     "icon": "🌉",
+     "description": "After this you can tell tension from compression in any structure, and pick a shape and material to match.",
+     "src": "lessons/31-arch.json"
+    },
+    {
+     "id": "beam",
+     "title": "Why are steel beams shaped like an I?",
+     "minutes": 9,
+     "icon": "🪵",
+     "description": "After this you can say why depth beats width, and guess how a beam's stiffness changes with its size and span.",
+     "src": "lessons/32-beam.json"
+    },
+    {
+     "id": "truss",
+     "title": "Why are cranes made of triangles?",
+     "minutes": 8,
+     "icon": "🔺",
+     "description": "After this you can say why triangles are stiff, and what each bar of a truss feels.",
+     "src": "lessons/33-truss.json"
+    },
+    {
+     "id": "heel",
+     "title": "Why does a high heel do more damage than an elephant?",
+     "minutes": 9,
+     "icon": "👠",
+     "description": "After this you can work out a stress, size a part to carry a load, and leave a safety margin.",
+     "src": "lessons/34-heel.json"
+    },
+    {
+     "id": "cable",
+     "title": "Why does an elevator dip when you step in?",
+     "minutes": 9,
+     "icon": "🧵",
+     "description": "After this you can predict how far something stretches, and tell springing back from bending for good.",
+     "src": "lessons/35-cable.json"
+    },
+    {
+     "id": "window",
+     "title": "Why are airplane windows round?",
+     "minutes": 8,
+     "icon": "🛫",
+     "description": "After this you can say where cracks start, and why something can break after a thousand harmless loads.",
+     "src": "lessons/36-window.json"
+    },
+    {
+     "id": "ant",
+     "title": "Could there be an ant as big as a house?",
+     "minutes": 8,
+     "icon": "🐜",
+     "description": "After this you can work out how area and weight grow with size, and what that does to big and small things.",
+     "src": "lessons/37-ant.json"
+    },
+    {
+     "id": "structures-mix",
+     "title": "Will the deck hold ten people?",
+     "minutes": 8,
+     "icon": "🔨",
+     "description": "A mixed review. After this you can use tension, stiffness, stress, bracing and safety factors on one building job.",
+     "src": "lessons/38-structures-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "fluids",
+   "title": "Water and air",
+   "description": "Pressure, floating, flow, lift and drag: how fluids push back.",
+   "lessons": [
+    {
+     "id": "depth",
+     "title": "Why are dams thicker at the bottom?",
+     "minutes": 9,
+     "icon": "🌊",
+     "description": "After this you can work out the pressure at any depth, and the push on a hatch or a wall.",
+     "src": "lessons/39-depth.json"
+    },
+    {
+     "id": "hydraulic",
+     "title": "How can one foot stop a two-ton car?",
+     "minutes": 8,
+     "icon": "🛑",
+     "description": "After this you can work out how a hydraulic system multiplies force, and what it costs.",
+     "src": "lessons/40-hydraulic.json"
+    },
+    {
+     "id": "floating",
+     "title": "How does a steel ship float?",
+     "minutes": 9,
+     "icon": "🚢",
+     "description": "After this you can work out the upward push on anything in water, and say whether it will float.",
+     "src": "lessons/41-floating.json"
+    },
+    {
+     "id": "hose",
+     "title": "Why does your thumb make a hose spray?",
+     "minutes": 9,
+     "icon": "💦",
+     "description": "After this you can work out how fast water runs in narrow and wide pipes, and where its pressure is low.",
+     "src": "lessons/42-hose.json"
+    },
+    {
+     "id": "wing",
+     "title": "What holds a 400-ton plane up?",
+     "minutes": 9,
+     "icon": "🛫",
+     "description": "After this you can explain lift with Newton's third law and with pressure, and say what a stall is.",
+     "src": "lessons/43-wing.json"
+    },
+    {
+     "id": "drag",
+     "title": "Why does driving fast burn so much gas?",
+     "minutes": 8,
+     "icon": "⛽",
+     "description": "After this you can work out how drag and power grow with speed, and spot a shape that slips through air.",
+     "src": "lessons/44-drag.json"
+    },
+    {
+     "id": "air-mix",
+     "title": "Can you get a shower on the tenth floor?",
+     "minutes": 8,
+     "icon": "🚿",
+     "description": "A mixed review. After this you can use pressure, flow, floating and drag on one building.",
+     "src": "lessons/45-air-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "title": "Heat",
+   "description": "Where heat goes, how to stop it, and how to make it do work.",
+   "lessons": [
+    {
+     "id": "pie",
+     "title": "Why does pie filling burn when the crust doesn't?",
+     "minutes": 8,
+     "icon": "🥧",
+     "description": "After this you can tell heat from temperature, and work out the energy it takes to warm something.",
+     "src": "lessons/46-pie.json"
+    },
+    {
+     "id": "insulation",
+     "title": "Why does tile feel colder than a rug?",
+     "minutes": 9,
+     "icon": "🧦",
+     "description": "After this you can work out how insulation changes a heat leak, and say why metal feels cold.",
+     "src": "lessons/47-insulation.json"
+    },
+    {
+     "id": "expansion",
+     "title": "Why do bridges have gaps?",
+     "minutes": 8,
+     "icon": "🌡️",
+     "description": "After this you can work out how much a structure grows in the heat, and say what happens if it has no room.",
+     "src": "lessons/48-expansion.json"
+    },
+    {
+     "id": "thermos",
+     "title": "How does a flask keep soup hot all day?",
+     "minutes": 9,
+     "icon": "🥣",
+     "description": "After this you can name the three ways heat travels, and say how to block each one.",
+     "src": "lessons/49-thermos.json"
+    },
+    {
+     "id": "heatpump",
+     "title": "Can an open fridge cool your kitchen?",
+     "minutes": 9,
+     "icon": "🧊",
+     "description": "After this you can follow the heat through a fridge, and work out what a heat pump saves.",
+     "src": "lessons/50-heatpump.json"
+    },
+    {
+     "id": "engine",
+     "title": "Why does most of your gas go to waste?",
+     "minutes": 9,
+     "icon": "🔥",
+     "description": "After this you can work out an engine's efficiency, and say why it can never be perfect.",
+     "src": "lessons/51-engine.json"
+    },
+    {
+     "id": "heat-mix",
+     "title": "How do you keep a cabin warm for less?",
+     "minutes": 8,
+     "icon": "🏔️",
+     "description": "A mixed review. After this you can use heat flow, insulation, expansion and heat pumps on one house.",
+     "src": "lessons/52-heat-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "electricity",
+   "title": "Electricity",
+   "description": "Volts, amps and watts: wiring a house, a van and a country.",
+   "lessons": [
+    {
+     "id": "bird",
+     "title": "Why can birds sit on power lines?",
+     "minutes": 8,
+     "icon": "🐦",
+     "description": "After this you can tell voltage from current, and say when current will flow.",
+     "src": "lessons/53-bird.json"
+    },
+    {
+     "id": "ohm",
+     "title": "How does the wall know what a kettle needs?",
+     "minutes": 9,
+     "icon": "🔌",
+     "description": "After this you can use Ohm's law to find a current, a voltage or a resistance.",
+     "src": "lessons/54-ohm.json"
+    },
+    {
+     "id": "lights",
+     "title": "Why does one dead bulb kill the string?",
+     "minutes": 9,
+     "icon": "🎄",
+     "description": "After this you can tell series from parallel, and work out the voltage and current in each.",
+     "src": "lessons/55-lights.json"
+    },
+    {
+     "id": "breaker",
+     "title": "Why does the breaker trip?",
+     "minutes": 9,
+     "icon": "⚡",
+     "description": "After this you can work out the amps a device draws, and say how much one circuit can take.",
+     "src": "lessons/56-breaker.json"
+    },
+    {
+     "id": "grid",
+     "title": "Why do power lines need 400,000 volts?",
+     "minutes": 8,
+     "icon": "🗼",
+     "description": "After this you can say why power travels at high voltage, and work out what it saves.",
+     "src": "lessons/57-grid.json"
+    },
+    {
+     "id": "battery",
+     "title": "How long will the battery last?",
+     "minutes": 9,
+     "icon": "🔋",
+     "description": "After this you can read a battery's label, and plan what it can run and for how long.",
+     "src": "lessons/58-battery.json"
+    },
+    {
+     "id": "elec-mix",
+     "title": "Can you live in a van on one battery?",
+     "minutes": 8,
+     "icon": "🚐",
+     "description": "A mixed review. After this you can use volts, amps, watts, wiring and battery life on one job.",
+     "src": "lessons/59-elec-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "electronics",
+   "title": "Magnets and electronics",
+   "description": "Motors, generators, chips and controllers: how current does things.",
+   "lessons": [
+    {
+     "id": "motor",
+     "title": "How does a battery make a drill spin?",
+     "minutes": 9,
+     "icon": "🔩",
+     "description": "After this you can explain how current and magnets make a motor turn, and what makes it stronger.",
+     "src": "lessons/60-motor.json"
+    },
+    {
+     "id": "generator",
+     "title": "How does a dam make electricity?",
+     "minutes": 9,
+     "icon": "🏞️",
+     "description": "After this you can explain how motion becomes current, and why it's never free.",
+     "src": "lessons/61-generator.json"
+    },
+    {
+     "id": "transformer",
+     "title": "How can a phone charge without a wire?",
+     "minutes": 8,
+     "icon": "📱",
+     "description": "After this you can say how energy crosses a gap between coils, and work out what a transformer gives.",
+     "src": "lessons/62-transformer.json"
+    },
+    {
+     "id": "diode",
+     "title": "Why does an LED use so little power?",
+     "minutes": 9,
+     "icon": "💡",
+     "description": "After this you can explain what a semiconductor is, how a diode blocks current, and how an LED makes light.",
+     "src": "lessons/63-diode.json"
+    },
+    {
+     "id": "transistor",
+     "title": "How can a piece of sand do math?",
+     "minutes": 9,
+     "icon": "🧠",
+     "description": "After this you can explain what a transistor does, and build AND and OR out of switches.",
+     "src": "lessons/64-transistor.json"
+    },
+    {
+     "id": "capacitor",
+     "title": "How does a tiny battery make a huge flash?",
+     "minutes": 8,
+     "icon": "📸",
+     "description": "After this you can say what a capacitor does, and turn energy and time into power.",
+     "src": "lessons/65-capacitor.json"
+    },
+    {
+     "id": "control",
+     "title": "How does cruise control know about hills?",
+     "minutes": 9,
+     "icon": "🎛️",
+     "description": "After this you can spot a feedback loop, and say why some of them swing out of control.",
+     "src": "lessons/66-control.json"
+    },
+    {
+     "id": "magnet-mix",
+     "title": "What's inside an electric car?",
+     "minutes": 8,
+     "icon": "🚙",
+     "description": "A mixed review. After this you can explain an electric car with motors, coils, switches and loops.",
+     "src": "lessons/67-magnet-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "waves",
+   "title": "Waves and light",
+   "description": "Sound, music, light and radio, and what happens when waves meet.",
+   "lessons": [
+    {
+     "id": "resonance",
+     "title": "How can marching knock down a bridge?",
+     "minutes": 9,
+     "icon": "🪖",
+     "description": "After this you can say what resonance is, and how engineers calm things that shake.",
+     "src": "lessons/68-resonance.json"
+    },
+    {
+     "id": "thunder",
+     "title": "How far away is the lightning?",
+     "minutes": 8,
+     "icon": "🌩️",
+     "description": "After this you can work out distances from an echo or a flash, and say what a sound wave is.",
+     "src": "lessons/69-thunder.json"
+    },
+    {
+     "id": "strings",
+     "title": "How do six strings play so many notes?",
+     "minutes": 8,
+     "icon": "🎸",
+     "description": "After this you can say what sets a string's pitch, and why instruments sound different on the same note.",
+     "src": "lessons/70-strings.json"
+    },
+    {
+     "id": "doppler",
+     "title": "Why does a siren drop as it passes?",
+     "minutes": 8,
+     "icon": "🚑",
+     "description": "After this you can explain the Doppler effect, and how radar guns and doctors use it.",
+     "src": "lessons/71-doppler.json"
+    },
+    {
+     "id": "fiber",
+     "title": "How does light stay inside a glass thread?",
+     "minutes": 9,
+     "icon": "🧵",
+     "description": "After this you can say why light bends, when it's trapped, and how a fiber carries the internet.",
+     "src": "lessons/72-fiber.json"
+    },
+    {
+     "id": "lens",
+     "title": "How does a piece of glass start a fire?",
+     "minutes": 9,
+     "icon": "🔍",
+     "description": "After this you can say how a lens makes a point and a picture, and how glasses fix an eye.",
+     "src": "lessons/73-lens.json"
+    },
+    {
+     "id": "spectrum",
+     "title": "Why does Wi-Fi go through walls?",
+     "minutes": 9,
+     "icon": "📡",
+     "description": "After this you can place radio, light and X-rays in one family, and say what gets through what.",
+     "src": "lessons/74-spectrum.json"
+    },
+    {
+     "id": "cancel",
+     "title": "How can adding sound make silence?",
+     "minutes": 8,
+     "icon": "🎧",
+     "description": "After this you can add waves in and out of step, and spot where interference is used.",
+     "src": "lessons/75-cancel.json"
+    },
+    {
+     "id": "waves-mix",
+     "title": "Can you design a concert hall?",
+     "minutes": 8,
+     "icon": "🎼",
+     "description": "A mixed review. After this you can use sound, resonance, interference and radio on one building.",
+     "src": "lessons/76-waves-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "modern",
+   "title": "Atoms, light and time",
+   "description": "Solar cells, nuclear power, scans and GPS: the physics of the last hundred years.",
+   "lessons": [
+    {
+     "id": "photon",
+     "title": "Why does dim blue light beat a big heater?",
+     "minutes": 9,
+     "icon": "🌞",
+     "description": "After this you can say what a photon is, how a solar cell works, and what a panel can give.",
+     "src": "lessons/77-photon.json"
+    },
+    {
+     "id": "fission",
+     "title": "How can a pellet replace a ton of coal?",
+     "minutes": 9,
+     "icon": "☢️",
+     "description": "After this you can explain fission, a chain reaction, and what keeps a reactor steady and safe.",
+     "src": "lessons/78-fission.json"
+    },
+    {
+     "id": "halflife",
+     "title": "How long until the room is safe?",
+     "minutes": 9,
+     "icon": "⏳",
+     "description": "After this you can use a half-life to say what's left, and how to protect yourself.",
+     "src": "lessons/79-halflife.json"
+    },
+    {
+     "id": "fusion",
+     "title": "What is the sun burning?",
+     "minutes": 8,
+     "icon": "☀️",
+     "description": "After this you can explain fusion, why it needs such heat, and why it's so hard on Earth.",
+     "src": "lessons/80-fusion.json"
+    },
+    {
+     "id": "scans",
+     "title": "How do doctors see inside you?",
+     "minutes": 9,
+     "icon": "🩻",
+     "description": "After this you can say how each kind of scan works, and which one fits the case.",
+     "src": "lessons/81-scans.json"
+    },
+    {
+     "id": "gps",
+     "title": "Why does GPS need Einstein?",
+     "minutes": 9,
+     "icon": "🛰️",
+     "description": "After this you can explain how GPS finds you, and how speed and gravity change time.",
+     "src": "lessons/82-gps.json"
+    },
+    {
+     "id": "modern-mix",
+     "title": "How do you power a probe past Jupiter?",
+     "minutes": 8,
+     "icon": "🪐",
+     "description": "A mixed review. After this you can use light, decay and relativity on one space mission.",
+     "src": "lessons/83-modern-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": "Whole cases",
+   "description": "One real job per lesson: a bridge, a crash, a coaster, an elevator, a cabin, a rocket, an island.",
+   "lessons": [
+    {
+     "id": "footbridge",
+     "title": "Can you design a footbridge?",
+     "minutes": 10,
+     "icon": "🌁",
+     "description": "After this you can take a bridge from the crowd on its deck down to the soil under its feet.",
+     "src": "lessons/84-footbridge.json"
+    },
+    {
+     "id": "crash-case",
+     "title": "Was he really speeding?",
+     "minutes": 11,
+     "icon": "🚨",
+     "description": "After this you can work backward from skid marks and a dent to a car's speed.",
+     "src": "lessons/85-crash-case.json"
+    },
+    {
+     "id": "loop-case",
+     "title": "Can you design a loop coaster?",
+     "minutes": 11,
+     "icon": "🎢",
+     "description": "After this you can size a coaster's motor, curves, loop and brakes.",
+     "src": "lessons/86-loop-case.json"
+    },
+    {
+     "id": "elevator-case",
+     "title": "What does it take to lift 40 floors?",
+     "minutes": 11,
+     "icon": "🏙️",
+     "description": "After this you can size an elevator's motor, ropes and ride.",
+     "src": "lessons/87-elevator-case.json"
+    },
+    {
+     "id": "cabin-case",
+     "title": "Can you run a cabin with no power line?",
+     "minutes": 11,
+     "icon": "🌲",
+     "description": "After this you can plan a home's power from the first lamp to the last panel.",
+     "src": "lessons/88-cabin-case.json"
+    },
+    {
+     "id": "rocket-case",
+     "title": "Can you get three people home from orbit?",
+     "minutes": 11,
+     "icon": "🧑‍🚀",
+     "description": "After this you can follow a mission from liftoff to splashdown, one force at a time.",
+     "src": "lessons/89-rocket-case.json"
+    },
+    {
+     "id": "island-case",
+     "title": "Can you bring an island back to life?",
+     "minutes": 12,
+     "icon": "🏝️",
+     "description": "After this you can take a whole place from dark and dry to lit and safe, with nothing but physics.",
+     "src": "lessons/90-island-case.json"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "speed",
+   "lesson": "commute",
+   "front": "How do you get travel time from distance and speed?",
+   "back": "Time = distance ÷ speed. 20 miles at 60 miles per hour is a third of an hour: 20 minutes."
+  },
+  {
+   "id": "speeding",
+   "lesson": "commute",
+   "front": "Why does speeding save so little time on the highway?",
+   "back": "At high speed each mile already takes little time, so there's little left to save. On 20 miles, 80 instead of 60 saves 5 minutes."
+  },
+  {
+   "id": "acceleration",
+   "lesson": "merge",
+   "front": "What does an acceleration of 3 m/s² mean?",
+   "back": "The speed changes by 3 meters per second, every second. From rest: 3, 6, 9, …"
+  },
+  {
+   "id": "avg-dist",
+   "lesson": "merge",
+   "front": "Something speeds up steadily from rest. How do you find how far it goes?",
+   "back": "Average speed × time. The average is half the final speed."
+  },
+  {
+   "id": "graph-area",
+   "lesson": "black-box",
+   "front": "What does the area under a speed-against-time graph tell you?",
+   "back": "The distance traveled: speed × time, added up."
+  },
+  {
+   "id": "graph-slope",
+   "lesson": "black-box",
+   "front": "What does the slope of a speed-against-time graph tell you?",
+   "back": "The acceleration: how much speed is gained or lost each second."
+  },
+  {
+   "id": "g",
+   "lesson": "well",
+   "front": "What is g?",
+   "back": "The acceleration of anything falling near Earth: about 10 m/s², whatever it weighs."
+  },
+  {
+   "id": "fall-dist",
+   "lesson": "well",
+   "front": "How far does something fall in t seconds?",
+   "back": "About 5 × t × t meters: 5, 20, 45, 80, …"
+  },
+  {
+   "id": "projectile",
+   "lesson": "thrown",
+   "front": "How do you treat something thrown through the air?",
+   "back": "As two separate motions: steady speed sideways, and ordinary falling downward."
+  },
+  {
+   "id": "same-time",
+   "lesson": "thrown",
+   "front": "A dropped ball and one thrown sideways from the same height: which lands first?",
+   "back": "They land together. Only the height sets the falling time."
+  },
+  {
+   "id": "velocity",
+   "lesson": "flight",
+   "front": "What's the difference between speed and velocity?",
+   "back": "Velocity is speed plus a direction. Two cars at 50 mph going opposite ways have different velocities."
+  },
+  {
+   "id": "cross",
+   "lesson": "flight",
+   "front": "How do you combine two velocities at right angles?",
+   "back": "Tip to tail, as two sides of a triangle. The result is the long side: 3 and 4 make 5."
+  },
+  {
+   "id": "mps",
+   "lesson": "motion-mix",
+   "front": "About how fast is 10 m/s in miles per hour?",
+   "back": "About 22 miles per hour. So 30 m/s is about 67: highway speed."
+  },
+  {
+   "id": "inertia",
+   "lesson": "seatbelt",
+   "front": "What does an object do when no net force acts on it?",
+   "back": "Keeps doing what it's doing: stays at rest, or keeps moving at the same speed in a straight line."
+  },
+  {
+   "id": "newton",
+   "lesson": "seatbelt",
+   "front": "About how big is a force of 1 newton?",
+   "back": "The weight of a small apple."
+  },
+  {
+   "id": "fma",
+   "lesson": "cart",
+   "front": "How are force, mass and acceleration related?",
+   "back": "Force = mass × acceleration. Net force in newtons, mass in kilograms, acceleration in m/s²."
+  },
+  {
+   "id": "push-mass",
+   "lesson": "cart",
+   "front": "Same push, three times the mass. What happens to the acceleration?",
+   "back": "It's a third as big: a = F ÷ m."
+  },
+  {
+   "id": "mass-weight",
+   "lesson": "moon",
+   "front": "What's the difference between mass and weight?",
+   "back": "Mass is how much stuff there is (kg), the same everywhere. Weight is gravity's pull on it (newtons), and it depends on where you are."
+  },
+  {
+   "id": "weight10",
+   "lesson": "moon",
+   "front": "How do you get weight in newtons from mass in kilograms, on Earth?",
+   "back": "Multiply by about 10."
+  },
+  {
+   "id": "normal",
+   "lesson": "elevator",
+   "front": "What is the normal force?",
+   "back": "The push of a surface on whatever presses against it. It's what a scale measures."
+  },
+  {
+   "id": "float",
+   "lesson": "elevator",
+   "front": "Why do astronauts in orbit float?",
+   "back": "They and their ship are falling around the Earth together. Gravity up there is still about 90% as strong."
+  },
+  {
+   "id": "static-sliding",
+   "lesson": "tires",
+   "front": "Which is stronger: friction at rest, or friction while sliding?",
+   "back": "At rest. Once surfaces slide, the grip drops, which is why skidding cars take longer to stop."
+  },
+  {
+   "id": "mu",
+   "lesson": "tires",
+   "front": "How do you estimate the most grip two surfaces can have?",
+   "back": "Friction coefficient × the force pressing them together. Rubber on dry road is about 0.8, on ice about 0.1."
+  },
+  {
+   "id": "third-law",
+   "lesson": "rocket",
+   "front": "You push on a wall with 100 N. What does the wall do?",
+   "back": "Pushes back on you with 100 N, the opposite way. Forces always come in pairs."
+  },
+  {
+   "id": "thrust",
+   "lesson": "rocket",
+   "front": "When does a rocket lift off?",
+   "back": "When its thrust is bigger than its weight. The leftover force, divided by the mass, is its acceleration."
+  },
+  {
+   "id": "terminal",
+   "lesson": "skydiver",
+   "front": "What is terminal velocity?",
+   "back": "The steady speed a falling thing reaches when air drag has grown to equal its weight."
+  },
+  {
+   "id": "drag-square",
+   "lesson": "skydiver",
+   "front": "Speed doubles. What happens to air drag?",
+   "back": "It becomes 4 times as big. Drag goes with the speed squared."
+  },
+  {
+   "id": "centripetal",
+   "lesson": "bend",
+   "front": "Which way must the force point to keep something moving in a circle?",
+   "back": "Inward, toward the center. Take it away, and the thing goes straight on."
+  },
+  {
+   "id": "bend-square",
+   "lesson": "bend",
+   "front": "You take a bend at twice the speed. How much more grip do you need?",
+   "back": "4 times as much. Force = mass × speed² ÷ radius."
+  },
+  {
+   "id": "net",
+   "lesson": "forces-mix",
+   "front": "What has to be true about the forces on something moving at a steady speed in a straight line?",
+   "back": "They cancel: the net force is zero."
+  },
+  {
+   "id": "work",
+   "lesson": "stairs",
+   "front": "How do you find the work done by a push?",
+   "back": "Force × distance moved in the direction of the push. Newtons × meters = joules."
+  },
+  {
+   "id": "mgh",
+   "lesson": "stairs",
+   "front": "How much energy is stored by lifting something?",
+   "back": "Its weight × the height: m × g × h, with g about 10."
+  },
+  {
+   "id": "conserve",
+   "lesson": "coaster",
+   "front": "What does the conservation of energy say?",
+   "back": "Energy is never made or destroyed. It only changes form, and the total stays the same."
+  },
+  {
+   "id": "height-speed",
+   "lesson": "coaster",
+   "front": "Does a heavier roller coaster train go faster at the bottom?",
+   "back": "No. It has more energy but also more mass to move. Only the height of the drop sets the speed."
+  },
+  {
+   "id": "ke",
+   "lesson": "crash",
+   "front": "What is the kinetic energy of a moving thing?",
+   "back": "Half its mass × its speed squared: ½mv². Twice the speed is 4 times the energy."
+  },
+  {
+   "id": "crumple",
+   "lesson": "crash",
+   "front": "Why do cars have crumple zones?",
+   "back": "Same energy over a longer stopping distance means a smaller force on the people inside."
+  },
+  {
+   "id": "power",
+   "lesson": "power",
+   "front": "What's the difference between energy and power?",
+   "back": "Power is how fast energy is used: energy ÷ time. 1 watt = 1 joule per second."
+  },
+  {
+   "id": "kwh",
+   "lesson": "power",
+   "front": "What is a kilowatt-hour?",
+   "back": "An amount of energy: 1,000 watts for one hour. It's what your electric bill counts."
+  },
+  {
+   "id": "efficiency",
+   "lesson": "gas",
+   "front": "What is efficiency?",
+   "back": "Useful energy out ÷ energy in. The rest becomes heat."
+  },
+  {
+   "id": "eff-chain",
+   "lesson": "gas",
+   "front": "Two machines in a row are 50% and 80% efficient. How efficient are they together?",
+   "back": "0.5 × 0.8 = 0.4: 40%. Efficiencies multiply."
+  },
+  {
+   "id": "momentum",
+   "lesson": "egg",
+   "front": "What is momentum?",
+   "back": "Mass × speed (with a direction). In any collision the total stays the same."
+  },
+  {
+   "id": "impulse",
+   "lesson": "egg",
+   "front": "How do airbags, mats and soft hands reduce the force of a stop?",
+   "back": "They make it last longer. Force × time is fixed by the momentum, so more time means less force."
+  },
+  {
+   "id": "joule",
+   "lesson": "energy-mix",
+   "front": "About how much is one joule?",
+   "back": "The energy to lift a small apple 1 meter: 1 newton × 1 meter."
+  },
+  {
+   "id": "torque",
+   "lesson": "wrench",
+   "front": "What is torque?",
+   "back": "Turning power: force × distance from the turning point, with the push at a right angle."
+  },
+  {
+   "id": "arm",
+   "lesson": "wrench",
+   "front": "You double the length of a wrench. What happens to the force you need?",
+   "back": "It halves."
+  },
+  {
+   "id": "balance",
+   "lesson": "crane",
+   "front": "When does a seesaw balance?",
+   "back": "When weight × distance is the same on both sides."
+  },
+  {
+   "id": "tip",
+   "lesson": "crane",
+   "front": "When does a standing thing tip over?",
+   "back": "When its center of gravity moves past the edge of its base."
+  },
+  {
+   "id": "pulley",
+   "lesson": "pulley",
+   "front": "How do you find the pull needed for a hoist?",
+   "back": "Load ÷ the number of rope stretches holding it (plus some for friction)."
+  },
+  {
+   "id": "machine-deal",
+   "lesson": "pulley",
+   "front": "What does every simple machine trade?",
+   "back": "Less force for more distance. The work stays the same."
+  },
+  {
+   "id": "gears",
+   "lesson": "bike",
+   "front": "A small gear drives one with 3 times as many teeth. What happens?",
+   "back": "The big one turns a third as fast with 3 times the torque."
+  },
+  {
+   "id": "low-gear",
+   "lesson": "bike",
+   "front": "What does a low gear trade?",
+   "back": "Speed for torque: more turns of the pedals or engine, and more push at the wheels."
+  },
+  {
+   "id": "moi",
+   "lesson": "skater",
+   "front": "What is the moment of inertia?",
+   "back": "How hard something is to start or stop spinning. It grows with mass, and even more with distance from the axis."
+  },
+  {
+   "id": "angmom",
+   "lesson": "skater",
+   "front": "Why does a skater speed up when pulling the arms in?",
+   "back": "Angular momentum (inertia × spin) stays the same. Less inertia means more spin."
+  },
+  {
+   "id": "orbit",
+   "lesson": "orbit",
+   "front": "What is an orbit?",
+   "back": "Falling toward something while moving sideways so fast that you keep missing it."
+  },
+  {
+   "id": "inverse-square",
+   "lesson": "orbit",
+   "front": "You move three times as far from a planet's center. What happens to its pull?",
+   "back": "It's a ninth as strong. Gravity fades with the distance squared."
+  },
+  {
+   "id": "low-cg",
+   "lesson": "machines-mix",
+   "front": "What makes something hard to tip over?",
+   "back": "A low center of gravity and a wide base."
+  },
+  {
+   "id": "tension",
+   "lesson": "arch",
+   "front": "What's the difference between tension and compression?",
+   "back": "Tension pulls a part longer. Compression squeezes it shorter."
+  },
+  {
+   "id": "bend",
+   "lesson": "arch",
+   "front": "A beam sags between two supports. Which side is in tension?",
+   "back": "The bottom. The top is in compression."
+  },
+  {
+   "id": "rebar",
+   "lesson": "arch",
+   "front": "Why does concrete have steel bars inside?",
+   "back": "Concrete is strong when squeezed but weak when pulled. The steel takes the pull."
+  },
+  {
+   "id": "depth3",
+   "lesson": "beam",
+   "front": "You make a beam twice as deep. How much stiffer is it?",
+   "back": "8 times. Stiffness goes with the depth cubed, but only in step with the width."
+  },
+  {
+   "id": "ibeam",
+   "lesson": "beam",
+   "front": "Why is an I-beam shaped that way?",
+   "back": "The top and bottom do the work of resisting bending, so that's where the steel goes. The thin middle just holds them apart."
+  },
+  {
+   "id": "triangle",
+   "lesson": "truss",
+   "front": "Why do engineers build with triangles?",
+   "back": "A triangle can't change shape unless a side changes length. A square can fold flat."
+  },
+  {
+   "id": "buckling",
+   "lesson": "truss",
+   "front": "What is buckling?",
+   "back": "A long thin part bowing out sideways when it's squeezed too hard."
+  },
+  {
+   "id": "stress",
+   "lesson": "heel",
+   "front": "What is stress in a material?",
+   "back": "Force ÷ the area it's spread over. High stress on a small area is what cuts, dents and breaks."
+  },
+  {
+   "id": "safety",
+   "lesson": "heel",
+   "front": "What is a safety factor?",
+   "back": "The load that would break a part ÷ the load it's meant to carry."
+  },
+  {
+   "id": "hooke",
+   "lesson": "cable",
+   "front": "What is Hooke's law?",
+   "back": "Stretch grows in step with the pull: force = stiffness × stretch, up to the yield point."
+  },
+  {
+   "id": "yield",
+   "lesson": "cable",
+   "front": "What happens when metal passes its yield point?",
+   "back": "It bends for good. Below that point it springs back."
+  },
+  {
+   "id": "concentration",
+   "lesson": "window",
+   "front": "Why do cracks start at sharp corners?",
+   "back": "Stress crowds together there, many times higher than in the rest of the part."
+  },
+  {
+   "id": "fatigue",
+   "lesson": "window",
+   "front": "What is metal fatigue?",
+   "back": "Breaking after many small loads, each harmless by itself, as a tiny crack grows a bit each time."
+  },
+  {
+   "id": "square-cube",
+   "lesson": "ant",
+   "front": "What is the square-cube law?",
+   "back": "Scale something up 2 times: its areas (and strength) grow 4 times, but its weight grows 8 times."
+  },
+  {
+   "id": "surface",
+   "lesson": "ant",
+   "front": "Why do small things cool and dissolve faster than big ones?",
+   "back": "They have more surface for each bit of volume."
+  },
+  {
+   "id": "ductile",
+   "lesson": "structures-mix",
+   "front": "Why do engineers like materials that bend before they break?",
+   "back": "Bending gives a warning and soaks up energy. Brittle materials snap without notice."
+  },
+  {
+   "id": "pressure-depth",
+   "lesson": "depth",
+   "front": "How does water pressure change with depth?",
+   "back": "It grows in step with depth: about 1 newton per square centimeter for each meter. The amount of water doesn't matter."
+  },
+  {
+   "id": "atm",
+   "lesson": "depth",
+   "front": "How deep in water does the pressure double from what it is at the surface?",
+   "back": "About 10 meters. That much water presses as hard as the whole atmosphere."
+  },
+  {
+   "id": "pascal",
+   "lesson": "hydraulic",
+   "front": "How does a hydraulic system multiply force?",
+   "back": "Pressure is the same everywhere in a trapped liquid, so a piston with more area gets more force. It moves less far in return."
+  },
+  {
+   "id": "archimedes",
+   "lesson": "floating",
+   "front": "How big is the upward push on something in water?",
+   "back": "Equal to the weight of the water it pushes aside."
+  },
+  {
+   "id": "steel-ship",
+   "lesson": "floating",
+   "front": "Why does a steel ship float when a steel nail sinks?",
+   "back": "The ship is hollow, so it pushes aside water that weighs as much as the whole ship. Its average density is less than water's."
+  },
+  {
+   "id": "continuity",
+   "lesson": "hose",
+   "front": "Water flows from a wide pipe into a narrow one. What happens to its speed?",
+   "back": "It speeds up. Area × speed stays the same, so half the area means twice the speed."
+  },
+  {
+   "id": "bernoulli",
+   "lesson": "hose",
+   "front": "What happens to the pressure where a flow speeds up?",
+   "back": "It drops. The higher pressure behind is what pushed the fluid faster."
+  },
+  {
+   "id": "lift",
+   "lesson": "wing",
+   "front": "What makes lift on a wing?",
+   "back": "The wing turns air downward, so the air pushes the wing up. The pressure is lower on top than underneath."
+  },
+  {
+   "id": "stall",
+   "lesson": "wing",
+   "front": "What is a stall?",
+   "back": "The wing is tilted so steeply that air breaks away from the top, and lift collapses. It isn't about the engine."
+  },
+  {
+   "id": "drag2",
+   "lesson": "drag",
+   "front": "You double your speed. What happens to air drag, and to the power needed?",
+   "back": "Drag goes up 4 times (speed squared). Power goes up 8 times (speed cubed)."
+  },
+  {
+   "id": "density",
+   "lesson": "air-mix",
+   "front": "What does density mean?",
+   "back": "How much something weighs for its size. Water is 1 kilogram per liter."
+  },
+  {
+   "id": "temp-heat",
+   "lesson": "pie",
+   "front": "What's the difference between temperature and heat?",
+   "back": "Temperature is how hard the atoms jiggle on average. Heat is energy moving from something hot to something cold."
+  },
+  {
+   "id": "specific-heat",
+   "lesson": "pie",
+   "front": "Why is water so good at storing heat?",
+   "back": "It has a high specific heat: 1 kg takes about 4,200 joules per degree, several times more than stone or metal."
+  },
+  {
+   "id": "cold-tile",
+   "lesson": "insulation",
+   "front": "Why does metal or tile feel colder than wood at the same temperature?",
+   "back": "It conducts heat away from your skin faster. You feel the rate of heat loss, not the temperature."
+  },
+  {
+   "id": "insulator",
+   "lesson": "insulation",
+   "front": "How do wool, foam and fiberglass insulate?",
+   "back": "They trap air in small pockets so it can't flow. Still air conducts heat very slowly."
+  },
+  {
+   "id": "expand",
+   "lesson": "expansion",
+   "front": "Why do bridges and rails need gaps?",
+   "back": "Steel grows about 1 mm per 100 m for each °C. With no room, it pushes with huge force and buckles."
+  },
+  {
+   "id": "ice-swells",
+   "lesson": "expansion",
+   "front": "Why do frozen pipes burst?",
+   "back": "Water swells about 9% as it freezes. Almost everything else shrinks."
+  },
+  {
+   "id": "three-ways",
+   "lesson": "thermos",
+   "front": "What are the three ways heat travels?",
+   "back": "Conduction (by touch), convection (carried by moving air or liquid) and radiation (as light, mostly infrared)."
+  },
+  {
+   "id": "t4",
+   "lesson": "thermos",
+   "front": "Something gets twice as hot, counted from absolute zero. How much more does it glow?",
+   "back": "16 times. Radiation goes with temperature to the fourth power."
+  },
+  {
+   "id": "fridge",
+   "lesson": "heatpump",
+   "front": "What does a fridge really do?",
+   "back": "It moves heat from inside to outside, which takes work. The room gets the heat moved plus the electricity used."
+  },
+  {
+   "id": "heat-pump",
+   "lesson": "heatpump",
+   "front": "Why can a heat pump give 3 or 4 units of heat for 1 of electricity?",
+   "back": "It moves heat that's already outside instead of making it."
+  },
+  {
+   "id": "second-law",
+   "lesson": "engine",
+   "front": "What does the second law of thermodynamics say about engines?",
+   "back": "No engine can turn all its heat into work. Some must flow on to a colder place."
+  },
+  {
+   "id": "entropy",
+   "lesson": "engine",
+   "front": "What is entropy?",
+   "back": "A measure of how spread out and mixed up energy and matter are. Left alone, it only grows."
+  },
+  {
+   "id": "r-value",
+   "lesson": "heat-mix",
+   "front": "What does the R-value of insulation tell you?",
+   "back": "How well it blocks heat. Twice the R-value, half the heat gets through."
+  },
+  {
+   "id": "volt-amp",
+   "lesson": "bird",
+   "front": "What's the difference between voltage and current?",
+   "back": "Voltage is the push: a difference between two points. Current is the flow of charge that results, in amps."
+  },
+  {
+   "id": "bird",
+   "lesson": "bird",
+   "front": "Why can a bird sit safely on a high-voltage wire?",
+   "back": "Both feet are at the same voltage. With no difference across it, no current flows through it."
+  },
+  {
+   "id": "ohms-law",
+   "lesson": "ohm",
+   "front": "What is Ohm's law?",
+   "back": "Current = voltage ÷ resistance. Or: voltage = current × resistance."
+  },
+  {
+   "id": "short-circuit",
+   "lesson": "ohm",
+   "front": "What is a short circuit?",
+   "back": "A path with almost no resistance, so the current becomes enormous."
+  },
+  {
+   "id": "series",
+   "lesson": "lights",
+   "front": "What happens to voltage and current in series?",
+   "back": "The current is the same everywhere, and the voltage is shared. One break stops it all."
+  },
+  {
+   "id": "parallel",
+   "lesson": "lights",
+   "front": "What happens to voltage and current in parallel?",
+   "back": "Each branch gets the full voltage, and the branch currents add up."
+  },
+  {
+   "id": "watts",
+   "lesson": "breaker",
+   "front": "How do you get watts from volts and amps?",
+   "back": "Watts = volts × amps. So amps = watts ÷ volts."
+  },
+  {
+   "id": "breaker",
+   "lesson": "breaker",
+   "front": "What does a circuit breaker do?",
+   "back": "It opens the circuit when the current is too high for the wires. It protects the wiring from fire, not people from shock."
+  },
+  {
+   "id": "high-voltage",
+   "lesson": "grid",
+   "front": "Why is power sent over long distances at high voltage?",
+   "back": "Higher voltage means less current for the same power. The heat lost in the wires goes with the current squared."
+  },
+  {
+   "id": "amp-hours",
+   "lesson": "battery",
+   "front": "A battery is 12 V and 50 Ah. How much energy does it hold?",
+   "back": "12 × 50 = 600 watt-hours: enough for 60 watts for 10 hours."
+  },
+  {
+   "id": "battery-in",
+   "lesson": "battery",
+   "front": "What does a battery store?",
+   "back": "Chemicals that want to react. The reaction pushes electrons through the outside wire. It doesn't store electricity itself."
+  },
+  {
+   "id": "i2r",
+   "lesson": "elec-mix",
+   "front": "Current through a wire doubles. What happens to the heat it makes?",
+   "back": "It goes up 4 times. Heat goes with the current squared."
+  },
+  {
+   "id": "electromagnet",
+   "lesson": "motor",
+   "front": "What is an electromagnet?",
+   "back": "A coil of wire that acts as a magnet while current flows. An iron core makes it far stronger."
+  },
+  {
+   "id": "motor-flip",
+   "lesson": "motor",
+   "front": "Why must a motor's current keep flipping?",
+   "back": "Otherwise the coil would line up with the magnets after half a turn and stop."
+  },
+  {
+   "id": "induction",
+   "lesson": "generator",
+   "front": "What is electromagnetic induction?",
+   "back": "A changing magnetism makes a voltage in a coil. A magnet sitting still makes none."
+  },
+  {
+   "id": "acdc",
+   "lesson": "generator",
+   "front": "What's the difference between AC and DC?",
+   "back": "AC keeps switching direction, 60 times a second on the American grid. DC flows one way, as from a battery."
+  },
+  {
+   "id": "transformer",
+   "lesson": "transformer",
+   "front": "How does a transformer change voltage?",
+   "back": "AC in one coil makes changing magnetism, which makes a voltage in the other. More turns give more volts and fewer amps."
+  },
+  {
+   "id": "dc-trans",
+   "lesson": "transformer",
+   "front": "Why doesn't a transformer work on DC?",
+   "back": "Steady current makes steady magnetism. Without change there's no induction."
+  },
+  {
+   "id": "semiconductor",
+   "lesson": "diode",
+   "front": "What is a semiconductor?",
+   "back": "A material like silicon that normally conducts poorly, but conducts well when a few other atoms are added or a voltage is applied."
+  },
+  {
+   "id": "diode-card",
+   "lesson": "diode",
+   "front": "What does a diode do?",
+   "back": "Lets current through in one direction only. An LED is a diode that gives off light."
+  },
+  {
+   "id": "transistor-card",
+   "lesson": "transistor",
+   "front": "What is a transistor?",
+   "back": "An electric switch with no moving parts. A small voltage on its gate turns the current on or off."
+  },
+  {
+   "id": "logic",
+   "lesson": "transistor",
+   "front": "How do you make AND and OR from switches?",
+   "back": "AND: two switches in a row, both must be on. OR: two side by side, either one will do."
+  },
+  {
+   "id": "cap",
+   "lesson": "capacitor",
+   "front": "What is a capacitor?",
+   "back": "Two metal plates with a thin gap. It stores charge, less than a battery, but can release it in an instant."
+  },
+  {
+   "id": "burst",
+   "lesson": "capacitor",
+   "front": "How can a 3-watt battery make a 5,000-watt flash?",
+   "back": "Save its energy in a capacitor for several seconds, then release it in a few thousandths of a second. Power = energy ÷ time."
+  },
+  {
+   "id": "feedback",
+   "lesson": "control",
+   "front": "What are the steps of a feedback loop?",
+   "back": "Measure, compare with the goal, correct, and repeat."
+  },
+  {
+   "id": "overshoot",
+   "lesson": "control",
+   "front": "Why does a control system swing back and forth?",
+   "back": "It corrects too hard, or its measurements come too late, so it keeps overshooting."
+  },
+  {
+   "id": "regen",
+   "lesson": "magnet-mix",
+   "front": "How does an electric car charge itself while slowing down?",
+   "back": "Its motor runs as a generator. Making current pushes back on the wheels, which slows the car."
+  },
+  {
+   "id": "resonance",
+   "lesson": "resonance",
+   "front": "What is resonance?",
+   "back": "Small pushes that come in time with a thing's natural frequency build up into a big swing."
+  },
+  {
+   "id": "damping",
+   "lesson": "resonance",
+   "front": "What does damping do?",
+   "back": "It drains the energy out of a vibration, usually as heat, so it dies away. Shock absorbers are dampers."
+  },
+  {
+   "id": "thunder",
+   "lesson": "thunder",
+   "front": "How do you tell how far away lightning is?",
+   "back": "Count the seconds until the thunder and divide by 5. That's the distance in miles."
+  },
+  {
+   "id": "wave-eq",
+   "lesson": "thunder",
+   "front": "How are a wave's speed, frequency and wavelength related?",
+   "back": "Speed = frequency × wavelength."
+  },
+  {
+   "id": "pitch",
+   "lesson": "strings",
+   "front": "What three things set a string's pitch?",
+   "back": "Length, tightness and weight. Shorter, tighter and lighter strings play higher."
+  },
+  {
+   "id": "octave",
+   "lesson": "strings",
+   "front": "What is an octave?",
+   "back": "Twice the frequency. Half the string length gives it."
+  },
+  {
+   "id": "doppler-card",
+   "lesson": "doppler",
+   "front": "What is the Doppler effect?",
+   "back": "Waves from something coming toward you arrive bunched up, so the pitch is higher. Going away, they're stretched and lower."
+  },
+  {
+   "id": "boom",
+   "lesson": "doppler",
+   "front": "What causes a sonic boom?",
+   "back": "A plane faster than sound outruns its own waves. They pile up into one cone-shaped wall that sweeps the ground."
+  },
+  {
+   "id": "refraction",
+   "lesson": "fiber",
+   "front": "Why does light bend when it enters water or glass?",
+   "back": "It slows down. At a slant, one side slows first, so the beam turns."
+  },
+  {
+   "id": "tir",
+   "lesson": "fiber",
+   "front": "How does an optical fiber hold light in?",
+   "back": "Light hits the glass wall at a grazing angle, so all of it reflects back in: total internal reflection."
+  },
+  {
+   "id": "focus",
+   "lesson": "lens",
+   "front": "What does a lens do to parallel light?",
+   "back": "A lens that's thicker in the middle bends it so it all meets at one point, the focus."
+  },
+  {
+   "id": "nearsighted",
+   "lesson": "lens",
+   "front": "What is wrong in a nearsighted eye?",
+   "back": "Light from far things meets before the back of the eye. Glasses thinner in the middle spread it so it meets on the back."
+  },
+  {
+   "id": "em",
+   "lesson": "spectrum",
+   "front": "What do radio, light and X-rays have in common?",
+   "back": "They're all the same electromagnetic wave at the speed of light. Only the wavelength differs."
+  },
+  {
+   "id": "uv",
+   "lesson": "spectrum",
+   "front": "Why can UV damage DNA but radio can't?",
+   "back": "Shorter waves carry more energy in each packet. A UV packet can break a chemical bond; a radio packet is about a million times too weak."
+  },
+  {
+   "id": "interference",
+   "lesson": "cancel",
+   "front": "What is interference?",
+   "back": "When waves meet, they add. In step they make a bigger wave; exactly out of step they cancel."
+  },
+  {
+   "id": "anc",
+   "lesson": "cancel",
+   "front": "How does noise canceling work?",
+   "back": "A mic hears the noise, a chip flips the wave, and the speaker plays the flipped copy so the two cancel."
+  },
+  {
+   "id": "speed-sound",
+   "lesson": "waves-mix",
+   "front": "How fast is sound in air?",
+   "back": "About 340 meters a second, or a mile in 5 seconds."
+  },
+  {
+   "id": "photon-card",
+   "lesson": "photon",
+   "front": "What is a photon?",
+   "back": "A single packet of light. Its color sets its energy: blue packets carry more than red ones."
+  },
+  {
+   "id": "solar",
+   "lesson": "photon",
+   "front": "How does a solar cell work?",
+   "back": "A photon with enough energy knocks an electron free, and a built-in diode sweeps it out through the wire."
+  },
+  {
+   "id": "fission-card",
+   "lesson": "fission",
+   "front": "What is nuclear fission?",
+   "back": "A big nucleus splits after a neutron hits it, giving off a lot of energy and two or three more neutrons."
+  },
+  {
+   "id": "critical",
+   "lesson": "fission",
+   "front": "What keeps a reactor steady?",
+   "back": "Each split must set off exactly one more. Control rods soak up the extra neutrons."
+  },
+  {
+   "id": "half-life",
+   "lesson": "halflife",
+   "front": "What is a half-life?",
+   "back": "The time in which half of the unstable atoms that are left decay. After two half-lives a quarter remains."
+  },
+  {
+   "id": "alara",
+   "lesson": "halflife",
+   "front": "What three things protect you from radiation?",
+   "back": "Less time, more distance, and shielding. Twice the distance gives a quarter of the dose."
+  },
+  {
+   "id": "fusion-card",
+   "lesson": "fusion",
+   "front": "What is nuclear fusion?",
+   "back": "Small nuclei, like hydrogen, join into a heavier one and give off energy. It powers the sun and needs millions of degrees."
+  },
+  {
+   "id": "fis-fus",
+   "lesson": "fusion",
+   "front": "Fission or fusion: which is which?",
+   "back": "Fission splits big nuclei such as uranium. Fusion joins small ones such as hydrogen."
+  },
+  {
+   "id": "xray-mri",
+   "lesson": "scans",
+   "front": "What does an X-ray show best, and what does an MRI show best?",
+   "back": "X-ray: bones, as shadows. MRI: soft tissue, by reading hydrogen in water with magnets and radio."
+  },
+  {
+   "id": "us-card",
+   "lesson": "scans",
+   "front": "How does ultrasound make a picture?",
+   "back": "It sends in high sound and times the echoes. Later echo, deeper layer. Bone and air block it."
+  },
+  {
+   "id": "gps-card",
+   "lesson": "gps",
+   "front": "How does GPS find your position?",
+   "back": "Satellites send exact times. The delay × the speed of light gives each distance, and the distances cross at one point."
+  },
+  {
+   "id": "time-dil",
+   "lesson": "gps",
+   "front": "What two things change how fast a clock runs?",
+   "back": "Speed: moving clocks run slow. Gravity: clocks closer to a big mass run slow."
+  },
+  {
+   "id": "inverse",
+   "lesson": "modern-mix",
+   "front": "You move three times as far from a lamp or a radioactive source. How much reaches you?",
+   "back": "A ninth. It spreads over the distance squared."
+  },
+  {
+   "id": "design-order",
+   "lesson": "footbridge",
+   "front": "In what order does an engineer size a bridge?",
+   "back": "The worst load first, then strength and sag, then the feet and soil, then heat and vibration, always with a safety factor."
+  },
+  {
+   "id": "skid",
+   "lesson": "crash-case",
+   "front": "A car leaves a skid 4 times as long as in a test. How much faster was it going?",
+   "back": "Twice as fast. Skid length goes with the speed squared."
+  },
+  {
+   "id": "vsqr",
+   "lesson": "loop-case",
+   "front": "What decides how hard a curve presses you?",
+   "back": "Speed squared ÷ radius. Twice the speed is 4 times the push, and half the radius is twice."
+  },
+  {
+   "id": "counterweight",
+   "lesson": "elevator-case",
+   "front": "What does an elevator's counterweight do?",
+   "back": "It balances the car plus half a load, so the motor only lifts the difference."
+  },
+  {
+   "id": "offgrid",
+   "lesson": "cabin-case",
+   "front": "In what order do you plan an off-grid home?",
+   "back": "First what you use per day, then a battery for the cloudy days, then panels for the darkest month."
+  },
+  {
+   "id": "windcube",
+   "lesson": "cabin-case",
+   "front": "The wind doubles. How much more power does a turbine make?",
+   "back": "8 times. Wind power goes with the speed cubed."
+  },
+  {
+   "id": "orbit-fall",
+   "lesson": "rocket-case",
+   "front": "Why do astronauts float?",
+   "back": "They're falling around the Earth together with their ship. Gravity up there is still about 90% as strong."
+  },
+  {
+   "id": "blunt",
+   "lesson": "rocket-case",
+   "front": "Why are space capsules blunt?",
+   "back": "A blunt bottom pushes a cushion of hot gas ahead, so most of the heat stays off the craft."
+  },
+  {
+   "id": "engineer",
+   "lesson": "island-case",
+   "front": "Facing any machine or problem, what two things do you follow first?",
+   "back": "Where the energy goes, and which forces act on each part."
+  }
+ ]
+}

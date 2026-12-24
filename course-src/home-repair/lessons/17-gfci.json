@@ -1,0 +1,611 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "button",
+   "type": "scene",
+   "title": "Why does the bathroom outlet have buttons?",
+   "alt": "An outlet with a test and a reset button in the middle.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 116,
+     "d": "M-46 -90H46Q60 -90 60 -76V76Q60 90 46 90H-46Q-60 90 -60 76V-76Q-60 -90 -46 -90Z",
+     "color": "white"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 56V74M190 56V74M170 84V86M150 160V178M190 160V178M170 188V190",
+     "color": "ink",
+     "line": 7
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 170,
+     "y": 106,
+     "d": "M-24 -8H24Q28 -8 28 -4V4Q28 8 24 8H-24Q-28 8 -28 4V-4Q-28 -8 -24 -8Z",
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-24 -8H24Q28 -8 28 -4V4Q28 8 24 8H-24Q-28 8 -28 4V-4Q-28 -8 -24 -8Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 246,
+     "y": 111,
+     "text": "Test",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 246,
+     "y": 136,
+     "text": "Reset",
+     "size": 14,
+     "anchor": "start",
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You find them near sinks, tubs, washing machines and outside. Everywhere there's **water**."
+    },
+    {
+     "md": "The breaker lets 15 amps through before it acts. Your heart can be stopped by about a tenth of one amp. So who protects you?"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "type": "scene",
+   "title": "It counts what goes out and what comes back",
+   "alt": "Current goes out to an appliance and the same amount returns. When a person touches a live part, some goes to the ground instead, and the outlet switches off.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 60,
+     "y": 130,
+     "d": "M-20 -50H20Q30 -50 30 -40V40Q30 50 20 50H-20Q-30 50 -30 40V-40Q-30 -50 -20 -50Z",
+     "color": "white"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 60,
+     "y": 122,
+     "d": "M-9 -6H9Q12 -6 12 -3V3Q12 6 9 6H-9Q-12 6 -12 3V-3Q-12 -6 -9 -6Z",
+     "color": "coral"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 60,
+     "y": 140,
+     "d": "M-9 -6H9Q12 -6 12 -3V3Q12 6 9 6H-9Q-12 6 -12 3V-3Q-12 -6 -9 -6Z",
+     "color": "ink"
+    },
+    {
+     "id": "ap",
+     "shape": "path",
+     "x": 280,
+     "y": 130,
+     "d": "M-16 -28H16Q28 -28 28 -16V16Q28 28 16 28H-16Q-28 28 -28 16V-16Q-28 -28 -16 -28Z",
+     "color": "slate"
+    },
+    {
+     "id": "hot",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 100H280V104",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "neu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M280 156V166H90",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "fo",
+     "shape": "flow",
+     "x": 104,
+     "y": 100,
+     "to": [
+      160,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "fb",
+     "shape": "flow",
+     "x": 264,
+     "y": 166,
+     "to": [
+      -160,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 206,
+     "y": 246,
+     "d": "M-0.8 -49.6H0.8Q12 -49.6 12 -38.4V-11.2Q12 0 0.8 0H-0.8Q-12 0 -12 -11.2V-38.4Q-12 -49.6 -0.8 -49.6Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 206,
+     "y": 183.6,
+     "r": 10.4,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "lk",
+     "shape": "flow",
+     "x": 214,
+     "y": 176,
+     "to": [
+      0,
+      66
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 180,
+     "y": 86,
+     "text": "Out",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 130,
+     "y": 188,
+     "text": "Back",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 180,
+     "y": 58,
+     "text": "5 out, 5 back",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electricity runs in a loop: out through one wire, through the appliance, back through the other. What goes out must come back."
+    },
+    {
+     "md": "Now the dryer gets wet and you touch it. A little current takes a shortcut **through you** to the ground.",
+     "set": {
+      "ph": {
+       "o": 1
+      },
+      "pb": {
+       "o": 1
+      },
+      "lk": {
+       "o": 1
+      },
+      "n": {
+       "text": "5 out, 4 back"
+      }
+     }
+    },
+    {
+     "md": "Out and back no longer match. The outlet notices a gap of about **5 thousandths** of an amp and cuts the power in a fraction of a second.",
+     "set": {
+      "lk": {
+       "o": 0
+      },
+      "fo": {
+       "o": 0
+      },
+      "fb": {
+       "o": 0
+      },
+      "hot": {
+       "o": 0.3
+      },
+      "neu": {
+       "o": 0.3
+      },
+      "n": {
+       "text": "Off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "notice",
+   "type": "choice",
+   "prompt": "What makes a GFCI switch off?",
+   "options": [
+    "Less comes back than went out",
+    "The total current is too high",
+    "The outlet gets wet"
+   ],
+   "answer": 0,
+   "explain": "It compares the two numbers all the time.",
+   "feedback": [
+    null,
+    "That's what the breaker watches.",
+    "Water alone does nothing. It's the current leaking through it that counts."
+   ],
+   "pic": {
+    "scene": "count",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "ph": {
+     "o": 1
+    },
+    "pb": {
+     "o": 1
+    },
+    "lk": {
+     "o": 1
+    },
+    "n": {
+     "text": "5 out, 4 back"
+    }
+   }
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "A radio falls into a full sink. Which device acts in time?",
+   "options": [
+    "The GFCI",
+    "The breaker",
+    "The main switch"
+   ],
+   "answer": 0,
+   "explain": "The leak is far too small for a breaker, but plenty for a GFCI. Unplug it at the wall before you reach into the water anyway.",
+   "feedback": [
+    null,
+    "It waits for 15 amps. A body is hurt by far less.",
+    "Nobody would reach it in time."
+   ]
+  },
+  {
+   "id": "name",
+   "type": "scene",
+   "title": "Its name, and its limits",
+   "alt": "A person touching both wires at once, so out and back still match.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 60,
+     "y": 130,
+     "d": "M-20 -50H20Q30 -50 30 -40V40Q30 50 20 50H-20Q-30 50 -30 40V-40Q-30 -50 -20 -50Z",
+     "color": "white"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 60,
+     "y": 122,
+     "d": "M-9 -6H9Q12 -6 12 -3V3Q12 6 9 6H-9Q-12 6 -12 3V-3Q-12 -6 -9 -6Z",
+     "color": "coral"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 60,
+     "y": 140,
+     "d": "M-9 -6H9Q12 -6 12 -3V3Q12 6 9 6H-9Q-12 6 -12 3V-3Q-12 -6 -9 -6Z",
+     "color": "ink"
+    },
+    {
+     "id": "ap",
+     "shape": "path",
+     "x": 280,
+     "y": 130,
+     "d": "M-16 -28H16Q28 -28 28 -16V16Q28 28 16 28H-16Q-28 28 -28 16V-16Q-28 -28 -16 -28Z",
+     "color": "slate"
+    },
+    {
+     "id": "hot",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 100H280V104",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "neu",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M280 156V166H90",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "fo",
+     "shape": "flow",
+     "x": 104,
+     "y": 100,
+     "to": [
+      160,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "fb",
+     "shape": "flow",
+     "x": 264,
+     "y": 166,
+     "to": [
+      -160,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 200,
+     "y": 212,
+     "d": "M-0.8 -49.6H0.8Q12 -49.6 12 -38.4V-11.2Q12 0 0.8 0H-0.8Q-12 0 -12 -11.2V-38.4Q-12 -49.6 -0.8 -49.6Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 200,
+     "y": 149.6,
+     "r": 10.4,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "Ground fault circuit interrupter",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "GFCI",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's called a **GFCI**. A ground fault is current escaping to the ground."
+    },
+    {
+     "md": "One GFCI often protects the ordinary outlets after it, too. That's why a dead outlet in the garage may be waiting for a reset in the bathroom."
+    },
+    {
+     "md": "Touch **both** wires at once and you become part of the loop. Out and back still match, so it sees nothing. It helps, but it doesn't make you safe.",
+     "set": {
+      "ph": {
+       "o": 1
+      },
+      "pb": {
+       "o": 1
+      },
+      "w": {
+       "text": "Out and back still match"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "type": "order",
+   "prompt": "Put the monthly test in order.",
+   "items": [
+    "Plug in a lamp and turn it on",
+    "Press TEST",
+    "See the lamp go out",
+    "Press RESET",
+    "See the lamp come back on"
+   ],
+   "explain": "If the lamp stays on after TEST, the outlet no longer protects you. Have it replaced."
+  },
+  {
+   "id": "garage",
+   "type": "choice",
+   "prompt": "The outside outlet is dead. No breaker has tripped. What do you check?",
+   "options": [
+    "A GFCI elsewhere in the house",
+    "The light bulbs in the garage",
+    "The dial on the water heater"
+   ],
+   "answer": 0,
+   "explain": "One GFCI can protect outlets in other rooms. Look in bathrooms, the garage, the kitchen and the basement.",
+   "feedback": [
+    null,
+    "They're on their own.",
+    "It has its own circuit."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{breaker}} protects the wires. A {{GFCI}} protects people, by comparing what goes out with what comes {{back}}.",
+   "distractors": [
+    "fuse",
+    "down"
+   ],
+   "explain": "Two devices, two jobs."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why the buttons?",
+   "options": [
+    "To check that it still protects you",
+    "To save power when it's not in use",
+    "To dry the outlet after a shower"
+   ],
+   "answer": 0,
+   "explain": "They wear out quietly. Test them once a month.",
+   "feedback": [
+    null,
+    "It uses next to nothing either way.",
+    "It can't dry anything."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "deck",
+   "type": "choice",
+   "prompt": "You're using an electric trimmer outside, on damp grass. What do you plug it into?",
+   "options": [
+    "A GFCI outlet",
+    "Any outlet with a long cord",
+    "A power strip"
+   ],
+   "answer": 0,
+   "explain": "Wet ground makes you an easy path. If there isn't one, buy a plug-in GFCI adapter.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "trips-hairdryer",
+   "type": "choice",
+   "prompt": "One old hair dryer trips the GFCI every time, in every bathroom. What does that mean?",
+   "options": [
+    "The dryer leaks current",
+    "All the GFCIs are bad",
+    "The dryer uses too many watts"
+   ],
+   "answer": 0,
+   "explain": "Throw it out. The outlets are telling you the truth.",
+   "feedback": [
+    null,
+    "All of them at once is unlikely. The dryer is what they share.",
+    "That would trip the breaker, not the GFCI."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "both",
+   "type": "choice",
+   "prompt": "When can a GFCI not help you?",
+   "options": [
+    "When you touch both wires at once",
+    "When you're standing barefoot",
+    "When it's raining outside"
+   ],
+   "answer": 0,
+   "explain": "The current goes out and back through you, and the numbers match.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "old-house",
+   "type": "choice",
+   "prompt": "Your old house has no GFCI near the kitchen sink. What do you do?",
+   "options": [
+    "Have one put in",
+    "Keep the counter dry",
+    "Use longer cords"
+   ],
+   "answer": 0,
+   "explain": "It's one of the cheapest safety upgrades there is.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "breaker-shock",
+   "type": "truefalse",
+   "prompt": "A 15-amp breaker trips if you get a dangerous shock.",
+   "answer": false,
+   "explain": "A deadly shock can be a tenth of an amp. The breaker doesn't notice.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "water-first",
+   "type": "choice",
+   "prompt": "A plugged-in dryer falls into the bath. What do you do before anything else?",
+   "options": [
+    "Cut the power, without touching the water",
+    "Grab it quickly with a dry towel",
+    "Pull the plug of the bath to drain it"
+   ],
+   "answer": 0,
+   "explain": "Unplug it if the outlet is dry, or switch off the breaker.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

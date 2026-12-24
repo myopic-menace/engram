@@ -1,0 +1,449 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "quiz",
+   "type": "page",
+   "src": "pages/sure.html",
+   "review": false,
+   "mustComplete": true
+  },
+  {
+   "id": "calib",
+   "type": "scene",
+   "title": "What “90% sure” should mean",
+   "alt": "A chart. A dashed line shows perfect match; a lower curve shows how often people were really right.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 24V206H318",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "id",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 206L292 34",
+     "color": "white",
+     "line": 2,
+     "o": 0.6
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 180,
+     "y": 240,
+     "text": "How sure they felt",
+     "size": 14
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 56,
+     "y": 18,
+     "text": "How often right",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 206C71 197 78 194 120 176C162 158 151 161.6 190 146C229 130.4 219.4 134.2 250 124C280.6 113.8 279.4 115.6 292 112",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 226,
+     "y": 44,
+     "text": "Perfect",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 262,
+     "y": 160,
+     "text": "Most people",
+     "size": 13,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take everything you're **90% sure** of. If you know yourself well, about **9 in 10** of those are right. That's the white line."
+    },
+    {
+     "md": "Most people land below it. Asked for answers they were 90% or more sure of, they're often right only about **7 or 8** times in 10.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "This is **overconfidence**. Knowing how sure to be is called being well **calibrated**, like a scale that reads true.",
+     "ask": "Who is good at it?",
+     "more": "Weather forecasters. When they say 30%, it rains about 30% of the time. They guess daily and see the answer the next day."
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "type": "choice",
+   "prompt": "A weather app says “30% chance of rain” on ten days. It rains on three of them. How good was the app?",
+   "options": [
+    "Just right",
+    "It was wrong on seven days",
+    "It should have said yes or no"
+   ],
+   "answer": 0,
+   "explain": "30% means three in ten. A single day can't prove it wrong, but many days can test it.",
+   "feedback": [
+    null,
+    "It never said it would rain. It said how likely it was.",
+    "Then you'd lose the very information you need."
+   ],
+   "pic": {
+    "scene": "calib",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "range",
+   "type": "scene",
+   "title": "A range that's honest",
+   "alt": "A number line for the length of the Nile. A narrow bracket misses the answer, a wide one catches it.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 150H316",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "How long is the Nile, in miles?",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 128V150M108 128H164M164 128V150",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "nt",
+     "shape": "text",
+     "x": 136,
+     "y": 112,
+     "text": "2,000 to 2,800",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 256,
+     "y": 150,
+     "r": 9,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 256,
+     "y": 184,
+     "text": "About 4,100",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 96V84H290V96",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 180,
+     "y": 74,
+     "text": "1,200 to 5,000",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You don't know the Nile's length. So give a **range** you're 90% sure about. Most people make it too narrow."
+    },
+    {
+     "md": "The answer is about **4,100 miles**. Missed.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "If you know little, an honest range is **wide**. Wide isn't weak. It tells others exactly how much you know.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "wt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hits",
+   "type": "input",
+   "prompt": "You make **{=10*n}** statements and say you're **80%** sure of each. If you're well calibrated, how many are right?",
+   "answer": "=8*n",
+   "unit": "",
+   "explain": "80% of {=10*n} is {=8*n}. If far fewer were right, you're overconfident.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=10*n",
+     "feedback": "That would mean you were 100% sure each time."
+    }
+   ]
+  },
+  {
+   "id": "wide",
+   "type": "choice",
+   "prompt": "You have no idea how many people live in Mongolia. What's the most honest answer?",
+   "options": [
+    "“Somewhere from 1 to 10 million”",
+    "“About 3 million, I'm fairly sure”",
+    "“I can't say a single thing about it”"
+   ],
+   "answer": 0,
+   "explain": "It's about 3.5 million. The wide range is true **and** shows how little you know.",
+   "feedback": [
+    null,
+    "Close, but by luck. You didn't know that.",
+    "You know it's more than a thousand and less than a billion."
+   ],
+   "pic": {
+    "scene": "range",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Overconfidence}} is being surer than you have a right to be. Someone well {{calibrated}} is right about {{as often}} as they say.",
+   "distractors": [
+    "educated",
+    "always"
+   ],
+   "explain": "It's a skill. People get better with practice and quick answers."
+  },
+  {
+   "id": "train",
+   "type": "choice",
+   "prompt": "Why do forecasters get well calibrated, when most experts don't?",
+   "options": [
+    "They get a clear answer the next day",
+    "They are simply more modest people",
+    "Weather is easier than other subjects"
+   ],
+   "answer": 0,
+   "explain": "Fast, clear feedback, thousands of times. You can copy it: write guesses down with a percent, and check.",
+   "feedback": [
+    null,
+    "Modesty alone doesn't teach you how far off you are.",
+    "Weather is famously hard."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what should “90% sure” mean?",
+   "options": [
+    "Wrong about 1 time in 10",
+    "Never wrong when you say it",
+    "Right, unless you're unlucky"
+   ],
+   "answer": 0,
+   "explain": "Saying “90%” and never being wrong would mean you're too **unsure**.",
+   "feedback": [
+    null,
+    "That's 100%.",
+    "It isn't bad luck. It's built into the 90."
+   ],
+   "label": "Back to the quiz"
+  },
+  {
+   "id": "drivers",
+   "type": "choice",
+   "prompt": "In one survey, 9 in 10 drivers said they were better than the typical driver. What's odd about that?",
+   "options": [
+    "Only half can be better than the middle",
+    "Most people drive less than they think",
+    "Nobody can judge their own driving at all"
+   ],
+   "answer": 0,
+   "explain": "Half are above the middle and half below, by definition.",
+   "feedback": [
+    null,
+    "That isn't what they were asked.",
+    "They can, just not very well."
+   ],
+   "variants": [
+    {
+     "prompt": "A class is asked to guess their test scores. Nearly all guess too high. The best fix is…",
+     "options": [
+      "Quick feedback, again and again",
+      "Telling them to feel less sure",
+      "Giving them an easier test"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "They'd be low sometimes and high at others.",
+      "That hides the problem."
+     ],
+     "explain": "Seeing guess beside result, over and over, is what trains it."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "boss2",
+   "type": "choice",
+   "prompt": "“I'm 100% certain we'll win this contract,” says a colleague. What's the most useful reply?",
+   "options": [
+    "“How often have we won ones like it?”",
+    "“I'm 100% certain that we won't”",
+    "“Then we can start hiring for it”"
+   ],
+   "answer": 0,
+   "explain": "That's the outside view again. 100% is almost never honest about the future.",
+   "feedback": [
+    null,
+    "Now you're both overconfident.",
+    "That bets everything on a feeling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "two",
+   "type": "choice",
+   "prompt": "Two doctors. One says “It's a virus.” The other says “80% a virus, 20% bacteria, so come back if it gets worse.” Whose answer is more useful?",
+   "options": [
+    "The second one's",
+    "The first one's",
+    "Neither one's"
+   ],
+   "answer": 0,
+   "explain": "Now you know what to watch for. Certainty feels better, but it hides the 20%.",
+   "feedback": [
+    null,
+    "It sounds stronger. What will you do on day 5?",
+    "The second gives you a plan."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bet",
+   "type": "choice",
+   "prompt": "A quick check on your own certainty is to ask:",
+   "options": [
+    "Would I bet \\$100 on this?",
+    "Would I like this to be true?",
+    "Did I say this out loud?"
+   ],
+   "answer": 0,
+   "explain": "Feeling the money leave your pocket often brings 95% down to 70%.",
+   "feedback": [
+    null,
+    "Wishing makes us surer, not more right.",
+    "Saying it doesn't make it so."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fiveyears",
+   "type": "choice",
+   "prompt": "An expert has made confident predictions on TV for twenty years. What would tell you whether to listen?",
+   "options": [
+    "A count of how many came true",
+    "How sure he sounds on the show",
+    "How many people watch him"
+   ],
+   "answer": 0,
+   "explain": "One large study of political experts found that many did little better than simple guesses, and the famous ones did a bit worse.",
+   "feedback": [
+    null,
+    "Sounding sure is what got him on TV.",
+    "Popular isn't the same as right."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weak",
+   "type": "truefalse",
+   "prompt": "Saying “I'm about 70% sure” is weaker than saying “I'm sure.”",
+   "answer": false,
+   "explain": "It gives more information. And if you're wrong, people can still trust you next time.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "miss",
+   "type": "scene",
+   "title": "You followed the compass and missed the lake",
+   "alt": "A path that drifts away from a lake over three miles.",
+   "items": [
+    {
+     "id": "lk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 40Q290 26 318 52Q322 88 282 92Q240 88 244 40Z",
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "ball",
+     "x": 60,
+     "y": 214,
+     "r": 8,
+     "color": "white"
+    },
+    {
+     "id": "gd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 214L262 70",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 214L300 128",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 110,
+     "y": 70,
+     "text": "3 miles to the lake",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 292,
+     "y": 154,
+     "text": "Here",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You read the direction off the map, set your compass, and walked three careful miles in fog."
+    },
+    {
+     "md": "The lake isn't there. You're three quarters of a mile off. The compass isn't broken. It points to a **different north**.",
+     "set": {
+      "bd": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "norths",
+   "type": "scene",
+   "title": "Two norths",
+   "alt": "Two arrows from one point: true north straight up, magnetic north tilted to the east by 10 degrees.",
+   "items": [
+    {
+     "id": "tn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 220V50",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "ta",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 56L170 32L180 56Z",
+     "color": "mint"
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 110,
+     "y": 60,
+     "text": "Map north",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "mn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 220L214 56",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "ma",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M204 60L220 34L224 66Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "ml",
+     "shape": "text",
+     "x": 278,
+     "y": 60,
+     "text": "Compass",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "ml2",
+     "shape": "text",
+     "x": 278,
+     "y": 78,
+     "text": "north",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 224,
+     "y": 134,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Maps are drawn to the North Pole: **true north**."
+    },
+    {
+     "md": "A compass needle points to the **magnetic** north pole, which is somewhere else, and slowly moving.",
+     "set": {
+      "mn": {
+       "o": 1
+      },
+      "ma": {
+       "o": 1
+      },
+      "ml": {
+       "o": 1
+      },
+      "ml2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The angle between them is called **declination**. It depends on where you are: around 15 degrees **east** in Washington State, around 15 degrees **west** in Maine.",
+     "set": {
+      "an": {
+       "text": "15°"
+      }
+     }
+    },
+    {
+     "md": "One degree off means about 90 feet for every mile. At 15 degrees and three miles, that's **four thousand feet**.",
+     "ask": "Where do I find the number?",
+     "more": "On the edge of the map, with its year. For today's number, NOAA has a declination calculator online. Look it up before each trip to a new area."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "The compass works and you walked straight. Why did you miss?",
+   "options": [
+    "Compass north isn't map north",
+    "Compasses don't work well in fog",
+    "The lake was drawn in the wrong place"
+   ],
+   "answer": 0,
+   "explain": "Fifteen degrees, three miles.",
+   "feedback": [
+    null,
+    "Fog doesn't bother a magnet.",
+    "Lakes rarely move."
+   ],
+   "pic": {
+    "scene": "norths",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "mn": {
+     "o": 1
+    },
+    "ma": {
+     "o": 1
+    },
+    "ml": {
+     "o": 1
+    },
+    "ml2": {
+     "o": 1
+    },
+    "an": {
+     "text": "15°"
+    }
+   }
+  },
+  {
+   "id": "fix",
+   "type": "scene",
+   "title": "East is least, west is best",
+   "alt": "The rule for turning a map direction into a compass direction.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 77H274",
+     "color": "deep",
+     "line": 72
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "Declination east: subtract",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 170,
+     "y": 96,
+     "text": "Map 90° − 15° = 75°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 169H274",
+     "color": "deep",
+     "line": 72,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 170,
+     "y": 162,
+     "text": "Declination west: add",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 170,
+     "y": 188,
+     "text": "Map 90° + 15° = 105°",
+     "size": 17,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "From map to compass: is the declination **east**? Subtract it. “East is least.”"
+    },
+    {
+     "md": "Is it **west**? Add it. “West is best.”",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Many compasses let you turn a small screw and set it **once**. Then the compass does the sum for you."
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "type": "input",
+   "prompt": "On the map the lake is at **{=b}°**. Declination is **{=d}° east**. What do you set on the compass?",
+   "answer": "=b-d",
+   "explain": "East is least: {=b} − {=d} = {=b-d}.",
+   "unit": "°",
+   "vars": {
+    "b": [
+     80,
+     120,
+     200
+    ],
+    "d": [
+     10,
+     14
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=b+d",
+     "feedback": "That's for west. East is least, so subtract."
+    }
+   ]
+  },
+  {
+   "id": "west",
+   "type": "input",
+   "prompt": "The map says **{=b}°**, declination is **{=d}° west**. And now?",
+   "answer": "=b+d",
+   "explain": "West is best: {=b} + {=d} = {=b+d}.",
+   "unit": "°",
+   "vars": {
+    "b": [
+     80,
+     120,
+     200
+    ],
+    "d": [
+     8,
+     15
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=b-d",
+     "feedback": "That's for east. West is best, so add."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "walk",
+   "type": "order",
+   "prompt": "Walk a direction in the woods. Put it in order.",
+   "items": [
+    "Read the direction off the map",
+    "Correct it for declination",
+    "Turn until the needle is in its box",
+    "Pick a tree in that direction",
+    "Walk to it, and pick the next one"
+   ],
+   "explain": "Watch the tree, not the needle."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "East is {{least}}, west is {{best}}. The number between the two norths is the {{declination}}.",
+   "distractors": [
+    "last",
+    "altitude"
+   ],
+   "explain": "From map to compass."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you hit the lake the next time?",
+   "options": [
+    "Correct for declination before you walk",
+    "Walk faster, so you drift less",
+    "Hold the compass a little higher"
+   ],
+   "answer": 0,
+   "explain": "And aim for something wide, such as a shore or a road.",
+   "feedback": [
+    null,
+    "Speed doesn't change the angle.",
+    "Hold it level and away from metal. That's not the error here."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "metal",
+   "type": "choice",
+   "prompt": "Which one spoils a compass reading?",
+   "options": [
+    "Standing next to your car",
+    "Standing in the rain",
+    "Standing on a hill"
+   ],
+   "answer": 0,
+   "explain": "Steel and magnets, your phone included, pull the needle.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "aim",
+   "type": "choice",
+   "prompt": "Your car stands on a road that runs east to west. You're coming from the south in thick woods. What's the trick?",
+   "options": [
+    "Aim clearly to one side, then turn along the road",
+    "Aim exactly at the car, so that you save some steps",
+    "Walk in a wide zigzag until you can see the car"
+   ],
+   "answer": 0,
+   "explain": "Then you know which way to turn when you hit the road.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "old",
+   "type": "choice",
+   "prompt": "Your map is from 1985. What about its declination?",
+   "options": [
+    "Look up today's, it has changed",
+    "It's printed, so it's still right",
+    "Double it to be safe"
+   ],
+   "answer": 0,
+   "explain": "Magnetic north drifts year by year.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "opposite",
+   "type": "choice",
+   "prompt": "You walked out at 60°. Which direction leads straight back?",
+   "options": [
+    "240°",
+    "120°",
+    "300°"
+   ],
+   "answer": 0,
+   "explain": "Add 180. Half a circle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gps",
+   "type": "choice",
+   "prompt": "Do you need a map if you have a phone with GPS?",
+   "options": [
+    "Yes, batteries die and screens crack",
+    "No, GPS never fails outdoors",
+    "No, if it's fully charged"
+   ],
+   "answer": 0,
+   "explain": "Save the map offline, too, before you go.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same",
+   "type": "truefalse",
+   "prompt": "Declination is the same everywhere in the United States.",
+   "answer": false,
+   "explain": "It runs from about 15 degrees east in the northwest to about 15 degrees west in Maine.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

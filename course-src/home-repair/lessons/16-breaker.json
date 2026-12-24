@@ -1,0 +1,533 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "trip",
+   "type": "scene",
+   "title": "The heater and the hair dryer together. Click. Dark.",
+   "alt": "A heater and a hair dryer plugged into one circuit. The breaker trips.",
+   "items": [
+    {
+     "id": "op",
+     "shape": "path",
+     "x": 60,
+     "y": 120,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "os",
+     "shape": "path",
+     "x": 60,
+     "y": 120,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "ht",
+     "shape": "path",
+     "x": 170,
+     "y": 70,
+     "d": "M-34 -25H34Q42 -25 42 -17V17Q42 25 34 25H-34Q-42 25 -42 17V-17Q-42 -25 -34 -25Z",
+     "color": "amber"
+    },
+    {
+     "id": "lh",
+     "shape": "text",
+     "x": 170,
+     "y": 115,
+     "text": "Heater",
+     "size": 14
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 170,
+     "y": 170,
+     "d": "M-25 -13H25Q35 -13 35 -3V3Q35 13 25 13H-25Q-35 13 -35 3V-3Q-35 -13 -25 -13Z",
+     "color": "coral"
+    },
+    {
+     "id": "ld",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "Hair dryer",
+     "size": 14
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 100H128",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M88 140Q110 170 134 170",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 286,
+     "y": 120,
+     "d": "M-14 -42H14Q22 -42 22 -34V34Q22 42 14 42H-14Q-22 42 -22 34V-34Q-22 -42 -14 -42Z",
+     "color": "slate"
+    },
+    {
+     "id": "sw",
+     "shape": "path",
+     "x": 286,
+     "y": 102,
+     "d": "M-5 -16H5Q10 -16 10 -11V11Q10 16 5 16H-5Q-10 16 -10 11V-11Q-10 -16 -5 -16Z",
+     "color": "mint"
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 286,
+     "y": 186,
+     "text": "Breaker",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each one alone is fine. Together, half the house goes dark.",
+     "set": {
+      "sw": {
+       "y": 138
+      },
+      "ht": {
+       "o": 0.4
+      },
+      "hd": {
+       "o": 0.4
+      }
+     }
+    },
+    {
+     "md": "Nothing is broken. A switch called a **circuit breaker** just did its job. What job is that?"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "type": "scene",
+   "title": "Wires are like water pipes",
+   "alt": "A wire carrying more and more current gets hot.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 120H320",
+     "color": "slate",
+     "line": 20
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 34,
+     "y": 120,
+     "to": [
+      270,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "count": 3
+    },
+    {
+     "id": "hw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 120H320",
+     "color": "coral",
+     "line": 26,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "Current, in amps",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 170,
+     "text": "Wire in the wall",
+     "size": 15,
+     "color": "slate"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 170,
+     "y": 206,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 0.9,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electricity flowing through a wire is called **current**. It's measured in **amps**."
+    },
+    {
+     "md": "More current makes the wire warmer. Too much, for too long, and it can set the wall on fire.",
+     "set": {
+      "hw": {
+       "o": 1
+      },
+      "fl": {
+       "o": 1
+      },
+      "b": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "The breaker watches the current. Past the limit, usually **15 or 20 amps**, it switches off before the wire gets dangerous.",
+     "set": {
+      "hw": {
+       "o": 0
+      },
+      "fl": {
+       "o": 0
+      },
+      "b": {
+       "o": 1,
+       "text": "Breaker: off at 15 amps"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "protects",
+   "type": "choice",
+   "prompt": "What does a breaker protect?",
+   "options": [
+    "The wires, from overheating",
+    "The appliances, from wear",
+    "You, from every shock"
+   ],
+   "answer": 0,
+   "explain": "It guards the wire in the wall. For shocks there's another device, and that's the next lesson.",
+   "feedback": [
+    null,
+    "The appliances are fine. It's the wire that carries the total.",
+    "A deadly shock is far too small to trip a breaker."
+   ],
+   "pic": {
+    "scene": "heat",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "math",
+   "type": "scene",
+   "title": "How much fits on one circuit?",
+   "alt": "A 1,800-watt bar filled with a heater of 1,500 watts and a dryer that doesn't fit.",
+   "items": [
+    {
+     "id": "e1",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "amps × volts = watts",
+     "size": 19,
+     "color": "mint"
+    },
+    {
+     "id": "e2",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "15 × 120 = 1,800 watts",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M38 110H252Q260 110 260 118V152Q260 160 252 160H38Q30 160 30 152V118Q30 110 38 110Z",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M39 113H215Q221 113 221 119V151Q221 157 215 157H39Q33 157 33 151V119Q33 113 39 113Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 126,
+     "y": 142,
+     "text": "Heater 1,500",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 113H328Q334 113 334 119V151Q334 157 328 157H230Q224 157 224 151V119Q224 113 230 113Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 284,
+     "y": 184,
+     "text": "Dryer 1,500",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "lm",
+     "shape": "text",
+     "x": 145,
+     "y": 196,
+     "text": "Limit 1,800",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Labels show **watts**, how much power something uses. In American homes, ordinary outlets give 120 **volts**, the push behind the current."
+    },
+    {
+     "md": "So a 15-amp circuit can carry 15 × 120 = **1,800 watts**.",
+     "set": {
+      "e2": {
+       "o": 1
+      },
+      "bx": {
+       "o": 1
+      },
+      "lm": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A space heater takes 1,500 of them, all by itself.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "hl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Add a 1,500-watt hair dryer and you need 3,000. Click.",
+     "ask": "How full is too full?",
+     "more": "For things that run for hours, like heaters, electricians plan for no more than 80% of the limit. That's 1,440 watts on a 15-amp circuit, so a big heater really wants a circuit to itself.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "dl": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fit",
+   "type": "input",
+   "prompt": "A 15-amp circuit carries 1,800 watts. A heater uses 1,500. How many watts are left?",
+   "answer": 300,
+   "explain": "1,800 − 1,500 = 300 watts. Enough for a few lamps, not for a hair dryer.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 3300,
+     "feedback": "Subtract. The heater uses up part of the 1,800."
+    }
+   ]
+  },
+  {
+   "id": "amps",
+   "type": "input",
+   "prompt": "A kettle uses 1,200 watts at 120 volts. How many amps is that?",
+   "answer": 10,
+   "explain": "Watts ÷ volts: 1,200 ÷ 120 = 10 amps.",
+   "unit": "amps",
+   "mistakes": [
+    {
+     "answer": 100,
+     "feedback": "One zero too many: 1,200 ÷ 120 = 10."
+    }
+   ]
+  },
+  {
+   "id": "reset",
+   "type": "order",
+   "prompt": "The breaker has tripped. Put the steps in order.",
+   "items": [
+    "Unplug something big",
+    "Find the breaker that sits out of line",
+    "Push it firmly to OFF",
+    "Push it to ON"
+   ],
+   "explain": "A tripped breaker stops in the middle. It has to go all the way off before it will stay on."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Watts = amps × {{volts}}. A {{breaker}} switches off before the {{wires}} overheat.",
+   "distractors": [
+    "lamps",
+    "outlet"
+   ],
+   "explain": "It's a warning, not a nuisance."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you run both the heater and the dryer?",
+   "options": [
+    "On two different circuits",
+    "On one power strip",
+    "With a bigger breaker"
+   ],
+   "answer": 0,
+   "explain": "Usually a different room does it.",
+   "feedback": [
+    null,
+    "Same circuit, same total. And a heater can melt a power strip.",
+    "Then the wire overheats before the breaker reacts. That's how house fires start."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "again",
+   "type": "choice",
+   "prompt": "You unplug everything, reset the breaker, and it trips at once. What now?",
+   "options": [
+    "Leave it off and call an electrician",
+    "Hold it in the ON position for a minute",
+    "Swap in a 30-amp breaker"
+   ],
+   "answer": 0,
+   "explain": "With nothing plugged in, the fault is in the wiring itself.",
+   "feedback": [
+    null,
+    "Modern breakers trip anyway, and you shouldn't stand there testing it.",
+    "That removes the only protection the wire has."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "strip",
+   "type": "choice",
+   "prompt": "Why plug a space heater straight into the wall?",
+   "options": [
+    "Its steady high current overheats strips and cords",
+    "A heater needs the strip's third wire",
+    "Long cords make a heater run slower"
+   ],
+   "answer": 0,
+   "explain": "Thin cords and cheap contacts get hot enough to burn.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "twenty",
+   "type": "input",
+   "prompt": "A kitchen circuit has 20 amps at 120 volts. How many watts can it carry?",
+   "answer": 2400,
+   "explain": "20 × 120 = 2,400.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 1800,
+     "feedback": "That's a 15-amp circuit."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kitchen",
+   "type": "choice",
+   "prompt": "The toaster and the microwave trip the breaker together. Best habit?",
+   "options": [
+    "Use one after the other",
+    "Turn both of them to low",
+    "Unplug the refrigerator first"
+   ],
+   "answer": 0,
+   "explain": "Each needs around 1,000 watts or more.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lights-dim",
+   "type": "choice",
+   "prompt": "The lights dim whenever the vacuum starts. What does that suggest?",
+   "options": [
+    "They share a circuit",
+    "The bulbs are old",
+    "The vacuum is broken"
+   ],
+   "answer": 0,
+   "explain": "A brief dip is common. If lights flicker for no reason, have the wiring checked.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bigger",
+   "type": "truefalse",
+   "prompt": "If a breaker trips often, swapping in a larger one solves it.",
+   "answer": false,
+   "explain": "The breaker is matched to the thickness of the wire. A larger one lets the wire overheat.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

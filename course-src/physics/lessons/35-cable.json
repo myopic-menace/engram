@@ -1,0 +1,807 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lift",
+   "type": "scene",
+   "title": "On the 50th floor",
+   "alt": "An elevator hanging from a long steel cable. As people step in it dips.",
+   "items": [
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M110 20V236M230 20V236",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "d": "M170 20V130",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M134 130H206Q214 130 214 138V192Q214 200 206 200H134Q126 200 126 192V138Q126 130 134 130Z",
+     "color": "sky"
+    },
+    {
+     "id": "cb2",
+     "shape": "path",
+     "d": "M170 20V142",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 170,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "An elevator hangs from 200 meters of steel cable."
+    },
+    {
+     "md": "Ten people step in, and the car **dips** an inch. Did the cable give way?",
+     "set": {
+      "cb": {
+       "o": 0
+      },
+      "cb2": {
+       "o": 1
+      },
+      "cr": {
+       "y": 12
+      },
+      "t": {
+       "text": "dips"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "type": "scene",
+   "title": "Everything is a spring",
+   "alt": "A spring with a hanging weight: 10 newtons stretch it 2 centimeters, 20 stretch it 4.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M122 22H218Q220 22 220 24V28Q220 30 218 30H122Q120 30 120 28V24Q120 22 122 22Z",
+     "color": "slate"
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M170 30L170 36L184 38L156 42L184 46L156 50L184 54L156 58L184 62L156 66L184 70L156 74L184 78L156 82L170 84L170 90",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M170 30L170 36L184 39.2L156 45.8L184 52.2L156 58.8L184 65.2L156 71.8L184 78.2L156 84.8L184 91.2L156 97.8L184 104.2L156 110.8L170 114L170 120",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M170 30L170 36L184 40.5L156 49.5L184 58.5L156 67.5L184 76.5L156 85.5L184 94.5L156 103.5L184 112.5L156 121.5L184 130.5L156 139.5L170 144L170 150",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 170,
+     "y": 138,
+     "d": "M-14 -18H14Q20 -18 20 -12V12Q20 18 14 18H-14Q-20 18 -20 12V-12Q-20 -18 -14 -18Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "w1t",
+     "shape": "text",
+     "x": 170,
+     "y": 142.6,
+     "text": "10 N",
+     "size": 13,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 170,
+     "y": 174,
+     "d": "M-14 -18H14Q20 -18 20 -12V12Q20 18 14 18H-14Q-20 18 -20 12V-12Q-20 -18 -14 -18Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "w2t",
+     "shape": "text",
+     "x": 170,
+     "y": 178.6,
+     "text": "20 N",
+     "size": 13,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "ru",
+     "shape": "path",
+     "d": "M240 90V160M236 90H244M236 105H244M236 120H244M236 135H244M236 150H244",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "r0",
+     "shape": "text",
+     "x": 252,
+     "y": 95,
+     "text": "0",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 252,
+     "y": 125,
+     "text": "2 cm",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 252,
+     "y": 155,
+     "text": "4 cm",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with a spring. Nothing on it, no stretch."
+    },
+    {
+     "md": "Hang 10 newtons on it, and it stretches 2 centimeters.",
+     "set": {
+      "s0": {
+       "o": 0
+      },
+      "s1": {
+       "o": 1
+      },
+      "w1": {
+       "o": 1,
+       "y": 138
+      },
+      "w1t": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Twenty newtons: 4 centimeters. Double the pull, double the stretch. That's **Hooke's law**: force = stiffness × stretch. This one's stiffness is 5 newtons per centimeter.",
+     "set": {
+      "s1": {
+       "o": 0
+      },
+      "w1": {
+       "o": 0
+      },
+      "w1t": {
+       "o": 0
+      },
+      "s2": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      },
+      "w2t": {
+       "o": 1
+      },
+      "t": {
+       "text": "5 N for every cm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hooke",
+   "type": "input",
+   "prompt": "A spring stretches **{=x} cm** under **{=k*x} N**. How far does it stretch under **{=3*k*x} N**?",
+   "answer": "=3*x",
+   "explain": "Three times the pull, three times the stretch.",
+   "vars": {
+    "x": [
+     2,
+     3,
+     5
+    ],
+    "k": [
+     4,
+     10
+    ]
+   },
+   "unit": "cm"
+  },
+  {
+   "id": "atoms",
+   "type": "scene",
+   "title": "Why solids are springy",
+   "alt": "Rows of atoms joined by tiny springs. Pulling moves each a little farther apart.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M80 80L116 80M116 80L152 80M152 80L188 80M188 80L224 80M224 80L260 80M80 120L116 120M116 120L152 120M152 120L188 120M188 120L224 120M224 120L260 120M80 160L116 160M116 160L152 160M152 160L188 160M188 160L224 160M224 160L260 160M80 80L80 120M116 80L116 120M152 80L152 120M188 80L188 120M224 80L224 120M260 80L260 120M80 120L80 160M116 120L116 160M152 120L152 160M188 120L188 160M224 120L224 160M260 120L260 160",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a1",
+     "shape": "dots",
+     "at": [
+      [
+       80,
+       80
+      ],
+      [
+       116,
+       80
+      ],
+      [
+       152,
+       80
+      ],
+      [
+       188,
+       80
+      ],
+      [
+       224,
+       80
+      ],
+      [
+       260,
+       80
+      ],
+      [
+       80,
+       120
+      ],
+      [
+       116,
+       120
+      ],
+      [
+       152,
+       120
+      ],
+      [
+       188,
+       120
+      ],
+      [
+       224,
+       120
+      ],
+      [
+       260,
+       120
+      ],
+      [
+       80,
+       160
+      ],
+      [
+       116,
+       160
+      ],
+      [
+       152,
+       160
+      ],
+      [
+       188,
+       160
+      ],
+      [
+       224,
+       160
+      ],
+      [
+       260,
+       160
+      ]
+     ],
+     "n": 18,
+     "r": 10,
+     "color": "sky"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M60 80L104 80M104 80L148 80M148 80L192 80M192 80L236 80M236 80L280 80M60 120L104 120M104 120L148 120M148 120L192 120M192 120L236 120M236 120L280 120M60 160L104 160M104 160L148 160M148 160L192 160M192 160L236 160M236 160L280 160M60 80L60 120M104 80L104 120M148 80L148 120M192 80L192 120M236 80L236 120M280 80L280 120M60 120L60 160M104 120L104 160M148 120L148 160M192 120L192 160M236 120L236 160M280 120L280 160",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       80
+      ],
+      [
+       104,
+       80
+      ],
+      [
+       148,
+       80
+      ],
+      [
+       192,
+       80
+      ],
+      [
+       236,
+       80
+      ],
+      [
+       280,
+       80
+      ],
+      [
+       60,
+       120
+      ],
+      [
+       104,
+       120
+      ],
+      [
+       148,
+       120
+      ],
+      [
+       192,
+       120
+      ],
+      [
+       236,
+       120
+      ],
+      [
+       280,
+       120
+      ],
+      [
+       60,
+       160
+      ],
+      [
+       104,
+       160
+      ],
+      [
+       148,
+       160
+      ],
+      [
+       192,
+       160
+      ],
+      [
+       236,
+       160
+      ],
+      [
+       280,
+       160
+      ]
+     ],
+     "n": 18,
+     "r": 10,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "arrow",
+     "x": 40,
+     "y": 120,
+     "to": [
+      -28,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "arrow",
+     "x": 300,
+     "y": 120,
+     "to": [
+      28,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Steel does it too. Its atoms sit in rows, held by bonds that act like stiff little springs."
+    },
+    {
+     "md": "Pull, and every gap opens a hair. Let go, and they all snap back. This stretching is **elastic**.",
+     "set": {
+      "b1": {
+       "o": 0
+      },
+      "a1": {
+       "o": 0
+      },
+      "b2": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "r": {
+       "o": 1
+      },
+      "t": {
+       "text": "stretched, drawn far too big"
+      }
+     }
+    },
+    {
+     "md": "In real steel at a normal load, each gap opens by less than a **thousandth**. That fraction, stretch ÷ length, is called **strain**."
+    }
+   ]
+  },
+  {
+   "id": "strain",
+   "type": "input",
+   "prompt": "A **{=l} meter** cable stretches by **1 millimeter for each meter** of its length. How many millimeters longer does it get?",
+   "answer": "=l",
+   "explain": "Every meter adds its own millimeter, so long cables stretch more: {=l} mm.",
+   "vars": {
+    "l": [
+     20,
+     50,
+     200
+    ]
+   },
+   "unit": "mm"
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "Stretch, bend for good, break",
+   "alt": "A graph of stress against stretch for steel: a straight line up, then a flat stretch, then a break.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M188 220V16M326 220V16M50 118H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "stretch",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "stress",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M50 220L105.2 77.2",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M105.2 77.2Q121.8 65 160.4 56.8T287.4 44.6",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "te",
+     "shape": "text",
+     "x": 115.2,
+     "y": 138.4,
+     "text": "springs back",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "tp",
+     "shape": "text",
+     "x": 188,
+     "y": 77.2,
+     "text": "stays bent",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "ball",
+     "x": 287.4,
+     "y": 44.6,
+     "r": 7,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "tx",
+     "shape": "text",
+     "x": 287.4,
+     "y": 70.6,
+     "text": "snaps",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pull harder and harder on a steel bar. At first it's a straight line, just like the spring. Let go, and it springs back."
+    },
+    {
+     "md": "Past a certain point, the **yield** point, rows of atoms start to slide. Now it stretches a lot, and **stays** stretched. That's a bent paper clip.",
+     "set": {
+      "pl": {
+       "o": 1
+      },
+      "tp": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Pull further and it snaps. The long amber part is a gift: steel **warns** you by bending before it breaks. Glass has none.",
+     "set": {
+      "x": {
+       "o": 1
+      },
+      "tx": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clip",
+   "type": "choice",
+   "prompt": "You bend a paper clip a little and it springs back. Bend it a lot and it stays. What happened the second time?",
+   "options": [
+    "You went past its yield point",
+    "You used up all its stiffness",
+    "You made it warm enough to melt"
+   ],
+   "answer": 0,
+   "explain": "Its atoms slid into new places.",
+   "feedback": [
+    null,
+    "It's just as stiff in its new shape.",
+    "It gets warm, but nowhere near melting."
+   ],
+   "pic": {
+    "scene": "curve",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "steelglass",
+   "type": "choice",
+   "prompt": "Glass can be as strong as steel. Why don't we build bridges out of it?",
+   "options": [
+    "It breaks with no warning",
+    "It stretches far too much",
+    "It's too heavy to lift"
+   ],
+   "answer": 0,
+   "explain": "A material that yields first is called **ductile**. Glass is **brittle**: straight line, then bang.",
+   "feedback": [
+    null,
+    "It hardly stretches at all.",
+    "It's lighter than steel."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Up to its {{yield}} point, a solid acts like a spring: double the pull, {{double}} the stretch. Past it, the change is {{permanent}}.",
+   "distractors": [
+    "boiling",
+    "half",
+    "hidden"
+   ],
+   "explain": "Elastic first, then plastic, then broken.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Did the elevator cable give way when it dipped?",
+   "options": [
+    "No, it stretched like a spring",
+    "Yes, it had started to break",
+    "No, the building sank a little"
+   ],
+   "answer": 0,
+   "explain": "200 meters of cable, each meter stretching a fraction of a millimeter. When people step out, it comes back.",
+   "feedback": [
+    null,
+    "It's far below its yield point, thanks to the safety factor.",
+    "The building barely noticed."
+   ],
+   "review": false,
+   "label": "Back to the elevator"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A bathroom scale's spring squashes 1 mm for each 100 N. You step on, and it moves 8 mm. What do you weigh?",
+   "answer": 800,
+   "explain": "8 × 100.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "You need a car door that crushes in a crash without shattering. You want a material that's…",
+   "options": [
+    "ductile",
+    "brittle",
+    "transparent"
+   ],
+   "answer": 0,
+   "explain": "It soaks up energy as it bends.",
+   "feedback": [
+    null,
+    "Brittle things shatter.",
+    "Not much use here."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "A steel ball bounces off a steel floor better than a clay ball does.",
+   "answer": true,
+   "explain": "Steel springs back. Clay stays squashed and keeps the energy as heat.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "Two identical springs hang side by side and share a load that stretches one of them 6 cm. How far do they stretch?",
+   "answer": 3,
+   "explain": "Each carries half the load, so half the stretch.",
+   "unit": "cm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A rubber band and a steel wire of the same size get the same pull. Which stretches more?",
+   "options": [
+    "The rubber band",
+    "The steel wire",
+    "They stretch the same"
+   ],
+   "answer": 0,
+   "explain": "Steel's stiffness is thousands of times higher.",
+   "feedback": [
+    null,
+    "Steel is one of the stiffest things around.",
+    "Each material has its own stiffness."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Guitar strings go flat after you put on new ones because…",
+   "options": [
+    "they stretch a bit for good at first",
+    "they get heavier as they are played",
+    "they shrink when they warm up"
+   ],
+   "answer": 0,
+   "explain": "New strings settle in, then hold their pitch.",
+   "feedback": [
+    null,
+    "They don't gain mass.",
+    "Warm metal gets longer."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

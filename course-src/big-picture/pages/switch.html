@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 12px 0 2px; }
+  .pad button { min-height: 58px; font: 500 21px Jost, system-ui, sans-serif; color: var(--text); border-radius: 14px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); }
+  .pad button.ok { background: rgba(159,255,230,.22); border-color: transparent; color: var(--teal); }
+  .pad button.no { border-color: var(--rose); }
+  .bars { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; margin: 10px 0 14px; }
+  .bar { height: 22px; border-radius: 11px; }
+</style>
+</head>
+<body>
+  <h3>Feel a switch</h3>
+  <p class="e-small e-muted" id="how">Two rounds, sixteen taps each, as quickly as you can. First one thing after the other: <b style="color:var(--text)">1 to 8</b>, then <b style="color:var(--text)">A to H</b>.</p>
+  <div class="e-glass">
+    <div id="game"><div class="e-row" style="justify-content:space-between"><span id="step">Next: <b>1</b></span><span class="e-muted e-small" id="clock">0.0 s</span></div><div class="pad" id="pad"></div></div>
+    <div id="end" hidden></div>
+    <button class="e-btn primary" id="go" style="width:100%;margin-top:12px">Start round 1</button>
+  </div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, N = '12345678'.split(''), A = 'ABCDEFGH'.split(''), one = N.concat(A), mix = [], round = 0, seq = one, at = 0, t0 = 0, times = [], iv = 0;
+  N.forEach(function (n, i) { mix.push(n, A[i]); });
+  function deal() {
+    var c = one.slice(), k, j, t; for (k = c.length - 1; k > 0; k--) { j = Math.floor(Math.random() * (k + 1)); t = c[k]; c[k] = c[j]; c[j] = t; }
+    $('pad').innerHTML = ''; c.forEach(function (x) { var b = document.createElement('button'); b.textContent = x; b.onpointerdown = function () { tap(b, x); }; b.onclick = function (e) { if (!e.detail) tap(b, x); }; $('pad').appendChild(b); });
+  }
+  function label() { $('step').innerHTML = at < seq.length && at < 3 ? 'Next: <b>' + seq[at] + '</b>' : round ? 'Number, letter, number, letter' : 'Keep going'; }
+  function tap(b, x) {
+    if (!t0 || b.classList.contains('ok')) return;
+    if (x !== seq[at]) { b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 250); Engram.haptic('error'); return; }
+    b.classList.add('ok'); Engram.haptic('tick'); at++; label();
+    if (at === seq.length) { clearInterval(iv); times.push((performance.now() - t0) / 1000); t0 = 0; $('clock').textContent = times[round].toFixed(1) + ' s'; round++;
+      if (round === 1) { $('how').innerHTML = 'Now the same sixteen, but <b style="color:var(--text)">switching</b> each time: <b style="color:var(--text)">1, A, 2, B, 3, C</b> and so on.'; $('go').textContent = 'Start round 2'; $('go').hidden = false; } else done(); }
+  }
+  $('go').onclick = function () { seq = round ? mix : one; at = 0; deal(); label(); $('go').hidden = true; t0 = performance.now(); iv = setInterval(function () { $('clock').textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s'; }, 100); };
+  function done() {
+    var a = times[0], b = times[1], m = Math.max(a, b), more = Math.round((b / a - 1) * 100);
+    $('game').hidden = true; $('end').hidden = false; $('how').textContent = 'The same sixteen taps, twice.';
+    $('end').innerHTML = '<div class="bars"><div><div class="e-small e-muted">One thing at a time</div><div class="bar" style="background:#9FE9DC;width:' + a / m * 100 + '%"></div></div><b>' + a.toFixed(1) + ' s</b><div><div class="e-small e-muted">Switching</div><div class="bar" style="background:#FFD98F;width:' + b / m * 100 + '%"></div></div><b>' + b.toFixed(1) + ' s</b></div><p style="margin:0">' +
+      (more > 4 ? 'Switching cost you <b>' + more + '%</b> more time. Nothing got harder except the jumping back and forth.' : 'You barely lost any time, which is unusual. Having seen the pad once helps. With real work the cost is larger, because there is more to pick up again.') + '</p>';
+    Engram.haptic('success'); Engram.save({ a: a, b: b }); Engram.complete({ correct: true });
+  }
+  deal(); Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

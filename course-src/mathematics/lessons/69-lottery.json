@@ -1,0 +1,741 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ticket",
+   "type": "scene",
+   "title": "A two-dollar dream",
+   "alt": "A lottery ticket: 2 dollars, a jackpot of 100 million, odds of 1 in 292 million.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M62 40H278Q290 40 290 52V148Q290 160 278 160H62Q50 160 50 148V52Q50 40 62 40Z",
+     "color": "leaf"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "$100,000,000",
+     "size": 24,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "1 chance in 292 million",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 140,
+     "text": "price: $2",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A big national lottery: a ticket costs \\$2, and the odds of the jackpot are about **1 in 292 million**."
+    },
+    {
+     "md": "The jackpot is \\$100 million today. Is the ticket worth its price? What would have to change for the answer to be yes?",
+     "set": {
+      "r": {
+       "text": "worth $2?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "raffle",
+   "type": "scene",
+   "title": "Start with a raffle",
+   "alt": "Working: 1,000 tickets, one 500 dollar prize. All the tickets together win 500 dollars, so each is worth 50 cents on average.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 30.7,
+     "y": 40,
+     "text": "1,000 tickets, one $500 prize",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 31.7,
+     "y": 88,
+     "text": "buy them all",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 88,
+     "text": "→ win $500",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 53.7,
+     "y": 126,
+     "text": "per ticket",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 126,
+     "text": "→ 500 ÷ 1,000 = $0.50",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 111.2,
+     "y": 164,
+     "text": "or",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 164,
+     "text": "→ 500 × 0.001 = $0.50",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a smaller one: 1,000 tickets, one prize of \\$500. If you bought **every** ticket, you'd win exactly \\$500."
+    },
+    {
+     "md": "Spread over 1,000 tickets, that's **50 cents** each. No single ticket ever pays 50 cents. It's the average.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The same sum the other way around: prize × chance. This average is called the **expected value**. If a ticket costs \\$1, you lose 50 cents a ticket in the long run.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "raffle-q",
+   "type": "input",
+   "prompt": "A raffle has 200 tickets and one prize of \\${=p}. What is a ticket worth on average, in dollars?",
+   "answer": "=p/200",
+   "explain": "{=p} ÷ 200 = {=p/200}.",
+   "vars": {
+    "p": [
+     400,
+     1000,
+     600
+    ]
+   },
+   "unit": "dollars"
+  },
+  {
+   "id": "game",
+   "type": "scene",
+   "title": "Several outcomes",
+   "alt": "Working: a die game pays 12 dollars for a six and 3 for a five. 12 times one sixth is 2, 3 times one sixth is 0.50, total 2.50.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 18.9,
+     "y": 40,
+     "text": "roll a die: 6 pays $12, 5 pays $3",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 96.5,
+     "y": 88,
+     "text": "a 6",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 88,
+     "text": "→ 12 × 1/6 = 2.00",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 96.8,
+     "y": 126,
+     "text": "a 5",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 126,
+     "text": "→ 3 × 1/6 = 0.50",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 63.4,
+     "y": 164,
+     "text": "the rest",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 164,
+     "text": "→ 0",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 49.7,
+     "y": 202,
+     "text": "expected",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 202,
+     "text": "→ $2.50 a roll",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "With several outcomes, multiply each payout by its chance. A 6 pays \\$12, one time in six: worth \\$2."
+    },
+    {
+     "md": "A 5 pays \\$3, one time in six: 50 cents. The rest pay nothing.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Add them: **\\$2.50** a roll. If it costs \\$3 to play, the house earns 50 cents a roll. One night anything can happen. Over a million rolls, it's as steady as a salary.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coin-game",
+   "type": "input",
+   "prompt": "Heads wins you \\$10. Tails loses you \\$4. What is the expected value of one flip, in dollars?",
+   "answer": 3,
+   "explain": "10 × ½ = 5, and −4 × ½ = −2. Together, 3.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "Each outcome happens half the time: 5 − 2."
+    }
+   ]
+  },
+  {
+   "id": "meaning",
+   "type": "choice",
+   "prompt": "A bet has an expected value of −\\$0.50. What does that mean?",
+   "options": [
+    "In the long run you lose 50 cents a play",
+    "You will lose exactly 50 cents this time",
+    "You have no chance at all of winning"
+   ],
+   "answer": 0,
+   "explain": "It's a long-run average.",
+   "feedback": [
+    null,
+    "This one play might win or lose something else entirely.",
+    "You can. Just not often enough to pay for the rest."
+   ],
+   "review": false
+  },
+  {
+   "id": "big",
+   "type": "scene",
+   "title": "Now the big one",
+   "alt": "Working: 100 million divided by 292 million is about 34 cents. Small prizes add about 32 cents. So a 2 dollar ticket is worth about 66 cents.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 67.8,
+     "y": 60,
+     "text": "jackpot",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 60,
+     "text": "→ 100 ÷ 292 ≈ $0.34",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 29.4,
+     "y": 98,
+     "text": "small prizes",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 98,
+     "text": "→ about $0.32",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 81.2,
+     "y": 136,
+     "text": "worth",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 136,
+     "text": "→ about $0.66",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 85.3,
+     "y": 174,
+     "text": "price",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 174,
+     "text": "→ $2.00",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The jackpot: 100 million × 1/292 million is about **34 cents**."
+    },
+    {
+     "md": "All the smaller prizes add about 32 cents. So a \\$2 ticket is worth about **66 cents**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "When the jackpot passes about \\$500 million, the sum seems to reach \\$2. But taxes take a share, and at that size many people play and winners **split** it. It rarely gets there.",
+     "set": {
+      "r": {
+       "text": "a dream with a $1.34 cover charge"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fair",
+   "type": "graph",
+   "md": "A raffle sells 500 tickets at \\$5 each. **Set the prize that makes the raffle exactly fair:** a ticket worth what it costs.",
+   "x": [
+    -180,
+    3300
+   ],
+   "y": [
+    -0.9,
+    7.4
+   ],
+   "gridX": 500,
+   "gridY": 1,
+   "xLabel": "prize",
+   "yLabel": "worth",
+   "params": [
+    {
+     "name": "p",
+     "label": "prize",
+     "min": 0,
+     "max": 3000,
+     "value": 500,
+     "snap": 100
+    }
+   ],
+   "plots": [
+    {
+     "name": "v",
+     "expr": "x/500",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "3200"
+     ]
+    },
+    {
+     "expr": "5",
+     "color": "#A9D8F5",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": "p",
+     "y": "v(p)",
+     "color": "#FFD98F",
+     "drag": "p",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "a ticket is worth $",
+     "expr": "v(p)",
+     "digits": 2
+    }
+   ],
+   "goal": {
+    "expr": "v(p)",
+    "equals": 5,
+    "tolerance": 0.05,
+    "text": "Worth exactly $5"
+   },
+   "explain": "500 × 5 = 2,500: the raffle pays out everything it takes in. Real ones keep some."
+  },
+  {
+   "id": "insure",
+   "type": "scene",
+   "title": "When a losing bet is wise",
+   "alt": "Fire insurance costs 1,000 dollars a year; the expected loss is 500. It loses money on average but avoids a ruinous loss.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M34 44H306Q316 44 316 54V80Q316 90 306 90H34Q24 90 24 80V54Q24 44 34 44Z",
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 72.8,
+     "text": "insurance: $1,000 a year",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M34 104H306Q316 104 316 114V140Q316 150 306 150H34Q24 150 24 140V114Q24 104 34 104Z",
+     "color": "coral"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 132.8,
+     "text": "fire: $500,000 × 1/1,000 = $500",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your house would cost \\$500,000 to rebuild, and burns down 1 year in 1,000. The expected loss is \\$500 a year. Insurance costs \\$1,000. So it's a bad bet?"
+    },
+    {
+     "md": "On average, yes. But you only live once, not a thousand times. Losing \\$500 more a year is fine. Losing everything isn't. Averages leave out **how bad** the worst case is.",
+     "set": {
+      "r": {
+       "text": "average isn't everything"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "insure-q",
+   "type": "choice",
+   "prompt": "By expected value, which of these is worth insuring yourself?",
+   "options": [
+    "A \\$20 toaster: just replace it",
+    "Your house",
+    "A medical emergency abroad"
+   ],
+   "answer": 0,
+   "explain": "Skip insurance for losses you can easily absorb. On average you come out ahead.",
+   "feedback": [
+    null,
+    "A total loss would ruin most people, so the average isn't the point.",
+    "Bills like that can be ruinous. Pay a bit extra to be safe."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Expected value = each {{payout}} × its {{chance}}, all added up. It's the {{average}} result over many plays.",
+   "distractors": [
+    "price",
+    "best"
+   ],
+   "explain": "What it's worth in the long run.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A \\$2 ticket, a \\$100 million jackpot, 1 chance in 292 million. Is it worth \\$2?",
+   "options": [
+    "No, it's worth about 66 cents with all prizes counted",
+    "Yes, because 100 million is far more than 2",
+    "It's worth nothing, since you'll never win"
+   ],
+   "answer": 0,
+   "explain": "34 cents of jackpot and about 32 of smaller prizes.",
+   "feedback": [
+    null,
+    "Multiply by the chance first: about 34 cents.",
+    "Someone does win. On average that's worth cents, not zero."
+   ],
+   "review": false,
+   "label": "Back to the ticket"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 10% chance of winning \\$50 is worth how much on average?",
+   "answer": 5,
+   "explain": "50 × 0.1.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Roll a die and win its number in dollars. What is the average win?",
+   "answer": 3.5,
+   "explain": "(1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21 ÷ 6.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A casino game has an expected value of −5 cents per dollar. Who profits in the long run?",
+   "options": [
+    "The casino, almost surely",
+    "Skilled players",
+    "It's even"
+   ],
+   "answer": 0,
+   "explain": "Millions of plays average out.",
+   "feedback": [
+    null,
+    "In a pure game of chance there's no skill to use.",
+    "Minus 5 cents, every dollar."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "1 flight in 50 is canceled, costing you \\$300. What is the average cost per flight?",
+   "answer": 6,
+   "explain": "300 ÷ 50.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "The expected value is the most likely result.",
+   "answer": false,
+   "explain": "A raffle ticket worth 50 cents on average never pays 50 cents.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Bet A: a sure \\$40. Bet B: a 50% chance of \\$100. Which has the higher expected value?",
+   "options": [
+    "B, at \\$50",
+    "A, at \\$40",
+    "They're equal"
+   ],
+   "answer": 0,
+   "explain": "100 × ½ = 50. Though a sure \\$40 may still suit you.",
+   "feedback": [
+    null,
+    "40 is less than 50.",
+    "100 × ½ is 50."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "An extended warranty costs \\$60. One in 10 needs a \\$200 repair. What is the warranty worth on average?",
+   "answer": 20,
+   "explain": "200 × 1/10.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,599 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "drip",
+   "type": "scene",
+   "title": "Drip. Drip. Drip.",
+   "alt": "A faucet with a drop falling from it into a bucket.",
+   "items": [
+    {
+     "id": "fc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 200V90Q60 50 110 50H170Q196 50 196 80V96",
+     "color": "slate",
+     "line": 26
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 60,
+     "y": 70,
+     "d": "M-19 -7H19Q25 -7 25 -1V1Q25 7 19 7H-19Q-25 7 -25 1V-1Q-25 -7 -19 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "drop",
+     "x": 196,
+     "y": 124,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M158 200H236Q244 200 244 208V238Q244 246 236 246H158Q150 246 150 238V208Q150 200 158 200Z",
+     "color": "sky"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 280,
+     "y": 130,
+     "text": "1 drip a second",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "A faucet that drips once a second wastes more than 3,000 gallons a year.",
+     "set": {
+      "d": {
+       "y": 180
+      }
+     }
+    },
+    {
+     "md": "Turning the handle harder doesn't help for long. It wears out the very part that's failing.",
+     "set": {
+      "l": {
+       "text": "Harder?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inside",
+   "type": "scene",
+   "title": "What stops the water",
+   "alt": "A cut through a faucet valve. A rubber washer presses on a seat. When worn, water slips past.",
+   "items": [
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 250V176",
+     "color": "slate",
+     "line": 40
+    },
+    {
+     "id": "inw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 250V182",
+     "color": "mint",
+     "line": 24
+    },
+    {
+     "id": "ou",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 140H320",
+     "color": "slate",
+     "line": 30
+    },
+    {
+     "id": "ouw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 140H320",
+     "color": "mint",
+     "line": 14,
+     "o": 0
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M134 112H206Q216 112 216 122V168Q216 178 206 178H134Q124 178 124 168V122Q124 112 134 112Z",
+     "color": "slate"
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M142 122H198Q204 122 204 128V168Q204 174 198 174H142Q136 174 136 168V128Q136 122 142 122Z",
+     "color": "ink"
+    },
+    {
+     "id": "ws",
+     "shape": "path",
+     "x": 170,
+     "y": 164,
+     "d": "M-20 -6H20Q25 -6 25 -1V1Q25 6 20 6H-20Q-25 6 -25 1V-1Q-25 -6 -20 -6Z",
+     "color": "coral"
+    },
+    {
+     "id": "sm",
+     "shape": "path",
+     "x": 170,
+     "y": 96,
+     "d": "M-2 -60H2Q6 -60 6 -56V56Q6 60 2 60H-2Q-6 60 -6 56V-56Q-6 -60 -2 -60Z",
+     "color": "white"
+    },
+    {
+     "id": "hn",
+     "shape": "path",
+     "x": 170,
+     "y": 34,
+     "d": "M-36 -7H36Q42 -7 42 -1V1Q42 7 36 7H-36Q-42 7 -42 1V-1Q-42 -7 -36 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "nk",
+     "shape": "ball",
+     "x": 190,
+     "y": 166,
+     "r": 5,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "lk",
+     "shape": "flow",
+     "x": 194,
+     "y": 160,
+     "to": [
+      100,
+      -20
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 66,
+     "y": 168,
+     "text": "Rubber",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 66,
+     "y": 220,
+     "text": "Water in",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Inside every faucet, something soft presses against something hard. Here, a rubber washer sits on the pipe's opening."
+    },
+    {
+     "md": "Open the handle and it lifts. Water flows.",
+     "set": {
+      "ws": {
+       "y": 144
+      },
+      "sm": {
+       "y": 76
+      },
+      "hn": {
+       "y": 14
+      },
+      "ouw": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "After years, the rubber is worn. Even closed, a little gets past. **Replace the soft part and the drip stops.**",
+     "ask": "My faucet has one lever.",
+     "more": "Most newer faucets use a **cartridge** instead: one plug-in piece with its rubber seals built in. You pull out the old one and push in the same model. The idea is the same.",
+     "set": {
+      "ws": {
+       "y": 164
+      },
+      "sm": {
+       "y": 96
+      },
+      "hn": {
+       "y": 34
+      },
+      "ouw": {
+       "o": 0
+      },
+      "nk": {
+       "o": 1
+      },
+      "lk": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "soft",
+   "type": "choice",
+   "prompt": "Why does the faucet drip even when it's closed?",
+   "options": [
+    "The soft seal is worn",
+    "The water pressure rose",
+    "The spout is dirty"
+   ],
+   "answer": 0,
+   "explain": "Rubber hardens and wears. Water finds the gap.",
+   "feedback": [
+    null,
+    "Pressure pushes harder at the gap, but a good seal holds it.",
+    "A dirty spout sprays sideways. It doesn't drip."
+   ],
+   "pic": {
+    "scene": "inside",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "nk": {
+     "o": 1
+    },
+    "lk": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "lever",
+   "type": "choice",
+   "prompt": "Your faucet has a single lever. What's probably inside?",
+   "options": [
+    "A cartridge",
+    "A wheel valve",
+    "Two washers and a spring clock"
+   ],
+   "answer": 0,
+   "explain": "One piece with its seals built in. Match the brand and model.",
+   "feedback": [
+    null,
+    "That's the big shutoff kind, not a faucet part.",
+    "No such thing. A cartridge does it all."
+   ]
+  },
+  {
+   "id": "work",
+   "type": "scene",
+   "title": "The job, without the disaster",
+   "alt": "A sink with a rag in the drain, two closed stop valves below, and parts laid out in a row.",
+   "items": [
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M68 100H272Q280 100 280 108V118Q280 126 272 126H68Q60 126 60 118V108Q60 100 68 100Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 126V180",
+     "color": "mint",
+     "line": 10
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 126V180",
+     "color": "mint",
+     "line": 10
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "x": 120,
+     "y": 190,
+     "d": "M-16 -5H16Q20 -5 20 -1V1Q20 5 16 5H-16Q-20 5 -20 1V-1Q-20 -5 -16 -5Z",
+     "color": "amber"
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "x": 220,
+     "y": 190,
+     "d": "M-16 -5H16Q20 -5 20 -1V1Q20 5 16 5H-16Q-20 5 -20 1V-1Q-20 -5 -16 -5Z",
+     "color": "amber"
+    },
+    {
+     "id": "lv",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "Hot and cold stop valves",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "rg",
+     "shape": "path",
+     "x": 170,
+     "y": 98,
+     "d": "M-19 -9H19Q27 -9 27 -1V1Q27 9 19 9H-19Q-27 9 -27 1V-1Q-27 -9 -19 -9Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "lr",
+     "shape": "text",
+     "x": 170,
+     "y": 76,
+     "text": "Rag in the drain",
+     "size": 14,
+     "o": 0,
+     "color": "sky"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 80,
+     "y": 40,
+     "d": "M-11 -6H11Q15 -6 15 -2V2Q15 6 11 6H-11Q-15 6 -15 2V-2Q-15 -6 -11 -6Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 130,
+     "y": 40,
+     "d": "M-4 -8H4Q8 -8 8 -4V4Q8 8 4 8H-4Q-8 8 -8 4V-4Q-8 -8 -4 -8Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "path",
+     "x": 176,
+     "y": 40,
+     "d": "M-13 -5H13Q17 -5 17 -1V1Q17 5 13 5H-13Q-17 5 -17 1V-1Q-17 -5 -13 -5Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "p4",
+     "shape": "path",
+     "x": 226,
+     "y": 40,
+     "d": "M-4 -7H4Q10 -7 10 -1V1Q10 7 4 7H-4Q-10 7 -10 1V-1Q-10 -7 -4 -7Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "lp",
+     "shape": "text",
+     "x": 170,
+     "y": 16,
+     "text": "Laid out in order",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Close **both** stop valves under the sink. Then open the faucet to let the pressure out."
+    },
+    {
+     "md": "Put a rag in the drain. The one screw you drop will head straight for it.",
+     "set": {
+      "rg": {
+       "o": 1
+      },
+      "lr": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Take a photo at every stage, and lay the parts in a row as they come off. Then take the old washer or cartridge to the store and match it.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "p4": {
+       "o": 1
+      },
+      "lp": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the repair in order.",
+   "items": [
+    "Close both stop valves",
+    "Open the faucet to release the pressure",
+    "Put a rag in the drain",
+    "Take out the worn part",
+    "Match it at the store",
+    "Put it back together and open the valves slowly"
+   ],
+   "explain": "Slowly, so that you can stop at the first sign of a leak."
+  },
+  {
+   "id": "forgot",
+   "type": "choice",
+   "prompt": "You closed the valves and the faucet still runs a little when opened. Why open it at all?",
+   "options": [
+    "To let out the pressure in the pipe",
+    "To check the color of the water",
+    "To rinse the drain before you start"
+   ],
+   "answer": 0,
+   "explain": "Take it apart under pressure and you get a face full of water.",
+   "feedback": [
+    null,
+    "The color tells you nothing here.",
+    "The drain doesn't matter for this."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A drip means a worn {{seal}}. Shut off the water {{below}} the sink, block the {{drain}}, and match the part.",
+   "distractors": [
+    "handle",
+    "window"
+   ],
+   "explain": "It's nearly always the soft part."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It drips. Turn the handle harder?",
+   "options": [
+    "No, that wears the seal faster",
+    "Yes, until the drip stops",
+    "Yes, but only for the night"
+   ],
+   "answer": 0,
+   "explain": "More force crushes the worn rubber against the seat.",
+   "feedback": [
+    null,
+    "It stops for a day, then drips worse.",
+    "The seal doesn't know what time it is."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "hot",
+   "type": "choice",
+   "prompt": "The spout drips, and the drips are hot. Which side is worn?",
+   "options": [
+    "The hot side",
+    "The cold side",
+    "Both"
+   ],
+   "answer": 0,
+   "explain": "With two handles, the temperature tells you which seal to change.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "showerhead",
+   "type": "choice",
+   "prompt": "A shower drips for a minute after you turn it off, then stops. Is something broken?",
+   "options": [
+    "No, the pipe is just emptying",
+    "Yes, replace the cartridge",
+    "Yes, the drain is clogged"
+   ],
+   "answer": 0,
+   "explain": "Water left above the valve runs out. Only a drip that never ends is a worn seal.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weak",
+   "type": "choice",
+   "prompt": "The faucet doesn't drip, but the stream is weak. Where do you look first?",
+   "options": [
+    "The screen at the tip",
+    "The drain below it",
+    "The seal in the handle"
+   ],
+   "answer": 0,
+   "explain": "The little screen, called an aerator, catches grit. Unscrew it and rinse it.",
+   "feedback": [
+    null,
+    "The drain takes water away. It can't weaken the stream.",
+    "A worn seal lets water through, it doesn't hold it back."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "photo",
+   "type": "choice",
+   "prompt": "Why take photos as you go?",
+   "options": [
+    "To put it back in the right order",
+    "To show the store how old it is",
+    "To prove it was already broken"
+   ],
+   "answer": 0,
+   "explain": "A cartridge that goes in the wrong way around can swap hot and cold.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stuck",
+   "type": "choice",
+   "prompt": "The stop valve under the sink won't close. What now?",
+   "options": [
+    "Use the main valve",
+    "Work quickly",
+    "Skip the washer"
+   ],
+   "answer": 0,
+   "explain": "Then replace the stuck stop valve too.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "freezer",
+   "type": "truefalse",
+   "prompt": "A refrigerator door that won't seal is the same kind of problem: a worn soft part.",
+   "answer": true,
+   "explain": "Doors, jars, faucets: a soft ring against something hard.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,807 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "phone",
+   "type": "scene",
+   "title": "Tuesday, 9:14 p.m.",
+   "alt": "A phone with a message: tap water poisoned, pass it on.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 8H230Q250 8 250 28V224Q250 244 230 244H110Q90 244 90 224V28Q90 8 110 8Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M116 40H224Q238 40 238 54V176Q238 190 224 190H116Q102 190 102 176V54Q102 40 116 40Z",
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 62,
+     "text": "Aunt Carol",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "⚠ URGENT",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "Tap water poisoned!",
+     "size": 13
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "My friend's a nurse.",
+     "size": 12
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 154,
+     "text": "TV says NOTHING.",
+     "size": 12
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 176,
+     "text": "Send to everyone!",
+     "size": 13
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "forwarded many times",
+     "size": 11,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're on the sofa. Your aunt writes. Twelve people in the family group have already answered: “Oh no!!” “Passed it on!”"
+    },
+    {
+     "md": "Your heart beats faster. Your thumb is over **Forward**. What now? Take it apart."
+    }
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "What's the message's strongest tool?",
+   "options": [
+    "Fear and hurry, so that you don't think",
+    "Good evidence that you can look up easily",
+    "A very careful and complete description"
+   ],
+   "answer": 0,
+   "explain": "If you feel an urge to act **at once**, that's precisely when to breathe.",
+   "feedback": [
+    null,
+    "There isn't any.",
+    "No time, no place, no name."
+   ],
+   "pic": {
+    "scene": "phone",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "parts",
+   "type": "match",
+   "prompt": "Which trick is which?",
+   "pairs": [
+    [
+     "“My friend's a nurse”",
+     "Source you can't check"
+    ],
+    [
+     "“TV says nothing”",
+     "No proof becomes proof"
+    ],
+    [
+     "Twelve have replied “Oh no!”",
+     "Everybody else believes it"
+    ],
+    [
+     "“Send to everyone!”",
+     "Rumor builds its own loop"
+    ]
+   ],
+   "explain": "Each has its own lesson. All in five lines."
+  },
+  {
+   "id": "silent",
+   "type": "choice",
+   "prompt": "“TV says NOTHING.” What's more likely?",
+   "options": [
+    "There's nothing to it",
+    "Every station is in on it",
+    "Nobody works on a Tuesday"
+   ],
+   "answer": 0,
+   "explain": "Poisoned water would be the story of the year. Thousands of people would have to keep quiet.",
+   "feedback": [
+    null,
+    "Even eight people can't keep a secret.",
+    "No."
+   ],
+   "pic": {
+    "scene": "phone",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "check2",
+   "type": "choice",
+   "prompt": "What do you do first?",
+   "options": [
+    "Leave the app, look at the water utility's page",
+    "Read the message a second and a third time over",
+    "Ask in the group whether anyone else believes it"
+   ],
+   "answer": 0,
+   "explain": "Read sideways. It takes a minute: “No incidents. The rumor's been going around since 2019, in five countries.”",
+   "feedback": [
+    null,
+    "It doesn't get any truer.",
+    "They've all got it from the same source."
+   ],
+   "review": false
+  },
+  {
+   "id": "base",
+   "type": "choice",
+   "prompt": "Before you look: how often have messages like this one been true so far?",
+   "options": [
+    "Almost never",
+    "About half of them",
+    "Almost always"
+   ],
+   "answer": 0,
+   "explain": "The base rate. If there's a real danger, the city warns you with a siren, an app and the radio.",
+   "feedback": [
+    null,
+    "Count your last ten.",
+    "Count your last ten."
+   ],
+   "review": false
+  },
+  {
+   "id": "spread",
+   "type": "scene",
+   "title": "What one minute does",
+   "alt": "A tree: one, three, nine, twenty-seven messages; cutting one branch.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "ball",
+     "x": 170,
+     "y": 30,
+     "r": 9,
+     "color": "coral"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 30L60 86",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 60,
+     "y": 86,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 30L170 86",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 170,
+     "y": 86,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 30L280 86",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 280,
+     "y": 86,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 86L28.0 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c0",
+     "shape": "ball",
+     "x": 28.0,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 86L63.5 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 63.5,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 86L99.0 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 99.0,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 86L134.5 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 134.5,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 86L170.0 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c4",
+     "shape": "ball",
+     "x": 170.0,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 86L205.5 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c5",
+     "shape": "ball",
+     "x": 205.5,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k6",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M280 86L241.0 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c6",
+     "shape": "ball",
+     "x": 241.0,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k7",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M280 86L276.5 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c7",
+     "shape": "ball",
+     "x": 276.5,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "k8",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M280 86L312.0 142",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "c8",
+     "shape": "ball",
+     "x": 312.0,
+     "y": 142,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "e",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 18,
+     "max": 18,
+     "at": [
+      [
+       16.0,
+       192
+      ],
+      [
+       27.9,
+       192
+      ],
+      [
+       39.7,
+       192
+      ],
+      [
+       51.5,
+       192
+      ],
+      [
+       63.4,
+       192
+      ],
+      [
+       75.2,
+       192
+      ],
+      [
+       87.1,
+       192
+      ],
+      [
+       99.0,
+       192
+      ],
+      [
+       110.8,
+       192
+      ],
+      [
+       229.3,
+       192
+      ],
+      [
+       241.2,
+       192
+      ],
+      [
+       253.0,
+       192
+      ],
+      [
+       264.9,
+       192
+      ],
+      [
+       276.7,
+       192
+      ],
+      [
+       288.6,
+       192
+      ],
+      [
+       300.4,
+       192
+      ],
+      [
+       312.2,
+       192
+      ],
+      [
+       324.1,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "e2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 4,
+     "n": 9,
+     "max": 9,
+     "at": [
+      [
+       122.6,
+       192
+      ],
+      [
+       134.5,
+       192
+      ],
+      [
+       146.3,
+       192
+      ],
+      [
+       158.2,
+       192
+      ],
+      [
+       170.0,
+       192
+      ],
+      [
+       181.9,
+       192
+      ],
+      [
+       193.8,
+       192
+      ],
+      [
+       205.6,
+       192
+      ],
+      [
+       217.4,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "1 → 3 → 9 → 27",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Everyone sends it to three. After ten rounds that's **59,000**. After fifteen, 14 million."
+    },
+    {
+     "md": "You don't. With you, a whole **branch** is missing.",
+     "set": {
+      "l1": {
+       "o": 0.12
+      },
+      "b1": {
+       "o": 0.12
+      },
+      "k3": {
+       "o": 0.12
+      },
+      "k4": {
+       "o": 0.12
+      },
+      "k5": {
+       "o": 0.12
+      },
+      "c3": {
+       "o": 0.12
+      },
+      "c4": {
+       "o": 0.12
+      },
+      "c5": {
+       "o": 0.12
+      },
+      "e2": {
+       "o": 0.12
+      },
+      "n": {
+       "text": "one person, 13 fewer here"
+      }
+     }
+    },
+    {
+     "md": "Researchers at MIT followed 126,000 stories on Twitter. False ones spread farther and **faster** than true ones. Not mainly because of robots. Because of **people**: false news is newer and more surprising."
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "type": "choice",
+   "prompt": "What do you achieve by **not** forwarding it?",
+   "options": [
+    "You take a whole branch off",
+    "Nothing, one person's too few",
+    "You make it more interesting"
+   ],
+   "answer": 0,
+   "explain": "And it's the cheapest good deed of the day.",
+   "feedback": [
+    null,
+    "Each branch starts with one person.",
+    "No."
+   ],
+   "pic": {
+    "scene": "spread",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "aunt",
+   "type": "choice",
+   "prompt": "And Aunt Carol? How do you write to her?",
+   "options": [
+    "“That scared me too! I looked it up, it's not true”",
+    "“How can anyone with a brain fall for such rubbish?”",
+    "“HA HA” to the whole group, with a laughing face"
+   ],
+   "answer": 0,
+   "explain": "Leave her a way out. And tell the group, kindly: some are waiting for one ally.",
+   "feedback": [
+    null,
+    "Then she'll defend it.",
+    "See the orange, and the jerk in the parking lot."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Strong feeling: {{stop}}. Then {{sideways}}: who says so, and who else? Then answer {{kindly}}.",
+   "distractors": [
+    "share",
+    "loudly",
+    "upward"
+   ],
+   "explain": "Stop, sideways, kindly. One minute."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Is it impossible that the water's poisoned?",
+   "options": [
+    "No, only very unlikely, until something new turns up",
+    "Yes, that sort of thing never happens anywhere at all",
+    "No, and so I should pass it on just to be on the safe side"
+   ],
+   "answer": 0,
+   "explain": "In Flint, Michigan, there really was lead in the water. How did it come out? Through measurements, by name, that anybody could check.",
+   "feedback": [
+    null,
+    "Flint, 2014.",
+    "“Just in case” is how all of them spread."
+   ],
+   "label": "Back to the sofa"
+  },
+  {
+   "id": "pic2",
+   "type": "choice",
+   "prompt": "A photo shows a shark on a flooded highway. What do you do?",
+   "options": [
+    "Search for the picture: where was it first?",
+    "Zoom in until you can count all of its teeth",
+    "Send it on, with “no idea if this is real”"
+   ],
+   "answer": 0,
+   "explain": "It's turned up in every flood since 2011. Cut out and pasted in.",
+   "feedback": [
+    null,
+    "Fakes have teeth, too.",
+    "The others only see the shark."
+   ],
+   "variants": [
+    {
+     "prompt": "A video shows a politician saying something outrageous. It's 9 seconds long. First question?",
+     "options": [
+      "What came before and after?",
+      "How many likes does it have?",
+      "Which phone was it shot on?"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "No.",
+      "No."
+     ],
+     "explain": "Nine seconds of an hour. Half a picture's quickly made."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ai",
+   "type": "choice",
+   "prompt": "Your mother calls, crying. She needs money, at once, and nobody may know. It's her voice. What do you do?",
+   "options": [
+    "Hang up, and call her usual number",
+    "Send the money, for it's her voice",
+    "Ask her what the weather's like there"
+   ],
+   "answer": 0,
+   "explain": "Voices can be copied today. Hurry plus secrecy is the pattern. Agree on a family code word.",
+   "feedback": [
+    null,
+    "A few seconds of recording are enough.",
+    "A machine can answer that as well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "agree",
+   "type": "choice",
+   "prompt": "A post you **agree** with is going viral. How strictly do you check it?",
+   "options": [
+    "Just as strictly, or even more so",
+    "Not at all, since it's obviously true",
+    "Only if somebody complains about it"
+   ],
+   "answer": 0,
+   "explain": "That's where the guard is asleep.",
+   "feedback": [
+    null,
+    "That's what the others think about theirs.",
+    "Then it's all around the world."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "truth",
+   "type": "choice",
+   "prompt": "If you only say “It's not true,” what sticks?",
+   "options": [
+    "Often the rumor",
+    "Often the word “not”",
+    "Nothing whatsoever"
+   ],
+   "answer": 0,
+   "explain": "Better: say first what's **right**. “The water's fine, says the utility. The message is from 2019.”",
+   "feedback": [
+    null,
+    "The word gets lost first.",
+    "Something always sticks."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cyn",
+   "type": "choice",
+   "prompt": "“You can't believe anything any more!” Why's that a trap as well?",
+   "options": [
+    "Then the liar is worth as much as the lab",
+    "It's right, and that's why it's not a trap",
+    "Whoever believes nothing can't be fooled"
+   ],
+   "answer": 0,
+   "explain": "Trust the right ones **more**, not everyone less.",
+   "feedback": [
+    null,
+    "Measurements exist.",
+    "They'll believe the loudest one in the end."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bots",
+   "type": "truefalse",
+   "prompt": "False news spreads mainly because of robots.",
+   "answer": false,
+   "explain": "In the MIT study, people did it. That's good news: you can do something.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

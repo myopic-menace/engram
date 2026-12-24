@@ -1,0 +1,591 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "mine",
+   "type": "scene",
+   "title": "A flooded mine",
+   "alt": "A mine shaft with water at the bottom and a pump on top.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 90H316Q320 90 320 94V236Q320 240 316 240H24Q20 240 20 236V94Q20 90 24 90Z",
+     "color": "slate",
+     "o": 0.35
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M152 90H188Q190 90 190 92V238Q190 240 188 240H152Q150 240 150 238V92Q150 90 152 90Z",
+     "color": "ink"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M152 190H188Q190 190 190 192V238Q190 240 188 240H152Q150 240 150 238V192Q150 190 152 190Z",
+     "color": "sky"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 56,
+     "d": "M-6 34V-18H-2V-30H4V-18H8V-6H24V2H8V34ZM-22 -34L6 -26L4 -20L-24 -28ZM20 4H26V10H20Z",
+     "color": "sand",
+     "s": 1
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 70,
+     "y": 170,
+     "text": "coal",
+     "size": 15
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 270,
+     "y": 170,
+     "text": "coal",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 256,
+     "text": "",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "England, 1700. The forests are used up, so people burn **coal**. The deeper they dig, the more water runs into the mines."
+    },
+    {
+     "md": "In 1712 Thomas Newcomen builds an engine that pumps it out with steam. It's huge, slow, and eats **mountains of coal**.",
+     "set": {
+      "w": {
+       "o": 0.2
+      },
+      "t": {
+       "text": "99% of the heat is wasted"
+      }
+     }
+    },
+    {
+     "md": "Nobody else in the world would've wanted such a thing. Here it stands **on top of** the coal. Fuel's nearly free."
+    }
+   ]
+  },
+  {
+   "id": "silly",
+   "type": "choice",
+   "prompt": "Newcomen's engine wasted 99% of the heat. Why did it sell anyway?",
+   "options": [
+    "At a coal mine, fuel cost almost nothing",
+    "The buyers didn't know that it was bad",
+    "The king had ordered each mine to buy one"
+   ],
+   "answer": 0,
+   "explain": "A bad machine in the right place. Later it got good, **because** it was in use.",
+   "feedback": [
+    null,
+    "They knew exactly. Shoveling it in was their job.",
+    "No."
+   ],
+   "pic": {
+    "scene": "mine",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "wages",
+   "type": "scene",
+   "title": "Would you buy this machine?",
+   "alt": "Two countries. In Britain work is dear and coal cheap; in India the reverse.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 60,
+     "y": 190,
+     "d": "M-12.0 -120H12.0Q20.0 -120 20.0 -112V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-112Q-20.0 -120 -12.0 -120Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 106,
+     "y": 190,
+     "d": "M-12.0 -30H12.0Q20.0 -30 20.0 -22V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-22Q-20.0 -30 -12.0 -30Z",
+     "color": "slate"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 234,
+     "y": 190,
+     "d": "M-12.0 -34H12.0Q20.0 -34 20.0 -26V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-26Q-20.0 -34 -12.0 -34Z",
+     "color": "sky"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 280,
+     "y": 190,
+     "d": "M-12.0 -110H12.0Q20.0 -110 20.0 -102V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-102Q-20.0 -110 -12.0 -110Z",
+     "color": "slate"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 60,
+     "y": 206,
+     "text": "wages",
+     "size": 13
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 106,
+     "y": 206,
+     "text": "coal",
+     "size": 13
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 234,
+     "y": 206,
+     "text": "wages",
+     "size": 13
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 280,
+     "y": 206,
+     "text": "coal",
+     "size": 13
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 83,
+     "y": 232,
+     "text": "Britain",
+     "size": 16
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 257,
+     "y": 232,
+     "text": "India",
+     "size": 16
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 83,
+     "y": 48,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 257,
+     "y": 48,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A machine replaces **workers** and eats **coal**. When is that worth it?"
+    },
+    {
+     "md": "In Britain wages are high and coal is cheap. **Buy it**.",
+     "set": {
+      "q": {
+       "text": "Buy!"
+      }
+     }
+    },
+    {
+     "md": "In India or China, wages are low and coal is far away. The same machine would lose money. **Not** buying is just as clever.",
+     "set": {
+      "r": {
+       "text": "Don't."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clever",
+   "type": "choice",
+   "prompt": "“The British were simply more inventive.” What does this picture say?",
+   "options": [
+    "Others had good reasons not to build it",
+    "Others were too proud to use machines",
+    "Others had never heard of any machines"
+   ],
+   "answer": 0,
+   "explain": "Steam was known in ancient Greece, as a toy. There, a machine that saved work saved nothing.",
+   "feedback": [
+    null,
+    "Not needed as an explanation.",
+    "India and China had long had clever ones."
+   ],
+   "pic": {
+    "scene": "wages",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "Then it feeds itself",
+   "alt": "A circle: more coal, cheaper iron, better engines, railroads.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 44,
+     "d": "M-42.0 -16.0H42.0Q52.0 -16.0 52.0 -6.0V6.0Q52.0 16.0 42.0 16.0H-42.0Q-52.0 16.0 -52.0 6.0V-6.0Q-52.0 -16.0 -42.0 -16.0Z",
+     "color": "slate",
+     "o": 0.9
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 49,
+     "text": "More coal",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 278,
+     "y": 130,
+     "d": "M-44.0 -16.0H44.0Q54.0 -16.0 54.0 -6.0V6.0Q54.0 16.0 44.0 16.0H-44.0Q-54.0 16.0 -54.0 6.0V-6.0Q-54.0 -16.0 -44.0 -16.0Z",
+     "color": "sand",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 278,
+     "y": 135,
+     "text": "Cheaper iron",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 216,
+     "d": "M-49.0 -16.0H49.0Q59.0 -16.0 59.0 -6.0V6.0Q59.0 16.0 49.0 16.0H-49.0Q-59.0 16.0 -59.0 6.0V-6.0Q-59.0 -16.0 -49.0 -16.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 170,
+     "y": 221,
+     "text": "Better engines",
+     "size": 14
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 60,
+     "y": 130,
+     "d": "M-38.0 -16.0H38.0Q48.0 -16.0 48.0 -6.0V6.0Q48.0 16.0 38.0 16.0H-38.0Q-48.0 16.0 -48.0 6.0V-6.0Q-48.0 -16.0 -38.0 -16.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 60,
+     "y": 135,
+     "text": "Railroads",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M216.9 59.4L221.7 61.5L226.3 63.9L230.8 66.5L235 69.2L239.1 72.2L243 75.3L246.6 78.6L250 82L253.2 85.6L256.1 89.3L258.8 93.1L261.2 97.1L263.3 101.1L265.1 105.3M267.1 94.5L265.1 105.3L255.7 99.5",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M264 157.4L262.2 160.9L260.3 164.4L258.2 167.7L255.8 171L253.3 174.2L250.6 177.3L247.7 180.3L244.6 183.2L241.4 186L238 188.6L234.5 191.2L230.8 193.5L226.9 195.8L223 197.8M233.9 199.1L223 197.8L228.1 188.1",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M117 197.8L113.1 195.8L109.2 193.5L105.5 191.2L102 188.6L98.6 186L95.4 183.2L92.3 180.3L89.4 177.3L86.7 174.2L84.2 171L81.8 167.7L79.7 164.4L77.8 160.9L76 157.4M74.4 168.2L76 157.4L85.6 162.8",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M74.9 105.3L76.6 101.3L78.6 97.5L80.9 93.7L83.4 90L86.1 86.4L89.1 83L92.3 79.7L95.7 76.5L99.3 73.4L103.1 70.5L107.1 67.8L111.2 65.3L115.5 62.9L120 60.7M109.1 59.1L120 60.7L114.6 70.3",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The engine drains mines: more coal. More coal, cheaper **iron**. Cheaper iron, better engines."
+    },
+    {
+     "md": "James Watt's engine of 1769 uses a quarter of the coal. Now it pays **away from** the mine, too: in cotton mills, on ships, on rails.",
+     "set": {
+      "m": {
+       "text": "×4 better"
+      }
+     }
+    },
+    {
+     "md": "After 1850 an engine pays almost **everywhere**. What began as a pump in a wet hole changes every life on Earth.",
+     "set": {
+      "m": {
+       "text": "everywhere"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why3",
+   "type": "match",
+   "prompt": "What did Britain have, and what did it do?",
+   "pairs": [
+    [
+     "Coal near the coast",
+     "Cheap fuel, easily shipped"
+    ],
+    [
+     "High wages",
+     "A reason to replace workers"
+    ],
+    [
+     "Colonies",
+     "Cotton in, cloth out"
+    ],
+    [
+     "Patents, a strong parliament",
+     "Inventors could earn from it"
+    ]
+   ],
+   "explain": "Historians argue about which weighed most. Hardly anyone thinks it was just one."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "How the pump became a railroad.",
+   "items": [
+    "A pump at a coal mine",
+    "An engine that uses less coal",
+    "Engines in cotton mills",
+    "Engines light enough to roll"
+   ],
+   "explain": "From 1712 to 1825. A little over a hundred years, one improvement at a time."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A new thing starts where it {{pays}}, even if it's {{bad}}. In use it gets better, and then it pays {{everywhere}}.",
+   "distractors": [
+    "rains",
+    "nowhere"
+   ],
+   "explain": "Solar panels went the same way: first only on satellites, today the cheapest power in many places."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why didn't the Industrial Revolution begin in China?",
+   "options": [
+    "Coal lay far off, and work was cheap",
+    "People there weren't clever enough for it",
+    "It had begun there, but was kept a secret"
+   ],
+   "answer": 0,
+   "explain": "China had led for a thousand years. The mix of prices was wrong at the right moment.",
+   "feedback": [
+    null,
+    "You know the inventions.",
+    "No."
+   ],
+   "label": "Back to the mine"
+  },
+  {
+   "id": "robot",
+   "type": "choice",
+   "prompt": "Where do farms use picking robots first?",
+   "options": [
+    "Where workers are scarce and well paid",
+    "Where most workers will work for little",
+    "Where there's the least to be harvested"
+   ],
+   "answer": 0,
+   "explain": "The question's the same as in 1712.",
+   "feedback": [
+    null,
+    "There, the robot's too dear.",
+    "Then it hardly pays."
+   ],
+   "variants": [
+    {
+     "prompt": "The first cell phones cost 4,000 dollars and lasted half an hour. Who bought them, and why did it matter?",
+     "options": [
+      "A few who badly needed one, and paid for progress",
+      "Everybody, because people didn't mind the price",
+      "Nobody, and so they vanished for a hundred years"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "No.",
+      "They got better and cheaper."
+     ],
+     "explain": "Every new thing needs its coal mine."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "life",
+   "type": "choice",
+   "prompt": "Around 1840, factory workers in Manchester lived shorter lives than people in the country, although pay was higher. Why?",
+   "options": [
+    "Filth, smoke, crowding, 12-hour days",
+    "They ate too much meat and white bread",
+    "They were older when they moved there"
+   ],
+   "answer": 0,
+   "explain": "In the long run, everyone got richer. The first two generations paid for it.",
+   "feedback": [
+    null,
+    "Rather too little.",
+    "Most came young."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "child",
+   "type": "choice",
+   "prompt": "Children crawled under running machines. What ended it?",
+   "options": [
+    "Laws that people had to fight for",
+    "Machines that didn't need children",
+    "Owners who were ashamed of it"
+   ],
+   "answer": 0,
+   "explain": "1833: no one under nine in the textile mills, and inspectors to check. Slowly, step by step.",
+   "feedback": [
+    null,
+    "That helped later.",
+    "A few were."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "air2",
+   "type": "choice",
+   "prompt": "The coal burned back then still has an effect today. How?",
+   "options": [
+    "Part of its CO₂ is still in the air",
+    "The smoke is still over London",
+    "Coal grows back twice as fast"
+   ],
+   "answer": 0,
+   "explain": "A stock with a slow drain. Remember the tub.",
+   "feedback": [
+    null,
+    "That cleared.",
+    "It takes millions of years."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ludd",
+   "type": "choice",
+   "prompt": "The **Luddites** smashed weaving machines around 1812. What were they mainly afraid of?",
+   "options": [
+    "Losing their pay and their skilled trade",
+    "Ghosts that they thought lived in machines",
+    "Anything new, no matter what it was for"
+   ],
+   "answer": 0,
+   "explain": "They weren't stupid. Their trade did die out. The gains went to others, and came later.",
+   "feedback": [
+    null,
+    "No.",
+    "They used machines themselves."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "watt",
+   "type": "truefalse",
+   "prompt": "James Watt invented the steam engine.",
+   "answer": false,
+   "explain": "Newcomen's was running 57 years earlier. Watt made it four times as thrifty.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

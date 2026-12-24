@@ -1,0 +1,534 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "company",
+   "type": "scene",
+   "title": "A company takes a country",
+   "alt": "A map of India. Red areas grow from three small dots to nearly the whole.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M336 213L330 201L323 197L317 198L318 191L311 191L311 200L304 219L305 225L310 225L314 239L318 243L322 244L329 250L313 250L307 240L299 231L298 236L297 232L300 219L299 213L301 207L299 202L299 194L296 190L293 170L289 163L276 173L267 171L270 161L268 153L263 144L264 141L259 140L254 134L250 122L247 117L240 117L241 120L239 124L235 123L234 124L229 123L228 126L214 127L215 133L211 138L200 143L192 153L179 163L179 166L168 171L165 172L163 178L165 195L162 202L162 216L158 216L154 222L157 225L150 227L147 232L144 235L137 227L131 208L125 197L122 182L115 171L110 145L110 136L108 128L97 133L92 132L83 122L86 120L84 116L75 110L70 108L68 102L62 96L26 99L0 94L0 4L340 4L340 214ZM0 109L5 111L11 118L13 119L9 128L6 130L4 136L0 136ZM175 246L172 249L165 250L162 244L160 233L164 220L169 224L176 238Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 225,
+     "y": 118,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 165,
+     "y": 194,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 109,
+     "y": 147,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M185 107L185 83L222 83L251 99L251 123L247 117L240 117L241 120L239 124L235 123L234 124L229 123L228 126L214 127L214 130L192 139Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M289 78L289 83L284 81L274 87L275 91L271 98L270 102L267 108L261 107L261 115L259 118L260 121L256 123L256 129L254 127L254 134L250 122L247 117L240 117L241 120L239 124L235 123L234 124L229 123L228 126L214 127L215 133L211 138L200 143L192 153L179 163L179 166L168 171L165 172L163 178L165 195L162 202L162 216L158 216L154 222L157 225L150 227L147 232L144 235L137 227L131 208L125 197L122 182L115 171L110 145L110 136L108 128L97 133L92 132L83 122L86 120L84 116L75 110L70 108L68 102L62 96L26 99L29 89L39 85L39 82L35 80L35 73L28 70L21 61L34 65L41 64L45 65L47 63L52 64L62 60L62 54L66 49L72 49L72 47L78 46L81 47L84 45L83 40L86 35L91 33L88 28L95 28L97 25L97 22L101 19L98 11L102 8L122 4L128 4L132 7L134 13L147 16L155 25L154 32L157 36L157 40L151 39L153 48L171 58L166 62L163 69L187 81L197 82L201 86L216 88L222 88L223 76L227 75L228 83L235 86L239 84L252 85L252 80L249 77L255 76L262 70L270 65L276 67L282 64L285 69L283 72L291 73L291 76Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 290,
+     "y": 236,
+     "text": "1700",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1700, the English **East India Company** has a few trading posts in India. India is rich. It weaves the finest cloth in the world, for all the world."
+    },
+    {
+     "md": "1757: at Plassey, about 3,000 of its men, most of them **Indians**, beat 50,000. The enemy's general had been **bribed**. Now the Company collects the taxes of Bengal.",
+     "set": {
+      "z": {
+       "o": 1
+      },
+      "t": {
+       "text": "1765"
+      }
+     }
+    },
+    {
+     "md": "By 1850 it rules nearly all of India, with an army of about 250,000. From an office in **London** with a few hundred clerks.",
+     "set": {
+      "y": {
+       "o": 0.9
+      },
+      "z": {
+       "o": 0
+      },
+      "t": {
+       "text": "1850"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "few",
+   "type": "choice",
+   "prompt": "How could so few British people rule 200 million Indians?",
+   "options": [
+    "Mostly with Indian soldiers and allies",
+    "With far better doctors than India had",
+    "By hiding who really ruled the country"
+   ],
+   "answer": 0,
+   "explain": "Pizarro's trick, on a larger scale.",
+   "feedback": [
+    null,
+    "No.",
+    "That worked for a little while."
+   ],
+   "pic": {
+    "scene": "company",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "How it paid for itself",
+   "alt": "Boxes in a circle: taxes, soldiers, more land.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 46,
+     "d": "M-65.0 -17.0H65.0Q75.0 -17.0 75.0 -7.0V7.0Q75.0 17.0 65.0 17.0H-65.0Q-75.0 17.0 -75.0 7.0V-7.0Q-75.0 -17.0 -65.0 -17.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 51,
+     "text": "Taxes from Indians",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 262,
+     "y": 186,
+     "d": "M-55.0 -17.0H55.0Q65.0 -17.0 65.0 -7.0V7.0Q65.0 17.0 55.0 17.0H-55.0Q-65.0 17.0 -65.0 7.0V-7.0Q-65.0 -17.0 -55.0 -17.0Z",
+     "color": "coral",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 262,
+     "y": 191,
+     "text": "Indian soldiers",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 76,
+     "y": 186,
+     "d": "M-48.0 -17.0H48.0Q58.0 -17.0 58.0 -7.0V7.0Q58.0 17.0 48.0 17.0H-48.0Q-58.0 17.0 -58.0 7.0V-7.0Q-58.0 -17.0 -48.0 -17.0Z",
+     "color": "sand",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 76,
+     "y": 191,
+     "text": "More land",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236.8 68.1L243 72.7L248.7 77.7L253.8 83.1L258.5 88.8L262.5 94.8L266 101L268.9 107.4L271.2 114L272.8 120.8L273.7 127.6L274 134.4L273.6 141.3L272.6 148.1L270.9 154.8M279.1 147.5L270.9 154.8L267.1 144.5",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212.3 212.6L206.5 214.5L200.7 216.2L194.7 217.5L188.6 218.6L182.4 219.4L176.2 219.8L170 220L163.8 219.8L157.6 219.4L151.4 218.6L145.3 217.5L139.3 216.2L133.5 214.5L127.7 212.6M134.3 221.4L127.7 212.6L138.3 209.6",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M69.1 154.8L67.4 148.1L66.4 141.3L66 134.4L66.3 127.6L67.2 120.8L68.8 114L71.1 107.4L74 101L77.5 94.8L81.5 88.8L86.2 83.1L91.3 77.7L97 72.7L103.2 68.1M92.2 68.6L103.2 68.1L99.6 78.5",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "How does a company afford a country? The country **pays for** its own conquest."
+    },
+    {
+     "md": "Taxes from Indians pay Indian soldiers, who conquer more land with more taxes.",
+     "set": {
+      "m": {
+       "text": "round and round"
+      }
+     }
+    },
+    {
+     "md": "Why did they join in? There wasn't “one India” to betray. There were hundreds of princes, each with his own worries. **Divide and rule**."
+    }
+   ]
+  },
+  {
+   "id": "stop2",
+   "type": "choice",
+   "prompt": "Where could this loop have been cut?",
+   "options": [
+    "If the princes had joined forces",
+    "If the Company had wanted more",
+    "If the taxes had been collected earlier"
+   ],
+   "answer": 0,
+   "explain": "In 1857 many did rise together. It took Britain a year and terrible violence to win. Then the crown took over.",
+   "feedback": [
+    null,
+    "It could hardly want more.",
+    "That speeds it up."
+   ],
+   "pic": {
+    "scene": "loop",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "share",
+   "type": "scene",
+   "title": "India's share of what the world makes",
+   "alt": "Two bars: about a quarter in 1750, about two percent in 1900.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 200,
+     "d": "M-24.0 -125H24.0Q32.0 -125 32.0 -117V-8Q32.0 0 24.0 0H-24.0Q-32.0 0 -32.0 -8V-117Q-32.0 -125 -24.0 -125Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 200,
+     "d": "M-27.0 -10H27.0Q32.0 -10 32.0 -5.0V-5.0Q32.0 0 27.0 0H-27.0Q-32.0 0 -32.0 -5.0V-5.0Q-32.0 -10 -27.0 -10Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 224,
+     "text": "1750",
+     "size": 16
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 224,
+     "text": "1900",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 100,
+     "y": 64,
+     "text": "~25%",
+     "size": 17
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 240,
+     "y": 178,
+     "text": "~2%",
+     "size": 17,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Around 1750, about a **quarter** of all goods made on Earth came from India, by a well-known estimate."
+    },
+    {
+     "md": "In 1900: **2 percent**. Machines in Manchester spun cheaper. And while India had to let British cloth in, Britain had long kept Indian cloth out.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "nb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "In 1770, a drought in Bengal. The Company goes on collecting taxes, even **raises** them. Millions starve; some say up to ten million. The shareholders get their payment."
+    }
+   ]
+  },
+  {
+   "id": "both2",
+   "type": "choice",
+   "prompt": "Why did India's weaving decline?",
+   "options": [
+    "Machines, and rules made in London",
+    "Machines alone, since they're always better",
+    "A sudden dislike of cotton in the world"
+   ],
+   "answer": 0,
+   "explain": "Two causes, one of which was a **choice**. “The market did it” is only half the story.",
+   "feedback": [
+    null,
+    "Then why did Britain need the tolls?",
+    "The world wore more of it than ever."
+   ],
+   "pic": {
+    "scene": "share",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "famine",
+   "type": "choice",
+   "prompt": "In a famine, the Company does what it's paid for. Which old friend is that?",
+   "options": [
+    "You get what you pay for, not what you want",
+    "People stay calm because the others stay calm",
+    "The first number you hear pulls all the others"
+   ],
+   "answer": 0,
+   "explain": "Its task was **profit**. Nobody had written “and people shall live” on the list.",
+   "feedback": [
+    null,
+    "That's the smoke.",
+    "That's the anchor."
+   ],
+   "pic": {
+    "scene": "share",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The Company used Indian {{taxes}} to pay Indian {{soldiers}}. When {{profit}} governs, people count only as income.",
+   "distractors": [
+    "ships",
+    "poets"
+   ],
+   "explain": "“Loot” is one of the first Hindi words English picked up."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So who conquered India?",
+   "options": [
+    "A company, with India's own means",
+    "The king, with a huge British army",
+    "Nobody, as India joined of its own will"
+   ],
+   "answer": 0,
+   "explain": "The state stepped in only in 1858, when it had nearly gone wrong.",
+   "feedback": [
+    null,
+    "He got it a hundred years later.",
+    "1857 says otherwise."
+   ],
+   "label": "Back to London"
+  },
+  {
+   "id": "tea",
+   "type": "choice",
+   "prompt": "China sold tea for silver only. So the Company grew something in India that China **would** buy, against China's laws. What?",
+   "options": [
+    "Opium",
+    "Coffee",
+    "Sugar"
+   ],
+   "answer": 0,
+   "explain": "When China tried to stop it, Britain sent warships, in 1839.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "A firm runs a town's water, police and school. What would you want to know first?",
+     "options": [
+      "Who can vote it out",
+      "What its logo looks like",
+      "How old the firm is"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "No.",
+      "No."
+     ],
+     "explain": "A state, at its best, answers to those it governs. A firm answers to its owners."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "rail",
+   "type": "choice",
+   "prompt": "“But the British built railroads!” What's a fair answer?",
+   "options": [
+    "True. Built with whose taxes, and for whom?",
+    "Then everything else must've been fine as well",
+    "Railroads were never of any use to anybody"
+   ],
+   "answer": 0,
+   "explain": "They were paid for by India, and laid out to get goods and troops to the ports. And still useful later. Both.",
+   "feedback": [
+    null,
+    "One thing doesn't cancel another.",
+    "India's run on them ever since."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "salt",
+   "type": "choice",
+   "prompt": "In 1930 Gandhi walks 240 miles to the sea to pick up **salt**. Why salt?",
+   "options": [
+    "Everyone needs it, and the British taxed it",
+    "It was the most expensive thing in India",
+    "Doctors had told him to eat more of it"
+   ],
+   "answer": 0,
+   "explain": "One simple act that anyone could copy. Thresholds again.",
+   "feedback": [
+    null,
+    "It was cheap, but for the tax.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "few2",
+   "type": "choice",
+   "prompt": "Which other case works like this one?",
+   "options": [
+    "168 Spaniards and thousands of allies",
+    "Two sisters who share a single orange",
+    "A second cook who's put in the wrong place"
+   ],
+   "answer": 0,
+   "explain": "Small force from abroad, deep quarrels at home.",
+   "feedback": [
+    null,
+    "Hardly a fair share here.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "est",
+   "type": "choice",
+   "prompt": "“25 percent in 1750” is an estimate from 1982, by one historian. How should you say it?",
+   "options": [
+    "“About a quarter, by one estimate”",
+    "“Exactly 24.5 percent, no question”",
+    "“We know nothing about it at all”"
+   ],
+   "answer": 0,
+   "explain": "Useful, uncertain. Say both.",
+   "feedback": [
+    null,
+    "The decimals look surer than they are.",
+    "We know the direction quite well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "state",
+   "type": "truefalse",
+   "prompt": "From the start, Britain's government planned to conquer India.",
+   "answer": false,
+   "explain": "A trading company slid into it, step by step, pulled by profit and rivals.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

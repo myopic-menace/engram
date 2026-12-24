@@ -1,0 +1,802 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tank",
+   "type": "scene",
+   "title": "A dollar of gas",
+   "alt": "A gas tank and a car.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 190H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 220,
+     "y": 171,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 1.3
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 220,
+     "y": 171,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 1.3
+    },
+    {
+     "id": "pm",
+     "shape": "path",
+     "d": "M56 100H94Q100 100 100 106V184Q100 190 94 190H56Q50 190 50 184V106Q50 100 56 100ZM61 110H89Q92 110 92 113V129Q92 132 89 132H61Q58 132 58 129V113Q58 110 61 110Z",
+     "color": "sky"
+    },
+    {
+     "id": "hs",
+     "shape": "path",
+     "d": "M100 130C130 130 120 170 176 168",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "10 dollars of gas",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "You put 10 dollars of gas in the tank. Gas holds a lot of energy."
+    },
+    {
+     "md": "How many of those 10 dollars actually push the car forward?",
+     "set": {
+      "t": {
+       "text": "? dollars reach the road"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "type": "scene",
+   "title": "Where it goes",
+   "alt": "Of 10 dollar coins of energy, about 6 leave as heat, 1 is lost in engine and gears, and about 2 to 3 reach the wheels.",
+   "items": [
+    {
+     "id": "all",
+     "shape": "dots",
+     "at": [
+      [
+       26,
+       60
+      ],
+      [
+       48,
+       60
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       92,
+       60
+      ],
+      [
+       114,
+       60
+      ],
+      [
+       26,
+       82
+      ],
+      [
+       48,
+       82
+      ],
+      [
+       70,
+       82
+      ],
+      [
+       92,
+       82
+      ],
+      [
+       114,
+       82
+      ]
+     ],
+     "n": 10,
+     "r": 9,
+     "color": "amber",
+     "text": "$"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 126,
+     "text": "in the gas",
+     "size": 14
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "at": [
+      [
+       200,
+       40
+      ],
+      [
+       222,
+       40
+      ],
+      [
+       244,
+       40
+      ],
+      [
+       266,
+       40
+      ],
+      [
+       288,
+       40
+      ],
+      [
+       200,
+       62
+      ]
+     ],
+     "n": 6,
+     "r": 9,
+     "color": "coral",
+     "text": "$",
+     "o": 0
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 244,
+     "y": 102,
+     "text": "heat, out the back",
+     "size": 14,
+     "color": "coral",
+     "anchor": "middle",
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "at": [
+      [
+       200,
+       128
+      ],
+      [
+       222,
+       128
+      ]
+     ],
+     "n": 2,
+     "r": 9,
+     "color": "slate",
+     "text": "$",
+     "o": 0
+    },
+    {
+     "id": "tg",
+     "shape": "text",
+     "x": 240,
+     "y": 133,
+     "text": "rubbing, idling",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "dots",
+     "at": [
+      [
+       200,
+       190
+      ],
+      [
+       222,
+       190
+      ]
+     ],
+     "n": 2,
+     "r": 9,
+     "color": "mint",
+     "text": "$",
+     "o": 0
+    },
+    {
+     "id": "tw",
+     "shape": "text",
+     "x": 240,
+     "y": 195,
+     "text": "to the wheels",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Burning gas makes **heat**. An engine can only turn part of that heat into motion."
+    },
+    {
+     "md": "About 6 of your 10 dollars leave as heat, through the exhaust and the radiator.",
+     "set": {
+      "h": {
+       "o": 1
+      },
+      "th": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Another 2 go to rubbing inside the engine and gears, and to idling at lights. Only about **2 dollars** reach the wheels.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "tg": {
+       "o": 1
+      },
+      "w": {
+       "o": 1
+      },
+      "tw": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "A car engine is hot to the touch after a drive. What does that tell you?",
+   "options": [
+    "Much of the fuel's energy became heat",
+    "The engine made extra energy as heat",
+    "The engine is working at its very best"
+   ],
+   "answer": 0,
+   "explain": "Heat you can feel is energy that didn't push the car.",
+   "feedback": [
+    null,
+    "Energy is never made, only changed.",
+    "Every bit of heat that leaves is a loss."
+   ]
+  },
+  {
+   "id": "eff",
+   "type": "scene",
+   "title": "Efficiency",
+   "alt": "Useful energy out divided by energy in. A gas car 20 percent, an electric motor 90 percent, an LED 40, an old bulb 5.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 116,
+     "y": 79,
+     "text": "gas car",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "d": "M132 64H270Q276 64 276 70V80Q276 86 270 86H132Q126 86 126 80V70Q126 64 132 64Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M131 64H151Q156 64 156 69V81Q156 86 151 86H131Q126 86 126 81V69Q126 64 131 64Z",
+     "color": "sand"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 326,
+     "y": 79,
+     "text": "20%",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 116,
+     "y": 119,
+     "text": "electric car",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "d": "M132 104H270Q276 104 276 110V120Q276 126 270 126H132Q126 126 126 120V110Q126 104 132 104Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M131 104H241Q246 104 246 109V121Q246 126 241 126H131Q126 126 126 121V109Q126 104 131 104Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 326,
+     "y": 119,
+     "text": "80%",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 116,
+     "y": 159,
+     "text": "LED bulb",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "d": "M132 144H270Q276 144 276 150V160Q276 166 270 166H132Q126 166 126 160V150Q126 144 132 144Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M131 144H181Q186 144 186 149V161Q186 166 181 166H131Q126 166 126 161V149Q126 144 131 144Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 326,
+     "y": 159,
+     "text": "40%",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 116,
+     "y": 199,
+     "text": "old light bulb",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "d": "M132 184H270Q276 184 276 190V200Q276 206 270 206H132Q126 206 126 200V190Q126 184 132 184Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M130.5 184H130.5Q135 184 135 188.5V201.5Q135 206 130.5 206H130.5Q126 206 126 201.5V188.5Q126 184 130.5 184Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 326,
+     "y": 199,
+     "text": "5%",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "useful energy out ÷ energy in",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The share that does what you want is the **efficiency**. 2 dollars out of 10 is 20%."
+    },
+    {
+     "md": "An electric car sends about 80% of its battery's energy to the wheels. A good LED turns about 40% of its electricity into light. An old hot bulb managed 5%.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "k1": {
+       "o": 0.5
+      },
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "k2": {
+       "o": 0.5
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "k3": {
+       "o": 0.5
+      },
+      "b3": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The rest is never lost. It ends up as **heat**. That's why efficient things run cool."
+    }
+   ]
+  },
+  {
+   "id": "eff-q",
+   "type": "input",
+   "prompt": "A motor takes in **{=i} J** and does **{=i*p/100} J** of useful work. What's its efficiency, in percent?",
+   "answer": "=p",
+   "explain": "{=i*p/100} ÷ {=i} = {=p/100}, or {=p}%.",
+   "vars": {
+    "i": [
+     100,
+     200,
+     1000
+    ],
+    "p": [
+     50,
+     80,
+     90
+    ]
+   },
+   "unit": "%"
+  },
+  {
+   "id": "out",
+   "type": "input",
+   "prompt": "A pump is **50% efficient** and uses **{=w} watts**. How many watts go into moving water?",
+   "answer": "=w/2",
+   "explain": "Half of {=w}.",
+   "vars": {
+    "w": [
+     200,
+     400,
+     1000
+    ]
+   },
+   "unit": "watts"
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "Links in a chain",
+   "alt": "Two steps, each half efficient: 100 becomes 50, then 25.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 56,
+     "y": 120,
+     "r": 38,
+     "color": "amber",
+     "text": "100",
+     "size": 16
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 26,
+     "color": "amber",
+     "text": "50",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 98,
+     "y": 120,
+     "to": [
+      30,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 113,
+     "y": 170,
+     "text": "keeps half",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 284,
+     "y": 120,
+     "r": 20,
+     "color": "amber",
+     "text": "25",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 212,
+     "y": 120,
+     "to": [
+      30,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 227,
+     "y": 170,
+     "text": "keeps half",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Most machines are chains: engine, gears, wheels. Say each link keeps half of what it gets."
+    },
+    {
+     "md": "100 in, 50 out of the first link. The second gets 50 and keeps 25.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So efficiencies **multiply**: a half of a half is a quarter. Fewer links waste less.",
+     "set": {
+      "s": {
+       "text": "0.5 × 0.5 = 0.25"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain-q",
+   "type": "input",
+   "prompt": "A generator is 50% efficient and the pump it runs is **{=p}%** efficient. What percent of the fuel's energy moves water?",
+   "answer": "=p/2",
+   "explain": "Half of {=p}% is {=p/2}%.",
+   "vars": {
+    "p": [
+     40,
+     60,
+     80
+    ]
+   },
+   "unit": "%",
+   "mistakes": [
+    {
+     "answer": "=p+50",
+     "feedback": "The pump only gets half to start with, so multiply."
+    }
+   ]
+  },
+  {
+   "id": "heater",
+   "type": "choice",
+   "prompt": "How efficient is an electric space heater at making heat?",
+   "options": [
+    "Nearly 100%",
+    "About 50%",
+    "About 20%"
+   ],
+   "answer": 0,
+   "explain": "Everything ends as heat, and here heat is what you want.",
+   "feedback": [
+    null,
+    "What would the other half turn into? Heat.",
+    "Waste is always heat, so a heater can't waste much."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Efficiency is useful energy {{out}} divided by energy {{in}}. The rest ends up as {{heat}}.",
+   "distractors": [
+    "down",
+    "mass"
+   ],
+   "explain": "In a chain of machines, the efficiencies multiply.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how much of your 10 dollars of gas moves the car?",
+   "options": [
+    "About 2 dollars",
+    "About 5 dollars",
+    "About 9 dollars"
+   ],
+   "answer": 0,
+   "explain": "The rest mostly heats the air. A better engine gets 3.",
+   "feedback": [
+    null,
+    "Only the best power stations get past half.",
+    "Electric motors do. Gas engines can't."
+   ],
+   "review": false,
+   "label": "Back to the pump"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 100 W old bulb gives 5 W of light. How many watts of heat?",
+   "answer": 95,
+   "explain": "100 − 5 = 95.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which phone charger is more efficient?",
+   "options": [
+    "The one that stays cool",
+    "The one that gets hot",
+    "The one that is bigger"
+   ],
+   "answer": 0,
+   "explain": "Warmth is wasted energy leaving.",
+   "feedback": [
+    null,
+    "That warmth came out of your outlet.",
+    "Size doesn't tell you."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "You eat 400 Calories of food energy. Your muscles are about 25% efficient. How many Calories become work?",
+   "answer": 100,
+   "explain": "A quarter of 400. The rest warms you up.",
+   "unit": "Calories",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "With good enough engineering, a machine could be 120% efficient.",
+   "answer": false,
+   "explain": "It would have to make energy from nothing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "An electric car recovers energy when it slows down by…",
+   "options": [
+    "using its motor as a generator",
+    "cooling its brakes with air",
+    "coasting with the motor off"
+   ],
+   "answer": 0,
+   "explain": "Motion turns back into electricity instead of heating brake pads.",
+   "feedback": [
+    null,
+    "That throws the heat away faster.",
+    "Coasting saves some energy, but it doesn't put any back."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A solar panel is 20% efficient. 1,000 W of sunlight falls on it. How many watts of electricity?",
+   "answer": 200,
+   "explain": "A fifth of 1,000.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

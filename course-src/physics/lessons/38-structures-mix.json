@@ -1,0 +1,257 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "deck",
+   "type": "scene",
+   "title": "Building a deck",
+   "alt": "A deck on posts beside a house.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 70,
+     "y": 212,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "coral",
+     "s": 1.6
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M143 140H307Q310 140 310 143V149Q310 152 307 152H143Q140 152 140 149V143Q140 140 143 140Z",
+     "color": "sand"
+    },
+    {
+     "id": "ps",
+     "shape": "path",
+     "d": "M150 152H158Q160 152 160 154V212Q160 214 158 214H150Q148 214 148 212V154Q148 152 150 152ZM292 152H300Q302 152 302 154V212Q302 214 300 214H292Q290 214 290 212V154Q290 152 292 152Z",
+     "color": "sand"
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "d": "M154 208L294 156",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 230,
+     "y": 110,
+     "text": "10 people?",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're planning a deck behind the house. It has to hold ten people, and not wobble."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "The deck's posts carry the load straight down to the ground. They are in…",
+   "options": [
+    "compression",
+    "tension",
+    "neither of them"
+   ],
+   "answer": 0,
+   "explain": "They stand, so they're squeezed.",
+   "feedback": [
+    null,
+    "Hanging things are pulled.",
+    "They carry everything above them."
+   ],
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "Ten people weigh 8,000 N, shared by 4 posts. How many newtons does each post carry?",
+   "answer": 2000,
+   "explain": "8,000 ÷ 4.",
+   "review": false,
+   "unit": "newtons"
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "A post stands on a block of 400 cm² and carries 2,000 N. How many newtons press on each cm² of soil?",
+   "answer": 5,
+   "explain": "2,000 ÷ 400 = 5.",
+   "unit": "N/cm²",
+   "mistakes": [
+    {
+     "answer": 800000,
+     "feedback": "Divide the force by the area."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "The floor feels bouncy. Which change stiffens it most?",
+   "options": [
+    "Joists twice as deep",
+    "Joists twice as wide",
+    "Twice as many nails"
+   ],
+   "answer": 0,
+   "explain": "Twice the depth is 8 times as stiff.",
+   "feedback": [
+    null,
+    "Only twice as stiff.",
+    "Nails hold it together, but the joists still bend."
+   ]
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Empty, the deck sways sideways when you push it. What does it need?",
+   "options": [
+    "Diagonal braces",
+    "Thicker floorboards",
+    "A coat of sealer"
+   ],
+   "answer": 0,
+   "explain": "Posts and beams alone make rectangles that fold. Triangles don't.",
+   "feedback": [
+    null,
+    "Still rectangles.",
+    "Good against rain only."
+   ],
+   "pic": {
+    "scene": "deck",
+    "frame": 0,
+    "set": {
+     "t": {
+      "text": ""
+     }
+    }
+   },
+   "after": {
+    "br": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "m6",
+   "type": "input",
+   "prompt": "The bolts break at 12,000 N each, and you want a safety factor of 4. What's the most each may carry?",
+   "answer": 3000,
+   "explain": "12,000 ÷ 4 = 3,000.",
+   "unit": "newtons"
+  },
+  {
+   "id": "m7",
+   "type": "choice",
+   "prompt": "You must cut a notch in a beam for a pipe. What shape is safest?",
+   "options": [
+    "A round hole near the middle",
+    "A sharp notch in the bottom",
+    "A square cut along the top"
+   ],
+   "answer": 0,
+   "explain": "Round, so stress can't crowd, and in the middle, where there's least pull or squeeze.",
+   "feedback": [
+    null,
+    "The bottom is pulled hardest, and a sharp notch crowds the stress.",
+    "The top is squeezed hard, and square corners are bad."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which is in tension?",
+   "options": [
+    "The cable of a crane",
+    "The leg of a chair",
+    "The wall of a house"
+   ],
+   "answer": 0,
+   "explain": "It hangs, so it's pulled.",
+   "feedback": [
+    null,
+    "Squeezed.",
+    "Squeezed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A beam 3 times as deep is how many times as stiff?",
+   "answer": 27,
+   "explain": "3 × 3 × 3.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A spring stretches 4 cm under 20 N. How far under 50 N?",
+   "answer": 10,
+   "explain": "5 N for each cm: 50 ÷ 5.",
+   "unit": "cm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A bolt snaps after two years of vibration, never overloaded. The cause is…",
+   "options": [
+    "fatigue",
+    "compression",
+    "buckling"
+   ],
+   "answer": 0,
+   "explain": "Many small loads, one growing crack.",
+   "feedback": [
+    null,
+    "That's just being squeezed.",
+    "That's bowing under a squeeze, all at once."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A tent is scaled up to twice the size in every direction. How many times as much cloth does it need?",
+   "answer": 4,
+   "explain": "Cloth is area: 2 × 2.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Steel bends before it breaks, and that's a good thing.",
+   "answer": true,
+   "explain": "It's a warning, and the bending soaks up energy.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

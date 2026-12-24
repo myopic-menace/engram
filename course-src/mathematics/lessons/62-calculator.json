@@ -1,0 +1,1004 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "calc",
+   "type": "scene",
+   "title": "What's inside the button?",
+   "alt": "A calculator with an e to the x button and a sine button.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M116 20H224Q240 20 240 36V204Q240 220 224 220H116Q100 220 100 204V36Q100 20 116 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M120 36H220Q226 36 226 42V66Q226 72 220 72H120Q114 72 114 66V42Q114 36 120 36Z",
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 218,
+     "y": 61,
+     "text": "1.6487",
+     "size": 18,
+     "color": "ink",
+     "anchor": "end"
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "d": "M121 88H139Q146 88 146 95V111Q146 118 139 118H121Q114 118 114 111V95Q114 88 121 88Z",
+     "color": "amber"
+    },
+    {
+     "id": "k0t",
+     "shape": "text",
+     "x": 130,
+     "y": 108,
+     "text": "sin",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "d": "M161 88H179Q186 88 186 95V111Q186 118 179 118H161Q154 118 154 111V95Q154 88 161 88Z",
+     "color": "amber"
+    },
+    {
+     "id": "k1t",
+     "shape": "text",
+     "x": 170,
+     "y": 108,
+     "text": "eˣ",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "d": "M201 88H219Q226 88 226 95V111Q226 118 219 118H201Q194 118 194 111V95Q194 88 201 88Z",
+     "color": "amber"
+    },
+    {
+     "id": "k2t",
+     "shape": "text",
+     "x": 210,
+     "y": 108,
+     "text": "ln",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "d": "M121 130H139Q146 130 146 137V153Q146 160 139 160H121Q114 160 114 153V137Q114 130 121 130Z",
+     "color": "deep"
+    },
+    {
+     "id": "k3t",
+     "shape": "text",
+     "x": 130,
+     "y": 150,
+     "text": "+",
+     "size": 14
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "d": "M161 130H179Q186 130 186 137V153Q186 160 179 160H161Q154 160 154 153V137Q154 130 161 130Z",
+     "color": "deep"
+    },
+    {
+     "id": "k4t",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "−",
+     "size": 14
+    },
+    {
+     "id": "k5",
+     "shape": "path",
+     "d": "M201 130H219Q226 130 226 137V153Q226 160 219 160H201Q194 160 194 153V137Q194 130 201 130Z",
+     "color": "deep"
+    },
+    {
+     "id": "k5t",
+     "shape": "text",
+     "x": 210,
+     "y": 150,
+     "text": "×",
+     "size": 14
+    },
+    {
+     "id": "k6",
+     "shape": "path",
+     "d": "M121 172H139Q146 172 146 179V195Q146 202 139 202H121Q114 202 114 195V179Q114 172 121 172Z",
+     "color": "deep"
+    },
+    {
+     "id": "k6t",
+     "shape": "text",
+     "x": 130,
+     "y": 192,
+     "text": "÷",
+     "size": 14
+    },
+    {
+     "id": "k7",
+     "shape": "path",
+     "d": "M161 172H179Q186 172 186 179V195Q186 202 179 202H161Q154 202 154 195V179Q154 172 161 172Z",
+     "color": "deep"
+    },
+    {
+     "id": "k7t",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "7",
+     "size": 14
+    },
+    {
+     "id": "k8",
+     "shape": "path",
+     "d": "M201 172H219Q226 172 226 179V195Q226 202 219 202H201Q194 202 194 195V179Q194 172 201 172Z",
+     "color": "deep"
+    },
+    {
+     "id": "k8t",
+     "shape": "text",
+     "x": 210,
+     "y": 192,
+     "text": "8",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Inside a calculator, a chip can add, subtract and multiply. That's about all."
+    },
+    {
+     "md": "So what happens when you press **eˣ** or **sin**? There's no picture of a curve in there. It needs a recipe made only of adding and multiplying."
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "scene",
+   "title": "Copy the curve, one piece at a time",
+   "alt": "The curve e to the x with better and better copies: 1, then 1 + x, then 1 + x + x squared over 2, then with x cubed over 6 added.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "0.5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "1.5",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "x",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 194.5L55.9 193.4L61.8 192.2L67.7 191L73.6 189.7L79.5 188.4L85.4 187.1L91.3 185.6L97.1 184.1L103 182.5L108.9 180.9L114.8 179.2L120.7 177.4L126.6 175.6L132.5 173.6L138.4 171.6L144.3 169.5L150.2 167.3L156.1 165L162 162.6L167.9 160.1L173.8 157.5L179.7 154.7L185.6 151.9L191.4 148.9L197.3 145.8L203.2 142.6L209.1 139.2L215 135.7L220.9 132L226.8 128.2L232.7 124.2L238.6 120L244.5 115.6L250.4 111.1L256.3 106.3L262.2 101.3L268.1 96.2L274 90.8L279.9 85.1L285.8 79.2L291.6 73.1L297.5 66.7L303.4 60L309.3 53L315.2 45.7L321.1 38.1L327 30.2L332.9 21.9",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "d": "M50 194.5L55.9 194.5L61.8 194.5L67.7 194.5L73.6 194.5L79.5 194.5L85.4 194.5L91.3 194.5L97.1 194.5L103 194.5L108.9 194.5L114.8 194.5L120.7 194.5L126.6 194.5L132.5 194.5L138.4 194.5L144.3 194.5L150.2 194.5L156.1 194.5L162 194.5L167.9 194.5L173.8 194.5L179.7 194.5L185.6 194.5L191.4 194.5L197.3 194.5L203.2 194.5L209.1 194.5L215 194.5L220.9 194.5L226.8 194.5L232.7 194.5L238.6 194.5L244.5 194.5L250.4 194.5L256.3 194.5L262.2 194.5L268.1 194.5L274 194.5L279.9 194.5L285.8 194.5L291.6 194.5L297.5 194.5L303.4 194.5L309.3 194.5L315.2 194.5L321.1 194.5L327 194.5L332.9 194.5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M50 194.5L55.9 193.4L61.8 192.3L67.7 191.2L73.6 190.1L79.5 189.1L85.4 188L91.3 186.9L97.1 185.8L103 184.7L108.9 183.6L114.8 182.5L120.7 181.4L126.6 180.3L132.5 179.3L138.4 178.2L144.3 177.1L150.2 176L156.1 174.9L162 173.8L167.9 172.7L173.8 171.6L179.7 170.5L185.6 169.5L191.4 168.4L197.3 167.3L203.2 166.2L209.1 165.1L215 164L220.9 162.9L226.8 161.8L232.7 160.7L238.6 159.7L244.5 158.6L250.4 157.5L256.3 156.4L262.2 155.3L268.1 154.2L274 153.1L279.9 152L285.8 150.9L291.6 149.8L297.5 148.8L303.4 147.7L309.3 146.6L315.2 145.5L321.1 144.4L327 143.3L332.9 142.2",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M50 194.5L55.9 193.4L61.8 192.2L67.7 191L73.6 189.8L79.5 188.5L85.4 187.1L91.3 185.7L97.1 184.3L103 182.8L108.9 181.3L114.8 179.7L120.7 178.1L126.6 176.4L132.5 174.7L138.4 172.9L144.3 171.1L150.2 169.3L156.1 167.4L162 165.4L167.9 163.4L173.8 161.4L179.7 159.3L185.6 157.1L191.4 155L197.3 152.7L203.2 150.5L209.1 148.1L215 145.8L220.9 143.4L226.8 140.9L232.7 138.4L238.6 135.8L244.5 133.2L250.4 130.6L256.3 127.9L262.2 125.2L268.1 122.4L274 119.5L279.9 116.7L285.8 113.7L291.6 110.8L297.5 107.7L303.4 104.7L309.3 101.6L315.2 98.4L321.1 95.2L327 91.9L332.9 88.6",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "path",
+     "d": "M50 194.5L55.9 193.4L61.8 192.2L67.7 191L73.6 189.8L79.5 188.4L85.4 187.1L91.3 185.6L97.1 184.1L103 182.6L108.9 181L114.8 179.3L120.7 177.5L126.6 175.7L132.5 173.8L138.4 171.8L144.3 169.8L150.2 167.6L156.1 165.4L162 163.1L167.9 160.8L173.8 158.3L179.7 155.8L185.6 153.1L191.4 150.4L197.3 147.6L203.2 144.6L209.1 141.6L215 138.5L220.9 135.3L226.8 132L232.7 128.5L238.6 125L244.5 121.3L250.4 117.6L256.3 113.7L262.2 109.7L268.1 105.6L274 101.4L279.9 97L285.8 92.5L291.6 87.9L297.5 83.2L303.4 78.3L309.3 73.4L315.2 68.2L321.1 63L327 57.6L332.9 52",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 263.9,
+     "y": 36.4,
+     "text": "eˣ",
+     "size": 18,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 58.3,
+     "y": 77.2,
+     "text": "",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take $e^{x}$. Near x = 0, copy it with something simple. It starts at height 1, so begin with **1**.",
+     "set": {
+      "t0": {
+       "o": 1
+      },
+      "r": {
+       "text": "1"
+      }
+     }
+    },
+    {
+     "md": "Its slope there is 1 as well. So add x: **1 + x**. Now the start and the direction match.",
+     "set": {
+      "t0": {
+       "o": 0
+      },
+      "t1": {
+       "o": 1
+      },
+      "r": {
+       "text": "1 + x"
+      }
+     }
+    },
+    {
+     "md": "The curve bends, so add some bend: **x² ÷ 2**. Much closer.",
+     "set": {
+      "t1": {
+       "o": 0
+      },
+      "t2": {
+       "o": 1
+      },
+      "r": {
+       "text": "1 + x + x²/2"
+      }
+     }
+    },
+    {
+     "md": "Add **x³ ÷ 6**, and it's hard to tell them apart until x is past 1.",
+     "set": {
+      "t2": {
+       "o": 0
+      },
+      "t3": {
+       "o": 1
+      },
+      "r": {
+       "text": "1 + x + x²/2 + x³/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-small",
+   "type": "input",
+   "prompt": "Use 1 + x + x² ÷ 2 to estimate $e^{0.2}$.",
+   "answer": 1.22,
+   "explain": "1 + 0.2 + 0.04 ÷ 2 = 1.22. The true value is 1.2214.",
+   "mistakes": [
+    {
+     "answer": 1.24,
+     "feedback": "Halve the x²: 0.04 ÷ 2 = 0.02."
+    }
+   ]
+  },
+  {
+   "id": "whyfact",
+   "type": "scene",
+   "title": "Why 2, 6, 24?",
+   "alt": "Working: the slope of x is 1, of x squared over 2 is x, of x cubed over 6 is x squared over 2, of x to the fourth over 24 is x cubed over 6. Each piece's slope is the piece before.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 90.2,
+     "y": 40,
+     "text": "piece → its slope",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 130.7,
+     "y": 88,
+     "text": "x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 88,
+     "text": "→ 1",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 85.5,
+     "y": 126,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 95.4,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l2",
+     "shape": "text",
+     "x": 109.3,
+     "y": 126,
+     "text": "÷ 2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 126,
+     "text": "→ x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 85.7,
+     "y": 164,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 95.6,
+     "y": 156,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l2",
+     "shape": "text",
+     "x": 109.1,
+     "y": 164,
+     "text": "÷ 6",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 164,
+     "text": "→ x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r1",
+     "shape": "text",
+     "x": 181.4,
+     "y": 156,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r2",
+     "shape": "text",
+     "x": 195.3,
+     "y": 164,
+     "text": "÷ 2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 72.6,
+     "y": 202,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 82.5,
+     "y": 194,
+     "text": "4",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l2",
+     "shape": "text",
+     "x": 96.7,
+     "y": 202,
+     "text": "÷ 24",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 202,
+     "text": "→ x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r1",
+     "shape": "text",
+     "x": 181.4,
+     "y": 194,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r2",
+     "shape": "text",
+     "x": 194.9,
+     "y": 202,
+     "text": "÷ 6",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why divide by 2, then 6? Because $e^{x}$ is its own slope, its copy must be too."
+    },
+    {
+     "md": "The slope of x² ÷ 2 is x. The slope of x³ ÷ 6 is x² ÷ 2. Take the slope of the whole list and you get the **same list** back.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1l1": {
+       "o": 1
+      },
+      "l1l2": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2l1": {
+       "o": 1
+      },
+      "l2l2": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l2r1": {
+       "o": 1
+      },
+      "l2r2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The numbers are **factorials**: 2 × 1 = 2, 3 × 2 × 1 = 6, 4 × 3 × 2 × 1 = 24. They're written 2!, 3!, 4!. The next piece is x⁵ ÷ 120.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3l2": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l3r1": {
+       "o": 1
+      },
+      "l3r2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fact",
+   "type": "input",
+   "prompt": "4! = 4 × 3 × 2 × 1 = 24. What is 5!?",
+   "answer": 120,
+   "explain": "5 × 24.",
+   "mistakes": [
+    {
+     "answer": 20,
+     "feedback": "Multiply all the way down: 5 × 4 × 3 × 2 × 1."
+    }
+   ]
+  },
+  {
+   "id": "slopeq",
+   "type": "choice",
+   "prompt": "What is the slope of x³ ÷ 6?",
+   "options": [
+    "x² ÷ 2",
+    "x² ÷ 6",
+    "3x²"
+   ],
+   "answer": 0,
+   "explain": "3x² ÷ 6 = x² ÷ 2.",
+   "feedback": [
+    null,
+    "Bring the 3 down: 3x² ÷ 6.",
+    "Keep the ÷ 6."
+   ],
+   "review": false
+  },
+  {
+   "id": "sine",
+   "type": "scene",
+   "title": "Sine is a list too",
+   "alt": "A graph of the sine curve with its copies: x, then x minus x cubed over 6, then with x to the fifth over 120 added. Each stays close for longer.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M40 126H322M40 30V222",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M40 126L43.9 121.8L47.8 117.7L51.7 113.6L55.6 109.5L59.5 105.6L63.4 101.7L67.3 97.9L71.2 94.3L75 90.8L78.9 87.4L82.8 84.3L86.7 81.3L90.6 78.5L94.5 75.9L98.4 73.6L102.3 71.5L106.2 69.6L110.1 68L114 66.7L117.9 65.6L121.8 64.8L125.7 64.3L129.6 64L133.5 64.1L137.4 64.4L141.3 64.9L145.1 65.8L149 66.9L152.9 68.3L156.8 70L160.7 71.9L164.6 74.1L168.5 76.5L172.4 79.1L176.3 81.9L180.2 84.9L184.1 88.1L188 91.5L191.9 95L195.8 98.7L199.7 102.5L203.6 106.4L207.5 110.4L211.3 114.5L215.2 118.6L219.1 122.7L223 126.9L226.9 131L230.8 135.2L234.7 139.3L238.6 143.3L242.5 147.3L246.4 151.1L250.3 154.9L254.2 158.5L258.1 161.9L262 165.3L265.9 168.4L269.8 171.3L273.7 174.1L277.6 176.6L281.4 178.9L285.3 180.9L289.2 182.7L293.1 184.3L297 185.6L300.9 186.6L304.8 187.3L308.7 187.8L312.6 188",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M40 126L41.8 124.1L43.6 122.1L45.4 120.2L47.2 118.2L49.1 116.3L50.9 114.4L52.7 112.4L54.5 110.5L56.3 108.6L58.1 106.6L59.9 104.7L61.8 102.8L63.6 100.8L65.4 98.9L67.2 96.9L69 95L70.8 93.1L72.6 91.1L74.4 89.2L76.2 87.2L78.1 85.3L79.9 83.4L81.7 81.4L83.5 79.5L85.3 77.6L87.1 75.6L88.9 73.7L90.8 71.8L92.6 69.8L94.4 67.9L96.2 65.9L98 64L99.8 62.1L101.6 60.1L103.4 58.2L105.2 56.2L107.1 54.3L108.9 52.4L110.7 50.4L112.5 48.5L114.3 46.6L116.1 44.6L117.9 42.7L119.8 40.8L121.6 38.8L123.4 36.9L125.2 34.9L127 33",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M40 126L43.7 122L47.5 118L51.2 114.1L55 110.2L58.7 106.3L62.5 102.6L66.2 98.9L70 95.4L73.7 92L77.5 88.7L81.2 85.7L85 82.8L88.7 80.1L92.4 77.6L96.2 75.3L99.9 73.3L103.7 71.6L107.4 70.2L111.2 69L114.9 68.2L118.7 67.7L122.4 67.5L126.2 67.8L129.9 68.4L133.6 69.4L137.4 70.8L141.1 72.7L144.9 75L148.6 77.8L152.4 81L156.1 84.8L159.9 89.1L163.6 93.9L167.4 99.3L171.1 105.2L174.9 111.7L178.6 118.8L182.3 126.6L186.1 135L189.8 144L193.6 153.7L197.3 164.1L201.1 175.1L204.8 186.9L208.6 199.5L212.3 212.7L216.1 226.8L219.8 241.6",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M40 126L44.2 121.5L48.5 117L52.7 112.5L56.9 108.2L61.1 103.9L65.4 99.7L69.6 95.7L73.8 91.8L78.1 88.2L82.3 84.7L86.5 81.4L90.8 78.4L95 75.6L99.2 73.1L103.4 70.9L107.7 69L111.9 67.3L116.1 66L120.4 64.9L124.6 64.2L128.8 63.8L133 63.7L137.3 63.9L141.5 64.4L145.7 65.2L150 66.2L154.2 67.5L158.4 69L162.6 70.8L166.9 72.7L171.1 74.7L175.3 76.9L179.6 79.1L183.8 81.4L188 83.6L192.2 85.8L196.5 87.8L200.7 89.6L204.9 91.2L209.2 92.5L213.4 93.4L217.6 93.7L221.9 93.6L226.1 92.7L230.3 91.1L234.5 88.6L238.8 85.2L243 80.7",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 302,
+     "y": 212,
+     "text": "sin x",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 50,
+     "y": 232,
+     "text": "x",
+     "size": 17,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sine works the same way, in radians. Near 0, the sine of a small angle is almost the angle itself: **sin x ≈ x**."
+    },
+    {
+     "md": "It bends down, so take something off: **x − x³ ÷ 6**.",
+     "set": {
+      "s0": {
+       "o": 0
+      },
+      "s1": {
+       "o": 1
+      },
+      "r": {
+       "text": "x − x³/6"
+      }
+     }
+    },
+    {
+     "md": "Then add x⁵ ÷ 120. Each piece keeps the copy close for longer. A calculator uses a list much like this one.",
+     "set": {
+      "s1": {
+       "o": 0
+      },
+      "s2": {
+       "o": 1
+      },
+      "r": {
+       "text": "x − x³/6 + x⁵/120"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "small-sine",
+   "type": "choice",
+   "prompt": "sin x ≈ x for small angles in radians. About what is sin(0.05)?",
+   "options": [
+    "0.05",
+    "0.5",
+    "0.87"
+   ],
+   "answer": 0,
+   "explain": "The next piece, x³ ÷ 6, is only 0.00002.",
+   "feedback": [
+    null,
+    "That's the sine of 30°, a far bigger angle.",
+    "That's the sine of 60°. 0.05 radians is about 3°."
+   ]
+  },
+  {
+   "id": "sine06",
+   "type": "input",
+   "prompt": "Estimate sin(0.6) with x − x³ ÷ 6. (0.6³ = 0.216, and 0.216 ÷ 6 = 0.036.)",
+   "answer": 0.564,
+   "explain": "0.6 − 0.036 = 0.564. The true value is 0.5646.",
+   "review": false,
+   "tolerance": 0.0005
+  },
+  {
+   "id": "terms",
+   "type": "graph",
+   "md": "The dashed curve is $e^{x}$. Your copy has as many pieces as you like. **Add pieces until the copy passes 7.3 at x = 2.** (The true value there is 7.389.)",
+   "x": [
+    -0.2,
+    2.35
+   ],
+   "y": [
+    -0.9,
+    8.6
+   ],
+   "gridX": 0.5,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "n",
+     "label": "pieces",
+     "min": 1,
+     "max": 9,
+     "value": 2,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "e^x",
+     "color": "#A9D8F5",
+     "dashed": true,
+     "domain": [
+      "0",
+      "2.15"
+     ]
+    },
+    {
+     "name": "c",
+     "expr": "1+clamp(n-1,0,1)*x^1/1+clamp(n-2,0,1)*x^2/2+clamp(n-3,0,1)*x^3/6+clamp(n-4,0,1)*x^4/24+clamp(n-5,0,1)*x^5/120+clamp(n-6,0,1)*x^6/720+clamp(n-7,0,1)*x^7/5040+clamp(n-8,0,1)*x^8/40320",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "2.15"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "2",
+     "y": "c(2)",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "copy at 2",
+     "expr": "c(2)",
+     "digits": 3
+    }
+   ],
+   "goal": {
+    "expr": "c(2)",
+    "above": 7.3,
+    "text": "Pass 7.3 at x = 2"
+   },
+   "explain": "Seven pieces give 7.356. Each new one is divided by a bigger factorial, so they soon hardly matter."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Any smooth curve like eˣ or sin x can be copied with a sum of {{powers}} of x. Match its height, its {{slope}}, its bend, and so on. More pieces keep the copy close for {{longer}}.",
+   "distractors": [
+    "roots",
+    "area"
+   ],
+   "explain": "It's called a Taylor series.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How does a calculator find eˣ using only adding and multiplying?",
+   "options": [
+    "It adds up a few terms of a list like 1 + x + x²/2 + x³/6",
+    "It stores every answer in a giant table",
+    "It draws the curve and measures it"
+   ],
+   "answer": 0,
+   "explain": "A handful of terms is enough for all the digits on the screen.",
+   "feedback": [
+    null,
+    "There are endlessly many inputs. A table can help start, but the list does the work.",
+    "It has nothing to draw with."
+   ],
+   "review": false,
+   "label": "Back to the calculator"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Estimate $e^{0.1}$ with 1 + x + x² ÷ 2.",
+   "answer": 1.105,
+   "explain": "1 + 0.1 + 0.005.",
+   "tolerance": 0.0004,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is 3!?",
+   "answer": 6,
+   "explain": "3 × 2 × 1.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "For a small angle x in radians, sin x is close to…",
+   "options": [
+    "x",
+    "1",
+    "x²"
+   ],
+   "answer": 0,
+   "explain": "The first piece of its list.",
+   "feedback": [
+    null,
+    "That's cos x near 0.",
+    "Far too small."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "cos x ≈ 1 − x² ÷ 2 near 0. Estimate cos(0.2).",
+   "answer": 0.98,
+   "explain": "1 − 0.04 ÷ 2.",
+   "tolerance": 0.0005,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "The copy 1 + x is a good match for eˣ at x = 5.",
+   "answer": false,
+   "explain": "It gives 6, and e⁵ is about 148. Few pieces only work near 0.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Why do the later pieces of the list matter less and less?",
+   "options": [
+    "They're divided by huge factorials",
+    "They're all negative, so they cancel",
+    "The calculator rounds them off"
+   ],
+   "answer": 0,
+   "explain": "10! is already 3,628,800.",
+   "feedback": [
+    null,
+    "For eˣ and positive x, all are positive.",
+    "They're shrunk, not rounded."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Put x = 1 into 1 + x + x² ÷ 2 + x³ ÷ 6 + … and it adds up to a famous number. Is it e or π? Type the letter e or the word pi.",
+   "answer": "e",
+   "explain": "1 + 1 + 0.5 + 0.167 + 0.042 + … = 2.718…",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

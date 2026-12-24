@@ -1,0 +1,220 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shop",
+   "type": "scene",
+   "title": "The old barn door",
+   "alt": "A barn with a heavy beam to lift and a ladder against it.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 220,
+     "y": 212,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "coral",
+     "s": 2.1
+    },
+    {
+     "id": "bm",
+     "shape": "path",
+     "x": 80,
+     "y": 196,
+     "d": "M-49 -9H49Q55 -9 55 -3V3Q55 9 49 9H-49Q-55 9 -55 3V-3Q-55 -9 -49 -9Z",
+     "color": "sand"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "d": "M96 212L150 96M112 212L166 96M102 198H118M111.3 178H127.3M120.6 158H136.6M129.9 138H145.9M139.2 118H155.2",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "beam: 120 kg",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're helping fix up an old barn. The new beam weighs 1,200 newtons, and there's no crane."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "You rig a hoist with 4 stretches of rope. How hard must you pull to lift the 1,200 N beam, without friction?",
+   "answer": 300,
+   "explain": "1,200 ÷ 4 = 300.",
+   "unit": "newtons"
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "The beam goes up 3 meters. With 4 ropes, how many meters of rope do you pull in?",
+   "answer": 12,
+   "explain": "4 × 3 = 12.",
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "Each of the 4 stretches has to get 3 meters shorter."
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "A hinge bolt needs 60 N·m. Your wrench is 0.3 meters long. How hard do you push?",
+   "answer": 200,
+   "explain": "60 ÷ 0.3 = 200.",
+   "unit": "newtons"
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "The beam rests across a sawhorse, off center. Where should you hang your toolbox to balance it?",
+   "options": [
+    "On the short side",
+    "On the long side",
+    "Right over the sawhorse"
+   ],
+   "answer": 0,
+   "explain": "The long side already makes more torque, so the extra weight has to go on the other side.",
+   "feedback": [
+    null,
+    "That tips it over at once.",
+    "Weight over the turning point makes no torque at all."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Your cordless drill has a “1” and a “2” setting. For driving big screws you choose 1: slow. Why?",
+   "options": [
+    "It gives more torque",
+    "It gives more speed",
+    "It uses more teeth"
+   ],
+   "answer": 0,
+   "explain": "Gears trade speed for torque.",
+   "feedback": [
+    null,
+    "Speed is for drilling small holes.",
+    "What matters is the ratio of the teeth."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "The barn door swings shut in the wind. Where is it easiest to hold it open?",
+   "options": [
+    "At the edge far from the hinges",
+    "Right beside the hinges",
+    "Halfway between the two"
+   ],
+   "answer": 0,
+   "explain": "Longest arm, smallest force.",
+   "feedback": [
+    null,
+    "That's where it's hardest.",
+    "Better than the hinge, but the edge is best."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 400 N push at the end of a 0.5 m crowbar: what's the torque?",
+   "answer": 200,
+   "explain": "400 × 0.5.",
+   "unit": "N·m",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 500 N person sits 2 m from the middle of a seesaw. How far out must a 1,000 N pair sit?",
+   "answer": 1,
+   "explain": "500 × 2 = 1,000 × 1.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A 10-tooth gear drives a 50-tooth gear. The big one has…",
+   "options": [
+    "5 times the torque, a fifth of the speed",
+    "5 times the speed, a fifth of the torque",
+    "5 times the torque, and the same speed"
+   ],
+   "answer": 0,
+   "explain": "Bigger gear: slower and stronger.",
+   "feedback": [
+    null,
+    "Backward. The big gear is slower.",
+    "That would be free power."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A figure skater wants to spin faster. They should…",
+   "options": [
+    "pull arms and legs in",
+    "stretch arms and legs out",
+    "bend down toward the ice"
+   ],
+   "answer": 0,
+   "explain": "Less spread, more spin.",
+   "feedback": [
+    null,
+    "That slows the spin.",
+    "Bending spreads them out."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A satellite in orbit needs its engine running all the time.",
+   "answer": false,
+   "explain": "It coasts. Falling and missing takes no fuel.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A machine lets you lift 900 N with a 100 N pull. What's its mechanical advantage?",
+   "answer": 9,
+   "explain": "900 ÷ 100.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,648 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hill",
+   "type": "scene",
+   "title": "A foot that isn't there",
+   "alt": "A car on cruise control starts up a hill.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M14 200H120Q180 200 230 150T326 100",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 70,
+     "y": 180,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 70,
+     "y": 180,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 70,
+     "y": 140,
+     "text": "65 mph",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "cruise control: set to 65",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You set the cruise control to 65 and take your foot off the gas."
+    },
+    {
+     "md": "The road tilts up. The car hesitates, the engine growls, and it's back to 65. **Nobody told it about the hill.** How did it know?",
+     "set": {
+      "c": {
+       "x": 208,
+       "y": 146,
+       "rot": -34
+      },
+      "cw": {
+       "x": 208,
+       "y": 146,
+       "rot": -34
+      },
+      "s": {
+       "x": 196,
+       "y": 100,
+       "text": "64… 65 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "Measure, compare, correct",
+   "alt": "A loop: sensor measures the speed, compare with the goal, push the gas, and around again.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M114 30H226Q236 30 236 40V56Q236 66 226 66H114Q104 66 104 56V40Q104 30 114 30Z",
+     "color": "sky"
+    },
+    {
+     "id": "b0t",
+     "shape": "text",
+     "x": 170,
+     "y": 53,
+     "text": "measure the speed",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M204 112H316Q326 112 326 122V138Q326 148 316 148H204Q194 148 194 138V122Q194 112 204 112Z",
+     "color": "amber"
+    },
+    {
+     "id": "b1t",
+     "shape": "text",
+     "x": 260,
+     "y": 135,
+     "text": "compare to 65",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M114 194H226Q236 194 236 204V220Q236 230 226 230H114Q104 230 104 220V204Q104 194 114 194Z",
+     "color": "mint"
+    },
+    {
+     "id": "b2t",
+     "shape": "text",
+     "x": 170,
+     "y": 217,
+     "text": "adjust the gas",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M24 112H136Q146 112 146 122V138Q146 148 136 148H24Q14 148 14 138V122Q14 112 24 112Z",
+     "color": "sand"
+    },
+    {
+     "id": "b3t",
+     "shape": "text",
+     "x": 80,
+     "y": 135,
+     "text": "speed changes",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M240 56Q268 66 268 106m0 0l-6 -8m6 8l6 -8M268 152Q264 196 240 206m0 0l10 0m-10 0l5 -8M100 206Q74 196 72 152m0 0l-6 8m6 -8l6 8M72 108Q76 66 100 54m0 0l-10 0m10 0l-5 8",
+     "color": "white",
+     "line": 2.5
+    }
+   ],
+   "frames": [
+    {
+     "md": "It doesn't know about hills at all. It only does this, many times a second: **measure** the speed, **compare** it with the goal, and **correct**."
+    },
+    {
+     "md": "Too slow? More gas. Too fast? Less. The result feeds back into the next measurement. That's a **feedback loop**."
+    },
+    {
+     "md": "The gap between where you are and where you want to be is called the **error**. Hills, wind, a full trunk: it needn't know the cause."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the steps of cruise control in order.",
+   "items": [
+    "Measure the speed",
+    "Compare it with 65",
+    "Change the gas a little",
+    "Measure the speed again"
+   ],
+   "explain": "Around and around, many times a second."
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which of these uses feedback?",
+   "options": [
+    "An oven that keeps itself at 350 °F",
+    "A toaster that runs for two minutes",
+    "A light that you switch on by hand"
+   ],
+   "answer": 0,
+   "explain": "It measures the heat and corrects. A toaster just counts, so frozen bread comes out pale.",
+   "feedback": [
+    null,
+    "It never checks the toast.",
+    "It does only what you do."
+   ]
+  },
+  {
+   "id": "over",
+   "type": "scene",
+   "title": "Too eager, too shy",
+   "alt": "Speed over time: a gentle controller creeps to the goal, an eager one overshoots and swings.",
+   "items": [
+    {
+     "id": "ggd",
+     "shape": "path",
+     "d": "M184 200V30M316 200V30M52 105.6H316",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "gax",
+     "shape": "path",
+     "d": "M52 24V200H322",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "gxn",
+     "shape": "text",
+     "x": 184,
+     "y": 234,
+     "text": "time",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "gyn",
+     "shape": "text",
+     "x": 13,
+     "y": 115,
+     "text": "speed",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "goal",
+     "shape": "path",
+     "d": "M52 105.6H316",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 312,
+     "y": 123.6,
+     "text": "goal",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M52 200L57.5 194.6L63 189.6L68.5 184.8L74 180.3L79.5 176.1L85 172.1L90.5 168.3L96 164.8L101.5 161.4L107 158.3L112.5 155.3L118 152.5L123.5 149.8L129 147.3L134.5 144.9L140 142.7L145.5 140.6L151 138.6L156.5 136.7L162 135L167.5 133.3L173 131.7L178.5 130.2L184 128.8L189.5 127.5L195 126.3L200.5 125.1L206 124L211.5 123L217 122L222.5 121L228 120.2L233.5 119.3L239 118.6L244.5 117.8L250 117.1L255.5 116.5L261 115.8L266.5 115.3L272 114.7L277.5 114.2L283 113.7L288.5 113.2L294 112.8L299.5 112.4L305 112L310.5 111.6L316 111.3",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M52 200L54.9 196.3L57.9 188.7L60.8 177.7L63.7 164L66.7 148.1L69.6 131L72.5 113.3L75.5 95.9L78.4 79.5L81.3 64.9L84.3 52.5L87.2 42.9L90.1 36.4L93.1 33.2L96 33.2L98.9 36.5L101.9 42.6L104.8 51.3L107.7 62.1L110.7 74.4L113.6 87.6L116.5 101.2L119.5 114.5L122.4 126.9L125.3 138L128.3 147.2L131.2 154.3L134.1 159L137.1 161.2L140 160.9L142.9 158.1L145.9 153.2L148.8 146.3L151.7 137.9L154.7 128.3L157.6 118.1L160.5 107.7L163.5 97.5L166.4 88.1L169.3 79.7L172.3 72.8L175.2 67.6L178.1 64.2L181.1 62.8L184 63.2L186.9 65.6L189.9 69.6L192.8 75L195.7 81.6L198.7 89L201.6 96.9L204.5 104.9L207.5 112.6L210.4 119.8L213.3 126.1L216.3 131.2L219.2 135.1L222.1 137.5L225.1 138.4L228 137.9L230.9 136L233.9 132.7L236.8 128.4L239.7 123.3L242.7 117.5L245.6 111.5L248.5 105.3L251.5 99.4L254.4 94L257.3 89.3L260.3 85.4L263.2 82.6L266.1 80.9L269.1 80.3L272 80.9L274.9 82.5L277.9 85L280.8 88.4L283.7 92.4L286.7 96.9L289.6 101.6L292.5 106.3L295.5 110.8L298.4 114.9L301.3 118.4L304.3 121.3L307.2 123.4L310.1 124.6L313.1 124.9L316 124.4",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M52 200L57.5 192.7L63 185L68.5 177.3L74 169.7L79.5 162.6L85 156L90.5 149.9L96 144.3L101.5 139.4L107 134.9L112.5 131L118 127.5L123.5 124.5L129 121.8L134.5 119.5L140 117.5L145.5 115.8L151 114.3L156.5 113L162 111.9L167.5 110.9L173 110.1L178.5 109.4L184 108.8L189.5 108.3L195 107.9L200.5 107.5L206 107.2L211.5 107L217 106.7L222.5 106.6L228 106.4L233.5 106.3L239 106.1L244.5 106.1L250 106L255.5 105.9L261 105.8L266.5 105.8L272 105.8L277.5 105.7L283 105.7L288.5 105.7L294 105.7L299.5 105.6L305 105.6L310.5 105.6L316 105.6",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 184,
+     "y": 24,
+     "text": "gentle: slow to arrive",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "How hard should it correct? Too gently, and it takes forever to get there."
+    },
+    {
+     "md": "Too hard, and it shoots past, then brakes too much, then speeds up again. It **swings** back and forth.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "a": {
+       "o": 0.25
+      },
+      "t": {
+       "text": "eager: overshoots and swings"
+      }
+     }
+    },
+    {
+     "md": "The art is in between. Good controllers also watch **how fast** the error shrinks, and ease off early, as you do when you roll up to a stop sign.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "b": {
+       "o": 0.25
+      },
+      "t": {
+       "text": "well tuned: quick and calm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gain",
+   "type": "input",
+   "prompt": "A controller adds **{=k} units** of gas for every mph it's too slow. The car is **{=e} mph** under the goal. How many units does it add?",
+   "answer": "=k*e",
+   "explain": "{=k} × {=e} = {=k*e}. The bigger the error, the bigger the push.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     5
+    ],
+    "e": [
+     2,
+     4,
+     6
+    ]
+   },
+   "unit": "units"
+  },
+  {
+   "id": "delay",
+   "type": "scene",
+   "title": "The hotel shower",
+   "alt": "A shower whose water takes ten seconds to respond swings between scalding and icy.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M60 40H120V62",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M96 60H144L136 74H104Z",
+     "color": "slate"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M108 82L100 150M120 82V150M132 82L140 150",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M108 82L100 150M120 82V150M132 82L140 150",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 120,
+     "y": 192,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "pi",
+     "shape": "path",
+     "d": "M200 60H310",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 256,
+     "y": 46,
+     "text": "a long pipe",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "cold… turn it up… still cold…",
+     "size": 16,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You know bad control from a hotel shower. It's cold, so you turn it hotter. Nothing. Hotter still."
+    },
+    {
+     "md": "Ten seconds later: scalding. You wrench it back, and freeze. The trouble is **delay**. You keep correcting for something that's already on its way.",
+     "set": {
+      "w": {
+       "o": 0
+      },
+      "h": {
+       "o": 1
+      },
+      "t": {
+       "text": "…now it's boiling"
+      }
+     }
+    },
+    {
+     "md": "The cure is the same for people and machines: smaller corrections, and wait to see what they did.",
+     "set": {
+      "t": {
+       "text": "turn a little, then wait"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "Your house takes an hour to respond to its heater. What does a clever thermostat do?",
+   "options": [
+    "Shuts off a bit before the goal",
+    "Runs until well past the goal",
+    "Heats harder near the goal"
+   ],
+   "answer": 0,
+   "explain": "The heat already in the pipes will finish the job.",
+   "feedback": [
+    null,
+    "Then it overshoots.",
+    "It should ease off."
+   ]
+  },
+  {
+   "id": "ex",
+   "type": "scene",
+   "title": "It's everywhere",
+   "alt": "Feedback loops: body temperature, drones, rockets, the grid.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 40,
+     "y": 66,
+     "text": "your body: sweat or shiver at 98.6 °F",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 40,
+     "y": 106,
+     "text": "a drone: 4 motors, 500 checks a second",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 40,
+     "y": 146,
+     "text": "a landing rocket: tilts its engine",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 40,
+     "y": 186,
+     "text": "the grid: 60 turns a second",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your body does it: too warm, you sweat; too cold, you shiver.",
+     "set": {
+      "l0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A drone would tumble in half a second without it. A rocket balances on its flame like a broom on your hand. Much of engineering is a good loop.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Feedback: {{measure}}, compare, correct, repeat. Correct too {{hard}} and it swings. {{Delay}} makes that worse.",
+   "distractors": [
+    "guess",
+    "gently",
+    "Speed"
+   ],
+   "explain": "It needn't know the cause, only the error.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How did the car know about the hill?",
+   "options": [
+    "It only noticed that its speed dropped",
+    "It saw the hill ahead with its camera",
+    "It had a map of all the hills stored"
+   ],
+   "answer": 0,
+   "explain": "Newer cars do add maps and radar, but plain cruise control never needed them.",
+   "feedback": [
+    null,
+    "The plain kind has no camera.",
+    "It has no map."
+   ],
+   "review": false,
+   "label": "Back to the hill"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A microphone picks up its own loudspeaker, and the room fills with a screech. This feedback…",
+   "options": [
+    "adds to the error each time around",
+    "shrinks the error each time around",
+    "has nothing to do with a loop"
+   ],
+   "answer": 0,
+   "explain": "Louder makes louder. Useful loops push the other way.",
+   "feedback": [
+    null,
+    "Then it would fade.",
+    "It's a loop, just the wrong kind."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A lawn sprinkler on a timer uses feedback.",
+   "answer": false,
+   "explain": "It never checks the soil. It waters in the rain.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A new driver steers in a zigzag. In control terms, they…",
+   "options": [
+    "correct too hard and too late",
+    "correct too little and too soon",
+    "have no goal to steer toward"
+   ],
+   "answer": 0,
+   "explain": "Overshoot and delay.",
+   "feedback": [
+    null,
+    "That gives a slow drift.",
+    "They're trying to stay in the lane."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "What does a control loop need first?",
+   "options": [
+    "A way to measure",
+    "A strong motor",
+    "A fast computer"
+   ],
+   "answer": 0,
+   "explain": "You can't correct what you can't see.",
+   "feedback": [
+    null,
+    "Strength without measuring is blind.",
+    "Old steam engines did it with spinning balls."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A thermostat is set to 70. The room is at 64. How big is the error, in degrees?",
+   "answer": 6,
+   "explain": "70 − 64.",
+   "unit": "degrees",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A self-balancing scooter tips forward. Its controller…",
+   "options": [
+    "drives the wheels forward",
+    "drives the wheels backward",
+    "locks both wheels in place"
+   ],
+   "answer": 0,
+   "explain": "It puts the wheels back under you, like balancing a broom.",
+   "feedback": [
+    null,
+    "You'd fall on your face.",
+    "Same result."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,592 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bounty",
+   "type": "scene",
+   "title": "One cent per tail",
+   "alt": "A rat, a coin, and a pile of tails that grows.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 90,
+     "y": 96,
+     "d": "M-34 10Q-30 -8 -10 -10Q4 -12 12 -8Q16 -16 22 -8Q34 -4 38 6Q30 12 16 12H-28ZM-32 8Q-48 12 -56 0Q-46 6 -34 4ZM24 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
+     "color": "slate",
+     "s": 1.5
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 240,
+     "y": 90,
+     "d": "M-17 0a17 17 0 1 1 34 0a17 17 0 1 1 -34 0ZM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-9 0a9 9 0 1 1 18 0a9 9 0 1 1 -18 0Z",
+     "color": "amber",
+     "s": 1.1
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 92,
+     "to": [
+      46,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 60,
+     "y": 220,
+     "d": "M-9.0 -8H9.0Q13.0 -8 13.0 -4.0V-4.0Q13.0 0 9.0 0H-9.0Q-13.0 0 -13.0 -4.0V-4.0Q-13.0 -8 -9.0 -8Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 98,
+     "y": 220,
+     "d": "M-6.0 -14H6.0Q13.0 -14 13.0 -7.0V-7.0Q13.0 0 6.0 0H-6.0Q-13.0 0 -13.0 -7.0V-7.0Q-13.0 -14 -6.0 -14Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 136,
+     "y": 220,
+     "d": "M-5.0 -24H5.0Q13.0 -24 13.0 -16V-8Q13.0 0 5.0 0H-5.0Q-13.0 0 -13.0 -8V-16Q-13.0 -24 -5.0 -24Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 174,
+     "y": 220,
+     "d": "M-5.0 -36H5.0Q13.0 -36 13.0 -28V-8Q13.0 0 5.0 0H-5.0Q-13.0 0 -13.0 -8V-28Q-13.0 -36 -5.0 -36Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 212,
+     "y": 220,
+     "d": "M-5.0 -50H5.0Q13.0 -50 13.0 -42V-8Q13.0 0 5.0 0H-5.0Q-13.0 0 -13.0 -8V-42Q-13.0 -50 -5.0 -50Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "x": 250,
+     "y": 220,
+     "d": "M-5.0 -66H5.0Q13.0 -66 13.0 -58V-8Q13.0 0 5.0 0H-5.0Q-13.0 0 -13.0 -8V-58Q-13.0 -66 -5.0 -66Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 246,
+     "text": "tails handed in",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hanoi, 1902. Rats spread plague. The city pays **one cent** for each rat's tail."
+    },
+    {
+     "md": "It's a success! Thousands of tails a day, more every week.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "b5": {
+       "o": 1
+      },
+      "t": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "But then inspectors see rats running around **without tails**."
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "type": "choice",
+   "prompt": "How can there be rats without tails?",
+   "options": [
+    "People cut them off and let the rats go",
+    "The plague makes rats lose their tails",
+    "A new kind of rat had come by ship"
+   ],
+   "answer": 0,
+   "explain": "A dead rat pays once. A living one has ten young, each with a tail.",
+   "feedback": [
+    null,
+    "It doesn't.",
+    "No such luck."
+   ],
+   "pic": {
+    "scene": "bounty",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "What was paid for",
+   "alt": "Two boxes: what they wanted, fewer rats; what they paid for, tails.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 60,
+     "d": "M-45.0 -17.0H45.0Q55.0 -17.0 55.0 -7.0V7.0Q55.0 17.0 45.0 17.0H-45.0Q-55.0 17.0 -55.0 7.0V-7.0Q-55.0 -17.0 -45.0 -17.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 90,
+     "y": 65,
+     "text": "Wanted",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 250,
+     "y": 60,
+     "d": "M-45.0 -17.0H45.0Q55.0 -17.0 55.0 -7.0V7.0Q55.0 17.0 45.0 17.0H-45.0Q-55.0 17.0 -55.0 7.0V-7.0Q-55.0 -17.0 -45.0 -17.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 250,
+     "y": 65,
+     "text": "Paid for",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M-34 10Q-30 -8 -10 -10Q4 -12 12 -8Q16 -16 22 -8Q34 -4 38 6Q30 12 16 12H-28ZM-32 8Q-48 12 -56 0Q-46 6 -34 4ZM24 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
+     "color": "slate",
+     "s": 1.2
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 90,
+     "y": 122,
+     "text": "",
+     "size": 40
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 160L122 96",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "tl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M224 146Q240 110 256 130T286 112",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 190,
+     "text": "Fewer rats",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 190,
+     "text": "Tails",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The city **wanted** fewer rats. It **paid** for tails."
+    },
+    {
+     "md": "So people cut off the tail and let the rat go, to have **more** young.",
+     "set": {
+      "n": {
+       "text": "No tail, still a mother"
+      }
+     }
+    },
+    {
+     "md": "On the edge of town, inspectors even found rat **farms**. The bounty was dropped. That's a **perverse incentive**.",
+     "set": {
+      "n": {
+       "text": "Rat farms"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "type": "match",
+   "prompt": "What do people do to hit each target?",
+   "pairs": [
+    [
+     "Nails, by weight",
+     "Make a few giant nails"
+    ],
+    [
+     "Nails, by number",
+     "Make lots of tiny ones"
+    ],
+    [
+     "Police, by arrests",
+     "Arrest for small things"
+    ],
+    [
+     "Call center, by short calls",
+     "Hang up early"
+    ]
+   ],
+   "explain": "The nails come from an old Soviet joke. The other two have really happened."
+  },
+  {
+   "id": "goodhart",
+   "type": "scene",
+   "title": "When a measure becomes a target",
+   "alt": "Two bars side by side. The measured number rises, the real thing stays or falls.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 190,
+     "d": "M-20.0 -60H20.0Q28.0 -60 28.0 -52V-8Q28.0 0 20.0 0H-20.0Q-28.0 0 -28.0 -8V-52Q-28.0 -60 -20.0 -60Z",
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 190,
+     "d": "M-20.0 -60H20.0Q28.0 -60 28.0 -52V-8Q28.0 0 20.0 0H-20.0Q-28.0 0 -28.0 -8V-52Q-28.0 -60 -20.0 -60Z",
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 90,
+     "y": 190,
+     "d": "M-20.0 -130H20.0Q28.0 -130 28.0 -122V-8Q28.0 0 20.0 0H-20.0Q-28.0 0 -28.0 -8V-122Q-28.0 -130 -20.0 -130Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 240,
+     "y": 190,
+     "d": "M-20.0 -34H20.0Q28.0 -34 28.0 -26V-8Q28.0 0 20.0 0H-20.0Q-28.0 0 -28.0 -8V-26Q-28.0 -34 -20.0 -34Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 214,
+     "text": "Test scores",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 214,
+     "text": "What they know",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Test scores are a good sign of what children know. As long as nobody's paid for them."
+    },
+    {
+     "md": "Now pay the school by the score. Teachers practice **the test**. Scores soar. Knowledge doesn't.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Goodhart's law**: when a measure becomes a target, it stops being a good measure.",
+     "ask": "A real case?",
+     "more": "A large US bank told staff to sell eight accounts to each customer. Employees opened millions of accounts that customers had never asked for. The number looked wonderful until 2016.",
+     "set": {
+      "n": {
+       "text": "The number goes up"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "type": "choice",
+   "prompt": "A hospital's surgeons are ranked by how many patients survive. What might some of them do?",
+   "options": [
+    "Turn down the sickest patients",
+    "Operate on many more patients",
+    "Learn a second kind of surgery"
+   ],
+   "answer": 0,
+   "explain": "The number gets better, and the sickest are left out. Fairer rankings count how ill patients were to begin with.",
+   "feedback": [
+    null,
+    "That may even lower the number.",
+    "That's not what's being counted."
+   ],
+   "pic": {
+    "scene": "goodhart",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "People do what you {{pay}} for, not what you {{want}}. When a measure becomes a {{target}}, it stops being a good measure.",
+   "distractors": [
+    "say",
+    "tail"
+   ],
+   "explain": "Not because they're bad. It's what they were told matters."
+  },
+  {
+   "id": "test",
+   "type": "order",
+   "prompt": "You're about to offer a reward. Check it in order.",
+   "items": [
+    "What do I really want?",
+    "What will I actually count?",
+    "How could someone cheat it?",
+    "Try it small, then look for tailless rats"
+   ],
+   "explain": "Question three takes five minutes, and it's usually fun."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What could Hanoi have paid for instead?",
+   "options": [
+    "Blocks that stay free of rats",
+    "Tails, but two cents for each one",
+    "Rats that are brought in alive"
+   ],
+   "answer": 0,
+   "explain": "Closer to what was wanted. Not perfect: someone would think of something.",
+   "feedback": [
+    null,
+    "More tailless rats.",
+    "Even better for the rat farms."
+   ],
+   "label": "Back to Hanoi"
+  },
+  {
+   "id": "kid",
+   "type": "choice",
+   "prompt": "You pay your child a dollar for each book read. What's likely?",
+   "options": [
+    "Short books, read quickly",
+    "Long books, read slowly",
+    "A new love of old novels"
+   ],
+   "answer": 0,
+   "explain": "And when the dollar ends, reading may end as well.",
+   "feedback": [
+    null,
+    "Not at a dollar apiece.",
+    "It might. Don't count on it."
+   ],
+   "variants": [
+    {
+     "prompt": "A programmer is paid for each bug he fixes. What's the danger?",
+     "options": [
+      "He writes a few bugs of his own",
+      "He'll refuse to fix any bugs at all",
+      "He finds the bugs much too quickly"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "He's paid for each.",
+      "That wouldn't be a danger."
+     ],
+     "explain": "There's a famous cartoon about it: “I'm going to write me a new minivan this afternoon!”"
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "views",
+   "type": "choice",
+   "prompt": "A news site is paid by clicks. What grows?",
+   "options": [
+    "Headlines that make you angry or curious",
+    "Long, careful reports about dull matters",
+    "The number of reporters in other countries"
+   ],
+   "answer": 0,
+   "explain": "The click is the tail. Being well informed is the rat.",
+   "feedback": [
+    null,
+    "They get few clicks.",
+    "They cost a lot, and bring few clicks."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "step",
+   "type": "choice",
+   "prompt": "Your goal is to be fit. Your watch counts steps. At 11 p.m. you walk circles in the kitchen for the last 400. What is it?",
+   "options": [
+    "A small tailless rat",
+    "A reinforcing loop",
+    "The bullwhip effect"
+   ],
+   "answer": 0,
+   "explain": "Harmless and a little funny. Just don't skip real exercise because it “doesn't count.”",
+   "feedback": [
+    null,
+    "Nothing's growing here.",
+    "No supply chain in the kitchen."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "two",
+   "type": "choice",
+   "prompt": "Which pair of measures is harder to cheat?",
+   "options": [
+    "Quick calls **and** problems solved",
+    "Quick calls **and** many calls",
+    "Many calls **and** more calls"
+   ],
+   "answer": 0,
+   "explain": "Two numbers that pull in opposite directions keep each other honest.",
+   "feedback": [
+    null,
+    "You reach both by hanging up.",
+    "That's one number, twice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fine",
+   "type": "choice",
+   "prompt": "A daycare fined parents who picked up their children late. **More** parents came late. Why?",
+   "options": [
+    "The fine felt like a price for the extra time",
+    "The parents hadn't heard about the new fine",
+    "The daycare had started to close much earlier"
+   ],
+   "answer": 0,
+   "explain": "Before, they felt guilty. Now they paid. That's what one study of ten daycares found.",
+   "feedback": [
+    null,
+    "They'd all been told.",
+    "Same time as always."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nopay",
+   "type": "truefalse",
+   "prompt": "So rewards and targets never work.",
+   "answer": false,
+   "explain": "They work very well. That's the problem: you get exactly what you pay for.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

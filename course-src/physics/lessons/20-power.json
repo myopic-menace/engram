@@ -1,0 +1,698 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kettle",
+   "type": "scene",
+   "title": "The electric bill",
+   "alt": "A space heater, a laptop and a light bulb with their wattages.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 62,
+     "y": 110,
+     "d": "M-29 -30H29Q35 -30 35 -24V24Q35 30 29 30H-29Q-35 30 -35 24V-24Q-35 -30 -29 -30Z",
+     "color": "coral"
+    },
+    {
+     "id": "c0t",
+     "shape": "text",
+     "x": 62,
+     "y": 115.2,
+     "text": "1,500 W",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 62,
+     "y": 166,
+     "text": "space heater",
+     "size": 14
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-29 -30H29Q35 -30 35 -24V24Q35 30 29 30H-29Q-35 30 -35 24V-24Q-35 -30 -29 -30Z",
+     "color": "sky"
+    },
+    {
+     "id": "c1t",
+     "shape": "text",
+     "x": 170,
+     "y": 115.2,
+     "text": "50 W",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 166,
+     "text": "laptop",
+     "size": 14
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 278,
+     "y": 110,
+     "d": "M-29 -30H29Q35 -30 35 -24V24Q35 30 29 30H-29Q-35 30 -35 24V-24Q-35 -30 -29 -30Z",
+     "color": "amber"
+    },
+    {
+     "id": "c2t",
+     "shape": "text",
+     "x": 278,
+     "y": 115.2,
+     "text": "10 W",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 278,
+     "y": 166,
+     "text": "LED bulb",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your electric bill is up. You suspect the heater, the laptop that's always on, and the lights."
+    },
+    {
+     "md": "Each has a number of **watts** on its label. Which one is really costing you money?",
+     "set": {
+      "t": {
+       "text": "Which one costs the most?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "type": "scene",
+   "title": "Same work, different speed",
+   "alt": "Two people carry the same box up. One takes 10 seconds, the other 20.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M62 200H92Q94 200 94 202V208Q94 210 92 210H62Q60 210 60 208V202Q60 200 62 200ZM96 178H126Q128 178 128 180V208Q128 210 126 210H96Q94 210 94 208V180Q94 178 96 178ZM130 156H160Q162 156 162 158V208Q162 210 160 210H130Q128 210 128 208V158Q128 156 130 156ZM164 134H194Q196 134 196 136V208Q196 210 194 210H164Q162 210 162 208V136Q162 134 164 134ZM198 112H228Q230 112 230 114V208Q230 210 228 210H198Q196 210 196 208V114Q196 112 198 112ZM232 90H262Q264 90 264 92V208Q264 210 262 210H232Q230 210 230 208V92Q230 90 232 90ZM266 68H296Q298 68 298 70V208Q298 210 296 210H266Q264 210 264 208V70Q264 68 266 68Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 40,
+     "y": 188,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 16,
+     "y": 188,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 110,
+     "y": 50,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 110,
+     "y": 80,
+     "text": "",
+     "size": 16,
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "each does 3,000 joules of work",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two people climb the same stairs. Each does 3,000 joules of work."
+    },
+    {
+     "md": "One takes 10 seconds, the other 30. Same energy, but one delivers it faster: more **power**.",
+     "set": {
+      "a": {
+       "x": 280,
+       "y": 46
+      },
+      "b": {
+       "x": 144,
+       "y": 134
+      }
+     }
+    },
+    {
+     "md": "Power = energy ÷ time. Quick: 3,000 ÷ 10 = **300 watts**. Slow: 3,000 ÷ 30 = 100. A **watt**, W, is one joule every second.",
+     "set": {
+      "t1": {
+       "text": "3,000 ÷ 10 = 300 W"
+      },
+      "t2": {
+       "text": "3,000 ÷ 30 = 100 W"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "watts",
+   "type": "input",
+   "prompt": "A motor does **{=p*t} joules** of work in **{=t} seconds**. What's its power?",
+   "answer": "=p",
+   "explain": "{=p*t} ÷ {=t} = {=p} W.",
+   "vars": {
+    "p": [
+     50,
+     100,
+     200
+    ],
+    "t": [
+     5,
+     10,
+     20
+    ]
+   },
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": "=p*t*t",
+     "feedback": "Divide the joules by the seconds."
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "A small motor and a big motor each lift the same elevator to the same floor. What's different?",
+   "options": [
+    "The big one does it in less time",
+    "The big one does more useful work",
+    "The small one uses no power at all"
+   ],
+   "answer": 0,
+   "explain": "Same weight and height, same work. More power means sooner.",
+   "feedback": [
+    null,
+    "Weight × height is the same for both.",
+    "It uses less power, for longer."
+   ]
+  },
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "How big is a watt?",
+   "alt": "Bars: a person working steadily 100 watts, a horse 750, a car engine 100,000.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 40,
+     "y": 46,
+     "r": 5,
+     "color": "amber"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 70,
+     "y": 51,
+     "text": "LED bulb",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 322,
+     "y": 51,
+     "text": "10 W",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 40,
+     "y": 88,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 70,
+     "y": 93,
+     "text": "you, pedaling steadily",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 322,
+     "y": 93,
+     "text": "100 W",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 40,
+     "y": 130,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 70,
+     "y": 135,
+     "text": "a horse, or 1 horsepower",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 322,
+     "y": 135,
+     "text": "750 W",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 40,
+     "y": 172,
+     "r": 14,
+     "color": "coral"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 70,
+     "y": 177,
+     "text": "space heater",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 322,
+     "y": 177,
+     "text": "1,500 W",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 40,
+     "y": 214,
+     "r": 19,
+     "color": "sky"
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 70,
+     "y": 219,
+     "text": "car at full throttle",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v4",
+     "shape": "text",
+     "x": 322,
+     "y": 219,
+     "text": "150,000 W",
+     "size": 15,
+     "anchor": "end"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A fit person can keep up about 100 watts all day: enough for ten LED bulbs, or for a fifteenth of a heater."
+    },
+    {
+     "md": "A car flat out makes 150,000 watts, or 150 **kilowatts** (kW). That's 200 horses."
+    }
+   ]
+  },
+  {
+   "id": "bike-toast",
+   "type": "choice",
+   "prompt": "A toaster needs 1,000 watts. How many fit people on generator bikes would it take to run it?",
+   "options": [
+    "About 10",
+    "About 1",
+    "About 100"
+   ],
+   "answer": 0,
+   "explain": "Each gives about 100 watts: 1,000 ÷ 100 = 10.",
+   "feedback": [
+    null,
+    "One person manages only a tenth of that.",
+    "That would be 10,000 watts."
+   ]
+  },
+  {
+   "id": "kwh",
+   "type": "scene",
+   "title": "What you really pay for",
+   "alt": "Working: heater 1.5 kilowatts for 8 hours is 12 kilowatt-hours. Laptop 0.05 for 24 hours is 1.2. Bulb 0.01 for 10 hours is 0.1.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "power × time = energy",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 20,
+     "y": 96,
+     "text": "heater",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 100,
+     "y": 96,
+     "text": "1.5 kW × 8 h",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 322,
+     "y": 96,
+     "text": "12 kWh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 20,
+     "y": 136,
+     "text": "laptop",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 100,
+     "y": 136,
+     "text": "0.05 kW × 24 h",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 322,
+     "y": 136,
+     "text": "1.2 kWh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 20,
+     "y": 176,
+     "text": "bulb",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 100,
+     "y": 176,
+     "text": "0.01 kW × 10 h",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 322,
+     "y": 176,
+     "text": "0.1 kWh",
+     "size": 17,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "The meter counts energy, not power: watts × time. A 1.5-kilowatt heater for 8 hours is 12 **kilowatt-hours** (kWh)."
+    },
+    {
+     "md": "The laptop runs all day and still uses only 1.2. The bulb, a tenth of one.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At about 17 cents per kWh, the heater costs roughly **2 dollars a day**. The laptop, 20 cents. The bulb, 2 cents.",
+     "set": {
+      "p": {
+       "text": "heater: about $2 a day"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kwh-q",
+   "type": "input",
+   "prompt": "A **{=w} kW** heater runs for **{=h} hours**. How many kilowatt-hours is that?",
+   "answer": "=w*h",
+   "explain": "{=w} × {=h} = {=w*h} kWh.",
+   "vars": {
+    "w": [
+     1,
+     1.5,
+     2
+    ],
+    "h": [
+     4,
+     6,
+     10
+    ]
+   },
+   "unit": "kWh"
+  },
+  {
+   "id": "cost",
+   "type": "choice",
+   "prompt": "Which uses more energy?",
+   "options": [
+    "A 2,000 W oven for 1 hour",
+    "A 100 W TV for 10 hours",
+    "A 10 W bulb for 100 hours"
+   ],
+   "answer": 0,
+   "explain": "2 kWh, against 1 and 1.",
+   "feedback": [
+    null,
+    "0.1 kW × 10 h = 1 kWh.",
+    "0.01 kW × 100 h = 1 kWh."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Power is energy divided by {{time}}. One watt is one {{joule}} per second. Your bill counts power {{times}} hours.",
+   "distractors": [
+    "mass",
+    "newton"
+   ],
+   "explain": "1 kWh is 1,000 watts for one hour.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So which one is running up the bill?",
+   "options": [
+    "The space heater",
+    "The laptop",
+    "The lights"
+   ],
+   "answer": 0,
+   "explain": "Anything that makes heat needs the most power by far.",
+   "feedback": [
+    null,
+    "Even always on, it's a tenth of the heater.",
+    "LED bulbs hardly count."
+   ],
+   "review": false,
+   "label": "Back to the bill"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A crane lifts a 10,000 N load 6 meters in 30 seconds. What's its power in watts?",
+   "answer": 2000,
+   "explain": "60,000 J ÷ 30 s = 2,000 W.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "“The battery stores 60 kilowatts.” What's wrong with that?",
+   "options": [
+    "Kilowatts say how fast, not how much",
+    "Batteries can't be measured in numbers",
+    "Kilowatts are only for car engines"
+   ],
+   "answer": 0,
+   "explain": "Storage is energy: kilowatt-**hours**.",
+   "feedback": [
+    null,
+    "They can: in kWh.",
+    "Anything that delivers energy has a power."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "An electric car's battery holds 60 kWh. The charger gives 10 kW. How many hours to fill it from empty?",
+   "answer": 6,
+   "explain": "60 ÷ 10 = 6.",
+   "unit": "hours",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Running up the stairs instead of walking takes…",
+   "options": [
+    "about the same energy, but more power",
+    "much more energy, but the same power",
+    "less energy and also less power"
+   ],
+   "answer": 0,
+   "explain": "Same height, less time.",
+   "feedback": [
+    null,
+    "The climb costs the same.",
+    "You go faster, so more power."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A 1,000 W microwave for 3 minutes uses less energy than a 2,000 W oven for 30 minutes.",
+   "answer": true,
+   "explain": "Less power **and** far less time: a twentieth as much.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A 100 W fan runs for 10 hours. How many kWh?",
+   "answer": 1,
+   "explain": "0.1 kW × 10 = 1.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

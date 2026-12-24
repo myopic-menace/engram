@@ -1,0 +1,280 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "evening",
+   "type": "scene",
+   "title": "Thanksgiving, 5 PM. The kitchen goes dark.",
+   "alt": "A kitchen counter with an oven, a kettle and a toaster, and a dark lamp above.",
+   "items": [
+    {
+     "id": "ct",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M14 160H326Q330 160 330 164V174Q330 178 326 178H14Q10 178 10 174V164Q10 160 14 160Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 70,
+     "y": 138,
+     "d": "M-22 -22H22Q30 -22 30 -14V14Q30 22 22 22H-22Q-30 22 -30 14V-14Q-30 -22 -22 -22Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 134,
+     "d": "M-8 -25H8Q22 -25 22 -11V11Q22 25 8 25H-8Q-22 25 -22 11V-11Q-22 -25 -8 -25Z",
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 264,
+     "y": 140,
+     "d": "M-23 -19H23Q31 -19 31 -11V11Q31 19 23 19H-23Q-31 19 -31 11V-11Q-31 -19 -23 -19Z",
+     "color": "amber"
+    },
+    {
+     "id": "lm",
+     "shape": "ball",
+     "x": 170,
+     "y": 40,
+     "r": 16,
+     "color": "slate"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 200,
+     "text": "Fryer",
+     "size": 14
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "Kettle",
+     "size": 14
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 264,
+     "y": 200,
+     "text": "Toaster",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ten guests, one kitchen. The fryer, the kettle and the toaster are all on, and then the counter goes dead."
+    },
+    {
+     "md": "Everyone looks at you."
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "input",
+   "prompt": "The fryer uses 1,500 watts, the kettle 1,200 and the toaster 900. How many watts together?",
+   "answer": 3600,
+   "explain": "1,500 + 1,200 + 900 = 3,600.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 2700,
+     "feedback": "That's without the toaster."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "The counter's circuit has 20 amps at 120 volts, so 2,400 watts. What happened?",
+   "options": [
+    "The breaker stopped an overload",
+    "The GFCI found current leaking",
+    "A fuse blew inside the toaster"
+   ],
+   "answer": 0,
+   "explain": "3,600 is well over 2,400.",
+   "feedback": [
+    null,
+    "A GFCI looks for current that doesn't come back. The sum alone explains this one.",
+    "Then only the toaster would be dead."
+   ],
+   "pic": {
+    "scene": "evening",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "A fryer, a kettle and a toaster need 3,600 watts on a circuit that carries 2,400. What happens?"
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "order",
+   "prompt": "Put the rescue in order.",
+   "items": [
+    "Unplug the kettle and the toaster",
+    "Find the breaker that sits out of line",
+    "Push it to OFF",
+    "Push it to ON",
+    "Boil the water on the stove"
+   ],
+   "explain": "Take the load off before you reset."
+  },
+  {
+   "id": "splash",
+   "type": "choice",
+   "prompt": "Ten minutes later someone splashes the counter, and one outlet dies. The breakers are fine. What was it?",
+   "options": [
+    "A GFCI",
+    "The main switch",
+    "The oven"
+   ],
+   "answer": 0,
+   "explain": "Water let a little current escape. Dry it, then press RESET.",
+   "feedback": [
+    null,
+    "Then the whole house would be dark.",
+    "It's on its own circuit."
+   ],
+   "review": false
+  },
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "The outlet behind the toaster is hot and smells burnt. What do you do?",
+   "options": [
+    "Turn off its breaker and leave it off",
+    "Move the toaster to another outlet and go on",
+    "Cool it with a damp cloth"
+   ],
+   "answer": 0,
+   "explain": "Dinner can wait. Slow burning in a wall doesn't.",
+   "feedback": [
+    null,
+    "The hot outlet is still live and still heating.",
+    "Water on a live outlet can kill you."
+   ],
+   "variants": [
+    {
+     "prompt": "An outlet is hot to the touch and smells burnt. What do you do?"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The {{breaker}} guards the wires, the {{GFCI}} guards people, and the {{tester}} tells you when it's safe to touch.",
+   "distractors": [
+    "bulb",
+    "tape"
+   ],
+   "explain": "Three protections, three jobs."
+  },
+  {
+   "id": "next-day",
+   "type": "choice",
+   "prompt": "The next day you replace the burnt outlet. The breaker is off. What's next?",
+   "options": [
+    "Live, dead, live",
+    "Loosen the screws",
+    "Buy a bigger breaker"
+   ],
+   "answer": 0,
+   "explain": "Prove it's dead before you touch it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "silver",
+   "type": "choice",
+   "prompt": "Inside you find silver-colored wires. What now?",
+   "options": [
+    "Stop, and call an electrician",
+    "Twist them tighter",
+    "Paint them black"
+   ],
+   "answer": 0,
+   "explain": "It may be aluminum, which overheats at its connections.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "guest",
+   "type": "choice",
+   "prompt": "A guest snaps the round pin off a plug to fit an old outlet. What's gone?",
+   "options": [
+    "The ground",
+    "The neutral",
+    "The hot"
+   ],
+   "answer": 0,
+   "explain": "In a fault, the case could stay live.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "oops",
+   "type": "choice",
+   "prompt": "Your uncle offers a 30-amp breaker so that it won't trip again. What do you say?",
+   "options": [
+    "No, the wires would overheat",
+    "Yes, problem solved",
+    "Yes, but only for holidays"
+   ],
+   "answer": 0,
+   "explain": "The breaker has to match the wire.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heater",
+   "type": "input",
+   "prompt": "How many amps does a 1,200-watt kettle draw at 120 volts?",
+   "answer": 10,
+   "explain": "1,200 ÷ 120 = 10.",
+   "unit": "amps",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "Divide by 120, not by 100."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "test-day",
+   "type": "choice",
+   "prompt": "Which button do you press once a month?",
+   "options": [
+    "TEST on every GFCI",
+    "RESET on the breaker",
+    "The doorbell"
+   ],
+   "answer": 0,
+   "explain": "They can fail without any sign.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

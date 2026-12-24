@@ -33,7 +33,7 @@
   }
   /** With a test date, cards that would come back too late are moved up to the last days before it. */
   D.plan = function (only) {
-    (only ? [only] : D.list()).filter(begun).forEach(function (cid) {
+    (only ? [only] : Object.keys(C()).filter(D.is)).filter(begun).forEach(function (cid) {
       ready(cid).forEach(function (c) { var k = key(cid, c.id); if (!S().srs[k]) S().srs[k] = L.newItem(E.today()); });
       var t = C()[cid].test, its = {}; if (!t || t <= E.today()) return;
       ready(cid).forEach(function (c) { var it = S().srs[key(cid, c.id)]; if (it) its[key(cid, c.id)] = it; });
@@ -211,7 +211,7 @@
   }
 
   /* ---------- Paste a list ---------- */
-  var listText = ''; // kept while switching to one card and back
+  var listText = {}; // per deck, kept while switching to one card and back
   function addTabs(cid, one) {
     return '<div class="dmodes dadd">' + [['cardlist', 'List', !one], ['card', 'One card', one]].map(function (t) { return '<button data-tabto="' + t[0] + '" aria-pressed="' + t[2] + '" class="' + (t[2] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
   }
@@ -224,21 +224,22 @@
   VIEWS.cardlist = function (cid) {
     var head = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Add cards</h1></div>';
     if (!C()[cid]) return head;
-    return head + addTabs(cid, false) + '<div class="dform"><p class="muted small" style="margin:0">One card per line: name - description</p><textarea class="field ta dlist" rows="9" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts">' + esc(listText) + '</textarea><p class="muted small dcount" aria-live="polite"></p><button class="btn primary block" data-make disabled>Add</button><button class="btn ghost block" data-pics>Start from pictures</button></div>';
+    return head + addTabs(cid, false) + '<div class="dform"><p class="muted small" style="margin:0">One card per line: name - description</p><textarea class="field ta dlist" rows="9" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts">' + esc(listText[cid] || '') + '</textarea><p class="muted small dcount" aria-live="polite"></p><button class="btn primary block" data-make disabled>Add</button><button class="btn ghost block" data-pics>Start from pictures</button></div>';
   };
   BIND.cardlist = function (v, cid) {
     h.bindCommon(v); if (!C()[cid]) return; bindTabs(v, cid);
     var ta = v.querySelector('textarea'), note = v.querySelector('.dcount'), go = v.querySelector('[data-make]'), got;
     function look() {
-      listText = ta.value; got = L.parseCards(ta.value); go.disabled = !got.cards.length; go.textContent = got.cards.length ? 'Add ' + n(got.cards.length, 'card') : 'Add';
+      listText[cid] = ta.value; got = L.parseCards(ta.value); go.disabled = !got.cards.length; go.textContent = got.cards.length ? 'Add ' + n(got.cards.length, 'card') : 'Add';
       note.textContent = got.skipped.length ? 'Needs a dash after the name: ' + got.skipped.slice(0, 2).map(function (s) { return '“' + s.slice(0, 40) + '”'; }).join(', ') + (got.skipped.length > 2 ? ' and ' + (got.skipped.length - 2) + ' more' : '') : '';
     }
     ta.addEventListener('input', look); look();
     go.onclick = function () {
-      got.cards.forEach(function (c) { C()[cid].cards.push({ id: rid(), front: c.front, back: c.back, at: Date.now() }); });
-      if (!write(cid)) return;
-      listText = got.skipped.join('\n'); if (begun(cid)) schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
-      if (listText) E.refresh(); else E.back(); // lines that weren't cards stay, ready to be fixed
+      var cards = C()[cid].cards, had = cards.length;
+      got.cards.forEach(function (c) { cards.push({ id: rid(), front: c.front, back: c.back, at: Date.now() }); });
+      if (!write(cid)) { cards.length = had; return; } // the list is still there to try again
+      listText[cid] = got.skipped.join('\n'); if (begun(cid)) schedule(cid); E.haptic('success'); ui.toast(n(got.cards.length, 'card') + ' added');
+      if (listText[cid]) E.refresh(); else E.back(); // lines that weren't cards stay, ready to be fixed
     };
   };
 
@@ -334,7 +335,7 @@
       if (done) return; done = true;
       var ok = verdict !== 'no';
       if (scene) E.Games.answered(p.mode, p.session, entry.key, ok, wrap);
-      if (scene && ok) { E.haptic('success'); wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { if (wrap.isConnected) { p.record(entry, true, 2); p.advance(); } }, 700); return; }
+      if (scene && ok) { E.haptic('success'); wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { if (E.Player._cur() === p.session && wrap.isConnected) { p.record(entry, true, 2); p.advance(); } }, 700); return; }
       wrap.querySelector('.dfb').innerHTML = '<div class="glass card dres ' + (ok ? 'ok' : 'no') + '">' + (c.back ? pic(cid, c, 'dthumb') : '') + '<div class="grow"><b>' + (verdict === 'right' ? 'Right' : verdict === 'close' ? 'Right, spelled ' + esc(c.front) : esc(c.front)) + '</b>' + (!ok && said ? '<small>You ' + (pick ? 'picked ' : 'typed ') + esc(said) + '</small>' : '') + '</div>' + (!ok && !pick && said ? '<button class="btn small" data-knew>I was right</button>' : '') + '</div>';
       var grade = ok ? (pick || verdict === 'close' ? 2 : 3) : 1; // picking from a list is easier than recalling, so it counts for a little less
       var kn = wrap.querySelector('[data-knew]'); if (kn) kn.onclick = function () { grade = 3; next(); };

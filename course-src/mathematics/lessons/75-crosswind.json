@@ -1,0 +1,864 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sky",
+   "type": "scene",
+   "title": "Pointed north, going where?",
+   "alt": "A small plane pointing straight up the picture, with a wind blowing from left to right.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 170,
+     "y": 190,
+     "d": "M0 -20Q4 -16 4 -6L20 6V11L4 6V14L9 19V22L0 19L-9 22V19L-4 14V6L-20 11V6L-4 -6Q-4 -16 0 -20Z",
+     "color": "mint",
+     "rot": 0
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 170,
+     "y": 160,
+     "to": [
+      0,
+      -110
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "vt",
+     "shape": "text",
+     "x": 184,
+     "y": 104,
+     "text": "120 mph",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "w0",
+     "shape": "arrow",
+     "x": 26,
+     "y": 70,
+     "to": [
+      62,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "w1",
+     "shape": "arrow",
+     "x": 26,
+     "y": 120,
+     "to": [
+      62,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "w2",
+     "shape": "arrow",
+     "x": 26,
+     "y": 170,
+     "to": [
+      62,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 57,
+     "y": 208,
+     "text": "50 mph",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 266,
+     "y": 178,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your little plane flies at **120 mph**, pointed due north. A **50 mph** wind blows from the west, pushing you east."
+    },
+    {
+     "md": "Which way do you really go, and how fast? It isn't 120. It isn't 170 either.",
+     "set": {
+      "r": {
+       "text": "how fast?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "type": "scene",
+   "title": "Tip to tail",
+   "alt": "The plane's arrow goes 12 squares up. The wind's arrow starts at its tip and goes 5 right. The sum runs from the start to the end.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M89.1 222V18M118.3 222V18M147.4 222V18M176.6 222V18M205.7 222V18M234.9 222V18M264 222V18M60 192.9H264M60 163.7H264M60 134.6H264M60 105.4H264M60 76.3H264M60 47.1H264M60 18H264",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M60 12V222H270",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 60,
+     "y": 238,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 89.1,
+     "y": 238,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 118.3,
+     "y": 238,
+     "text": "40",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 147.4,
+     "y": 238,
+     "text": "60",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 176.6,
+     "y": 238,
+     "text": "80",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 205.7,
+     "y": 238,
+     "text": "100",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 234.9,
+     "y": 238,
+     "text": "120",
+     "size": 12
+    },
+    {
+     "id": "ax7",
+     "shape": "text",
+     "x": 264,
+     "y": 238,
+     "text": "140",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 53,
+     "y": 197.1,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 53,
+     "y": 167.9,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 53,
+     "y": 138.8,
+     "text": "60",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 53,
+     "y": 109.6,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 53,
+     "y": 80.5,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 53,
+     "y": 51.3,
+     "text": "120",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay7",
+     "shape": "text",
+     "x": 53,
+     "y": 22.2,
+     "text": "140",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 162,
+     "y": 256,
+     "text": "east (mph)",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 120,
+     "text": "north (mph)",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "v",
+     "shape": "path",
+     "d": "M60 222L60 47.1M54.7 56.8L60 47.1L65.3 56.8",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M60 47.1L132.9 47.1M123.2 41.9L132.9 47.1L123.2 52.4",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M60 222L132.9 47.1M124.3 54L132.9 47.1L134 58.1",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 162,
+     "y": 105.4,
+     "text": "(0, 120)",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 162,
+     "y": 128.7,
+     "text": "+ (50, 0)",
+     "size": 16,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 162,
+     "y": 152.1,
+     "text": "= (50, 120)",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A speed with a direction is an arrow, called a **vector**. Write it as two numbers: how much east, how much north. The plane is (0, 120)."
+    },
+    {
+     "md": "The wind is (50, 0). It acts at the same time, so put its arrow at the tip of the first.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The total runs from start to finish. In numbers, just **add the parts**: (0 + 50, 120 + 0) = (50, 120).",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "add-q",
+   "type": "choice",
+   "prompt": "(3, −1) + (2, 5) = ?",
+   "options": [
+    "(5, 4)",
+    "(5, 6)",
+    "(2, 7)"
+   ],
+   "answer": 0,
+   "explain": "East with east, north with north: 3 + 2 and −1 + 5.",
+   "feedback": [
+    null,
+    "−1 + 5 is 4.",
+    "Add first to first and second to second."
+   ]
+  },
+  {
+   "id": "length",
+   "type": "scene",
+   "title": "How long is the arrow?",
+   "alt": "Working: the length squared is 50 squared plus 120 squared, 16,900, so the length is 130.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 64.6,
+     "y": 40,
+     "text": "the length of (50, 120)",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 66.9,
+     "y": 88,
+     "text": "length",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 122.1,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 88,
+     "text": "= 50",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 179.8,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r2",
+     "shape": "text",
+     "x": 193.7,
+     "y": 88,
+     "text": "+ 120",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r3",
+     "shape": "text",
+     "x": 247.2,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 126,
+     "text": "= 2,500 + 14,400",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 164,
+     "text": "= 16,900",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 75.4,
+     "y": 202,
+     "text": "length",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 202,
+     "text": "= 130",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The parts are the two short sides of a right triangle. The arrow is the long side. That's Pythagoras."
+    },
+    {
+     "md": "2,500 + 14,400 = 16,900.",
+     "set": {
+      "l1r0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "√16,900 = **130**. You move at 130 mph, drifting east of north. The wind helped a little and pushed a lot.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "len",
+   "type": "input",
+   "prompt": "How long is the vector (6, 8)?",
+   "answer": 10,
+   "explain": "√(36 + 64) = √100 = 10.",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "You'd walk 14 going around the corner. The arrow is the straight way: square, add, take the root."
+    }
+   ]
+  },
+  {
+   "id": "aim",
+   "type": "scene",
+   "title": "Aim into the wind",
+   "alt": "Aiming left of north: the plane's arrow is 30 left and 40 up, the wind is 30 right, and the total points straight up, 40 long.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M190 24V228",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "v",
+     "shape": "path",
+     "d": "M190 222L64 54M65.6 64.9L64 54L74 58.6",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M64 54L190 54M180.3 48.7L190 54L180.3 59.3",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M190 222L190 54M184.7 63.7L190 54L195.3 63.7",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 72,
+     "y": 166,
+     "text": "(−30, 40)",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 118,
+     "y": 42,
+     "text": "(30, 0)",
+     "size": 16,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 206,
+     "y": 140,
+     "text": "(0, 40)",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "To go **straight** north, point the nose into the wind. Say a drone flies at 50 mph, and the wind is 30 mph toward the east. Aim it (−30, 40): still 50 long."
+    },
+    {
+     "md": "The wind adds (30, 0). East and west **cancel**.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "What's left is (0, 40): due north, at 40 mph. Pilots call this **crabbing**. The nose points one way and the plane goes another.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "river",
+   "type": "input",
+   "prompt": "You row at 5 mph across a river that flows at 3 mph. You aim upstream so that you land straight across. How fast do you cross, in mph?",
+   "answer": 4,
+   "explain": "3 of your 5 cancels the river. √(25 − 9) = 4.",
+   "unit": "mph",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "You aren't rowing straight against it. It's the triangle with long side 5 and one side 3."
+    }
+   ]
+  },
+  {
+   "id": "aim-g",
+   "type": "graph",
+   "md": "The plane flies at 50. The wind adds 30 to the east. The slider turns the nose left of north. **Turn it until the plane goes straight up the middle.**",
+   "x": [
+    -46,
+    46
+   ],
+   "y": [
+    -6,
+    58
+   ],
+   "gridX": 10,
+   "gridY": 10,
+   "params": [
+    {
+     "name": "t",
+     "label": "nose left",
+     "min": 2,
+     "max": 70,
+     "value": 8,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "-x*cos(t*pi/180)/sin(t*pi/180)",
+     "color": "#9FE9DC",
+     "domain": [
+      "-50*sin(t*pi/180)",
+      "0"
+     ],
+     "width": 4
+    },
+    {
+     "expr": "50*cos(t*pi/180)",
+     "color": "#A9D8F5",
+     "domain": [
+      "-50*sin(t*pi/180)",
+      "30-50*sin(t*pi/180)"
+     ],
+     "width": 4
+    }
+   ],
+   "points": [
+    {
+     "x": "0",
+     "y": "0",
+     "color": "mist"
+    },
+    {
+     "x": "30-50*sin(t*pi/180)",
+     "y": "50*cos(t*pi/180)",
+     "color": "#FFD98F",
+     "label": "you"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "drift east",
+     "expr": "30-50*sin(t*pi/180)",
+     "digits": 0
+    },
+    {
+     "label": "north",
+     "expr": "50*cos(t*pi/180)",
+     "digits": 0
+    }
+   ],
+   "goal": {
+    "expr": "abs(30-50*sin(t*pi/180))",
+    "below": 0.6,
+    "text": "No drift"
+   },
+   "explain": "At about 37°, the nose cancels exactly 30 of wind. The other 40 carries you north."
+  },
+  {
+   "id": "wagon",
+   "type": "input",
+   "prompt": "You pull a wagon's handle with 40 pounds of force, at 60° to the ground. cos 60° = 0.5. How many pounds pull it **forward**?",
+   "answer": 20,
+   "explain": "The forward part is 40 × cos 60° = 20. The rest lifts.",
+   "unit": "pounds",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "Only part of the pull points forward."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A vector has a length and a {{direction}}. To add two, add the matching {{parts}}. Its length comes from {{Pythagoras}}.",
+   "distractors": [
+    "weight",
+    "lengths"
+   ],
+   "explain": "Arrows, tip to tail.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Plane 120 mph north, wind 50 mph east. How fast do you move over the ground?",
+   "options": [
+    "130 mph",
+    "170 mph",
+    "120 mph"
+   ],
+   "answer": 0,
+   "explain": "√(120² + 50²), and a bit east of north.",
+   "feedback": [
+    null,
+    "That's only if the wind pushed the same way you point.",
+    "The wind carries you too."
+   ],
+   "review": false,
+   "label": "Back to the plane"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "How long is the vector (3, 4)?",
+   "answer": 5,
+   "explain": "√(9 + 16).",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Walk (4, 0), then (0, 3), then (−4, 0). Where are you, from the start?",
+   "options": [
+    "(0, 3)",
+    "(8, 3)",
+    "(0, 11)"
+   ],
+   "answer": 0,
+   "explain": "The 4 and the −4 cancel.",
+   "feedback": [
+    null,
+    "The −4 takes you back.",
+    "4, 3 and 4 is how far you walked, not where you are."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "2 × (3, −1) = ?",
+   "options": [
+    "(6, −2)",
+    "(6, −1)",
+    "(5, 1)"
+   ],
+   "answer": 0,
+   "explain": "Twice as long, same direction.",
+   "feedback": [
+    null,
+    "Both parts double.",
+    "Multiply, don't add."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A 200 mph plane has a 40 mph wind straight behind it. What's its ground speed, in mph?",
+   "answer": 240,
+   "explain": "Same direction, so the lengths just add.",
+   "unit": "mph",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which of these is a vector?",
+   "options": [
+    "Wind: 20 mph from the north",
+    "Temperature: 70°F",
+    "Weight of a suitcase: 40 pounds on the scale's screen"
+   ],
+   "answer": 0,
+   "explain": "It has a size and a direction.",
+   "feedback": [
+    null,
+    "A temperature points nowhere.",
+    "The screen shows just a number."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Adding two arrows that are each 5 long always gives an arrow 10 long.",
+   "answer": false,
+   "explain": "Only if they point the same way. Opposite ones give 0.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "What must you add to (7, −2) to get (0, 0)?",
+   "options": [
+    "(−7, 2)",
+    "(7, −2)",
+    "(−7, −2)"
+   ],
+   "answer": 0,
+   "explain": "The same arrow, turned around.",
+   "feedback": [
+    null,
+    "That doubles it.",
+    "−2 + 2 is 0, so the second part is +2."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

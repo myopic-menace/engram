@@ -1,0 +1,537 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hot",
+   "type": "scene",
+   "title": "How hot is too hot?",
+   "alt": "A thermometer beside a faucet, at 140 degrees.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 40V180",
+     "color": "white",
+     "line": 30
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 176V84",
+     "color": "coral",
+     "line": 14
+    },
+    {
+     "id": "bb",
+     "shape": "ball",
+     "x": 70,
+     "y": 200,
+     "r": 26,
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 150,
+     "y": 90,
+     "text": "140 °F",
+     "size": 26,
+     "anchor": "start",
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 150,
+     "y": 120,
+     "text": "",
+     "size": 16,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your water heater has a dial. Turn it up and the shower lasts longer. So why not turn it all the way?"
+    },
+    {
+     "md": "At 140 °F, water can burn an adult's skin deeply in about **6 seconds**.",
+     "set": {
+      "m": {
+       "text": "Bad burn in 6 seconds"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "scene",
+   "title": "Twenty degrees make a big difference",
+   "alt": "Bars showing how long until a deep burn: 2 seconds at 150, 6 seconds at 140, 30 seconds at 130, 5 minutes at 120.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 52,
+     "text": "150 °F",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 60,
+     "y": 102,
+     "text": "140 °F",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 60,
+     "y": 152,
+     "text": "130 °F",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 60,
+     "y": 202,
+     "text": "120 °F",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "ra",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 38H108Q112 38 112 42V54Q112 58 108 58H108Q104 58 104 54V42Q104 38 108 38Z",
+     "color": "coral"
+    },
+    {
+     "id": "rb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 88H114Q118 88 118 92V104Q118 108 114 108H108Q104 108 104 104V92Q104 88 108 88Z",
+     "color": "coral"
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 138H142Q148 138 148 144V152Q148 158 142 158H110Q104 158 104 152V144Q104 138 110 138Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "re",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 188H322Q330 188 330 196V200Q330 208 322 208H112Q104 208 104 200V196Q104 188 112 188Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 122,
+     "y": 53,
+     "text": "2 seconds",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 128,
+     "y": 103,
+     "text": "6 seconds",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 158,
+     "y": 153,
+     "text": "30 seconds",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "te",
+     "shape": "text",
+     "x": 217,
+     "y": 203,
+     "text": "5 minutes",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Time to a deep burn, for most adults",
+     "size": 13,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hotter water burns much faster. At 150 °F you have two seconds."
+    },
+    {
+     "md": "At **120 °F** it takes about five minutes. That's time to pull your hand away.",
+     "ask": "And for children?",
+     "more": "Their skin is thinner, so they burn faster at every temperature. Test a bath with your wrist or elbow, and run the cold water last.",
+     "set": {
+      "rd": {
+       "o": 1
+      },
+      "td": {
+       "o": 1
+      },
+      "re": {
+       "o": 1
+      },
+      "te": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So 120 °F is the setting that the US product safety agency recommends for homes.",
+     "ask": "Isn't there a germ that likes warm tanks?",
+     "more": "Yes, Legionella. It grows in warm, still water, and hotter tanks hold it back. If someone at home has a weak immune system, ask a doctor. A plumber can set the tank hotter and fit a mixing valve that keeps the taps at a safe temperature."
+    }
+   ]
+  },
+  {
+   "id": "set",
+   "type": "choice",
+   "prompt": "Where do you set the dial?",
+   "options": [
+    "About 120 °F",
+    "About 140 °F",
+    "As hot as it goes"
+   ],
+   "answer": 0,
+   "explain": "Hot enough for showers and dishes, slow enough to pull away.",
+   "feedback": [
+    null,
+    "Six seconds is too quick for a child or an older person.",
+    "Two seconds to a deep burn, and a higher bill."
+   ]
+  },
+  {
+   "id": "how-much",
+   "type": "input",
+   "prompt": "Water at 140 °F burns in 6 seconds. At 130 °F it takes 30. How many times longer is that?",
+   "answer": 5,
+   "explain": "30 ÷ 6 = 5. Ten degrees buys you five times as long.",
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": 24,
+     "feedback": "That's the difference in seconds. Ask how many sixes fit in 30."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "tank",
+   "type": "scene",
+   "title": "The valve that keeps it from exploding",
+   "alt": "A water heater with a pipe running down its side from a small lever valve.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 40H184Q210 40 210 66V204Q210 230 184 230H126Q100 230 100 204V66Q100 40 126 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 70H184Q202 70 202 88V204Q202 222 184 222H126Q108 222 108 204V88Q108 70 126 70Z",
+     "color": "coral",
+     "o": 0.45
+    },
+    {
+     "id": "in",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 40V6",
+     "color": "sky",
+     "line": 10
+    },
+    {
+     "id": "ou",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 40V6",
+     "color": "coral",
+     "line": 10
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 222,
+     "y": 70,
+     "d": "M-10 -8H10Q15 -8 15 -3V3Q15 8 10 8H-10Q-15 8 -15 3V-3Q-15 -8 -10 -8Z",
+     "color": "amber"
+    },
+    {
+     "id": "dp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 78V224",
+     "color": "white",
+     "line": 9
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 250,
+     "y": 66,
+     "text": "Relief valve",
+     "size": 13,
+     "anchor": "start",
+     "color": "amber"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 250,
+     "y": 160,
+     "text": "Drain pipe",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "fl",
+     "shape": "flow",
+     "x": 232,
+     "y": 90,
+     "to": [
+      0,
+      130
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 96,
+     "y": 20,
+     "text": "Cold in",
+     "size": 13,
+     "anchor": "end",
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 196,
+     "y": 20,
+     "text": "Hot out",
+     "size": 13,
+     "anchor": "start",
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heated water swells. If the thermostat ever sticks, the pressure in a sealed tank keeps rising."
+    },
+    {
+     "md": "The **relief valve** opens before that gets dangerous, and lets the water out through the pipe on the side.",
+     "set": {
+      "fl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Never plug or cap that pipe, even if it drips. A drip means something is wrong, so have it looked at.",
+     "set": {
+      "fl": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "plug",
+   "type": "choice",
+   "prompt": "The pipe on the side of the heater drips now and then. What do you do?",
+   "options": [
+    "Have it checked, and leave it open",
+    "Screw a cap on it so that it stays dry",
+    "Turn the heat up to dry it out"
+   ],
+   "answer": 0,
+   "explain": "That pipe is the tank's safety exit.",
+   "feedback": [
+    null,
+    "A capped relief valve can turn the tank into a bomb.",
+    "More heat means more pressure."
+   ],
+   "pic": {
+    "scene": "tank",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Set the heater to {{120}} degrees, and never {{cap}} the relief valve's pipe.",
+   "distractors": [
+    "160",
+    "clean"
+   ],
+   "explain": "Two rules that prevent the two big accidents."
+  },
+  {
+   "id": "measure",
+   "type": "order",
+   "prompt": "You want to know how hot your water really is. Put the steps in order.",
+   "items": [
+    "Open the hot tap nearest the heater",
+    "Wait three minutes",
+    "Hold a cooking thermometer in the stream",
+    "Adjust the dial a little",
+    "Check again the next day"
+   ],
+   "explain": "Dials are rough. The thermometer at the tap tells the truth."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Showers run cold too fast. Is turning it up a good fix?",
+   "options": [
+    "No, it raises the burn risk",
+    "Yes, it's what the dial is for",
+    "Yes, but only in winter"
+   ],
+   "answer": 0,
+   "explain": "Try a low-flow shower head, or have the heater checked for sediment or a failed part.",
+   "feedback": [
+    null,
+    "It also shortens the time to a burn from minutes to seconds.",
+    "A burn takes the same few seconds in winter."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "sink-order",
+   "type": "choice",
+   "prompt": "You fill a bath for a child. Which water do you run last?",
+   "options": [
+    "Cold",
+    "Hot",
+    "It doesn't matter"
+   ],
+   "answer": 0,
+   "explain": "Then the spout is cool, and there's no hot layer.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "rumble",
+   "type": "choice",
+   "prompt": "The heater rumbles and pops. What's usually inside?",
+   "options": [
+    "A layer of minerals at the bottom",
+    "Air that came in through the taps",
+    "Screws that have worked loose"
+   ],
+   "answer": 0,
+   "explain": "Water trapped under the crust boils. Flushing the tank once a year keeps it thin.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rotten-elec",
+   "type": "choice",
+   "prompt": "You need to turn off an electric water heater. Where?",
+   "options": [
+    "At its breaker",
+    "At the relief valve",
+    "At the shower"
+   ],
+   "answer": 0,
+   "explain": "Turn the power off before draining the tank, or the heating rods burn out in the empty tank.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "coffee",
+   "type": "choice",
+   "prompt": "Fresh coffee is around 160 °F. What does that tell you?",
+   "options": [
+    "A spill can burn almost at once",
+    "It's cool enough to be safe",
+    "Only boiling water burns skin"
+   ],
+   "answer": 0,
+   "explain": "Water burns long before it boils.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same-120",
+   "type": "truefalse",
+   "prompt": "At 120 °F, water can never burn you.",
+   "answer": false,
+   "explain": "It takes minutes instead of seconds, but a person who can't move away can still be burned.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wet-floor",
+   "type": "choice",
+   "prompt": "There's a puddle under the heater, and the tank's own wall is wet. What's likely?",
+   "options": [
+    "The tank has rusted through",
+    "The dial is set far too low",
+    "The trap under it has dried out"
+   ],
+   "answer": 0,
+   "explain": "A leaking tank can't be patched. Shut off its water and power or gas, and plan a new one.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

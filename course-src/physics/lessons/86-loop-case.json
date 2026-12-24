@@ -1,0 +1,426 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "track",
+   "type": "scene",
+   "title": "Design the big one",
+   "alt": "A coaster track: a lift hill of 45 meters, a valley, and a loop.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 220H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M14 220L90 60Q110 40 130 70Q170 200 200 208Q236 214 260 190Q290 150 262 120Q238 104 218 124Q196 154 226 196Q250 220 326 216",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M86 44H104Q108 44 108 48V52Q108 56 104 56H86Q82 56 82 52V48Q82 44 86 44Z",
+     "color": "coral"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M40 52H70M40 52V216M30 216H50",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 46,
+     "y": 40,
+     "text": "45 m",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 262,
+     "y": 96,
+     "text": "loop: 35 m",
+     "size": 14,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your job: a coaster with a 45-meter drop into a loop 35 meters tall. Thrilling, but nobody blacks out and nobody falls out."
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "type": "input",
+   "prompt": "The train weighs 50,000 newtons full. A chain hauls it up 45 meters in 90 seconds. How many watts does the motor need, with no friction?",
+   "answer": 25000,
+   "explain": "50,000 × 45 = 2,250,000 joules, in 90 seconds.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 2250000,
+     "feedback": "That's the energy. Divide by the seconds."
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "input",
+   "prompt": "All the height turns into speed: speed² = 20 × the drop. After 45 meters, speed² is 900. What's the speed, in m/s?",
+   "answer": 30,
+   "explain": "30 × 30 = 900. That's 67 mph.",
+   "review": false,
+   "unit": "m/s"
+  },
+  {
+   "id": "full",
+   "type": "choice",
+   "prompt": "Will the train run faster with every seat full?",
+   "options": [
+    "No, nearly the same",
+    "Yes, about twice as fast",
+    "Yes, but only downhill"
+   ],
+   "answer": 0,
+   "explain": "More weight pulls harder but takes more moving. The mass cancels out.",
+   "feedback": [
+    null,
+    "The extra weight has extra mass to move.",
+    "Down or up, mass cancels."
+   ]
+  },
+  {
+   "id": "gs",
+   "type": "scene",
+   "title": "The bottom of the valley",
+   "alt": "In the valley riders are pushed up with 4 times their weight.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M30 60Q170 260 310 60",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M156 140H184Q188 140 188 144V152Q188 156 184 156H156Q152 156 152 152V144Q152 140 156 140Z",
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "arrow",
+     "x": 170,
+     "y": 136,
+     "to": [
+      0,
+      -96
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "nl",
+     "shape": "text",
+     "x": 82,
+     "y": 84,
+     "text": "4 × weight",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 206,
+     "y": 150,
+     "to": [
+      0,
+      30
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 216,
+     "y": 170,
+     "text": "weight",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M170 156L230 60",
+     "color": "slate",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "30 m/s around a curve of 30 m",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "At the bottom you're turning upward. To bend your path takes speed² ÷ radius: 900 ÷ 30 = **30** m/s², three times gravity."
+    },
+    {
+     "md": "And the seat must hold up your weight as well. So it pushes with 3 + 1 = **4 times** your weight. That's about the comfortable limit.",
+     "set": {
+      "t2": {
+       "text": "3 to turn you + 1 to hold you"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gforce",
+   "type": "input",
+   "prompt": "At 30 m/s, a valley's curve has a radius of only **15** meters. Turning takes speed² ÷ radius. How many m/s² is that?",
+   "answer": 60,
+   "explain": "900 ÷ 15 = 60: six times gravity, plus one. People would black out. Make the curve wider.",
+   "unit": "m/s²",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "Square the speed first: 30 × 30."
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "type": "input",
+   "prompt": "The top of the loop is 35 meters up, so 10 meters below the start. Speed² = 20 × 10. What's speed² there?",
+   "answer": 200,
+   "explain": "20 × 10 = 200. About 14 m/s.",
+   "review": false
+  },
+  {
+   "id": "stay",
+   "type": "choice",
+   "prompt": "At the top, the curve's radius is 10 meters. To stay on without belts, speed² must be at least 10 × 10 = 100. It's 200. So the riders…",
+   "options": [
+    "are pressed into their seats",
+    "hang down from their belts",
+    "float free above their seats"
+   ],
+   "answer": 0,
+   "explain": "Turning takes twice what gravity gives, so the track adds the rest. Riders feel about their normal weight, upside down.",
+   "feedback": [
+    null,
+    "That would happen below 100.",
+    "That's right at 100."
+   ]
+  },
+  {
+   "id": "drop",
+   "type": "scene",
+   "title": "Why loops aren't round",
+   "alt": "A teardrop loop, wide at the bottom and tight at the top.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M24 120a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "d": "M48 78L132 162M132 78L48 162",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M190 206Q300 190 290 110Q280 50 250 50Q220 50 210 110Q200 190 310 206",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 226,
+     "text": "round",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 230,
+     "text": "teardrop",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a **round** loop big enough for the top, the bottom hits you with 6 times your weight or more. Early round loops broke riders' necks.",
+     "set": {
+      "x": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Real loops are **teardrops**: a wide curve at the bottom, where you're fast, and a tight one on top, where you're slow. The push stays about even."
+    }
+   ]
+  },
+  {
+   "id": "tear",
+   "type": "choice",
+   "prompt": "Why is a coaster loop shaped like a teardrop?",
+   "options": [
+    "To turn gently where the train is fast",
+    "To let the rain run off the top faster",
+    "To make the track a little bit shorter"
+   ],
+   "answer": 0,
+   "explain": "Push goes with speed² ÷ radius. Big speed needs a big radius.",
+   "feedback": [
+    null,
+    "No.",
+    "It's about the riders."
+   ]
+  },
+  {
+   "id": "loss",
+   "type": "input",
+   "prompt": "Friction takes a tenth of the energy by the last hill. The start was 45 meters. What's the tallest last hill the train could just reach, in meters? Round down.",
+   "answer": 40,
+   "explain": "Nine tenths of 45 is 40.5.",
+   "review": false,
+   "unit": "meters"
+  },
+  {
+   "id": "brake",
+   "type": "choice",
+   "prompt": "The brakes at the end are strong magnets and metal fins, touching nothing. Why are they safest?",
+   "options": [
+    "They work even when the power is out",
+    "They work better the slower you go",
+    "They work by gluing the train down"
+   ],
+   "answer": 0,
+   "explain": "A fin moving past magnets makes currents that push back. No power and no pads to wear out.",
+   "feedback": [
+    null,
+    "The other way: they fade as you slow, so ordinary brakes finish the stop.",
+    "Aluminum doesn't stick to magnets."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Speed² = 20 × drop. How high a drop gives 20 m/s?",
+   "answer": 20,
+   "explain": "400 ÷ 20.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A curve of 20 m radius at 20 m/s. How many m/s² to turn?",
+   "answer": 20,
+   "explain": "400 ÷ 20: twice gravity.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "You feel lightest…",
+   "options": [
+    "going over a hilltop",
+    "at the bottom of a dip",
+    "on the flat straight"
+   ],
+   "answer": 0,
+   "explain": "Part of gravity goes into bending your path down.",
+   "feedback": [
+    null,
+    "Heaviest.",
+    "Normal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "The second hill can be higher than the first if the train is heavy enough.",
+   "answer": false,
+   "explain": "Energy sets the limit, and mass cancels.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Halve the radius of a curve at the same speed. The push on riders to turn…",
+   "options": [
+    "doubles",
+    "halves",
+    "stays the same"
+   ],
+   "answer": 0,
+   "explain": "Speed² ÷ radius.",
+   "feedback": [
+    null,
+    "Tighter is harder.",
+    "Radius matters."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Where has the energy gone when the train stands still at the end?",
+   "options": [
+    "Into heat, in brakes, wheels and air",
+    "Back into the motor of the lift hill",
+    "Nowhere, since it was simply used up"
+   ],
+   "answer": 0,
+   "explain": "Never lost, just spread out.",
+   "feedback": [
+    null,
+    "Not on this coaster.",
+    "Energy is never used up."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

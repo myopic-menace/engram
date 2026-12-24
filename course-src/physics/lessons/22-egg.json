@@ -1,0 +1,651 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "egg",
+   "type": "scene",
+   "title": "Catch it",
+   "alt": "An egg caught in stiff hands breaks. Caught with a soft, giving motion it survives.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M130 168Q170 210 210 168",
+     "color": "sand",
+     "line": 14
+    },
+    {
+     "id": "eg",
+     "shape": "path",
+     "x": 170,
+     "y": 50,
+     "d": "M0 -18C10 -18 14 0 14 6A14 14 0 0 1 -14 6C-14 0 -10 -18 0 -18Z",
+     "color": "white"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 170,
+     "y": 76,
+     "to": [
+      0,
+      44
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Will it break?",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone tosses you an egg."
+    },
+    {
+     "md": "Catch it with stiff hands and it breaks.",
+     "set": {
+      "eg": {
+       "y": 160
+      },
+      "v": {
+       "o": 0
+      },
+      "t": {
+       "text": "crack"
+      }
+     }
+    },
+    {
+     "md": "Move your hands back with it, and it's fine. Same egg, same speed. What did you change?",
+     "set": {
+      "h": {
+       "y": 24
+      },
+      "eg": {
+       "y": 184
+      },
+      "t": {
+       "text": "safe"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mom",
+   "type": "scene",
+   "title": "How hard is it to stop?",
+   "alt": "Momentum is mass times speed. A slow truck and a fast baseball compared.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M14 120H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 60,
+     "y": 101,
+     "d": "M-39 -30H7Q12 -30 12 -25V5Q12 10 7 10H-39Q-44 10 -44 5V-25Q-44 -30 -39 -30ZM15 -20H28Q31 -20 33 -17L42 -5Q44 -3 44 0V7Q44 10 41 10H15Z",
+     "color": "sky"
+    },
+    {
+     "id": "tw",
+     "shape": "path",
+     "x": 60,
+     "y": 101,
+     "d": "M-38 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-18 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM21 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "tv",
+     "shape": "arrow",
+     "x": 112,
+     "y": 98,
+     "to": [
+      34,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 60,
+     "y": 190,
+     "r": 8,
+     "color": "white"
+    },
+    {
+     "id": "bv",
+     "shape": "arrow",
+     "x": 78,
+     "y": 190,
+     "to": [
+      110,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 236,
+     "y": 88,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 236,
+     "y": 112,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 252,
+     "y": 186,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 252,
+     "y": 210,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "What's harder to stop: a truck creeping at 1 m/s, or a baseball at 40 m/s? Mass and speed both count."
+    },
+    {
+     "md": "Multiply them: **momentum = mass × speed**. Truck: 5,000 kg × 1. Ball: 0.15 kg × 40.",
+     "set": {
+      "a1": {
+       "text": "5,000 × 1"
+      },
+      "a2": {
+       "text": "= 5,000"
+      },
+      "b1": {
+       "text": "0.15 × 40"
+      },
+      "b2": {
+       "text": "= 6"
+      }
+     }
+    },
+    {
+     "md": "The truck has 800 times as much. Momentum says how much push, for how long, it takes to stop something."
+    }
+   ]
+  },
+  {
+   "id": "mom-q",
+   "type": "input",
+   "prompt": "What's the momentum of a **{=m} kg** skater at **{=v} m/s**?",
+   "answer": "=m*v",
+   "explain": "{=m} × {=v} = {=m*v}.",
+   "vars": {
+    "m": [
+     50,
+     60,
+     80
+    ],
+    "v": [
+     2,
+     5,
+     10
+    ]
+   },
+   "unit": "kg·m/s"
+  },
+  {
+   "id": "imp",
+   "type": "scene",
+   "title": "Force × time",
+   "alt": "Two ways to stop the same egg: a tall thin block of force for a short time, a low wide block for a long time. Same area.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M188 220V16M326 220V16M50 118H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "time",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "force",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M80.6 36.4H102.2Q105.2 36.4 105.2 39.4V216Q105.2 219 102.2 219H80.6Q77.6 219 77.6 216V39.4Q77.6 36.4 80.6 36.4Z",
+     "color": "coral"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M80.6 199.6H323Q326 199.6 326 202.6V216Q326 219 323 219H80.6Q77.6 219 77.6 216V202.6Q77.6 199.6 80.6 199.6Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "lim",
+     "shape": "path",
+     "d": "M50 138.4H326",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 300,
+     "y": 130.4,
+     "text": "the shell breaks",
+     "size": 13,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 113.2,
+     "y": 56.8,
+     "text": "stiff hands",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 216,
+     "y": 191.6,
+     "text": "giving hands",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "To take away an egg's momentum you need force × time. Stiff hands stop it at once, so the **force** is huge."
+    },
+    {
+     "md": "Give with it, and the stop lasts 9 times as long. The force is 9 times smaller. **Same area**, same momentum gone.",
+     "set": {
+      "l": {
+       "o": 1
+      },
+      "gt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The shell only cares about the force. Stay under its limit and it lives.",
+     "set": {
+      "lim": {
+       "o": 1
+      },
+      "lt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "type": "input",
+   "prompt": "Stopping a ball takes **{=f*2} N** for 0.1 seconds. What force does it take if you stretch the stop to **0.{=2} seconds**?",
+   "answer": "=f",
+   "explain": "Twice the time, half the force.",
+   "vars": {
+    "f": [
+     50,
+     100,
+     200
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "airbag",
+   "type": "choice",
+   "prompt": "How does an airbag protect you?",
+   "options": [
+    "It makes your stop last longer",
+    "It pushes you back into your seat",
+    "It takes away some of your mass"
+   ],
+   "answer": 0,
+   "explain": "A few hundredths of a second longer, and the force on your head is many times less.",
+   "feedback": [
+    null,
+    "It lets you sink in while the gas leaks out.",
+    "Your momentum is the same."
+   ]
+  },
+  {
+   "id": "coll",
+   "type": "scene",
+   "title": "Momentum gets passed on",
+   "alt": "A moving cart hits a still one of the same mass. They stick and move off at half the speed.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 170H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 60,
+     "y": 146,
+     "d": "M-18 -24H18Q24 -24 24 -18V18Q24 24 18 24H-18Q-24 24 -24 18V-18Q-24 -24 -18 -24Z",
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 60,
+     "y": 150.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 200,
+     "y": 146,
+     "d": "M-18 -24H18Q24 -24 24 -18V18Q24 24 18 24H-18Q-24 24 -24 18V-18Q-24 -24 -18 -24Z",
+     "color": "sand"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 200,
+     "y": 150.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 92,
+     "y": 146,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 122,
+     "y": 128,
+     "text": "4 m/s",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "momentum: 4 + 0 = 4",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Forces come in equal pairs. So when two things collide, whatever momentum one loses, the other **gains**. The total can't change."
+    },
+    {
+     "md": "A 1 kg cart at 4 m/s hits a still one, and they stick. Total momentum was 4, so it's still 4, now shared by 2 kg.",
+     "set": {
+      "a": {
+       "x": 210
+      },
+      "at": {
+       "x": 210
+      },
+      "b": {
+       "x": 258
+      },
+      "bt": {
+       "x": 258
+      },
+      "v": {
+       "o": 0
+      },
+      "vl": {
+       "o": 0
+      },
+      "m": {
+       "text": "momentum: still 4"
+      }
+     }
+    },
+    {
+     "md": "4 = 2 kg × **2 m/s**. Twice the mass, half the speed.",
+     "set": {
+      "v": {
+       "o": 1,
+       "x": 262,
+       "y": 100,
+       "s": 0.7
+      },
+      "vl": {
+       "o": 1,
+       "x": 278,
+       "y": 84,
+       "text": "2 m/s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stick",
+   "type": "input",
+   "prompt": "A **1 kg** cart at **{=v} m/s** hits a still cart of **{=m} kg** and they stick. How fast do they roll on?",
+   "answer": "=v/(m+1)",
+   "explain": "Momentum {=v}, shared by {=m+1} kg: {=v} ÷ {=m+1} = {=v/(m+1)}.",
+   "vars": {
+    "v": [
+     12,
+     24
+    ],
+    "m": [
+     1,
+     2,
+     3
+    ]
+   },
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": "=v/m",
+     "feedback": "Both carts move now, so count {=m+1} kg."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Momentum is mass × {{speed}}. Stopping it over a longer {{time}} needs less {{force}}. In a crash the total stays the same.",
+   "distractors": [
+    "height",
+    "color"
+   ],
+   "explain": "Force × time = the change in momentum.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What did your moving hands change about the catch?",
+   "options": [
+    "The stop took longer, so less force",
+    "The egg arrived with less speed",
+    "The egg's momentum got smaller"
+   ],
+   "answer": 0,
+   "explain": "Its momentum was the same. You just took it away slowly.",
+   "feedback": [
+    null,
+    "It came in just as fast.",
+    "Same mass, same speed, same momentum."
+   ],
+   "review": false,
+   "label": "Back to the egg"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Gym floors have mats so that a fall…",
+   "options": [
+    "takes longer to stop",
+    "ends at a lower speed",
+    "has less momentum"
+   ],
+   "answer": 0,
+   "explain": "More time, less force.",
+   "feedback": [
+    null,
+    "You hit the mat just as fast.",
+    "Same body, same speed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 10 kg cart at 3 m/s: what's its momentum?",
+   "answer": 30,
+   "explain": "10 × 3 = 30.",
+   "unit": "kg·m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A 1 kg ball of clay at 6 m/s hits a still 2 kg block and sticks. How fast do they move?",
+   "answer": 2,
+   "explain": "6 ÷ 3 kg = 2.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A cue ball hits another ball head-on and stops dead. The other ball…",
+   "options": [
+    "leaves at the cue ball's speed",
+    "leaves at half that speed",
+    "leaves at twice that speed"
+   ],
+   "answer": 0,
+   "explain": "Same mass, and all the momentum is passed on.",
+   "feedback": [
+    null,
+    "Then half the momentum would be missing.",
+    "Then momentum would come from nowhere."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A loaded train at walking pace can have more momentum than a speeding car.",
+   "answer": true,
+   "explain": "Thousands of tons × a small speed is still enormous. That's why trains need a mile to stop.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Following through when you hit a golf ball helps because…",
+   "options": [
+    "the club pushes for a bit longer",
+    "the club gets lighter as it swings",
+    "the ball weighs less in the air"
+   ],
+   "answer": 0,
+   "explain": "Force × time is the momentum the ball gets.",
+   "feedback": [
+    null,
+    "Its mass is fixed.",
+    "Its mass is fixed too."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

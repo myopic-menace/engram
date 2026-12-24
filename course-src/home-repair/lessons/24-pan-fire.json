@@ -1,0 +1,592 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fire",
+   "type": "scene",
+   "title": "The pan is on fire",
+   "alt": "A pan on a stove with flames above it.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 180H290Q300 180 300 190V230Q300 240 290 240H50Q40 240 40 230V190Q40 180 50 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "pn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 150H240Q236 180 214 180H126Q104 180 100 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "hn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 152H308Q314 152 314 158V158Q314 164 308 164H244Q238 164 238 158V158Q238 152 244 152Z",
+     "color": "slate"
+    },
+    {
+     "id": "oil",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M111 150H229Q234 150 234 155V157Q234 162 229 162H111Q106 162 106 157V155Q106 150 111 150Z",
+     "color": "amber"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 140,
+     "y": 120,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1.5
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 196,
+     "y": 116,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 1.7
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 32,
+     "text": "You have a few seconds",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You turned your back for a minute. The oil got too hot and caught fire by itself."
+    },
+    {
+     "md": "The sink is right beside you. **Don't.** Water is the worst thing you can do.",
+     "set": {
+      "n": {
+       "text": "Water?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "boom",
+   "type": "scene",
+   "title": "Why water makes it explode",
+   "alt": "Water sinks under burning oil, turns to steam and throws burning drops everywhere.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 180H290Q300 180 300 190V230Q300 240 290 240H50Q40 240 40 230V190Q40 180 50 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "pn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 150H240Q236 180 214 180H126Q104 180 100 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "hn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 152H308Q314 152 314 158V158Q314 164 308 164H244Q238 164 238 158V158Q238 152 244 152Z",
+     "color": "slate"
+    },
+    {
+     "id": "oil",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M111 150H229Q234 150 234 155V157Q234 162 229 162H111Q106 162 106 157V155Q106 150 111 150Z",
+     "color": "amber"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 140,
+     "y": 120,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1.5
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 196,
+     "y": 116,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 1.7
+    },
+    {
+     "id": "w",
+     "shape": "dots",
+     "color": "sky",
+     "r": 5,
+     "n": 0,
+     "max": 8,
+     "box": [
+      120,
+      164,
+      100,
+      6
+     ]
+    },
+    {
+     "id": "sp",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 0,
+     "max": 26,
+     "box": [
+      30,
+      20,
+      280,
+      110
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The oil is at more than 600 °F. Water boils at 212 °F."
+    },
+    {
+     "md": "Water is heavier than oil, so it **sinks** to the bottom of the pan.",
+     "set": {
+      "w": {
+       "n": 8
+      },
+      "n": {
+       "text": "Water under the oil"
+      }
+     }
+    },
+    {
+     "md": "There it turns to steam in an instant, and swells to about 1,700 times its size. It throws the burning oil across the kitchen.",
+     "set": {
+      "w": {
+       "n": 0
+      },
+      "sp": {
+       "n": 26
+      },
+      "f1": {
+       "s": 2.4
+      },
+      "f2": {
+       "s": 2.6
+      },
+      "n": {
+       "text": "Steam throws burning oil"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sink",
+   "type": "choice",
+   "prompt": "What happens to water poured into burning oil?",
+   "options": [
+    "It sinks and explodes into steam",
+    "It floats and cools the oil",
+    "It puts out the flames slowly"
+   ],
+   "answer": 0,
+   "explain": "Under the oil it boils in an instant and throws fire everywhere.",
+   "feedback": [
+    null,
+    "Oil floats on water, not the other way around.",
+    "It never gets the chance."
+   ],
+   "pic": {
+    "scene": "boom",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "sp": {
+     "n": 26
+    },
+    "f1": {
+     "s": 2.4
+    },
+    "f2": {
+     "s": 2.6
+    },
+    "n": {
+     "text": "Steam throws burning oil"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "scene",
+   "title": "Take away its air",
+   "alt": "A lid slides over the pan and the flames go out.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 180H290Q300 180 300 190V230Q300 240 290 240H50Q40 240 40 230V190Q40 180 50 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "pn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 150H240Q236 180 214 180H126Q104 180 100 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "hn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 152H308Q314 152 314 158V158Q314 164 308 164H244Q238 164 238 158V158Q238 152 244 152Z",
+     "color": "slate"
+    },
+    {
+     "id": "oil",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M111 150H229Q234 150 234 155V157Q234 162 229 162H111Q106 162 106 157V155Q106 150 111 150Z",
+     "color": "amber"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 140,
+     "y": 120,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1.5
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 196,
+     "y": 116,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 1.7
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 20,
+     "y": 140,
+     "d": "M-69 -6H69Q75 -6 75 0V0Q75 6 69 6H-69Q-75 6 -75 0V0Q-75 -6 -69 -6Z",
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Heat off, lid on",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A fire needs fuel, heat and **air**. The quickest one to take away is air."
+    },
+    {
+     "md": "Turn off the burner if you can reach it. **Slide a lid** or a baking sheet over the pan from the side, so that it shields your hand.",
+     "set": {
+      "ld": {
+       "x": 170
+      },
+      "f1": {
+       "s": 0.6,
+       "o": 0.5
+      },
+      "f2": {
+       "s": 0.6,
+       "o": 0.5
+      }
+     }
+    },
+    {
+     "md": "Leave it covered until it's cool. Lift the lid too early, and air gets back in while the oil is still hot enough to light again.",
+     "ask": "No lid in reach?",
+     "more": "Lots of baking soda or salt can smother a small one. Never use flour, because it burns. And never carry the pan: the oil sloshes and the flames blow back at you.",
+     "set": {
+      "f1": {
+       "o": 0
+      },
+      "f2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put it in order.",
+   "items": [
+    "Turn off the burner",
+    "Slide a lid over the pan",
+    "Leave it covered",
+    "Wait until it's cool"
+   ],
+   "explain": "If the flames block the knob, lid first."
+  },
+  {
+   "id": "carry",
+   "type": "choice",
+   "prompt": "Why not carry the pan outside?",
+   "options": [
+    "Burning oil spills and flames blow back",
+    "The burning oil would ruin the grass",
+    "The pan would cool down much too fast"
+   ],
+   "answer": 0,
+   "explain": "Walking makes wind, and wind blows the flames onto your arm.",
+   "feedback": [
+    null,
+    "Your arms and the floor are the problem.",
+    "Cooling would be good, if you got that far."
+   ]
+  },
+  {
+   "id": "ext",
+   "type": "scene",
+   "title": "When to fight, when to leave",
+   "alt": "A fire extinguisher and a door.",
+   "items": [
+    {
+     "id": "ex",
+     "shape": "path",
+     "x": 86,
+     "y": 140,
+     "d": "M-7 -55H7Q23 -55 23 -39V39Q23 55 7 55H-7Q-23 55 -23 39V-39Q-23 -55 -7 -55Z",
+     "color": "coral"
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 86,
+     "y": 78,
+     "d": "M-7 -8H7Q11 -8 11 -4V4Q11 8 7 8H-7Q-11 8 -11 4V-4Q-11 -8 -7 -8Z",
+     "color": "slate"
+    },
+    {
+     "id": "hs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 78Q140 76 132 126",
+     "color": "slate",
+     "line": 7
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 50H294Q300 50 300 56V194Q300 200 294 200H236Q230 200 230 194V56Q230 50 236 50Z",
+     "color": "sand"
+    },
+    {
+     "id": "kn",
+     "shape": "ball",
+     "x": 288,
+     "y": 128,
+     "r": 6,
+     "color": "slate"
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 180,
+     "y": 130,
+     "to": [
+      40,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 86,
+     "y": 222,
+     "text": "Pull, aim, squeeze, sweep",
+     "size": 13
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 265,
+     "y": 222,
+     "text": "Your way out",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "An extinguisher works like this: **P**ull the pin, **A**im at the base of the fire, **S**queeze, **S**weep from side to side. Start from about 6 feet away."
+    },
+    {
+     "md": "Use it only on a small fire, with your back to the way out. If it doesn't work right away, or the fire reaches the cabinets, **leave, close the door, call 911**.",
+     "ask": "Which kind for a kitchen?",
+     "more": "One marked ABC or BC works on burning oil. Keep it near the kitchen door, not beside the stove, where you'd have to reach through the fire."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "On burning oil use a {{lid}}, never {{water}}. If the fire spreads, {{leave}} and close the door.",
+   "distractors": [
+    "fan",
+    "hide"
+   ],
+   "explain": "Take away its air."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The pan is burning and the sink is beside you. What do you grab?",
+   "options": [
+    "The lid",
+    "A pot of water",
+    "A wet towel"
+   ],
+   "answer": 0,
+   "explain": "Lid from the side, burner off, hands off until it's cool.",
+   "feedback": [
+    null,
+    "That turns a pan fire into a room fire.",
+    "A wet towel drips water into the oil."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "oven",
+   "type": "choice",
+   "prompt": "There's a fire inside the oven. What do you do?",
+   "options": [
+    "Keep the door shut and turn it off",
+    "Open it and quickly pull out the food",
+    "Spray in water from the side"
+   ],
+   "answer": 0,
+   "explain": "A closed oven runs out of air by itself.",
+   "feedback": [
+    null,
+    "Opening it feeds the fire a gulp of air.",
+    "It's likely grease that's burning."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "micro",
+   "type": "choice",
+   "prompt": "Something burns in the microwave. What first?",
+   "options": [
+    "Leave it closed and switch it off",
+    "Open the door and blow it out",
+    "Carry it over to the sink"
+   ],
+   "answer": 0,
+   "explain": "Same trick: no fresh air.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "clothes",
+   "type": "choice",
+   "prompt": "Your sleeve catches fire. What do you do?",
+   "options": [
+    "Stop, drop and roll",
+    "Run to the bathroom",
+    "Wave your arm"
+   ],
+   "answer": 0,
+   "explain": "Rolling smothers it. Running fans it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smoke-pt",
+   "type": "choice",
+   "prompt": "The oil starts to smoke. What does that tell you?",
+   "options": [
+    "It's getting close to catching fire",
+    "It's ready for frying",
+    "It has water in it"
+   ],
+   "answer": 0,
+   "explain": "Take it off the heat right then.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "exit",
+   "type": "choice",
+   "prompt": "Why keep your back to the door when you use an extinguisher?",
+   "options": [
+    "So you can get out if it fails",
+    "So the smoke has somewhere to go",
+    "So you can see the fire better"
+   ],
+   "answer": 0,
+   "explain": "A home extinguisher is empty in around 10 to 20 seconds.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "campfire",
+   "type": "truefalse",
+   "prompt": "Water is a fine way to put out a campfire of wood.",
+   "answer": true,
+   "explain": "Wood soaks it up and cools. Oil is the special case.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

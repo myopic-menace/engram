@@ -1,0 +1,455 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hot",
+   "type": "scene",
+   "title": "He won't answer properly",
+   "alt": "A hiker sitting under a hot sun.",
+   "items": [
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 284,
+     "y": 48,
+     "r": 26,
+     "color": "amber"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V248Q340 252 336 252H4Q0 252 0 248V226Q0 222 4 222Z",
+     "color": "sand"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 150,
+     "y": 224,
+     "d": "M-1.4 -86.8H1.4Q21 -86.8 21 -67.2V-19.6Q21 0 1.4 0H-1.4Q-21 0 -21 -19.6V-67.2Q-21 -86.8 -1.4 -86.8Z",
+     "color": "coral"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 150,
+     "y": 114.8,
+     "r": 18.2,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 104,
+     "y": 60,
+     "text": "97 °F, no shade",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Noon, 97 degrees, three hours of climbing. Your friend had a headache. Now he's stumbling and talking nonsense."
+    },
+    {
+     "md": "Rest and a sip of water, and on you go? Or is this something else?"
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Two kinds of too hot",
+   "alt": "Two people: heat exhaustion with a clear head, and heat stroke with confusion.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 90,
+     "y": 190,
+     "d": "M-1.2 -74.4H1.2Q18 -74.4 18 -57.6V-16.8Q18 0 1.2 0H-1.2Q-18 0 -18 -16.8V-57.6Q-18 -74.4 -1.2 -74.4Z",
+     "color": "amber"
+    },
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 90,
+     "y": 96.4,
+     "r": 15.6,
+     "color": "sand"
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 90,
+     "y": 218,
+     "text": "Heat exhaustion",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 90,
+     "y": 48,
+     "text": "Sweaty, dizzy, sick",
+     "size": 13
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 90,
+     "y": 66,
+     "text": "Makes sense",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 250,
+     "y": 190,
+     "d": "M-1.2 -74.4H1.2Q18 -74.4 18 -57.6V-16.8Q18 0 1.2 0H-1.2Q-18 0 -18 -16.8V-57.6Q-18 -74.4 -1.2 -74.4Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 250,
+     "y": 96.4,
+     "r": 15.6,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 250,
+     "y": 218,
+     "text": "Heat stroke",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 250,
+     "y": 48,
+     "text": "Very hot",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 250,
+     "y": 66,
+     "text": "Confused",
+     "size": 13,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Heat exhaustion:** the body still copes. They sweat a lot, feel dizzy or sick, and their head is clear."
+    },
+    {
+     "md": "**Heat stroke:** the cooling has failed. The body passes 103 degrees or more, and the brain is overheating. The sign is **confusion**: odd talk, stumbling, passing out.",
+     "set": {
+      "bh": {
+       "o": 1
+      },
+      "bb": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "m1": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Don't wait for the skin to be dry. People with heat stroke can still be sweating."
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which sign tells you it's heat stroke and not just exhaustion?",
+   "options": [
+    "They're confused",
+    "They're sweating a lot",
+    "They have a cramp"
+   ],
+   "answer": 0,
+   "explain": "A clear head means the body is still coping.",
+   "feedback": [
+    null,
+    "Both can sweat.",
+    "Cramps come early and pass with rest and water."
+   ],
+   "pic": {
+    "scene": "two",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "bh": {
+     "o": 1
+    },
+    "bb": {
+     "o": 1
+    },
+    "lb": {
+     "o": 1
+    },
+    "m1": {
+     "o": 1
+    },
+    "m2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "cool",
+   "type": "scene",
+   "title": "Cool first, and fast",
+   "alt": "A person lying in a stream, water flowing over them.",
+   "items": [
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 168H308Q320 168 320 180V216Q320 228 308 228H32Q20 228 20 216V180Q20 168 32 168Z",
+     "color": "mint"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 176,
+     "y": 174.7,
+     "d": "M-39.1 -22.1H52.7Q71.4 -22.1 71.4 -3.4V-3.4Q71.4 15.3 52.7 15.3H-39.1Q-57.8 15.3 -57.8 -3.4V-3.4Q-57.8 -22.1 -39.1 -22.1Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 94.4,
+     "y": 167.9,
+     "r": 20.4,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "Cold water, now",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 40,
+     "y": 206,
+     "to": [
+      250,
+      0
+     ],
+     "color": "white",
+     "size": 6
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat stroke damages the brain by the minute. Call **911**, and start cooling before help comes."
+    },
+    {
+     "md": "Best is **cold water over the whole body**: a stream, a tub, a tarp full of water. Keep the head up and hold on to them.",
+     "set": {
+      "n": {
+       "text": "In the water, head held up"
+      }
+     }
+    },
+    {
+     "md": "No stream? Shade, clothes off, soak them and **fan** hard. Cold packs on the neck, armpits and groin help.",
+     "set": {
+      "n": {
+       "text": "Soak and fan"
+      }
+     }
+    },
+    {
+     "md": "Give nothing to drink when they're confused. They could choke.",
+     "set": {
+      "n": {
+       "text": "Nothing by mouth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "choice",
+   "prompt": "He's confused and very hot. You have one phone and a creek nearby. What do you do?",
+   "options": [
+    "Call 911 and get him into the water",
+    "Give him a bottle to drink and wait",
+    "Let him sleep for a while in the shade"
+   ],
+   "answer": 0,
+   "explain": "Someone calls while someone cools.",
+   "feedback": [
+    null,
+    "He could choke, and drinking can't cool a body fast enough.",
+    "He may not wake up."
+   ],
+   "variants": [
+    {
+     "prompt": "A very hot, confused hiker, a phone and a creek. What do you do?"
+    }
+   ]
+  },
+  {
+   "id": "exh",
+   "type": "order",
+   "prompt": "This one is only dizzy and sweaty, with a clear head. Put your help in order.",
+   "items": [
+    "Into the shade",
+    "Loosen clothes, wet the skin",
+    "Small sips of water",
+    "Watch for confusion",
+    "Get help if it isn't better in an hour"
+   ],
+   "explain": "Exhaustion can turn into stroke."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Hot and {{confused}} is heat stroke. Call {{911}} and {{cool}} the whole body right away.",
+   "distractors": [
+    "hungry",
+    "feed"
+   ],
+   "explain": "Cool first, move later."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Your friend talks nonsense in the heat. A rest and a sip?",
+   "options": [
+    "No, it's an emergency",
+    "Yes, for ten minutes",
+    "Yes, and then turn back"
+   ],
+   "answer": 0,
+   "explain": "Minutes in cold water are what saves the brain.",
+   "feedback": [
+    null,
+    "Ten hot minutes do lasting harm.",
+    "He shouldn't walk anywhere."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "plan",
+   "type": "choice",
+   "prompt": "You want to hike in July. Which plan is best?",
+   "options": [
+    "Start at sunrise, done by late morning",
+    "Start at noon, when the light is best",
+    "Start at three, right after the peak"
+   ],
+   "answer": 0,
+   "explain": "The hottest hours are often mid to late afternoon.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "urine",
+   "type": "choice",
+   "prompt": "How do you tell on the trail that you're drinking enough?",
+   "options": [
+    "Your urine is pale yellow",
+    "You stop sweating",
+    "Your mouth feels cold"
+   ],
+   "answer": 0,
+   "explain": "Dark yellow means drink.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "toomuch",
+   "type": "choice",
+   "prompt": "Can you drink too much plain water?",
+   "options": [
+    "Yes, it can thin the salt in your blood",
+    "No, more water is always better for you",
+    "No, you sweat all of it out again"
+   ],
+   "answer": 0,
+   "explain": "Drink to thirst, and eat something salty on long, hot days.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "car",
+   "type": "choice",
+   "prompt": "It's 80 degrees out. How is a parked car after half an hour?",
+   "options": [
+    "Deadly hot, over 110",
+    "About 80, like outside",
+    "A little cooler, it has shade"
+   ],
+   "answer": 0,
+   "explain": "Never leave a child or a pet in it, not even for a minute.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "new",
+   "type": "choice",
+   "prompt": "You fly from a cold place to a hot one. When are you most at risk?",
+   "options": [
+    "In the first days",
+    "After two weeks",
+    "On the last day"
+   ],
+   "answer": 0,
+   "explain": "The body needs a week or two to learn to sweat well.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dry-skin",
+   "type": "truefalse",
+   "prompt": "If the skin is still sweaty, it can't be heat stroke.",
+   "answer": false,
+   "explain": "It can. Look at the head, not the skin: confusion is the sign.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

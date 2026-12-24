@@ -1,0 +1,490 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "site",
+   "type": "scene",
+   "title": "No wires for ten miles",
+   "alt": "A cabin in the woods with solar panels, a battery and a well.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 206H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 120,
+     "y": 204,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 1.5
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 40,
+     "y": 204,
+     "d": "M-20 -34a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM-2 -18H2Q4 -18 4 -16V-2Q4 0 2 0H-2Q-4 0 -4 -2V-16Q-4 -18 -2 -18Z",
+     "color": "leaf"
+    },
+    {
+     "id": "tr2",
+     "shape": "path",
+     "x": 302,
+     "y": 204,
+     "d": "M-20 -34a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM-2 -18H2Q4 -18 4 -16V-2Q4 0 2 0H-2Q-4 0 -4 -2V-16Q-4 -18 -2 -18Z",
+     "color": "leaf",
+     "s": 1.2
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M70 146L112 113L120 121L78 154Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M204 180H236Q240 180 240 184V200Q240 204 236 204H204Q200 204 200 200V184Q200 180 204 180Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 220,
+     "y": 172,
+     "text": "",
+     "size": 13
+    },
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 280,
+     "y": 50,
+     "r": 18,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "no power line, no gas, no water main",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A cabin in the mountains. The power company wants 90,000 dollars to run a line. You decide to make your own."
+    },
+    {
+     "md": "Sun on the roof, a battery, and a well. Do it in the right order: **first** what you use, then what stores it, then what makes it.",
+     "set": {
+      "s": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "bt": {
+       "text": "battery"
+      },
+      "t": {
+       "text": "use, then store, then make"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "type": "scene",
+   "title": "What you use in a day",
+   "alt": "Fridge 1,000 watt-hours, laptop and lights 700, pump and the rest 300: 2,000 in total.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 30,
+     "y": 60,
+     "text": "fridge",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 310,
+     "y": 60,
+     "text": "1,000 Wh",
+     "size": 18,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 30,
+     "y": 100,
+     "text": "lights and laptop",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 310,
+     "y": 100,
+     "text": "700 Wh",
+     "size": 18,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 30,
+     "y": 140,
+     "text": "pump and the rest",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 310,
+     "y": 140,
+     "text": "300 Wh",
+     "size": 18,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 30,
+     "y": 190,
+     "text": "each day",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 310,
+     "y": 190,
+     "text": "2,000 Wh",
+     "size": 18,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M210 158H314",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Write down every device: watts × hours."
+    },
+    {
+     "md": "**2,000 watt-hours** a day. An ordinary house uses 15 times that, mostly for heating, cooling and hot water. We'll come to those.",
+     "set": {
+      "a3": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "type": "input",
+   "prompt": "You use 2,000 watt-hours a day and want to last 2 cloudy days on the battery. How many watt-hours must it hold?",
+   "answer": 4000,
+   "explain": "2 × 2,000.",
+   "review": false,
+   "unit": "Wh"
+  },
+  {
+   "id": "ah",
+   "type": "input",
+   "prompt": "The battery bank is 50 volts and must hold 4,000 watt-hours. How many amp-hours is that?",
+   "answer": 80,
+   "explain": "4,000 ÷ 50.",
+   "unit": "Ah",
+   "mistakes": [
+    {
+     "answer": 200000,
+     "feedback": "Watt-hours = volts × amp-hours, so divide."
+    }
+   ]
+  },
+  {
+   "id": "panel",
+   "type": "input",
+   "prompt": "In December a 400-watt panel gets only 2 good hours of sun. How many watt-hours a day from one panel?",
+   "answer": 800,
+   "explain": "400 × 2.",
+   "review": false,
+   "unit": "Wh"
+  },
+  {
+   "id": "panels",
+   "type": "input",
+   "prompt": "You need 2,000 watt-hours a day, and each panel gives 800 in winter. How many panels must you buy?",
+   "answer": 3,
+   "explain": "2,000 ÷ 800 = 2.5, and you can't buy half a panel.",
+   "unit": "panels",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "Two give only 1,600."
+    },
+    {
+     "answer": 2.5,
+     "feedback": "Right, but nobody sells half a panel."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "type": "scene",
+   "title": "Thirty meters of wire",
+   "alt": "The panels stand in the clearing, 30 meters from the cabin, joined by wire.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 170H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M32 120H88Q90 120 90 122V128Q90 130 88 130H32Q30 130 30 128V122Q30 120 32 120Z",
+     "color": "sky"
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M42 130V170M78 130V170",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 280,
+     "y": 168,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 0.9
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M90 128Q170 160 246 140",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "at 12 volts: 100 amps, hot wire",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The sunny spot is 30 meters away. At 12 volts, 1,200 watts means 100 amps, and thin wire would waste a third of it as heat."
+    },
+    {
+     "md": "At 48 volts it's only **25 amps**. A quarter of the current, a sixteenth of the loss.",
+     "set": {
+      "t": {
+       "text": "at 48 volts: 25 amps, cool wire"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "volts",
+   "type": "choice",
+   "prompt": "Why wire the far-off panels for 48 volts instead of 12?",
+   "options": [
+    "Less current, so far less heat lost",
+    "More current, so it charges faster",
+    "Less voltage, so it's safer to touch"
+   ],
+   "answer": 0,
+   "explain": "A quarter of the current, a sixteenth of the loss. It's the power grid in small.",
+   "feedback": [
+    null,
+    "Current goes down.",
+    "48 is more, though still fairly safe."
+   ]
+  },
+  {
+   "id": "pump",
+   "type": "input",
+   "prompt": "You pump 100 liters, which weigh 1,000 newtons, up from a well 36 meters deep. How many joules is that? (3,600 joules is 1 watt-hour, so it's not much.)",
+   "answer": 36000,
+   "explain": "1,000 × 36: just 10 watt-hours. Lifting is cheap.",
+   "review": false,
+   "unit": "joules"
+  },
+  {
+   "id": "heat",
+   "type": "input",
+   "prompt": "The cabin leaks 2,000 watts of heat in winter. Over 24 hours, how many **kilowatt-hours** is that?",
+   "answer": 48,
+   "explain": "2 kilowatts × 24. That's 24 times everything else together!",
+   "unit": "kWh",
+   "mistakes": [
+    {
+     "answer": 48000,
+     "feedback": "In watt-hours, yes. A kilowatt-hour is a thousand of those."
+    }
+   ]
+  },
+  {
+   "id": "stove",
+   "type": "choice",
+   "prompt": "So how should you keep the cabin warm?",
+   "options": [
+    "Thick insulation and a wood stove",
+    "Electric heaters and more batteries",
+    "A bigger fridge, for its warm back"
+   ],
+   "answer": 0,
+   "explain": "First stop the leak, then burn what the forest offers. Heating with these batteries would take 60 more panels.",
+   "feedback": [
+    null,
+    "48 kWh a day would need 60 panels in December.",
+    "It gives a few watts."
+   ]
+  },
+  {
+   "id": "wind",
+   "type": "input",
+   "prompt": "You add a small wind turbine. It makes 100 watts in a wind of 5 m/s. Wind power goes with the speed **cubed**. How many watts at 10 m/s?",
+   "answer": 800,
+   "explain": "2 × 2 × 2 = 8 times. That's why one windy ridge beats three calm valleys.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "Cubed: 2 × 2 × 2."
+    },
+    {
+     "answer": 400,
+     "feedback": "That's squared."
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 50 W fan runs 8 hours. How many watt-hours?",
+   "answer": 400,
+   "explain": "50 × 8.",
+   "unit": "Wh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which uses the most energy in a typical home?",
+   "options": [
+    "Heating and cooling",
+    "Lights and laptops",
+    "Phone chargers"
+   ],
+   "answer": 0,
+   "explain": "Heat is energy-hungry.",
+   "feedback": [
+    null,
+    "Small, with LEDs.",
+    "Almost nothing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A battery of 6,000 Wh, and you use 1,500 a day. How many days?",
+   "answer": 4,
+   "explain": "6,000 ÷ 1,500.",
+   "unit": "days",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Doubling the wall's insulation cuts the heat leak…",
+   "options": [
+    "in half",
+    "to a quarter",
+    "by a tenth"
+   ],
+   "answer": 0,
+   "explain": "Through that wall, half as much gets out.",
+   "feedback": [
+    null,
+    "That's four times the insulation.",
+    "Much more than that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Twice the wind speed gives a turbine twice the power.",
+   "answer": false,
+   "explain": "8 times.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "1,000 watts at 50 volts. How many amps?",
+   "answer": 20,
+   "explain": "1,000 ÷ 50.",
+   "unit": "amps",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

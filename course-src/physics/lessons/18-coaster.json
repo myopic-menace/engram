@@ -1,0 +1,829 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hill",
+   "type": "scene",
+   "title": "Only one engine",
+   "alt": "A roller coaster track: a high first hill, a valley, and a lower second hill.",
+   "items": [
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M20 70L23.8 70.4L27.6 71.6L31.3 73.6L35.1 76.3L38.9 79.7L42.6 83.7L46.4 88.3L50.2 93.2L54 98.5L57.8 104.1L61.5 109.8L65.3 115.5L69.1 121.2L72.8 126.8L76.6 132.2L80.4 137.4L84.2 142.3L88 146.9L91.7 151.1L95.5 155L99.3 158.6L103 161.7L106.8 164.5L110.6 167L114.4 169.2L118.2 171L121.9 172.6L125.7 174L129.5 175.1L133.2 176L137 176.8L140.8 177.4L144.6 177.8L148.3 178.1L152.1 178.1L155.9 178L159.7 177.7L163.4 177.1L167.2 176.1L171 174.7L174.8 172.7L178.6 170.2L182.3 167.1L186.1 163.2L189.9 158.6L193.7 153.3L197.4 147.3L201.2 141L205 134.3L208.8 127.8L212.5 121.5L216.3 116L220.1 111.4L223.8 108.1L227.6 106.3L231.4 106.1L235.2 107.5L238.9 110.4L242.7 114.7L246.5 120L250.3 126.1L254.1 132.6L257.8 139.3L261.6 145.8L265.4 151.8L269.1 157.3L272.9 162.1L276.7 166.2L280.5 169.6L284.2 172.4L288 174.5L291.8 176.1L295.6 177.3L299.4 178.2L303.1 178.8L306.9 179.2L310.7 179.5L314.4 179.7L318.2 179.8L322 179.9",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 22,
+     "y": 58,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 100,
+     "y": 48,
+     "text": "pulled up here",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 230,
+     "y": 90,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A chain hauls the roller coaster up the first hill. After that it has no engine at all."
+    },
+    {
+     "md": "How can designers be sure it makes it over all the other hills?",
+     "set": {
+      "c": {
+       "x": 130,
+       "y": 161.2427327221417
+      },
+      "t": {
+       "o": 0
+      },
+      "q": {
+       "text": "high enough?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "type": "scene",
+   "title": "Height into speed",
+   "alt": "Two energy bars. At the top all 10 blocks are height; in the valley they are all speed.",
+   "items": [
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M14 60L17 60.4L20 61.4L23 63.2L26 65.6L29 68.7L32 72.4L35 76.7L38 81.5L41 86.8L44 92.5L47 98.6L50 104.9L53 111.5L56 118.2L59 125L62 131.8L65 138.5L68 145.1L71 151.4L74 157.5L77 163.2L80 168.5L83 173.3L86 177.6L89 181.3L92 184.4L95 186.8L98 188.6L101 189.6L104 190L107 189.6L110 188.6L113 186.8L116 184.4L119 181.3L122 177.6L125 173.3L128 168.5L131 163.2L134 157.5L137 151.4L140 145.1L143 138.5L146 131.8L149 125L152 118.2L155 111.5L158 104.9L161 98.6L164 92.5L167 86.8L170 81.5L173 76.7L176 72.4L179 68.7L182 65.6L185 63.2L188 61.4L191 60.4L194 60",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 16,
+     "y": 46,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "ee0",
+     "shape": "path",
+     "d": "M228 50H250Q256 50 256 56V184Q256 190 250 190H228Q222 190 222 184V56Q222 50 228 50Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "eb0",
+     "shape": "dots",
+     "at": [
+      [
+       239,
+       183
+      ],
+      [
+       239,
+       169
+      ],
+      [
+       239,
+       155
+      ],
+      [
+       239,
+       141
+      ],
+      [
+       239,
+       127
+      ],
+      [
+       239,
+       113
+      ],
+      [
+       239,
+       99
+      ],
+      [
+       239,
+       85
+      ],
+      [
+       239,
+       71
+      ],
+      [
+       239,
+       57
+      ]
+     ],
+     "n": 10,
+     "r": 5.9,
+     "color": "sky"
+    },
+    {
+     "id": "en0",
+     "shape": "text",
+     "x": 239,
+     "y": 208,
+     "text": "height",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "ee1",
+     "shape": "path",
+     "d": "M284 50H306Q312 50 312 56V184Q312 190 306 190H284Q278 190 278 184V56Q278 50 284 50Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "eb1",
+     "shape": "dots",
+     "at": [
+      [
+       295,
+       183
+      ],
+      [
+       295,
+       169
+      ],
+      [
+       295,
+       155
+      ],
+      [
+       295,
+       141
+      ],
+      [
+       295,
+       127
+      ],
+      [
+       295,
+       113
+      ],
+      [
+       295,
+       99
+      ],
+      [
+       295,
+       85
+      ],
+      [
+       295,
+       71
+      ],
+      [
+       295,
+       57
+      ]
+     ],
+     "n": 0,
+     "r": 5.9,
+     "color": "amber"
+    },
+    {
+     "id": "en1",
+     "shape": "text",
+     "x": 295,
+     "y": 208,
+     "text": "speed",
+     "size": 13,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At the top the car is nearly still. All its energy is **stored in height**: call it 10 blocks."
+    },
+    {
+     "md": "Rolling down, it loses height and gains speed. The blocks move over, one for one.",
+     "set": {
+      "c": {
+       "x": 58,
+       "y": 108.73153271433743
+      },
+      "eb0": {
+       "n": 5
+      },
+      "eb1": {
+       "n": 5
+      }
+     }
+    },
+    {
+     "md": "At the bottom it's all in the motion. The energy of moving is **kinetic energy**.",
+     "set": {
+      "c": {
+       "x": 104,
+       "y": 176.0
+      },
+      "eb0": {
+       "n": 0
+      },
+      "eb1": {
+       "n": 10
+      }
+     }
+    },
+    {
+     "md": "Up the other side it swaps back. The total never changes: 10 blocks, always. Energy isn't made or lost, only **changed in form**.",
+     "set": {
+      "c": {
+       "x": 176,
+       "y": 58.41389536562842
+      },
+      "eb0": {
+       "n": 9
+      },
+      "eb1": {
+       "n": 1
+      }
+     },
+     "more": "Every careful measurement ever made. It's called the conservation of energy, and it's the closest thing physics has to a law of bookkeeping.",
+     "ask": "Who says?"
+    }
+   ]
+  },
+  {
+   "id": "fastest",
+   "type": "choice",
+   "prompt": "Where on the track is a coaster fastest?",
+   "options": [
+    "At the lowest point",
+    "At the highest point",
+    "Halfway down the hill"
+   ],
+   "answer": 0,
+   "explain": "The least stored in height leaves the most for speed.",
+   "feedback": [
+    null,
+    "There it's slowest. Everything is stored in height.",
+    "It's still gaining speed there."
+   ]
+  },
+  {
+   "id": "blocks",
+   "type": "input",
+   "prompt": "A car starts with **{=t} kJ** stored in height. Partway down, {=h} kJ are still stored. How many kJ are in its motion? (Ignore friction.)",
+   "answer": "=t-h",
+   "explain": "The total stays {=t}: {=t} − {=h} = {=t-h}. (1 kJ, a kilojoule, is 1,000 joules.)",
+   "vars": {
+    "t": [
+     100,
+     80,
+     200
+    ],
+    "h": [
+     30,
+     25,
+     60
+    ]
+   },
+   "unit": "kJ"
+  },
+  {
+   "id": "mass",
+   "type": "scene",
+   "title": "Does a heavier train go faster?",
+   "alt": "A light car and a heavy car reach the bottom at the same speed: 20 meters down gives 20 meters per second.",
+   "items": [
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M20 60C90 60 90 200 170 200H320",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 30,
+     "y": 45,
+     "r": 9,
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 56,
+     "y": 42,
+     "r": 15,
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 236,
+     "y": 70,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 236,
+     "y": 100,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 236,
+     "y": 124,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 236,
+     "y": 148,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Fill the train with heavy riders, and it holds more energy at the top. Does it go faster at the bottom?"
+    },
+    {
+     "md": "No. It also has more mass to get moving, so both reach the **same speed**. Only the height matters.",
+     "set": {
+      "a": {
+       "x": 210,
+       "y": 187
+      },
+      "b": {
+       "x": 250,
+       "y": 182
+      },
+      "t": {
+       "text": "same speed"
+      }
+     }
+    },
+    {
+     "md": "Handy numbers: a drop of 5 meters gives 10 m/s, 20 meters gives 20 m/s, 45 meters gives 30 m/s. Just like falling.",
+     "set": {
+      "t": {
+       "text": "drop → speed"
+      },
+      "u": {
+       "text": "5 m → 10 m/s"
+      },
+      "v": {
+       "text": "20 m → 20 m/s"
+      },
+      "w": {
+       "text": "45 m → 30 m/s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "drop4",
+   "type": "choice",
+   "prompt": "One coaster drops 5 meters and reaches 10 m/s. How high must a drop be to reach 20 m/s?",
+   "options": [
+    "20 meters",
+    "10 meters",
+    "15 meters"
+   ],
+   "answer": 0,
+   "explain": "Twice the speed takes 4 times the height, because the energy of motion goes with the speed squared.",
+   "feedback": [
+    null,
+    "Twice the height isn't enough. Check the table: 20 meters.",
+    "The table says 20 m/s needs 20 meters."
+   ],
+   "pic": {
+    "scene": "mass",
+    "frame": 2,
+    "set": {
+     "v": {
+      "text": "? m → 20 m/s"
+     },
+     "w": {
+      "text": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "loss",
+   "type": "scene",
+   "title": "The leak",
+   "alt": "The bars with a third one for heat. After a while some blocks have become heat.",
+   "items": [
+    {
+     "id": "ee0",
+     "shape": "path",
+     "d": "M76 50H104Q110 50 110 56V184Q110 190 104 190H76Q70 190 70 184V56Q70 50 76 50Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "eb0",
+     "shape": "dots",
+     "at": [
+      [
+       90,
+       183
+      ],
+      [
+       90,
+       169
+      ],
+      [
+       90,
+       155
+      ],
+      [
+       90,
+       141
+      ],
+      [
+       90,
+       127
+      ],
+      [
+       90,
+       113
+      ],
+      [
+       90,
+       99
+      ],
+      [
+       90,
+       85
+      ],
+      [
+       90,
+       71
+      ],
+      [
+       90,
+       57
+      ]
+     ],
+     "n": 10,
+     "r": 5.9,
+     "color": "sky"
+    },
+    {
+     "id": "en0",
+     "shape": "text",
+     "x": 90,
+     "y": 208,
+     "text": "height",
+     "size": 13,
+     "color": "sky"
+    },
+    {
+     "id": "ee1",
+     "shape": "path",
+     "d": "M152 50H180Q186 50 186 56V184Q186 190 180 190H152Q146 190 146 184V56Q146 50 152 50Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "eb1",
+     "shape": "dots",
+     "at": [
+      [
+       166,
+       183
+      ],
+      [
+       166,
+       169
+      ],
+      [
+       166,
+       155
+      ],
+      [
+       166,
+       141
+      ],
+      [
+       166,
+       127
+      ],
+      [
+       166,
+       113
+      ],
+      [
+       166,
+       99
+      ],
+      [
+       166,
+       85
+      ],
+      [
+       166,
+       71
+      ],
+      [
+       166,
+       57
+      ]
+     ],
+     "n": 0,
+     "r": 5.9,
+     "color": "amber"
+    },
+    {
+     "id": "en1",
+     "shape": "text",
+     "x": 166,
+     "y": 208,
+     "text": "speed",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "ee2",
+     "shape": "path",
+     "d": "M228 50H256Q262 50 262 56V184Q262 190 256 190H228Q222 190 222 184V56Q222 50 228 50Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "eb2",
+     "shape": "dots",
+     "at": [
+      [
+       242,
+       183
+      ],
+      [
+       242,
+       169
+      ],
+      [
+       242,
+       155
+      ],
+      [
+       242,
+       141
+      ],
+      [
+       242,
+       127
+      ],
+      [
+       242,
+       113
+      ],
+      [
+       242,
+       99
+      ],
+      [
+       242,
+       85
+      ],
+      [
+       242,
+       71
+      ],
+      [
+       242,
+       57
+      ]
+     ],
+     "n": 0,
+     "r": 5.9,
+     "color": "coral"
+    },
+    {
+     "id": "en2",
+     "shape": "text",
+     "x": 242,
+     "y": 208,
+     "text": "heat",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "start",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "In real life the wheels rub and the wind drags. A little energy turns into **heat** all along the track."
+    },
+    {
+     "md": "By the second hill, 2 of the 10 blocks are heat. They haven't vanished, but they can't lift the car anymore.",
+     "set": {
+      "eb0": {
+       "n": 6
+      },
+      "eb1": {
+       "n": 2
+      },
+      "eb2": {
+       "n": 2
+      },
+      "t": {
+       "text": "second hill"
+      }
+     }
+    },
+    {
+     "md": "So each hill must be **lower than the one before**. With 8 blocks left, no hill can be higher than 8 tenths of the first.",
+     "set": {
+      "eb0": {
+       "n": 8
+      },
+      "eb1": {
+       "n": 0
+      },
+      "eb2": {
+       "n": 2
+      },
+      "t": {
+       "text": "highest it can get now"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hill2",
+   "type": "input",
+   "prompt": "The first hill is **{=10*k} meters** high. By the second hill a tenth of the energy has become heat. What's the highest that hill can be?",
+   "answer": "=9*k",
+   "explain": "Nine tenths of the energy is left, so nine tenths of the height: {=9*k} meters.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     5,
+     6
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Energy is never made or lost, only {{changed}} from one form to another. Going down, {{height}} energy turns into motion. Rubbing turns some into {{heat}}.",
+   "distractors": [
+    "destroyed",
+    "mass"
+   ],
+   "explain": "The total always stays the same.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do designers make sure the coaster clears every hill?",
+   "options": [
+    "They make each hill lower than the first",
+    "They fill the train up with heavy riders",
+    "They make the valleys as deep as possible"
+   ],
+   "answer": 0,
+   "explain": "With a margin for the energy lost to rubbing and wind.",
+   "feedback": [
+    null,
+    "Mass doesn't change the speed.",
+    "What it gains going down, it needs again to climb back up."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "hill",
+    "frame": 1,
+    "set": {}
+   },
+   "label": "Back to the park"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A ball is dropped and bounces back to a lower height. Where did the missing energy go?",
+   "options": [
+    "Into heat and sound",
+    "Into the ball's mass",
+    "It was used up and lost"
+   ],
+   "answer": 0,
+   "explain": "The ball warms very slightly at each bounce.",
+   "feedback": [
+    null,
+    "Its mass stays the same.",
+    "Energy changes form. It's never used up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A pendulum has 6 J of motion at the bottom of its swing. How many joules are stored in height at the top, without friction?",
+   "answer": 6,
+   "explain": "All of it changes over.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Two kids slide down slides of the same height, one steep and one gentle, with almost no friction. Who's faster at the bottom?",
+   "options": [
+    "They're equally fast",
+    "The one on the steep slide",
+    "The one on the gentle slide"
+   ],
+   "answer": 0,
+   "explain": "Same height, same energy per kilogram. The steep one just gets there sooner.",
+   "feedback": [
+    null,
+    "Sooner, but no faster.",
+    "It takes longer, at the same final speed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A car's brakes destroy its energy of motion.",
+   "answer": false,
+   "explain": "They turn it into heat. After a long hill, brakes can get hot enough to fail.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "An archer pulls back a bow. The arrow's speed comes from energy stored in…",
+   "options": [
+    "the bent bow",
+    "the arrow",
+    "the air"
+   ],
+   "answer": 0,
+   "explain": "The archer's work bends it. Letting go sends the energy into the arrow.",
+   "feedback": [
+    null,
+    "It just sits there until the string pushes it.",
+    "The air only slows it down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "You jump into a pool from 5 meters up. How fast do you hit the water? (Use 5 m → 10 m/s.)",
+   "answer": 10,
+   "explain": "Whatever you weigh.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
