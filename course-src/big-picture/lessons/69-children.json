@@ -1,0 +1,606 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Eight children",
+   "alt": "Eight small figures. In the old days four fade away. Today all are there.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 48,
+     "y": 86,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 130,
+     "y": 86,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 212,
+     "y": 86,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 294,
+     "y": 86,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 48,
+     "y": 162,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "x": 130,
+     "y": 162,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "x": 212,
+     "y": 162,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "c7",
+     "shape": "path",
+     "x": 294,
+     "y": 162,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.05
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "Born anywhere, in any year before 1800",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Rome, China, Peru, a queen or a peasant. Of eight children born, how many lived to be 15?"
+    },
+    {
+     "md": "About **four**. In every culture we have numbers for, nearly half died as children. For all of history.",
+     "set": {
+      "c1": {
+       "o": 0.14
+      },
+      "c3": {
+       "o": 0.14
+      },
+      "c4": {
+       "o": 0.14
+      },
+      "c6": {
+       "o": 0.14
+      },
+      "t": {
+       "text": "Four of eight"
+      }
+     }
+    },
+    {
+     "md": "Today, worldwide, it's about **24 of 25** who live. In the richest countries, 199 of 200.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      },
+      "c5": {
+       "o": 1
+      },
+      "c6": {
+       "o": 1
+      },
+      "c7": {
+       "o": 1
+      },
+      "t": {
+       "text": "Today: nearly all"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "queen",
+   "type": "choice",
+   "prompt": "Queen Anne of England was pregnant 17 times, with the best doctors of her day. How many of her children reached 15?",
+   "options": [
+    "None",
+    "About half",
+    "All of them"
+   ],
+   "answer": 0,
+   "explain": "Money didn't help much, as long as nobody knew what it was that killed.",
+   "feedback": [
+    null,
+    "That would've been average.",
+    "No."
+   ],
+   "pic": {
+    "scene": "half",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "what",
+   "type": "scene",
+   "title": "What saved them",
+   "alt": "Four boxes: clean water, vaccines, food, knowing about germs.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 14H152Q166 14 166 28V102Q166 116 152 116H30Q16 116 16 102V28Q16 14 30 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 91,
+     "y": 54,
+     "d": "M-6 34V-18H-2V-30H4V-18H8V-6H24V2H8V34ZM-22 -34L6 -26L4 -20L-24 -28ZM20 4H26V10H20Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 91,
+     "y": 106,
+     "text": "Clean water",
+     "size": 14
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 14H310Q324 14 324 28V102Q324 116 310 116H188Q174 116 174 102V28Q174 14 188 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 249,
+     "y": 54,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 249,
+     "y": 106,
+     "text": "Enough food",
+     "size": 14
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 126H152Q166 126 166 140V214Q166 228 152 228H30Q16 228 16 214V140Q16 126 30 126Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 91,
+     "y": 166,
+     "d": "M-30 -11H30A11 11 0 0 1 30 11H-30A11 11 0 0 1 -30 -11ZM-2 -11V11H1V-11Z",
+     "color": "mint",
+     "s": 0.8
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 91,
+     "y": 218,
+     "text": "Vaccines",
+     "size": 14
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 126H310Q324 126 324 140V214Q324 228 310 228H188Q174 228 174 214V140Q174 126 188 126Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "x": 249,
+     "y": 166,
+     "d": "M-16 30V4L-26 -8L-20 -14L-10 -4V-28Q-6 -34 -2 -28V-8L0 -34Q4 -38 8 -34V-8L10 -28Q14 -32 18 -28V-6L20 -18Q24 -22 28 -18V8Q28 24 18 30Z",
+     "color": "sand",
+     "s": 0.8
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 249,
+     "y": 218,
+     "text": "Clean hands",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "What did it? Not mainly hospitals, and not mainly pills. Most of the drop in rich countries came **before** there was penicillin."
+    },
+    {
+     "md": "**Clean water** and sewers. More and better **food**. Knowing about **germs**, and so soap, boiled milk, clean hands."
+    },
+    {
+     "md": "Then **vaccines**. In the last fifty years alone, they've saved around 150 million children. That's six lives a minute, every minute."
+    }
+   ]
+  },
+  {
+   "id": "before",
+   "type": "choice",
+   "prompt": "What does it mean that most of the drop came before penicillin?",
+   "options": [
+    "Preventing did more than curing",
+    "Penicillin doesn't really work",
+    "Doctors had kept it a secret"
+   ],
+   "answer": 0,
+   "explain": "A pipe in the ground saves more lives than a surgeon, and nobody thanks it.",
+   "feedback": [
+    null,
+    "It works splendidly. It came later.",
+    "It hadn't been found yet."
+   ],
+   "pic": {
+    "scene": "what",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "transition",
+   "type": "scene",
+   "title": "Two lines",
+   "alt": "Deaths fall first, births fall a generation or two later; in between, the population grows.",
+   "items": [
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 70C48 70.6 60 63 90 72C120 81 106 73.6 130 100C154 126.4 146 134.8 170 160C194 185.2 168 175 210 184C252 193 280 188.2 310 190",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 62C48 62 54 60.8 90 62C126 63.2 117 57.6 150 66C183 74.4 170 61.8 200 90C230 118.2 217 131.2 250 160C283 188.8 292 178.2 310 186",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 70,
+     "y": 176,
+     "text": "deaths",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 84,
+     "text": "births",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 178,
+     "y": 122,
+     "text": "",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "time",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "First the **deaths** fall. The families are still as large as ever, since you never knew who'd live."
+    },
+    {
+     "md": "So the population shoots up. That isn't because people have more children. It's because they **no longer die**.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "g": {
+       "text": "growth"
+      }
+     }
+    },
+    {
+     "md": "One or two generations later, parents trust it. And girls go to school, and there's birth control. **Births** fall as well. From five per woman worldwide in 1960 to about 2.2 today."
+    }
+   ]
+  },
+  {
+   "id": "grow2",
+   "type": "choice",
+   "prompt": "Why did the world's population explode after 1900?",
+   "options": [
+    "Fewer children died",
+    "People had more children",
+    "People moved to cities"
+   ],
+   "answer": 0,
+   "explain": "The faucet stayed the same. The **drain** got smaller. Stocks and flows.",
+   "feedback": [
+    null,
+    "The number per family went down, or stayed the same.",
+    "That doesn't add any."
+   ],
+   "pic": {
+    "scene": "transition",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "peak",
+   "type": "choice",
+   "prompt": "The number of children in the world has nearly stopped growing. Yet the population goes on growing for decades. Why?",
+   "options": [
+    "Those already born are growing up and old",
+    "People secretly have more than is reported",
+    "The figures always come fifty years too late"
+   ],
+   "answer": 0,
+   "explain": "The tub again. The UN expects a peak at about 10 billion, around the 2080s.",
+   "feedback": [
+    null,
+    "Censuses find them.",
+    "No."
+   ],
+   "pic": {
+    "scene": "transition",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Once, nearly {{half}} of all children died. Water, food, {{vaccines}} and hygiene changed that. First {{deaths}} fall, then births.",
+   "distractors": [
+    "none",
+    "kings"
+   ],
+   "explain": "It's perhaps the greatest news there's ever been, and it was never a headline."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What would a mother from the year 1700 envy you for most?",
+   "options": [
+    "That you may expect your children to live",
+    "That you're able to fly to another country",
+    "That you own more than twelve different shirts"
+   ],
+   "answer": 0,
+   "explain": "She'd have buried three or four. We've forgotten what that was like, since it worked.",
+   "feedback": [
+    null,
+    "Second place, perhaps.",
+    "Hardly."
+   ],
+   "label": "Back to the eight"
+  },
+  {
+   "id": "avg2",
+   "type": "choice",
+   "prompt": "“People used to live to only 35.” What's wrong with that picture?",
+   "options": [
+    "The average was low because so many children died",
+    "Everyone fell over dead on their 35th birthday",
+    "Nobody at all could count years back then"
+   ],
+   "answer": 0,
+   "explain": "If you made it to 20, you had a fair chance of seeing 60.",
+   "feedback": [
+    null,
+    "No.",
+    "They could."
+   ],
+   "variants": [
+    {
+     "prompt": "A poor country gets clean water. What's likely in the next twenty years?",
+     "options": [
+      "First the population grows, then families shrink",
+      "Families grow larger and larger without an end",
+      "The population shrinks from the very first year"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Not one has.",
+      "Births take a while."
+     ],
+     "explain": "Every country so far has gone that way."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "semm",
+   "type": "choice",
+   "prompt": "In 1847 Ignaz **Semmelweis** had doctors wash their hands before births. Deaths fell from about 1 in 10 to 1 in 50. How did his colleagues react?",
+   "options": [
+    "Many were insulted and refused",
+    "They thanked him with a prize",
+    "They'd been doing it all along"
+   ],
+   "answer": 0,
+   "explain": "“A gentleman's hands are clean.” He died in an asylum. Facts bounce off.",
+   "feedback": [
+    null,
+    "Not in his lifetime.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "why5",
+   "type": "choice",
+   "prompt": "Why's this change so seldom in the news?",
+   "options": [
+    "It comes slowly, a bit every day",
+    "It's being kept secret by doctors",
+    "It's too sad to be reported on"
+   ],
+   "answer": 0,
+   "explain": "“Yesterday 100,000 people did not…” isn't a headline. Shark or ladder?",
+   "feedback": [
+    null,
+    "It's in every table.",
+    "It's the reverse of sad."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "still",
+   "type": "choice",
+   "prompt": "About 13,000 children under five still die **every day**. Of what, mostly?",
+   "options": [
+    "Early birth, pneumonia, diarrhea, malaria",
+    "Shark attacks, plane crashes, and lightning",
+    "Diseases that nobody can do a thing about"
+   ],
+   "answer": 0,
+   "explain": "Most could be saved with things we've had for a long time. It's got much better, and it's still terrible.",
+   "feedback": [
+    null,
+    "Hardly any.",
+    "Most of them we can."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "girls",
+   "type": "choice",
+   "prompt": "Which of these goes most closely with smaller families?",
+   "options": [
+    "Girls going to school longer",
+    "Colder winters in the country",
+    "More television sets per house"
+   ],
+   "answer": 0,
+   "explain": "Worldwide, in rich and poor countries, whatever the religion.",
+   "feedback": [
+    null,
+    "No.",
+    "Oddly, there's a small link. But school's far ahead."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "love",
+   "type": "truefalse",
+   "prompt": "Parents in the past loved their children less, since so many died.",
+   "answer": false,
+   "explain": "Letters, graves and diaries say the reverse.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

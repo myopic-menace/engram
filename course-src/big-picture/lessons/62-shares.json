@@ -1,0 +1,861 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ship",
+   "type": "scene",
+   "title": "One ship in five doesn't return",
+   "alt": "Five ships; one fades. A merchant with everything on one ship.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 46,
+     "y": 90,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 108,
+     "y": 90,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 170,
+     "y": 90,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 232,
+     "y": 90,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s4",
+     "shape": "path",
+     "x": 294,
+     "y": 90,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 190,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.1
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Amsterdam, 1600. A ship to the Spice Islands costs a fortune. If it comes back full of **pepper and nutmeg**, you're rich for life."
+    },
+    {
+     "md": "If. Storms, pirates, scurvy. Say one in five is lost. If it's **yours**, you're ruined.",
+     "set": {
+      "s3": {
+       "o": 0.15
+      }
+     }
+    },
+    {
+     "md": "The chances are good. The danger is too. How would you get a sensible person to pay for a ship?",
+     "set": {
+      "t": {
+       "text": "Win big, or lose it all?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev",
+   "type": "choice",
+   "prompt": "Alone: one in five is ruined. Five merchants each own a fifth of **all five** ships, and one sinks. What does each lose?",
+   "options": [
+    "A fifth of their money",
+    "All of the money they have",
+    "Nothing whatsoever"
+   ],
+   "answer": 0,
+   "explain": "The danger's the same for the ships. For each person it's shrunk to a nuisance.",
+   "feedback": [
+    null,
+    "Only with a single ship of your own.",
+    "The ship is gone, after all."
+   ],
+   "pic": {
+    "scene": "ship",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "share",
+   "type": "scene",
+   "title": "A slice of every ship",
+   "alt": "Five ships cut into small slices, one from each for every person.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 46,
+     "y": 60,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 108,
+     "y": 60,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 170,
+     "y": 60,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 232,
+     "y": 60,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "s4",
+     "shape": "path",
+     "x": 294,
+     "y": 60,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "sand",
+     "s": 0.62
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 46,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.95
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 108,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.95
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 170,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.95
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 232,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.95
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 294,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 0.95
+    },
+    {
+     "id": "l00",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 90L46 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l01",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 90L108 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l02",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 90L170 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l03",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 90L232 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l04",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 90L294 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l10",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 90L46 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l11",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 90L108 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l12",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 90L170 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l13",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 90L232 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l14",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 90L294 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l20",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 90L46 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l21",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 90L108 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l22",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 90L170 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l23",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 90L232 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l24",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 90L294 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l30",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 90L46 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l31",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 90L108 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l32",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 90L170 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l33",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 90L232 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l34",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 90L294 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l40",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 90L46 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l41",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 90L108 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l42",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 90L170 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l43",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 90L232 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "l44",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M294 90L294 150",
+     "color": "mint",
+     "line": 1.2,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The answer: nobody owns **a ship**. Everyone owns a **slice of all** of them.",
+     "set": {
+      "l00": {
+       "o": 1
+      },
+      "l01": {
+       "o": 1
+      },
+      "l02": {
+       "o": 1
+      },
+      "l03": {
+       "o": 1
+      },
+      "l04": {
+       "o": 1
+      },
+      "l10": {
+       "o": 1
+      },
+      "l11": {
+       "o": 1
+      },
+      "l12": {
+       "o": 1
+      },
+      "l13": {
+       "o": 1
+      },
+      "l14": {
+       "o": 1
+      },
+      "l20": {
+       "o": 1
+      },
+      "l21": {
+       "o": 1
+      },
+      "l22": {
+       "o": 1
+      },
+      "l23": {
+       "o": 1
+      },
+      "l24": {
+       "o": 1
+      },
+      "l30": {
+       "o": 1
+      },
+      "l31": {
+       "o": 1
+      },
+      "l32": {
+       "o": 1
+      },
+      "l33": {
+       "o": 1
+      },
+      "l34": {
+       "o": 1
+      },
+      "l40": {
+       "o": 1
+      },
+      "l41": {
+       "o": 1
+      },
+      "l42": {
+       "o": 1
+      },
+      "l43": {
+       "o": 1
+      },
+      "l44": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "If one sinks, each loses a fifth of a slice. No one's ruined. Now thousands can join in, even a maid with her savings.",
+     "set": {
+      "s3": {
+       "o": 0.15
+      },
+      "l30": {
+       "o": 0.1
+      },
+      "l31": {
+       "o": 0.1
+      },
+      "l32": {
+       "o": 0.1
+      },
+      "l33": {
+       "o": 0.1
+      },
+      "l34": {
+       "o": 0.1
+      },
+      "t": {
+       "text": "Everyone loses a little"
+      }
+     }
+    },
+    {
+     "md": "In 1602 the **Dutch East India Company** sold such slices to the public. **Shares**. And you could sell yours to someone else at any time: the first stock exchange.",
+     "set": {
+      "t": {
+       "text": "1602: the first shares"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where2",
+   "type": "choice",
+   "prompt": "Where do you use the same trick today?",
+   "options": [
+    "Insurance",
+    "A lottery ticket",
+    "A birthday cake"
+   ],
+   "answer": 0,
+   "explain": "Thousands pay a little, so that nobody's ruined by a fire. Funds and pensions work like that, too.",
+   "feedback": [
+    null,
+    "That's the reverse: many lose a little so that one wins.",
+    "Slices, yes. Risk, no."
+   ],
+   "pic": {
+    "scene": "share",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "lim",
+   "type": "choice",
+   "prompt": "If a company with shares goes broke, you lose your share, but never your **house**. Why did it matter so much?",
+   "options": [
+    "People dared to back bold plans",
+    "Companies were never in debt again",
+    "The rich could no longer buy shares"
+   ],
+   "answer": 0,
+   "explain": "Railroads, factories, vaccines: all built with money from strangers who could sleep at night.",
+   "feedback": [
+    null,
+    "Quite the reverse.",
+    "They bought more than anyone."
+   ]
+  },
+  {
+   "id": "banda",
+   "type": "scene",
+   "title": "What the slices didn't show",
+   "alt": "A map of the Spice Islands and two bars: fifteen thousand people, then about one thousand.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M86 0L83 7L95 23L101 28L105 34L109 47L108 59L94 68L79 81L76 76L78 72L73 68L67 67L61 55L54 52L48 52L49 47L43 47L43 55L37 71L37 76L42 77L46 89L50 93L54 94L59 98L66 108L66 116L67 122L70 124L73 130L72 133L67 133L52 122L52 119L47 114L46 108L44 104L45 99L43 96L40 93L39 90L32 82L31 87L29 83L32 71L32 66L34 61L31 57L32 49L29 45L25 28L22 22L10 30L1 28L4 19L2 13L-0 9L-0 0ZM190 213L189 215L186 215L177 210L183 208ZM176 201L178 204L161 206L164 202L167 202L169 199L172 201ZM138 201L124 201L104 196L101 197L88 194L87 191L81 191L85 184L94 184L103 188L104 190L117 191L119 188L132 191L134 196L145 197L154 201L146 204ZM61 172L52 162L44 147L37 141L33 129L26 125L23 119L10 107L9 103L25 105L47 127L54 127L60 132L64 138L70 141L67 147L73 150L77 159L82 159L86 164L84 173L84 184L76 184L70 178ZM160 160L157 171L156 168L148 171L145 167L140 166L136 164L128 167L125 163L115 163L114 153L110 151L107 145L106 139L107 132L111 128L116 130L122 129L123 123L135 120L146 107L157 98L161 93L164 93L167 96L168 99L178 104L178 106L173 107L174 110L169 113L165 119L170 126L169 129L177 136L169 136L166 141L167 148L160 153ZM164 83L177 68L181 61L182 67L174 76ZM104 11L104 4L107 1L119 0L120 2L117 5L116 9L110 13ZM273 224L268 222L272 221L285 227L273 227ZM220 203L233 201L236 202L220 209L216 214L210 216L209 215L212 208L219 205ZM194 203L205 199L204 203L193 205L184 205L184 202L189 201ZM333 207L327 201L320 199L318 202L309 202L312 196L316 194L315 186L311 180L297 174L292 174L281 167L279 171L276 171L275 169L275 166L269 162L277 159L282 160L281 158L271 158L268 153L262 152L259 149L268 147L272 145L283 148L286 162L294 166L300 158L308 154L314 154L325 159L340 163L340 207ZM287 181L288 183L288 186L285 191L284 186ZM236 167L233 169L228 168L227 165L234 164ZM258 164L261 169L255 166L240 166L242 162L251 162ZM191 152L195 149L208 146L207 150L204 149L201 153L195 156L202 165L200 167L207 175L207 180L203 182L200 180L203 174L196 176L195 174L196 172L191 168L191 161L186 163L187 181L183 182L180 180L182 174L181 167L178 167L175 162L178 157L183 141L184 138L190 133L196 135L205 136L213 136L220 130L221 132L216 139L210 140L203 139L185 140L184 146ZM237 135L238 129L240 127L241 130L245 131L245 140L242 139L241 144L244 148L242 148L239 144ZM212 93L214 90L210 86L208 89L204 89L199 93L198 91L201 85L209 80L211 84L217 82L218 78L223 78L223 73L228 76L230 91L228 97L225 90L222 94L224 99L222 102L214 98ZM205 78L201 73L204 69L205 65L209 64L208 69L213 62L212 69ZM198 58L202 60L206 60L206 63L198 68L199 61ZM219 61L219 58L214 53L221 53L223 56L225 64L220 62L222 68L218 70L218 65L216 65L215 60ZM193 55L190 52L186 46L193 47L195 49ZM212 44L211 48L214 50L213 53L208 50L205 46L203 48L199 44L192 45L189 44L189 41L191 39L189 37L188 40L185 36L183 26L186 28L187 17L189 11L194 11L198 13L200 11L201 13L200 16L202 21L200 27L196 29L195 35L196 40L200 41L203 40Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 254,
+     "y": 174,
+     "r": 7,
+     "color": "coral"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 254,
+     "y": 198,
+     "text": "Banda",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nutmeg grew only on **Banda**, a few tiny islands. The company wanted all of it, at its own price. The Bandanese wanted to sell to whoever they liked."
+    },
+    {
+     "md": "In 1621 the company came with soldiers. Of about 15,000 people, perhaps **1,000** were left on the islands.",
+     "set": {
+      "n": {
+       "text": "1621: 15,000 → about 1,000"
+      }
+     }
+    },
+    {
+     "md": "The owners in Amsterdam read: profit up. A slice hides **risk**. It hides **responsibility** as well."
+    }
+   ]
+  },
+  {
+   "id": "resp",
+   "type": "choice",
+   "prompt": "A shareholder in 1622 gets a fat payment. Does he bear responsibility for Banda?",
+   "options": [
+    "Hard to say, and that's just the problem",
+    "Certainly not, for he wasn't even there",
+    "Only if he had fired one of the cannons"
+   ],
+   "answer": 0,
+   "explain": "Spread over 1,800 owners, it feels like nobody's. You know that from the bystanders.",
+   "feedback": [
+    null,
+    "His money was.",
+    "That's how all of them would've put it."
+   ],
+   "pic": {
+    "scene": "banda",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Shares cut a big {{risk}} into small slices. That makes great things {{possible}}, and makes {{responsibility}} easy to lose.",
+   "distractors": [
+    "ship",
+    "cheaper"
+   ],
+   "explain": "Both began in the same year, in the same office."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do you get a sensible person to pay for a ship?",
+   "options": [
+    "Sell them a small slice of many",
+    "Promise that the ship won't sink",
+    "Look for people who love danger"
+   ],
+   "answer": 0,
+   "explain": "“Don't put all your eggs in one basket,” as a business.",
+   "feedback": [
+    null,
+    "Nobody can.",
+    "There aren't enough of them."
+   ],
+   "label": "Back to the harbor"
+  },
+  {
+   "id": "one",
+   "type": "choice",
+   "prompt": "All your savings are in shares of the company you **work** for. What's risky about it?",
+   "options": [
+    "If it fails, both your job and savings are gone",
+    "Your boss is able to see how much you've got",
+    "You aren't allowed to have a day off anymore"
+   ],
+   "answer": 0,
+   "explain": "One ship, all your silver.",
+   "feedback": [
+    null,
+    "Not the trouble.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "A farmer plants four kinds of crops instead of only the most profitable one. Why?",
+     "options": [
+      "One bad year won't ruin them all",
+      "Four look nicer from the road",
+      "It's always more money that way"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Perhaps.",
+      "Often it's less. That's the price of safety."
+     ],
+     "explain": "A slice of every ship, in dirt."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tulip",
+   "type": "choice",
+   "prompt": "In 1637, tulip bulbs in Holland cost as much as a house. Weeks later, almost nothing. What's behind it?",
+   "options": [
+    "People bought only because prices were rising",
+    "A bad winter had killed all of the bulbs",
+    "The king had forbidden people to like tulips"
+   ],
+   "answer": 0,
+   "explain": "A reinforcing loop. (It was smaller than the legend has it. Hardly anyone was ruined.)",
+   "feedback": [
+    null,
+    "They were fine.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same3",
+   "type": "choice",
+   "prompt": "Five ships sail **together** and meet the same storm. What good are the slices now?",
+   "options": [
+    "Little, since they may all sink at once",
+    "Even more than with separate voyages",
+    "Exactly the same as in calm weather"
+   ],
+   "answer": 0,
+   "explain": "Slices help only if the dangers are **independent**. We'll meet this again in 2008.",
+   "feedback": [
+    null,
+    "The reverse.",
+    "One storm, five ships."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "agent",
+   "type": "choice",
+   "prompt": "The company's captains are far away and trade secretly for themselves. What problem is this?",
+   "options": [
+    "Those who act have other goals than the owners",
+    "The captains are too few to load the ships",
+    "The owners have forgotten the captains' names"
+   ],
+   "answer": 0,
+   "explain": "Paid for tails, not for rats. Every large company knows it.",
+   "feedback": [
+    null,
+    "No.",
+    "Maybe, but that's not it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "power",
+   "type": "choice",
+   "prompt": "The company could wage war, strike coins and hold courts. What's unusual about it?",
+   "options": [
+    "A firm had the powers of a state",
+    "A state was making a loss for once",
+    "A ship had more than one captain"
+   ],
+   "answer": 0,
+   "explain": "The British one will go further still: it'll rule India. Next unit.",
+   "feedback": [
+    null,
+    "That's quite usual.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gone",
+   "type": "truefalse",
+   "prompt": "Sharing a risk makes the risk disappear.",
+   "answer": false,
+   "explain": "Just as many ships sink. But nobody's ruined by it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

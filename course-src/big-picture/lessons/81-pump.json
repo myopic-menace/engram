@@ -1,0 +1,710 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "London, September 1854",
+   "alt": "A street map with dots for deaths clustered around one pump; a brewery without dots; one dot far away.",
+   "items": [
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 88H320",
+     "color": "slate",
+     "line": 14,
+     "o": 0.6
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 20V200",
+     "color": "slate",
+     "line": 14,
+     "o": 0.6
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 20V200",
+     "color": "slate",
+     "line": 14,
+     "o": 0.6
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 20,
+     "at": [
+      [
+       60,
+       60
+      ],
+      [
+       84,
+       52
+      ],
+      [
+       108,
+       66
+      ],
+      [
+       130,
+       50
+      ],
+      [
+       150,
+       72
+      ],
+      [
+       120,
+       92
+      ],
+      [
+       96,
+       100
+      ],
+      [
+       140,
+       104
+      ],
+      [
+       166,
+       96
+      ],
+      [
+       182,
+       70
+      ],
+      [
+       76,
+       84
+      ],
+      [
+       112,
+       120
+      ],
+      [
+       150,
+       126
+      ],
+      [
+       178,
+       118
+      ],
+      [
+       200,
+       96
+      ],
+      [
+       92,
+       130
+      ],
+      [
+       130,
+       140
+      ],
+      [
+       166,
+       144
+      ],
+      [
+       64,
+       112
+      ],
+      [
+       204,
+       130
+      ]
+     ]
+    },
+    {
+     "id": "d2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 3,
+     "at": [
+      [
+       262,
+       60
+      ],
+      [
+       284,
+       120
+      ],
+      [
+       300,
+       70
+      ]
+     ]
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 130,
+     "y": 86,
+     "d": "M-6 34V-18H-2V-30H4V-18H8V-6H24V2H8V34ZM-22 -34L6 -26L4 -20L-24 -28ZM20 4H26V10H20Z",
+     "color": "mint",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 206,
+     "y": 52,
+     "d": "M-18 -28H18Q26 0 18 28H-18Q-26 0 -18 -28ZM-20 -16V-13H20V-16ZM-20 13V16H20V13Z",
+     "color": "amber",
+     "s": 0.55,
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 206,
+     "y": 30,
+     "text": "Brewery",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "ball",
+     "x": 326,
+     "y": 214,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "tx",
+     "shape": "text",
+     "x": 246,
+     "y": 218,
+     "text": "Hampstead, miles away",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 90,
+     "y": 222,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "In ten days, some **500** people die within a few minutes' walk. It's cholera. In the morning you're well, in the evening you can be dead. Nobody knows how it spreads."
+    },
+    {
+     "md": "The doctor John **Snow** goes from door to door and marks each death on a map.",
+     "set": {
+      "d": {
+       "n": 20
+      },
+      "d2": {
+       "n": 3
+      },
+      "n": {
+       "text": "each dot, a few deaths"
+      }
+     }
+    },
+    {
+     "md": "In the middle stands a **pump**, on Broad Street.",
+     "set": {
+      "p": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then he looks for what **doesn't fit**. A brewery right beside it: not one dead. And a widow miles away in Hampstead: dead.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "x": {
+       "o": 1
+      },
+      "tx": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "type": "choice",
+   "prompt": "The dots are clustered around the pump. Is that proof enough?",
+   "options": [
+    "No, bad air might be worst there as well",
+    "Yes, since a map can never be mistaken",
+    "No, for pumps can't have dots around them"
+   ],
+   "answer": 0,
+   "explain": "Two things in one place: correlation. Snow knew that, so he went on looking.",
+   "feedback": [
+    null,
+    "The map shows where, not why.",
+    "They can."
+   ],
+   "pic": {
+    "scene": "map",
+    "frame": 2,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "look",
+   "type": "choice",
+   "prompt": "Which cases are most useful to Snow?",
+   "options": [
+    "Those that shouldn't exist if he's wrong",
+    "Those that look like all the others do",
+    "Those that happened to live closest to him"
+   ],
+   "answer": 0,
+   "explain": "Look for what could prove you wrong. You know it from the number rule 2, 4, 6.",
+   "feedback": [
+    null,
+    "Number 21 tells you little new.",
+    "No."
+   ],
+   "pic": {
+    "scene": "map",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "odd",
+   "type": "scene",
+   "title": "The two that don't fit",
+   "alt": "Two boxes: the brewery and the widow, each with what they drank.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 30H152Q166 30 166 44V176Q166 190 152 190H30Q16 190 16 176V44Q16 30 30 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 30H310Q324 30 324 44V176Q324 190 310 190H188Q174 190 174 176V44Q174 30 188 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 91,
+     "y": 88,
+     "d": "M-18 -28H18Q26 0 18 28H-18Q-26 0 -18 -28ZM-20 -16V-13H20V-16ZM-20 13V16H20V13Z",
+     "color": "amber",
+     "s": 0.9
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 249,
+     "y": 88,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sky",
+     "s": 0.9
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 91,
+     "y": 142,
+     "text": "70 brewers, 0 dead",
+     "size": 13
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 91,
+     "y": 164,
+     "text": "drank beer",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 249,
+     "y": 142,
+     "text": "Widow, far away",
+     "size": 13
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 249,
+     "y": 164,
+     "text": "had water fetched",
+     "size": 13,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "If **bad air** were the cause, the brewers should have died, and the widow lived."
+    },
+    {
+     "md": "The brewers got free **beer** and had a well of their own.",
+     "set": {
+      "u1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The widow used to live on Broad Street. She liked the taste of the water so much that she had a bottle **brought to her** every day.",
+     "set": {
+      "u2": {
+       "o": 1
+      },
+      "n": {
+       "text": "The exceptions prove it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "type": "choice",
+   "prompt": "The city's experts said: “It's the bad air, you can smell it.” Which trap is that?",
+   "options": [
+    "A theory that fits, so nobody looks any further",
+    "The sunk cost of having bought too many pumps",
+    "Bystanders, each of them waiting for the others"
+   ],
+   "answer": 0,
+   "explain": "They even examined his evidence, and rejected it. It really did stink, by the way.",
+   "feedback": [
+    null,
+    "No.",
+    "They did do something: the wrong thing."
+   ],
+   "pic": {
+    "scene": "odd",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "grand",
+   "type": "scene",
+   "title": "The best experiment nobody planned",
+   "alt": "Two bars: 315 deaths against 37 per ten thousand houses.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 204,
+     "d": "M-27.0 -158H27.0Q35.0 -158 35.0 -150V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-150Q-35.0 -158 -27.0 -158Z",
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 204,
+     "d": "M-27.0 -18.5H27.0Q35.0 -18.5 35.0 -10.5V-8.0Q35.0 0.0 27.0 0.0H-27.0Q-35.0 0.0 -35.0 -8.0V-10.5Q-35.0 -18.5 -27.0 -18.5Z",
+     "color": "mint"
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 100,
+     "y": 36,
+     "text": "315",
+     "size": 18
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 240,
+     "y": 174,
+     "text": "37",
+     "size": 18
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "Water from the dirty Thames",
+     "size": 12
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 226,
+     "text": "Water from upstream",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "Snow finds something even better. In south London, two companies supply the **same streets**. One draws its water where the sewers run in. The other's just moved upstream."
+    },
+    {
+     "md": "Same streets, same air, same jobs. Often people didn't even know which company they had. Deaths per 10,000 houses: **315 and 37**."
+    }
+   ]
+  },
+  {
+   "id": "nat",
+   "type": "choice",
+   "prompt": "Why's this comparison so strong?",
+   "options": [
+    "Chance had decided who got which water",
+    "The numbers are larger than on the map",
+    "The two companies had both agreed to it"
+   ],
+   "answer": 0,
+   "explain": "Almost like a coin toss. Before and after, with and without, all else equal. It's called a **natural experiment**.",
+   "feedback": [
+    null,
+    "Large isn't clean.",
+    "They hadn't been asked."
+   ],
+   "pic": {
+    "scene": "grand",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "handle",
+   "type": "choice",
+   "prompt": "On September 8 the pump handle's taken off. The epidemic ends. Did that end it?",
+   "options": [
+    "Partly at most, it was already falling by then",
+    "Of course, as the one came right after the other",
+    "No, since cholera has nothing to do with water"
+   ],
+   "answer": 0,
+   "explain": "Many had fled. Snow said so himself, honestly. After the peak, everything seems to help.",
+   "feedback": [
+    null,
+    "After doesn't mean because.",
+    "Look at the bars."
+   ],
+   "pic": {
+    "scene": "map",
+    "frame": 2,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "How did they get from the riddle to an answer?",
+   "items": [
+    "Count and map",
+    "Look for exceptions",
+    "Compare like with like",
+    "Act",
+    "Check whether it helped"
+   ],
+   "explain": "It works for a leak at home just as well."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{cluster}} gives you an idea. The {{exceptions}} test it. A fair {{comparison}} settles it.",
+   "distractors": [
+    "smell",
+    "expert",
+    "beer"
+   ],
+   "explain": "Map, brewery, two bars."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the brewers survive?",
+   "options": [
+    "Their work gave them beer instead of the water",
+    "They were stronger, because barrels are heavy",
+    "The smell of hops had kept the bad air away"
+   ],
+   "answer": 0,
+   "explain": "A boring reason, a life saved.",
+   "feedback": [
+    null,
+    "The dead were strong, too.",
+    "That's how the bad-air people explained it."
+   ],
+   "label": "Back to the brewery"
+  },
+  {
+   "id": "stink",
+   "type": "choice",
+   "prompt": "In the hot summer of 1858 the Thames stank so badly that parliament could barely sit. Suddenly there was money for sewers. What do you see?",
+   "options": [
+    "Feedback only works if it reaches those who decide",
+    "Members of parliament have better noses than others",
+    "Sewers are much cheaper in summer than in winter"
+   ],
+   "answer": 0,
+   "explain": "They built them for the wrong reason (the smell), and stopped cholera with them. Luck counts, too.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "A factory's owner lives **downstream** of it, with his own well. What do you expect?",
+     "options": [
+      "A cleaner river",
+      "A dirtier river",
+      "No difference"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "He drinks from it.",
+      "It's right at his tap."
+     ],
+     "explain": "The delay's gone. The water comes back to him."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "baby",
+   "type": "choice",
+   "prompt": "A priest, Whitehead, wanted to prove Snow **wrong**. He went on asking until he found the first case: a baby, its diapers rinsed into a cesspool three feet from the well. What did he do?",
+   "options": [
+    "Changed his mind, and helped Snow",
+    "Kept quiet, so as not to be laughed at",
+    "Said that it had been a coincidence"
+   ],
+   "answer": 0,
+   "explain": "Whoever sets out to refute something is the best witness for it.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "food",
+   "type": "choice",
+   "prompt": "Twelve of 80 guests get sick after a wedding. What's your first question?",
+   "options": [
+    "What did the sick ones eat that the others didn't?",
+    "What did the twelve sick ones eat, down to a crumb?",
+    "Which of the guests had looked pale before dinner?"
+   ],
+   "answer": 0,
+   "explain": "All twelve had salad? Then ask how many of the healthy ones had it as well.",
+   "feedback": [
+    null,
+    "Only half the table of four.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "work",
+   "type": "choice",
+   "prompt": "A workhouse next to the pump had 535 people in it. Only five died. What do you guess?",
+   "options": [
+    "It had a well of its own",
+    "The poor can stand more",
+    "The doctor counted badly"
+   ],
+   "answer": 0,
+   "explain": "It did. One more exception that fits.",
+   "feedback": [
+    null,
+    "Everywhere else it was the reverse.",
+    "Possible, but check the water first."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "snow2",
+   "type": "choice",
+   "prompt": "Snow died in 1858. His theory was accepted only years later. What does that say?",
+   "options": [
+    "Good evidence can lose against a habit for years",
+    "He should have kept his evidence for himself",
+    "Theories can be accepted only after a death"
+   ],
+   "answer": 0,
+   "explain": "Like Galileo, without a court. Convincing takes time, and allies.",
+   "feedback": [
+    null,
+    "Thousands of lives say otherwise.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "germ",
+   "type": "truefalse",
+   "prompt": "Snow had seen the cholera germ, and that's why he knew it.",
+   "answer": false,
+   "explain": "He'd worked it out from who died and who didn't. You can stop something before you know what it is.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

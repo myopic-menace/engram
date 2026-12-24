@@ -1,0 +1,573 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tablet",
+   "type": "scene",
+   "title": "The oldest writing says…",
+   "alt": "A clay tablet with marks. Meanings appear beside them.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 40H158Q180 40 180 62V188Q180 210 158 210H52Q30 210 30 188V62Q30 40 52 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 76H92M60 68V84M72 68V84M84 68V84",
+     "color": "ink",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 136,
+     "y": 84,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "ink",
+     "s": 0.7
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M54 128H110M60 120V136M74 120V136M88 120V136M102 120V136",
+     "color": "ink",
+     "line": 4
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 176L72 160L88 176L104 160L120 176",
+     "color": "ink",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 256,
+     "y": 84,
+     "text": "29,086 measures",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 256,
+     "y": 104,
+     "text": "of barley",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 256,
+     "y": 140,
+     "text": "37 months",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 256,
+     "y": 180,
+     "text": "signed: Kushim",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A clay tablet from Uruk, in today's Iraq, about **5,000 years** old. Some of the first writing on Earth. What might it say? A prayer? A king's great deeds?"
+    },
+    {
+     "md": "“29,086 measures of **barley**.” “37 months.” “**Kushim**.”",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It's a **receipt**. Kushim may be the first person in history whose name we know: not a king, not a hero. Someone who counted barley for beer."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why was the first writing about barley, not about gods?",
+   "options": [
+    "Too many things to keep in your head",
+    "People did not have any stories yet",
+    "Clay was considered too dirty for gods"
+   ],
+   "answer": 0,
+   "explain": "Songs you can remember. Who owes what to 5,000 people, you can't.",
+   "feedback": [
+    null,
+    "They'd had them for 100,000 years, in their heads.",
+    "Later they wrote on it about gods all the time."
+   ],
+   "pic": {
+    "scene": "tablet",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "steps",
+   "type": "scene",
+   "title": "From things to sounds",
+   "alt": "Four rows: token, picture, sign, sound.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 16H314Q326 16 326 28V52Q326 64 314 64H26Q14 64 14 52V28Q14 16 26 16Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 96,
+     "y": 46,
+     "text": "One clay token",
+     "size": 13
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 252,
+     "y": 46,
+     "text": "= one sheep",
+     "size": 14,
+     "o": 1,
+     "color": "mint"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 74H314Q326 74 326 86V110Q326 122 314 122H26Q14 122 14 110V86Q14 74 26 74Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 96,
+     "y": 104,
+     "text": "Press it into clay",
+     "size": 13
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 252,
+     "y": 104,
+     "text": "a mark = one sheep",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 132H314Q326 132 326 144V168Q326 180 314 180H26Q14 180 14 168V144Q14 132 26 132Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 96,
+     "y": 162,
+     "text": "Draw a sign + a number",
+     "size": 13
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 252,
+     "y": 162,
+     "text": "sheep, 3",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 190H314Q326 190 326 202V226Q326 238 314 238H26Q14 238 14 226V202Q14 190 26 190Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 96,
+     "y": 220,
+     "text": "Use a sign for its sound",
+     "size": 13
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 252,
+     "y": 220,
+     "text": "any word at all",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Trade needs a memory. For thousands of years people kept small **clay tokens**: one for each sheep."
+    },
+    {
+     "md": "Then someone noticed: you can just **press** the token into wet clay, and keep the mark.",
+     "set": {
+      "b1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then a sign for the thing, and another for the **number**. Much quicker than drawing 29 sheep.",
+     "set": {
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And then the great trick: use a sign for its **sound**. With pictures of a bee and a leaf you can write “**belief**.” Now anything can be written.",
+     "set": {
+      "b3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebus",
+   "type": "choice",
+   "prompt": "In English, how could you write “I see” with two pictures?",
+   "options": [
+    "An eye and the sea",
+    "Two eyes and a hat",
+    "A man and a house"
+   ],
+   "answer": 0,
+   "explain": "The picture stands for its sound, not its meaning. That's the great trick.",
+   "feedback": [
+    null,
+    "Clever, but what does the hat say?",
+    "That would mean a man at home."
+   ],
+   "pic": {
+    "scene": "steps",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "power",
+   "type": "scene",
+   "title": "Now words can travel",
+   "alt": "A tablet in the middle, arrows to far away, to later, and to many.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "sand",
+     "s": 1.6
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 60,
+     "y": 60,
+     "d": "M-36.0 -16.0H36.0Q46.0 -16.0 46.0 -6.0V6.0Q46.0 16.0 36.0 16.0H-36.0Q-46.0 16.0 -46.0 6.0V-6.0Q-46.0 -16.0 -36.0 -16.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 60,
+     "y": 65,
+     "text": "Far away",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 280,
+     "y": 60,
+     "d": "M-38.0 -16.0H38.0Q48.0 -16.0 48.0 -6.0V6.0Q48.0 16.0 38.0 16.0H-38.0Q-48.0 16.0 -48.0 6.0V-6.0Q-48.0 -16.0 -38.0 -16.0Z",
+     "color": "lav",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 280,
+     "y": 65,
+     "text": "Long after",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 60,
+     "y": 190,
+     "d": "M-42.0 -16.0H42.0Q52.0 -16.0 52.0 -6.0V6.0Q52.0 16.0 42.0 16.0H-42.0Q-52.0 16.0 -52.0 6.0V-6.0Q-52.0 -16.0 -42.0 -16.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 60,
+     "y": 195,
+     "text": "To strangers",
+     "size": 14
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 280,
+     "y": 190,
+     "d": "M-42.0 -16.0H42.0Q52.0 -16.0 52.0 -6.0V6.0Q52.0 16.0 42.0 16.0H-42.0Q-52.0 16.0 -52.0 6.0V-6.0Q-52.0 -16.0 -42.0 -16.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 280,
+     "y": 195,
+     "text": "The same law",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Speech reaches a room, and is gone. Writing reaches people **far away** and people **not yet born**."
+    },
+    {
+     "md": "Around 1750 BC, King Hammurabi of Babylon had 282 **laws** cut into stone. What's written can be checked. By rulers, but also against them."
+    },
+    {
+     "md": "At first only a few could read, and it gave them power. An alphabet of about 25 signs, from the Eastern Mediterranean, made it something a child can learn."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Writing was invented on its own in the Middle East, China and Mexico. What did the three have in common?",
+   "options": [
+    "Large states with a lot to keep track of",
+    "The same language, only slightly changed",
+    "Traders who sailed between all of them"
+   ],
+   "answer": 0,
+   "explain": "In China the first signs were questions to the ancestors, in Mexico dates and rulers. But each time a big state was behind it.",
+   "feedback": [
+    null,
+    "They weren't related at all.",
+    "None reached America."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Writing began with {{counting}}, not stories. The great step was using a sign for a {{sound}}. Then {{anything}} could be written.",
+   "distractors": [
+    "singing",
+    "color"
+   ],
+   "explain": "It was invented only a few times. Everyone else borrowed it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So who was the first person whose name we know?",
+   "options": [
+    "Possibly Kushim, who counted barley",
+    "Possibly Adam, in the very first book",
+    "Possibly Ramses, a great builder king"
+   ],
+   "answer": 0,
+   "explain": "“Kushim” may even have been an office rather than a person. Then the first name is lost again.",
+   "feedback": [
+    null,
+    "That text was written much later.",
+    "Two thousand years after Kushim."
+   ],
+   "label": "Back to the tablet"
+  },
+  {
+   "id": "knot",
+   "type": "choice",
+   "prompt": "The Inca ran an empire of ten million people **without** writing on paper. What did they use?",
+   "options": [
+    "Knots in cords, for numbers",
+    "Nothing but good memories",
+    "Letters borrowed from Spain"
+   ],
+   "answer": 0,
+   "explain": "The cords are called quipus. We can read the numbers. The rest is still a puzzle.",
+   "feedback": [
+    null,
+    "For ten million?",
+    "Spain came later."
+   ],
+   "variants": [
+    {
+     "prompt": "What was the first use of many inventions, from writing to the computer?",
+     "options": [
+      "Counting and keeping records",
+      "Telling long stories to children",
+      "Sending love letters far away"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That came later.",
+      "That came later."
+     ],
+     "explain": "Early computers did tables and a census. Stories came later, both times."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "oral",
+   "type": "choice",
+   "prompt": "Homer's long poems were first passed on **by heart**. What helped?",
+   "options": [
+    "Rhythm and set phrases",
+    "Short simple sentences",
+    "Pictures on clay pots"
+   ],
+   "answer": 0,
+   "explain": "“Rosy-fingered dawn” fits the beat, so it sticks.",
+   "feedback": [
+    null,
+    "They're quite long.",
+    "They came from the poems."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alpha",
+   "type": "choice",
+   "prompt": "Why was the alphabet such a big step?",
+   "options": [
+    "About 25 signs instead of thousands",
+    "Its letters looked nicer on stone",
+    "It could be read from both sides"
+   ],
+   "answer": 0,
+   "explain": "A child can learn it in a year or two. Nearly all alphabets go back to one, from around 1800 BC.",
+   "feedback": [
+    null,
+    "Not the point.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "law",
+   "type": "choice",
+   "prompt": "What changes once a law is written on a stone in the market?",
+   "options": [
+    "Even a judge can be held to it",
+    "No one ever breaks the law again",
+    "The law becomes kinder to the poor"
+   ],
+   "answer": 0,
+   "explain": "Not fair yet. But the same tomorrow as today.",
+   "feedback": [
+    null,
+    "If only.",
+    "Hammurabi's weren't: a slave was worth less."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lost",
+   "type": "choice",
+   "prompt": "We know a lot about ancient Iraq and little about ancient forests' peoples. Why?",
+   "options": [
+    "Burnt clay lasts, bark and leather rot",
+    "Nobody of interest lived in the forests",
+    "People in forests had no need to count"
+   ],
+   "answer": 0,
+   "explain": "What survives isn't what mattered most. Remember the planes that came back.",
+   "feedback": [
+    null,
+    "That's what the planes without holes would say.",
+    "Many did."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "story",
+   "type": "truefalse",
+   "prompt": "The earliest known writing tells the story of a great king.",
+   "answer": false,
+   "explain": "It's mostly lists: barley, sheep, workers, beer.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

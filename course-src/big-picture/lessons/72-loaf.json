@@ -1,0 +1,836 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "loaf",
+   "type": "scene",
+   "title": "One loaf of bread in Berlin",
+   "alt": "Prices rising from one mark to two hundred billion marks.",
+   "items": [
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 170,
+     "y": 80,
+     "d": "M-40 16Q-46 -20 0 -24Q46 -20 40 16Q40 22 32 22H-32Q-40 22 -40 16Z",
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 140,
+     "text": "1919",
+     "size": 16
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "1 mark",
+     "size": 28
+    }
+   ],
+   "frames": [
+    {
+     "md": "Berlin, 1919. A loaf of bread costs a **mark**."
+    },
+    {
+     "md": "January 1923: **250** marks.",
+     "set": {
+      "d": {
+       "text": "January 1923"
+      },
+      "p": {
+       "text": "250 marks"
+      }
+     }
+    },
+    {
+     "md": "September: **1.5 million**. People are paid twice a day and run to the baker, before the money's worth less.",
+     "set": {
+      "d": {
+       "text": "September 1923"
+      },
+      "p": {
+       "text": "1,500,000"
+      }
+     }
+    },
+    {
+     "md": "November: **200 billion**. Children build towers with bundles of money. It's cheaper than blocks.",
+     "set": {
+      "d": {
+       "text": "November 1923"
+      },
+      "p": {
+       "text": "200,000,000,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rush",
+   "type": "choice",
+   "prompt": "Why did people spend their pay within the hour?",
+   "options": [
+    "By evening it would buy less",
+    "The shops closed at noon",
+    "It was forbidden to save"
+   ],
+   "answer": 0,
+   "explain": "And that drove prices up even faster. A reinforcing loop: distrust, spending, higher prices, more distrust.",
+   "feedback": [
+    null,
+    "No.",
+    "It was only useless."
+   ],
+   "pic": {
+    "scene": "loaf",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "More money, the same bread",
+   "alt": "On the left a few coins and bread; on the right many coins and the same bread.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 60,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 94,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 128,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 212,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 246,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 280,
+     "y": 70,
+     "d": "M-2 34V-6H2V34ZM0 -34Q8 -26 0 -16Q-8 -26 0 -34ZM2 -14Q6 -26 16 -26Q16 -14 2 -8ZM-2 -14Q-6 -26 -16 -26Q-16 -14 -2 -8ZM2 0Q6 -12 16 -12Q16 0 2 6ZM-2 0Q-6 -12 -16 -12Q-16 0 -2 6Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "mint",
+     "r": 9,
+     "n": 3,
+     "max": 3,
+     "at": [
+      [
+       60,
+       140
+      ],
+      [
+       94,
+       140
+      ],
+      [
+       128,
+       140
+      ]
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4.5,
+     "n": 70,
+     "max": 70,
+     "at": [
+      [
+       196,
+       118
+      ],
+      [
+       207,
+       118
+      ],
+      [
+       218,
+       118
+      ],
+      [
+       229,
+       118
+      ],
+      [
+       240,
+       118
+      ],
+      [
+       251,
+       118
+      ],
+      [
+       262,
+       118
+      ],
+      [
+       273,
+       118
+      ],
+      [
+       284,
+       118
+      ],
+      [
+       295,
+       118
+      ],
+      [
+       196,
+       130
+      ],
+      [
+       207,
+       130
+      ],
+      [
+       218,
+       130
+      ],
+      [
+       229,
+       130
+      ],
+      [
+       240,
+       130
+      ],
+      [
+       251,
+       130
+      ],
+      [
+       262,
+       130
+      ],
+      [
+       273,
+       130
+      ],
+      [
+       284,
+       130
+      ],
+      [
+       295,
+       130
+      ],
+      [
+       196,
+       142
+      ],
+      [
+       207,
+       142
+      ],
+      [
+       218,
+       142
+      ],
+      [
+       229,
+       142
+      ],
+      [
+       240,
+       142
+      ],
+      [
+       251,
+       142
+      ],
+      [
+       262,
+       142
+      ],
+      [
+       273,
+       142
+      ],
+      [
+       284,
+       142
+      ],
+      [
+       295,
+       142
+      ],
+      [
+       196,
+       154
+      ],
+      [
+       207,
+       154
+      ],
+      [
+       218,
+       154
+      ],
+      [
+       229,
+       154
+      ],
+      [
+       240,
+       154
+      ],
+      [
+       251,
+       154
+      ],
+      [
+       262,
+       154
+      ],
+      [
+       273,
+       154
+      ],
+      [
+       284,
+       154
+      ],
+      [
+       295,
+       154
+      ],
+      [
+       196,
+       166
+      ],
+      [
+       207,
+       166
+      ],
+      [
+       218,
+       166
+      ],
+      [
+       229,
+       166
+      ],
+      [
+       240,
+       166
+      ],
+      [
+       251,
+       166
+      ],
+      [
+       262,
+       166
+      ],
+      [
+       273,
+       166
+      ],
+      [
+       284,
+       166
+      ],
+      [
+       295,
+       166
+      ],
+      [
+       196,
+       178
+      ],
+      [
+       207,
+       178
+      ],
+      [
+       218,
+       178
+      ],
+      [
+       229,
+       178
+      ],
+      [
+       240,
+       178
+      ],
+      [
+       251,
+       178
+      ],
+      [
+       262,
+       178
+      ],
+      [
+       273,
+       178
+      ],
+      [
+       284,
+       178
+      ],
+      [
+       295,
+       178
+      ],
+      [
+       196,
+       190
+      ],
+      [
+       207,
+       190
+      ],
+      [
+       218,
+       190
+      ],
+      [
+       229,
+       190
+      ],
+      [
+       240,
+       190
+      ],
+      [
+       251,
+       190
+      ],
+      [
+       262,
+       190
+      ],
+      [
+       273,
+       190
+      ],
+      [
+       284,
+       190
+      ],
+      [
+       295,
+       190
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 94,
+     "y": 220,
+     "text": "3 coins, 3 loaves",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 246,
+     "y": 220,
+     "text": "70 coins, 3 loaves",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three loaves, three coins. What does a loaf cost? **One** coin."
+    },
+    {
+     "md": "Now the state prints seventy. Is anybody richer? There's no more **bread** than before. So each loaf costs more.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Why did they do it? The war had been paid for with **debt**. In 1923 France occupied the Ruhr, whole regions went on strike, and the state paid the strikers. With freshly printed money."
+    }
+   ]
+  },
+  {
+   "id": "rich2",
+   "type": "choice",
+   "prompt": "“If everyone's given a million, everyone's rich.” What's the catch?",
+   "options": [
+    "There isn't any more bread than before",
+    "The bank hasn't got enough paper for it",
+    "Rich people would have to share it all"
+   ],
+   "answer": 0,
+   "explain": "Wealth is what you can buy: bread, houses, haircuts. Money is only the ticket.",
+   "feedback": [
+    null,
+    "In 1923 it had 30 paper mills on the job.",
+    "No."
+   ],
+   "pic": {
+    "scene": "why",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "who",
+   "type": "scene",
+   "title": "Who loses, who wins?",
+   "alt": "Two columns: saver loses, debtor wins.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 40H152Q166 40 166 54V176Q166 190 152 190H30Q16 190 16 176V54Q16 40 30 40Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 40H310Q324 40 324 54V176Q324 190 310 190H188Q174 190 174 176V54Q174 40 188 40Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 91,
+     "y": 96,
+     "d": "M-14 -30H14V-24H10Q26 -10 22 10Q18 30 0 30Q-18 30 -22 10Q-26 -10 -10 -24H-14Z",
+     "color": "coral",
+     "s": 1.1
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 249,
+     "y": 96,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "mint",
+     "s": 1
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 91,
+     "y": 154,
+     "text": "40 years of savings",
+     "size": 13
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 91,
+     "y": 176,
+     "text": "= one stamp",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 249,
+     "y": 154,
+     "text": "A house on credit",
+     "size": 13
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 249,
+     "y": 176,
+     "text": "= paid with one egg",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A teacher has saved for 40 years. A farmer owes the bank 20,000 marks for his house."
+    },
+    {
+     "md": "The teacher's savings now buy **a stamp**. The farmer sells **an egg** and pays off his house.",
+     "set": {
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The middle class has done everything right, and has nothing. In November a new currency comes, and it's over within weeks. The **bitterness** stays.",
+     "set": {
+      "n": {
+       "text": "Nobody forgets that"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "type": "match",
+   "prompt": "Prices double. Who's happy, who isn't?",
+   "pairs": [
+    [
+     "Has savings in a jar",
+     "Loses half"
+    ],
+    [
+     "Owes on a loan",
+     "Owes half as much, in real terms"
+    ],
+    [
+     "Owns a house",
+     "Hardly feels it"
+    ],
+    [
+     "Gets a fixed pension",
+     "Can buy only half"
+    ]
+   ],
+   "explain": "Slow inflation is a gentle version of the same shift."
+  },
+  {
+   "id": "two4",
+   "type": "choice",
+   "prompt": "A bit of inflation, about 2% a year, is even a **goal** of many central banks. Why not zero?",
+   "options": [
+    "Falling prices are worse, since everyone waits",
+    "Two percent is too small to be noticed by anyone",
+    "The banks would otherwise have nothing to do"
+   ],
+   "answer": 0,
+   "explain": "If the car's cheaper next year, I'll wait. If all wait, the factory closes. That happened in the 1930s.",
+   "feedback": [
+    null,
+    "Over 35 years it halves your money.",
+    "No."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "More {{money}} for the same {{goods}} means higher prices. {{Savers}} lose, {{debtors}} win.",
+   "distractors": [
+    "Kings",
+    "less"
+   ],
+   "explain": "The Romans did it with silver, Spain by accident, Berlin with printing presses."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what was missing in Berlin in 1923?",
+   "options": [
+    "Trust that money would be worth something tomorrow",
+    "Bread, for the harvest had been the worst ever",
+    "Paper, for they'd used up the whole of it for books"
+   ],
+   "answer": 0,
+   "explain": "The new mark was backed by little more than a promise. But they stopped **printing**, and people believed it.",
+   "feedback": [
+    null,
+    "It was all right.",
+    "There was all too much."
+   ],
+   "label": "Back to the bakery"
+  },
+  {
+   "id": "half2",
+   "type": "choice",
+   "prompt": "Prices rise 7% a year. After about how many years has your money lost half its value?",
+   "options": [
+    "10",
+    "50",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "Rule of thumb: 70 divided by the percent.",
+   "feedback": [
+    null,
+    "70 ÷ 7.",
+    "70 ÷ 7."
+   ],
+   "variants": [
+    {
+     "prompt": "Prices rise by 2% a year. When has money lost half its value, roughly?",
+     "options": [
+      "After 35 years",
+      "After 5 years",
+      "After 200 years"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Divide 70 by the percent.",
+      "Divide 70 by the percent."
+     ],
+     "explain": "70 divided by 2."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "shoe",
+   "type": "choice",
+   "prompt": "In Zimbabwe in 2008 there were bills of 100 trillion dollars. What does it tell you?",
+   "options": [
+    "It can happen whenever a state prints without limit",
+    "It can happen only in the Germany of the 1920s",
+    "It happens to every country sooner or later"
+   ],
+   "answer": 0,
+   "explain": "Hungary in 1946 holds the record: prices doubled every 15 hours.",
+   "feedback": [
+    null,
+    "Zimbabwe, Hungary, Venezuela…",
+    "Most never have it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "raise",
+   "type": "choice",
+   "prompt": "You get 3% more pay. Prices rose by 5%. What have you got?",
+   "options": [
+    "A pay cut",
+    "A raise",
+    "Neither"
+   ],
+   "answer": 0,
+   "explain": "Your ticket says more, and gets you less.",
+   "feedback": [
+    null,
+    "On paper.",
+    "Compare the two."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "save",
+   "type": "choice",
+   "prompt": "What would have protected the teacher?",
+   "options": [
+    "Not having it all in money",
+    "Hiding the cash far better",
+    "Saving twice as much cash"
+   ],
+   "answer": 0,
+   "explain": "Part of a house, shares, tools, land. A slice of several ships.",
+   "feedback": [
+    null,
+    "It rots just as well under the bed.",
+    "Two stamps."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "polit",
+   "type": "choice",
+   "prompt": "Why does inflation make people so angry, more than unemployment often does?",
+   "options": [
+    "It hits everyone, and nobody can be blamed at once",
+    "It's always much worse than being without a job",
+    "Nobody understands what the prices mean at all"
+   ],
+   "answer": 0,
+   "explain": "You see it at the register every single day.",
+   "feedback": [
+    null,
+    "For the one who's lost it, no.",
+    "They understand them very well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hitler",
+   "type": "truefalse",
+   "prompt": "Hitler came to power in the year of the great inflation.",
+   "answer": false,
+   "explain": "He tried in 1923, and failed. He came to power ten years later, when it was **unemployment** that drove people.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

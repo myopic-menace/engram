@@ -43,7 +43,11 @@ def fishing(pg, shot):
 def riot(pg, shot):
     pg.click('#go'); pg.wait_for_function('!document.getElementById("go").disabled || /All/.test(document.getElementById("note").textContent)', timeout=9000)
     shot('all'); pg.click('#sq button:text-is("1")'); pg.click('#go'); pg.wait_for_function('window.__done', timeout=9000)
-GAMES = dict(rule=rule, sure=sure, switch=switch, shower=shower, fishing=fishing, riot=riot)
+def dilemma(pg, shot):
+    for x in '#s#s#s#s#s#s#s#k'.split('#')[1:]: pg.click('#' + x)
+    shot('echo'); pg.click('#go')
+    for _ in range(8): pg.click('#k')
+GAMES = dict(rule=rule, sure=sure, switch=switch, shower=shower, fishing=fishing, riot=riot, dilemma=dilemma)
 bad = [f for f in os.listdir(PAGES) if f[:-5] not in GAMES]
 for f in bad: print('FAIL', f, 'has no player here')
 with sync_playwright() as p:

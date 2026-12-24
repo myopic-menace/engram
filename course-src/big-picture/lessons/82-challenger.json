@@ -1,0 +1,856 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "chart",
+   "type": "scene",
+   "title": "The evening before",
+   "alt": "A chart by temperature: flights with damage only; then all flights; then the forecast of 31 degrees far to the left.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 194H326",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "x30",
+     "shape": "text",
+     "x": 40.6,
+     "y": 212,
+     "text": "30°",
+     "size": 13
+    },
+    {
+     "id": "x40",
+     "shape": "text",
+     "x": 93.6,
+     "y": 212,
+     "text": "40°",
+     "size": 13
+    },
+    {
+     "id": "x50",
+     "shape": "text",
+     "x": 146.6,
+     "y": 212,
+     "text": "50°",
+     "size": 13
+    },
+    {
+     "id": "x60",
+     "shape": "text",
+     "x": 199.6,
+     "y": 212,
+     "text": "60°",
+     "size": 13
+    },
+    {
+     "id": "x70",
+     "shape": "text",
+     "x": 252.6,
+     "y": 212,
+     "text": "70°",
+     "size": 13
+    },
+    {
+     "id": "x80",
+     "shape": "text",
+     "x": 305.59999999999997,
+     "y": 212,
+     "text": "80°",
+     "size": 13
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 7,
+     "max": 7,
+     "at": [
+      [
+       162.5,
+       110
+      ],
+      [
+       183.7,
+       110
+      ],
+      [
+       189.0,
+       110
+      ],
+      [
+       215.5,
+       110
+      ],
+      [
+       252.6,
+       110
+      ],
+      [
+       252.6,
+       98
+      ],
+      [
+       279.1,
+       110
+      ]
+     ]
+    },
+    {
+     "id": "o",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5.5,
+     "n": 0,
+     "max": 17,
+     "at": [
+      [
+       231.4,
+       178
+      ],
+      [
+       236.7,
+       178
+      ],
+      [
+       236.7,
+       166
+      ],
+      [
+       236.7,
+       154
+      ],
+      [
+       242.0,
+       178
+      ],
+      [
+       247.3,
+       178
+      ],
+      [
+       252.6,
+       178
+      ],
+      [
+       252.6,
+       166
+      ],
+      [
+       263.2,
+       178
+      ],
+      [
+       268.5,
+       178
+      ],
+      [
+       279.1,
+       178
+      ],
+      [
+       284.4,
+       178
+      ],
+      [
+       284.4,
+       166
+      ],
+      [
+       295.0,
+       178
+      ],
+      [
+       300.3,
+       178
+      ],
+      [
+       305.6,
+       178
+      ],
+      [
+       310.9,
+       178
+      ]
+     ]
+    },
+    {
+     "id": "td",
+     "shape": "text",
+     "x": 96,
+     "y": 102,
+     "text": "with damage",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "to",
+     "shape": "text",
+     "x": 108,
+     "y": 172,
+     "text": "without damage",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M45.9 30V194",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "tf",
+     "shape": "text",
+     "x": 119.9,
+     "y": 40,
+     "text": "tomorrow: about 31°",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "January 27, 1986. Tomorrow the space shuttle **Challenger** is to launch, with seven people, one of them a teacher. A cold night's coming. Rubber rings seal the rockets. They've been scorched on some flights."
+    },
+    {
+     "md": "The managers look at the flights **with damage**. It's happened at 53 degrees, and at 75. “So it isn't the temperature,” they say.",
+     "set": {
+      "n": {
+       "text": "What's missing from this picture?"
+      }
+     }
+    },
+    {
+     "md": "Here are the flights **without** damage. All of them at 66 or warmer. At 63 or colder there was damage **every** time.",
+     "set": {
+      "to": {
+       "o": 1
+      },
+      "o": {
+       "n": 17
+      },
+      "n": {
+       "text": "Now you can see it"
+      }
+     }
+    },
+    {
+     "md": "And the launch tomorrow? Around **31 degrees**. Far off the edge of anything they've ever tried.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "tf": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "What was missing on the managers' chart?",
+   "options": [
+    "The flights on which nothing had happened",
+    "The names of the seven people on board",
+    "The exact price of each of the rings"
+   ],
+   "answer": 0,
+   "explain": "The table of four. Whoever looks only at the hits can't see a pattern.",
+   "feedback": [
+    null,
+    "That would have helped as well, in another way.",
+    "No."
+   ],
+   "pic": {
+    "scene": "chart",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "edge",
+   "type": "choice",
+   "prompt": "It's never been tried below 53 degrees. What does that mean for 31?",
+   "options": [
+    "Nobody knows, and the trend is getting worse",
+    "It's sure to go well, since nothing's gone wrong",
+    "It doesn't matter, for rubber's always the same"
+   ],
+   "answer": 0,
+   "explain": "The physicist Richard Feynman later put a piece of the rubber in a glass of ice water on TV. It stayed squashed.",
+   "feedback": [
+    null,
+    "Nothing at 31 degrees, because nobody had.",
+    "Leave a rubber band in the freezer."
+   ],
+   "pic": {
+    "scene": "chart",
+    "frame": 3,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "normal",
+   "type": "scene",
+   "title": "How a warning becomes normal",
+   "alt": "Four rows: damage, still flew, flew again, normal.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 35,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 44,
+     "y": 40,
+     "text": "1981",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 196,
+     "y": 40,
+     "text": "Scorched rings, for the first time",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 85,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 44,
+     "y": 90,
+     "text": "1984",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 196,
+     "y": 90,
+     "text": "It's happening more often",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 135,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 44,
+     "y": 140,
+     "text": "1985",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 196,
+     "y": 140,
+     "text": "Coldest launch so far: 53°",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 185,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 44,
+     "y": 190,
+     "text": "1986",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 196,
+     "y": 190,
+     "text": "“We've always flown with that”",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "It wasn't supposed to happen **at all**. But the shuttle came back.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“An acceptable risk.” The limit's moved a little. It went well, after all.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The worst damage up to then. An engineer, Roger **Boisjoly**, writes: if we don't act, we'll lose a flight, and all the people in it.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Every success proved that it was safe. Really it only proved that it had **been lucky so far**.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lucky",
+   "type": "choice",
+   "prompt": "24 flights went well. What did they conclude, and what would've been right?",
+   "options": [
+    "They thought “safe.” Right: “lucky so far”",
+    "They thought “lucky.” Right: “safe by now”",
+    "They thought “dangerous,” and were right"
+   ],
+   "answer": 0,
+   "explain": "It's called the **normalization of deviance**. Gimli's bad gauge was the same.",
+   "feedback": [
+    null,
+    "The reverse.",
+    "Then they wouldn't have flown."
+   ],
+   "pic": {
+    "scene": "normal",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "call",
+   "type": "scene",
+   "title": "A phone call at night",
+   "alt": "A tug of war between engineers and managers, with pressure from NASA.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "x": 80,
+     "y": 70,
+     "d": "M-55.0 -17.0H55.0Q65.0 -17.0 65.0 -7.0V7.0Q65.0 17.0 55.0 17.0H-55.0Q-65.0 17.0 -65.0 7.0V-7.0Q-65.0 -17.0 -55.0 -17.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "et",
+     "shape": "text",
+     "x": 80,
+     "y": 75,
+     "text": "Engineers: no",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 80,
+     "y": 190,
+     "d": "M-55.0 -17.0H55.0Q65.0 -17.0 65.0 -7.0V7.0Q65.0 17.0 55.0 17.0H-55.0Q-65.0 17.0 -65.0 7.0V-7.0Q-65.0 -17.0 -55.0 -17.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 80,
+     "y": 195,
+     "text": "Their managers",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 264,
+     "y": 70,
+     "d": "M-30.0 -17.0H30.0Q40.0 -17.0 40.0 -7.0V7.0Q40.0 17.0 30.0 17.0H-30.0Q-40.0 17.0 -40.0 7.0V-7.0Q-40.0 -17.0 -30.0 -17.0Z",
+     "color": "lav",
+     "o": 0.55
+    },
+    {
+     "id": "nt",
+     "shape": "text",
+     "x": 264,
+     "y": 75,
+     "text": "NASA",
+     "size": 14
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 70,
+     "to": [
+      70,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 264,
+     "y": 92,
+     "to": [
+      -106,
+      86
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 270,
+     "y": 150,
+     "text": "“When, then?”",
+     "size": 13,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "arrow",
+     "x": 80,
+     "y": 170,
+     "to": [
+      0,
+      -78
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The firm that built the rockets first advises: **don't** launch below 53 degrees."
+    },
+    {
+     "md": "NASA is “appalled.” The launch has been put off several times already. “When do you want me to launch, next April?”",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The firm's people ask for five minutes among themselves. The boss tells the chief engineer: “Take off your engineering hat and put on your **management hat**.”",
+     "set": {
+      "c": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "They vote: only the four managers. **Launch.** The next morning, after 73 seconds, Challenger breaks apart.",
+     "set": {
+      "tc": {
+       "text": "January 28, 1986, 73 seconds"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "burden",
+   "type": "choice",
+   "prompt": "Normally engineers have to prove that it's **safe**. What was turned around that night?",
+   "options": [
+    "They had to prove that it was dangerous",
+    "They had to prove that it would be cheaper",
+    "They'd had to prove that it would be warmer"
+   ],
+   "answer": 0,
+   "explain": "“Prove to me that it'll fail!” Nobody can, beforehand. Who has to prove what often decides it.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pic": {
+    "scene": "call",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "trap",
+   "type": "match",
+   "prompt": "Which old friend is it?",
+   "pairs": [
+    [
+     "Four managers vote, the others sit there",
+     "Asch and the dial"
+    ],
+    [
+     "Launch put off so many times already",
+     "Sunk cost"
+    ],
+    [
+     "It's always gone well",
+     "Outcome isn't proof"
+    ],
+    [
+     "Chart with only the damaged ones",
+     "Half the table"
+    ]
+   ],
+   "explain": "No villain. Five known traps in one room."
+  },
+  {
+   "id": "stop",
+   "type": "choice",
+   "prompt": "What would have been most likely to stop the launch?",
+   "options": [
+    "One rule fixed beforehand: below 53, no launch",
+    "An even louder engineer in the same meeting",
+    "A little more courage on the part of the pilots"
+   ],
+   "answer": 0,
+   "explain": "Decide while it's calm. Then nobody has to be a hero at night.",
+   "feedback": [
+    null,
+    "They were loud. Boisjoly threw the photos on the table.",
+    "The crew was never told about the argument."
+   ],
+   "pic": {
+    "scene": "call",
+    "frame": 3,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Show {{all}} the data, treat luck as {{luck}}, let the ones who doubt {{vote}}, and fix your {{limits}} beforehand.",
+   "distractors": [
+    "half",
+    "sleep",
+    "skill"
+   ],
+   "explain": "In 2003 Columbia was lost, by almost the same route. Learning needs to be practiced."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A rubber ring caused the accident. Did it?",
+   "options": [
+    "The ring failed, but the evening before let it",
+    "Yes, and with a better ring it would never recur",
+    "No, for the ring had nothing to do with it at all"
+   ],
+   "answer": 0,
+   "explain": "Fix only the part, and the next one finds the same hole.",
+   "feedback": [
+    null,
+    "Columbia was foam.",
+    "It was the hole in the last slice."
+   ],
+   "label": "Back to Challenger"
+  },
+  {
+   "id": "seat",
+   "type": "choice",
+   "prompt": "“I've driven for 20 years without a seat belt, and nothing's ever happened.” What do you say?",
+   "options": [
+    "“That's 20 years of luck”",
+    "“Then you must be careful”",
+    "“Then belts are useless”"
+   ],
+   "answer": 0,
+   "explain": "Those it did happen to aren't here to say anything. The bombers.",
+   "feedback": [
+    null,
+    "Perhaps. The others on the road aren't.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "At your job a safety step has been skipped for months; nothing's happened. What's the right name for it?",
+     "options": [
+      "Lucky so far",
+      "Proven unnecessary",
+      "A good saving"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It proves only that it hasn't happened yet.",
+      "Until it isn't."
+     ],
+     "explain": "Say it out loud, before it's normal."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "boss2",
+   "type": "choice",
+   "prompt": "You're leading a meeting, and want to hear doubts. What works best?",
+   "options": [
+    "Ask the youngest first, and speak last yourself",
+    "Say your own opinion first, so it's on the table",
+    "Ask at the end: “Everyone's all right with it, yes?”"
+   ],
+   "answer": 0,
+   "explain": "Whoever has the most power anchors everyone else.",
+   "feedback": [
+    null,
+    "Then you'll get it back, eight times.",
+    "Nobody will say no."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "pre2",
+   "type": "choice",
+   "prompt": "The evening before, someone says: “Imagine it's tomorrow, and it's gone wrong. Why?” What's this called?",
+   "options": [
+    "Premortem",
+    "Hindsight",
+    "Tit for tat"
+   ],
+   "answer": 0,
+   "explain": "All of a sudden, doubting's the job.",
+   "feedback": [
+    null,
+    "That comes afterward.",
+    "That's the game."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "reward",
+   "type": "choice",
+   "prompt": "Roger Boisjoly told the investigators everything. Afterward colleagues avoided him. What should a firm learn?",
+   "options": [
+    "Whoever brings bad news needs protection",
+    "Whoever brings bad news ought to be moved",
+    "Bad news belongs in a drawer, well locked"
+   ],
+   "answer": 0,
+   "explain": "In China in 1960 and at NASA in 1986: the truth got stuck on its way up.",
+   "feedback": [
+    null,
+    "Then the next one keeps quiet.",
+    "That's how it goes wrong."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tell",
+   "type": "choice",
+   "prompt": "What should the crew have been told?",
+   "options": [
+    "That the builders had advised against it",
+    "Nothing, so as not to make them nervous",
+    "That all's well, since that was the vote"
+   ],
+   "answer": 0,
+   "explain": "Whoever bears the risk should know about it. Applies to patients and investors, too.",
+   "feedback": [
+    null,
+    "It was their life.",
+    "That wasn't all of it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "evil",
+   "type": "truefalse",
+   "prompt": "The people who decided to launch knew that it would explode.",
+   "answer": false,
+   "explain": "They believed it was an acceptable risk. That's what makes the case so useful, and so uncomfortable.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

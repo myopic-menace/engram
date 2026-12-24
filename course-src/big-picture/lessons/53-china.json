@@ -1,0 +1,805 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "four",
+   "type": "scene",
+   "title": "Four things from China",
+   "alt": "Four boxes: paper, printing, gunpowder, compass.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 14H152Q166 14 166 28V110Q166 124 152 124H30Q16 124 16 110V28Q16 14 30 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "x": 91,
+     "y": 54,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "white",
+     "s": 0.75
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 91,
+     "y": 100,
+     "text": "Paper",
+     "size": 14
+    },
+    {
+     "id": "y0",
+     "shape": "text",
+     "x": 91,
+     "y": 118,
+     "text": "~100 AD",
+     "size": 12
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 14H310Q324 14 324 28V110Q324 124 310 124H188Q174 124 174 110V28Q174 14 188 14Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 249,
+     "y": 54,
+     "d": "M0 -18Q-16 -28 -36 -22V20Q-16 14 0 24Q16 14 36 20V-22Q16 -28 0 -18ZM-1.5 -14V16H1.5V-14Z",
+     "color": "sky",
+     "s": 0.75
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 249,
+     "y": 100,
+     "text": "Printing",
+     "size": 14
+    },
+    {
+     "id": "y1",
+     "shape": "text",
+     "x": 249,
+     "y": 118,
+     "text": "~700",
+     "size": 12
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 134H152Q166 134 166 148V230Q166 244 152 244H30Q16 244 16 230V148Q16 134 30 134Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 91,
+     "y": 174,
+     "d": "M0 28C-24 24 -22 2 -10 -8C-10 0 -4 2 -2 -2C-6 -18 4 -28 8 -32C6 -20 24 -8 20 10C18 22 10 28 0 28Z",
+     "color": "coral",
+     "s": 0.75
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 91,
+     "y": 220,
+     "text": "Gunpowder",
+     "size": 14
+    },
+    {
+     "id": "y2",
+     "shape": "text",
+     "x": 91,
+     "y": 238,
+     "text": "~900",
+     "size": 12
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 134H310Q324 134 324 148V230Q324 244 310 244H188Q174 244 174 230V148Q174 134 188 134Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "g3",
+     "shape": "path",
+     "x": 249,
+     "y": 174,
+     "d": "M-28 0a28 28 0 1 1 56 0a28 28 0 1 1 -56 0ZM-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0ZM-2 -16H2V-1L12 8L9 11L-2 2Z",
+     "color": "amber",
+     "s": 0.75
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 249,
+     "y": 220,
+     "text": "Compass at sea",
+     "size": 14
+    },
+    {
+     "id": "y3",
+     "shape": "text",
+     "x": 249,
+     "y": 238,
+     "text": "~1100",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1620, the English thinker Francis Bacon named three inventions that had changed the whole world: **printing, gunpowder, the compass**. He wrote that nobody knew where they came from."
+    },
+    {
+     "md": "From **China**, all three. And paper as well. Some had been in use there for 500 years before Europe got them."
+    },
+    {
+     "md": "In the year 1100, the largest cities, the best ships and the most iron were all Chinese. So here's the puzzle: why didn't **China** sail to America?"
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "type": "choice",
+   "prompt": "How did paper get to Europe?",
+   "options": [
+    "Slowly, through the Muslim world",
+    "With Columbus on his way back",
+    "By a Chinese fleet in the year 200"
+   ],
+   "answer": 0,
+   "explain": "China, Samarkand, Baghdad, Spain: about a thousand years on the road.",
+   "feedback": [
+    null,
+    "Europe had had it for centuries.",
+    "No such fleet."
+   ],
+   "pic": {
+    "scene": "four",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "exam",
+   "type": "scene",
+   "title": "Ruling by exam",
+   "alt": "Many people enter the first exam; one in a hundred passes; a few reach the palace.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "color": "slate",
+     "r": 6,
+     "n": 48,
+     "max": 48,
+     "at": [
+      [
+       38.0,
+       60
+      ],
+      [
+       55.5,
+       60
+      ],
+      [
+       73.0,
+       60
+      ],
+      [
+       90.5,
+       60
+      ],
+      [
+       108.0,
+       60
+      ],
+      [
+       125.5,
+       60
+      ],
+      [
+       143.0,
+       60
+      ],
+      [
+       160.5,
+       60
+      ],
+      [
+       178.0,
+       60
+      ],
+      [
+       195.5,
+       60
+      ],
+      [
+       213.0,
+       60
+      ],
+      [
+       230.5,
+       60
+      ],
+      [
+       248.0,
+       60
+      ],
+      [
+       265.5,
+       60
+      ],
+      [
+       283.0,
+       60
+      ],
+      [
+       300.5,
+       60
+      ],
+      [
+       38.0,
+       76
+      ],
+      [
+       55.5,
+       76
+      ],
+      [
+       73.0,
+       76
+      ],
+      [
+       90.5,
+       76
+      ],
+      [
+       108.0,
+       76
+      ],
+      [
+       125.5,
+       76
+      ],
+      [
+       143.0,
+       76
+      ],
+      [
+       160.5,
+       76
+      ],
+      [
+       178.0,
+       76
+      ],
+      [
+       195.5,
+       76
+      ],
+      [
+       213.0,
+       76
+      ],
+      [
+       230.5,
+       76
+      ],
+      [
+       248.0,
+       76
+      ],
+      [
+       265.5,
+       76
+      ],
+      [
+       283.0,
+       76
+      ],
+      [
+       300.5,
+       76
+      ],
+      [
+       38.0,
+       92
+      ],
+      [
+       55.5,
+       92
+      ],
+      [
+       73.0,
+       92
+      ],
+      [
+       90.5,
+       92
+      ],
+      [
+       108.0,
+       92
+      ],
+      [
+       125.5,
+       92
+      ],
+      [
+       143.0,
+       92
+      ],
+      [
+       160.5,
+       92
+      ],
+      [
+       178.0,
+       92
+      ],
+      [
+       195.5,
+       92
+      ],
+      [
+       213.0,
+       92
+      ],
+      [
+       230.5,
+       92
+      ],
+      [
+       248.0,
+       92
+      ],
+      [
+       265.5,
+       92
+      ],
+      [
+       283.0,
+       92
+      ],
+      [
+       300.5,
+       92
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "sky",
+     "r": 7,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       126.0,
+       140.0
+      ],
+      [
+       143.5,
+       140.0
+      ],
+      [
+       161.0,
+       140.0
+      ],
+      [
+       178.5,
+       140.0
+      ],
+      [
+       196.0,
+       140.0
+      ],
+      [
+       213.5,
+       140.0
+      ]
+     ],
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 170,
+     "y": 196,
+     "r": 10,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "Local exam",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 122,
+     "text": "Province",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Palace",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Elsewhere, nobles ruled because their fathers had. In China you could take an **exam**. In principle, almost any man could."
+    },
+    {
+     "md": "Years of study, days alone in a tiny cell, writing essays. Perhaps **1 in 100** got through.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Those at the top ran the country. It lasted about 1,300 years, until 1905. School exams and civil services around the world go back to it.",
+     "ask": "Was it fair?",
+     "more": "Fairer than being born a duke. But only families with money could let a son study for twenty years. And no women.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "exam2",
+   "type": "choice",
+   "prompt": "What's one danger of picking rulers by a single exam on **old books**?",
+   "options": [
+    "The best minds all study the same thing",
+    "The rulers don't know how to write well",
+    "Too few people want to take the exam"
+   ],
+   "answer": 0,
+   "explain": "It was a great strength, and a filter. Merchants and engineers ranked low.",
+   "feedback": [
+    null,
+    "That was the one thing they could do.",
+    "Millions did."
+   ],
+   "pic": {
+    "scene": "exam",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "fleet",
+   "type": "scene",
+   "title": "The treasure ships",
+   "alt": "A map from China to East Africa with a route along the coasts.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 58L6 58L7 60L8 58L13 59L15 59L21 46L21 42L20 40L21 39L16 39L14 41L9 41L6 39L2 39L0 41L0 23L4 23L12 20L18 20L29 24L36 24L40 22L41 20L64 20L68 25L71 26L68 27L65 31L67 36L72 38L77 39L83 37L83 31L80 30L81 27L79 27L80 24L83 25L86 24L83 20L340 20L340 27L338 30L340 31L340 46L338 47L335 47L335 43L333 39L336 38L334 35L332 35L331 35L329 34L330 32L331 29L327 27L316 31L318 29L317 28L320 26L318 24L309 30L305 30L304 32L306 34L308 35L308 36L311 37L315 35L320 36L321 38L316 39L309 45L313 47L319 57L319 60L317 60L320 64L319 66L318 69L316 70L308 82L298 89L294 89L292 91L291 90L289 91L280 94L279 97L277 98L276 95L277 94L272 93L266 96L263 100L263 102L268 110L274 116L275 122L275 128L261 139L259 137L260 135L255 132L252 127L249 125L246 125L246 122L243 122L240 137L242 137L244 144L253 150L255 153L255 160L258 166L255 166L248 160L244 151L243 147L238 140L237 142L236 140L239 129L233 110L227 114L223 113L224 108L223 105L220 101L221 100L219 99L216 96L213 89L210 89L209 92L205 91L204 93L198 93L198 96L196 98L191 101L181 109L181 111L175 113L174 116L174 124L173 127L173 133L171 133L170 136L171 137L167 138L165 142L162 138L156 125L154 118L151 113L148 94L143 96L140 96L136 91L138 90L137 88L130 85L126 79L109 81L95 78L94 74L92 73L86 75L75 71L70 62L68 63L66 62L64 63L62 63L65 71L70 75L70 77L72 82L73 77L75 78L74 82L76 84L83 84L91 76L92 81L93 83L100 86L103 90L99 97L97 98L96 102L92 104L91 106L88 107L88 109L78 112L77 114L68 118L65 120L54 123L52 125L47 125L44 116L44 110L38 100L32 94L31 89L29 85L26 83L18 70L16 70L17 65L17 65L17 64L14 71L8 63L14 77L20 85L19 88L24 92L26 104L29 106L32 113L46 126L46 127L44 128L49 133L51 133L73 127L71 137L65 151L57 160L46 169L40 176L36 179L32 187L31 193L33 195L32 201L36 209L37 220L0 220ZM8 45L16 43L14 44L14 45L10 47ZM62 219L63 219L67 213L70 220L62 220ZM315 206L313 207L309 204L312 204ZM308 200L309 201L301 202L302 200L305 199ZM290 200L272 198L261 195L264 191L268 191L272 193L273 194L279 195L280 193L287 195L288 197L293 198L297 200L293 201ZM252 185L240 170L238 164L227 152L227 151L234 151L245 163L249 163L256 170L255 173L258 174L260 179L262 179L264 181L263 191L259 191ZM300 175L299 185L298 183L294 185L293 183L289 181L285 183L283 181L278 181L278 176L274 172L274 169L274 165L276 163L279 164L282 164L282 161L288 159L301 145L302 145L304 149L309 151L309 152L307 152L307 154L305 155L303 159L305 162L305 164L309 167L305 167L304 173ZM179 147L175 149L173 146L172 141L174 135L176 137L180 143ZM302 140L309 133L311 130L311 132ZM273 104L273 101L274 99L280 98L281 100L279 103L276 105ZM333 200L338 200L330 204L328 206L324 207L326 203ZM319 200L322 199L322 201L312 202L312 200L315 200ZM337 183L336 184L334 183L333 182L337 181ZM315 175L317 174L324 172L324 174L322 174L317 177L323 187L323 189L321 190L320 189L322 186L318 188L318 185L315 183L316 180L313 181L314 190L312 190L310 189L311 183L309 183L308 180L312 170L315 165L322 167L326 167L330 164L330 165L328 169L325 169L313 169L312 172ZM338 167L340 162L340 173L339 171ZM326 146L327 144L325 142L319 146L319 144L320 141L324 139L326 141L328 140L329 138L331 138L331 135L334 137L335 144L334 148L332 144L331 146L332 149L331 150L327 148ZM323 138L321 135L322 131L324 131L324 133L326 130L326 133ZM319 128L323 129L323 130L319 133ZM329 129L329 128L327 125L330 125L332 131L330 130L331 133L329 134L327 129ZM317 127L315 125L313 122L316 122L318 123ZM326 121L326 125L322 122L322 123L319 121L314 121L316 118L315 117L314 119L312 117L312 112L313 113L315 104L319 105L320 104L320 105L321 109L320 112L318 113L318 119L322 119ZM319 81L315 92L313 86L317 80Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M309 56L316 74L278 127L258 167L238 152L173 151L156 131",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 131L111 106L94 77",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 131L104 142L59 163L38 181",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 201,
+     "y": 127,
+     "d": "M-56 4H-44V-4H40V4H58L44 26H-44ZM-34 -8V-44Q-14 -34 -14 -10ZM-4 -8V-54Q22 -40 22 -10ZM28 -8V-36Q44 -28 44 -10Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "1405",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "1405: Admiral **Zheng He** sets sail with about 300 ships and 27,000 people. His largest ships dwarf anything Columbus will have, ninety years later."
+    },
+    {
+     "md": "Seven voyages, to India, Arabia and **East Africa**. He brings home a giraffe. He trades, shows off the emperor's might, and mostly doesn't conquer.",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "r3": {
+       "o": 1
+      },
+      "n": {
+       "text": "1405 to 1433"
+      }
+     }
+    },
+    {
+     "md": "Then it **stops**. The voyages cost a fortune. The Mongols threaten in the north. The officials call them the hobby of a rival group at court. The ships rot.",
+     "set": {
+      "s": {
+       "o": 0.25
+      },
+      "n": {
+       "text": "after 1433"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "choice",
+   "prompt": "One emperor's order was enough to end the voyages. Why couldn't that happen in Europe?",
+   "options": [
+    "Turned down in one court, you tried the next",
+    "European kings had never turned down anyone",
+    "No European king ever had any ships at all"
+   ],
+   "answer": 0,
+   "explain": "Columbus was refused by Portugal first, and then for years by Spain. Europe was many small rivals. China was **one** great state.",
+   "feedback": [
+    null,
+    "They said no to Columbus for years.",
+    "They had, just smaller."
+   ],
+   "pic": {
+    "scene": "fleet",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "why2",
+   "type": "match",
+   "prompt": "Two ways to look at the sea in 1450.",
+   "pairs": [
+    [
+     "China: silk, tea, porcelain at home",
+     "Little to look for abroad"
+    ],
+    [
+     "Portugal: small and poor",
+     "Looking for gold and spices"
+    ],
+    [
+     "One emperor",
+     "One “no” ends it"
+    ],
+    [
+     "Twenty rival kings",
+     "Someone says yes"
+    ]
+   ],
+   "explain": "Europe's weakness turned out to be a strength, and nobody had planned it."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "China could, but had little {{reason}} to, and one {{court}} could stop it. Europe was poor in spices and rich in {{rivals}}.",
+   "distractors": [
+    "silver",
+    "friends"
+   ],
+   "explain": "Being able to do something isn't the same as having a reason to."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So was stopping a stupid mistake?",
+   "options": [
+    "It made sense then, and it cost them later",
+    "Yes, anyone could've seen what was coming",
+    "No, and it never made any difference at all"
+   ],
+   "answer": 0,
+   "explain": "Careful with hindsight: in 1433 the danger did come from the north. The Mongols even captured an emperor in 1449.",
+   "feedback": [
+    null,
+    "You know how it ends. They didn't.",
+    "In 1842 foreign warships sailed up the Yangtze."
+   ],
+   "label": "Back to 1433"
+  },
+  {
+   "id": "giant",
+   "type": "choice",
+   "prompt": "A rich company with one boss turns down a strange new idea. Ten small startups each try it. Which part of this lesson is it?",
+   "options": [
+    "One “no” against many tries",
+    "A trap with a slow door",
+    "A receipt made of clay"
+   ],
+   "answer": 0,
+   "explain": "Many independent tries are wasteful, and they find things.",
+   "feedback": [
+    null,
+    "That was farming.",
+    "That was writing."
+   ],
+   "variants": [
+    {
+     "prompt": "Why did Europe's many wars speed up its cannons and ships?",
+     "options": [
+      "Each rival had to keep up",
+      "Wars are good for the mind",
+      "Its kings loved technology"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Not for the ones in it.",
+      "They loved winning."
+     ],
+     "explain": "An arms race. Terrible to live in, and quick."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "silver2",
+   "type": "choice",
+   "prompt": "Europe wanted China's silk and porcelain. China wanted little from Europe except one thing. Which?",
+   "options": [
+    "Silver",
+    "Cheese",
+    "Wool"
+   ],
+   "answer": 0,
+   "explain": "Much of the silver dug up in the Americas ended up in China.",
+   "feedback": [
+    null,
+    "No.",
+    "Not much."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wall",
+   "type": "choice",
+   "prompt": "Why did China worry more about the north than about the sea?",
+   "options": [
+    "Horsemen had conquered it from there",
+    "There was better farmland in the north",
+    "The sea was still unknown to them"
+   ],
+   "answer": 0,
+   "explain": "The Mongols had ruled all of China until 1368. The Great Wall you see today was mostly built after that.",
+   "feedback": [
+    null,
+    "Dry grassland.",
+    "They'd sailed it for ages."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "print2",
+   "type": "choice",
+   "prompt": "Printing existed in China long before Gutenberg. Why did movable letters take off faster in Europe?",
+   "options": [
+    "26 letters instead of thousands of signs",
+    "Europeans were the first to have paper",
+    "China had never printed a whole book"
+   ],
+   "answer": 0,
+   "explain": "Cutting whole pages in wood suited Chinese better. It worked well for centuries.",
+   "feedback": [
+    null,
+    "They got it from China.",
+    "The oldest dated printed book is Chinese, from 868."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hind",
+   "type": "choice",
+   "prompt": "“They should have known!” Which trap is that?",
+   "options": [
+    "Judging a choice by how it turned out",
+    "Following the wrong line of a group",
+    "Paying for a tail instead of a rat"
+   ],
+   "answer": 0,
+   "explain": "You met it in the first unit: outcomes and decisions are two things.",
+   "feedback": [
+    null,
+    "That's Asch.",
+    "That's Hanoi."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "back",
+   "type": "truefalse",
+   "prompt": "Around 1100, Europe was more advanced than China.",
+   "answer": false,
+   "explain": "Rather the reverse. China led in iron, ships, cities and paper money.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
