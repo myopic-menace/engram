@@ -141,7 +141,9 @@ def back(q): q = dict(q); q["label"] = "Back to the question"; return q
 
 
 class Course:
-    def __init__(s, out, wording=None): s.out, s.units, s.cards, s.info, s.n, s.wording, s.used = out, [], [], {}, 0, wording or {}, set()
+    def __init__(s, out, wording=None, replies=None):
+        s.replies = replies or {}
+        s.out, s.units, s.cards, s.info, s.n, s.wording, s.used = out, [], [], {}, 0, wording or {}, set()
 
     def unit(s, id, title, description): s.units.append({"id": id, "title": title, "description": description, "lessons": []})
 
@@ -173,6 +175,11 @@ class Course:
                 if better:
                     st["options"] = better if len(better) == len(st["options"]) else st["options"][:1] + better
                     s.used.add((id, st["id"]))
+                reply = s.replies.get(id, {}).get(st["id"])
+                if reply:
+                    assert not st.get("feedback"), w + ": already has replies"
+                    st["feedback"] = [None] + reply; s.used.add((id, st["id"], "reply"))
+                assert st.get("feedback") and all(st["feedback"][1:]), w + ": a wrong choice without a reply"
                 assert 3 <= len(st["options"]) <= 4 and len(st.get("feedback", st["options"])) == len(st["options"]), w
                 assert all(int(k) for k in st.get("shows", {})), w + ": shows is for wrong options"
         core = [x for x in steps if not x.get("pool")]; pool = [x for x in steps if x.get("pool")]
