@@ -1,0 +1,840 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "q",
+   "type": "scene",
+   "title": "Is there a gap?",
+   "alt": "0.999… on the left, 1 on the right, and a question mark between them.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M34 74H144Q154 74 154 84V128Q154 138 144 138H34Q24 138 24 128V84Q24 74 34 74Z",
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 89,
+     "y": 115.4,
+     "text": "0.999…",
+     "size": 26,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M226 74H306Q316 74 316 84V128Q316 138 306 138H226Q216 138 216 128V84Q216 74 226 74Z",
+     "color": "mint"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 266,
+     "y": 116.1,
+     "text": "1",
+     "size": 28,
+     "color": "ink"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 185,
+     "y": 116,
+     "text": "?",
+     "size": 30,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "0.999…, with nines that never stop. Is it **equal** to 1, or a tiny bit less?"
+    },
+    {
+     "md": "Nearly everyone's first answer is “a tiny bit less”. Then try to say how much less.",
+     "set": {
+      "r": {
+       "text": "how big is the gap?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "near",
+   "type": "scene",
+   "title": "Closing in",
+   "alt": "Working: 1 minus 0.9 is 0.1, 1 minus 0.99 is 0.01, 1 minus 0.999 is 0.001.",
+   "items": [
+    {
+     "id": "t0_0",
+     "shape": "text",
+     "x": 110,
+     "y": 48,
+     "text": "so far",
+     "size": 19,
+     "color": "mint"
+    },
+    {
+     "id": "t0_1",
+     "shape": "text",
+     "x": 236,
+     "y": 48,
+     "text": "gap to 1",
+     "size": 19,
+     "color": "mint"
+    },
+    {
+     "id": "t1_0",
+     "shape": "text",
+     "x": 110,
+     "y": 84,
+     "text": "0.9",
+     "size": 19
+    },
+    {
+     "id": "t1_1",
+     "shape": "text",
+     "x": 236,
+     "y": 84,
+     "text": "0.1",
+     "size": 19
+    },
+    {
+     "id": "t2_0",
+     "shape": "text",
+     "x": 110,
+     "y": 120,
+     "text": "0.99",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "t2_1",
+     "shape": "text",
+     "x": 236,
+     "y": 120,
+     "text": "0.01",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "t3_0",
+     "shape": "text",
+     "x": 110,
+     "y": 156,
+     "text": "0.999",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "t3_1",
+     "shape": "text",
+     "x": 236,
+     "y": 156,
+     "text": "0.001",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "t4_0",
+     "shape": "text",
+     "x": 110,
+     "y": 192,
+     "text": "0.9999",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "t4_1",
+     "shape": "text",
+     "x": 236,
+     "y": 192,
+     "text": "0.0001",
+     "size": 19,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "One nine: the gap to 1 is a tenth."
+    },
+    {
+     "md": "Each new nine makes the gap 10 times smaller.",
+     "set": {
+      "t2_0": {
+       "o": 1
+      },
+      "t2_1": {
+       "o": 1
+      },
+      "t3_0": {
+       "o": 1
+      },
+      "t3_1": {
+       "o": 1
+      },
+      "t4_0": {
+       "o": 1
+      },
+      "t4_1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Name any gap you like, however tiny, and enough nines get closer than that. With **all** of them, no gap is left. No room between two numbers means they're the **same** number.",
+     "set": {
+      "r": {
+       "text": "0.999… = 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "type": "scene",
+   "title": "Two more ways to see it",
+   "alt": "Working: one third is 0.333…, and three times that is 0.999…, which is also 1. Or x = 0.999…, 10x = 9.999…, 9x = 9, x = 1.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 105.9,
+     "y": 52,
+     "text": "1/3",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 144.4,
+     "y": 52,
+     "text": "= 0.333…",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 70.5,
+     "y": 92,
+     "text": "3 × 1/3",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 144.4,
+     "y": 92,
+     "text": "= 0.999… = 1",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 106.7,
+     "y": 132,
+     "text": "10x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 144.4,
+     "y": 132,
+     "text": "= 9.999…",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 73.6,
+     "y": 172,
+     "text": "10x − x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 144.4,
+     "y": 172,
+     "text": "= 9",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4l0",
+     "shape": "text",
+     "x": 128.7,
+     "y": 212,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l4r0",
+     "shape": "text",
+     "x": 144.4,
+     "y": 212,
+     "text": "= 1",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "1/3 is 0.333…, and nobody objects. Three of them make 1. They also make 0.999…."
+    },
+    {
+     "md": "Or call it x. Then 10x = 9.999…. Take away x, and the endless tails cancel: 9x = 9. So x = 1.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l4l0": {
+       "o": 1
+      },
+      "l4r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One number, two ways to write it, like ½ and 2/4."
+    }
+   ]
+  },
+  {
+   "id": "between",
+   "type": "choice",
+   "prompt": "If 0.999… were less than 1, there'd be a number halfway between them. What would it be?",
+   "options": [
+    "There isn't one",
+    "0.9995",
+    "0.999…5"
+   ],
+   "answer": 0,
+   "explain": "Anything less than 1 is passed after enough nines.",
+   "feedback": [
+    null,
+    "0.9999 is already bigger.",
+    "There's no spot “after” endless nines."
+   ]
+  },
+  {
+   "id": "seven",
+   "type": "choice",
+   "prompt": "Which number equals 0.4999…?",
+   "options": [
+    "½",
+    "0.49",
+    "0.4"
+   ],
+   "answer": 0,
+   "explain": "The same story, one place over.",
+   "feedback": [
+    null,
+    "It has many more nines than that.",
+    "That drops all of them."
+   ]
+  },
+  {
+   "id": "game",
+   "type": "scene",
+   "title": "The limit, as a game",
+   "alt": "A band around the height 7. A narrower band on the line below keeps the graph of 2x + 1 inside it near x = 3.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M88.3 212V20M130.7 212V20M173 212V20M215.3 212V20M257.7 212V20M300 212V20M46 180H300M46 148H300M46 116H300M46 84H300M46 52H300M46 20H300",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M46 14V212H306",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 46,
+     "y": 228,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 88.3,
+     "y": 228,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 130.7,
+     "y": 228,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 173,
+     "y": 228,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 215.3,
+     "y": 228,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 257.7,
+     "y": 228,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 300,
+     "y": 228,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 39,
+     "y": 184.2,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 39,
+     "y": 152.2,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 39,
+     "y": 120.2,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 39,
+     "y": 88.2,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 39,
+     "y": 56.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay6",
+     "shape": "text",
+     "x": 39,
+     "y": 24.2,
+     "text": "12",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "d": "M48 84H298Q300 84 300 86V114Q300 116 298 116H48Q46 116 46 114V86Q46 84 48 84Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "bv",
+     "shape": "path",
+     "d": "M153.8 20H192.2Q194.2 20 194.2 22V210Q194.2 212 192.2 212H153.8Q151.8 212 151.8 210V22Q151.8 20 153.8 20Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M46 196L278.8 20",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 173,
+     "y": 100,
+     "r": 7,
+     "color": "ink"
+    },
+    {
+     "id": "hr",
+     "shape": "path",
+     "d": "M166 100A7 7 0 1 1 180 100A7 7 0 1 1 166 100Z",
+     "color": "mint",
+     "line": 2.5
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 306,
+     "y": 105,
+     "text": "±1",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 202.6,
+     "y": 196,
+     "text": "±½",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Back in calculus, a limit was “what it closes in on”. Here's the exact version, as a **game**. Claim: as x nears 3, 2x + 1 nears 7."
+    },
+    {
+     "md": "A doubter names how close you must get: “within 1 of 7”.",
+     "set": {
+      "bh": {
+       "o": 0.3
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "You answer with how near x must stay: “within ½ of 3”. Everything in the blue strip lands in the amber one.",
+     "set": {
+      "bv": {
+       "o": 0.3
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“Within 0.01!” “Then stay within 0.005.” If you can answer **every** challenge, the limit is 7. That's all a limit means. The doubter's number is called **epsilon**, yours **delta**."
+    }
+   ]
+  },
+  {
+   "id": "delta",
+   "type": "input",
+   "prompt": "f(x) = 5x, near x = 2. The doubter says “within 0.1 of 10”. How close to 2 must x stay?",
+   "answer": 0.02,
+   "explain": "5 × 0.02 = 0.1.",
+   "mistakes": [
+    {
+     "answer": 0.5,
+     "feedback": "Then 5x could be off by 2.5. Divide the 0.1 by 5."
+    },
+    {
+     "answer": 0.1,
+     "feedback": "f stretches it 5 times: 0.1 off becomes 0.5 off."
+    }
+   ]
+  },
+  {
+   "id": "eps",
+   "type": "graph",
+   "md": "The dots are 1/n: 1, ½, ⅓… They close in on 0. The doubter says “within 0.05”. **Go far enough along to win.**",
+   "x": [
+    -2,
+    42
+   ],
+   "y": [
+    -0.12,
+    1.1
+   ],
+   "gridX": 5,
+   "gridY": 0.2,
+   "xLabel": "n",
+   "params": [
+    {
+     "name": "n",
+     "label": "n",
+     "min": 1,
+     "max": 40,
+     "value": 2,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "1/x",
+     "color": "#9FE9DC",
+     "domain": [
+      "1",
+      "42"
+     ]
+    },
+    {
+     "expr": "0.05",
+     "color": "#FFD98F",
+     "dashed": true,
+     "domain": [
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "n",
+     "y": "1/n",
+     "color": "#FFD98F",
+     "drag": "n"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "1/n",
+     "expr": "1/n",
+     "digits": 3
+    }
+   ],
+   "goal": {
+    "expr": "1/n",
+    "below": 0.05,
+    "text": "Below 0.05"
+   },
+   "explain": "From n = 21 on, every term stays inside. For 0.001 you'd go past 1,000. There's always an answer, so the limit is 0."
+  },
+  {
+   "id": "eps-n",
+   "type": "input",
+   "prompt": "The terms are 1/n. The doubter says “within 0.01 of 0”. After which n is every term that close?",
+   "answer": 100,
+   "explain": "1/100 = 0.01, and after that they're smaller."
+  },
+  {
+   "id": "nolimit",
+   "type": "choice",
+   "prompt": "The sequence 1, −1, 1, −1, … Why doesn't it have a limit?",
+   "options": [
+    "Whatever number you claim, it keeps jumping at least 1 away",
+    "It never ends",
+    "It has negative numbers"
+   ],
+   "answer": 0,
+   "explain": "Challenge: “within ½!” Nobody can answer that one.",
+   "feedback": [
+    null,
+    "0.9, 0.99, 0.999… never ends either, and it has one.",
+    "−1, −½, −⅓… has the limit 0."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "“The limit is L” means: name {{any}} tolerance, and from some point on everything stays {{within}} it. If two numbers have no {{gap}} between them, they're equal.",
+   "distractors": [
+    "one",
+    "outside",
+    "sum"
+   ],
+   "explain": "Not “almost”. Exactly.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Is 0.999… equal to 1?",
+   "options": [
+    "Yes: two ways of writing the same number",
+    "No, it's a tiny bit less",
+    "Only after you round it"
+   ],
+   "answer": 0,
+   "explain": "It names the number the nines close in on, and that's 1.",
+   "feedback": [
+    null,
+    "Then you could say how much less.",
+    "No rounding needed."
+   ],
+   "review": false,
+   "label": "Back to the nines"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "What number is 0.6999…?",
+   "options": [
+    "0.7",
+    "0.69",
+    "0.6"
+   ],
+   "answer": 0,
+   "explain": "The nines close in on it.",
+   "feedback": [
+    null,
+    "It has endlessly more nines.",
+    "It's far above that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "½ + ¼ + ⅛ + … closes in on what number?",
+   "answer": 1,
+   "explain": "Each step covers half of what's left.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "3 × 0.333… = ?",
+   "answer": 1,
+   "explain": "3 × 1/3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "In the limit game, who goes first?",
+   "options": [
+    "The doubter, with a tolerance",
+    "You, with how near x stays",
+    "It doesn't matter"
+   ],
+   "answer": 0,
+   "explain": "Your answer depends on the challenge.",
+   "feedback": [
+    null,
+    "Then the doubter would just pick something tighter.",
+    "It does: your answer has to work for that challenge."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A sequence has to reach its limit at some point.",
+   "answer": false,
+   "explain": "1/n never reaches 0, but it comes as close as you like.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "f(x) = 10x near 1. To stay within 1 of 10, how close must x stay to 1?",
+   "answer": 0.1,
+   "explain": "1 ÷ 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "What is the limit of (n + 1)/n, that is 2, 3/2, 4/3, 5/4…?",
+   "options": [
+    "1",
+    "0",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "It's 1 + 1/n, and 1/n goes to 0.",
+   "feedback": [
+    null,
+    "The 1/n part does. The 1 stays.",
+    "That's only the first term."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

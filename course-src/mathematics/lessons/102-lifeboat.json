@@ -1,0 +1,783 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sea",
+   "type": "scene",
+   "title": "The last signal",
+   "alt": "A dark sea with a small boat, a dashed circle around it, and a coast at the lower left.",
+   "items": [
+    {
+     "id": "co",
+     "shape": "path",
+     "d": "M8 252V170Q40 178 58 206T118 252Z",
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M150 210Q162 202 174 210T198 210T222 210T246 210T270 210T294 210",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M60 60Q72 52 84 60T108 60T132 60",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0.6
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M196 126H252L240 144H208Z",
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M224 124V88L246 120Z",
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M162 118A62 62 0 1 1 286 118A62 62 0 1 1 162 118Z",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 200,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "11 p.m. A sailboat's radio dies in the middle of a sentence. Its last position is 40 miles north and 30 miles east of your base."
+    },
+    {
+     "md": "The boat is drifting. Every hour the search gets bigger. Where do you look, and how fast can you be there?",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "r": {
+       "text": "where now?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "type": "input",
+   "prompt": "40 miles north and 30 miles east. How far is that from the base, in a straight line?",
+   "answer": 50,
+   "explain": "√(1,600 + 900) = √2,500.",
+   "review": false,
+   "unit": "miles",
+   "mistakes": [
+    {
+     "answer": 70,
+     "feedback": "That's going around the corner. Use Pythagoras."
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "type": "scene",
+   "title": "Which way is it drifting?",
+   "alt": "On a grid, the current pushes 3 miles east each hour and the wind 4 miles north. Together the boat moves along (3, 4), 5 miles an hour.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M85.6 212V24M123.2 212V24M160.8 212V24M198.4 212V24M236 212V24M48 174.4H236M48 136.8H236M48 99.2H236M48 61.6H236M48 24H236",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M48 18V212H242",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 48,
+     "y": 228,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 85.6,
+     "y": 228,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 123.2,
+     "y": 228,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 160.8,
+     "y": 228,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 198.4,
+     "y": 228,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 236,
+     "y": 228,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 41,
+     "y": 178.6,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 41,
+     "y": 141,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 41,
+     "y": 103.4,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 41,
+     "y": 65.8,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 41,
+     "y": 28.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 142,
+     "y": 246,
+     "text": "miles east",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "miles north",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M48 212L104.4 212M94.7 206.7L104.4 212L94.7 217.3",
+     "color": "sky",
+     "line": 5
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M104.4 212L104.4 136.8M99.1 146.5L104.4 136.8L109.7 146.5",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M48 212L104.4 136.8M94.4 141.4L104.4 136.8L102.8 147.7",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M104.4 136.8L160.8 61.6M150.8 66.2L160.8 61.6L159.2 72.5",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 48,
+     "y": 212,
+     "r": 7,
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 248,
+     "y": 88,
+     "text": "current (3, 0)",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "tt2",
+     "shape": "text",
+     "x": 248,
+     "y": 112,
+     "text": "wind (0, 4)",
+     "size": 14,
+     "color": "sand",
+     "anchor": "start"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 248,
+     "y": 140,
+     "text": "5 mph",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start from the last position. Each hour the current carries the boat 3 miles east, and the wind pushes it 4 miles north."
+    },
+    {
+     "md": "Together: (3, 4) every hour. That's 5 miles an hour.",
+     "set": {
+      "t": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "b": {
+       "x": 104.4,
+       "y": 136.8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "type": "input",
+   "prompt": "The boat drifts by (3, 4) miles every hour. How far from its last position is it after 2 hours?",
+   "answer": 10,
+   "explain": "(6, 8), and √(36 + 64) = 10.",
+   "unit": "miles"
+  },
+  {
+   "id": "meet",
+   "type": "graph",
+   "md": "The boat was 30 miles from a lifeboat station and drifts away at 5 mph. The lifeboat does 20 mph. **Slide to the moment it catches up.**",
+   "x": [
+    -0.25,
+    3.4
+   ],
+   "y": [
+    -6,
+    66
+   ],
+   "gridX": 0.5,
+   "gridY": 10,
+   "xLabel": "hours",
+   "yLabel": "miles",
+   "params": [
+    {
+     "name": "t",
+     "label": "hours",
+     "min": 0,
+     "max": 3,
+     "value": 0.5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "30+5x",
+     "color": "#A9D8F5",
+     "domain": [
+      "0",
+      "3.3"
+     ]
+    },
+    {
+     "expr": "20x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "3.3"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "t",
+     "y": "20*t",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "t",
+     "y": "30+5*t",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "still to go",
+     "expr": "30-15*t",
+     "digits": 0,
+     "unit": "miles"
+    }
+   ],
+   "goal": {
+    "expr": "abs(30-15*t)",
+    "below": 0.4,
+    "text": "Caught up"
+   },
+   "explain": "20t = 30 + 5t, so 15t = 30 and t = 2 hours, 40 miles out."
+  },
+  {
+   "id": "grow",
+   "type": "scene",
+   "title": "The circle grows",
+   "alt": "Two circles: radius 2 miles after one hour, 4 miles after two. The second has four times the area.",
+   "items": [
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M150 120A80 80 0 1 1 310 120A80 80 0 1 1 150 120Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M44 120A40 40 0 1 1 124 120A40 40 0 1 1 44 120Z",
+     "color": "mint"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 84,
+     "y": 186,
+     "text": "after 1 hour",
+     "size": 14
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 84,
+     "y": 125,
+     "text": "2 mi",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 230,
+     "y": 125,
+     "text": "4 mi",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 230,
+     "y": 222,
+     "text": "after 2 hours",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nobody knows the wind exactly. Each hour the boat could be off by 2 more miles in any direction."
+    },
+    {
+     "md": "Twice the radius is **four** times the area. Waiting is expensive.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "r": {
+       "text": "4 times as much sea"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "type": "input",
+   "prompt": "The search circle's radius grows 2 miles an hour. After 1 hour it covers about 13 square miles. About how many after 3 hours?",
+   "answer": 117,
+   "explain": "Three times the radius, 9 times the area: 9 × 13.",
+   "mistakes": [
+    {
+     "answer": 39,
+     "feedback": "Area goes with the square of the radius."
+    }
+   ]
+  },
+  {
+   "id": "odds",
+   "type": "scene",
+   "title": "Where first?",
+   "alt": "Two search areas: west 60 percent, east 40 percent. After a search of the west that finds nothing, west 30 and east 40.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M66 54H144Q150 54 150 60V180Q150 186 144 186H66Q60 186 60 180V60Q60 54 66 54Z",
+     "color": "mint"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 105,
+     "y": 206,
+     "text": "west",
+     "size": 16
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 105,
+     "y": 178,
+     "text": "60",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M196 98H274Q280 98 280 104V180Q280 186 274 186H196Q190 186 190 180V104Q190 98 196 98Z",
+     "color": "sky"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 235,
+     "y": 206,
+     "text": "east",
+     "size": 16
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 235,
+     "y": 178,
+     "text": "40",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M40 188H300",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cut",
+     "shape": "path",
+     "d": "M66 54H144Q150 54 150 60V114Q150 120 144 120H66Q60 120 60 114V60Q60 54 66 54Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drift models say: 60% in the western area, 40% in the eastern. You search the west first. In the dark, a crew spots a boat only **half** the time."
+    },
+    {
+     "md": "Nothing. If it was there (60), half the time you'd have seen it, so only 30 is left. East is still 40.",
+     "set": {
+      "cut": {
+       "o": 0.85
+      },
+      "v0": {
+       "text": "30"
+      },
+      "r": {
+       "text": "now the east is likelier"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bayes",
+   "type": "choice",
+   "prompt": "West started at 60 and east at 40. The west was searched once, with a 50% chance of spotting the boat. Nothing. What are the chances now?",
+   "options": [
+    "West 30 of 70, east 40 of 70",
+    "West 60 of 100, unchanged",
+    "West 0, east certain"
+   ],
+   "answer": 0,
+   "explain": "Finding nothing is evidence too. Real searches for lost ships and planes are planned this way.",
+   "feedback": [
+    null,
+    "Then the search would have taught you nothing.",
+    "The crew could have missed it."
+   ]
+  },
+  {
+   "id": "atleast",
+   "type": "input",
+   "prompt": "Three crews search the right spot, each with a 50% chance of seeing the boat. What's the chance that at least one does? It's ?/8: give the top number.",
+   "answer": 7,
+   "explain": "All three miss: ½ × ½ × ½ = 1/8."
+  },
+  {
+   "id": "flare",
+   "type": "input",
+   "prompt": "A flare! It went up at 160 feet per second, so its height is 160t − 16t². After how many seconds is it highest?",
+   "answer": 5,
+   "explain": "The slope is 160 − 32t. It's 0 at t = 5. (Its height then is 400 feet.)",
+   "review": false,
+   "unit": "seconds",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's when it's back down. The top is halfway."
+    }
+   ]
+  },
+  {
+   "id": "angle",
+   "type": "input",
+   "prompt": "From a helicopter 1,000 feet up you see the boat's light 6° below the horizon. tan 6° is about 0.1. How many feet away is the boat, along the water?",
+   "answer": 10000,
+   "explain": "height ÷ distance = 0.1, so distance = 1,000 ÷ 0.1.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 100,
+     "feedback": "Divide by 0.1, don't multiply."
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "type": "choice",
+   "prompt": "Two sailors are in the water. Why does the search **plan** treat the first hour as worth more than the third?",
+   "options": [
+    "The area grows with the square of time, and warm bodies cool fastest at first",
+    "Crews get bored",
+    "The sea gets rougher every hour"
+   ],
+   "answer": 0,
+   "explain": "Two feedbacks, both working against you.",
+   "feedback": [
+    null,
+    "Perhaps, but it's not the main thing.",
+    "It may, but it needn't."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Add the pushes as {{vectors}}. The area to search grows with the {{square}} of the time. When a search finds nothing, {{update}} the odds.",
+   "distractors": [
+    "numbers",
+    "root",
+    "ignore"
+   ],
+   "explain": "Arrows, areas and chances.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "West had 60%, east 40%. You searched the west once in the dark and found nothing. Where now?",
+   "options": [
+    "East, now the likelier place",
+    "West again, it had the higher number",
+    "Back to base"
+   ],
+   "answer": 0,
+   "explain": "30 against 40. That's where they found the boat, at 3:40 a.m.",
+   "feedback": [
+    null,
+    "It did, before you searched it.",
+    "The boat is still out there."
+   ],
+   "review": false,
+   "label": "Back to the search"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A ship sails 5 miles east and 12 miles north. How far is it from the start, in miles?",
+   "answer": 13,
+   "explain": "√(25 + 144).",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A helicopter does 120 mph. How many minutes for 40 miles?",
+   "answer": 20,
+   "explain": "2 miles a minute.",
+   "unit": "minutes",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A search circle's radius doubles, then doubles again. How many times bigger is the area?",
+   "answer": 16,
+   "explain": "4 × 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "The current is (2, −1) and the wind pushes (−2, 3), in mph. How does a raft move?",
+   "options": [
+    "(0, 2)",
+    "(4, 4)",
+    "(4, −4)"
+   ],
+   "answer": 0,
+   "explain": "Add the parts.",
+   "feedback": [
+    null,
+    "2 + (−2) is 0.",
+    "Add, don't subtract."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "You check three of four equal boxes, always spotting what's there. Nothing. How likely is the fourth?",
+   "options": [
+    "100%",
+    "25%",
+    "75%"
+   ],
+   "answer": 0,
+   "explain": "With perfect searching, only it is left.",
+   "feedback": [
+    null,
+    "That was before you looked.",
+    "Nothing else is left."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A plane is 3,000 feet up on a path that drops 1 foot for every 20 forward. How many feet from the runway is it?",
+   "answer": 60000,
+   "explain": "3,000 × 20.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "Two searches of the same spot, each with a 50% chance, find what's there 100% of the time.",
+   "answer": false,
+   "explain": "75%: 1 − ½ × ½.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

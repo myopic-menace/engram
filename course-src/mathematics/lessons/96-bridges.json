@@ -1,0 +1,646 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "Seven bridges",
+   "alt": "A river with an island in the middle: two banks and two more pieces of land, joined by seven bridges.",
+   "items": [
+    {
+     "id": "rv",
+     "shape": "path",
+     "d": "M8 74C60 60 90 92 120 78Q170 52 214 78C250 96 290 84 332 92V118C290 108 262 118 226 124Q214 140 226 156C262 150 292 158 332 150V176C290 184 254 174 214 176Q170 206 120 176C90 164 60 188 8 174V148C56 160 84 140 108 146Q94 126 108 108C84 102 56 88 8 100Z",
+     "color": "deep"
+    },
+    {
+     "id": "il",
+     "shape": "path",
+     "d": "M118 126A52 29 0 1 1 222 126A52 29 0 1 1 118 126Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M140 56L140 100",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M196 56L196 100",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M140 152L140 196",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M196 152L196 196",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "d": "M208 126L250 130",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "d": "M290 66L290 122",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "b6",
+     "shape": "path",
+     "d": "M290 146L290 196",
+     "color": "sand",
+     "line": 9
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 60,
+     "y": 44,
+     "text": "north",
+     "size": 14
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 212,
+     "text": "south",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 168,
+     "y": 131,
+     "text": "island",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 318,
+     "y": 139,
+     "text": "east",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The old city of Königsberg had 7 bridges. On Sundays people tried to find a walk that crossed **each bridge exactly once**."
+    },
+    {
+     "md": "Nobody ever managed it. In 1736 Leonhard Euler showed why, without setting foot in the city.",
+     "set": {
+      "r": {
+       "text": "each bridge once?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "type": "scene",
+   "title": "Throw away everything else",
+   "alt": "The city as four dots and seven lines. North, south and east have 3 lines each and the island has 5.",
+   "items": [
+    {
+     "id": "e0",
+     "shape": "path",
+     "d": "M110 44Q70 84 110 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e1",
+     "shape": "path",
+     "d": "M110 44Q150 84 110 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "d": "M110 204Q70 164 110 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e3",
+     "shape": "path",
+     "d": "M110 204Q150 164 110 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e4",
+     "shape": "path",
+     "d": "M110 124H240",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e5",
+     "shape": "path",
+     "d": "M110 44Q210 50 240 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "e6",
+     "shape": "path",
+     "d": "M110 204Q210 198 240 124",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "N",
+     "shape": "ball",
+     "x": 110,
+     "y": 44,
+     "r": 17,
+     "color": "mint",
+     "text": "N",
+     "size": 16
+    },
+    {
+     "id": "S",
+     "shape": "ball",
+     "x": 110,
+     "y": 204,
+     "r": 17,
+     "color": "mint",
+     "text": "S",
+     "size": 16
+    },
+    {
+     "id": "I",
+     "shape": "ball",
+     "x": 110,
+     "y": 124,
+     "r": 17,
+     "color": "mint",
+     "text": "I",
+     "size": 16
+    },
+    {
+     "id": "E",
+     "shape": "ball",
+     "x": 240,
+     "y": 124,
+     "r": 17,
+     "color": "mint",
+     "text": "E",
+     "size": 16
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 180,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Streets, distances and shapes don't matter. Only what connects to what. Shrink each piece of land to a **dot** and each bridge to a **line**."
+    },
+    {
+     "md": "This is a **graph**, in the network sense. (Same word as for curves, different thing.) Now think about passing **through** a dot."
+    },
+    {
+     "md": "Each visit uses two lines: one in, one out. So every dot you just pass through needs an **even** number of lines."
+    },
+    {
+     "md": "Count them: 3, 3, 3 and 5. **All four** are odd.",
+     "set": {
+      "N": {
+       "text": "3"
+      },
+      "S": {
+       "text": "3"
+      },
+      "E": {
+       "text": "3"
+      },
+      "I": {
+       "text": "5"
+      },
+      "r": {
+       "text": "four odd dots"
+      }
+     }
+    },
+    {
+     "md": "Only the start and the end may be odd: you leave once more, or arrive once more. That's at most **two** odd dots. Four is too many, so the walk is impossible."
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "type": "choice",
+   "prompt": "You start and finish at **different** dots and use every line once. Which dots may have an odd number of lines?",
+   "options": [
+    "Only the first and the last",
+    "Any of them",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "In the middle, every way in needs a way out.",
+   "feedback": [
+    null,
+    "A middle dot with 3 lines would trap you.",
+    "None is right only if you end where you began."
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "Königsberg adds one bridge, from north to south. Now north and south have 4 lines, the island 5, the east 3. Is the walk possible?",
+   "options": [
+    "Yes, starting at one odd dot and ending at the other",
+    "No, some dots are still odd",
+    "Yes, starting anywhere"
+   ],
+   "answer": 0,
+   "explain": "Two odd dots left: the island and the east.",
+   "feedback": [
+    null,
+    "Two are allowed: the start and the end.",
+    "Start somewhere even, and you'll get stuck."
+   ]
+  },
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "The little house",
+   "alt": "A house drawn as five dots: a square with both diagonals and a roof. The two bottom corners have 3 lines, the others 4 or 2.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M110 200L230 200",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M230 200L230 104",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M230 104L110 104",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "d": "M110 104L110 200",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l4",
+     "shape": "path",
+     "d": "M110 200L230 104",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l5",
+     "shape": "path",
+     "d": "M230 200L110 104",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l6",
+     "shape": "path",
+     "d": "M110 104L170 44",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "l7",
+     "shape": "path",
+     "d": "M230 104L170 44",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 110,
+     "y": 200,
+     "r": 15,
+     "color": "mint",
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 230,
+     "y": 200,
+     "r": 15,
+     "color": "mint",
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 230,
+     "y": 104,
+     "r": 15,
+     "color": "mint",
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 110,
+     "y": 104,
+     "r": 15,
+     "color": "mint",
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "ball",
+     "x": 170,
+     "y": 44,
+     "r": 15,
+     "color": "mint",
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The classic puzzle: draw this house without lifting your pen or going over a line twice."
+    },
+    {
+     "md": "Count the lines at each dot. Only the two bottom corners are **odd**. So it works, if you **start** at one of them.",
+     "set": {
+      "a": {
+       "text": "3"
+      },
+      "b": {
+       "text": "3"
+      },
+      "c": {
+       "text": "4"
+      },
+      "d": {
+       "text": "4"
+      },
+      "t": {
+       "text": "2"
+      },
+      "r": {
+       "text": "start at a bottom corner"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "envelope",
+   "type": "choice",
+   "prompt": "A square with both diagonals, no roof: four corners with 3 lines each. Can you draw it in one stroke?",
+   "options": [
+    "No: four odd corners",
+    "Yes, from any corner",
+    "Yes, from the middle"
+   ],
+   "answer": 0,
+   "explain": "At most two may be odd. (The lines' crossing in the middle has 4, so it's even.)",
+   "feedback": [
+    null,
+    "Try it: one line is always left over.",
+    "The middle is even, but the corners aren't."
+   ]
+  },
+  {
+   "id": "shake",
+   "type": "input",
+   "prompt": "In a graph with 5 dots, the dots have 2, 3, 3, 4 and 4 lines. How many lines are there in all?",
+   "answer": 8,
+   "explain": "The total is 16, and each line has two ends: 16 ÷ 2 = 8.",
+   "mistakes": [
+    {
+     "answer": 16,
+     "feedback": "Each line gets counted at both of its ends."
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "type": "truefalse",
+   "prompt": "At any party, the number of people who shook an odd number of hands is even.",
+   "answer": true,
+   "explain": "All the counts add up to twice the number of handshakes, which is even. An odd number of odd counts couldn't do that."
+  },
+  {
+   "id": "use",
+   "type": "choice",
+   "prompt": "Which question is about a graph of dots and lines?",
+   "options": [
+    "How few friend-of-a-friend steps link you to a stranger",
+    "How tall a building's shadow is",
+    "How fast coffee cools"
+   ],
+   "answer": 0,
+   "explain": "People are dots, friendships are lines. Maps, the web and power grids work the same way.",
+   "feedback": [
+    null,
+    "That's similar triangles.",
+    "That's a differential equation."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A walk that uses every line once must enter and leave each dot in {{pairs}}. So at most {{two}} dots may have an {{odd}} number of lines: the start and the end.",
+   "distractors": [
+    "circles",
+    "four",
+    "even"
+   ],
+   "explain": "Count the ends, not the routes.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why can't anyone walk Königsberg's seven bridges once each?",
+   "options": [
+    "All four pieces of land have an odd number of bridges",
+    "Seven is an odd number of bridges",
+    "The right route hasn't been found yet"
+   ],
+   "answer": 0,
+   "explain": "Only two may be odd.",
+   "feedback": [
+    null,
+    "The house has 8 lines, but a triangle has 3, and that works.",
+    "Euler proved that there isn't one."
+   ],
+   "review": false,
+   "label": "Back to the bridges"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Can you draw a triangle in one stroke, ending where you began?",
+   "options": [
+    "Yes: every corner has 2 lines",
+    "No: it has 3 lines",
+    "Only from the top"
+   ],
+   "answer": 0,
+   "explain": "All even, so any start works.",
+   "feedback": [
+    null,
+    "The number of lines doesn't matter. The corners do.",
+    "All corners are alike."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "6 cities, with a direct flight between every two. How many routes?",
+   "answer": 15,
+   "explain": "6 × 5 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A mail carrier wants to walk every street exactly once and end back at the start. Each crossing must have…",
+   "options": [
+    "an even number of streets",
+    "an odd number of streets",
+    "exactly 4 streets"
+   ],
+   "answer": 0,
+   "explain": "In and out, in pairs.",
+   "feedback": [
+    null,
+    "That would trap the carrier.",
+    "2 or 6 would do too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A graph has 10 lines. What do the line counts of all its dots add up to?",
+   "answer": 20,
+   "explain": "Each line counts twice.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A subway map is a good graph even though its distances are wrong.",
+   "answer": true,
+   "explain": "Only the connections matter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Three dots have 3 lines each, and the rest are even. This graph…",
+   "options": [
+    "can't exist",
+    "can be drawn in one stroke",
+    "needs a bridge"
+   ],
+   "answer": 0,
+   "explain": "The number of odd dots is always even.",
+   "feedback": [
+    null,
+    "You'd need at most two odd dots.",
+    "It can't exist in the first place."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A network of friends: Ana–Ben, Ben–Cy, Cy–Di. How many steps from Ana to Di?",
+   "options": [
+    "3",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "Ana → Ben → Cy → Di.",
+   "feedback": [
+    null,
+    "Four people, but three steps.",
+    "That gets you to Cy."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

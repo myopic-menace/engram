@@ -1,0 +1,604 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "town",
+   "type": "scene",
+   "title": "Day 0",
+   "alt": "A small town of houses, one of them lit red.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "path",
+     "d": "M40 66L56 50L72 66L72 88L40 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "d": "M96 66L112 50L128 66L128 88L96 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "d": "M152 66L168 50L184 66L184 88L152 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "h3",
+     "shape": "path",
+     "d": "M208 66L224 50L240 66L240 88L208 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "h4",
+     "shape": "path",
+     "d": "M264 66L280 50L296 66L296 88L264 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "h5",
+     "shape": "path",
+     "d": "M54 118L70 102L86 118L86 140L54 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "h6",
+     "shape": "path",
+     "d": "M110 118L126 102L142 118L142 140L110 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "h7",
+     "shape": "path",
+     "d": "M166 118L182 102L198 118L198 140L166 140Z",
+     "color": "coral"
+    },
+    {
+     "id": "h8",
+     "shape": "path",
+     "d": "M222 118L238 102L254 118L254 140L222 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "h9",
+     "shape": "path",
+     "d": "M278 118L294 102L310 118L310 140L278 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "h10",
+     "shape": "path",
+     "d": "M40 170L56 154L72 170L72 192L40 192Z",
+     "color": "slate"
+    },
+    {
+     "id": "h11",
+     "shape": "path",
+     "d": "M96 170L112 154L128 170L128 192L96 192Z",
+     "color": "slate"
+    },
+    {
+     "id": "h12",
+     "shape": "path",
+     "d": "M152 170L168 154L184 170L184 192L152 192Z",
+     "color": "slate"
+    },
+    {
+     "id": "h13",
+     "shape": "path",
+     "d": "M208 170L224 154L240 170L240 192L208 192Z",
+     "color": "slate"
+    },
+    {
+     "id": "h14",
+     "shape": "path",
+     "d": "M264 170L280 154L296 170L296 192L264 192Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "10,000 people, 10 cases",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Millbrook has 10,000 people. Today, day 0, ten of them have a new fever. The number of cases **doubles every 3 days**."
+    },
+    {
+     "md": "You run the health office. It has a phone, a box of tests, and you."
+    }
+   ]
+  },
+  {
+   "id": "day12",
+   "type": "input",
+   "prompt": "10 cases, doubling every 3 days. How many cases by day 12?",
+   "answer": 160,
+   "explain": "Four doublings: 10 × 16.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 80,
+     "feedback": "Day 12 is four doublings: 20, 40, 80, 160."
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "input",
+   "prompt": "At that pace, about how many days until 10 cases become 10,000? (Ten doublings multiply by about 1,000.)",
+   "answer": 30,
+   "explain": "1,000 times as many takes about 10 doublings, at 3 days each. In real life the curve bends before that.",
+   "unit": "days",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "That's doublings. Each takes 3 days."
+    }
+   ]
+  },
+  {
+   "id": "beds",
+   "type": "graph",
+   "md": "The hospital has 200 beds. Masks and distance stretch the doubling time. **Slide it until day 30 stays under 200 cases.**",
+   "x": [
+    -2.5,
+    34
+   ],
+   "y": [
+    -50,
+    620
+   ],
+   "gridX": 5,
+   "gridY": 100,
+   "xLabel": "day",
+   "yLabel": "cases",
+   "params": [
+    {
+     "name": "d",
+     "label": "days to double",
+     "min": 3,
+     "max": 12,
+     "value": 3
+    }
+   ],
+   "plots": [
+    {
+     "name": "f",
+     "expr": "10*2^(x/d)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "30"
+     ]
+    },
+    {
+     "expr": "200",
+     "color": "#FFD98F",
+     "dashed": true,
+     "domain": [
+      "0",
+      "34"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "30",
+     "y": "10*2^(30/d)",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "day 30",
+     "expr": "10*2^(30/d)",
+     "digits": 0,
+     "unit": "cases"
+    }
+   ],
+   "goal": {
+    "expr": "10*2^(30/d)",
+    "below": 200,
+    "text": "Under 200"
+   },
+   "explain": "Doubling every 7 days instead of 3 cuts day 30 from 10,000 cases to under 200. Slowing growth a little changes the end a lot."
+  },
+  {
+   "id": "tests",
+   "type": "scene",
+   "title": "The box of tests",
+   "alt": "1,000 people tested, 100 of them infected. The test finds 90 of the 100 and wrongly flags 45 of the 900 others.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 112.2,
+     "y": 88,
+     "text": "infected",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 181.8,
+     "y": 88,
+     "text": ": 100 → 90 positive",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 82,
+     "y": 130,
+     "text": "not infected",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 181.8,
+     "y": 130,
+     "text": ": 900 → 45 positive",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "1,000 people tested",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The test finds 90% of real infections. It also flags 5% of healthy people by mistake. You test 1,000 people, and 100 of them are really infected."
+    },
+    {
+     "md": "Real ones found: 90. Wrongly flagged: 5% of 900 is 45.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      },
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ppv",
+   "type": "choice",
+   "prompt": "Of 135 positive tests, 90 are real infections. Someone tests positive. How sure are you?",
+   "options": [
+    "About 67%",
+    "90%",
+    "95%"
+   ],
+   "answer": 0,
+   "explain": "90 of 135 is two thirds.",
+   "feedback": [
+    null,
+    "90% is how many infected people test positive. This is the other way around.",
+    "95% is how many healthy people test negative."
+   ]
+  },
+  {
+   "id": "again",
+   "type": "choice",
+   "prompt": "You test all 135 positives a second time, independently. The 90 real ones give 81 positives, and the 45 others about 2. Someone positive **twice** is…",
+   "options": [
+    "almost certainly infected",
+    "still about 67% likely",
+    "50-50"
+   ],
+   "answer": 0,
+   "explain": "81 of 83. The first test changed the crowd: now most of them are infected.",
+   "feedback": [
+    null,
+    "You now start from a group that's two thirds infected, not a tenth.",
+    "Only 2 of the 83 are false alarms."
+   ],
+   "review": false
+  },
+  {
+   "id": "sample",
+   "type": "input",
+   "prompt": "How many are infected in the whole town? You test 400 people picked at random, and 32 have it. What's your best estimate for all 10,000?",
+   "answer": 800,
+   "explain": "8% of 10,000. With 400 people the margin is about 5 points at most.",
+   "mistakes": [
+    {
+     "answer": 32,
+     "feedback": "That's just the sample: 8% of it."
+    }
+   ]
+  },
+  {
+   "id": "shots",
+   "type": "scene",
+   "title": "The vaccine arrives",
+   "alt": "A bar for the town: 40 percent immune already, 60 percent needed.",
+   "items": [
+    {
+     "id": "bb",
+     "shape": "path",
+     "d": "M30 91H44.5Q49.5 91 49.5 96V124Q49.5 129 44.5 129H30Q25 129 25 124V96Q25 91 30 91ZM59.5 91H74Q79 91 79 96V124Q79 129 74 129H59.5Q54.5 129 54.5 124V96Q54.5 91 59.5 91ZM89 91H103.5Q108.5 91 108.5 96V124Q108.5 129 103.5 129H89Q84 129 84 124V96Q84 91 89 91ZM118.5 91H133Q138 91 138 96V124Q138 129 133 129H118.5Q113.5 129 113.5 124V96Q113.5 91 118.5 91ZM148 91H162.5Q167.5 91 167.5 96V124Q167.5 129 162.5 129H148Q143 129 143 124V96Q143 91 148 91ZM177.5 91H192Q197 91 197 96V124Q197 129 192 129H177.5Q172.5 129 172.5 124V96Q172.5 91 177.5 91ZM207 91H221.5Q226.5 91 226.5 96V124Q226.5 129 221.5 129H207Q202 129 202 124V96Q202 91 207 91ZM236.5 91H251Q256 91 256 96V124Q256 129 251 129H236.5Q231.5 129 231.5 124V96Q231.5 91 236.5 91ZM266 91H280.5Q285.5 91 285.5 96V124Q285.5 129 280.5 129H266Q261 129 261 124V96Q261 91 266 91ZM295.5 91H310Q315 91 315 96V124Q315 129 310 129H295.5Q290.5 129 290.5 124V96Q290.5 91 295.5 91Z",
+     "color": "slate",
+     "line": 2,
+     "o": 0.8
+    },
+    {
+     "id": "bf",
+     "shape": "path",
+     "d": "M29 90H45.5Q50.5 90 50.5 95V125Q50.5 130 45.5 130H29Q24 130 24 125V95Q24 90 29 90ZM58.5 90H75Q80 90 80 95V125Q80 130 75 130H58.5Q53.5 130 53.5 125V95Q53.5 90 58.5 90ZM88 90H104.5Q109.5 90 109.5 95V125Q109.5 130 104.5 130H88Q83 130 83 125V95Q83 90 88 90ZM117.5 90H134Q139 90 139 95V125Q139 130 134 130H117.5Q112.5 130 112.5 125V95Q112.5 90 117.5 90Z",
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M199 74V146",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 82,
+     "y": 160,
+     "text": "immune: 40%",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 199,
+     "y": 62,
+     "text": "needed: 60%",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "R = 2.5",
+     "size": 18
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A vaccine comes. Each case infects 2.5 others when nobody is immune. By now 40% of the town is immune."
+    },
+    {
+     "md": "You need 1 − 1/2.5 = 1 − 0.4 = **60%**.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shots-q",
+   "type": "input",
+   "prompt": "40% of 10,000 people are immune, and you need 60%. The vaccine works for 80% of those who get it. How many shots must go to people who aren't immune yet?",
+   "answer": 2500,
+   "explain": "2,000 more must become immune, and 2,000 ÷ 0.8 = 2,500.",
+   "mistakes": [
+    {
+     "answer": 2000,
+     "feedback": "Only 80% of the shots work, so you need more."
+    },
+    {
+     "answer": 1600,
+     "feedback": "Divide by 0.8. You need more shots, not fewer."
+    }
+   ]
+  },
+  {
+   "id": "slowing",
+   "type": "choice",
+   "prompt": "The news: “Cases are still rising, but more slowly.” What does that say about the curve?",
+   "options": [
+    "Its slope is positive and getting smaller",
+    "Its slope is negative",
+    "Its slope is zero"
+   ],
+   "answer": 0,
+   "explain": "Rising: positive. More slowly: the slope itself is falling. The peak is near.",
+   "feedback": [
+    null,
+    "Then cases would be falling.",
+    "That's the peak itself."
+   ]
+  },
+  {
+   "id": "tea",
+   "type": "choice",
+   "prompt": "Without treatment, 80% recover within a week. A shop says: “9 of 10 people who drank our tea recovered!” What do you tell the town?",
+   "options": [
+    "That's what you'd expect without tea",
+    "Tea works: 90% beats 80%",
+    "Tea is harmful"
+   ],
+   "answer": 0,
+   "explain": "Without tea, 8 of 10 is usual, and 9 is just ordinary luck. A coin-flip trial with hundreds of people could tell.",
+   "feedback": [
+    null,
+    "With ten people, one more recovery is nothing special.",
+    "Nothing here shows harm."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Spread {{multiplies}}, so slowing it early matters most. A positive test means more when the illness is {{common}}. An outbreak shrinks once each case infects fewer than {{one}}.",
+   "distractors": [
+    "adds",
+    "rare",
+    "two"
+   ],
+   "explain": "Exponents, chances and feedback in one story.",
+   "review": false,
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It's day 60 and the fever is fading. Which thing did the most, and why?",
+   "options": [
+    "Slowing the doubling early, because growth compounds",
+    "The tea, because 9 of 10 recovered",
+    "Testing twice, because it cures people"
+   ],
+   "answer": 0,
+   "explain": "Every doubling avoided halves everything that follows.",
+   "feedback": [
+    null,
+    "8 of 10 would have anyway.",
+    "Tests tell you where it is. They don't cure."
+   ],
+   "review": false,
+   "label": "Back to the office"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Cases go 50, 100, 200 over six days. How many days does one doubling take?",
+   "answer": 3,
+   "explain": "Two doublings in 6 days.",
+   "unit": "days",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Each case infects 4 others when nobody is immune. What percent must be immune?",
+   "answer": 75,
+   "explain": "1 − ¼.",
+   "unit": "%",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "10% of 2,000 people are infected, and a test finds 90% of them. How many are found?",
+   "answer": 180,
+   "explain": "90% of 200.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which tells you the most about how many are infected?",
+   "options": [
+    "Testing 400 people at random",
+    "Testing 4,000 people who feel sick",
+    "Counting phone calls"
+   ],
+   "answer": 0,
+   "explain": "Random beats big.",
+   "feedback": [
+    null,
+    "They're not like the rest of the town.",
+    "Worried people call more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "On a chart whose steps go 10, 100, 1,000, steady doubling looks like…",
+   "options": [
+    "a straight line",
+    "a curve bending up",
+    "a flat line"
+   ],
+   "answer": 0,
+   "explain": "Equal times, equal steps: that's what a log scale does.",
+   "feedback": [
+    null,
+    "That's on an ordinary scale.",
+    "It's still growing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "New cases fall by half every week. 480 this week. How many in 4 weeks?",
+   "answer": 30,
+   "explain": "240, 120, 60, 30.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "If each case infects 1.1 others, the outbreak ends by itself soon.",
+   "answer": false,
+   "explain": "It keeps growing, 10% more each round, until people become immune.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

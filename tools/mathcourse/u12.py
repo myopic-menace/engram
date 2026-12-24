@@ -11,8 +11,8 @@ def coffee(C):
     p.frame("Do you pour the cold milk in **now**, or when you get back?", {"r": {"text": "now or later?"}})
     s = Scene("curve", "Fast, then slow", "Coffee cooling from 170 toward the room's 70 degrees: 120 after 10 minutes, 95 after 20, 82.5 after 30. The curve flattens toward 70.")
     X, Y = s.axes("a", (0, 40), (60, 180), range(0, 41, 10), range(60, 181, 20), x0=54, x1=320, y0=210, y1=24, xname="minutes", yname="°F")
-    s.path("rm", seg((X(0), Y(70)), (X(40), Y(70))), "sky", line=2.5); s.text("rt", X(39), Y(70) - 7, "room, 70", 13, "sky", anchor="end"); s.path("c", curve(X, Y, lambda t: 70 + 100 * .5 ** (t / 10), 0, 40), "mint", line=4)
-    for i, (t, g) in enumerate(((0, 100), (10, 50), (20, 25))): s.path("g%d" % i, "M{} {}V{}".format(f1(X(t) + (3 if t == 0 else 0)), f1(Y(70 + g)), f1(Y(70))), "amber", line=3, o=0); s.text("n%d" % i, X(t) + 9, Y(70 + g * .55), str(g), 15, "amber", anchor="start", o=0)
+    s.path("rm", seg((X(0), Y(70)), (X(40), Y(70))), "sky", line=2.5); s.text("rt", X(39), Y(70) + 12, "room, 70", 12, "sky", anchor="end"); s.path("c", curve(X, Y, lambda t: 70 + 100 * .5 ** (t / 10), 0, 40), "mint", line=4)
+    for i, (t, g) in enumerate(((0, 100), (10, 50), (20, 25))): s.path("g%d" % i, "M{} {}V{}".format(f1(X(t) + (3 if t == 0 else 0)), f1(Y(70 + g)), f1(Y(70))), "amber", line=3, o=0); s.text("n%d" % i, X(t) + (-7 if i == 2 else 9), Y(70 + g * .55) + (4 if i == 2 else 0), str(g), 15, "amber", anchor=("end" if i == 2 else "start"), o=0)
     s.frame("Coffee loses heat fast at first, then more and more slowly. It never drops past the room's 70°F.")
     s.frame("Don't watch the temperature. Watch the **gap** to the room. It starts at 100.", show("g0", "n0"))
     s.frame("After 10 minutes the gap is 50. After 20 it's 25. In equal times the gap **halves**, like caffeine in your blood.", show("g1", "n1", "g2", "n2"))
@@ -49,12 +49,12 @@ def coffee(C):
 
 # ------------------------------------------------------------------ 2. logistic
 def rumor(C):
-    p = Scene("hall", "Did you hear?", "A hundred dots for the people in a school. A few are lit: they know the rumor.")
-    at = grid_at(68, 26, 10, 10, 22.6, 19); p.dots("a", at, 100, 7.5, "slate"); p.dots("b", [at[i] for i in (44, 45, 54, 34, 55)], 5, 7.5, "amber"); p.text("r", 170, 238, "", 16, "amber")
+    p = Scene("hall", "Did you hear?", "A hundred dots for the people in a school. One is lit: that's ten people in a thousand who know the rumor.")
+    at = grid_at(68, 26, 10, 10, 22.6, 19); p.dots("a", at, 100, 7.5, "slate"); p.dots("b", [at[45]], 1, 7.5, "amber"); p.text("r", 170, 238, "", 16, "amber")
     p.frame("A school of 1,000. On Monday morning 10 people know a rumor, and by noon it's 20.")
-    p.frame("If it doubles every few hours, everyone on Earth would know by Friday. It never happens. What stops it?", {"r": {"text": "why does it stop?"}})
+    p.frame("If it doubles every few hours, everyone on Earth would know by the weekend. It never happens. What stops it?", {"r": {"text": "why does it stop?"}})
     s = Scene("s", "The S-curve", "An S-shaped curve of people who know: slow at first, steepest at 500, then flattening toward 1,000.")
-    X, Y = s.axes("a", (0, 12), (0, 1100), range(0, 13, 2), range(0, 1101, 250), x0=60, x1=322, y0=208, y1=24, xname="half-days", yname="people who know")
+    X, Y = s.axes("a", (0, 12), (0, 1100), range(0, 13, 2), range(0, 1101, 250), x0=60, x1=322, y0=208, y1=24, xl=[], xname="time", yname="people who know")
     f = lambda t: 1000 / (1 + 99 * math.exp(-t * .92)); e = lambda t: 1000 / 100 * math.exp(.92 * t)
     s.path("ex", curve(X, Y, e, 0, 5.05), "coral", line=2.5); s.path("c", curve(X, Y, f, 0, 12), "mint", line=4, o=0); s.path("k", seg((X(0), Y(1000)), (X(12), Y(1000))), "slate", line=2, o=0); s.text("et", X(5.3), Y(960) + 4, "doubling forever", 13, "coral", anchor="start"); s.ball("h", X(4.99), Y(500), 7, "amber", o=0); s.text("ht", X(5.4), Y(480), "steepest here", 14, "amber", anchor="start", o=0)
     s.frame("Doubling forever would shoot off the chart.")
@@ -67,13 +67,13 @@ def rumor(C):
     w.frame("Late, there's nobody left to tell. Nine out of ten people you tell say “I know”.", show(rows[4]))
     w.frame("This is **logistic growth**: growth × the room that's left. The ceiling is called the **carrying capacity**.", {"r": {"text": "rate = know × (share who don't) × a constant"}})
     q1 = choice("fast", "In a town of 600, when does a rumor gain people fastest?", ["When 300 know", "When 500 know", "At the very start"], "Halfway: 300 × 300 is the biggest product.", ["500 × 100 is only 50,000, against 90,000.", "Too few people to spread it."])
-    q2 = inp("speed", "A video has reached 100 of 1,000 people, and 20 more see it each hour. By the know × don't rule, how many an hour will join when **500** have seen it? (90,000 becomes 250,000. Round to the nearest whole number.)", 56, "250,000 ÷ 90,000 is about 2.8, and 20 × 2.8 is about 56.", tolerance=1, review=False)
+    q2 = inp("speed", "A video has reached 100 of 1,000 people and gains 18 an hour. By the know × don't rule, how many an hour will it gain when **500** have seen it? (The product goes from 90,000 to 250,000.)", 50, "9 becomes 25, so 18 becomes 50.", review=False)
     g = graph("sg", "Here's a new phone's sales, as a share of everyone who'll ever buy one. The readout is the growth at the dot. **Slide to the moment it grows fastest.**", x=[-0.8, 12.6], y=[-10, 112], gridX=2, gridY=25, xLabel="years", yLabel="%", params=[{"name": "t", "label": "year", "min": 0, "max": 12, "value": 2}],
               plots=[{"name": "f", "expr": "100/(1+exp(-(x-6)))", "color": MINT, "domain": ["0", "12.6"]}, {"expr": "f(t)+slope(f,t)*(x-t)", "color": AMBER, "dashed": True, "domain": ["t-2", "t+2"]}], points=[{"x": "t", "y": "f(t)", "color": AMBER, "drag": "t"}],
               readouts=[{"label": "sold", "expr": "f(t)", "digits": 0, "unit": "%"}, {"label": "growth", "expr": "slope(f,t)", "digits": 1, "unit": "% a year"}], goal={"expr": "t", "equals": 6, "tolerance": 0.1, "text": "Fastest growth"}, explain="Year 6, at 50%. After that sales still rise, but the growth shrinks. People often mistake that bend for failure.")
     l = Scene("pond", "Fishing at the sweet spot", "A hump: how much a fish population grows at each size. Zero when empty, zero when full at 1,000, and highest at 500.")
     X, Y = l.axes("a", (0, 1000), (0, 60), range(0, 1001, 250), range(0, 61, 20), x0=48, x1=320, y0=208, y1=30, xname="fish in the pond", yname="new fish a year"); h = lambda v: 50 * 4 * v * (1000 - v) / 1e6
-    l.path("c", curve(X, Y, h, 0, 1000), "mint", line=4); l.ball("b", X(1000), Y(0), 8, "amber"); l.text("t", 184, 56, "", 15, "amber")
+    l.path("c", curve(X, Y, h, 0, 1000), "mint", line=4); l.ball("b", X(1000), Y(0), 8, "amber"); l.text("t", 184, 140, "", 15, "amber")
     l.frame("Fish in a pond follow the same law. A **full** pond of 1,000 doesn't grow: food is short, and births just replace deaths.")
     l.frame("Keep it at **500** and it makes 50 new fish a year. You can catch 50 every year, forever.", {"b": {"x": f1(X(500)), "y": f1(Y(50))}, "t": {"text": "50 a year"}})
     l.frame("But catch 60 a year and the pond can never keep up. It shrinks, then shrinks faster, and then it's empty. Real fisheries have collapsed like this.", {"t": {"text": "catch 60? it collapses"}})
@@ -164,7 +164,7 @@ def forecast(C):
               params=[{"name": "n", "label": "number of steps", "min": 4, "max": 60, "value": 4, "step": 1, "digits": 0}], plots=[{"expr": "100*exp(-0.5*x)", "color": "mist", "dashed": True, "domain": ["0", "10"]}, {"expr": "100*(1-5/n)^floor(x*n/10+0.000001)*(1-0.5*(x-floor(x*n/10+0.000001)*10/n))", "color": MINT, "domain": ["0", "2"]}, {"expr": "100*(1-5/n)^floor(x*n/10+0.000001)*(1-0.5*(x-floor(x*n/10+0.000001)*10/n))", "color": MINT, "domain": ["2", "10"]}],
               points=[{"x": "2", "y": "100*(1-5/n)^floor(2*n/10+0.000001)*(1-0.5*(2-floor(2*n/10+0.000001)*10/n))", "color": AMBER, "label": "check"}], readouts=[{"label": "at 2 min", "expr": "100*(1-5/n)^floor(2*n/10+0.000001)*(1-0.5*(2-floor(2*n/10+0.000001)*10/n))", "digits": 1}, {"label": "true", "expr": "100*exp(-1)", "digits": 1}],
               goal={"expr": "abs(100*exp(-1)-100*(1-5/n)^floor(2*n/10+0.000001)*(1-0.5*(2-floor(2*n/10+0.000001)*10/n)))", "below": 2, "text": "Within 2 degrees at the dot"}, explain="With 4 giant steps the coffee gets colder than the room and bounces back, which is nonsense. Big steps don't just miss. They can go wild.")
-    b = working("fly", "Why ten days is hard", "Working: an error of 1 degree doubling every 2 days: 2 degrees after 2 days, 4 after 4, 32 after 10.", "an error of 1°, doubling every 2 days",
+    b = working("fly", "Why ten days is hard", "Working: an error of 1 degree doubling every 2 days: 2 degrees after 2 days, 4 after 4, 32 after 10.", "1° off, doubling every 2 days",
                 [("day 2", "2°"), ("day 4", "4°"), ("day 6", "8°"), ("day 10", "32°")],
                 [("Weather has a second problem. The start is never measured perfectly, and small errors **grow**.", 0), ("Say an error doubles every two days. One degree becomes 2, then 4, then 8.", 3), ("After ten days it's 32 degrees, and the forecast is worthless.", 4), ("Systems like this are called **chaotic**. It's the “butterfly effect”: the rules are exact, but tiny differences take over.", 4)], x=130, sign="→")
     q4 = inp("chaos", "Better thermometers cut that starting error from 1° to ¼°. The error doubles every 2 days. How many **more** days does it take to reach the same size?", 4, "Two doublings, ¼ → ½ → 1, take 4 days. Four times the precision buys only 4 days.", unit="days", mistakes=[{"answer": 2, "feedback": "From ¼ to 1 takes two doublings."}])
@@ -196,7 +196,7 @@ def spring(C):
     s = Scene("why", "Pull and speed take turns", "Three positions of the cart. Far right: big pull left, no speed. Middle: no pull, top speed. Far left: big pull right, no speed.")
     for i, (x, lab) in enumerate(((236, "right end"), (170, "middle"), (104, "left end"))):
         y = 46 + 72 * i; o = None if i == 0 else 0; s.path("f%d" % i, "M30 {}H310".format(y + 20), "slate", line=2, o=o); s.path("s%d" % i, coil(30, x, y, h=8), "sky", line=2.5, o=o); s.rect("c%d" % i, x, y - 16, 40, 34, "mint", r=6, o=o)
-    s.arrow("a0", 232, 24, -52, 0, "coral"); s.text("t0", 172, 29, "pull", 14, "coral", anchor="end"); s.arrow("a1", 164, 98, -52, 0, "amber", o=0); s.text("t1", 104, 103, "speed", 14, "amber", anchor="end", o=0); s.arrow("a2", 150, 170, 52, 0, "coral", o=0); s.text("t2", 210, 175, "pull", 14, "coral", anchor="start", o=0); s.text("r", 170, 246, "", 15, "amber")
+    s.arrow("a0", 232, 24, -52, 0, "coral"); s.text("t0", 172, 29, "pull", 14, "coral", anchor="end"); s.arrow("a1", 164, 98, -52, 0, "amber", o=0); s.text("t1", 104, 103, "speed", 14, "amber", anchor="end", o=0); s.arrow("a2", 150, 170, 52, 0, "coral", o=0); s.text("t2", 210, 175, "push", 14, "coral", anchor="start", o=0); s.text("r", 170, 246, "", 15, "amber")
     s.frame("At the right end the spring pulls hardest, and the cart isn't moving yet. Twice the stretch, twice the pull.")
     s.frame("In the middle there's **no pull**, but by now the cart has its **top speed**. Nothing stops it, so it sails through.", show("f1", "s1", "c1", "a1", "t1"))
     s.frame("On the left the spring pushes back. The cart slows, stops and returns.", show("f2", "s2", "c2", "a2", "t2"))
@@ -262,7 +262,7 @@ def outbreak(C):
         S, I, out = .999, .001, []
         for i in range(n): out.append((i * dt, I)); a = R0 * g * S * I * dt; b = g * I * dt; S -= a; I += a - b
         return out
-    a, b = sir(3, 900), sir(1.7, 1500)
+    a, b = sir(3, 1010), sir(1.7, 1500)
     X, Y = c.axes("a", (0, 100), (0, 40), range(0, 101, 20), range(0, 41, 10), x0=48, x1=322, y0=208, y1=26, xname="days", yname="% sick at once")
     c.path("w1", seg(*[(X(t), Y(100 * i)) for t, i in a[::12] if t <= 100]), "coral", line=4); c.path("w2", seg(*[(X(t), Y(100 * i)) for t, i in b[::12] if t <= 100]), "mint", line=4, o=0)
     tp, ip = max(a, key=lambda q: q[1]); c.ball("pk", X(tp), Y(100 * ip), 7, "amber", o=0); c.text("pt", X(tp) + 12, Y(100 * ip) + 2, "each case makes 1", 14, "amber", anchor="start", o=0); c.text("ft", 246, 110, "fewer contacts", 14, "mint", o=0)

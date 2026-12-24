@@ -819,6 +819,124 @@
      "src": "lessons/90-motion-mix.json"
     }
    ]
+  },
+  {
+   "id": "proof",
+   "title": "How we know for sure",
+   "description": "Arguments that can't be wrong: logic, proof, primes, networks and infinity.",
+   "lessons": [
+    {
+     "id": "wetgrass",
+     "title": "The grass is wet. Did it rain?",
+     "minutes": 8,
+     "icon": "🌧️",
+     "description": "After this you can tell what follows from an “if” and what only seems to.",
+     "src": "lessons/91-wetgrass.json"
+    },
+    {
+     "id": "root2",
+     "title": "Why can no fraction be √2?",
+     "minutes": 9,
+     "icon": "🟧",
+     "description": "After this you can prove something impossible by pretending it's true.",
+     "src": "lessons/92-root2.json"
+    },
+    {
+     "id": "dominoes",
+     "title": "How do you prove something for every number?",
+     "minutes": 10,
+     "icon": "🁢",
+     "description": "After this you can prove a rule for infinitely many numbers with two checks.",
+     "src": "lessons/93-dominoes.json"
+    },
+    {
+     "id": "clock",
+     "title": "What day is it in 100 days?",
+     "minutes": 9,
+     "icon": "🗓️",
+     "description": "After this you can do arithmetic with remainders, and find the last digit of a giant number.",
+     "src": "lessons/94-clock.json"
+    },
+    {
+     "id": "primes",
+     "title": "Do prime numbers ever run out?",
+     "minutes": 10,
+     "icon": "🔑",
+     "description": "After this you can prove that primes never end, and say how they lock a message.",
+     "src": "lessons/95-primes.json"
+    },
+    {
+     "id": "bridges",
+     "title": "Can you cross every bridge once?",
+     "minutes": 9,
+     "icon": "🌉",
+     "description": "After this you can tell at a glance whether a drawing can be done in one stroke.",
+     "src": "lessons/96-bridges.json"
+    },
+    {
+     "id": "hotel",
+     "title": "Is there room in a full hotel?",
+     "minutes": 10,
+     "icon": "🏨",
+     "description": "After this you can compare endless collections, and show that some are bigger than others.",
+     "src": "lessons/97-hotel.json"
+    },
+    {
+     "id": "nines",
+     "title": "Is 0.999… equal to 1?",
+     "minutes": 9,
+     "icon": "9️⃣",
+     "description": "After this you can say exactly what a limit is, with no “almost”.",
+     "src": "lessons/98-nines.json"
+    },
+    {
+     "id": "symmetry",
+     "title": "How should you flip a mattress?",
+     "minutes": 10,
+     "icon": "🛏️",
+     "description": "After this you can work with moves as if they were numbers, and say what a group is.",
+     "src": "lessons/99-symmetry.json"
+    },
+    {
+     "id": "proof-mix",
+     "title": "The puzzle museum",
+     "minutes": 7,
+     "icon": "🏛️",
+     "description": "A mixed review. After this you can choose the right kind of argument for a claim.",
+     "src": "lessons/100-proof-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "cases",
+   "title": "Whole cases",
+   "description": "Three stories that need everything: an outbreak, a rescue and a lifetime of money.",
+   "lessons": [
+    {
+     "id": "fever",
+     "title": "Can you stop a fever in Millbrook?",
+     "minutes": 12,
+     "icon": "🏥",
+     "description": "After this you can run an outbreak: growth, tests, samples, vaccines and claims.",
+     "src": "lessons/101-fever.json"
+    },
+    {
+     "id": "lifeboat",
+     "title": "Where is the drifting boat?",
+     "minutes": 12,
+     "icon": "🛟",
+     "description": "After this you can plan a search with arrows, areas, angles and chances.",
+     "src": "lessons/102-lifeboat.json"
+    },
+    {
+     "id": "fortune",
+     "title": "Forty years of money, in six decisions",
+     "minutes": 12,
+     "icon": "🏡",
+     "description": "After this you can weigh fees, loans, insurance and retirement in your head.",
+     "src": "lessons/103-fortune.json"
+    }
+   ]
   }
  ],
  "cards": [
@@ -1757,6 +1875,150 @@
    "lesson": "rabbits",
    "front": "What is a phase plane?",
    "back": "A map with one quantity across and the other up, so one **dot** is the whole system. A repeating cycle is a **closed loop**."
+  },
+  {
+   "id": "contrapositive",
+   "lesson": "wetgrass",
+   "front": "From “if A, then B”, what else is certain?",
+   "back": "“If **not B**, then **not A**”, the contrapositive. The converse, “if B, then A”, is not."
+  },
+  {
+   "id": "counterexample",
+   "lesson": "wetgrass",
+   "front": "How do you disprove a claim about every number?",
+   "back": "With **one counterexample**. No amount of examples can prove it, though."
+  },
+  {
+   "id": "contradiction",
+   "lesson": "root2",
+   "front": "How does a proof by contradiction work?",
+   "back": "**Assume the opposite** and follow it until something impossible appears. So the opposite was false."
+  },
+  {
+   "id": "irrational",
+   "lesson": "root2",
+   "front": "What does it mean that √2 is irrational?",
+   "back": "It's **not a fraction** of whole numbers. Its decimals never end and never repeat."
+  },
+  {
+   "id": "induction",
+   "lesson": "dominoes",
+   "front": "What are the two parts of a proof by induction?",
+   "back": "**The first case holds**, and **if n holds, n + 1 holds**. Push the first domino, and each one knocks over the next."
+  },
+  {
+   "id": "odd-sum",
+   "lesson": "dominoes",
+   "front": "What do the first n odd numbers add up to?",
+   "back": "**n².** Each odd number wraps around the corner of the last square: 1 + 3 + 5 + 7 = 16."
+  },
+  {
+   "id": "modular",
+   "lesson": "clock",
+   "front": "What does 100 ≡ 2 (mod 7) mean?",
+   "back": "100 and 2 leave the **same remainder** when divided by 7. In 100 days it's the weekday 2 days on."
+  },
+  {
+   "id": "mod-shrink",
+   "lesson": "clock",
+   "front": "How do you find the last digit of a huge power?",
+   "back": "Follow only the **last digits**. They repeat in a cycle: for 7 it's 7, 9, 3, 1."
+  },
+  {
+   "id": "primes-endless",
+   "lesson": "primes",
+   "front": "How did Euclid show that primes never run out?",
+   "back": "Take any list, **multiply it and add 1**. No prime on the list divides that, so some prime is missing from the list."
+  },
+  {
+   "id": "factoring-lock",
+   "lesson": "primes",
+   "front": "Why can a product of two huge primes lock a message?",
+   "back": "Multiplying is **easy**, but splitting the product back is **hopelessly slow**. Only the owner knows the two primes."
+  },
+  {
+   "id": "euler-path",
+   "lesson": "bridges",
+   "front": "When can you draw a figure in one stroke?",
+   "back": "When at most **two** dots have an **odd** number of lines. Start at one of them and end at the other."
+  },
+  {
+   "id": "graph-ends",
+   "lesson": "bridges",
+   "front": "What do the line counts of all the dots in a graph add up to?",
+   "back": "**Twice the number of lines**: each line has two ends."
+  },
+  {
+   "id": "same-size",
+   "lesson": "hotel",
+   "front": "When are two endless collections the same size?",
+   "back": "When you can **pair them up** with nobody left over: 1–2, 2–4, 3–6… So there are as many even numbers as whole numbers."
+  },
+  {
+   "id": "diagonal",
+   "lesson": "hotel",
+   "front": "How did Cantor show that decimals can't be listed?",
+   "back": "Go down the **diagonal** of any list and change each digit. The new decimal differs from every entry, so it isn't there."
+  },
+  {
+   "id": "nines",
+   "lesson": "nines",
+   "front": "Why does 0.999… equal 1?",
+   "back": "There's **no gap**: name any distance, and enough nines are closer. Or: 3 × 0.333… = 3 × 1/3 = 1."
+  },
+  {
+   "id": "limit-exact",
+   "lesson": "nines",
+   "front": "What exactly does “the limit is L” mean?",
+   "back": "For **every** tolerance you name, from some point on everything stays **within** it of L."
+  },
+  {
+   "id": "symmetry",
+   "lesson": "symmetry",
+   "front": "What is a symmetry?",
+   "back": "A **move that leaves a thing looking the same**. A square has 8: four turns (one is “stay”) and four flips."
+  },
+  {
+   "id": "group",
+   "lesson": "symmetry",
+   "front": "What makes a set of moves a group?",
+   "back": "Two moves **combine** into another one, there's a **“do nothing”**, and every move can be **undone**. (The order in which you group three moves doesn't matter.)"
+  },
+  {
+   "id": "retest",
+   "lesson": "fever",
+   "front": "Why does a second positive test tell you more than the first?",
+   "back": "The first one changes the **starting group**. Among people who already tested positive, the illness is common, so false alarms are few."
+  },
+  {
+   "id": "rising-slower",
+   "lesson": "fever",
+   "front": "“Still rising, but more slowly.” What is the slope doing?",
+   "back": "It's **positive but shrinking**. The peak comes when it reaches 0."
+  },
+  {
+   "id": "search-update",
+   "lesson": "lifeboat",
+   "front": "You search the likeliest place, imperfectly, and find nothing. What now?",
+   "back": "**Update.** If you'd have found it half the time, that place's odds drop by half before you compare again."
+  },
+  {
+   "id": "search-area",
+   "lesson": "lifeboat",
+   "front": "Why does every hour count in a search at sea?",
+   "back": "The possible distance grows with time, so the **area grows with its square**: twice the time, four times the sea."
+  },
+  {
+   "id": "fee-half",
+   "lesson": "fortune",
+   "front": "Money grows 6% a year for 36 years. What does a 2% yearly fee cost?",
+   "back": "**Half of it.** 6% doubles three times (×8), and 4% only twice (×4)."
+  },
+  {
+   "id": "loan-split",
+   "lesson": "fortune",
+   "front": "Why does a loan shrink so slowly at first?",
+   "back": "Interest is charged on what's **still owed**, so early payments are mostly interest. As the debt falls, more of each payment comes off it."
   }
  ]
 }

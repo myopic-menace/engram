@@ -8,7 +8,7 @@
    "id": "hall",
    "type": "scene",
    "title": "Did you hear?",
-   "alt": "A hundred dots for the people in a school. A few are lit: they know the rumor.",
+   "alt": "A hundred dots for the people in a school. One is lit: that's ten people in a thousand who know the rumor.",
    "items": [
     {
      "id": "a",
@@ -424,27 +424,11 @@
      "shape": "dots",
      "at": [
       [
-       158.4,
-       102
-      ],
-      [
        181,
        102
-      ],
-      [
-       158.4,
-       121
-      ],
-      [
-       158.4,
-       83
-      ],
-      [
-       181,
-       121
       ]
      ],
-     "n": 5,
+     "n": 1,
      "r": 7.5,
      "color": "amber"
     },
@@ -463,7 +447,7 @@
      "md": "A school of 1,000. On Monday morning 10 people know a rumor, and by noon it's 20."
     },
     {
-     "md": "If it doubles every few hours, everyone on Earth would know by Friday. It never happens. What stops it?",
+     "md": "If it doubles every few hours, everyone on Earth would know by the weekend. It never happens. What stops it?",
      "set": {
       "r": {
        "text": "why does it stop?"
@@ -492,62 +476,6 @@
      "d": "M60 18V208H328",
      "color": "white",
      "line": 2
-    },
-    {
-     "id": "ax0",
-     "shape": "text",
-     "x": 60,
-     "y": 224,
-     "text": "0",
-     "size": 12
-    },
-    {
-     "id": "ax1",
-     "shape": "text",
-     "x": 103.7,
-     "y": 224,
-     "text": "2",
-     "size": 12
-    },
-    {
-     "id": "ax2",
-     "shape": "text",
-     "x": 147.3,
-     "y": 224,
-     "text": "4",
-     "size": 12
-    },
-    {
-     "id": "ax3",
-     "shape": "text",
-     "x": 191,
-     "y": 224,
-     "text": "6",
-     "size": 12
-    },
-    {
-     "id": "ax4",
-     "shape": "text",
-     "x": 234.7,
-     "y": 224,
-     "text": "8",
-     "size": 12
-    },
-    {
-     "id": "ax5",
-     "shape": "text",
-     "x": 278.3,
-     "y": 224,
-     "text": "10",
-     "size": 12
-    },
-    {
-     "id": "ax6",
-     "shape": "text",
-     "x": 322,
-     "y": 224,
-     "text": "12",
-     "size": 12
     },
     {
      "id": "ay1",
@@ -590,7 +518,7 @@
      "shape": "text",
      "x": 191,
      "y": 242,
-     "text": "half-days",
+     "text": "time",
      "size": 13,
      "color": "mint"
     },
@@ -911,11 +839,10 @@
   {
    "id": "speed",
    "type": "input",
-   "prompt": "A video has reached 100 of 1,000 people, and 20 more see it each hour. By the know × don't rule, how many an hour will join when **500** have seen it? (90,000 becomes 250,000. Round to the nearest whole number.)",
-   "answer": 56,
-   "explain": "250,000 ÷ 90,000 is about 2.8, and 20 × 2.8 is about 56.",
-   "review": false,
-   "tolerance": 1
+   "prompt": "A video has reached 100 of 1,000 people and gains 18 an hour. By the know × don't rule, how many an hour will it gain when **500** have seen it? (The product goes from 90,000 to 250,000.)",
+   "answer": 50,
+   "explain": "9 becomes 25, so 18 becomes 50.",
+   "review": false
   },
   {
    "id": "sg",
@@ -1118,7 +1045,7 @@
      "id": "t",
      "shape": "text",
      "x": 184,
-     "y": 56,
+     "y": 140,
      "text": "",
      "size": 15,
      "color": "amber"
