@@ -1,0 +1,541 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sure",
+   "type": "scene",
+   "title": "You switched off the breaker. Is the wire dead?",
+   "alt": "A breaker switched off and a cable to an open switch box.",
+   "items": [
+    {
+     "id": "pn",
+     "shape": "path",
+     "x": 60,
+     "y": 110,
+     "d": "M-25 -75H25Q35 -75 35 -65V65Q35 75 25 75H-25Q-35 75 -35 65V-65Q-35 -75 -25 -75Z",
+     "color": "slate"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 60,
+     "y": 70,
+     "d": "M-14 -9H14Q18 -9 18 -5V5Q18 9 14 9H-14Q-18 9 -18 5V-5Q-18 -9 -14 -9Z",
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 60,
+     "y": 100,
+     "d": "M-14 -9H14Q18 -9 18 -5V5Q18 9 14 9H-14Q-18 9 -18 5V-5Q-18 -9 -14 -9Z",
+     "color": "coral"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 60,
+     "y": 130,
+     "d": "M-14 -9H14Q18 -9 18 -5V5Q18 9 14 9H-14Q-18 9 -18 5V-5Q-18 -9 -14 -9Z",
+     "color": "mint"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 60,
+     "y": 210,
+     "text": "Panel",
+     "size": 14
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 100H240",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 270,
+     "y": 110,
+     "d": "M-22 -45H22Q30 -45 30 -37V37Q30 45 22 45H-22Q-30 45 -30 37V-37Q-30 -45 -22 -45Z",
+     "color": "white"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 270,
+     "y": 182,
+     "text": "Switch",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "You turned off the breaker labeled “bedroom”. The light is out. You're about to touch the wires."
+    },
+    {
+     "md": "Labels are often wrong. One box can hold wires from **two** circuits. And a lamp that's off proves only that the lamp is off."
+    }
+   ]
+  },
+  {
+   "id": "lamp-off",
+   "type": "choice",
+   "prompt": "The lamp is off. What does that prove?",
+   "options": [
+    "Nothing about the wires",
+    "The circuit is dead",
+    "The breaker was the right one"
+   ],
+   "answer": 0,
+   "explain": "The bulb may have burned out, or the switch may be off, or another circuit may share the box.",
+   "feedback": [
+    null,
+    "Only a tester can tell you that.",
+    "Labels and guesses are often wrong."
+   ]
+  },
+  {
+   "id": "three",
+   "type": "scene",
+   "title": "Test the tester, test the wire, test the tester",
+   "alt": "A pen-shaped tester touches a working outlet, then the wire, then the working outlet again.",
+   "items": [
+    {
+     "id": "gp",
+     "shape": "path",
+     "x": 70,
+     "y": 100,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "gs",
+     "shape": "path",
+     "x": 70,
+     "y": 100,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 270,
+     "y": 100,
+     "d": "M-18 -44H18Q28 -44 28 -34V34Q28 44 18 44H-18Q-28 44 -28 34V-34Q-28 -44 -18 -44Z",
+     "color": "slate"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M256 74V94M284 74V94",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 100,
+     "y": 200,
+     "d": "M-2 -48H2Q12 -48 12 -38V38Q12 48 2 48H-2Q-12 48 -12 38V-38Q-12 -48 -2 -48Z",
+     "color": "amber"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 100,
+     "y": 200,
+     "d": "M-7 -48L0 -72L7 -48Z",
+     "color": "white"
+    },
+    {
+     "id": "lt",
+     "shape": "ball",
+     "x": 100,
+     "y": 180,
+     "r": 7,
+     "color": "slate"
+    },
+    {
+     "id": "lg",
+     "shape": "ball",
+     "x": 100,
+     "y": 180,
+     "r": 9,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 70,
+     "y": 48,
+     "text": "Known to work",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 270,
+     "y": 48,
+     "text": "Your wire",
+     "size": 14
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 198,
+     "y": 200,
+     "text": "1. It lights up",
+     "size": 16,
+     "anchor": "start",
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **voltage tester** lights up or beeps near a live wire. First try it on an outlet you know works. It should light.",
+     "set": {
+      "lg": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now the wires you want to touch, **every one of them**. It should stay dark.",
+     "set": {
+      "pb": {
+       "x": 236
+      },
+      "pt": {
+       "x": 236
+      },
+      "lt": {
+       "x": 236
+      },
+      "lg": {
+       "x": 236,
+       "o": 0
+      },
+      "s": {
+       "x": 40,
+       "text": "2. It stays dark"
+      }
+     }
+    },
+    {
+     "md": "Then back to the good outlet. Lights up again? Then the tester was working all along, and the dark meant something.",
+     "ask": "Why the third step?",
+     "more": "A battery can die between step one and step two. Then a live wire would look dead. Electricians call this live, dead, live.",
+     "set": {
+      "pb": {
+       "x": 100
+      },
+      "pt": {
+       "x": 100
+      },
+      "lt": {
+       "x": 100
+      },
+      "lg": {
+       "x": 100,
+       "o": 1
+      },
+      "s": {
+       "x": 198,
+       "text": "3. It lights up"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the check in order.",
+   "items": [
+    "Switch off the breaker",
+    "Try the tester on a live outlet",
+    "Test every wire in the box",
+    "Try the tester on the live outlet again",
+    "Touch the wires"
+   ],
+   "explain": "Live, dead, live. Then hands."
+  },
+  {
+   "id": "why-third",
+   "type": "choice",
+   "prompt": "Why test the good outlet a second time?",
+   "options": [
+    "The tester may have died in between",
+    "The outlet may have changed by now",
+    "It charges the tester's battery"
+   ],
+   "answer": 0,
+   "explain": "A dead tester looks exactly like a dead wire.",
+   "feedback": [
+    null,
+    "The outlet isn't what's in doubt.",
+    "It runs on its own battery."
+   ],
+   "pic": {
+    "scene": "three",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "pb": {
+     "x": 100
+    },
+    "pt": {
+     "x": 100
+    },
+    "lt": {
+     "x": 100
+    },
+    "lg": {
+     "x": 100,
+     "o": 1
+    },
+    "s": {
+     "x": 198,
+     "text": "Still working"
+    }
+   }
+  },
+  {
+   "id": "guard",
+   "type": "scene",
+   "title": "Keep it off",
+   "alt": "A breaker with tape over it and a note.",
+   "items": [
+    {
+     "id": "pn",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-48 -85H48Q60 -85 60 -73V73Q60 85 48 85H-48Q-60 85 -60 73V-73Q-60 -85 -48 -85Z",
+     "color": "slate"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 100,
+     "d": "M-25 -13H25Q30 -13 30 -8V8Q30 13 25 13H-25Q-30 13 -30 8V-8Q-30 -13 -25 -13Z",
+     "color": "coral"
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 170,
+     "y": 100,
+     "d": "M-42 -7H42Q44 -7 44 -5V5Q44 7 42 7H-42Q-44 7 -44 5V-5Q-44 -7 -42 -7Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "nt",
+     "shape": "path",
+     "x": 170,
+     "y": 154,
+     "d": "M-42 -17H42Q46 -17 46 -13V13Q46 17 42 17H-42Q-46 17 -46 13V-13Q-46 -17 -42 -17Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "nl",
+     "shape": "text",
+     "x": 170,
+     "y": 159,
+     "text": "Working!",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Someone comes home…",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The other danger is a person. They find the light out, go to the panel and flip it back on."
+    },
+    {
+     "md": "Tape the breaker down and leave a note. Tell everyone in the house.",
+     "set": {
+      "tp": {
+       "o": 1
+      },
+      "nt": {
+       "o": 1
+      },
+      "nl": {
+       "o": 1
+      },
+      "l": {
+       "text": "Tape and a note"
+      }
+     }
+    },
+    {
+     "md": "And know when to stop. **Aluminum** wiring, common in homes from about 1965 to 1973, burned or crumbly wires, or anything you can't identify: call an electrician.",
+     "ask": "Is it legal to do my own wiring?",
+     "more": "It depends on where you live, and renters usually may not. Many places let owners swap a switch or outlet but want a permit for anything new. Check first.",
+     "set": {
+      "l": {
+       "text": "Not sure? Stop."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alu",
+   "type": "choice",
+   "prompt": "You open the box and the wires are dull silver, not copper. What do you do?",
+   "options": [
+    "Close it up and call an electrician",
+    "Clean the ends and carry on",
+    "Wrap each of them in black tape"
+   ],
+   "answer": 0,
+   "explain": "That may be aluminum. It loosens and overheats at connections, and needs special methods.",
+   "feedback": [
+    null,
+    "Scraping makes a weak wire weaker.",
+    "Tape hides the problem and doesn't cool it."
+   ],
+   "variants": [
+    {
+     "prompt": "Behind a light switch in a 1968 house, the wires are silver-colored instead of copper. What do you do?"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Test on something {{live}}, then the {{wire}}, then something {{live}} again.",
+   "distractors": [
+    "off",
+    "wet"
+   ],
+   "explain": "Live, dead, live."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The breaker labeled “bedroom” is off. Safe to touch?",
+   "options": [
+    "Not until the tester says so",
+    "Yes, the label says so",
+    "Yes, with dry hands"
+   ],
+   "answer": 0,
+   "explain": "Trust the test, not the label.",
+   "feedback": [
+    null,
+    "Labels get copied, guessed and outdated.",
+    "Dry hands lower the risk. They don't remove it."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "two-circuits",
+   "type": "choice",
+   "prompt": "The tester stays dark on two wires and lights up on a third in the same box. What does that mean?",
+   "options": [
+    "A second circuit runs through the box",
+    "The tester has stopped working",
+    "The third wire is a bit thicker"
+   ],
+   "answer": 0,
+   "explain": "Find and switch off the other breaker too, then start the test over.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "dark-everywhere",
+   "type": "choice",
+   "prompt": "The tester stays dark on the outlet you know works. What do you do?",
+   "options": [
+    "Get a working tester",
+    "Go on, everything's dead",
+    "Test your wire twice"
+   ],
+   "answer": 0,
+   "explain": "Then it can't tell you anything today.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "parachute",
+   "type": "choice",
+   "prompt": "Which habit is the same idea?",
+   "options": [
+    "Checking that a smoke alarm beeps",
+    "Buying two umbrellas",
+    "Reading a label twice"
+   ],
+   "answer": 0,
+   "explain": "You prove the detector works before you trust its silence.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "roommate",
+   "type": "choice",
+   "prompt": "What stops someone from switching the breaker back on?",
+   "options": [
+    "Tape and a note on it",
+    "Closing the panel door",
+    "Working quietly"
+   ],
+   "answer": 0,
+   "explain": "And telling them. Say it, tape it, write it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "switch-enough",
+   "type": "truefalse",
+   "prompt": "To change a light fixture, it's enough to turn off the wall switch.",
+   "answer": false,
+   "explain": "In some boxes the live wire goes to the lamp first. Always use the breaker, then test.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wet",
+   "type": "choice",
+   "prompt": "The floor by the panel is wet. What do you do?",
+   "options": [
+    "Stay away and call the power company or an electrician",
+    "Stand on a dry towel and work fast",
+    "Keep one hand in your pocket and flip the breaker"
+   ],
+   "answer": 0,
+   "explain": "Water and panels don't mix, and nothing in there is worth it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lump",
+   "type": "scene",
+   "title": "One thick coat, one day saved. Or not?",
+   "alt": "A cut through a wall with a thick lump of compound over a seam. It cracks.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 150H168Q170 150 170 152V208Q170 210 168 210H-8Q-10 210 -10 208V152Q-10 150 -8 150Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M175 150H351Q353 150 353 152V208Q353 210 351 210H175Q173 210 173 208V152Q173 150 175 150Z",
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 60,
+     "y": 186,
+     "text": "Drywall",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 150Q170 96 230 150Z",
+     "color": "lav"
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M168 126L172 134L166 142M190 134L184 144M146 136L152 146",
+     "color": "ink",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "One thick coat",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You've patched the wall. Now the seams get covered with **joint compound**, a smooth paste people call mud. Why not do it in one thick coat?"
+    },
+    {
+     "md": "The next day it's full of cracks, and it's still soft inside.",
+     "set": {
+      "ck": {
+       "o": 1
+      },
+      "m": {
+       "s": 1
+      },
+      "l": {
+       "text": "Cracked by morning"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mudwater",
+   "type": "scene",
+   "title": "Mud is wet stone powder",
+   "alt": "Compound full of water drops. The drops leave and the compound shrinks.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 150H168Q170 150 170 152V208Q170 210 168 210H-8Q-10 210 -10 208V152Q-10 150 -8 150Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M175 150H351Q353 150 353 152V208Q353 210 351 210H175Q173 210 173 208V152Q173 150 175 150Z",
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 60,
+     "y": 186,
+     "text": "Drywall",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M80 0Q0 -62 -80 0Z",
+     "color": "lav"
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "sky",
+     "r": 4,
+     "n": 14,
+     "max": 14,
+     "box": [
+      120,
+      122,
+      100,
+      24
+     ]
+    },
+    {
+     "id": "u",
+     "shape": "flow",
+     "x": 170,
+     "y": 112,
+     "to": [
+      0,
+      -60
+     ],
+     "color": "sky",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M158 130L166 138L160 146M184 128L178 140",
+     "color": "ink",
+     "line": 3,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Compound is fine powder mixed with water. To harden, the water has to get out."
+    },
+    {
+     "md": "As the water leaves, the mud **shrinks**. The skin dries first while the middle is still wet, so a thick coat tears itself apart.",
+     "ask": "Does all mud dry this way?",
+     "more": "The bucket kind does. A powder called setting compound hardens by a chemical reaction instead, so it shrinks less and is good for deep fills. It's much harder to sand.",
+     "set": {
+      "u": {
+       "o": 1
+      },
+      "d": {
+       "n": 3
+      },
+      "ck": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Thin coats dry right through and shrink very little. Each one fills what the last one left.",
+     "set": {
+      "u": {
+       "o": 0
+      },
+      "ck": {
+       "o": 0
+      },
+      "d": {
+       "n": 0
+      },
+      "m": {
+       "s": 0.55
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-crack",
+   "type": "choice",
+   "prompt": "Why does a thick coat crack?",
+   "options": [
+    "Its outside dries and shrinks first",
+    "It's too heavy to hang on the wall",
+    "It soaks up water from the air"
+   ],
+   "answer": 0,
+   "explain": "The skin shrinks over a middle that's still wet, and tears.",
+   "feedback": [
+    null,
+    "A coat of mud weighs very little.",
+    "It's losing water, not gaining it."
+   ],
+   "pic": {
+    "scene": "mudwater",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "ck": {
+     "o": 1
+    },
+    "u": {
+     "o": 1
+    },
+    "d": {
+     "n": 4
+    }
+   }
+  },
+  {
+   "id": "wide",
+   "type": "scene",
+   "title": "Every coat wider than the last",
+   "alt": "Three coats over a seam, each wider and thinner at the edges.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 150H168Q170 150 170 152V208Q170 210 168 210H-8Q-10 210 -10 208V152Q-10 150 -8 150Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M175 150H351Q353 150 353 152V208Q353 210 351 210H175Q173 210 173 208V152Q173 150 175 150Z",
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 60,
+     "y": 186,
+     "text": "Drywall",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 150Q170 122 320 150Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M62 150Q170 128 278 150Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 150Q170 136 228 150Z",
+     "color": "lav"
+    },
+    {
+     "id": "k1",
+     "shape": "text",
+     "x": 170,
+     "y": 118,
+     "text": "6-inch knife",
+     "size": 15,
+     "color": "lav"
+    },
+    {
+     "id": "k2",
+     "shape": "text",
+     "x": 170,
+     "y": 92,
+     "text": "10-inch knife",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "text",
+     "x": 170,
+     "y": 66,
+     "text": "12-inch knife",
+     "size": 15,
+     "o": 0,
+     "color": "sky"
+    },
+    {
+     "id": "note",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Height exaggerated",
+     "size": 13,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The first coat beds the tape. Use a knife about 6 inches wide and scrape it tight."
+    },
+    {
+     "md": "Let it dry. The second coat goes wider, with a knife of about 10 inches.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The third is wider still and very thin at the edges. That's called **feathering**. The bump is still there, but spread so wide that no eye can find it.",
+     "set": {
+      "c3": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-wider",
+   "type": "choice",
+   "prompt": "Why is each coat wider?",
+   "options": [
+    "To spread the bump until you can't see it",
+    "To make the wall stronger than before",
+    "To use up the mud before it dries"
+   ],
+   "answer": 0,
+   "explain": "A bump one inch wide catches the light. The same bump spread over a foot doesn't.",
+   "feedback": [
+    null,
+    "The tape does the holding. Width is for the eye.",
+    "Leftover mud keeps in a closed bucket."
+   ],
+   "pic": {
+    "scene": "wide",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "c2": {
+     "o": 1
+    },
+    "c3": {
+     "o": 1
+    },
+    "k2": {
+     "o": 1
+    },
+    "k3": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "coats",
+   "type": "order",
+   "prompt": "Put the finish in order.",
+   "items": [
+    "Tape in a tight first coat",
+    "Let it dry",
+    "Second coat, wider",
+    "Let it dry",
+    "Third coat, feathered thin",
+    "Sand lightly"
+   ],
+   "explain": "Dry in between, wider each time, sand at the end."
+  },
+  {
+   "id": "dust",
+   "type": "scene",
+   "title": "Before you sand",
+   "alt": "A sanding block making dust, and a year mark of 1978.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M13 120H327Q330 120 330 123V177Q330 180 327 180H13Q10 180 10 177V123Q10 120 13 120Z",
+     "color": "white"
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 120,
+     "y": 106,
+     "d": "M-29 -13H29Q35 -13 35 -7V7Q35 13 29 13H-29Q-35 13 -35 7V-7Q-35 -13 -29 -13Z",
+     "color": "sand"
+    },
+    {
+     "id": "ds",
+     "shape": "dots",
+     "color": "white",
+     "r": 3,
+     "n": 0,
+     "max": 26,
+     "box": [
+      70,
+      20,
+      200,
+      74
+     ]
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "Before 1978?",
+     "size": 17,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 90,
+     "y": 226,
+     "text": "Damp sponge",
+     "size": 17,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sanding mud makes very fine dust. Wear a dust mask rated N95, or skip the dust and smooth the edges with a **damp sponge**.",
+     "set": {
+      "ds": {
+       "n": 26
+      }
+     }
+    },
+    {
+     "md": "Check the age of the house. Paint from **before 1978** can contain lead, and old joint compound from around then can contain asbestos. Test first, and don't dry-sand it.",
+     "ask": "How do I test?",
+     "more": "Paint: a certified lead inspector or a lab. Compound, plaster and textured ceilings: a lab tests a small sample for asbestos. Both dusts do their harm by being breathed in or swallowed, and lead is worst for young children.",
+     "set": {
+      "y": {
+       "o": 1
+      },
+      "h": {
+       "o": 1
+      },
+      "ds": {
+       "n": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "old-house",
+   "type": "choice",
+   "prompt": "Your house was built in 1965. What do you do before sanding the wall?",
+   "options": [
+    "Have the paint and compound tested",
+    "Open all the windows and start",
+    "Sand fast to get it over with"
+   ],
+   "answer": 0,
+   "explain": "Both lead paint and asbestos compound were common then. The danger is in the dust.",
+   "feedback": [
+    null,
+    "An open window doesn't keep the dust out of the house.",
+    "Faster sanding makes more dust."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Use thin coats, let each one {{dry}}, make each one {{wider}}, and test before sanding in a house from before {{1978}}.",
+   "distractors": [
+    "narrower",
+    "1998"
+   ],
+   "explain": "Thin, dry, wider."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So does one thick coat save a day?",
+   "options": [
+    "No, it cracks and has to be redone",
+    "Yes, if you dry it with a strong fan",
+    "Yes, on small seams like this"
+   ],
+   "answer": 0,
+   "explain": "Three thin coats over two or three days is the short way.",
+   "feedback": [
+    null,
+    "A fan dries the skin even faster, which makes the cracks worse.",
+    "The size of the seam doesn't change how mud dries."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "lake",
+   "type": "choice",
+   "prompt": "A dried mud puddle has the same cracks. Why?",
+   "options": [
+    "The top dried and shrank first",
+    "The sun burned the surface",
+    "Rain washed some parts away"
+   ],
+   "answer": 0,
+   "explain": "Same physics. The skin shrinks while the wet mud below doesn't.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "light",
+   "type": "choice",
+   "prompt": "How do you check whether a seam is really smooth?",
+   "options": [
+    "Shine a light along the wall",
+    "Look at it straight on",
+    "Paint it and see"
+   ],
+   "answer": 0,
+   "explain": "Light from the side makes a shadow behind every bump.",
+   "feedback": [
+    null,
+    "Straight on, bumps cast no shadow.",
+    "Then you'd have to sand through paint."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "deep",
+   "type": "choice",
+   "prompt": "You have a hole an inch deep to fill. Which mud is best?",
+   "options": [
+    "Setting compound, mixed from powder",
+    "Bucket mud, all in one go",
+    "Several thick coats of wall paint"
+   ],
+   "answer": 0,
+   "explain": "It hardens by a reaction, so it can be thicker without cracking.",
+   "feedback": [
+    null,
+    "That thick, it would shrink and crack.",
+    "Paint has no body."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mask",
+   "type": "choice",
+   "prompt": "Which mask helps against sanding dust?",
+   "options": [
+    "An N95",
+    "A cloth mask",
+    "A scarf"
+   ],
+   "answer": 0,
+   "explain": "An N95 is made to filter fine dust. Cloth lets most of it through.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "edges",
+   "type": "truefalse",
+   "prompt": "The edges of a coat should be thicker than its middle.",
+   "answer": false,
+   "explain": "Feather the edges down to nothing. A thick edge leaves a ridge.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sponge",
+   "type": "choice",
+   "prompt": "What's the point of a damp sponge instead of sandpaper?",
+   "options": [
+    "No dust in the air",
+    "It dries the mud faster",
+    "It hardens the surface"
+   ],
+   "answer": 0,
+   "explain": "The mud softens a little and wipes smooth.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

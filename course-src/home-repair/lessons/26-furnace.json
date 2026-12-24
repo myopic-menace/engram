@@ -1,0 +1,569 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cold",
+   "type": "scene",
+   "title": "The furnace runs, but the house stays cold",
+   "alt": "A furnace with a duct, blowing a weak stream of air.",
+   "items": [
+    {
+     "id": "fu",
+     "shape": "path",
+     "x": 90,
+     "y": 160,
+     "d": "M-33 -60H33Q45 -60 45 -48V48Q45 60 33 60H-33Q-45 60 -45 48V-48Q-45 -60 -33 -60Z",
+     "color": "slate"
+    },
+    {
+     "id": "lf",
+     "shape": "text",
+     "x": 90,
+     "y": 166,
+     "text": "Furnace",
+     "size": 15
+    },
+    {
+     "id": "du",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 120H320",
+     "color": "slate",
+     "line": 40
+    },
+    {
+     "id": "a",
+     "shape": "flow",
+     "x": 150,
+     "y": 120,
+     "to": [
+      150,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true,
+     "count": 2
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 230,
+     "y": 180,
+     "text": "A weak, cool breeze",
+     "size": 15,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You hear it running. At the vent there's only a weak breeze. The repair visit would cost a few hundred dollars."
+    },
+    {
+     "md": "Before you call, there are three things you can check in five minutes. One of them is the cause surprisingly often.",
+     "set": {
+      "n": {
+       "text": "What can you check?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "type": "scene",
+   "title": "A furnace has to breathe",
+   "alt": "Air flows from the house through a filter and the furnace, and back. When the filter clogs, the flow shrinks.",
+   "items": [
+    {
+     "id": "fu",
+     "shape": "path",
+     "x": 210,
+     "y": 130,
+     "d": "M-33 -60H33Q45 -60 45 -48V48Q45 60 33 60H-33Q-45 60 -45 48V-48Q-45 -60 -33 -60Z",
+     "color": "slate"
+    },
+    {
+     "id": "fi",
+     "shape": "path",
+     "x": 120,
+     "y": 130,
+     "d": "M-4 -55H4Q8 -55 8 -51V51Q8 55 4 55H-4Q-8 55 -8 51V-51Q-8 -55 -4 -55Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "sand",
+     "r": 5,
+     "n": 0,
+     "max": 22,
+     "box": [
+      96,
+      84,
+      18,
+      92
+     ]
+    },
+    {
+     "id": "i1",
+     "shape": "flow",
+     "x": 20,
+     "y": 110,
+     "to": [
+      86,
+      0
+     ],
+     "color": "sky",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "i2",
+     "shape": "flow",
+     "x": 20,
+     "y": 150,
+     "to": [
+      86,
+      0
+     ],
+     "color": "sky",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "o1",
+     "shape": "flow",
+     "x": 262,
+     "y": 110,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "o2",
+     "shape": "flow",
+     "x": 262,
+     "y": 150,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 120,
+     "y": 58,
+     "text": "Filter",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 210,
+     "y": 136,
+     "text": "Heats air",
+     "size": 14
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 60,
+     "y": 200,
+     "text": "Cool air in",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 290,
+     "y": 216,
+     "text": "Warm air out",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The furnace pulls air from the house, heats it and blows it back. On the way in, the air goes through a **filter**."
+    },
+    {
+     "md": "The filter catches dust. After a few months it's so full that hardly any air gets through.",
+     "set": {
+      "i2": {
+       "o": 0
+      },
+      "o2": {
+       "o": 0
+      },
+      "d": {
+       "n": 22
+      }
+     }
+    },
+    {
+     "md": "Little air means little heat in the rooms. Inside, the furnace overheats and its safety switch shuts it off. It starts again, and stops again."
+    },
+    {
+     "md": "A new filter takes a minute. Its arrow points **toward the furnace**, the way the air flows.",
+     "ask": "How often?",
+     "more": "Look at it every month in the heating and cooling season, and change it at least every three months. Homes with pets need it sooner.",
+     "set": {
+      "i2": {
+       "o": 1
+      },
+      "o2": {
+       "o": 1
+      },
+      "d": {
+       "n": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-cold",
+   "type": "choice",
+   "prompt": "How can a dirty filter make the house cold?",
+   "options": [
+    "Too little air carries the heat",
+    "Dust cools down the passing air",
+    "The thermostat gets dirty too"
+   ],
+   "answer": 0,
+   "explain": "The heat stays trapped in the furnace.",
+   "feedback": [
+    null,
+    "Dust doesn't cool anything. It blocks.",
+    "It hangs on a wall, far from the filter."
+   ],
+   "pic": {
+    "scene": "filter",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "i2": {
+     "o": 0
+    },
+    "o2": {
+     "o": 0
+    },
+    "d": {
+     "n": 22
+    }
+   }
+  },
+  {
+   "id": "cycle",
+   "type": "choice",
+   "prompt": "The furnace starts, stops after two minutes, and starts again. What's a likely cause?",
+   "options": [
+    "It overheats because air can't flow",
+    "The house is already warm enough",
+    "The gas in the street has run out"
+   ],
+   "answer": 0,
+   "explain": "A safety switch stops it when it gets too hot inside.",
+   "feedback": [
+    null,
+    "Then the thermostat would keep it off longer.",
+    "Then it wouldn't start at all."
+   ]
+  },
+  {
+   "id": "three",
+   "type": "scene",
+   "title": "Three checks before you call",
+   "alt": "A thermostat, a power switch and a filter.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 62,
+     "y": 110,
+     "d": "M-34 -65H34Q46 -65 46 -53V53Q46 65 34 65H-34Q-46 65 -46 53V-53Q-46 -65 -34 -65Z",
+     "color": "deep"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-34 -65H34Q46 -65 46 -53V53Q46 65 34 65H-34Q-46 65 -46 53V-53Q-46 -65 -34 -65Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 278,
+     "y": 110,
+     "d": "M-34 -65H34Q46 -65 46 -53V53Q46 65 34 65H-34Q-46 65 -46 53V-53Q-46 -65 -34 -65Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "th",
+     "shape": "ball",
+     "x": 62,
+     "y": 90,
+     "r": 25,
+     "color": "white",
+     "text": "70",
+     "size": 18
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 62,
+     "y": 150,
+     "text": "Thermostat",
+     "size": 13
+    },
+    {
+     "id": "sw",
+     "shape": "path",
+     "x": 170,
+     "y": 90,
+     "d": "M-8 -23H8Q14 -23 14 -17V17Q14 23 8 23H-8Q-14 23 -14 17V-17Q-14 -23 -8 -23Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 170,
+     "y": 82,
+     "d": "M-1.5 -9H1.5Q4.5 -9 4.5 -6V6Q4.5 9 1.5 9H-1.5Q-4.5 9 -4.5 6V-6Q-4.5 -9 -1.5 -9Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "Power",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "ff",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M260 66H296Q300 66 300 70V110Q300 114 296 114H260Q256 114 256 110V70Q256 66 260 66ZM267 66V114M278 66V114M289 66V114",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 278,
+     "y": 150,
+     "text": "Filter",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Thermostat:** set to heat, above room temperature, with fresh batteries."
+    },
+    {
+     "md": "**Power:** the breaker, and a switch on or near the furnace that looks like a light switch. Someone may have turned it off by mistake.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "sw": {
+       "o": 1
+      },
+      "tg": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Filter:** hold it up to the light. If no light comes through, no air does either.",
+     "set": {
+      "c3": {
+       "o": 1
+      },
+      "ff": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Nothing happens when you turn up the heat. Put the checks in order.",
+   "items": [
+    "Is the thermostat set to heat?",
+    "Is the furnace's switch on?",
+    "Has its breaker tripped?",
+    "Is the filter clogged?",
+    "Call a technician"
+   ],
+   "explain": "Easy first, like the dead outlet."
+  },
+  {
+   "id": "arrow",
+   "type": "choice",
+   "prompt": "Which way does the arrow on the filter point?",
+   "options": [
+    "Toward the furnace",
+    "Toward the room",
+    "Always up"
+   ],
+   "answer": 0,
+   "explain": "It shows the way the air flows: from the house into the furnace.",
+   "feedback": [
+    null,
+    "That's against the flow.",
+    "It depends on which way the duct runs."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Check the filter every {{month}}, and change it at least every {{three months}}. The arrow points toward the {{furnace}}.",
+   "distractors": [
+    "two years",
+    "window"
+   ],
+   "explain": "The cheapest part keeps the most expensive one alive."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Weak, cool air from the vent. What do you look at first?",
+   "options": [
+    "The filter",
+    "The gas pipe",
+    "The roof"
+   ],
+   "answer": 0,
+   "explain": "It's the most common cause, and the easiest to fix.",
+   "feedback": [
+    null,
+    "Leave gas pipes to a professional.",
+    "Vents can be blocked there, but that isn't a first check."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "ac",
+   "type": "choice",
+   "prompt": "In summer the air conditioner's pipes freeze over. What's a common cause?",
+   "options": [
+    "A clogged filter",
+    "Too much sun",
+    "The thermostat is too high"
+   ],
+   "answer": 0,
+   "explain": "With little warm air passing, the cold coil ices up. Same filter, other season.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "blocked",
+   "type": "choice",
+   "prompt": "One room is always cold. What's the first thing to look for?",
+   "options": [
+    "A vent covered by furniture or a rug",
+    "A gas leak behind the wall",
+    "A broken lock on the window"
+   ],
+   "answer": 0,
+   "explain": "Air can't get past a sofa.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "closing",
+   "type": "choice",
+   "prompt": "Should you close vents in unused rooms to save money?",
+   "options": [
+    "Usually not, it chokes the airflow",
+    "Yes, all of them, every winter",
+    "Yes, and tape them tightly shut"
+   ],
+   "answer": 0,
+   "explain": "The blower is sized for all the vents. A few closed ones act like a dirty filter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vacuum",
+   "type": "choice",
+   "prompt": "A vacuum cleaner loses its pull. What's the matching cause?",
+   "options": [
+    "Its filter or bag is full",
+    "Its cord is much too long",
+    "The carpet is too thin"
+   ],
+   "answer": 0,
+   "explain": "Block the air and the machine still runs, but does nothing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "filters",
+   "type": "input",
+   "prompt": "You change the filter every 3 months. How many do you need for a year?",
+   "answer": 4,
+   "explain": "12 ÷ 3 = 4.",
+   "unit": "filters",
+   "mistakes": [
+    {
+     "answer": 36,
+     "feedback": "Divide: 12 months ÷ 3."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "no-smell",
+   "type": "choice",
+   "prompt": "The furnace won't light and you smell gas. What do you do?",
+   "options": [
+    "Leave and call from outside",
+    "Try the igniter again",
+    "Change the filter"
+   ],
+   "answer": 0,
+   "explain": "Any gas smell beats every other step.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

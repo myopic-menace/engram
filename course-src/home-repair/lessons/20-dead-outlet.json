@@ -1,0 +1,508 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dead",
+   "type": "scene",
+   "title": "The outlet is dead. Now what?",
+   "alt": "A row of outlets, one of them dark.",
+   "items": [
+    {
+     "id": "ap",
+     "shape": "path",
+     "x": 70,
+     "y": 110,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "as",
+     "shape": "path",
+     "x": 70,
+     "y": 110,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "bp",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "slate"
+    },
+    {
+     "id": "bs",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "dp",
+     "shape": "path",
+     "x": 270,
+     "y": 110,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "ds",
+     "shape": "path",
+     "x": 270,
+     "y": 110,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "Dead",
+     "size": 16,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The lamp works in the hall but not here. It could be five different things."
+    },
+    {
+     "md": "Don't open the wall yet. Go from the **easiest and safest** check to the hardest."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "scene",
+   "title": "Easy checks first",
+   "alt": "Four steps going down: another lamp, wall switch, GFCI, breaker.",
+   "items": [
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 40H300Q310 40 310 50V72Q310 82 300 82H40Q30 82 30 72V50Q30 40 40 40Z",
+     "color": "deep"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 67,
+     "text": "1  Try another lamp here",
+     "size": 15
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 92H300Q310 92 310 102V124Q310 134 300 134H40Q30 134 30 124V102Q30 92 40 92Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 119,
+     "text": "2  Flip the wall switches",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 144H300Q310 144 310 154V176Q310 186 300 186H40Q30 186 30 176V154Q30 144 40 144Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 171,
+     "text": "3  Reset every GFCI",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 196H300Q310 196 310 206V228Q310 238 300 238H40Q30 238 30 228V206Q30 196 40 196Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 170,
+     "y": 223,
+     "text": "4  Look for a tripped breaker",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Is it the outlet or the lamp? Try something you know works."
+    },
+    {
+     "md": "Some outlets are run by a **wall switch**, so that you can turn on a lamp from the door. Often only one half of the outlet is.",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A **GFCI** in another room may be protecting this outlet. Press RESET on all of them.",
+     "set": {
+      "r3": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then the breaker panel. If all of that fails, the fault is in the box or the wall.",
+     "set": {
+      "r4": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "The top half of an outlet works, the bottom half doesn't. What do you try?",
+   "options": [
+    "The wall switches",
+    "A new breaker",
+    "A much brighter lamp"
+   ],
+   "answer": 0,
+   "explain": "Half-switched outlets are common in bedrooms and living rooms.",
+   "feedback": [
+    null,
+    "A breaker would take out both halves.",
+    "The lamp isn't the problem if it works in the top half."
+   ],
+   "pic": {
+    "scene": "steps",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "r2": {
+     "o": 1
+    },
+    "t2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the checks in order.",
+   "items": [
+    "Try a lamp you know works",
+    "Flip the wall switches",
+    "Reset the GFCIs",
+    "Check the breaker panel",
+    "Call an electrician"
+   ],
+   "explain": "From free and safe to costly."
+  },
+  {
+   "id": "signs",
+   "type": "scene",
+   "title": "Signs that mean stop",
+   "alt": "An outlet with scorch marks, heat and smoke.",
+   "items": [
+    {
+     "id": "ap",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "as",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M140 60C143 55.2 160.4 48.3 170 48C179.6 47.7 199.8 53.5 204 58C208.2 62.5 206.1 74.7 198 78C189.9 81.3 158.7 82.7 150 80C141.3 77.3 137 64.8 140 60Z",
+     "color": "ink",
+     "o": 0.8
+    },
+    {
+     "id": "sm",
+     "shape": "flow",
+     "x": 170,
+     "y": 50,
+     "to": [
+      0,
+      -44
+     ],
+     "color": "slate",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 66,
+     "y": 70,
+     "text": "Scorched",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 280,
+     "y": 70,
+     "text": "Warm",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 66,
+     "y": 160,
+     "text": "Buzzing",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 280,
+     "y": 160,
+     "text": "Burnt smell",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Breaker off. Call an electrician.",
+     "size": 15,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat, buzzing, crackling, brown marks, a burnt or fishy smell, a tingle when you touch it: these mean something is **burning slowly**."
+    },
+    {
+     "md": "Turn off that breaker and leave it off until an electrician has been. If you see smoke or flames, get out and call 911.",
+     "ask": "Why fishy?",
+     "more": "Some plastics in outlets and breakers give off a fishy smell when they overheat. Many people look for a dead fish and miss the real warning.",
+     "set": {
+      "n": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "An outlet cover feels warm, with only a phone charger plugged in. What do you do?",
+   "options": [
+    "Turn off its breaker and call an electrician",
+    "Plug the phone charger in somewhere else",
+    "Leave the cover off so that it can cool"
+   ],
+   "answer": 0,
+   "explain": "A small load shouldn't warm anything. A loose connection is heating up in the wall.",
+   "feedback": [
+    null,
+    "The fault is in the outlet, and it's still live.",
+    "That leaves live parts open to touch."
+   ],
+   "pic": {
+    "scene": "signs",
+    "frame": 0,
+    "set": {
+     "n": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "n": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "fishy",
+   "type": "truefalse",
+   "prompt": "A fishy smell near an outlet can be overheating plastic.",
+   "answer": true,
+   "explain": "Take it seriously. Unplug things, turn off the breaker, and have it checked."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Check from the {{easiest}} to the hardest. Heat, buzzing or a burnt {{smell}} means {{stop}}.",
+   "distractors": [
+    "newest",
+    "reset"
+   ],
+   "explain": "No outlet is worth a fire."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Four outlets on one wall died at the same moment. What's most likely?",
+   "options": [
+    "A GFCI or breaker tripped",
+    "All four wore out that day",
+    "The lamp you tried is broken"
+   ],
+   "answer": 0,
+   "explain": "Things that fail together share something. Look upstream.",
+   "feedback": [
+    null,
+    "Four at once would be a strange coincidence.",
+    "A lamp can't fail in four outlets."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "wiggle",
+   "type": "choice",
+   "prompt": "A plug hangs loosely and sparks when you move it. What does the outlet need?",
+   "options": [
+    "To be replaced",
+    "A thicker plug",
+    "Tape around it"
+   ],
+   "answer": 0,
+   "explain": "The springs inside have worn out. Loose contacts make heat.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "neighbors",
+   "type": "choice",
+   "prompt": "The whole house is dark. What do you check first?",
+   "options": [
+    "Whether the neighbors have power",
+    "Every outlet, one after another",
+    "The light bulbs in the hall"
+   ],
+   "answer": 0,
+   "explain": "If the street is dark too, it isn't yours to fix.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "logic",
+   "type": "choice",
+   "prompt": "Your car won't start. Which check follows the same rule?",
+   "options": [
+    "Is there fuel, is it in park?",
+    "Take out the engine",
+    "Buy a new battery"
+   ],
+   "answer": 0,
+   "explain": "Easy, free and safe comes first.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tingle",
+   "type": "choice",
+   "prompt": "You feel a tingle when you touch the washing machine. What is it?",
+   "options": [
+    "Current leaking to its case",
+    "Normal static from the clothes",
+    "Metal that feels cold"
+   ],
+   "answer": 0,
+   "explain": "Don't touch it again. Turn off its breaker and have it checked. Its ground may be missing.",
+   "feedback": [
+    null,
+    "Static snaps once. A tingle that lasts is current.",
+    "Cold doesn't tingle."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "reset-again",
+   "type": "choice",
+   "prompt": "The GFCI won't reset. What does it mean?",
+   "options": [
+    "There's still a leak, or it has no power",
+    "You need to press the button much harder",
+    "It's too cold in the room for it"
+   ],
+   "answer": 0,
+   "explain": "Unplug everything on it and try once more. Still no? Leave it to an electrician.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flames",
+   "type": "choice",
+   "prompt": "You see flames at an outlet. What do you do?",
+   "options": [
+    "Get out and call 911",
+    "Throw water on it",
+    "Pull out the plug"
+   ],
+   "answer": 0,
+   "explain": "Water conducts, and the fire may already be inside the wall.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

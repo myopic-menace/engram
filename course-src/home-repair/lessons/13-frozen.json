@@ -1,0 +1,621 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "burst",
+   "type": "scene",
+   "title": "It froze last night. The pipe burst in the morning.",
+   "alt": "A pipe in an outside wall with frost on it.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H340",
+     "color": "slate",
+     "line": 46
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H340",
+     "color": "mint",
+     "line": 30
+    },
+    {
+     "id": "ic",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M118 115H192Q200 115 200 123V137Q200 145 192 145H118Q110 145 110 137V123Q110 115 118 115Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "10 degrees outside",
+     "size": 15,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water swells by about a tenth when it turns to ice. So ice splits the pipe, right?"
+    },
+    {
+     "md": "Nearly. But pipes usually split **somewhere else**, not where the ice is. Why?",
+     "set": {
+      "ic": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "type": "scene",
+   "title": "The squeeze is between the ice and the tap",
+   "alt": "A pipe with ice in the middle and a closed tap at the right. The water trapped between them is squeezed until the pipe splits.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H262",
+     "color": "slate",
+     "line": 46
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 130H100",
+     "color": "mint",
+     "line": 30
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 130H262",
+     "color": "mint",
+     "line": 30
+    },
+    {
+     "id": "ic",
+     "shape": "path",
+     "x": 126,
+     "y": 130,
+     "d": "M-22 -15H22Q30 -15 30 -7V7Q30 15 22 15H-22Q-30 15 -30 7V-7Q-30 -15 -22 -15Z",
+     "color": "white"
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 282,
+     "y": 130,
+     "d": "M-9 -31H9Q17 -31 17 -23V23Q17 31 9 31H-9Q-17 31 -17 23V-23Q-17 -31 -9 -31Z",
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 170,
+     "y": 130,
+     "to": [
+      44,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "tl",
+     "shape": "text",
+     "x": 282,
+     "y": 182,
+     "text": "Closed tap",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "il",
+     "shape": "text",
+     "x": 126,
+     "y": 96,
+     "text": "Ice",
+     "size": 14,
+     "color": "white"
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 214,
+     "y": 88,
+     "text": "Trapped water",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212 106L220 118L210 130L222 154",
+     "color": "ink",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "sp",
+     "shape": "flow",
+     "x": 216,
+     "y": 154,
+     "to": [
+      6,
+      80
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "dr",
+     "shape": "flow",
+     "x": 292,
+     "y": 162,
+     "to": [
+      0,
+      70
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ice grows along the pipe like a cork. Behind it is a closed tap. The water in between is **trapped**.",
+     "set": {
+      "pl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The growing ice squeezes that water. Water doesn't squash, so the pressure climbs and climbs.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "ic": {
+       "s": 1.25
+      }
+     }
+    },
+    {
+     "md": "The pipe splits at its weakest spot. And you don't notice until it **thaws** and the water runs.",
+     "set": {
+      "cr": {
+       "o": 1
+      },
+      "sp": {
+       "o": 1
+      },
+      "a1": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Now leave the tap open a trickle. The squeezed water has a way out, and the pressure never builds.",
+     "ask": "Doesn't moving water freeze?",
+     "more": "It can, only later. A trickle brings in slightly warmer water. But the relief from an open tap is what saves the pipe, even if ice does form.",
+     "set": {
+      "cr": {
+       "o": 0
+      },
+      "sp": {
+       "o": 0
+      },
+      "tl": {
+       "o": 0
+      },
+      "dr": {
+       "o": 1
+      },
+      "pl": {
+       "text": "No pressure"
+      },
+      "ic": {
+       "s": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where does a frozen pipe usually split?",
+   "options": [
+    "Between the ice and the closed tap",
+    "Right in the middle of the ice",
+    "Close to the water meter in the basement"
+   ],
+   "answer": 0,
+   "explain": "That's where the trapped water is squeezed.",
+   "feedback": [
+    null,
+    "Ice can grow along the pipe there. The trapped water can't go anywhere.",
+    "The water there can be pushed back into the street main."
+   ],
+   "pic": {
+    "scene": "press",
+    "frame": 0,
+    "set": {
+     "pl": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "a1": {
+     "o": 1
+    },
+    "cr": {
+     "o": 1
+    },
+    "pl": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "drip",
+   "type": "choice",
+   "prompt": "How does a dripping tap save the pipe?",
+   "options": [
+    "It lets the pressure out",
+    "It keeps the tap from sticking",
+    "It heats the pipe"
+   ],
+   "answer": 0,
+   "explain": "No trapped water, no burst.",
+   "feedback": [
+    null,
+    "The tap isn't what fails.",
+    "The trickle warms it a little, but the open end is what counts."
+   ],
+   "pic": {
+    "scene": "press",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "dr": {
+     "o": 1
+    },
+    "a1": {
+     "o": 0
+    },
+    "tl": {
+     "o": 0
+    },
+    "ic": {
+     "s": 1
+    },
+    "pl": {
+     "text": "No pressure"
+    }
+   }
+  },
+  {
+   "id": "thaw",
+   "type": "scene",
+   "title": "Thawing it safely",
+   "alt": "A frozen pipe, an open tap, and warm air moving from the tap toward the ice.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 90H262",
+     "color": "slate",
+     "line": 40
+    },
+    {
+     "id": "ic",
+     "shape": "path",
+     "x": 90,
+     "y": 90,
+     "d": "M-37 -13H37Q45 -13 45 -5V5Q45 13 37 13H-37Q-45 13 -45 5V-5Q-45 -13 -37 -13Z",
+     "color": "white"
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 282,
+     "y": 90,
+     "d": "M-9 -28H9Q17 -28 17 -20V20Q17 28 9 28H-9Q-17 28 -17 20V-20Q-17 -28 -9 -28Z",
+     "color": "amber"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 200,
+     "y": 170,
+     "d": "M-20 -13H20Q30 -13 30 -3V3Q30 13 20 13H-20Q-30 13 -30 3V-3Q-30 -13 -20 -13Z",
+     "color": "sky"
+    },
+    {
+     "id": "hh",
+     "shape": "path",
+     "x": 214,
+     "y": 194,
+     "d": "M-3 -18H3Q8 -18 8 -13V13Q8 18 3 18H-3Q-8 18 -8 13V-13Q-8 -18 -3 -18Z",
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "arrow",
+     "x": 176,
+     "y": 154,
+     "to": [
+      -30,
+      -30
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 268,
+     "y": 178,
+     "text": "Hair dryer",
+     "size": 13,
+     "anchor": "start",
+     "color": "sky"
+    },
+    {
+     "id": "dr",
+     "shape": "flow",
+     "x": 292,
+     "y": 120,
+     "to": [
+      0,
+      50
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 90,
+     "y": 176,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 90,
+     "y": 176,
+     "d": "M-24 -24L24 24M-24 24L24 -24",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Open the tap first, so the melting water and steam can get out."
+    },
+    {
+     "md": "Warm the pipe with a hair dryer, a heating pad or hot towels. **Start near the tap** and work toward the ice.",
+     "set": {
+      "hd": {
+       "x": 160
+      },
+      "hh": {
+       "x": 174
+      },
+      "h": {
+       "x": 136
+      },
+      "l": {
+       "x": 200,
+       "y": 202
+      },
+      "ic": {
+       "s": 0.7
+      },
+      "dr": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Never use a torch or any open flame.** It can boil the water inside so the pipe explodes, and it sets walls on fire.",
+     "ask": "Electric dryer near water?",
+     "more": "Stay dry yourself, don't stand in water, and plug it into an outlet with a test button, a GFCI. You'll meet those in the next unit. If a pipe has already split, shut off the water instead.",
+     "set": {
+      "fl": {
+       "o": 1
+      },
+      "x": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "type": "choice",
+   "prompt": "Why start warming near the tap?",
+   "options": [
+    "Melted water can run out",
+    "The tap is the coldest part",
+    "It's easier to reach"
+   ],
+   "answer": 0,
+   "explain": "Start in the middle and you trap water between two plugs of ice.",
+   "feedback": [
+    null,
+    "The coldest part is where the ice is.",
+    "Sometimes, but that isn't the reason."
+   ],
+   "pic": {
+    "scene": "thaw",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "night",
+   "type": "order",
+   "prompt": "A deep freeze is coming tonight. Put these in order, outdoors to indoors.",
+   "items": [
+    "Unhook the garden hose",
+    "Close the outdoor tap's inside valve",
+    "Open cabinet doors under sinks on outside walls",
+    "Let those taps trickle"
+   ],
+   "explain": "Open doors let warm room air reach the pipes. Keep the heat at the same setting day and night."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Ice {{traps}} water against a closed tap. An {{open}} tap lets the pressure out, and you never thaw with a {{flame}}.",
+   "distractors": [
+    "frozen",
+    "towel"
+   ],
+   "explain": "Pressure breaks the pipe, not the ice itself."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why did the water only pour out in the morning?",
+   "options": [
+    "The ice had been plugging the split",
+    "Pipes only break in daylight",
+    "The water pressure was lower at night"
+   ],
+   "answer": 0,
+   "explain": "It split at night. The thaw pulled the cork.",
+   "feedback": [
+    null,
+    "The time of day doesn't matter. The thaw does.",
+    "It was at its highest while the ice was growing."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "away",
+   "type": "choice",
+   "prompt": "You leave for a week in January. How low can the heat go?",
+   "options": [
+    "No lower than 55 °F",
+    "Off, nobody's home",
+    "40 °F is plenty"
+   ],
+   "answer": 0,
+   "explain": "Pipes in outside walls are much colder than the room.",
+   "feedback": [
+    null,
+    "Then the pipes freeze and nobody is there to notice.",
+    "The room may be 40, but inside the wall it can be below freezing."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "bottle",
+   "type": "choice",
+   "prompt": "A full glass bottle cracks in the freezer. A half-full plastic one doesn't. Why?",
+   "options": [
+    "It has room for the ice to grow",
+    "Plastic keeps the water warm",
+    "Less water doesn't freeze"
+   ],
+   "answer": 0,
+   "explain": "Give the ice space and nothing breaks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hose",
+   "type": "choice",
+   "prompt": "Why unhook the garden hose before winter?",
+   "options": [
+    "It traps water in the tap",
+    "Hoses attract frost",
+    "It weighs down the tap"
+   ],
+   "answer": 0,
+   "explain": "Trapped water freezes back into the pipe inside your wall.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "no-water",
+   "type": "choice",
+   "prompt": "On a freezing morning only the kitchen tap is dry. The other taps run. What happened?",
+   "options": [
+    "Its pipe is frozen",
+    "The main valve is closed",
+    "The heater is broken"
+   ],
+   "answer": 0,
+   "explain": "Open that tap, find the cold stretch, and warm it from the tap end.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "torch",
+   "type": "truefalse",
+   "prompt": "A propane torch is fine for thawing if you keep it moving.",
+   "answer": false,
+   "explain": "No open flames at all. Walls catch fire from inside, where you can't see it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "split-found",
+   "type": "choice",
+   "prompt": "You find a split, still frozen shut. What first?",
+   "options": [
+    "Close the main valve",
+    "Warm it with a hair dryer",
+    "Wrap it tightly in tape"
+   ],
+   "answer": 0,
+   "explain": "Shut off the water before the ice lets go.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

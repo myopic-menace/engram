@@ -1,0 +1,261 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "night",
+   "type": "scene",
+   "title": "The first cold night",
+   "alt": "A house at night with three small alarms and a question mark.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 220L60 90L50 90L170 34L290 90L280 90L280 220Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "mo",
+     "shape": "ball",
+     "x": 296,
+     "y": 40,
+     "r": 14,
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 110,
+     "y": 150,
+     "d": "M-13 -7H13Q18 -7 18 -2V2Q18 7 13 7H-13Q-18 7 -18 2V-2Q-18 -7 -13 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-13 -7H13Q18 -7 18 -2V2Q18 7 13 7H-13Q-18 7 -18 2V-2Q-18 -7 -13 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 230,
+     "y": 150,
+     "d": "M-13 -7H13Q18 -7 18 -2V2Q18 7 13 7H-13Q-18 7 -18 2V-2Q-18 -7 -13 -7Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "Three alarms, one night",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're watching a friend's old house for the winter. It's the first really cold night."
+    },
+    {
+     "md": "By morning, five things will have gone wrong. Each one has a first move."
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "type": "choice",
+   "prompt": "10 PM. An alarm marked “CO” sounds. Nobody feels ill. What do you do?",
+   "options": [
+    "Get everyone out and call 911",
+    "Open a window and wait an hour",
+    "Take out the battery"
+   ],
+   "answer": 0,
+   "explain": "You can't smell it, and feeling fine proves nothing yet.",
+   "feedback": [
+    null,
+    "The source keeps making more.",
+    "Then the only thing that can sense it is off."
+   ],
+   "variants": [
+    {
+     "prompt": "A CO alarm sounds, but nobody feels ill. What do you do?"
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "type": "choice",
+   "prompt": "The firefighters find the furnace's vent blocked by snow. Why did that matter?",
+   "options": [
+    "The exhaust came back inside",
+    "The snow cooled the furnace down",
+    "The filter got wet from the snow"
+   ],
+   "answer": 0,
+   "explain": "Burnt gas has to get out.",
+   "feedback": [
+    null,
+    "Cold snow doesn't make CO.",
+    "The filter is on the air side, indoors."
+   ],
+   "review": false
+  },
+  {
+   "id": "two",
+   "type": "choice",
+   "prompt": "2 AM. A single chirp every minute. What is it?",
+   "options": [
+    "A smoke alarm's battery",
+    "A gas leak in the kitchen",
+    "The thermostat in the hall"
+   ],
+   "answer": 0,
+   "explain": "One chirp is a battery or an old alarm. A real alarm is loud and doesn't stop.",
+   "feedback": [
+    null,
+    "Gas makes no sound at an alarm.",
+    "Those are silent."
+   ],
+   "review": false
+  },
+  {
+   "id": "six",
+   "type": "choice",
+   "prompt": "6 AM. You smell rotten eggs in the dark kitchen. What do you do first?",
+   "options": [
+    "Walk out without touching a switch",
+    "Turn on the light to look",
+    "Light a match to test it"
+   ],
+   "answer": 0,
+   "explain": "Then call from well away from the house.",
+   "feedback": [
+    null,
+    "The switch makes a spark.",
+    "That's the worst thing you could do."
+   ],
+   "variants": [
+    {
+     "prompt": "You smell rotten eggs in a dark kitchen. What's the first thing you do?"
+    }
+   ]
+  },
+  {
+   "id": "pan",
+   "type": "order",
+   "prompt": "7 AM. The bacon pan catches fire. Put the moves in order.",
+   "items": [
+    "Burner off",
+    "Lid on from the side",
+    "Leave it covered",
+    "Let it cool completely"
+   ],
+   "explain": "No water, no carrying."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Out first for {{gas}} and {{CO}}. Lid first for a {{pan}} fire.",
+   "distractors": [
+    "mold",
+    "window"
+   ],
+   "explain": "For things you can't see, leave. For a small thing you can cover, cover it."
+  },
+  {
+   "id": "filter",
+   "type": "choice",
+   "prompt": "8 AM. The rooms are cold and the furnace keeps starting and stopping. What do you check?",
+   "options": [
+    "The filter",
+    "The gas pipe",
+    "The mold"
+   ],
+   "answer": 0,
+   "explain": "Too little air makes it overheat and shut off.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "spots",
+   "type": "choice",
+   "prompt": "There are black spots in the bathroom. What do they need besides scrubbing?",
+   "options": [
+    "The damp air to get out",
+    "Two more coats of paint",
+    "A colder room at night"
+   ],
+   "answer": 0,
+   "explain": "Fan on, and 20 minutes more after the shower.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "feet",
+   "type": "choice",
+   "prompt": "Your feet are cold all day. Where's the leak that matters most?",
+   "options": [
+    "Up in the attic",
+    "Under the sofa",
+    "In the drain"
+   ],
+   "answer": 0,
+   "explain": "Out at the top, in at the bottom.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gen",
+   "type": "choice",
+   "prompt": "The power fails, and the neighbor starts a generator in his garage. What do you tell him?",
+   "options": [
+    "Move it 20 feet from any house",
+    "Open the garage door wider",
+    "Turn it down"
+   ],
+   "answer": 0,
+   "explain": "CO drifts, and an open door isn't enough.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "old-alarm",
+   "type": "choice",
+   "prompt": "The chirping alarm was made 12 years ago. What does it need?",
+   "options": [
+    "Replacing",
+    "A new battery only",
+    "Cleaning"
+   ],
+   "answer": 0,
+   "explain": "Ten years is the limit.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sleeve",
+   "type": "choice",
+   "prompt": "A neighbor throws water on burning oil. What happens?",
+   "options": [
+    "Steam throws burning oil around",
+    "The fire goes out right away",
+    "The oil sinks under the water"
+   ],
+   "answer": 0,
+   "explain": "Water sinks, boils and explodes.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
