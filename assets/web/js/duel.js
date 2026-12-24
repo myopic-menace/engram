@@ -173,14 +173,15 @@
     U.gather(o.src, o.to * 4, o.seen).then(function (qs) { if (g !== o) return; if (qs.length < o.to * 2) return U.gather(o.src, o.to * 4).then(function (all) { if (g === o) start(all, o.src); }); start(qs, o.src); });
   }
   function pause() {
-    if (!g || document.querySelector('.sheet.on')) return; if (g.phase === 'over') { end(); return; }
+    if (!g || document.querySelector('.sheet.on')) return; if (g.phase === 'over' || g.phase === 'ready') { end(); return; } // nothing to lose yet
     hold(true); var stay = true;
     ui.sheet('<h3>Paused</h3><p class="muted">' + esc(g.names[0]) + ' ' + g.score[0] + ', ' + esc(g.names[1]) + ' ' + g.score[1] + '</p><div class="btnrow"><button class="btn" data-a="end">End</button><button class="btn primary" data-a="on">Go on</button></div>', function (el) {
+      el._leave = function () { stay = false; ui.closeSheet(); end(); }; // Back once pauses, Back again leaves
       el._onClose = function () { if (stay) hold(false); };
       el.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; E.haptic('tap'); stay = b.dataset.a === 'on'; ui.closeSheet(); if (!stay) end(); });
     }, { center: true });
   }
-  function end() { clear(); g = null; root.classList.remove('on'); root.innerHTML = ''; document.documentElement.classList.remove('dueling'); E.refresh(); }
+  function end() { if (!g) return; clear(); g = null; root.classList.remove('on'); root.innerHTML = ''; document.documentElement.classList.remove('dueling'); E.refresh(); }
   U.isOpen = function () { return !!g; }; U.end = end;
   U._game = function () { return g; };
 
@@ -209,7 +210,10 @@
   document.addEventListener('visibilitychange', function () { if (g && document.hidden && g.phase !== 'over' && g.phase !== 'ready') pause(); });
   addEventListener('resize', function () { if (g && /ask|shown|end/.test(g.phase)) [0, 1].forEach(fit); });
   var back = E.back;
-  E.back = function () { if (g && !document.querySelector('.sheet.on')) { pause(); return true; } return back.apply(this, arguments); };
+  E.back = function () {
+    var s = document.querySelector('.sheet.on'); if (g && !s) { pause(); return true; } if (g && s._leave) { s._leave(); return true; }
+    return back.apply(this, arguments);
+  };
 
   /* ---------- Where it starts: a deck's games, a course's menu, the end of the Library ---------- */
   E.ACTIONS.duel = function () { E.haptic('tap'); U.setup(); };
