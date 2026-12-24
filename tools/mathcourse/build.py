@@ -20,7 +20,7 @@ import u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14  # noqa: E402
 HEAD = {
     "format": 1,
     "id": "ev.mathematics2",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "title": "Mathematics",
     "subtitle": "From everyday numbers to calculus, chance and proof",
     "description": "Each lesson works out one real question with moving pictures. No earlier math needed, and every sum can be done in your head.\n\n"

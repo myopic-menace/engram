@@ -231,7 +231,7 @@ def egg(C):
     m.frame("What's harder to stop: a truck creeping at 1 m/s, or a baseball at 40 m/s? Mass and speed both count.")
     m.frame("Multiply them: **momentum = mass × speed**. Truck: 5,000 kg × 1. Ball: 0.15 kg × 40.", tx(a1="5,000 × 1", a2="= 5,000", b1="0.15 × 40", b2="= 6"))
     m.frame("The truck has 800 times as much. Momentum says how much push, for how long, it takes to stop something.")
-    q1 = N("mom-q", "What's the momentum of a **{=m} kg** skater at **{=v} m/s**?", "=m*v", "kg·m/s", "{=m} × {=v} = {=m*v}.", vars={"m": [50, 60, 80], "v": [2, 5, 10]})
+    q1 = N("mom-q", "A skater of **{=m} kg** glides at **{=v} m/s**. What's their momentum?", "=m*v", "kg·m/s", "{=m} × {=v} = {=m*v}.", vars={"m": [50, 60, 80], "v": [2, 5, 10]})
     i = Sc("imp", "Force × time", "Two ways to stop the same egg: a tall thin block of force for a short time, a low wide block for a long time. Same area.")
     X, Y = i.axes("a", (0, 10), (0, 10), (0, 5, 10), (0, 5, 10), xname="time", yname="force", xl=(), yl=())
     i.path("s", rr(X(1), Y(9), X(2) - X(1), Y(0) - Y(9) - 1, 3), "coral"); i.path("l", rr(X(1), Y(1), X(10) - X(1), Y(0) - Y(1) - 1, 3), "mint", o=0); i.path("lim", "M{} {}H{}".format(f1(X(0)), f1(Y(4)), f1(X(10))), "amber", line=2, o=0); i.text("lt", 300, Y(4) - 8, "the shell breaks", 13, "amber", anchor="end", o=0); i.text("st", X(2) + 8, Y(8), "stiff hands", 14, "coral", anchor="start"); i.text("gt", 216, Y(1) - 8, "giving hands", 14, "mint", o=0)

@@ -564,7 +564,7 @@
     if (!S.meta[cid]) S.meta[cid] = { folder: null, added: Date.now() };
     S.meta[cid].archived = on;
     if (on && S.lastCourse === cid) S.lastCourse = null;
-    if (on && S.resume && S.resume.cid === cid) S.resume = null;
+    if (on && S.resume && S.resume.cid === cid) { (S.places = S.places || {})[cid + '|' + S.resume.lid] = S.resume; S.resume = null; }
     haptic('success'); save(); E.refresh();
     ui.toast(on ? 'Archived. Find it at the bottom of the Library.' : 'Restored');
   }
@@ -594,12 +594,14 @@
     PER_KEY.forEach(function (b) { o[b] = {}; Object.keys(S[b] || {}).forEach(function (k) { if (k.split('|')[0] === cid) o[b][k] = S[b][k]; }); });
     PER_COURSE.forEach(function (b) { if (S[b] && S[b][cid]) o[b] = S[b][cid]; });
     if (S.resume && S.resume.cid === cid) o.resume = S.resume; // the place in a lesson
+    o.places = {}; Object.keys(S.places || {}).forEach(function (k) { if (k.split('|')[0] === cid) o.places[k] = S.places[k]; });
     return JSON.parse(JSON.stringify(o));
   }
   function putInfo(cid, o) {
     PER_KEY.forEach(function (b) { S[b] = Object.assign(S[b] || {}, o[b] || {}); });
     PER_COURSE.forEach(function (b) { if (o[b]) { S[b] = S[b] || {}; S[b][cid] = o[b]; } });
-    if (o.resume && !S.resume) S.resume = o.resume;
+    S.places = Object.assign(S.places || {}, o.places || {});
+    if (o.resume) { if (!S.resume) S.resume = o.resume; else S.places[cid + '|' + o.resume.lid] = o.resume; }
     if (S.meta[cid] && S.meta[cid].folder && !S.folders.some(function (f) { return f.id === S.meta[cid].folder; })) S.meta[cid].folder = null;
   }
   E.toBin = function (cid) {
@@ -659,6 +661,7 @@
     Object.keys(S.srs).forEach(function (k) { if (k.split('|')[0] === cid) delete S.srs[k]; });
     Object.keys(S.miss).forEach(function (k) { if (k.split('|')[0] === cid) delete S.miss[k]; });
     if (S.resume && S.resume.cid === cid) S.resume = null;
+    Object.keys(S.places || {}).forEach(function (k) { if (k.split('|')[0] === cid) delete S.places[k]; });
   }
   function checkCourse(cid) {
     var m = COURSES[cid];
@@ -715,7 +718,7 @@
   };
   function lessonSheet(cid, lid, locked) {
     var m = COURSES[cid], info = lessonInfo(cid, lid), p = (S.progress[cid] || {})[lid];
-    var mid = !!(S.resume && S.resume.cid === cid && S.resume.lid === lid && S.resume.ver === (m.version || ''));
+    var mid = !!E.Player.placeIn(cid, lid);
     var html = '<div' + accentStyle(m) + '><div class="muted small">' + esc(info.unit.title) + '</div><h3>' + esc(info.lesson.title) + '</h3>' +
       (info.lesson.description ? '<p class="muted" style="margin:4px 0 0">' + MD.inline(info.lesson.description, m._base) + '</p>' : '') +
       '<p class="small muted">' + (info.lesson.minutes ? info.lesson.minutes + ' min · ' : '') + (mid ? 'In progress · your place is saved' : p && p.done ? 'Finished · best ' + Math.round((p.best || 0) * 100) + '% accuracy' : 'Not started') + '</p>' +

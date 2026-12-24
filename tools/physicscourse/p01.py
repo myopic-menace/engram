@@ -177,7 +177,7 @@ def well(C):
     d.frame("It started at 0, so its average was **10 m/s**.", e(1))
     d.frame("10 m/s for 2 seconds: **20 meters**. That's the well.", e(2))
     d.frame("The shortcut: distance fallen is **5 × time × time**, in meters. For 2 seconds: 5 × 2 × 2 = 20.", tx(r="d = 5 × t × t", r2="1 s: 5 m · 2 s: 20 m · 3 s: 45 m"))
-    q3 = N("depth", "A stone falls for **{=t} seconds**. How many meters?", "=5*t*t", "meters", "5 × {=t} × {=t} = {=5*t*t}.", [("=10*t", "That's its speed at the end. For distance, use 5 × t × t."), ("=5*t", "Multiply by the time twice.")], vars={"t": [1, 3, 4]})
+    q3 = N("depth", "A stone falls for **{=t} seconds**. How many meters?", "=5*t*t", "meters", "5 × {=t} × {=t} = {=5*t*t}.", [("=10*t", "That's its speed at the end. For distance, use 5 × t × t."), ("=5*t", "Multiply by the time twice.")], vars={"t": [3, 4, 6]})
     q4 = Ch("double", "Well A takes 1 second to splash, well B takes 2. How much deeper is B?", ["4 times as deep", "2 times as deep", "10 times as deep"], "5 meters against 20. Twice the time, and going faster all along.", ["It falls for twice as long **and** goes twice as fast on average.", "5 × 1 × 1 = 5, and 5 × 2 × 2 = 20."], shuffle=None)
     rule = Z("rule", "A falling object gains about {{10}} m/s every second, whatever its {{weight}}. The distance grows with the time {{squared}}.", ["doubled", "20"], "Speed: 10 × t. Distance: 5 × t × t.")
     back = N("answer", "Your next well takes **3 seconds**. How deep is it?", 45, "meters", "5 × 3 × 3 = 45 meters, about 150 feet. (Sound takes a moment to come back up, so the true depth is slightly less.)", label="Back to the well", review=False)

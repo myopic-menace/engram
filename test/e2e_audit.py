@@ -1,4 +1,4 @@
-"""Regression checks from the 2.19.1 and 2.26.1 audits: saving, flashcards, reviews and lesson flow.
+"""Regression checks from the 2.19.1, 2.26.1 and 2.32.2 audits: saving, flashcards, reviews and lesson flow.
 Starts its own preview server. Run: python3 test/e2e_audit.py [name ...]   (exits 1 when a check fails)"""
 import base64, json, multiprocessing, os, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
@@ -448,6 +448,69 @@ def starter_deck_test_date_and_edits(pg):
     pg.click('#view [data-dmenu]'); pg.wait_for_timeout(300); pg.click('text=Set a test date'); pg.wait_for_timeout(300)
     pg.fill('input[type=date]', pg.evaluate("EngramLogic.addDays(Engram.today(), 20)")); pg.click('[data-a="1"]'); pg.wait_for_timeout(300)
     assert st(pg, keys) == pg.evaluate("d => Engram.courses()[d].cards.length", FOS), 'a test date should start the deck'
+
+
+def open_lesson(pg, cid, n=0):
+    """Opens the course's n-th lesson the way its page does. Returns its id."""
+    lid = pg.evaluate("([c, n]) => [].concat(...Engram.courses()[c].units.map(u => u.lessons))[n].id", [cid, n])
+    pg.evaluate("([c, l]) => Engram.Player.startLesson(c, l)", [cid, lid]); pg.wait_for_timeout(700)
+    return lid
+
+
+def leave_at(pg, done):
+    """Leaves the open lesson after `done` steps. Returns the keys that are left."""
+    rest = pg.evaluate("n => { const c = Engram.Player._cur(); c.queue.splice(0, n); c.done = n; c.index = c.maxIndex = 0; Engram.Player.rerender(); return c.queue.map(e => e.src._key); }", done)
+    pg.wait_for_timeout(300); pg.click('#player [data-x]'); pg.wait_for_timeout(500)
+    return rest
+
+
+QUEUE = "Engram.Player._cur().queue.map(e => e.src._key)"
+
+
+@check
+def each_lesson_keeps_its_own_place(pg):
+    open_lesson(pg, BIO); a = leave_at(pg, 3)
+    open_lesson(pg, CALC); b = leave_at(pg, 2)
+    open_lesson(pg, BIO); assert pg.evaluate(QUEUE) == a, 'a lesson in another course took this one\'s place'
+    leave_at(pg, 0); open_lesson(pg, CALC); assert pg.evaluate(QUEUE) == b
+    pg.click('#player [data-x]'); pg.wait_for_timeout(400)
+    pg.evaluate("c => Engram.toBin(c)", BIO); pg.wait_for_timeout(300); pg.click('#atoast button'); pg.wait_for_timeout(300)
+    open_lesson(pg, BIO); assert pg.evaluate(QUEUE) == a, 'Undo after deleting a course lost the place in it'
+
+
+@check
+def a_course_update_keeps_the_place(pg):
+    open_lesson(pg, BIO); a = leave_at(pg, 3)
+    pg.evaluate("c => { Engram.courses()[c].version = '99.0.0'; Engram.syncCards(c); }", BIO)
+    open_lesson(pg, BIO); assert pg.evaluate(QUEUE) == a, 'the update sent the learner back to the start'
+    leave_at(pg, 0); pg.evaluate("c => { Engram.courses()[c].version = '99.0.1'; Engram.state().resume.rest[0].k = 'gone'; }", BIO)
+    open_lesson(pg, BIO); assert len(pg.evaluate(QUEUE)) > len(a), 'a place that points to a missing question should start over'
+
+
+@check
+def a_number_may_carry_its_unit(pg):
+    step(pg, BIO, 'beats'); a, unit = pg.evaluate("(() => { const s = Engram.Player._cur().queue[0].step; return [s.answer, s.unit]; })()")
+    pg.fill('#player input', 'a few'); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(400)
+    assert pg.locator('#player .fb.show, #player .fb.on').count() == 0 and pg.evaluate("Engram.Player._cur().answered") == 0, 'letters were marked wrong'
+    assert pg.is_enabled('#player input')
+    pg.fill('#player input', 'about %s %s' % (a, unit)); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(500)
+    assert pg.evaluate("[Engram.Player._cur().answered, Engram.Player._cur().correct]") == [1, 1], 'the right number with its unit was marked wrong'
+
+
+@check
+def a_review_says_which_lesson_it_is_from(pg):
+    k = review(pg)[0].split('|')
+    assert pg.inner_text('#player .qfrom') == pg.evaluate("([c, l]) => Engram.lessonInfo(c, l).lesson.title", k[:2])
+    pg.evaluate('Engram.Player.requestClose()'); pg.wait_for_timeout(1300)
+    open_lesson(pg, CALC); assert pg.locator('#player .qfrom').count() == 0, 'inside the lesson its title is only noise'
+
+
+@check
+def awards_wait_until_the_lesson_is_over(pg):
+    pg.evaluate("['One', 'Two'].forEach(t => Engram.Milestones.toast({ title: t, text: 'x', icon: 'star' }))"); pg.wait_for_timeout(500)
+    assert pg.locator('.mstoast.on').count() == 1
+    open_lesson(pg, BIO); pg.wait_for_timeout(1200); assert pg.locator('.mstoast').count() == 0, 'an award covers the question'
+    pg.evaluate('Engram.Player.requestClose()'); pg.wait_for_timeout(2300); assert 'Two' in pg.inner_text('.mstoast.on')
 
 
 def run(name):

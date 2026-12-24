@@ -52,7 +52,7 @@ def crane(C):
     b.frame("A child weighing 200 newtons sits 3 meters from the middle of a seesaw. Down it goes: a torque of 200 × 3 = **600**.")
     b.frame("An adult weighs 600. Sitting just **1 meter** from the middle, they make 600 × 1 = 600 the other way. It balances.", mg(show("c"), {"bm": {"rot": 0}, "a": {"y": 148}, "r": {"text": "1 m"}}, tx(t="200 × 3 = 600 × 1", t2="torque left = torque right")))
     b.frame("That's the rule for anything that mustn't tip: the torques on both sides must be **equal**. Weights don't have to be.")
-    q1 = N("seesaw", "A **{=w} N** child sits **{=2*d} meters** from the middle. How far from the middle must a **{=2*w} N** adult sit to balance?", "=d", "meters", "{=w} × {=2*d} = {=2*w*d}. And {=2*w} × {=d} is the same.", [("=4*d", "The heavier one sits closer, not farther.")], vars={"w": [200, 300, 400], "d": [1, 1.5, 2]})
+    q1 = N("seesaw", "A **{=w} N** child sits **{=2*d} meters** from the middle. How far from the middle must an adult of **{=2*w} N** sit to balance?", "=d", "meters", "{=w} × {=2*d} = {=2*w*d}. And {=2*w} × {=d} is the same.", [("=4*d", "The heavier one sits closer, not farther.")], vars={"w": [200, 300, 400], "d": [1, 1.5, 2]})
     c = Sc("bal", "Balancing the crane", "The crane's load of 20,000 newtons at 30 meters is balanced by a block of 60,000 at 10.")
     cr(c); c.rect("cw", 44, 72, 36, 34, "sand", r=4); c.crate("ld", 250, 150, 34, color="mint"); c.path("cb", "M250 72V134", "white", line=2); c.text("a", 62, 128, "60,000 N", 13, "sand"); c.text("b", 250, 186, "20,000 N", 13, "mint"); c.text("t", 236, 214, "", 15, "amber")
     c.frame("Load: 20,000 newtons, 30 meters out. Torque: 600,000.")
@@ -100,7 +100,7 @@ def pulley(C):
     c.frame("Half the force sounds free. Lift the load 1 meter, and watch your hand.")
     c.frame("Both ropes have to get 1 meter shorter, so you pull in **2 meters** of rope.", {"l": {"y": 123}, "lt": {"y": 128}, "lm": {"y": 180}, "f": {"s": 2}, "ft": {"text": "2 m"}})
     c.frame("600 N × 2 m = 1,200 N × 1 m. **Same work.** You swap strength for rope, as with the ramp.", tx(w1="600 × 2 = 1,200 × 1"))
-    q2 = N("rope", "Four stretches of rope hold a load. You lift it **{=h} meters**. How many meters of rope do you pull in?", "=4*h", "meters", "Each of the 4 stretches gets {=h} m shorter: 4 × {=h} = {=4*h}.", vars={"h": [1, 2, 3]})
+    q2 = N("rope", "Four stretches of rope hold a load. You lift it **{=h} meters**. How many meters of rope do you pull in?", "=4*h", "meters", "Each of the 4 stretches gets {=h} m shorter: 4 × {=h} = {=4*h}.", vars={"h": [2, 3, 5]})
     m = Sc("ma", "Counting ropes", "Load 1,500 newtons. With 1 rope 1,500, 2 ropes 750, 5 ropes 300.")
     for i, (n, f) in enumerate([(1, "1,500 N"), (2, "750 N"), (5, "300 N")]):
         x = 66 + 104 * i; m.path("r%d" % i, "".join("M{} 40V120".format(f1(x + 11 * (k - (n - 1) / 2))) for k in range(n)), "white", line=3, o=0 if i else None); m.crate("l%d" % i, x, 142, 70, 44, "slate", o=0 if i else None); m.text("n%d" % i, x, 192, "%d rope%s" % (n, "" if n == 1 else "s"), 15, o=0 if i else None); m.text("f%d" % i, x, 218, f, 17, "mint", o=0 if i else None)

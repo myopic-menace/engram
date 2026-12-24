@@ -77,6 +77,7 @@
     };
     if (E.Decks && E.Decks.is(session.cid)) $('[data-lb]', el).style.display = 'none'; // a deck has no lesson to look back at: the bar gets the room
     var ot = $('#toast'); if (ot) ot.classList.remove('on'); // a message from the last screen doesn't follow into this one
+    if (E.Milestones && E.Milestones.hush) E.Milestones.hush();
     session.lastTouch = Date.now();
     session.timer = setInterval(tick, 1000);
     el.addEventListener('pointerdown', touch, true);
@@ -310,12 +311,33 @@
     if (mid) E.ui.toast('Saved your place');
   };
   /** Remember where a lesson was left, so it can be picked up later (also survives the app being closed). */
+  /* S.resume is the lesson left last. Opening another one puts it aside in S.places, so each keeps its own place. */
+  var MAX_PLACES = 40;
+  function putAside(cid, lid) {
+    var S = E.state(), r = S.resume, all = S.places = S.places || {}, ks;
+    delete all[cid + '|' + lid];
+    if (!r || r.cid === cid && r.lid === lid) return;
+    all[r.cid + '|' + r.lid] = r;
+    ks = Object.keys(all).sort(function (a, b) { return (all[a].ts || 0) - (all[b].ts || 0); });
+    while (ks.length > MAX_PLACES) delete all[ks.shift()];
+  }
+  /** The saved place in a lesson, or null. */
+  P.placeIn = function (cid, lid) {
+    var S = E.state(), r = S.resume;
+    return r && r.cid === cid && r.lid === lid ? r : (S.places || {})[cid + '|' + lid] || null;
+  };
+  function forgetPlace(cid, lid) {
+    var S = E.state();
+    if (S.resume && S.resume.cid === cid && S.resume.lid === lid) S.resume = null;
+    if (S.places) delete S.places[cid + '|' + lid];
+  }
   /* With the answer on screen, that question is already counted: it isn't asked again. */
   function settled() { return cur.settledAt === cur.index && !revisiting() ? 1 : 0; }
   function answeredCount() { return cur.done + settled(); }
   function saveResume() {
     if (!cur || cur.kind !== 'lesson' || cur.finished || answeredCount() < 1) return;
     var m = E.courses()[cur.cid];
+    putAside(cur.cid, cur.lesson.id);
     E.state().resume = { cid: cur.cid, lid: cur.lesson.id, ver: (m && m.version) || '', ts: Date.now(),
       rest: cur.queue.slice(Math.max(cur.index, cur.maxIndex || 0) + settled()).map(function (e) { return { k: e.src._key, r: e.retry ? 1 : 0, t: e.tries || 0 }; }),
       done: answeredCount(), answered: cur.answered, correct: cur.correct, ms: cur.ms, first: cur.first };
@@ -558,6 +580,9 @@
     else if (cur.kind === 'review') label = 'Review · ' + entry.courseTitle;
     else if (cur.kind === 'practice') label = (cur.mastery ? 'Mastery' : cur.quick ? 'Quick practice' : 'Weak spot') + ' · ' + entry.courseTitle;
     var head = label ? '<div class="qtype">' + esc(label) + '</div>' : '';
+    // away from its lesson, a question like "So should you walk out?" needs to say what it's about
+    var from = cur.kind !== 'lesson' && entry.lid ? E.lessonInfo(entry.cid, entry.lid) : null;
+    if (from) head += '<div class="qfrom">' + esc(from.lesson.title) + '</div>';
     if (entry.pool && cur.pool) { var got = ''; for (var gi = 0; gi < cur.pool.need; gi++) got += '<i class="' + (gi < cur.pool.row ? 'on' : '') + '"></i>'; head = '<div class="inrow" role="img" aria-label="' + cur.pool.row + ' of ' + cur.pool.need + ' right in a row"><span>' + cur.pool.need + ' in a row and you\'ve got it</span>' + got + '</div>'; }
     var prompt = (s._wordPrompt ? '<div class="vprompt">' + s._wordPrompt + '</div>' : '') + (s.prompt ? '<div class="prompt">' + MD.render(s.prompt, base) + '</div>' : '');
     var audio = s.audio ? '<div class="saud">' + E.Audio.html(s.audio, entry.cid, { big: !s.prompt || s.type === 'choice' && s.label === 'Listen' }) + '</div>' : '';
@@ -728,6 +753,7 @@
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 380);
     c.ready = function () { return inp.value.trim().length > 0; };
     c.check = function () {
+      if (numeric && L.unreadable(s, inp.value)) { E.ui.toast('Type just the number, like 12 or 0.5'); inp.focus(); return null; } // a typing slip isn't a wrong answer
       inp.blur(); inp.disabled = true;
       var ok = L.checkInput(s, inp.value);
       inp.style.borderColor = ok ? 'var(--teal)' : 'var(--rose)';
@@ -1186,12 +1212,12 @@
       E.addLessonToSrs(cur.cid, cur.lesson, cur.first);
       p[cur.lesson.id] = { done: prev && prev.done || Date.now(), last: Date.now(), best: Math.max(prev && prev.best || 0, acc), runs: (prev && prev.runs || 0) + 1 };
       d.lessons++;
-      if (S.resume && S.resume.cid === cur.cid && S.resume.lid === cur.lesson.id) S.resume = null;
+      forgetPlace(cur.cid, cur.lesson.id);
       title = prev && prev.done ? 'Practice complete' : 'Lesson complete';
       sub = cur.lesson.title;
       if (cur.pool && cur.pool.row >= cur.pool.need) title = 'You\'ve got it';
     } else if (cur.kind === 'practice') { title = cur.mastery ? 'Mastery run complete' : 'Practice complete'; sub = cur.deck ? 'Extra practice. The next review day stays the same.' : cur.mastery ? 'Score 90% or more on first tries to raise your mastery.' : cur.quick ? 'Two minutes well spent.' : 'Weak spots get weaker every time you do this.'; }
-    else { title = 'Review complete'; sub = cur.queue.length ? 'Your memories just got a little stronger.' : ''; }
+    else { title = 'Review complete'; var more = E.dueCount(cur.cid); sub = !cur.queue.length ? '' : more ? more + ' more ' + (more > 1 ? 'are' : 'is') + ' ready whenever you are.' : 'Your memories just got a little stronger.'; }
     var sc = L.score(d, S.settings), st = L.streak(S.days, E.today(), S.pauses);
     setTimeout(function () { if (E.Milestones) E.Milestones.check(); }, 900);
     E.save(true);
@@ -1230,8 +1256,10 @@
       }
       var fin = lesson.finish, pooled = fin ? steps.filter(function (s) { return s.pool; }) : [], pool = null;
       if (pooled.length) pool = { need: fin.inARow || 3, max: fin.max || Math.max(8, pooled.length + 2), row: 0, n: 0, items: pooled, make: function (s, x) { return entryFor(s, Object.assign({ requeue: false }, x)); } };
-      var rs = S.resume, queue = null, session = { kind: 'lesson', cid: cid, lesson: lesson, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: m.accent };
-      if (rs && rs.cid === cid && rs.lid === lid && rs.ver === (m.version || '') && !(opts && opts.fresh)) {
+      var rs = P.placeIn(cid, lid), queue = null, session = { kind: 'lesson', cid: cid, lesson: lesson, index: 0, done: 0, answered: 0, correct: 0, ms: 0, first: {}, accent: m.accent };
+      // a course update keeps the place as long as every question it points to is still there
+      var fits = rs && (rs.ver === (m.version || '') || (rs.rest || []).length > 0 && rs.rest.every(function (x) { return steps.some(function (y) { return y._key === x.k; }); }));
+      if (fits && !(opts && opts.fresh)) {
         queue = (rs.rest || []).map(function (x) {
           var s = steps.filter(function (y) { return y._key === x.k; })[0];
           if (s && pool && s.pool) return entryFor(s, Object.assign({ pool: true, requeue: false }, x.r ? { retry: true } : {}));
@@ -1242,7 +1270,7 @@
         else queue = null;
       }
       var resumed = !!queue;
-      if (!queue) { queue = steps.filter(function (s) { return !(pool && s.pool); }).map(function (s) { return entryFor(s); }); if (rs && rs.cid === cid && rs.lid === lid) S.resume = null; }
+      if (!queue) { queue = steps.filter(function (s) { return !(pool && s.pool); }).map(function (s) { return entryFor(s); }); forgetPlace(cid, lid); }
       session.queue = queue; session.pool = pool;
       S.lastCourse = cid; if (S.meta[cid]) S.meta[cid].last = Date.now();
       open(session);

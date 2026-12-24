@@ -124,7 +124,7 @@ They are asked in order, a miss starts the count again, and after `max` question
 When Ev finishes a lesson, its questions and flashcards join his spaced-repetition queue and come back for months. Each one costs him time for as long as the course lasts, so choose them with care.
 
 - **Aim for 3–8 review items per lesson**, counting flashcards. Keep the durable, important knowledge. Set `"review": false` on warm-ups and anything trivial or one-off.
-- **Every review item must stand alone.** It will appear days later with no lesson around it. If it depends on a graph, a table or a passage, attach that with `ref` or `figure` (section 5), or put the needed fact or image in the prompt.
+- **Every review item must stand alone.** It will appear days later with no lesson around it. If it depends on a graph, a table or a passage, attach that with `ref` or `figure` (section 5), or put the needed fact or image in the prompt. The app adds only the lesson's title. So not "Now the other order", "those boots" or "at that pace": name the thing.
 - **Test understanding, not the wording.** Give each review question two or three `variants`, or random numbers with `vars` (section 5). The app shows a different one at every review.
 
 Flashcards (`cards`, section 7):

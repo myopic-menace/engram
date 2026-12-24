@@ -197,7 +197,7 @@ def ramp(C):
     a.frame("A ratio works in any unit: 1 **foot** up needs 12 **feet** along. The door is 2 feet up, so the ramp needs 2 × 12 = **24 feet** of run.", show("rp", "t2", "la", "lu"))
     a.frame("Here it is to scale: a long, shallow wedge. That's why ramps so often fold back on themselves. 24 feet in a straight line doesn't fit in front of many buildings.")
 
-    q3 = inp("rule12", "Same rule: 1 up for every 12 along. A doorway is **3 feet** off the ground. How many feet of run does its ramp need?", 36,
+    q3 = inp("rule12", "A safe ramp goes 1 up for every 12 along. A doorway is **3 feet** off the ground. How many feet of run does its ramp need?", 36,
              "Each foot up needs 12 feet along: 3 × 12 = 36.", unit="feet",
              mistakes=[{"answer": 15, "feedback": "Multiply, don't add: every foot up needs its own 12 feet along."}, {"answer": 4, "feedback": "That divides. Each foot up needs 12 feet along, so multiply."}])
 
