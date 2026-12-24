@@ -6,7 +6,8 @@
 Every question must come back as correct, closing ("pool") questions included: the copy it plays asks all of them.
 The page must raise no errors and every lesson must reach its end. Exits 1 otherwise.
 SHOTS=<folder> also saves a phone-sized picture of every screen (use it with one or two lesson ids).
-It knows scene, text, choice, truefalse, input, match, order, build, cloze and graph steps. A graph's goal is met the way
+It knows scene, text, choice, truefalse, input, match, order, build, cloze, graph and page steps. A page (a small game of
+its own) is only opened and told it's finished: play the game itself by hand or in a script of its own (test/play_big_picture_pages.py). A graph's goal is met the way
 a finger would: it works out where the sliders have to be, then moves them (snapping included) and presses Check.
 Needs Python Playwright and Chrome (set CHROME to its path if Playwright has no browser of its own)."""
 import json, os, shutil, subprocess, sys, tempfile, time, urllib.request
@@ -71,6 +72,14 @@ try:
                 if t in ('scene', 'text'):
                     snap('a'); pg.click(foot); pg.wait_for_timeout(120 if not SHOTS else 200)
                     continue
+                if t == 'page':
+                    snap('a'); pg.wait_for_selector('#player iframe', timeout=8000); fr = pg.query_selector('#player iframe').content_frame()
+                    for _ in range(80):   # wait_for_function hangs in a sandboxed frame, so ask again and again
+                        if fr.evaluate('() => !!(window.Engram && Engram.complete)'): break
+                        pg.wait_for_timeout(100)
+                    fr.evaluate('() => Engram.complete({ correct: true })')
+                    pg.wait_for_function("() => { const b = document.querySelector('#player .pfoot .btn'); return b && !b.disabled; }", timeout=4000)
+                    pg.wait_for_timeout(340); pg.click(foot); pg.wait_for_timeout(200); continue
                 if t == 'graph' and not s.get('goal'):
                     snap('a'); pg.wait_for_timeout(200); pg.click(foot); pg.wait_for_timeout(200); continue
                 asked += 1

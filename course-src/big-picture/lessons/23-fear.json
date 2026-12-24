@@ -1,0 +1,534 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bite",
+   "type": "scene",
+   "title": "One bite, ten years of fear",
+   "alt": "A dog and a person. A bell and food show how two things get linked.",
+   "items": [
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 240,
+     "y": 130,
+     "d": "M-32 -6H14L18 -20L24 -26L28 -18L40 -14L38 -6H28L22 6V26H15V8H-18V26H-25V4L-32 0L-42 -18L-38 -20Z",
+     "color": "sand",
+     "s": 1.4
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 16,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At seven, Sam is bitten by a dog. It hurts, and there's blood.",
+     "set": {
+      "x": {
+       "text": "Pain!"
+      }
+     }
+    },
+    {
+     "md": "At seventeen, Sam sees a friendly old dog on a leash. Heart racing, sweaty hands. Nothing has happened.",
+     "set": {
+      "x": {
+       "text": ""
+      },
+      "d": {
+       "x": 270,
+       "s": 1
+      },
+      "t": {
+       "text": "Same alarm, no danger"
+      }
+     }
+    },
+    {
+     "md": "Sam **knows** this dog is harmless. Why doesn't knowing help?"
+    }
+   ]
+  },
+  {
+   "id": "pavlov",
+   "type": "scene",
+   "title": "How a bell became dinner",
+   "alt": "A bell, food and a drooling dog. The bell gets linked to the food.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 70,
+     "y": 80,
+     "d": "M-24 18Q-16 10 -16 -6Q-16 -24 0 -26Q16 -24 16 -6Q16 10 24 18ZM-5 24a5 5 0 1 1 10 0a5 5 0 1 1 -10 0Z",
+     "color": "amber",
+     "s": 1.1
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 84,
+     "d": "M-12 -12H12Q22 -12 22 -2V2Q22 12 12 12H-12Q-22 12 -22 2V-2Q-22 -12 -12 -12Z",
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 272,
+     "y": 86,
+     "d": "M-32 -6H14L18 -20L24 -26L28 -18L40 -14L38 -6H28L22 6V26H15V8H-18V26H-25V4L-32 0L-42 -18L-38 -20Z",
+     "color": "sand",
+     "s": 1
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 308,
+     "y": 112,
+     "d": "M0 -8C6 0 6 8 0 8C-6 8 -6 0 0 -8Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 70,
+     "y": 136,
+     "text": "Bell",
+     "size": 14
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "Food",
+     "size": 14
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "Drool",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 180H146",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the 1890s, Ivan Pavlov studied dogs' digestion. Food makes dogs drool. No learning needed.",
+     "set": {
+      "dr": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then a signal came just before the food, again and again. Bell, food. Bell, food.",
+     "set": {
+      "t": {
+       "text": "Bell, then food, many times"
+      }
+     }
+    },
+    {
+     "md": "Soon the signal **alone** made them drool. The brain had linked the two. That's **conditioning**.",
+     "set": {
+      "f": {
+       "o": 0.12
+      },
+      "ft": {
+       "o": 0.2
+      },
+      "t": {
+       "text": "Bell alone"
+      }
+     }
+    },
+    {
+     "md": "Sam's brain did the same: dog, then pain. After something that bad, **once** was enough."
+    }
+   ]
+  },
+  {
+   "id": "link",
+   "type": "choice",
+   "prompt": "What was linked in Sam's brain?",
+   "options": [
+    "Dogs and pain",
+    "Bells and food",
+    "Leashes and dogs"
+   ],
+   "answer": 0,
+   "explain": "A quick, deep link, made to keep you alive. It doesn't ask your opinion.",
+   "feedback": [
+    null,
+    "That was Pavlov's dogs.",
+    "Leashes aren't what hurt."
+   ],
+   "pic": {
+    "scene": "bite",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "spread",
+   "type": "choice",
+   "prompt": "Sam is now afraid of **all** dogs, even photos of them. Why would a brain do that?",
+   "options": [
+    "A false alarm costs less than a bite",
+    "All dogs look the same to a person",
+    "It can't tell a photo from an animal"
+   ],
+   "answer": 0,
+   "explain": "Better a hundred needless jumps than one missed danger. That's called generalizing.",
+   "feedback": [
+    null,
+    "Sam can tell a poodle from a husky.",
+    "It can. The alarm is just quicker than the check."
+   ]
+  },
+  {
+   "id": "expose",
+   "type": "scene",
+   "title": "Fear falls only if you stay",
+   "alt": "Two curves. Leaving drops the fear at once but it returns; staying lets it fall by itself.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M34 24V210H316",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M38 190C50.6 154 61.4 109 80 70C98.6 31 94 63 100 60",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 60C101.8 75 100.6 80 106 110C111.4 140 104.8 136.6 118 160C131.2 183.4 119.4 177.8 150 188C180.6 198.2 175 192.2 220 194C265 195.8 276 194 300 194",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 60C115 61.8 120 49.2 150 66C180 82.8 170 86 200 116C230 146 218.2 145 250 166C281.8 187 289.2 180 306 186",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 112,
+     "y": 40,
+     "text": "Runs away",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 236,
+     "y": 92,
+     "text": "Stays",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 44,
+     "y": 22,
+     "text": "Fear",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 176,
+     "y": 236,
+     "text": "Minutes",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sam crosses the street. Relief! And the brain learns: **running away saved me.** Next time the fear is a bit stronger."
+    },
+    {
+     "md": "If Sam stays, the fear climbs, then **falls by itself**. The alarm can't ring forever.",
+     "set": {
+      "s": {
+       "o": 1
+      },
+      "st": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now the brain learns something new: dog, and nothing bad. Repeat in small steps. That's **exposure**, one of the best-tested treatments there is.",
+     "set": {
+      "a2": {
+       "o": 0.25
+      },
+      "l": {
+       "o": 0.4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "avoid",
+   "type": "choice",
+   "prompt": "Why does avoiding dogs keep the fear alive?",
+   "options": [
+    "The brain never gets to see that nothing happens",
+    "Dogs notice when someone tries to avoid them",
+    "Sam slowly forgets what dogs really look like"
+   ],
+   "answer": 0,
+   "explain": "Every escape counts as proof: “Good thing I ran.”",
+   "feedback": [
+    null,
+    "That isn't what keeps the fear going.",
+    "Sam remembers them all too well."
+   ],
+   "pic": {
+    "scene": "expose",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put Sam's steps in a sensible order.",
+   "items": [
+    "Look at pictures of dogs",
+    "Watch a dog from across the street",
+    "Stand near a calm dog on a leash",
+    "Pet a calm dog"
+   ],
+   "explain": "Each step is a bit scary, and each is repeated until it's boring."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A fear is a learned {{link}}. {{Avoiding}} it feels good now and keeps it alive. Facing it in small {{steps}} weakens it.",
+   "distractors": [
+    "Facing",
+    "words"
+   ],
+   "explain": "The old link isn't erased. A newer, stronger one grows on top."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why doesn't **knowing** the dog is harmless help Sam?",
+   "options": [
+    "The alarm learns from experience, not from facts",
+    "Sam doesn't fully believe that it's harmless",
+    "Facts take about ten years to reach the brain"
+   ],
+   "answer": 0,
+   "explain": "You can't talk it down, but you can show it, a small step at a time.",
+   "feedback": [
+    null,
+    "Sam does. The heart races anyway.",
+    "They arrive at once, just not in the alarm."
+   ],
+   "label": "Back to Sam"
+  },
+  {
+   "id": "chemo",
+   "type": "choice",
+   "prompt": "A patient felt sick after chemotherapy. Now she feels sick as soon as she walks into the clinic. Why?",
+   "options": [
+    "The building is linked with feeling sick",
+    "The clinic is full of dangerous germs",
+    "She only imagines that she feels sick"
+   ],
+   "answer": 0,
+   "explain": "Real nausea, learned by linking. It can be treated the same way as other learned reactions.",
+   "feedback": [
+    null,
+    "The feeling comes before any germ could act.",
+    "It's real, even though it was learned."
+   ],
+   "variants": [
+    {
+     "prompt": "You got food poisoning after eating shrimp. Years later the smell turns your stomach. How many times did it take to learn?",
+     "options": [
+      "Once",
+      "About twenty times",
+      "It isn't learned"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's for bells. Poison gets a fast lane.",
+      "You liked shrimp before."
+     ],
+     "explain": "Food and sickness link in one go, even hours apart. Animals that needed twenty tries didn't last."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ad2",
+   "type": "choice",
+   "prompt": "Why do car ads show mountains, music and beautiful people?",
+   "options": [
+    "To link those good feelings to the car",
+    "To show where the car can be driven",
+    "To prove that the car is well built"
+   ],
+   "answer": 0,
+   "explain": "It's the bell and the food, with a budget.",
+   "feedback": [
+    null,
+    "A map would do.",
+    "It says nothing about that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "panic",
+   "type": "choice",
+   "prompt": "Someone had a panic attack in a supermarket. Which advice makes it **worse** in the long run?",
+   "options": [
+    "“Stay away from supermarkets for now”",
+    "“Go back for a short visit with a friend”",
+    "“Stay until the fear begins to fade”"
+   ],
+   "answer": 0,
+   "explain": "First it's one store, then all stores, then the bus. Fear grows by avoiding.",
+   "feedback": [
+    null,
+    "That's a good first step.",
+    "That's exactly when the brain learns."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "babies",
+   "type": "choice",
+   "prompt": "Many people fear snakes, few fear cars, though cars kill far more. What might explain it?",
+   "options": [
+    "We learn old dangers faster than new ones",
+    "Snakes are more common than cars today",
+    "Cars can't hurt anyone who is careful"
+   ],
+   "answer": 0,
+   "explain": "Monkeys in a lab learned to fear snakes just by watching other monkeys, but couldn't be taught to fear flowers.",
+   "feedback": [
+    null,
+    "Not where most people live.",
+    "Sadly they can."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drool",
+   "type": "choice",
+   "prompt": "Pavlov now rings the bell many times **without** any food. What happens?",
+   "options": [
+    "The drooling slowly fades",
+    "The dogs drool more and more",
+    "The dogs stop hearing the bell"
+   ],
+   "answer": 0,
+   "explain": "Bell, nothing. Bell, nothing. That's what exposure does for fear.",
+   "feedback": [
+    null,
+    "What would they be learning?",
+    "They hear it. It just means nothing now."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "deep",
+   "type": "truefalse",
+   "prompt": "The best cure for a strong fear is always one sudden big shock.",
+   "answer": false,
+   "explain": "Small steps, chosen by the person, work well and scare fewer people off.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

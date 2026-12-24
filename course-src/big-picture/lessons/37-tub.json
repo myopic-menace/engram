@@ -1,0 +1,485 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tub",
+   "type": "scene",
+   "title": "The faucet is lower, and the water rises",
+   "alt": "A bathtub with a faucet above and a drain below. The level keeps rising while more flows in than out.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M78 150H262Q266 150 266 154V192Q266 196 262 196H78Q74 196 74 192V154Q74 150 78 150Z",
+     "color": "sky"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M76 120H264Q266 120 266 122V148Q266 150 264 150H76Q74 150 74 148V122Q74 120 76 120Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M76 92H264Q266 92 266 94V118Q266 120 264 120H76Q74 120 74 118V94Q74 92 76 92Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 76V192Q66 204 78 204H262Q274 204 274 192V76",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "fa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 26H146Q150 26 150 30V34Q150 38 146 38H100Q96 38 96 34V30Q96 26 100 26ZM141 26H147Q150 26 150 29V45Q150 48 147 48H141Q138 48 138 45V29Q138 26 141 26Z",
+     "color": "sand"
+    },
+    {
+     "id": "in",
+     "shape": "arrow",
+     "x": 144,
+     "y": 54,
+     "to": [
+      0,
+      40
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "ou",
+     "shape": "arrow",
+     "x": 240,
+     "y": 210,
+     "to": [
+      0,
+      34
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "ti",
+     "shape": "text",
+     "x": 238,
+     "y": 40,
+     "text": "in: 12 gallons a minute",
+     "size": 13
+    },
+    {
+     "id": "to",
+     "shape": "text",
+     "x": 130,
+     "y": 232,
+     "text": "out: 6 a minute",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "The tub is filling. You panic and turn the faucet down, from 12 gallons a minute to **8**.",
+     "set": {
+      "ti": {
+       "text": "in: 8 gallons a minute"
+      },
+      "in": {
+       "s": 0.8
+      }
+     }
+    },
+    {
+     "md": "The water still **rises**. Slower, but it rises. Out goes 6, in come 8.",
+     "set": {
+      "w2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It drops only when **less flows in than out**. A lower faucet isn't a lower tub.",
+     "set": {
+      "w3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lvl",
+   "type": "choice",
+   "prompt": "In come 6 gallons a minute, out go 6. What does the water do?",
+   "options": [
+    "It stays where it is",
+    "It slowly goes down",
+    "It slowly rises"
+   ],
+   "answer": 0,
+   "explain": "Balance. Full or nearly empty, the level just stays.",
+   "feedback": [
+    null,
+    "Only if more goes out than in.",
+    "Only if more comes in than goes out."
+   ],
+   "pic": {
+    "scene": "tub",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "stock",
+   "type": "scene",
+   "title": "A stock and two flows",
+   "alt": "Inflow arrow into a box, outflow arrow out of it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 16,
+     "y": 120,
+     "to": [
+      82,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 242,
+     "y": 120,
+     "to": [
+      82,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M122 70H218Q232 70 232 84V156Q232 170 218 170H122Q108 170 108 156V84Q108 70 122 70Z",
+     "color": "sky"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 170,
+     "y": 124,
+     "text": "Money",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 54,
+     "y": 98,
+     "text": "Pay",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 286,
+     "y": 98,
+     "text": "Spending",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Many things are tubs. What has piled up is a **stock**. What comes and goes are **flows**. Your bank account is a tub."
+    },
+    {
+     "md": "Your body weight, too. Eat a bit more than you burn, and it slowly fills.",
+     "set": {
+      "st": {
+       "text": "Weight"
+      },
+      "ta": {
+       "text": "Food"
+      },
+      "tb": {
+       "text": "Burned"
+      }
+     }
+    },
+    {
+     "md": "A country's **debt** is the tub. The yearly **deficit** is the faucet. “The deficit was halved” means the debt is still growing.",
+     "set": {
+      "st": {
+       "text": "Debt"
+      },
+      "ta": {
+       "text": "Borrowed"
+      },
+      "tb": {
+       "text": "Paid back"
+      },
+      "x": {
+       "text": "Half the faucet, still filling"
+      }
+     }
+    },
+    {
+     "md": "The air's carbon dioxide is one as well. Emitting **less** than last year still fills it, as long as nature drains more slowly.",
+     "set": {
+      "st": {
+       "text": "CO₂ in air"
+      },
+      "ta": {
+       "text": "Emitted"
+      },
+      "tb": {
+       "text": "Absorbed"
+      },
+      "x": {
+       "text": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sfm",
+   "type": "match",
+   "prompt": "Which stock does each flow fill?",
+   "pairs": [
+    [
+     "Births",
+     "Population"
+    ],
+    [
+     "Cars sold new",
+     "Cars on the road"
+    ],
+    [
+     "Emails arriving",
+     "Your inbox"
+    ],
+    [
+     "Things you learn",
+     "What you know"
+    ]
+   ],
+   "explain": "And each has a drain: deaths, scrapping, answering, forgetting."
+  },
+  {
+   "id": "debt",
+   "type": "choice",
+   "prompt": "You owe 2,000 dollars. Each month you add 300 and pay back 200. You're proud: last month you'd added 500. What's true?",
+   "options": [
+    "You owe more each month, only slower",
+    "You owe a bit less each month now",
+    "What you owe will now stay the same"
+   ],
+   "answer": 0,
+   "explain": "In 300, out 200: the tub still fills by 100 a month.",
+   "feedback": [
+    null,
+    "For that you'd have to add less than 200.",
+    "For that, in and out must match."
+   ],
+   "pic": {
+    "scene": "stock",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "lag",
+   "type": "choice",
+   "prompt": "A country's birth rate falls to two children per couple. The population keeps growing for decades. Why?",
+   "options": [
+    "Many young people are still to have children",
+    "People secretly go on having large families",
+    "The count must have been done wrongly"
+   ],
+   "answer": 0,
+   "explain": "The tub is full of young people. It takes a lifetime for them to pass through.",
+   "feedback": [
+    null,
+    "The rate counts all children.",
+    "It's happened in many countries."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A {{stock}} rises as long as more flows {{in}} than {{out}}, even when the inflow is falling.",
+   "distractors": [
+    "price",
+    "loop"
+   ],
+   "explain": "Ask of any number in the news: is it the tub or the faucet?"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what gets the water down?",
+   "options": [
+    "Less in than out",
+    "Less in than before",
+    "Any smaller inflow"
+   ],
+   "answer": 0,
+   "explain": "Turn the faucet below 6, or open the drain wider. Those are the only two ways.",
+   "feedback": [
+    null,
+    "That's the trap. 8 is less than 12.",
+    "Not if it still beats the drain."
+   ],
+   "label": "Back to the tub"
+  },
+  {
+   "id": "news",
+   "type": "choice",
+   "prompt": "“Good news: we lost only half as many customers this year as last year.” What happened to the number of customers, if hardly any joined?",
+   "options": [
+    "It fell again",
+    "It went up",
+    "It stayed even"
+   ],
+   "answer": 0,
+   "explain": "The leak is smaller. It's still a leak.",
+   "feedback": [
+    null,
+    "Nobody came in.",
+    "Only with as many joining as leaving."
+   ],
+   "variants": [
+    {
+     "prompt": "“Fewer new cases than last week.” 500 fell ill this week, 300 recovered. How many are sick now, compared with last week?",
+     "options": [
+      "More",
+      "Fewer",
+      "The same"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "The faucet's lower. The tub isn't.",
+      "Not with 500 against 300."
+     ],
+     "explain": "In 500, out 300."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "lake",
+   "type": "choice",
+   "prompt": "A lake gets polluted for 40 years. Then the factory closes. Why is the lake still dirty ten years later?",
+   "options": [
+    "The dirt that piled up drains very slowly",
+    "The factory must still be running at night",
+    "Clean water can't mix with the dirty water"
+   ],
+   "answer": 0,
+   "explain": "Stocks have memory. What took decades to fill rarely empties in a year.",
+   "feedback": [
+    null,
+    "No need for that.",
+    "It does, bit by bit."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "warm",
+   "type": "choice",
+   "prompt": "The faucet runs at 10, the drain at 4. You can turn the faucet to 5 or open the drain to 8. Which one makes the water fall?",
+   "options": [
+    "Neither one",
+    "The faucet to 5",
+    "The drain to 8"
+   ],
+   "answer": 0,
+   "explain": "5 against 4 still rises. 10 against 8 still rises. You'd need both: 5 against 8.",
+   "feedback": [
+    null,
+    "5 in, 4 out. Still rising.",
+    "10 in, 8 out. Still rising."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "trust",
+   "type": "choice",
+   "prompt": "Trust between two people is often called a stock. What does that suggest?",
+   "options": [
+    "It takes time to build up again",
+    "It can be turned on in one evening",
+    "It doesn't depend on what you do"
+   ],
+   "answer": 0,
+   "explain": "Small deposits, over and over. And one big hole can empty it.",
+   "feedback": [
+    null,
+    "Then it would be a faucet.",
+    "What you do is the faucet."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which of these is a **stock**?",
+   "options": [
+    "The books on your shelf",
+    "The books you buy each year",
+    "The books you lend out a month"
+   ],
+   "answer": 0,
+   "explain": "A stock can be counted at one moment. A flow needs “per week” or “per year.”",
+   "feedback": [
+    null,
+    "“Each year” gives it away: a flow.",
+    "“A month” gives it away: a flow."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "less",
+   "type": "truefalse",
+   "prompt": "If a country emits less CO₂ than last year, the amount in the air goes down.",
+   "answer": false,
+   "explain": "It goes up more slowly. It falls only when less goes in than nature takes out.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

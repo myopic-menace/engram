@@ -1,0 +1,611 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sky",
+   "type": "scene",
+   "title": "Both engines, silent",
+   "alt": "A plane at forty-one thousand feet above the clouds; its fuel gauge is empty.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 150,
+     "y": 90,
+     "d": "M-50 -2L-54 -21H-46L-35 -8H-8L-26 -40H-14L16 -8H40Q58 -7 60 0Q58 7 40 8H16L-14 40H-26L-8 8H-35L-46 21H-54L-50 2Z",
+     "color": "white",
+     "s": 1.4,
+     "rot": 0
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M248 40H312Q320 40 320 48V62Q320 70 312 70H248Q240 70 240 62V48Q240 40 248 40Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 280,
+     "y": 60,
+     "text": "Fuel: ?",
+     "size": 14
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 226H330",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 150,
+     "y": 174,
+     "text": "41,000 feet",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Canada, July 1983. A nearly new Air Canada jet, 69 people aboard. At 41,000 feet the alarm sounds. The left engine stops. Then the right."
+    },
+    {
+     "md": "It's **out of fuel**, halfway there. The pilots now fly the world's heaviest glider.",
+     "set": {
+      "n": {
+       "text": "Fuel: 0"
+      },
+      "gt": {
+       "text": "Fuel: 0"
+      },
+      "h": {
+       "text": ""
+      }
+     }
+    },
+    {
+     "md": "The captain happens to fly **gliders** for fun. The copilot remembers an old air base, Gimli. They land there, on a runway where a car race is being held. Everybody lives.",
+     "set": {
+      "p": {
+       "y": 168,
+       "x": 200
+      },
+      "n": {
+       "text": "",
+       "o": 0
+      },
+      "h": {
+       "text": "Gimli",
+       "x": 60,
+       "y": 212
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "Four things that each seemed harmless",
+   "alt": "Four rows appear one by one: broken gauge, wrong unit, checked twice, no backup.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 35,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 30,
+     "y": 40,
+     "text": "1",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 186,
+     "y": 40,
+     "text": "The fuel gauges were dead",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 85,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 30,
+     "y": 90,
+     "text": "2",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 186,
+     "y": 90,
+     "text": "So fuel was measured by hand",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 135,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 30,
+     "y": 140,
+     "text": "3",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 186,
+     "y": 140,
+     "text": "With the wrong number",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 185,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 30,
+     "y": 190,
+     "text": "4",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 186,
+     "y": 190,
+     "text": "And it was checked twice",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A small fault in the wiring. The rules on whether it could fly like that were confusing. It flew.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "With a stick, in **liters**. Then you need the weight. Canada had just switched to kilograms.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "They used 1.77, the number for **pounds**. In kilos it's 0.8. So they had **less than half** the fuel they thought.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Twice, with the same wrong number. The computer believed what they typed in.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "who2",
+   "type": "choice",
+   "prompt": "Whose fault was it?",
+   "options": [
+    "Several small faults that lined up",
+    "The captain alone, as he's in charge",
+    "The person who held the fuel stick"
+   ],
+   "answer": 0,
+   "explain": "Take away any one of them, and it's an ordinary flight.",
+   "feedback": [
+    null,
+    "He'd been told the fuel was checked.",
+    "He measured correctly."
+   ],
+   "pic": {
+    "scene": "chain",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "cheese",
+   "type": "scene",
+   "title": "Slices of cheese",
+   "alt": "Four slices with holes standing in a row. When the holes line up, an arrow goes through.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 60,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM8 40a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM7 96a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM9 140a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 120,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM7 96a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM9 30a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 180,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM8 66a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM9 130a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 240,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM7 120a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM9 40a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "s2b",
+     "shape": "path",
+     "x": 180,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM8 96a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM9 40a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "s3b",
+     "shape": "path",
+     "x": 240,
+     "y": 44,
+     "d": "M0 0H34V170H0ZM7 96a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM9 150a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 14,
+     "y": 140,
+     "to": [
+      148,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "ar2",
+     "shape": "arrow",
+     "x": 14,
+     "y": 140,
+     "to": [
+      306,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Think of each safeguard as a slice of **Swiss cheese**. Gauges, rules, a second check. Every slice has holes."
+    },
+    {
+     "md": "Usually one slice catches what the last one let through. You never even hear about it.",
+     "set": {
+      "t": {
+       "text": "Stopped at the third slice"
+      }
+     }
+    },
+    {
+     "md": "Now and then the holes **line up**. Then it goes straight through.",
+     "set": {
+      "s2": {
+       "o": 0
+      },
+      "s3": {
+       "o": 0
+      },
+      "ar": {
+       "o": 0
+      },
+      "s2b": {
+       "o": 1
+      },
+      "s3b": {
+       "o": 1
+      },
+      "ar2": {
+       "o": 1
+      },
+      "t": {
+       "text": "Accident"
+      }
+     }
+    },
+    {
+     "md": "So there's rarely **one** cause. That's the Swiss cheese model, from the psychologist James Reason.",
+     "ask": "What does it mean for blame?",
+     "more": "If you fire the last person in the chain, the holes stay. Flying got so safe because crews can report mistakes **without being punished**, and the holes get filled."
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "The fuel was checked **twice**. Why didn't the second check help?",
+   "options": [
+    "It had its hole in the same place",
+    "It was done by somebody very tired",
+    "It was done after the plane had left"
+   ],
+   "answer": 0,
+   "explain": "Same number, same mistake. A good second check works **differently**: another person, another method.",
+   "feedback": [
+    null,
+    "We don't know. The number was wrong either way.",
+    "It was done before."
+   ],
+   "pic": {
+    "scene": "cheese",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "units",
+   "type": "choice",
+   "prompt": "Which second check would have caught it?",
+   "options": [
+    "Ask: does this look right for such a long trip?",
+    "Multiply the very same numbers one more time",
+    "Have the captain sign the same sheet of paper"
+   ],
+   "answer": 0,
+   "explain": "A rough estimate by another road. In the first unit, you used outside views the same way.",
+   "feedback": [
+    null,
+    "Twice wrong is still wrong.",
+    "A signature has no eyes."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Accidents seldom have {{one}} cause. Each safeguard has {{holes}}. Trouble comes when they {{line up}}.",
+   "distractors": [
+    "no",
+    "wheels"
+   ],
+   "explain": "More slices help. Slices with holes in **different** places help most."
+  },
+  {
+   "id": "ask",
+   "type": "order",
+   "prompt": "Something went wrong at work. What do you ask, in order?",
+   "items": [
+    "What happened, step by step?",
+    "Why did it seem right at the time?",
+    "Which safeguards let it through?",
+    "Which hole can we close first?"
+   ],
+   "explain": "“Who?” isn't on the list. People tell you more that way."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What saved the 69 people?",
+   "options": [
+    "More slices: skill, luck, and an old runway",
+    "A computer that took over the controls",
+    "The last bit of fuel in the left wing"
+   ],
+   "answer": 0,
+   "explain": "A captain who could glide, a copilot who knew the base. Slack you can't plan, but you can train.",
+   "feedback": [
+    null,
+    "It had gone dark with the engines.",
+    "There was none."
+   ],
+   "label": "Back to the sky"
+  },
+  {
+   "id": "near",
+   "type": "choice",
+   "prompt": "A nurse nearly gives the wrong medicine, and notices at the last second. What should happen?",
+   "options": [
+    "She reports it, and nobody punishes her",
+    "She keeps quiet, since nothing happened",
+    "She's fired, before it can happen again"
+   ],
+   "answer": 0,
+   "explain": "A **near miss** is a free look at a hole.",
+   "feedback": [
+    null,
+    "The hole is still there.",
+    "Then nobody will ever report one again."
+   ],
+   "variants": [
+    {
+     "prompt": "A smoke detector beeps because of toast. You take out the battery. What have you done?",
+     "options": [
+      "Made a hole in one slice",
+      "Fixed the detector for good",
+      "Added a slice of safety"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It's silent. That's not the same.",
+      "You took one away."
+     ],
+     "explain": "Nothing happens today. That's just why it feels okay."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ident",
+   "type": "choice",
+   "prompt": "Two locks on your door use the **same** key. The key is stolen. How many slices do you have left?",
+   "options": [
+    "None",
+    "One",
+    "Two"
+   ],
+   "answer": 0,
+   "explain": "Two slices, holes in the same place.",
+   "feedback": [
+    null,
+    "The same key opens it.",
+    "The same key opens both."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "normal",
+   "type": "choice",
+   "prompt": "A warning light has been on for months. Nothing's ever happened. What does it do to a crew?",
+   "options": [
+    "The strange becomes normal",
+    "It keeps them more careful",
+    "It makes the light more useful"
+   ],
+   "answer": 0,
+   "explain": "It's called **normalization of deviance**. You'll meet it again in the last unit, with a space shuttle.",
+   "feedback": [
+    null,
+    "At first. Not after months.",
+    "They stop seeing it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "one",
+   "type": "choice",
+   "prompt": "“The cause was human error.” Why isn't this a good end to an investigation?",
+   "options": [
+    "It doesn't say why the error got through",
+    "People don't really make any errors",
+    "It takes far too long to find that out"
+   ],
+   "answer": 0,
+   "explain": "People will always slip. Good systems expect it.",
+   "feedback": [
+    null,
+    "They do, every hour.",
+    "It's the quickest answer of all."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "check",
+   "type": "choice",
+   "prompt": "Surgeons began to read out a short checklist: right patient? right side? all tools counted? In a study of eight hospitals, what happened to deaths after surgery?",
+   "options": [
+    "They fell by nearly half",
+    "They stayed the same",
+    "They went up a little"
+   ],
+   "answer": 0,
+   "explain": "From 1.5% to 0.8%. A cheap extra slice. Later studies found smaller gains, and most when the team really used it.",
+   "feedback": [
+    null,
+    "They dropped.",
+    "They dropped."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "more",
+   "type": "truefalse",
+   "prompt": "If nothing has ever gone wrong, the system must be safe.",
+   "answer": false,
+   "explain": "Maybe. Or the holes haven't lined up yet. Look at the near misses.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

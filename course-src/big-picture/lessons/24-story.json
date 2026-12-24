@@ -1,0 +1,625 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sms",
+   "type": "scene",
+   "title": "“We need to talk.”",
+   "alt": "A phone with a short message. Two people read it and feel different things.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 96,
+     "d": "M-10 -34H10Q18 -34 18 -26V26Q18 34 10 34H-10Q-18 34 -18 26V-26Q-18 -34 -10 -34ZM-13 -26V20H13V-26ZM-3.5 27a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0Z",
+     "color": "slate",
+     "s": 2.5
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 170,
+     "y": 84,
+     "d": "M-24 -20H24Q34 -20 34 -10V4Q34 14 24 14H-24Q-34 14 -34 4V-10Q-34 -20 -24 -20Z",
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "We need",
+     "size": 12,
+     "color": "ink"
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 170,
+     "y": 94,
+     "text": "to talk.",
+     "size": 12,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 54,
+     "y": 150,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 286,
+     "y": 150,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 1.3
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 56,
+     "y": 212,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 276,
+     "y": 212,
+     "text": "",
+     "size": 13,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two friends get the same text from their boss on a Friday afternoon."
+    },
+    {
+     "md": "Ann feels sick. She can't sleep all weekend.",
+     "set": {
+      "at": {
+       "text": "“I'm fired.”"
+      }
+     }
+    },
+    {
+     "md": "Ben shrugs and goes hiking.",
+     "set": {
+      "bt": {
+       "text": "“The new project.”"
+      }
+     }
+    },
+    {
+     "md": "Same words, same boss. So the message can't be what made Ann miserable. What did?"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "Between the event and the feeling",
+   "alt": "Three boxes: what happened, the story you tell, how you feel, then what you do.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 32,
+     "d": "M-85.0 -19.0H85.0Q95.0 -19.0 95.0 -9.0V9.0Q95.0 19.0 85.0 19.0H-85.0Q-95.0 19.0 -95.0 9.0V-9.0Q-95.0 -19.0 -85.0 -19.0Z",
+     "color": "slate",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 37,
+     "text": "What happened",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 96,
+     "d": "M-85.0 -19.0H85.0Q95.0 -19.0 95.0 -9.0V9.0Q95.0 19.0 85.0 19.0H-85.0Q-95.0 19.0 -95.0 9.0V-9.0Q-95.0 -19.0 -85.0 -19.0Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 101,
+     "text": "The story you tell",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 160,
+     "d": "M-85.0 -19.0H85.0Q95.0 -19.0 95.0 -9.0V9.0Q95.0 19.0 85.0 19.0H-85.0Q-95.0 19.0 -95.0 9.0V-9.0Q-95.0 -19.0 -85.0 -19.0Z",
+     "color": "coral",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 170,
+     "y": 165,
+     "text": "What you feel",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 170,
+     "y": 224,
+     "d": "M-85.0 -19.0H85.0Q95.0 -19.0 95.0 -9.0V9.0Q95.0 19.0 85.0 19.0H-85.0Q-95.0 19.0 -95.0 9.0V-9.0Q-95.0 -19.0 -85.0 -19.0Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 170,
+     "y": 229,
+     "text": "What you do",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r0",
+     "shape": "arrow",
+     "x": 170,
+     "y": 54,
+     "to": [
+      0,
+      82
+     ],
+     "color": "white"
+    },
+    {
+     "id": "r1",
+     "shape": "arrow",
+     "x": 170,
+     "y": 54,
+     "to": [
+      0,
+      18
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "arrow",
+     "x": 170,
+     "y": 118,
+     "to": [
+      0,
+      18
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "arrow",
+     "x": 170,
+     "y": 182,
+     "to": [
+      0,
+      18
+     ],
+     "color": "white",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "It seems as if events **cause** feelings directly. The text came, so I feel awful."
+    },
+    {
+     "md": "But a step got skipped. In a blink, your mind tells a **story** about it. The feeling follows the story.",
+     "set": {
+      "b": {
+       "o": 0.55
+      },
+      "bt": {
+       "o": 1
+      },
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "r0": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Then the feeling drives what you **do**. Ann snaps at her partner, and the weekend really is ruined.",
+     "set": {
+      "d": {
+       "o": 0.55
+      },
+      "dt": {
+       "o": 1
+      },
+      "r3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "You can't choose the event. You can't order a feeling away. But the story can be **checked**."
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "choice",
+   "prompt": "What ruined Ann's weekend?",
+   "options": [
+    "The story she told herself",
+    "The four words on the screen",
+    "The mood that Ben was in"
+   ],
+   "answer": 0,
+   "explain": "Ben got the same four words.",
+   "feedback": [
+    null,
+    "Then Ben's would have been ruined too.",
+    "He was hiking."
+   ],
+   "pic": {
+    "scene": "sms",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "sort",
+   "type": "choice",
+   "prompt": "Which one is a **fact**, not a story?",
+   "options": [
+    "“She didn't answer for two days.”",
+    "“She's angry with me about it.”",
+    "“She never cared about me.”"
+   ],
+   "answer": 0,
+   "explain": "A camera could film it. That's a handy test.",
+   "feedback": [
+    null,
+    "No camera can film that. It's a guess about her mind.",
+    "Two days became “never.”"
+   ],
+   "pic": {
+    "scene": "chain",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "check",
+   "type": "scene",
+   "title": "Three questions for the story",
+   "alt": "Three rows with a question each.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 50,
+     "d": "M-144 -28H144Q156 -28 156 -16V16Q156 28 144 28H-144Q-156 28 -156 16V-16Q-156 -28 -144 -28Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 42,
+     "y": 57,
+     "text": "1",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 190,
+     "y": 56,
+     "text": "What do I actually know?",
+     "size": 15,
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 122,
+     "d": "M-144 -28H144Q156 -28 156 -16V16Q156 28 144 28H-144Q-156 28 -156 16V-16Q-156 -28 -144 -28Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 42,
+     "y": 129,
+     "text": "2",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 190,
+     "y": 128,
+     "text": "What else could it mean?",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 194,
+     "d": "M-144 -28H144Q156 -28 156 -16V16Q156 28 144 28H-144Q-156 28 -156 16V-16Q-156 -28 -144 -28Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 42,
+     "y": 201,
+     "text": "3",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 190,
+     "y": 200,
+     "text": "What would I tell a friend?",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Fact:** he wrote four words. **Story:** everything else."
+    },
+    {
+     "md": "He could want to talk about the project, a complaint, a raise, or his own news.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“Your boss wrote that to you? He probably just needs something.” We're much fairer to our friends.",
+     "ask": "Isn't that just positive thinking?",
+     "more": "No. The goal is **accurate**, not cheerful. Sometimes the bad story turns out to be true. Then you'll need a plan, not a better mood.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "match",
+   "prompt": "Same racing heart, different story. Match them.",
+   "pairs": [
+    [
+     "“This crowd wants to eat me”",
+     "Stage fright"
+    ],
+    [
+     "“This is going to be great”",
+     "Excitement"
+    ],
+    [
+     "“How dare he say that”",
+     "Anger"
+    ],
+    [
+     "“That car nearly hit me”",
+     "Fear"
+    ]
+   ],
+   "explain": "The body's alarm is much the same each time. The story gives it a name."
+  },
+  {
+   "id": "excited",
+   "type": "choice",
+   "prompt": "Before a speech, one group told themselves “I'm calm,” another “I'm **excited**.” Who did better in the study?",
+   "options": [
+    "The excited group",
+    "The calm group",
+    "They were the same"
+   ],
+   "answer": 0,
+   "explain": "A racing heart won't turn calm on command. But it fits “excited” perfectly.",
+   "feedback": [
+    null,
+    "Hard to believe when your heart is pounding.",
+    "There was a difference."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Between what {{happens}} and what you {{feel}} sits a {{story}}. You can check it against the facts.",
+   "distractors": [
+    "sleep",
+    "secret"
+   ],
+   "explain": "This is the heart of cognitive behavioral therapy (CBT), one of the best-tested ways to treat anxiety and depression."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It's Friday, 4 p.m. What should Ann do?",
+   "options": [
+    "Ask: “Sure! What's it about?”",
+    "Work out all the reasons he might have",
+    "Stop thinking about it until Monday"
+   ],
+   "answer": 0,
+   "explain": "One fact beats a weekend of stories.",
+   "feedback": [
+    null,
+    "That's how the weekend got ruined.",
+    "Try **not** to think of a white bear."
+   ],
+   "label": "Back to the text"
+  },
+  {
+   "id": "party",
+   "type": "choice",
+   "prompt": "At a party someone yawns while you talk. Your story: “I'm boring.” What's a fair second story?",
+   "options": [
+    "“They slept badly last night”",
+    "“They want to be rude to me”",
+    "“Everyone here finds me dull”"
+   ],
+   "answer": 0,
+   "explain": "You don't know which is true. That's the point.",
+   "feedback": [
+    null,
+    "That's worse, and just as unproven.",
+    "One yawn became everyone."
+   ],
+   "variants": [
+    {
+     "prompt": "Your partner sighs in the kitchen. What's the most useful next step?",
+     "options": [
+      "Ask what's up",
+      "Decide you're to blame",
+      "Sigh back even louder"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Maybe. You don't know yet.",
+      "Now there are two stories."
+     ],
+     "explain": "A question replaces a story with a fact."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "grade",
+   "type": "choice",
+   "prompt": "Two students fail a test. One thinks “I'm stupid.” The other thinks “I studied the wrong way.” Who's more likely to pass next time?",
+   "options": [
+    "The second one",
+    "The first one",
+    "Both the same"
+   ],
+   "answer": 0,
+   "explain": "The second story leaves something to do.",
+   "feedback": [
+    null,
+    "If it's stupidity, why try?",
+    "What each does next will differ."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alwayss",
+   "type": "choice",
+   "prompt": "Which word should make you check your story?",
+   "options": [
+    "Always",
+    "Tuesday",
+    "Maybe"
+   ],
+   "answer": 0,
+   "explain": "“He always…”, “I never…”, “Everyone…” Real life is seldom that tidy.",
+   "feedback": [
+    null,
+    "That one's quite exact.",
+    "That one leaves room."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sad",
+   "type": "choice",
+   "prompt": "A friend's father has died, and she's crying. Should you help her find “another story”?",
+   "options": [
+    "No, her sadness fits what happened",
+    "Yes, sadness is always a wrong story",
+    "Yes, then she'd feel fine by tonight"
+   ],
+   "answer": 0,
+   "explain": "Checking is for stories that go beyond the facts. Grief isn't a mistake. Just be there.",
+   "feedback": [
+    null,
+    "Feelings aren't errors.",
+    "She shouldn't have to."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "loopb",
+   "type": "choice",
+   "prompt": "Someone sad stops seeing friends, feels lonelier, gets sadder and stays home more. Where's a good place to break in?",
+   "options": [
+    "Do one small thing with one friend",
+    "Wait until the sadness is gone",
+    "Think harder about the reasons"
+   ],
+   "answer": 0,
+   "explain": "Action changes feelings, too. If it goes on for weeks, a doctor or therapist can really help.",
+   "feedback": [
+    null,
+    "The loop feeds itself while you wait.",
+    "Brooding tends to deepen it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "control",
+   "type": "truefalse",
+   "prompt": "You can simply decide what to feel.",
+   "answer": false,
+   "explain": "You can't order a feeling. But you can check the story and choose what you do, and the feeling often follows.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

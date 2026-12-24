@@ -1,0 +1,359 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ad",
+   "type": "scene",
+   "title": "“Doctor's secret melts fat in days”",
+   "alt": "A phone with an ad: a bottle, five stars, and claims.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M-10 -34H10Q18 -34 18 -26V26Q18 34 10 34H-10Q-18 34 -18 26V-26Q-18 -34 -10 -34ZM-13 -26V20H13V-26ZM-3.5 27a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0Z",
+     "color": "slate",
+     "s": 3
+    },
+    {
+     "id": "j",
+     "shape": "path",
+     "x": 90,
+     "y": 112,
+     "d": "M-14 -30H14V-24H10Q26 -10 22 10Q18 30 0 30Q-18 30 -22 10Q-26 -10 -10 -24H-14Z",
+     "color": "mint",
+     "s": 1
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 236,
+     "y": 60,
+     "text": "93% lost weight",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 236,
+     "y": 98,
+     "text": "200,000 happy users",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 236,
+     "y": 136,
+     "text": "A university study",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "c3",
+     "shape": "text",
+     "x": 236,
+     "y": 174,
+     "text": "“I lost 30 pounds!”",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "c4",
+     "shape": "text",
+     "x": 236,
+     "y": 212,
+     "text": "Burns 3x more fat",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It turns up on your phone at 11 p.m. A powder. Only 49 dollars."
+    },
+    {
+     "md": "It has five pieces of evidence. By now you can take every one of them apart.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "“**93%** lost weight.” 93% of whom?",
+   "options": [
+    "Maybe only those who finished",
+    "Everyone who ever bought it",
+    "People chosen at random"
+   ],
+   "answer": 0,
+   "explain": "If those who gained weight quit, they aren't in the 93%. Survivorship bias.",
+   "feedback": [
+    null,
+    "Then it would say so.",
+    "An honest study would say so, loudly."
+   ],
+   "pic": {
+    "scene": "ad",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "The people lost **4 pounds** in the month. They were also told to eat less. What do you need?",
+   "options": [
+    "A group that ate less without the powder",
+    "A group that took the powder twice a day",
+    "A longer list of the powder's ingredients"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the powder gets the credit for the diet.",
+   "feedback": [
+    null,
+    "More powder can't tell you what the diet did.",
+    "It doesn't show what the powder does."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "“**Burns 3 times more fat!**” Your next question is…",
+   "options": [
+    "Three times more than what?",
+    "Does it also build muscle?",
+    "Is that three times a day?"
+   ],
+   "answer": 0,
+   "explain": "If the other group lost 0.1 pounds, three times that is 0.3.",
+   "feedback": [
+    null,
+    "They'll say yes to anything.",
+    "It's about how much, not how often."
+   ],
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "“**A university study**” tested the powder for 25 things: skin, sleep, mood, weight… Weight came out. What do you think?",
+   "options": [
+    "One hit in 25 tries is likely luck",
+    "A university study settles the matter",
+    "It must help the other 24 things too"
+   ],
+   "answer": 0,
+   "explain": "Has anyone repeated it? No? Then it's a hint at best.",
+   "feedback": [
+    null,
+    "Where it was done matters less than how.",
+    "The study found that it doesn't."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "“I started it at my **heaviest ever**, and within a month I was down 6 pounds!” What else explains this?",
+   "options": [
+    "After an extreme, things drift back",
+    "Nobody weighs less in a month",
+    "She must have been lying about it"
+   ],
+   "answer": 0,
+   "explain": "People buy it at their worst moment. Regression to the mean does the rest.",
+   "feedback": [
+    null,
+    "Many people do.",
+    "She may be perfectly honest."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "From weakest evidence to strongest.",
+   "items": [
+    "A friend's success story",
+    "A survey of people who chose it",
+    "One small randomized trial",
+    "Several large trials that agree"
+   ],
+   "explain": "Each step closes off more ways of being fooled."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Ask who's {{missing}}, compared with {{what}}, how many {{tries}} it took, and whether anyone {{repeated}} it.",
+   "distractors": [
+    "famous",
+    "paid"
+   ],
+   "explain": "Four questions. They work on powders, politics and headlines."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So should you buy it?",
+   "options": [
+    "No, none of the five claims shows it works",
+    "Yes, five pieces of evidence are a lot",
+    "Yes, but wait until it's on sale"
+   ],
+   "answer": 0,
+   "explain": "Five weak claims don't add up to one strong one.",
+   "feedback": [
+    null,
+    "Look at what each of them really shows.",
+    "Anchoring again. It would still do nothing."
+   ],
+   "label": "Back to the phone"
+  },
+  {
+   "id": "x1",
+   "type": "choice",
+   "prompt": "A dog finds drugs 95% of the time when they're there, and gives a false alarm for 5% of clean cars. 1 car in 1,000 has drugs. The dog barks. Most likely…",
+   "options": [
+    "The car is clean",
+    "The car has drugs in it",
+    "It's exactly 50–50"
+   ],
+   "answer": 0,
+   "explain": "In 1,000 cars: 1 with drugs, about 50 false alarms.",
+   "feedback": [
+    null,
+    "Count it out with 1,000 cars.",
+    "Count: how many false alarms are there per real one?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x2",
+   "type": "choice",
+   "prompt": "Countries that eat more chocolate win more Nobel Prizes. What's the likely link?",
+   "options": [
+    "Rich countries have more of both",
+    "Chocolate makes people smarter",
+    "Prize winners send chocolate home"
+   ],
+   "answer": 0,
+   "explain": "Wealth is the confounder.",
+   "feedback": [
+    null,
+    "Then students everywhere would be told.",
+    "It's a nice thought."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x3",
+   "type": "choice",
+   "prompt": "A radio host asks listeners to call in and vote. 80% are against the new law. What do you know?",
+   "options": [
+    "What his angriest listeners think",
+    "What the whole country thinks",
+    "What most lawyers would advise"
+   ],
+   "answer": 0,
+   "explain": "His listeners, and only those who bothered to call.",
+   "feedback": [
+    null,
+    "The sample chose itself, twice.",
+    "No lawyers were asked."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x4",
+   "type": "choice",
+   "prompt": "A city paints its worst crossing yellow. Accidents fall by a third. To be sure it's the paint, look at…",
+   "options": [
+    "Similar bad crossings without paint",
+    "The best crossings in the city",
+    "How bright the yellow paint is"
+   ],
+   "answer": 0,
+   "explain": "Worst years are often followed by better ones, paint or not.",
+   "feedback": [
+    null,
+    "They were never bad.",
+    "Later, if it works at all."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x5",
+   "type": "choice",
+   "prompt": "A drug “halves deaths” from an illness that kills 2 in 10,000. Side effects hit 1 in 10. Would you take it to be safe?",
+   "options": [
+    "Probably not: tiny gain, real cost",
+    "Yes, since halving is a lot",
+    "Yes, side effects are never serious"
+   ],
+   "answer": 0,
+   "explain": "It saves 1 in 10,000 and bothers 1,000 in 10,000.",
+   "feedback": [
+    null,
+    "Half of what?",
+    "At 1 in 10, you'd want to know which ones."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x6",
+   "type": "choice",
+   "prompt": "Which one is a **fair** reason to change your mind?",
+   "options": [
+    "Three separate trials now say otherwise",
+    "A celebrity I like now says otherwise",
+    "The person saying it sounds very sure"
+   ],
+   "answer": 0,
+   "explain": "Changing your mind for good evidence is a strength.",
+   "feedback": [
+    null,
+    "Liking isn't evidence.",
+    "Neither is confidence."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

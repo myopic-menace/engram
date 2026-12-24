@@ -1,0 +1,884 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "coins",
+   "type": "scene",
+   "title": "Would you take this bet?",
+   "alt": "Two sides of a coin: win 110 dollars or lose 100 dollars.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 100,
+     "y": 100,
+     "r": 46,
+     "color": "mint"
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 240,
+     "y": 100,
+     "r": 46,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 108,
+     "text": "+$110",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 240,
+     "y": 108,
+     "text": "−$100",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 100,
+     "y": 184,
+     "text": "Heads",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 240,
+     "y": 184,
+     "text": "Tails",
+     "size": 15
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "I flip a coin once. Heads, you win \\$110. Tails, you lose \\$100. Take it?"
+    },
+    {
+     "md": "On paper it's a good bet. Most people say **no**. The \\$100 loss looms larger than the \\$110 win.",
+     "set": {
+      "c2": {
+       "s": 1.3
+      },
+      "c1": {
+       "s": 0.85
+      }
+     }
+    },
+    {
+     "md": "In studies, many people want about **\\$200** for heads before they'll risk \\$100. For them, losing hurts about **twice** as much.",
+     "set": {
+      "e": {
+       "text": "To feel even: win 200, lose 100"
+      },
+      "a": {
+       "text": "+$200"
+      },
+      "c1": {
+       "s": 1.3
+      }
+     }
+    },
+    {
+     "md": "That's **loss aversion**. It's a normal part of being human, and it can be used on you."
+    }
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "For most people, losing \\$50 feels…",
+   "options": [
+    "Much worse than finding \\$50 feels good",
+    "About as strong as finding \\$50",
+    "Weaker, since you soon forget it"
+   ],
+   "answer": 0,
+   "explain": "Roughly twice as strong in many studies, though it varies between people and amounts.",
+   "feedback": [
+    null,
+    "Then most people would take fair bets. They don't.",
+    "Ask yourself which you'd still talk about next week."
+   ],
+   "pic": {
+    "scene": "coins",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "frame",
+   "type": "scene",
+   "title": "The same meat, twice",
+   "alt": "A package of ground beef with two labels: 80 percent lean, and 20 percent fat.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 86,
+     "d": "M-54 -36H54Q70 -36 70 -20V20Q70 36 54 36H-54Q-70 36 -70 20V-20Q-70 -36 -54 -36Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 92,
+     "y": 176,
+     "d": "M-55.0 -20.0H55.0Q65.0 -20.0 65.0 -10.0V10.0Q65.0 20.0 55.0 20.0H-55.0Q-65.0 20.0 -65.0 10.0V-10.0Q-65.0 -20.0 -55.0 -20.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 92,
+     "y": 181,
+     "text": "80% lean",
+     "size": 17
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 248,
+     "y": 176,
+     "d": "M-55.0 -20.0H55.0Q65.0 -20.0 65.0 -10.0V10.0Q65.0 20.0 55.0 20.0H-55.0Q-65.0 20.0 -65.0 10.0V-10.0Q-65.0 -20.0 -55.0 -20.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 248,
+     "y": 181,
+     "text": "20% fat",
+     "size": 17,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ground beef, **80% lean**. Sounds healthy."
+    },
+    {
+     "md": "Ground beef, **20% fat**. Sounds less good. It's the same meat, and both labels are true.",
+     "set": {
+      "b": {
+       "o": 0.55
+      },
+      "bt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Wording that turns one fact into a gain or a loss is called **framing**. The fact stays put, and your feelings move."
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "type": "choice",
+   "prompt": "A gas station charges more for paying by card. Which sign upsets fewer people?",
+   "options": [
+    "“Discount for cash”",
+    "“Extra charge for cards”",
+    "“Two prices: ask inside”"
+   ],
+   "answer": 0,
+   "explain": "Missing a discount feels milder than paying a penalty, though the money is the same.",
+   "feedback": [
+    null,
+    "A charge feels like a loss.",
+    "Not knowing is annoying in its own way."
+   ],
+   "pic": {
+    "scene": "frame",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "surgery",
+   "type": "scene",
+   "title": "Two doctors, one operation",
+   "alt": "One hundred dots, 90 mint and 10 coral, with two captions.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "dots",
+     "color": "mint",
+     "r": 6,
+     "n": 90,
+     "max": 90,
+     "at": [
+      [
+       52,
+       34
+      ],
+      [
+       68,
+       34
+      ],
+      [
+       84,
+       34
+      ],
+      [
+       100,
+       34
+      ],
+      [
+       116,
+       34
+      ],
+      [
+       132,
+       34
+      ],
+      [
+       148,
+       34
+      ],
+      [
+       164,
+       34
+      ],
+      [
+       180,
+       34
+      ],
+      [
+       196,
+       34
+      ],
+      [
+       52,
+       50
+      ],
+      [
+       68,
+       50
+      ],
+      [
+       84,
+       50
+      ],
+      [
+       100,
+       50
+      ],
+      [
+       116,
+       50
+      ],
+      [
+       132,
+       50
+      ],
+      [
+       148,
+       50
+      ],
+      [
+       164,
+       50
+      ],
+      [
+       180,
+       50
+      ],
+      [
+       196,
+       50
+      ],
+      [
+       52,
+       66
+      ],
+      [
+       68,
+       66
+      ],
+      [
+       84,
+       66
+      ],
+      [
+       100,
+       66
+      ],
+      [
+       116,
+       66
+      ],
+      [
+       132,
+       66
+      ],
+      [
+       148,
+       66
+      ],
+      [
+       164,
+       66
+      ],
+      [
+       180,
+       66
+      ],
+      [
+       196,
+       66
+      ],
+      [
+       52,
+       82
+      ],
+      [
+       68,
+       82
+      ],
+      [
+       84,
+       82
+      ],
+      [
+       100,
+       82
+      ],
+      [
+       116,
+       82
+      ],
+      [
+       132,
+       82
+      ],
+      [
+       148,
+       82
+      ],
+      [
+       164,
+       82
+      ],
+      [
+       180,
+       82
+      ],
+      [
+       196,
+       82
+      ],
+      [
+       52,
+       98
+      ],
+      [
+       68,
+       98
+      ],
+      [
+       84,
+       98
+      ],
+      [
+       100,
+       98
+      ],
+      [
+       116,
+       98
+      ],
+      [
+       132,
+       98
+      ],
+      [
+       148,
+       98
+      ],
+      [
+       164,
+       98
+      ],
+      [
+       180,
+       98
+      ],
+      [
+       196,
+       98
+      ],
+      [
+       52,
+       114
+      ],
+      [
+       68,
+       114
+      ],
+      [
+       84,
+       114
+      ],
+      [
+       100,
+       114
+      ],
+      [
+       116,
+       114
+      ],
+      [
+       132,
+       114
+      ],
+      [
+       148,
+       114
+      ],
+      [
+       164,
+       114
+      ],
+      [
+       180,
+       114
+      ],
+      [
+       196,
+       114
+      ],
+      [
+       52,
+       130
+      ],
+      [
+       68,
+       130
+      ],
+      [
+       84,
+       130
+      ],
+      [
+       100,
+       130
+      ],
+      [
+       116,
+       130
+      ],
+      [
+       132,
+       130
+      ],
+      [
+       148,
+       130
+      ],
+      [
+       164,
+       130
+      ],
+      [
+       180,
+       130
+      ],
+      [
+       196,
+       130
+      ],
+      [
+       52,
+       146
+      ],
+      [
+       68,
+       146
+      ],
+      [
+       84,
+       146
+      ],
+      [
+       100,
+       146
+      ],
+      [
+       116,
+       146
+      ],
+      [
+       132,
+       146
+      ],
+      [
+       148,
+       146
+      ],
+      [
+       164,
+       146
+      ],
+      [
+       180,
+       146
+      ],
+      [
+       196,
+       146
+      ],
+      [
+       52,
+       162
+      ],
+      [
+       68,
+       162
+      ],
+      [
+       84,
+       162
+      ],
+      [
+       100,
+       162
+      ],
+      [
+       116,
+       162
+      ],
+      [
+       132,
+       162
+      ],
+      [
+       148,
+       162
+      ],
+      [
+       164,
+       162
+      ],
+      [
+       180,
+       162
+      ],
+      [
+       196,
+       162
+      ]
+     ]
+    },
+    {
+     "id": "r",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 10,
+     "max": 10,
+     "at": [
+      [
+       52,
+       178
+      ],
+      [
+       68,
+       178
+      ],
+      [
+       84,
+       178
+      ],
+      [
+       100,
+       178
+      ],
+      [
+       116,
+       178
+      ],
+      [
+       132,
+       178
+      ],
+      [
+       148,
+       178
+      ],
+      [
+       164,
+       178
+      ],
+      [
+       180,
+       178
+      ],
+      [
+       196,
+       178
+      ]
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 276,
+     "y": 80,
+     "text": "“90 of 100",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 276,
+     "y": 100,
+     "text": "survive”",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 276,
+     "y": 150,
+     "text": "“10 of 100",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 276,
+     "y": 170,
+     "text": "die”",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "One doctor says: “**90 of 100** people survive this operation.” It sounds like a good idea."
+    },
+    {
+     "md": "Another says: “**10 of 100** people die.” Fewer patients say yes. In one study even **doctors** changed their choice.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The guard: turn the sentence around and say it **both ways** before you decide.",
+     "set": {
+      "c": {
+       "text": "Same 100 people"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flip",
+   "type": "input",
+   "prompt": "A label says a cream is **{=100-n}%** free of side effects. Out of 100 people, how many **do** get side effects?",
+   "answer": "=n",
+   "unit": "people",
+   "explain": "100 − {=100-n} = {=n}. Same fact, other side. Now decide.",
+   "vars": {
+    "n": [
+     5,
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Losses feel {{bigger}} than equal gains. So the {{framing}}, the way a fact is worded, can change a choice when nothing {{real}} has changed.",
+   "distractors": [
+    "smaller",
+    "legal"
+   ],
+   "explain": "Turn the sentence around, and see if you still agree with yourself."
+  },
+  {
+   "id": "trial",
+   "type": "choice",
+   "prompt": "“Your free trial ends tonight! Don't **lose** your saved lists.” What is this message doing?",
+   "options": [
+    "Framing the end of a trial as a loss",
+    "Reminding you to save some money",
+    "Telling you a fact with no framing"
+   ],
+   "answer": 0,
+   "explain": "“Would you like to pay 12 a month for lists?” is the same offer without the pull.",
+   "feedback": [
+    null,
+    "It would like you to spend it.",
+    "Look at the word “lose.”"
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do most people refuse the \\$110 or \\$100 coin flip?",
+   "options": [
+    "The loss weighs more in their mind",
+    "They know that the odds are against them",
+    "They'd rather bet a larger amount"
+   ],
+   "answer": 0,
+   "explain": "One flip is no disaster to refuse. But refuse every good bet, for a lifetime, and you leave a lot behind.",
+   "feedback": [
+    null,
+    "The odds are even, and the win is larger.",
+    "Larger bets make most people even more careful."
+   ],
+   "label": "Back to the coin"
+  },
+  {
+   "id": "stocks",
+   "type": "choice",
+   "prompt": "An investor checks her savings daily and feels awful, though they rise over the years. Why does checking less help?",
+   "options": [
+    "She meets fewer painful down days",
+    "Prices rise faster when unwatched",
+    "Her savings are safer when unseen"
+   ],
+   "answer": 0,
+   "explain": "Day to day it's nearly a coin flip, and downs hurt double. Year to year, ups are much more common.",
+   "feedback": [
+    null,
+    "Watching doesn't move the price.",
+    "The money is the same. She isn't."
+   ],
+   "variants": [
+    {
+     "prompt": "A man won't sell his house for less than he paid, though prices have fallen everywhere. What's holding him?",
+     "options": [
+      "Selling would make the loss feel real",
+      "The house is worth more than others",
+      "Prices can't fall any lower than now"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It's worth what buyers will pay.",
+      "They can."
+     ],
+     "explain": "The loss is there already. The market doesn't know what he paid."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "bonus",
+   "type": "choice",
+   "prompt": "Teachers in one study did better when a bonus was handed over **first** and taken back if results were poor. Why?",
+   "options": [
+    "Losing it hurt more than winning it pleases",
+    "They got the money sooner and spent it",
+    "The bonus was larger than the usual one"
+   ],
+   "answer": 0,
+   "explain": "Same money, other frame. It works, though many people find it unkind.",
+   "feedback": [
+    null,
+    "Spending it doesn't teach anyone.",
+    "It was the same amount."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sugar",
+   "type": "choice",
+   "prompt": "A yogurt says “90% fat free.” What's the most useful question?",
+   "options": [
+    "What's in the other 10%, and the rest?",
+    "How do they remove so much fat?",
+    "Is 90% the most that's possible?"
+   ],
+   "answer": 0,
+   "explain": "10% fat is quite rich for a yogurt. And the label is silent about sugar.",
+   "feedback": [
+    null,
+    "Interesting, but it doesn't help you choose.",
+    "It isn't, but flip the number first."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vote",
+   "type": "choice",
+   "prompt": "A plan would keep 9,500 of 10,000 jobs. How would someone **against** the plan say it?",
+   "options": [
+    "“500 people will lose their jobs”",
+    "“95% of jobs are safe”",
+    "“Nearly everyone stays”"
+   ],
+   "answer": 0,
+   "explain": "Same plan. When you hear only one side of a number, say the other out loud.",
+   "feedback": [
+    null,
+    "That's how a supporter would put it.",
+    "That's the friendly frame."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lie",
+   "type": "truefalse",
+   "prompt": "Framing only works by lying.",
+   "answer": false,
+   "explain": "Both frames can be perfectly true. That's what makes it hard to notice.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
