@@ -1,0 +1,568 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sun",
+   "type": "scene",
+   "title": "Four billion years on one tank",
+   "alt": "The sun shining on the Earth.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 110,
+     "y": 120,
+     "r": 86,
+     "color": "amber",
+     "o": 0.2
+    },
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 110,
+     "y": 120,
+     "r": 64,
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 280,
+     "y": 120,
+     "r": 5,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 280,
+     "y": 100,
+     "text": "Earth",
+     "size": 14
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "no air, no fire, 4.6 billion years",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "If the sun were a ball of burning coal, it would have gone out in about 5,000 years."
+    },
+    {
+     "md": "It has shone for 4.6 **billion**, and it's not half done. What's it running on?"
+    }
+   ]
+  },
+  {
+   "id": "join",
+   "type": "scene",
+   "title": "Small ones, joined",
+   "alt": "Two hydrogen nuclei approach and push apart; at high speed they touch and join.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 60,
+     "y": 100,
+     "r": 17,
+     "color": "coral",
+     "text": "+",
+     "size": 18
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 280,
+     "y": 100,
+     "r": 17,
+     "color": "coral",
+     "text": "+",
+     "size": 18
+    },
+    {
+     "id": "va",
+     "shape": "arrow",
+     "x": 84,
+     "y": 100,
+     "to": [
+      40,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "vb",
+     "shape": "arrow",
+     "x": 256,
+     "y": 100,
+     "to": [
+      -40,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "j",
+     "shape": "ball",
+     "x": 170,
+     "y": 100,
+     "r": 42,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 160,
+     "y": 100,
+     "r": 17,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 182,
+     "y": 100,
+     "r": 17,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "both positive: they push apart",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Not splitting, **joining**. Press two hydrogen nuclei together, and they fuse into something heavier. Again a bit of mass vanishes and comes out as energy."
+    },
+    {
+     "md": "But both are positive, and they shove each other away. Only when they come **incredibly fast** do they get close enough for the strong grip to grab.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "va": {
+       "o": 0
+      },
+      "vb": {
+       "o": 0
+      },
+      "j": {
+       "o": 0.4
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t": {
+       "text": "fast enough: they join"
+      }
+     }
+    },
+    {
+     "md": "Fast atoms means hot: 15 million degrees in the sun's core. This is **fusion**. Every second the sun turns 4 million tons of itself into light.",
+     "set": {
+      "t": {
+       "text": "4 million tons a second into light"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "type": "choice",
+   "prompt": "What's the difference between fission and fusion?",
+   "options": [
+    "Fission splits big nuclei, fusion joins small ones",
+    "Fission joins small nuclei, fusion splits big ones",
+    "Fission is chemical burning, fusion is nuclear"
+   ],
+   "answer": 0,
+   "explain": "Both end up nearer to iron, the most tightly bound of all.",
+   "feedback": [
+    null,
+    "Swapped.",
+    "Both are nuclear."
+   ]
+  },
+  {
+   "id": "bottle",
+   "type": "scene",
+   "title": "Holding a star",
+   "alt": "A ring-shaped magnetic bottle holds hot gas away from its walls.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M78 120a92 92 0 1 0 184 0a92 92 0 1 0 -184 0Z",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M136 120a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M108 120a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z",
+     "color": "coral",
+     "line": 20
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M210 120L256 120M204.6 140L244.5 163M190 154.6L213 194.5M170 160L170 206M150 154.6L127 194.5M135.4 140L95.5 163M130 120L84 120M135.4 100L95.5 77M150 85.4L127 45.5M170 80L170 34M190 85.4L213 45.5M204.6 100L244.5 77",
+     "color": "lav",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "hot gas, touching nothing",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why no fusion plants yet? On Earth we lack the sun's crushing weight, so it must be even hotter: **150 million** degrees."
+    },
+    {
+     "md": "No wall could hold that. But gas that hot is charged, and **magnets** can hold it in mid-air, in a ring. The hard part is to get more energy out than the machine eats."
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "type": "choice",
+   "prompt": "Why hold the hot gas with magnets rather than walls?",
+   "options": [
+    "Touching a wall would cool it at once",
+    "Touching a wall would set off an explosion",
+    "Magnets make the gas much heavier to lift"
+   ],
+   "answer": 0,
+   "explain": "People fear it would melt through. In fact there's so little gas that it would simply go out.",
+   "feedback": [
+    null,
+    "It just fizzles. That's what makes fusion safe.",
+    "They don't change its weight."
+   ]
+  },
+  {
+   "id": "life",
+   "type": "scene",
+   "title": "A long balance",
+   "alt": "In the sun, gravity pulls inward and the pressure of hot gas pushes outward, in balance.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 60,
+     "color": "amber"
+    },
+    {
+     "id": "i0",
+     "shape": "arrow",
+     "x": 278,
+     "y": 120,
+     "to": [
+      -34,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "i1",
+     "shape": "arrow",
+     "x": 170.2,
+     "y": 228,
+     "to": [
+      -0.1,
+      -34
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "i2",
+     "shape": "arrow",
+     "x": 62,
+     "y": 120,
+     "to": [
+      34,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "i3",
+     "shape": "arrow",
+     "x": 170,
+     "y": 12,
+     "to": [
+      0,
+      34
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "o0",
+     "shape": "arrow",
+     "x": 184.1,
+     "y": 134.1,
+     "to": [
+      22.6,
+      22.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "o1",
+     "shape": "arrow",
+     "x": 155.9,
+     "y": 134.1,
+     "to": [
+      -22.6,
+      22.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "o2",
+     "shape": "arrow",
+     "x": 155.9,
+     "y": 105.9,
+     "to": [
+      -22.6,
+      -22.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "o3",
+     "shape": "arrow",
+     "x": 184.1,
+     "y": 105.9,
+     "to": [
+      22.6,
+      -22.6
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 40,
+     "text": "gravity in",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 284,
+     "y": 40,
+     "text": "pressure out",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Why doesn't the sun blow up? It's a feedback loop. If fusion speeds up, the core swells and cools, and fusion slows. If it slows, gravity squeezes it hotter."
+    },
+    {
+     "md": "Big stars squeeze harder, burn faster and die young. When they blow apart, they scatter the iron, oxygen and calcium they made. That's what **you're** built of."
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "type": "choice",
+   "prompt": "A star 10 times as heavy as the sun lives…",
+   "options": [
+    "much shorter",
+    "10 times longer",
+    "just as long"
+   ],
+   "answer": 0,
+   "explain": "It burns thousands of times brighter. The fuel is gone in some 20 million years.",
+   "feedback": [
+    null,
+    "More fuel, but it's burned far, far faster.",
+    "Weight changes everything."
+   ]
+  },
+  {
+   "id": "frac",
+   "type": "input",
+   "prompt": "Fusing 1,000 grams of hydrogen leaves **993 grams** of helium. How many grams became energy?",
+   "answer": 7,
+   "explain": "That bit would power a town for a year.",
+   "unit": "grams"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "{{Fusion}} joins small nuclei. They must be very {{hot}}, because both are {{positive}} and push apart.",
+   "distractors": [
+    "Fission",
+    "heavy",
+    "neutral"
+   ],
+   "explain": "The sun does it with weight. We try with magnets.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What keeps the sun shining?",
+   "options": [
+    "Hydrogen joining into helium in its core",
+    "Hydrogen burning with oxygen on its surface",
+    "Uranium splitting in the middle of its core"
+   ],
+   "answer": 0,
+   "explain": "Enough is left for another 5 billion years.",
+   "feedback": [
+    null,
+    "There's hardly any oxygen, and it would be long gone.",
+    "It has very little of it."
+   ],
+   "review": false,
+   "label": "Back to the sun"
+  },
+  {
+   "id": "p1",
+   "type": "truefalse",
+   "prompt": "The sun is on fire, like a huge campfire.",
+   "answer": false,
+   "explain": "Fire needs oxygen. The sun runs on joining nuclei.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Why do nuclei need high speed to fuse?",
+   "options": [
+    "To get past their electric push",
+    "To get rid of all their electrons",
+    "To get heavier before they meet"
+   ],
+   "answer": 0,
+   "explain": "Like charges repel. Speed carries them through.",
+   "feedback": [
+    null,
+    "They've lost those long before.",
+    "Not at these speeds."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which fuel does fusion on Earth want to use?",
+   "options": [
+    "Heavy hydrogen, found in sea water",
+    "Uranium, dug from deep rock mines",
+    "Helium, taken from party balloons"
+   ],
+   "answer": 0,
+   "explain": "There's enough for millions of years.",
+   "feedback": [
+    null,
+    "That's for fission.",
+    "Helium is what comes out."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "What would happen if a fusion machine broke down?",
+   "options": [
+    "The gas would cool and stop",
+    "The gas would chain react",
+    "The gas would keep going"
+   ],
+   "answer": 0,
+   "explain": "It takes enormous effort to keep it going at all.",
+   "feedback": [
+    null,
+    "There's no chain.",
+    "It can't without the heat."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Where was the iron in your blood made?",
+   "options": [
+    "Inside stars",
+    "Inside Earth",
+    "Inside plants"
+   ],
+   "answer": 0,
+   "explain": "Long before the sun was born.",
+   "feedback": [
+    null,
+    "Earth only collected it.",
+    "They take it from soil."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "What stops gravity from crushing the sun?",
+   "options": [
+    "Pressure from its hot gas",
+    "Pull from the planets",
+    "Its fast spinning"
+   ],
+   "answer": 0,
+   "explain": "Inward pull and outward push, in balance.",
+   "feedback": [
+    null,
+    "Far too weak.",
+    "It spins once a month."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

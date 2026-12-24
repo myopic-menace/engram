@@ -1,0 +1,222 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ski",
+   "type": "scene",
+   "title": "A day on the slopes",
+   "alt": "A ski lift going up a hill and a skier coming down.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M20 214L320 214L320 200L250 60L220 60Z",
+     "color": "white",
+     "o": 0.8
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M20 180L236 36",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "ch",
+     "shape": "path",
+     "d": "M102 128H118Q122 128 122 132V136Q122 140 118 140H102Q98 140 98 136V132Q98 128 102 128Z",
+     "color": "sand"
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "d": "M110 120V130",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 270,
+     "y": 86,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sky",
+     "s": 0.6
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 60,
+     "text": "50 meters up",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A ski lift takes you 50 meters up, and gravity brings you back. You have a mass of 80 kg with your gear."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "How many joules does it take to lift 80 kg by 50 meters?",
+   "answer": 40000,
+   "explain": "800 N × 50 m = 40,000 J.",
+   "unit": "joules",
+   "mistakes": [
+    {
+     "answer": 4000,
+     "feedback": "Use the weight, 800 N, not the 80 kg."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "The lift does it in 100 seconds. How much power goes into you?",
+   "answer": 400,
+   "explain": "40,000 ÷ 100 = 400 W.",
+   "review": false,
+   "unit": "watts"
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "The lift's motor is 50% efficient. How many watts of electricity does it draw to give you 400 W?",
+   "answer": 800,
+   "explain": "Half gets through, so it needs twice as much: 800.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "It needs more than it gives, not less."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "You ski down with no friction. What happens to the 40,000 J?",
+   "options": [
+    "They turn into motion",
+    "They turn into weight",
+    "They disappear on the way"
+   ],
+   "answer": 0,
+   "explain": "Height energy becomes kinetic energy.",
+   "feedback": [
+    null,
+    "Your weight doesn't change.",
+    "Energy never disappears."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Your speed doubles on the steep part. The energy of your motion is now…",
+   "options": [
+    "4 times as big",
+    "2 times as big",
+    "the same as before"
+   ],
+   "answer": 0,
+   "explain": "It goes with the speed squared. So does the distance you need to stop.",
+   "feedback": [
+    null,
+    "Square the 2.",
+    "Faster means more."
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "You fall into deep powder instead of onto ice. Why does it hurt less?",
+   "options": [
+    "You stop over a longer distance",
+    "You land with much less energy",
+    "Snow weighs less than ice does"
+   ],
+   "answer": 0,
+   "explain": "Same energy, longer stop, smaller force.",
+   "feedback": [
+    null,
+    "You were going just as fast.",
+    "It's about how the snow gives, not what it weighs."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 5 kg pumpkin sits on a porch 2 meters up. How many joules are stored?",
+   "answer": 100,
+   "explain": "50 N × 2 m.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 2 kW kettle runs for half an hour in a day. How many kWh?",
+   "answer": 1,
+   "explain": "2 × 0.5 = 1.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A 4 kg cat runs at 5 m/s. What's its kinetic energy? (½ × m × v²)",
+   "answer": 50,
+   "explain": "½ × 4 × 25 = 50.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A dropped ball of clay hits the floor and stays there. Its energy became…",
+   "options": [
+    "heat, mostly",
+    "height again",
+    "more mass"
+   ],
+   "answer": 0,
+   "explain": "Clay and floor warm up a tiny bit.",
+   "feedback": [
+    null,
+    "It would have to bounce for that.",
+    "Mass doesn't change here."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A 1 kg cart at 10 m/s sticks to a still 4 kg cart. How fast do they go?",
+   "answer": 2,
+   "explain": "10 ÷ 5 kg = 2.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "A more powerful engine always does more work.",
+   "answer": false,
+   "explain": "It can do work faster. How much it does depends on how long it runs.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

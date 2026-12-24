@@ -1,0 +1,591 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bend",
+   "type": "scene",
+   "title": "Too fast into the bend",
+   "alt": "A curved road from above. A car leaves it in a straight line.",
+   "items": [
+    {
+     "id": "rd",
+     "shape": "path",
+     "d": "M60 60A170 170 0 0 1 230 230",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 60,
+     "y": 60,
+     "r": 9,
+     "color": "sand"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M160 92L300 148",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 40,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A sign says 25 for this bend. Seen from above, the car needs to follow the curve.",
+     "set": {
+      "c": {
+       "x": 145,
+       "y": 83
+      }
+     }
+    },
+    {
+     "md": "Take it at 50 and the car leaves the road, in a **straight line**. Would it have been enough to go a bit slower?",
+     "set": {
+      "st": {
+       "o": 1
+      },
+      "c": {
+       "x": 290,
+       "y": 144
+      },
+      "t": {
+       "text": "50 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "string",
+   "type": "scene",
+   "title": "Turning takes a force",
+   "alt": "A ball whirled on a string. The string pulls inward. When it breaks, the ball flies off straight.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M66 130a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 150,
+     "y": 130,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "sg",
+     "shape": "path",
+     "d": "M150 130V46",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 150,
+     "y": 46,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 164,
+     "y": 46,
+     "to": [
+      80,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 150,
+     "y": 60,
+     "to": [
+      0,
+      44
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 254,
+     "y": 51,
+     "text": "speed",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 162,
+     "y": 90,
+     "text": "pull",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Whirl a ball on a string. Its speed is steady, but its **direction** keeps changing. That takes a force, just like speeding up does."
+    },
+    {
+     "md": "The string supplies it, pulling **inward**, toward the middle of the circle. Any inward force that bends a path is called **centripetal**.",
+     "set": {
+      "t": {
+       "text": "inward, always"
+      }
+     }
+    },
+    {
+     "md": "Cut the string, and nothing pulls anymore. The ball leaves in a **straight line**, the way it was already going.",
+     "set": {
+      "sg": {
+       "o": 0
+      },
+      "f": {
+       "o": 0
+      },
+      "fl": {
+       "o": 0
+      },
+      "b": {
+       "x": 290
+      },
+      "v": {
+       "o": 0
+      },
+      "vl": {
+       "o": 0
+      },
+      "t": {
+       "text": "no pull, no turn"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "type": "choice",
+   "prompt": "You whirl a ball around your head and let go. Which way does it fly?",
+   "options": [
+    "Straight on, the way it was moving",
+    "Straight out, away from your head",
+    "On around a wider and wider curve"
+   ],
+   "answer": 0,
+   "explain": "With no pull it just keeps its direction at that instant.",
+   "feedback": [
+    null,
+    "It feels like that in your hand, but nothing ever pushed it outward.",
+    "Curving needs a force, and there isn't one now."
+   ],
+   "pic": {
+    "scene": "string",
+    "frame": 1,
+    "set": {
+     "t": {
+      "text": ""
+     }
+    }
+   },
+   "after": {
+    "sg": {
+     "o": 0
+    },
+    "f": {
+     "o": 0
+    },
+    "fl": {
+     "o": 0
+    },
+    "v": {
+     "o": 0
+    },
+    "vl": {
+     "o": 0
+    },
+    "b": {
+     "x": 290
+    }
+   }
+  },
+  {
+   "id": "need",
+   "type": "scene",
+   "title": "How much force a bend needs",
+   "alt": "The force needed in a bend: mass times speed squared divided by the radius.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "force = mass × speed² ÷ radius",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 100,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On the road, the string is the tires' **grip**. A heavier car, a higher speed or a tighter bend all need more of it."
+    },
+    {
+     "md": "A 1,000 kg car at 10 m/s in a bend of radius 50 meters: 1,000 × 100 ÷ 50 = **2,000 newtons**.",
+     "set": {
+      "a": {
+       "text": "1,000 × 10² ÷ 50"
+      },
+      "b": {
+       "text": "= 2,000 N"
+      }
+     }
+    },
+    {
+     "md": "At 20 m/s, speed squared is 400, not 100. Now it needs **8,000**: four times the grip. On a wet road, tires may only have 5,000.",
+     "set": {
+      "c": {
+       "text": "1,000 × 20² ÷ 50"
+      },
+      "d": {
+       "text": "= 8,000 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grip",
+   "type": "input",
+   "prompt": "A bend needs **{=f} N** of grip at 20 mph. How much does it need at **{=20*k} mph**?",
+   "answer": "=f*k*k",
+   "explain": "{=k} times the speed needs {=k} × {=k} = {=k*k} times the force.",
+   "vars": {
+    "f": [
+     1000,
+     2000
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=f*k",
+     "feedback": "The force goes with the speed squared."
+    }
+   ]
+  },
+  {
+   "id": "force",
+   "type": "input",
+   "prompt": "A **{=m} kg** cart takes a bend of radius **10 meters** at **5 m/s**. How much inward force does it need? (5 squared is 25.)",
+   "answer": "=m*2.5",
+   "explain": "{=m} × 25 ÷ 10 = {=m*2.5} N.",
+   "vars": {
+    "m": [
+     40,
+     100,
+     200
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "bank",
+   "type": "scene",
+   "title": "Let the road do the turning",
+   "alt": "A car on a tilted track. The road's push leans inward.",
+   "items": [
+    {
+     "id": "rd",
+     "shape": "path",
+     "d": "M60 214L290 214L290 130Z",
+     "color": "slate",
+     "o": 0.8
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 152,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "rot": -20
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 170,
+     "y": 152,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "rot": -20
+    },
+    {
+     "id": "n",
+     "shape": "arrow",
+     "x": 164,
+     "y": 134,
+     "to": [
+      -32,
+      -88
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "i",
+     "shape": "arrow",
+     "x": 164,
+     "y": 134,
+     "to": [
+      -44,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 86,
+     "y": 118,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Racetracks and fast ramps are tilted into the bend. That's called **banking**."
+    },
+    {
+     "md": "On a slope, the road pushes straight out from its surface, so part of its push points **inward**. The road helps turn the car, even with little grip.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "i": {
+       "o": 1
+      },
+      "t": {
+       "text": "inward"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "type": "choice",
+   "prompt": "Why does a cyclist lean into a turn?",
+   "options": [
+    "So the ground's push points partly inward",
+    "So their weight pulls them around the bend",
+    "So the tires press down harder on the road"
+   ],
+   "answer": 0,
+   "explain": "Same as banking. Standing upright, the grip would tip them over outward.",
+   "feedback": [
+    null,
+    "Weight only pulls straight down.",
+    "They press just as hard as before."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "To go around a bend, something must be pushed {{inward}}. The force needed grows with the speed {{squared}}, and with a {{tighter}} bend.",
+   "distractors": [
+    "outward",
+    "longer"
+   ],
+   "explain": "Force = mass × speed² ÷ radius.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The 25 mph bend at 50 mph: how much more grip does the car need?",
+   "options": [
+    "4 times as much",
+    "2 times as much",
+    "25 newtons more"
+   ],
+   "answer": 0,
+   "explain": "Twice the speed, 2 × 2 = 4 times the force. If the tires can't give it, the car goes straight on.",
+   "feedback": [
+    null,
+    "Speed counts twice over.",
+    "It depends on the car and the bend, and grows with the square."
+   ],
+   "review": false,
+   "label": "Back to the bend"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A washing machine's spin gets clothes dry because…",
+   "options": [
+    "the drum turns the clothes, but water leaves by the holes",
+    "spinning heats up the water and dries it off",
+    "a strong outward force squeezes the clothes"
+   ],
+   "answer": 0,
+   "explain": "The drum wall pushes the clothes inward. At the holes nothing pushes the water, so it goes straight on, and out.",
+   "feedback": [
+    null,
+    "It stays about as cool as it was.",
+    "It feels that way, but the drum pushes **in** on them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A car going around a bend at a steady 30 mph is accelerating.",
+   "answer": true,
+   "explain": "Its direction is changing, and that takes a force.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A bend needs 3,000 N at 15 mph. How much at 30 mph?",
+   "answer": 12000,
+   "explain": "4 × 3,000.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "What supplies the inward force that keeps the Moon circling the Earth?",
+   "options": [
+    "Earth's gravity",
+    "The Moon's speed",
+    "Air resistance"
+   ],
+   "answer": 0,
+   "explain": "Gravity is the string.",
+   "feedback": [
+    null,
+    "Speed alone would carry it off in a straight line.",
+    "There's no air out there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which bend is safest at the same speed?",
+   "options": [
+    "A wide one with a large radius",
+    "A tight one with a small radius",
+    "They're equal at the same speed"
+   ],
+   "answer": 0,
+   "explain": "Dividing by a bigger radius leaves a smaller force.",
+   "feedback": [
+    null,
+    "Tight bends need the most grip.",
+    "The radius counts too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "In a car turning left, you feel thrown to the right. What's really happening?",
+   "options": [
+    "You go straight while the car turns",
+    "A force pushes you to the right",
+    "Your weight shifts to the right side"
+   ],
+   "answer": 0,
+   "explain": "The door then pushes you left, around the bend.",
+   "feedback": [
+    null,
+    "Nothing pushes you right. The car moves left under you.",
+    "Weight points down."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

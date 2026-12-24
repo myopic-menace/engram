@@ -1,0 +1,678 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "iss",
+   "type": "scene",
+   "title": "250 miles up",
+   "alt": "The space station circling the Earth.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M96 150a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z",
+     "color": "deep"
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M74 150a96 96 0 1 0 192 0a96 96 0 1 0 -192 0Z",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 170,
+     "y": 54,
+     "d": "M-5 -5H5Q7 -5 7 -3V3Q7 5 5 5H-5Q-7 5 -7 3V-3Q-7 -5 -5 -5ZM-23 -3H-11Q-10 -3 -10 -2V2Q-10 3 -11 3H-23Q-24 3 -24 2V-2Q-24 -3 -23 -3ZM11 -3H23Q24 -3 24 -2V2Q24 3 23 3H11Q10 3 10 2V-2Q10 -3 11 -3Z",
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 154,
+     "text": "Earth",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "The space station flies 250 miles up. Gravity there is still about 90% as strong as here."
+    },
+    {
+     "md": "It has flown since 1998, with only small nudges from its engines. So why doesn't it fall down?",
+     "set": {
+      "s": {
+       "x": 266,
+       "y": 150,
+       "rot": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cannon",
+   "type": "scene",
+   "title": "Newton's cannon",
+   "alt": "A cannon on a very high mountain. A slow ball lands nearby, a faster one lands farther, and a very fast one goes all the way around.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M80 190a90 90 0 1 0 180 0a90 90 0 1 0 -180 0Z",
+     "color": "deep"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M156 104L170 74L184 104Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M170 74Q206 76 222 116",
+     "color": "sand",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M170 74Q262 82 259 176",
+     "color": "sand",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M54 190a116 116 0 1 0 232 0a116 116 0 1 0 -232 0Z",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 170,
+     "y": 74,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 36,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Newton imagined a cannon on a mountain so high that there's no air. Fire it gently, and the ball curves down and lands.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "k": {
+       "x": 222,
+       "y": 116
+      },
+      "t": {
+       "text": "slow"
+      }
+     }
+    },
+    {
+     "md": "Fire faster and it lands farther away. And notice: the ground **curves away** beneath it.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "k": {
+       "x": 259,
+       "y": 176
+      },
+      "t": {
+       "text": "faster"
+      }
+     }
+    },
+    {
+     "md": "Fire fast enough, and the ground curves away just as fast as the ball falls. It keeps falling, and never lands. That's an **orbit**.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "k": {
+       "x": 286,
+       "y": 190
+      },
+      "t": {
+       "text": "17,500 mph"
+      }
+     }
+    }
+   ],
+   "h": 320
+  },
+  {
+   "id": "falling",
+   "type": "choice",
+   "prompt": "Is the space station falling?",
+   "options": [
+    "Yes, all the time, around the Earth",
+    "No, its engines are holding it up",
+    "No, gravity doesn't reach up there"
+   ],
+   "answer": 0,
+   "explain": "Falling and missing. That's also why everyone inside floats.",
+   "feedback": [
+    null,
+    "The engines are off nearly all the time.",
+    "It's 90% as strong. Without it the station would fly off straight."
+   ],
+   "pic": {
+    "scene": "iss",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "stop",
+   "type": "choice",
+   "prompt": "What would happen if the station suddenly stopped moving sideways?",
+   "options": [
+    "It would drop straight to Earth",
+    "It would hang there in place",
+    "It would drift off into space"
+   ],
+   "answer": 0,
+   "explain": "Sideways speed is what keeps it missing the ground.",
+   "feedback": [
+    null,
+    "Gravity would still pull.",
+    "Nothing pushes it away from Earth."
+   ]
+  },
+  {
+   "id": "inv",
+   "type": "scene",
+   "title": "How gravity fades",
+   "alt": "Gravity at 1 Earth radius from the center is 10, at 2 it is 2.5, at 3 about 1.1.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 118H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "5",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "distance from Earth's center, in Earth radii",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "pull on 1 kg, in N",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M119 16L124.2 43.5L129.3 65.7L134.5 84.1L139.7 99.3L144.9 112.1L150.1 123L155.2 132.3L160.4 140.3L165.6 147.3L170.8 153.4L175.9 158.8L181.1 163.5L186.3 167.7L191.4 171.5L196.6 174.8L201.8 177.9L207 180.6L212.2 183.1L217.3 185.3L222.5 187.4L227.7 189.2L232.8 191L238 192.5L243.2 194L248.4 195.3L253.6 196.6L258.7 197.7L263.9 198.8L269.1 199.8L274.2 200.7L279.4 201.5L284.6 202.4L289.8 203.1L294.9 203.8L300.1 204.5L305.3 205.1L310.5 205.7L315.7 206.2L320.8 206.8L326 207.2",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 119,
+     "y": 16,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 188,
+     "y": 169,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 257,
+     "y": 197.3,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 129,
+     "y": 32,
+     "text": "surface: 10",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 196,
+     "y": 159,
+     "text": "2.5",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 261,
+     "y": 185.6,
+     "text": "1.1",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Gravity reaches out forever, but it fades. At the surface, one Earth radius (about 4,000 miles) from the center, it pulls with 10 newtons per kilogram."
+    },
+    {
+     "md": "**Twice** as far from the center: a **quarter**, 2.5. Three times as far: a ninth.",
+     "set": {
+      "p2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "p3": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So the pull goes down with the distance **squared**. The station is only 250 miles above 4,000, so it hardly notices.",
+     "set": {
+      "cv": {
+       "o": 1
+      }
+     },
+     "more": "Think of paint sprayed from a can. Twice as far away it covers 2 × 2 = 4 times the area, so it's a quarter as thick. Gravity, light and sound all spread this way.",
+     "ask": "Why squared?"
+    }
+   ]
+  },
+  {
+   "id": "inv-q",
+   "type": "input",
+   "prompt": "At Earth's surface you weigh **{=w} N**. What would you weigh **{=k} times** as far from Earth's center?",
+   "answer": "=w/(k*k)",
+   "explain": "{=k} × {=k} = {=k*k} times weaker: {=w} ÷ {=k*k} = {=w/(k*k)}.",
+   "vars": {
+    "w": [
+     720,
+     3600
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=w/k",
+     "feedback": "Gravity fades with the distance squared."
+    }
+   ]
+  },
+  {
+   "id": "high",
+   "type": "scene",
+   "title": "Higher is slower",
+   "alt": "Three orbits: the station takes 90 minutes, GPS 12 hours, TV satellites 24 hours.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M144 130a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z",
+     "color": "deep"
+    },
+    {
+     "id": "o0",
+     "shape": "path",
+     "d": "M137 130a33 33 0 1 0 66 0a33 33 0 1 0 -66 0Z",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 203,
+     "y": 130,
+     "r": 5,
+     "color": "sand"
+    },
+    {
+     "id": "o1",
+     "shape": "path",
+     "d": "M102 130a68 68 0 1 0 136 0a68 68 0 1 0 -136 0Z",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 238,
+     "y": 130,
+     "r": 5,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "o2",
+     "shape": "path",
+     "d": "M70 130a100 100 0 1 0 200 0a100 100 0 1 0 -200 0Z",
+     "color": "mint",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 270,
+     "y": 130,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 252,
+     "text": "station: 90 minutes a lap",
+     "size": 15,
+     "color": "sand"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Close to Earth the pull is strong, so you must fly fast to keep missing. The station laps the planet in **90 minutes**."
+    },
+    {
+     "md": "Farther out the pull is weaker, so the right speed is slower, and the loop is longer. GPS satellites take 12 hours.",
+     "set": {
+      "o1": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "t": {
+       "text": "GPS: 12 hours a lap"
+      }
+     }
+    },
+    {
+     "md": "At 22,000 miles up a lap takes exactly **a day**. The satellite keeps pace with the turning Earth and seems to hang still. That's where TV dishes point.",
+     "set": {
+      "o2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "t": {
+       "text": "TV satellites: 24 hours a lap"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dish",
+   "type": "choice",
+   "prompt": "Why can a satellite dish be bolted in place and still work?",
+   "options": [
+    "Its satellite circles once a day, like Earth",
+    "Its satellite stands still, out of gravity's reach",
+    "Its satellite follows the dish's signal around"
+   ],
+   "answer": 0,
+   "explain": "Both turn once a day, so the direction never changes.",
+   "feedback": [
+    null,
+    "If it stood still, it would fall.",
+    "Satellites can't steer after each dish."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An orbit is falling while moving {{sideways}} fast enough to keep missing. Twice as far from the center, gravity is a {{quarter}} as strong.",
+   "distractors": [
+    "upward",
+    "half"
+   ],
+   "explain": "Falling around, not falling down.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why doesn't the space station fall down?",
+   "options": [
+    "It falls, but keeps missing the Earth",
+    "It's too high up for gravity to work",
+    "It's too light for gravity to pull down"
+   ],
+   "answer": 0,
+   "explain": "17,500 miles per hour sideways: it falls around the curve.",
+   "feedback": [
+    null,
+    "90% as strong up there.",
+    "It has the mass of a loaded jumbo jet."
+   ],
+   "review": false,
+   "label": "Back to the station"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "What keeps the Moon from flying off into space?",
+   "options": [
+    "Earth's gravity bends its path",
+    "Its own weight holds it down",
+    "The Sun pushes it back again"
+   ],
+   "answer": 0,
+   "explain": "And its sideways speed keeps it from falling in.",
+   "feedback": [
+    null,
+    "Weight is gravity's pull. There's no “down” holding it.",
+    "The Sun pulls. It doesn't push."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A probe feels 400 N of gravity. It moves to twice the distance. How many newtons now?",
+   "answer": 100,
+   "explain": "A quarter.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "A rocket only has to go up to get into orbit.",
+   "answer": false,
+   "explain": "Straight up, it comes straight back. Most of the fuel goes into sideways speed.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A lamp lights a page. Move it 3 times as far away, and the page gets…",
+   "options": [
+    "a ninth of the light",
+    "a third of the light",
+    "a sixth of the light"
+   ],
+   "answer": 0,
+   "explain": "The same spreading rule: 3 × 3 = 9.",
+   "feedback": [
+    null,
+    "The light spreads in two directions.",
+    "Multiply 3 by 3, don't double it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "The station needs a small push every month or so because…",
+   "options": [
+    "a trace of air slows it down",
+    "its gravity slowly runs out",
+    "the Sun's light pulls it down"
+   ],
+   "answer": 0,
+   "explain": "Even 250 miles up there's a little air, enough to drag it lower.",
+   "feedback": [
+    null,
+    "Gravity doesn't run out.",
+    "Sunlight has almost no effect on it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which satellite moves faster?",
+   "options": [
+    "One close to the Earth",
+    "One far from the Earth",
+    "They all move alike"
+   ],
+   "answer": 0,
+   "explain": "Stronger pull, faster fall, so it needs more speed to keep missing.",
+   "feedback": [
+    null,
+    "Far ones take their time.",
+    "Each height has its own speed."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,648 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pylon",
+   "type": "scene",
+   "title": "Why so dangerous?",
+   "alt": "A row of tall pylons carrying wires across the country at 400,000 volts.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 70,
+     "y": 80,
+     "d": "M-24 130L-8 0H8L24 130M-34 26H34M-28 50H28M-18 90H18M-20 100L14 50M20 100L-14 50",
+     "color": "slate",
+     "line": 4,
+     "s": 1
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 200,
+     "y": 80,
+     "d": "M-24 130L-8 0H8L24 130M-34 26H34M-28 50H28M-18 90H18M-20 100L14 50M20 100L-14 50",
+     "color": "slate",
+     "line": 4,
+     "s": 0.7
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 300,
+     "y": 80,
+     "d": "M-24 130L-8 0H8L24 130M-34 26H34M-28 50H28M-18 90H18M-20 100L14 50M20 100L-14 50",
+     "color": "slate",
+     "line": 4,
+     "s": 0.5
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M36 106Q110 130 176 98Q230 112 285 92M104 106Q160 130 224 98Q270 108 315 92",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "400,000 volts",
+     "size": 20,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your outlet gives 120 volts. The lines from the power plant carry 400,000: deadly from meters away, and they need giant towers."
+    },
+    {
+     "md": "Nobody uses 400,000 volts for anything. It gets turned down again before it reaches you. So why bother?"
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "scene",
+   "title": "Two ways to send the same power",
+   "alt": "One megawatt sent as 1,000 volts and 1,000 amps, or as 100,000 volts and 10 amps.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M34 56H306Q316 56 316 66V102Q316 112 306 112H34Q24 112 24 102V66Q24 56 34 56Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 90,
+     "y": 90,
+     "text": "1,000 V",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 158,
+     "y": 90,
+     "text": "×",
+     "size": 18
+    },
+    {
+     "id": "c0",
+     "shape": "text",
+     "x": 214,
+     "y": 90,
+     "text": "1,000 A",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "e0",
+     "shape": "text",
+     "x": 284,
+     "y": 90,
+     "text": "1 MW",
+     "size": 14,
+     "anchor": "middle"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M34 140H306Q316 140 316 150V186Q316 196 306 196H34Q24 196 24 186V150Q24 140 34 140Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 90,
+     "y": 174,
+     "text": "100,000 V",
+     "size": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 158,
+     "y": 174,
+     "text": "×",
+     "size": 18,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 214,
+     "y": 174,
+     "text": "10 A",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "text",
+     "x": 284,
+     "y": 174,
+     "text": "1 MW",
+     "size": 14,
+     "anchor": "middle",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Power is volts × amps. A megawatt for a small town could go out as 1,000 volts and 1,000 amps."
+    },
+    {
+     "md": "Or at **100 times** the voltage, with a **hundredth** of the current. Same power delivered.",
+     "set": {
+      "v1": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "e1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 0.45
+      }
+     }
+    },
+    {
+     "md": "But wires heat up with the **current squared**. A hundredth of the current wastes 100 × 100 = **10,000 times** less.",
+     "set": {
+      "t": {
+       "text": "loss in the wire: 10,000 times less"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "amps",
+   "type": "input",
+   "prompt": "A town needs **{=p*100},000 watts**. The line runs at **{=v},000 volts**. How many amps?",
+   "answer": "=p*100/v",
+   "explain": "{=p*100},000 ÷ {=v},000 = {=p*100/v}.",
+   "vars": {
+    "p": [
+     2,
+     4,
+     6
+    ],
+    "v": [
+     10,
+     20
+    ]
+   },
+   "unit": "amps"
+  },
+  {
+   "id": "loss",
+   "type": "input",
+   "prompt": "You raise a line's voltage **{=k} times**, for the same power. By how many times does the loss in the wire shrink?",
+   "answer": "=k*k",
+   "explain": "Current falls {=k} times, and loss goes with the current squared: {=k} × {=k} = {=k*k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=k",
+     "feedback": "That's the current. Loss goes with its square."
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "type": "scene",
+   "title": "Up, across, down",
+   "alt": "Power plant at 20,000 volts, stepped up to 400,000, down to 13,000 for the street and 240/120 at the house.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M14 168L76 168L92 50L166 50L182 158L244 158L260 214L326 214",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 44,
+     "y": 156,
+     "text": "20,000 V",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "m0",
+     "shape": "text",
+     "x": 44,
+     "y": 190,
+     "text": "plant",
+     "size": 14
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 128,
+     "y": 38,
+     "text": "400,000 V",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 128,
+     "y": 72,
+     "text": "long line",
+     "size": 14
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 222,
+     "y": 146,
+     "text": "13,000 V",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 222,
+     "y": 180,
+     "text": "street",
+     "size": 14
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 292,
+     "y": 202,
+     "text": "120 V",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "m3",
+     "shape": "text",
+     "x": 292,
+     "y": 236,
+     "text": "home",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "So the voltage goes **up** as soon as power leaves the plant, stays high for the long trip, and comes **down** in steps near you."
+    },
+    {
+     "md": "The gray cans on street poles do the last step. They're **transformers**, and they work only with current that keeps changing direction. That's why the grid runs on AC. More on that in the next unit."
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "type": "choice",
+   "prompt": "Why hang high-voltage lines so high and far apart?",
+   "options": [
+    "Air must keep them from sparking over",
+    "Air up there is much colder and drier",
+    "Wire weighs a bit less up on a tower"
+   ],
+   "answer": 0,
+   "explain": "The higher the voltage, the farther a spark can jump.",
+   "feedback": [
+    null,
+    "A few degrees at most.",
+    "Not enough to matter."
+   ]
+  },
+  {
+   "id": "bal",
+   "type": "scene",
+   "title": "No warehouse",
+   "alt": "Supply and demand on a balance: they must match every second.",
+   "items": [
+    {
+     "id": "scst",
+     "shape": "path",
+     "d": "M144 208L196 208L175 90L165 90Z",
+     "color": "slate"
+    },
+    {
+     "id": "scbm",
+     "shape": "path",
+     "x": 170,
+     "y": 90,
+     "d": "M-104 0H104",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "scLh",
+     "shape": "path",
+     "x": 66,
+     "y": 90,
+     "d": "M0 0L-31.0 44M0 0L31.0 44",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scLp",
+     "shape": "path",
+     "x": 66,
+     "y": 90,
+     "d": "M-33.5 44H33.5Q37 44 37 47.5V47.5Q37 51 33.5 51H-33.5Q-37 51 -37 47.5V47.5Q-37 44 -33.5 44Z",
+     "color": "slate"
+    },
+    {
+     "id": "scRh",
+     "shape": "path",
+     "x": 274,
+     "y": 90,
+     "d": "M0 0L-31.0 44M0 0L31.0 44",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scRp",
+     "shape": "path",
+     "x": 274,
+     "y": 90,
+     "d": "M-33.5 44H33.5Q37 44 37 47.5V47.5Q37 51 33.5 51H-33.5Q-37 51 -37 47.5V47.5Q-37 44 -33.5 44Z",
+     "color": "slate"
+    },
+    {
+     "id": "scpv",
+     "shape": "ball",
+     "x": 170,
+     "y": 90,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M-24 -17H24Q30 -17 30 -11V11Q30 17 24 17H-24Q-30 17 -30 11V-11Q-30 -17 -24 -17Z",
+     "color": "amber",
+     "x": 66,
+     "y": 117
+    },
+    {
+     "id": "u",
+     "shape": "path",
+     "d": "M-24 -17H24Q30 -17 30 -11V11Q30 17 24 17H-24Q-30 17 -30 11V-11Q-30 -17 -24 -17Z",
+     "color": "sky",
+     "x": 274,
+     "y": 117
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 172,
+     "text": "made",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 274,
+     "y": 172,
+     "text": "used",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "must match, every second",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The grid holds almost no energy itself. What's made each second must match what's used each second."
+    },
+    {
+     "md": "Too much use, and every generator in the land slows a hair. Operators watch that number, 60 turns a second, and call in more plants or batteries.",
+     "set": {
+      "scbm": {
+       "rot": 9
+      },
+      "scLh": {
+       "x": 67.3,
+       "y": 73.7
+      },
+      "scLp": {
+       "x": 67.3,
+       "y": 73.7
+      },
+      "g": {
+       "x": 67.3,
+       "y": 100.7
+      },
+      "scRh": {
+       "x": 272.7,
+       "y": 106.3
+      },
+      "scRp": {
+       "x": 272.7,
+       "y": 106.3
+      },
+      "u": {
+       "x": 272.7,
+       "y": 133.3
+      },
+      "t": {
+       "text": "using more than is made: it slows down"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "What do big batteries do for a grid with lots of solar power?",
+   "options": [
+    "Move daytime energy to the evening",
+    "Make extra energy out of sunlight",
+    "Raise the voltage of the long lines"
+   ],
+   "answer": 0,
+   "explain": "Supply and demand must match at every moment, and the sun doesn't know when you cook.",
+   "feedback": [
+    null,
+    "They store it. They even lose a little.",
+    "Transformers do that."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "For the same power, more {{volts}} means fewer {{amps}}. Loss in the wire goes with the current {{squared}}, so long lines use high voltage.",
+   "distractors": [
+    "ohms",
+    "watts",
+    "doubled"
+   ],
+   "explain": "Up for the trip, down for the outlet.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why do long lines run at 400,000 volts?",
+   "options": [
+    "To waste less energy as heat in the wires",
+    "To make the electricity travel much faster",
+    "To scare people off from climbing towers"
+   ],
+   "answer": 0,
+   "explain": "At 120 volts, a line from a distant plant would lose nearly everything.",
+   "feedback": [
+    null,
+    "It moves at nearly light speed anyway.",
+    "A bonus at best."
+   ],
+   "review": false,
+   "label": "Back to the pylons"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A line sends 100,000 W at 1,000 V. How many amps?",
+   "answer": 100,
+   "explain": "100,000 ÷ 1,000.",
+   "unit": "amps",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Same line, same power, but 10 times the voltage. Loss in the wire is…",
+   "options": [
+    "a hundredth",
+    "a tenth",
+    "ten times"
+   ],
+   "answer": 0,
+   "explain": "A tenth of the current, squared.",
+   "feedback": [
+    null,
+    "That's the current.",
+    "It goes down, not up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Making the wires thicker also cuts the loss.",
+   "answer": true,
+   "explain": "Less resistance. But thick wire is heavy and costly, so raising the voltage is cheaper.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "An electric car charges faster at 800 V than at 400 V with the same cable because…",
+   "options": [
+    "more power fits the same current",
+    "more current fits the same wire",
+    "the battery becomes much lighter"
+   ],
+   "answer": 0,
+   "explain": "Watts = volts × amps. The cable limits the amps.",
+   "feedback": [
+    null,
+    "The current is what's held the same.",
+    "Its weight doesn't change."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "On a hot summer evening everyone runs the air conditioner. What must happen?",
+   "options": [
+    "More power must be made at once",
+    "The wires must be cooled with water",
+    "The voltage must fall to about half"
+   ],
+   "answer": 0,
+   "explain": "Supply must follow demand within seconds.",
+   "feedback": [
+    null,
+    "They cool in the air.",
+    "Your lights would dim badly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "What wastes energy in a power line?",
+   "options": [
+    "Its resistance",
+    "Its height",
+    "Its color"
+   ],
+   "answer": 0,
+   "explain": "It turns current into heat.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

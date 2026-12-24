@@ -1,0 +1,604 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "crane",
+   "type": "scene",
+   "title": "A crane in the sky",
+   "alt": "A tower crane with a long arm carrying a load, and a short arm with a concrete block.",
+   "items": [
+    {
+     "id": "tw",
+     "shape": "path",
+     "d": "M130 70H140Q142 70 142 72V218Q142 220 140 220H130Q128 220 128 218V72Q128 70 130 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "jb",
+     "shape": "path",
+     "d": "M43 62H317Q320 62 320 65V69Q320 72 317 72H43Q40 72 40 69V65Q40 62 43 62Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 222H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "d": "M135 40L60 62M135 40L280 62",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "d": "M48 72H76Q80 72 80 76V102Q80 106 76 106H48Q44 106 44 102V76Q44 72 48 72Z",
+     "color": "sand"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 250,
+     "y": 150,
+     "d": "M-11 -17H11Q17 -17 17 -11V11Q17 17 11 17H-11Q-17 17 -17 11V-11Q-17 -17 -11 -17Z",
+     "color": "mint"
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "d": "M250 72V134",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 236,
+     "y": 206,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A tower crane lifts a heavy load at the end of a long arm. It stands on one thin tower."
+    },
+    {
+     "md": "Why doesn't it tip over? The secret is the ugly concrete block on the **other** side.",
+     "set": {
+      "t": {
+       "text": "why not over?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "saw",
+   "type": "scene",
+   "title": "A seesaw's rule",
+   "alt": "A seesaw. A child of 200 newtons at 3 meters balances an adult of 600 newtons at 1 meter.",
+   "items": [
+    {
+     "id": "pv",
+     "shape": "path",
+     "d": "M170 176L150 214L190 214Z",
+     "color": "white"
+    },
+    {
+     "id": "bm",
+     "shape": "path",
+     "x": 170,
+     "y": 172,
+     "d": "M-136 -5H136Q140 -5 140 -1V1Q140 5 136 5H-136Q-140 5 -140 1V-1Q-140 -5 -136 -5Z",
+     "color": "slate",
+     "rot": -8
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 50,
+     "y": 165,
+     "r": 18,
+     "color": "sky",
+     "text": "200",
+     "size": 13
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 210,
+     "y": 140,
+     "r": 26,
+     "color": "sand",
+     "text": "600",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 110,
+     "y": 208,
+     "text": "3 m",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 214,
+     "y": 208,
+     "text": "",
+     "size": 15,
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A child weighing 200 newtons sits 3 meters from the middle of a seesaw. Down it goes: a torque of 200 × 3 = **600**."
+    },
+    {
+     "md": "An adult weighs 600. Sitting just **1 meter** from the middle, they make 600 × 1 = 600 the other way. It balances.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "bm": {
+       "rot": 0
+      },
+      "a": {
+       "y": 148
+      },
+      "r": {
+       "text": "1 m"
+      },
+      "t": {
+       "text": "200 × 3 = 600 × 1"
+      },
+      "t2": {
+       "text": "torque left = torque right"
+      }
+     }
+    },
+    {
+     "md": "That's the rule for anything that mustn't tip: the torques on both sides must be **equal**. Weights don't have to be."
+    }
+   ]
+  },
+  {
+   "id": "seesaw",
+   "type": "input",
+   "prompt": "A **{=w} N** child sits **{=2*d} meters** from the middle. How far from the middle must a **{=2*w} N** adult sit to balance?",
+   "answer": "=d",
+   "explain": "{=w} × {=2*d} = {=2*w*d}. And {=2*w} × {=d} is the same.",
+   "vars": {
+    "w": [
+     200,
+     300,
+     400
+    ],
+    "d": [
+     1,
+     1.5,
+     2
+    ]
+   },
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": "=4*d",
+     "feedback": "The heavier one sits closer, not farther."
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "type": "scene",
+   "title": "Balancing the crane",
+   "alt": "The crane's load of 20,000 newtons at 30 meters is balanced by a block of 60,000 at 10.",
+   "items": [
+    {
+     "id": "tw",
+     "shape": "path",
+     "d": "M130 70H140Q142 70 142 72V218Q142 220 140 220H130Q128 220 128 218V72Q128 70 130 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "jb",
+     "shape": "path",
+     "d": "M43 62H317Q320 62 320 65V69Q320 72 317 72H43Q40 72 40 69V65Q40 62 43 62Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 222H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "d": "M135 40L60 62M135 40L280 62",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "d": "M48 72H76Q80 72 80 76V102Q80 106 76 106H48Q44 106 44 102V76Q44 72 48 72Z",
+     "color": "sand"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 250,
+     "y": 150,
+     "d": "M-11 -17H11Q17 -17 17 -11V11Q17 17 11 17H-11Q-17 17 -17 11V-11Q-17 -17 -11 -17Z",
+     "color": "mint"
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "d": "M250 72V134",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 62,
+     "y": 128,
+     "text": "60,000 N",
+     "size": 13,
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 186,
+     "text": "20,000 N",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 236,
+     "y": 214,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Load: 20,000 newtons, 30 meters out. Torque: 600,000."
+    },
+    {
+     "md": "Block: 60,000 newtons, 10 meters out the other way. Torque: 600,000. **Balanced**, right over the tower.",
+     "set": {
+      "t": {
+       "text": "600,000 each way"
+      }
+     }
+    },
+    {
+     "md": "Out at the tip the same load makes more torque. So a crane can lift **less** the farther out it reaches.",
+     "set": {
+      "ld": {
+       "x": 306
+      },
+      "cb": {
+       "x": 56
+      },
+      "b": {
+       "x": 296
+      },
+      "t": {
+       "text": "too much out here",
+       "x": 226
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "type": "input",
+   "prompt": "A crane can lift **{=k*1000} kg** at **10 meters**. How much can it lift at **{=10*r} meters**?",
+   "answer": "=k*1000/r",
+   "explain": "{=r} times the arm, so 1/{=r} of the load.",
+   "vars": {
+    "k": [
+     6,
+     12
+    ],
+    "r": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "kg"
+  },
+  {
+   "id": "cg",
+   "type": "scene",
+   "title": "The balance point",
+   "alt": "A tall box tilting. While the center of gravity is above its base it rocks back; past the edge it falls.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 210H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 140,
+     "y": 208,
+     "d": "M6 -130H54Q60 -130 60 -124V-6Q60 0 54 0H6Q0 0 0 -6V-124Q0 -130 6 -130Z",
+     "color": "sand"
+    },
+    {
+     "id": "cg",
+     "shape": "ball",
+     "x": 170,
+     "y": 143,
+     "r": 7,
+     "color": "coral"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "x": 170,
+     "y": 148,
+     "d": "M0 0V60",
+     "color": "coral",
+     "line": 2
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 270,
+     "y": 60,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "All of a thing's weight acts as if it sat at one point: the **center of gravity**. For a box, it's in the middle."
+    },
+    {
+     "md": "Tilt it. While that point is still **above the base**, the weight pulls it back.",
+     "set": {
+      "bx": {
+       "x": 141.8,
+       "y": 193.5,
+       "rot": 14
+      },
+      "cg": {
+       "x": 186.6,
+       "y": 137.7
+      },
+      "ln": {
+       "x": 186.6,
+       "y": 143.7
+      },
+      "t": {
+       "text": "rocks back"
+      }
+     }
+    },
+    {
+     "md": "Tilt it more, until the point passes the edge, and the weight pulls it over.",
+     "set": {
+      "bx": {
+       "x": 150.3,
+       "y": 174.4,
+       "rot": 34
+      },
+      "cg": {
+       "x": 211.5,
+       "y": 137.3
+      },
+      "ln": {
+       "x": 211.5,
+       "y": 143.3
+      },
+      "t": {
+       "text": "over it goes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stable",
+   "type": "choice",
+   "prompt": "Which is hardest to tip over?",
+   "options": [
+    "A low, wide box",
+    "A tall, wide box",
+    "A tall, narrow box"
+   ],
+   "answer": 0,
+   "explain": "A low center of gravity and a wide base need the biggest tilt before they pass the edge.",
+   "feedback": [
+    null,
+    "Its center is high, so a smaller tilt takes it past the edge.",
+    "The easiest of all to tip."
+   ]
+  },
+  {
+   "id": "ladder",
+   "type": "choice",
+   "prompt": "Why must you not lean out sideways from a ladder?",
+   "options": [
+    "Your balance point passes the ladder's feet",
+    "Your weight goes up when you lean out",
+    "The ladder gets shorter as it bends"
+   ],
+   "answer": 0,
+   "explain": "Keep your belt buckle between the rails, and it can't tip sideways.",
+   "feedback": [
+    null,
+    "You weigh the same. It's where the weight acts.",
+    "It's as long as before."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Something balances when the {{torques}} on both sides are equal. It tips when its center of {{gravity}} passes the edge of its {{base}}.",
+   "distractors": [
+    "speeds",
+    "height"
+   ],
+   "explain": "Weight × distance on one side = weight × distance on the other.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What does the concrete block on a crane do?",
+   "options": [
+    "Balances the torque of the load",
+    "Makes the tower stronger in wind",
+    "Helps the motor lift the load"
+   ],
+   "answer": 0,
+   "explain": "A big weight on a short arm against a small one on a long arm.",
+   "feedback": [
+    null,
+    "Extra weight up there wouldn't help with that.",
+    "The motor lifts the load by its cable."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "crane",
+    "frame": 0,
+    "set": {}
+   },
+   "label": "Back to the crane"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 300 N child sits 2 meters from the middle of a seesaw. What torque is that?",
+   "answer": 600,
+   "explain": "300 × 2.",
+   "unit": "N·m",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A forklift carries a heavy pallet. Where does it need extra weight?",
+   "options": [
+    "At the back",
+    "At the front",
+    "On the forks"
+   ],
+   "answer": 0,
+   "explain": "The pallet's torque tips it forward. A heavy back end holds it down.",
+   "feedback": [
+    null,
+    "That would tip it more.",
+    "That's where the load already is."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why do race cars sit so low?",
+   "options": [
+    "A low center of gravity is hard to tip",
+    "Low cars weigh less than tall ones do",
+    "Being low makes the engine stronger"
+   ],
+   "answer": 0,
+   "explain": "In a hard turn a tall van leans over. A race car stays flat.",
+   "feedback": [
+    null,
+    "Height and weight are separate.",
+    "The engine doesn't care."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A 1 meter ruler balances at its middle. A 6 N weight hangs 0.1 m from the middle. How far out must a 2 N weight hang on the other side, in meters?",
+   "answer": 0.3,
+   "explain": "6 × 0.1 = 0.6, and 0.6 ÷ 2 = 0.3.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A drawer cabinet can tip if you pull out all the drawers at once.",
+   "answer": true,
+   "explain": "The weight moves forward past the front feet. That's why cabinets come with a wall strap.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "You carry a heavy bucket in your right hand. Why do you lean left?",
+   "options": [
+    "To bring the balance point over your feet",
+    "To make the bucket weigh a little less",
+    "To give your right arm a shorter reach"
+   ],
+   "answer": 0,
+   "explain": "Otherwise you'd tip toward the bucket.",
+   "feedback": [
+    null,
+    "It weighs the same.",
+    "Your arm hangs just the same."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

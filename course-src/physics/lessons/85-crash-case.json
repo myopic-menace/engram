@@ -1,0 +1,599 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "scene",
+   "type": "scene",
+   "title": "Two stories, one road",
+   "alt": "Skid marks lead to a crashed car against a parked one.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 170H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "d": "M40 176H190",
+     "color": "white",
+     "line": 5,
+     "o": 0.6
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 216,
+     "y": 152,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "coral"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 216,
+     "y": 152,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 284,
+     "y": 152,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 284,
+     "y": 152,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M40 196H190M40 190V202M190 190V202",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 115,
+     "y": 218,
+     "text": "24 m of skid",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "“I was doing 33, officer.”",
+     "size": 17
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 90,
+     "text": "speed limit: 33 mph (15 m/s)",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A driver braked hard, skidded, and hit a parked car. He swears he kept to the limit: 15 meters a second."
+    },
+    {
+     "md": "A witness says he was flying. You have a tape measure, a scale, and physics. Who's telling the truth?"
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "type": "scene",
+   "title": "The road remembers",
+   "alt": "A test car braking from 10 meters per second skids 6 meters.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 130H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 60,
+     "y": 112,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 60,
+     "y": 112,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M96 136H150",
+     "color": "white",
+     "line": 5,
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 80,
+     "text": "10 m/s",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 123,
+     "y": 160,
+     "text": "6 m",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "same road, same tires",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You take a similar car to the same spot, brake hard from 10 meters a second, and measure: it skids **6 meters**."
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "type": "input",
+   "prompt": "On this road, a car skids 6 m from 10 m/s. Skid length goes with the speed **squared**. The accident skid is 24 m, 4 times as long. How fast was the car, in m/s?",
+   "answer": 20,
+   "explain": "4 times the skid means 2 times the speed: 2 × 2 = 4.",
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "4 times the length takes only twice the speed, since it's squared."
+    }
+   ]
+  },
+  {
+   "id": "truth",
+   "type": "choice",
+   "prompt": "He'd have reached 20 m/s at least, and he was still moving when he hit. So he was…",
+   "options": [
+    "going even faster than 20",
+    "going exactly 20",
+    "going a bit under 20"
+   ],
+   "answer": 0,
+   "explain": "The skid only shows the speed he lost before the hit.",
+   "feedback": [
+    null,
+    "There was speed left over at the end.",
+    "The leftover adds, not takes away."
+   ],
+   "review": false
+  },
+  {
+   "id": "hit",
+   "type": "scene",
+   "title": "The hit",
+   "alt": "The moving car strikes a parked one of equal mass; they slide on together.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 150H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 132,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "coral"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 90,
+     "y": 132,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 220,
+     "y": 132,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 220,
+     "y": 132,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 60,
+     "y": 90,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 95,
+     "y": 78,
+     "text": "? m/s",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "v2",
+     "shape": "arrow",
+     "x": 220,
+     "y": 90,
+     "to": [
+      40,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 240,
+     "y": 78,
+     "text": "5 m/s",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "1,500 kg each",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the hit itself. Both cars weigh 1,500 kilograms. The parked one was dragged along."
+    },
+    {
+     "md": "From the marks after the hit, the two, stuck together, slid off at **5 meters a second**. Momentum is never lost.",
+     "set": {
+      "a": {
+       "x": 172
+      },
+      "aw": {
+       "x": 172
+      },
+      "b": {
+       "x": 236
+      },
+      "bw": {
+       "x": 236
+      },
+      "v": {
+       "o": 0
+      },
+      "n": {
+       "o": 0
+      },
+      "v2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mom",
+   "type": "input",
+   "prompt": "A 1,500 kg car hits a parked 1,500 kg car. They stick and move off at 5 m/s. How fast was the first car just before the hit, in m/s?",
+   "answer": 10,
+   "explain": "Together 3,000 kg × 5 = 15,000. The first car alone had all of it: 15,000 ÷ 1,500 = 10.",
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "Twice the mass moves off, so it had twice the speed."
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "scene",
+   "title": "Add the energy, not the speed",
+   "alt": "Speeds squared add: 20 squared is 400, 10 squared is 100, total 500, so about 22 meters per second.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 26,
+     "y": 70,
+     "text": "lost in the skid: 20 × 20",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 310,
+     "y": 70,
+     "text": "400",
+     "size": 20,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 26,
+     "y": 116,
+     "text": "left at the hit: 10 × 10",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 310,
+     "y": 116,
+     "text": "100",
+     "size": 20,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 26,
+     "y": 162,
+     "text": "at the start",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 310,
+     "y": 162,
+     "text": "500",
+     "size": 20,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M240 132H314",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 18,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "So he skidded away 20 m/s worth of energy and **still** had 10 left. You can't add 20 and 10, because energy goes with the speed squared."
+    },
+    {
+     "md": "400 + 100 = 500. And 22 × 22 is about 500. He was doing about **22 meters a second**: nearly 50 mph in a 33 zone.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "t": {
+       "text": "22 m/s: 50 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "type": "choice",
+   "prompt": "Why do you add the speeds' squares, not the speeds?",
+   "options": [
+    "The brakes and the hit take away energy",
+    "The road was sloping gently to one side",
+    "The two cars weigh exactly the same"
+   ],
+   "answer": 0,
+   "explain": "Moving energy is ½ × mass × speed². It's the energy that adds up.",
+   "feedback": [
+    null,
+    "It was flat.",
+    "That's for the momentum step."
+   ]
+  },
+  {
+   "id": "react",
+   "type": "input",
+   "prompt": "Before braking, a driver needs about 1.5 seconds to react. How many meters does a car at 20 m/s cover in that time?",
+   "answer": 30,
+   "explain": "20 × 1.5.",
+   "unit": "meters"
+  },
+  {
+   "id": "limit",
+   "type": "input",
+   "prompt": "At the limit, 15 m/s, he'd have gone 22 m while reacting and skidded 14 m. The parked car was 58 m away when he saw it. How many meters short of it would he have stopped?",
+   "answer": 22,
+   "explain": "22 + 14 = 36, and 58 − 36 = 22. No crash at all.",
+   "review": false,
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 36,
+     "feedback": "That's how far he goes. How much is left of 58?"
+    }
+   ]
+  },
+  {
+   "id": "belt",
+   "type": "input",
+   "prompt": "The driver, 80 kg, went from 10 m/s to 5 m/s in a tenth of a second. How many newtons did the belt pull with?",
+   "answer": 4000,
+   "explain": "Lost 5 m/s in 0.1 s is 50 m/s each second. 80 × 50 = 4,000.",
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": 400,
+     "feedback": "In a tenth of a second! Divide by 0.1."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Skid length goes with speed {{squared}}. In a collision, {{momentum}} is kept. Brakes turn moving {{energy}} into heat.",
+   "distractors": [
+    "doubled",
+    "speed",
+    "gravity"
+   ],
+   "explain": "Three laws, and the road tells the story.",
+   "label": "The rule"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A car skids 5 m from 8 m/s. How many meters from 24 m/s?",
+   "answer": 45,
+   "explain": "3 times the speed, 9 times the skid.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 2,000 kg truck at 6 m/s hits a parked 1,000 kg car, and they stick. How fast do they go, in m/s?",
+   "answer": 4,
+   "explain": "12,000 ÷ 3,000.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "On ice the same car would leave a skid that's…",
+   "options": [
+    "much longer",
+    "much shorter",
+    "just as long"
+   ],
+   "answer": 0,
+   "explain": "Less friction, more distance to use up the energy.",
+   "feedback": [
+    null,
+    "Less grip.",
+    "Grip decides it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A heavier car always skids farther than a light one from the same speed.",
+   "answer": false,
+   "explain": "More weight, more grip, more energy. They cancel.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Why does a crumple zone save lives?",
+   "options": [
+    "It makes the stop last longer",
+    "It makes the car much stiffer",
+    "It makes the car a bit lighter"
+   ],
+   "answer": 0,
+   "explain": "Longer time, smaller force.",
+   "feedback": [
+    null,
+    "Stiffer is worse.",
+    "Not the point."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A car at 30 m/s; the driver takes 2 seconds to react. How many meters go by?",
+   "answer": 60,
+   "explain": "30 × 2.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,484 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "brake",
+   "type": "scene",
+   "title": "One foot against two tons",
+   "alt": "A foot on a brake pedal, and a heavy car stopping.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 180H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 210,
+     "y": 162,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 1.8
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 210,
+     "y": 162,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 1.8
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 60,
+     "y": 90,
+     "to": [
+      0,
+      50
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 60,
+     "y": 76,
+     "text": "your foot: 100 N",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You press the brake pedal with one foot, about as hard as lifting a 20-pound bag."
+    },
+    {
+     "md": "A 2-ton car at highway speed stops. The brakes clamp with **thousands** of newtons. Where did they come from?",
+     "set": {
+      "t": {
+       "text": "clamping force: 10,000 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Pass it on",
+   "alt": "Two joined cylinders of oil. A small piston of 2 square centimeters is pushed; a large one of 20 rises.",
+   "items": [
+    {
+     "id": "oil",
+     "shape": "path",
+     "d": "M50 110H82V196H190V110H300V220H50Z",
+     "color": "deep"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "d": "M51 100H81Q84 100 84 103V111Q84 114 81 114H51Q48 114 48 111V103Q48 100 51 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "d": "M191 100H299Q302 100 302 103V111Q302 114 299 114H191Q188 114 188 111V103Q188 100 191 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "f1",
+     "shape": "arrow",
+     "x": 66,
+     "y": 40,
+     "to": [
+      0,
+      54
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 82,
+     "y": 60,
+     "text": "100 N",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 66,
+     "y": 246,
+     "text": "2 cm²",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 245,
+     "y": 246,
+     "text": "20 cm²",
+     "size": 15
+    },
+    {
+     "id": "pr",
+     "shape": "text",
+     "x": 150,
+     "y": 212,
+     "text": "",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "f2",
+     "shape": "arrow",
+     "x": 245,
+     "y": 94,
+     "to": [
+      0,
+      -54
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 230,
+     "y": 60,
+     "text": "1,000 N",
+     "size": 16,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Brakes are full of oil. Push **100 newtons** on a small piston of 2 square centimeters."
+    },
+    {
+     "md": "That makes a pressure of 50 newtons on each square centimeter. Squeeze a trapped liquid, and the pressure goes up **everywhere** in it, equally.",
+     "set": {
+      "pr": {
+       "text": "50 N on every cm²"
+      }
+     }
+    },
+    {
+     "md": "The other piston has 20 square centimeters. Each gets 50 newtons: **1,000 newtons** in all. Ten times the area, ten times the force.",
+     "set": {
+      "f2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "type": "input",
+   "prompt": "You push **{=f} N** on a piston of **{=a} cm²**. What pressure does the oil get, in N/cm²?",
+   "answer": "=f/a",
+   "explain": "{=f} ÷ {=a} = {=f/a}.",
+   "vars": {
+    "f": [
+     60,
+     120,
+     240
+    ],
+    "a": [
+     2,
+     3
+    ]
+   },
+   "unit": "N/cm²"
+  },
+  {
+   "id": "out",
+   "type": "input",
+   "prompt": "The oil is at **{=p} N/cm²**. It pushes on a brake piston of **{=a} cm²**. With how many newtons?",
+   "answer": "=p*a",
+   "explain": "{=p} × {=a} = {=p*a}.",
+   "vars": {
+    "p": [
+     30,
+     50,
+     200
+    ],
+    "a": [
+     10,
+     20
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "price",
+   "type": "scene",
+   "title": "Nothing is free",
+   "alt": "The small piston moves down 10 centimeters; the large one rises 1 centimeter.",
+   "items": [
+    {
+     "id": "oil",
+     "shape": "path",
+     "d": "M50 90H82V196H190V130H300V220H50Z",
+     "color": "deep"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "d": "M51 80H81Q84 80 84 83V91Q84 94 81 94H51Q48 94 48 91V83Q48 80 51 80Z",
+     "color": "sand"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "d": "M191 120H299Q302 120 302 123V131Q302 134 299 134H191Q188 134 188 131V123Q188 120 191 120Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 66,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 100,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M52 88H80Q81 88 81 89V128Q81 129 80 129H52Q51 129 51 128V89Q51 88 52 88Z",
+     "color": "ink",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Is this free force? Push the small piston down 10 centimeters, and watch how far the big one rises."
+    },
+    {
+     "md": "Only **1 centimeter**. The same oil has to fill ten times the area.",
+     "set": {
+      "cv": {
+       "o": 1
+      },
+      "p1": {
+       "y": 50
+      },
+      "p2": {
+       "y": -5
+      },
+      "a": {
+       "y": 74,
+       "text": "down 10 cm"
+      },
+      "b": {
+       "text": "up 1 cm"
+      }
+     }
+    },
+    {
+     "md": "Ten times the force, a tenth of the distance. **The work is the same**, just as with a lever.",
+     "set": {
+      "t": {
+       "text": "100 N × 10 cm = 1,000 N × 1 cm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "jack",
+   "type": "choice",
+   "prompt": "A hydraulic jack turns your 200 N into 20,000 N. To raise a car 1 centimeter, how far must your end move in total?",
+   "options": [
+    "100 centimeters",
+    "1 centimeter",
+    "10 centimeters"
+   ],
+   "answer": 0,
+   "explain": "100 times the force, so 100 times the distance. That's why you pump the handle again and again.",
+   "feedback": [
+    null,
+    "Then you'd get work for nothing.",
+    "The force grew 100 times, not 10."
+   ]
+  },
+  {
+   "id": "air",
+   "type": "choice",
+   "prompt": "Why does a brake pedal go soft and spongy when air gets into the brake lines?",
+   "options": [
+    "Air squashes, so your push is wasted",
+    "Air is lighter, so the oil floats up",
+    "Air is colder, so the oil gets thick"
+   ],
+   "answer": 0,
+   "explain": "Liquid hardly squashes at all. Air does, so your foot moves without raising the pressure much.",
+   "feedback": [
+    null,
+    "It may collect at a high spot, but that isn't why.",
+    "Its temperature isn't the trouble."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Pressure on a trapped liquid spreads {{equally}} through all of it. A piston with ten times the area gives ten times the {{force}}, but moves a {{tenth}} as far.",
+   "distractors": [
+    "downward",
+    "pressure",
+    "ten times"
+   ],
+   "explain": "This is **Pascal's principle**. Diggers, car lifts and plane landing gear all run on it.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How does a light press on the pedal clamp the brakes so hard?",
+   "options": [
+    "Oil passes the pressure to bigger pistons",
+    "Oil gets hot and swells up in the pipes",
+    "Oil flows very fast and hits the brakes"
+   ],
+   "answer": 0,
+   "explain": "The pedal is a lever too, and most cars add a booster. All three multiply together.",
+   "feedback": [
+    null,
+    "Heat in the oil is a problem, not the plan.",
+    "The oil barely moves."
+   ],
+   "review": false,
+   "label": "Back to the pedal"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A jack's small piston is 1 cm² and its big one 50 cm². You push with 100 N. What's the lifting force?",
+   "answer": 5000,
+   "explain": "100 N/cm² × 50 cm².",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "In a hydraulic lift, the pressure is higher under the big piston.",
+   "answer": false,
+   "explain": "It's the same everywhere. The big piston just has more area for it to push on.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A digger's arm is moved by oil pressed into steel tubes. To make the arm stronger at the same pressure, use…",
+   "options": [
+    "wider cylinders",
+    "longer hoses",
+    "thinner oil"
+   ],
+   "answer": 0,
+   "explain": "More area, more force.",
+   "feedback": [
+    null,
+    "Length doesn't add force.",
+    "It would leak and flow more easily, not push harder."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A big piston has 20 times the area of the small one. The small one moves 40 cm. How far does the big one move, in cm?",
+   "answer": 2,
+   "explain": "40 ÷ 20.",
+   "unit": "cm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Squeeze the bottom of a full toothpaste tube, and paste comes out at the top. Why?",
+   "options": [
+    "The pressure spreads through all of it",
+    "The paste is lighter than the air is",
+    "The paste is pulled out by the air"
+   ],
+   "answer": 0,
+   "explain": "Pascal's principle, every morning.",
+   "feedback": [
+    null,
+    "It's heavier.",
+    "Air pushes back on it, if anything."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which would make the worst hydraulic fluid?",
+   "options": [
+    "Air",
+    "Oil",
+    "Water"
+   ],
+   "answer": 0,
+   "explain": "It squashes. Some machines do run on air, but they feel springy.",
+   "feedback": [
+    null,
+    "Oil is the usual choice.",
+    "It works, though it rusts things and freezes."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

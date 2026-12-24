@@ -1,0 +1,557 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "After the storm",
+   "alt": "An island with a lake on a hill, a village, a hospital and a broken power line.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M14 210Q30 150 70 130Q90 60 130 60Q180 60 200 120Q240 160 300 170Q322 180 326 210Z",
+     "color": "leaf"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M104 78Q130 66 156 78Q130 90 104 78Z",
+     "color": "sky"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M150 82Q176 110 180 150Q190 180 200 208",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 262,
+     "y": 196,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 0.6
+    },
+    {
+     "id": "ho",
+     "shape": "path",
+     "d": "M217 160H241Q244 160 244 163V183Q244 186 241 186H217Q214 186 214 183V163Q214 160 217 160Z",
+     "color": "white"
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M229 164V182M220 173H238",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M16 210H324Q326 210 326 212V232Q326 234 324 234H16Q14 234 14 232V212Q14 210 16 210Z",
+     "color": "deep"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 130,
+     "y": 48,
+     "text": "lake: 30 m up",
+     "size": 14,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A storm has cut an island off. No power, no water, no phones, and a hospital full of people. You're the only engineer."
+    },
+    {
+     "md": "There's a lake on the hill, an old pump, a shed of motors and wire, and everything you now know. **Start with power.**"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "type": "input",
+   "prompt": "1,000 newtons of water can fall from the lake each second. It drops 30 meters. How many watts is that?",
+   "answer": 30000,
+   "explain": "1,000 × 30 = 30,000 joules, every second.",
+   "review": false,
+   "unit": "watts"
+  },
+  {
+   "id": "gen",
+   "type": "choice",
+   "prompt": "You find an electric motor but no generator. What do you do?",
+   "options": [
+    "Spin the motor with the water",
+    "Heat the motor over a big fire",
+    "Plug the motor into a battery"
+   ],
+   "answer": 0,
+   "explain": "A motor turned from outside **is** a generator.",
+   "feedback": [
+    null,
+    "Its magnets would only be ruined.",
+    "That uses up power."
+   ]
+  },
+  {
+   "id": "eff",
+   "type": "input",
+   "prompt": "The wheel and motor turn 80% of the 30,000 watts into electricity. How many watts do you get?",
+   "answer": 24000,
+   "explain": "0.8 × 30,000.",
+   "unit": "watts"
+  },
+  {
+   "id": "line",
+   "type": "scene",
+   "title": "Two kilometers to the hospital",
+   "alt": "A line from the lake to the hospital with a transformer at each end.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 190H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 40,
+     "y": 164,
+     "d": "M-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ws",
+     "shape": "path",
+     "x": 40,
+     "y": 164,
+     "d": "M0 0L19 0M0 0L9.5 16.5M0 0L-9.5 16.5M0 0L-19 0M0 0L-9.5 -16.5M0 0L9.5 -16.5",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M86 146H108Q112 146 112 150V182Q112 186 108 186H86Q82 186 82 182V150Q82 146 86 146Z",
+     "color": "slate"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M234 146H256Q260 146 260 150V182Q260 186 256 186H234Q230 186 230 182V150Q230 146 234 146Z",
+     "color": "slate"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M112 150Q170 176 230 150",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M280 140H316Q320 140 320 144V184Q320 188 316 188H280Q276 188 276 184V144Q276 140 280 140Z",
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M298 148V180M284 164H312",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 97,
+     "y": 132,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 132,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "240 volts all the way: 100 amps",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The hospital is 2 kilometers off. Sent at 240 volts, 24,000 watts is 100 amps, and the thin wire would eat most of it."
+    },
+    {
+     "md": "The shed has two old **transformers**, 1 to 10. Step it up at the lake and down at the hospital.",
+     "set": {
+      "a": {
+       "text": "× 10"
+      },
+      "b": {
+       "text": "÷ 10"
+      },
+      "t": {
+       "text": "2,400 volts on the line: 10 amps"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "type": "input",
+   "prompt": "Sending the same power with a tenth of the current: the loss in the wire is how many times smaller?",
+   "answer": 100,
+   "explain": "10 × 10. Current squared.",
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Loss goes with the current **squared**."
+    }
+   ]
+  },
+  {
+   "id": "prio",
+   "type": "choice",
+   "prompt": "24,000 watts isn't enough for everything. Which must go off first?",
+   "options": [
+    "Electric heaters and hot water",
+    "Lights in the operating room",
+    "The radio to the mainland"
+   ],
+   "answer": 0,
+   "explain": "Anything that makes heat. A single heater equals 150 LED lamps.",
+   "feedback": [
+    null,
+    "They use little and matter most.",
+    "Barely any power."
+   ],
+   "review": false
+  },
+  {
+   "id": "tank",
+   "type": "scene",
+   "title": "Water next",
+   "alt": "A tank on the hospital roof and a pump below it.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 210H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M155 90H265Q270 90 270 95V205Q270 210 265 210H155Q150 210 150 205V95Q150 90 155 90Z",
+     "color": "white"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M210 120V160M190 140H230",
+     "color": "coral",
+     "line": 8
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "d": "M181 54H239Q244 54 244 59V85Q244 90 239 90H181Q176 90 176 85V59Q176 54 181 54Z",
+     "color": "sky"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M60 210V70H176",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 60,
+     "y": 196,
+     "r": 14,
+     "color": "amber",
+     "text": "pump",
+     "size": 9
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 254,
+     "y": 74,
+     "text": "15 m up",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The taps are dry. You pump water to a tank on the roof, 15 meters above the ground-floor taps, and let **gravity** do the rest."
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "type": "input",
+   "prompt": "The tank's water stands 15 meters higher than the taps. How many N/cm² of pressure do they get?",
+   "answer": 15,
+   "explain": "1 for each meter.",
+   "unit": "N/cm²"
+  },
+  {
+   "id": "pumpw",
+   "type": "input",
+   "prompt": "The pump lifts 200 newtons of water each second, 15 meters up. How many watts does that take?",
+   "answer": 3000,
+   "explain": "200 × 15.",
+   "review": false,
+   "unit": "watts"
+  },
+  {
+   "id": "bridge",
+   "type": "choice",
+   "prompt": "The road bridge has lost one post, and its rectangle frame leans. You have beams and bolts, and an ambulance is waiting. Add…",
+   "options": [
+    "a diagonal across each frame",
+    "a heavier deck on the top",
+    "a second rail along the side"
+   ],
+   "answer": 0,
+   "explain": "Triangles hold their shape.",
+   "feedback": [
+    null,
+    "More to carry, and it still leans.",
+    "Still rectangles."
+   ]
+  },
+  {
+   "id": "radio",
+   "type": "choice",
+   "prompt": "The radio works on the hill but not in the hospital's steel cellar. Why?",
+   "options": [
+    "Metal around it stops the waves",
+    "Cold down there stops the waves",
+    "The hill makes the waves louder"
+   ],
+   "answer": 0,
+   "explain": "A Faraday cage. Run the antenna outside.",
+   "feedback": [
+    null,
+    "Temperature doesn't matter.",
+    "It gives a clear path, but the steel is the trouble."
+   ]
+  },
+  {
+   "id": "end",
+   "type": "scene",
+   "title": "Lights",
+   "alt": "The island at night with lit windows at the hospital and the village.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M14 210Q30 150 70 130Q90 60 130 60Q180 60 200 120Q240 160 300 170Q322 180 326 210Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M16 210H324Q326 210 326 212V232Q326 234 324 234H16Q14 234 14 232V212Q14 210 16 210Z",
+     "color": "deep"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M150 82Q200 120 228 160",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "g",
+     "shape": "dots",
+     "at": [
+      [
+       222,
+       168
+      ],
+      [
+       236,
+       168
+      ],
+      [
+       222,
+       180
+      ],
+      [
+       236,
+       180
+      ],
+      [
+       262,
+       186
+      ],
+      [
+       276,
+       190
+      ],
+      [
+       290,
+       190
+      ],
+      [
+       250,
+       192
+      ]
+     ],
+     "n": 8,
+     "r": 5,
+     "color": "amber"
+    },
+    {
+     "id": "k",
+     "shape": "ball",
+     "x": 130,
+     "y": 78,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "falling water → light",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Night falls, and the windows light up. Rain that fell on a hill is now a lamp over an operating table."
+    },
+    {
+     "md": "You followed the **energy** all the way, watched the **forces**, and measured before you guessed. That's engineering."
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "order",
+   "prompt": "Follow the energy, from the lake to the lamp.",
+   "items": [
+    "High water",
+    "Spinning wheel",
+    "Electric current",
+    "Light"
+   ],
+   "explain": "Height, motion, electricity, light. And a bit of heat at every step."
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "500 N of water falls 40 m each second. How many watts?",
+   "answer": 20000,
+   "explain": "500 × 40.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "The generator slows when the hospital switches on an X-ray machine because…",
+   "options": [
+    "more current pushes back harder",
+    "the machine sends its rays back",
+    "the water knows it is needed less"
+   ],
+   "answer": 0,
+   "explain": "More load, more push-back. Open the water gate wider.",
+   "feedback": [
+    null,
+    "They don't reach it.",
+    "It needs more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A transformer 10 to 1 is fed 2,400 volts. How many volts come out?",
+   "answer": 240,
+   "explain": "A tenth.",
+   "unit": "volts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "You need to lift a fallen tree with your own strength. Best tool:",
+   "options": [
+    "A long beam as a lever",
+    "A thick rope, pulled straight up",
+    "A heavy hammer and patience"
+   ],
+   "answer": 0,
+   "explain": "A longer arm, a bigger force.",
+   "feedback": [
+    null,
+    "No gain at all.",
+    "Not that way."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If the water wheel gave 24,000 watts all day, it could never charge a battery at night.",
+   "answer": false,
+   "explain": "At night people use less, so there's power to spare for it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "12 lamps of 10 watts and a 1,380-watt pump. How many watts?",
+   "answer": 1500,
+   "explain": "120 + 1,380.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "van",
+   "type": "scene",
+   "title": "Wire the van",
+   "alt": "A camper van with a solar panel on its roof and a battery inside.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 204H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "v",
+     "shape": "path",
+     "d": "M64 90H236Q250 90 250 104V172Q250 186 236 186H64Q50 186 50 172V104Q50 90 64 90ZM250 120H284Q300 124 308 156V186H250Z",
+     "color": "sand"
+    },
+    {
+     "id": "wi",
+     "shape": "path",
+     "d": "M77 106H117Q122 106 122 111V135Q122 140 117 140H77Q72 140 72 135V111Q72 106 77 106ZM143 106H183Q188 106 188 111V135Q188 140 183 140H143Q138 140 138 135V111Q138 106 143 106ZM258 128H282L294 154H258Z",
+     "color": "ink"
+    },
+    {
+     "id": "wh",
+     "shape": "path",
+     "d": "M79 188a17 17 0 1 0 34 0a17 17 0 1 0 -34 0ZM249 188a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M86 72H202Q204 72 204 74V82Q204 84 202 84H86Q84 84 84 82V74Q84 72 86 72Z",
+     "color": "sky"
+    },
+    {
+     "id": "sg",
+     "shape": "path",
+     "d": "M114 72V84M144 72V84M174 72V84",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "sun",
+     "shape": "ball",
+     "x": 290,
+     "y": 42,
+     "r": 16,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "12 V battery, 100 Ah",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're fitting out a camper van: a 12-volt battery of 100 amp-hours, a solar panel on the roof, lights, a fridge and a water pump."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "How many watt-hours does a 12 V, 100 Ah battery hold?",
+   "answer": 1200,
+   "explain": "12 × 100.",
+   "unit": "Wh"
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "The lights, fridge and pump must each work on their own. How do you wire them?",
+   "options": [
+    "In parallel",
+    "In series",
+    "In one long chain"
+   ],
+   "answer": 0,
+   "explain": "Each gets the full 12 volts, and one can fail alone.",
+   "feedback": [
+    null,
+    "They'd share 12 volts, and one switch would cut all.",
+    "A chain is series."
+   ]
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "The fridge uses 48 watts at 12 volts. How many amps does it draw?",
+   "answer": 4,
+   "explain": "48 ÷ 12.",
+   "unit": "amps"
+  },
+  {
+   "id": "m4",
+   "type": "input",
+   "prompt": "At 4 amps, how many hours does the full 100 Ah battery run the fridge?",
+   "answer": 25,
+   "explain": "100 ÷ 4.",
+   "unit": "hours"
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "The pump sits at the far end of a long thin wire and runs weakly. What fixes it?",
+   "options": [
+    "A thicker wire",
+    "A longer wire",
+    "A bigger fuse"
+   ],
+   "answer": 0,
+   "explain": "Less resistance, so less voltage lost on the way.",
+   "feedback": [
+    null,
+    "That makes it worse.",
+    "It only lets more current through before blowing."
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "input",
+   "prompt": "A wall-style hair dryer needs 1,200 watts. On 12 volts, how many amps is that?",
+   "answer": 100,
+   "explain": "1,200 ÷ 12. Ten times what it draws at home, so it needs cables as thick as your finger.",
+   "unit": "amps"
+  },
+  {
+   "id": "m7",
+   "type": "input",
+   "prompt": "The solar panel gives 100 watts for 5 good hours a day. How many watt-hours is that?",
+   "answer": 500,
+   "explain": "100 × 5. Enough for the lights and about half the fridge's day.",
+   "unit": "Wh"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "24 volts across 8 ohms. How many amps?",
+   "answer": 3,
+   "explain": "24 ÷ 8.",
+   "unit": "amps",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "In series, two different lamps always share the same…",
+   "options": [
+    "current",
+    "voltage",
+    "power"
+   ],
+   "answer": 0,
+   "explain": "One path, one flow.",
+   "feedback": [
+    null,
+    "They share it out, not always equally.",
+    "The higher resistance takes more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A wire's current triples. Its heat goes up how many times?",
+   "answer": 9,
+   "explain": "3 × 3.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Current is used up as it passes through a bulb.",
+   "answer": false,
+   "explain": "What goes in comes out. Energy is what the bulb takes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "You need the same power through a thinner wire. Raise the…",
+   "options": [
+    "voltage",
+    "current",
+    "resistance"
+   ],
+   "answer": 0,
+   "explain": "Fewer amps for the same watts.",
+   "feedback": [
+    null,
+    "That heats the wire.",
+    "That wastes more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Touching both ends of a 12 V car battery with dry hands is harmless because…",
+   "options": [
+    "your skin's resistance keeps the current tiny",
+    "a car battery can only give a small current",
+    "a car battery has no loop when it's in a car"
+   ],
+   "answer": 0,
+   "explain": "12 ÷ 100,000 ohms is nothing. But drop a wrench across it and it can give hundreds of amps.",
+   "feedback": [
+    null,
+    "It can weld metal.",
+    "You'd be the loop."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,552 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pad",
+   "type": "scene",
+   "title": "No wire, no plug",
+   "alt": "A phone lies on a charging pad and charges.",
+   "items": [
+    {
+     "id": "pd",
+     "shape": "path",
+     "d": "M81 160H259Q270 160 270 171V171Q270 182 259 182H81Q70 182 70 171V171Q70 160 81 160Z",
+     "color": "slate"
+    },
+    {
+     "id": "ph",
+     "shape": "path",
+     "d": "M98 136H242Q250 136 250 144V148Q250 156 242 156H98Q90 156 90 148V144Q90 136 98 136Z",
+     "color": "sand"
+    },
+    {
+     "id": "bo",
+     "shape": "path",
+     "d": "M176 66L160 92H172L166 112L186 84H174Z",
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "charging",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lay your phone on a pad, and it charges. No metal touches metal: there's glass and plastic between them."
+    },
+    {
+     "md": "So how does the energy get across the gap?"
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "One coil talks to another",
+   "alt": "An alternating current in one coil makes changing magnetism, which makes a current in a second coil.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M50 92a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM50 110a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM50 128a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM50 146a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM50 164a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM50 182a40 11 0 1 0 80 0a40 11 0 1 0 -80 0Z",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M210 92a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM210 110a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM210 128a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM210 146a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM210 164a40 11 0 1 0 80 0a40 11 0 1 0 -80 0ZM210 182a40 11 0 1 0 80 0a40 11 0 1 0 -80 0Z",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M140 112H200M140 136H200M140 160H200",
+     "color": "lav",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 212,
+     "text": "coil 1: AC in",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 212,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 170,
+     "y": 58,
+     "text": "",
+     "size": 15,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two coils sit side by side, not touching. Feed **alternating** current into the first."
+    },
+    {
+     "md": "Its magnetism swings back and forth all the time. The second coil feels that change, and a change makes a **voltage**. Energy has crossed the gap.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "tc": {
+       "text": "changing magnetism"
+      },
+      "tb": {
+       "text": "coil 2: AC out"
+      }
+     }
+    },
+    {
+     "md": "That's your charging pad, and your electric toothbrush. It's also a **transformer**: the same two coils, wound on one iron ring so that nothing leaks."
+    }
+   ]
+  },
+  {
+   "id": "dc",
+   "type": "choice",
+   "prompt": "What happens if you feed steady DC into the first coil?",
+   "options": [
+    "Nothing comes out of the second coil",
+    "The second coil gives steady DC too",
+    "The second coil gives twice the voltage"
+   ],
+   "answer": 0,
+   "explain": "Steady current, steady magnetism, no change. This is why the grid was built on AC.",
+   "feedback": [
+    null,
+    "It needs a change.",
+    "Not without a change."
+   ]
+  },
+  {
+   "id": "turns",
+   "type": "scene",
+   "title": "Count the turns",
+   "alt": "A transformer with 10 turns on one side and 100 on the other multiplies voltage by 10.",
+   "items": [
+    {
+     "id": "co",
+     "shape": "path",
+     "d": "M116 78H224Q232 78 232 86V164Q232 172 224 172H116Q108 172 108 164V86Q108 78 116 78Z",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M84 104H132M84 118H132M84 132H132M84 146H132",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M208 98H256M208 104H256M208 110H256M208 116H256M208 122H256M208 128H256M208 134H256M208 140H256M208 146H256M208 152H256",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 66,
+     "y": 120,
+     "text": "100",
+     "size": 16,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 274,
+     "y": 120,
+     "text": "1,000",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "ua",
+     "shape": "text",
+     "x": 66,
+     "y": 140,
+     "text": "turns",
+     "size": 13,
+     "anchor": "end"
+    },
+    {
+     "id": "ub",
+     "shape": "text",
+     "x": 274,
+     "y": 140,
+     "text": "turns",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "va",
+     "shape": "text",
+     "x": 80,
+     "y": 222,
+     "text": "120 V",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "vb",
+     "shape": "text",
+     "x": 260,
+     "y": 222,
+     "text": "",
+     "size": 18,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the clever part. Every turn of the second coil picks up the same bit of voltage, and the turns **add up**."
+    },
+    {
+     "md": "Ten times the turns, **ten times the volts**: 120 in, 1,200 out. Fewer turns, fewer volts. That's how the grid steps up and down.",
+     "set": {
+      "vb": {
+       "text": "1,200 V"
+      }
+     }
+    },
+    {
+     "md": "Free power? No. Ten times the volts comes with a **tenth** of the amps. Volts × amps stays the same. It's a lever for electricity.",
+     "set": {
+      "va": {
+       "text": "120 V, 10 A"
+      },
+      "vb": {
+       "text": "1,200 V, 1 A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "type": "input",
+   "prompt": "A transformer has **{=n} turns** in and **{=n*k} turns** out. You feed it **{=v} volts**. How many volts come out?",
+   "answer": "=v*k",
+   "explain": "{=k} times the turns, {=k} times the volts.",
+   "vars": {
+    "n": [
+     100,
+     200
+    ],
+    "k": [
+     2,
+     5,
+     10
+    ],
+    "v": [
+     12,
+     120
+    ]
+   },
+   "unit": "volts"
+  },
+  {
+   "id": "amps",
+   "type": "input",
+   "prompt": "It turns **120 V at 1 A** into **{=120/k} V**. With nothing wasted, how many amps can it give?",
+   "answer": "=k",
+   "explain": "120 watts in, 120 watts out: 120 ÷ {=120/k} = {=k}.",
+   "vars": {
+    "k": [
+     2,
+     5,
+     10,
+     24
+    ]
+   },
+   "unit": "amps",
+   "mistakes": [
+    {
+     "answer": "=1/k",
+     "feedback": "Volts went down, so amps go up."
+    }
+   ]
+  },
+  {
+   "id": "brick",
+   "type": "scene",
+   "title": "Inside a charger",
+   "alt": "A phone charger: 120 volts AC goes in, is stepped down, straightened, and comes out as 5 volts DC.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M48 30H162Q170 30 170 38V58Q170 66 162 66H48Q40 66 40 58V38Q40 30 48 30Z",
+     "color": "amber"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 105,
+     "y": 53,
+     "text": "120 V AC",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 190,
+     "y": 53,
+     "text": "from the wall",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M48 84H162Q170 84 170 92V112Q170 120 162 120H48Q40 120 40 112V92Q40 84 48 84Z",
+     "color": "slate"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 105,
+     "y": 107,
+     "text": "step down",
+     "size": 15
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 190,
+     "y": 107,
+     "text": "transformer",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M48 138H162Q170 138 170 146V166Q170 174 162 174H48Q40 174 40 166V146Q40 138 48 138Z",
+     "color": "slate"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 105,
+     "y": 161,
+     "text": "one way",
+     "size": 15
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 190,
+     "y": 161,
+     "text": "diodes",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M48 192H162Q170 192 170 200V220Q170 228 162 228H48Q40 228 40 220V200Q40 192 48 192Z",
+     "color": "mint"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 105,
+     "y": 215,
+     "text": "5 V DC",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 190,
+     "y": 215,
+     "text": "to the phone",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M105 68v12m0 0l-5 -6m5 6l5 -6M105 122v12m0 0l-5 -6m5 6l5 -6M105 176v12m0 0l-5 -6m5 6l5 -6",
+     "color": "white",
+     "line": 2.5
+    }
+   ],
+   "frames": [
+    {
+     "md": "The little block on your charger is a whole power station in miniature. It lowers the voltage, then turns AC into the one-way DC your phone wants."
+    },
+    {
+     "md": "Old ones were heavy lumps of iron. New ones first chop the current **100,000 times** a second. Faster change needs a much smaller transformer."
+    }
+   ]
+  },
+  {
+   "id": "cook",
+   "type": "choice",
+   "prompt": "An induction stove heats the pan but not the glass. How?",
+   "options": [
+    "Its coil makes currents in the iron pan",
+    "Its glass passes heat up from a flame",
+    "Its glass top is a very hot heater"
+   ],
+   "answer": 0,
+   "explain": "The changing magnetism drives current around in the pan's own metal, and that heats it. A glass bowl stays cold.",
+   "feedback": [
+    null,
+    "There's no flame.",
+    "The glass only gets warm from the pan."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A transformer needs {{changing}} current. More turns means more {{volts}} and fewer {{amps}}. The power stays the same.",
+   "distractors": [
+    "steady",
+    "watts",
+    "coils"
+   ],
+   "explain": "Volts follow the turns.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What carries the energy from the pad to the phone?",
+   "options": [
+    "Changing magnetism between two coils",
+    "A tiny spark that jumps through the glass",
+    "Warmth that flows from pad to phone"
+   ],
+   "answer": 0,
+   "explain": "That's also why the phone must sit in the right spot: the coils have to line up.",
+   "feedback": [
+    null,
+    "No spark is needed.",
+    "Any warmth is waste."
+   ],
+   "review": false,
+   "label": "Back to the pad"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "240 V goes into 800 turns. The other coil has 40 turns. How many volts come out?",
+   "answer": 12,
+   "explain": "A twentieth of the turns: 240 ÷ 20.",
+   "unit": "volts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A transformer that doubles the voltage also doubles the power.",
+   "answer": false,
+   "explain": "It halves the current. Power stays the same, minus a little waste.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why does a transformer hum?",
+   "options": [
+    "Its iron shakes with the changing magnetism",
+    "Its fan blows air through the metal box",
+    "Its wires rub on each other as they spin"
+   ],
+   "answer": 0,
+   "explain": "You hear twice the grid's 60 hertz: 120.",
+   "feedback": [
+    null,
+    "Most have no fan.",
+    "Nothing spins."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Why won't an aluminum or glass pan work well on many induction stoves?",
+   "options": [
+    "The stove needs a magnetic metal like iron",
+    "The stove needs something with a flat lid",
+    "The stove needs a much heavier kind of pan"
+   ],
+   "answer": 0,
+   "explain": "Try a fridge magnet: if it sticks, the pan works.",
+   "feedback": [
+    null,
+    "Lids don't matter.",
+    "Weight doesn't matter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A step-up transformer has 50 turns in and 500 out. It's fed 10 amps. How many amps come out?",
+   "answer": 1,
+   "explain": "Ten times the volts, a tenth of the amps.",
+   "unit": "amps",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A metal detector finds a coin by…",
+   "options": [
+    "making currents in it, and sensing them",
+    "smelling the metal in the soil around it",
+    "pulling on it with a strong magnet"
+   ],
+   "answer": 0,
+   "explain": "The coin's own little current gives it away.",
+   "feedback": [
+    null,
+    "No nose needed.",
+    "Most coins aren't magnetic."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

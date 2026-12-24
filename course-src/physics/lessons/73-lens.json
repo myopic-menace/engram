@@ -1,0 +1,571 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "burn",
+   "type": "scene",
+   "title": "A dot of fire",
+   "alt": "A magnifying glass focuses sunlight on a leaf, which smokes.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 220H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M90 100Q170 70 250 100Q170 130 90 100Z",
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M100 20V98M135 20V88M170 20V84M205 20V88M240 20V98",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M100 100L170 214M135 110L170 214M170 116V214M205 110L170 214M240 100L170 214",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 170,
+     "y": 214,
+     "r": 7,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 262,
+     "y": 160,
+     "text": "",
+     "size": 15,
+     "color": "coral",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hold a magnifying glass up to the sun. The light that falls on it is only warm."
+    },
+    {
+     "md": "Below it, a dot bright enough to **burn** a leaf. A piece of clear glass, with no power of its own. The same glass is in your phone's camera and in your eye. What does it do to light?",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "t": {
+       "text": "hot!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "foc",
+   "type": "scene",
+   "title": "A shape that gathers",
+   "alt": "Parallel rays bend at a lens and meet at one point, the focus.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M14 130H326",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.4
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M110 50Q140 130 110 210Q80 130 110 50Z",
+     "color": "sky",
+     "o": 0.9
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M14 80H110M14 105H110M14 155H110M14 180H110",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M110 80L250 130L306 150M110 105L250 130L306 140M110 155L250 130L306 120M110 180L250 130L306 110",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 100,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M110 226H250M110 220V232M250 220V232",
+     "color": "mint",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 180,
+     "y": 248,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A lens is thicker in the middle. Light bends more the more slanted the glass is where it enters: a lot at the rim, not at all at the center."
+    },
+    {
+     "md": "With the right curve, every ray meets at **one point**: the focus. All the light that hit the lens now lands on a dot.",
+     "set": {
+      "o": {
+       "o": 1
+      },
+      "p": {
+       "o": 1
+      },
+      "t": {
+       "text": "focus"
+      }
+     }
+    },
+    {
+     "md": "The distance to that point is the **focal length**. A fatter, rounder lens bends more, so its focal length is **shorter**.",
+     "set": {
+      "m": {
+       "o": 1
+      },
+      "mt": {
+       "text": "focal length"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fat",
+   "type": "choice",
+   "prompt": "Which lens has the shortest focal length?",
+   "options": [
+    "A small, very round one",
+    "A wide, nearly flat one",
+    "A flat pane of window glass"
+   ],
+   "answer": 0,
+   "explain": "More curve, more bend, a closer meeting point.",
+   "feedback": [
+    null,
+    "It bends light gently, so the focus is far off.",
+    "It bends nothing to a point."
+   ]
+  },
+  {
+   "id": "conc",
+   "type": "input",
+   "prompt": "A lens has **{=k} times** the width of the bright dot it makes. How many times as strong is the light in the dot?",
+   "answer": "=k*k",
+   "explain": "Width counts in both directions: {=k} × {=k} = {=k*k}.",
+   "vars": {
+    "k": [
+     5,
+     10,
+     20
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=k",
+     "feedback": "Area grows with the width **squared**."
+    }
+   ]
+  },
+  {
+   "id": "img",
+   "type": "scene",
+   "title": "A picture, upside down",
+   "alt": "Light from a tree passes through a lens and makes a small upside-down tree on a screen.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "x": 50,
+     "y": 130,
+     "d": "M-26 -44a26 26 0 1 0 52 0a26 26 0 1 0 -52 0ZM-3 -20H3Q5 -20 5 -18V20Q5 22 3 22H-3Q-5 22 -5 20V-18Q-5 -20 -3 -20Z",
+     "color": "leaf"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M160 50Q184 110 160 170Q136 110 160 50Z",
+     "color": "sky",
+     "o": 0.9
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M50 60L160 74L270 146M50 60L160 110L270 146",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M50 150L160 146L270 92M50 150L160 110L270 92",
+     "color": "mint",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "d": "M278 60H282Q284 60 284 62V168Q284 170 282 170H278Q276 170 276 168V62Q276 60 278 60Z",
+     "color": "white"
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 270,
+     "y": 112,
+     "d": "M-13 22a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM-1.5 -12H1.5Q2.5 -12 2.5 -11V9Q2.5 10 1.5 10H-1.5Q-2.5 10 -2.5 9V-11Q-2.5 -12 -1.5 -12Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each point of a tree sends light in all directions. The lens catches some, and brings it back together at one point on the screen."
+    },
+    {
+     "md": "Light from the top ends up at the bottom, and the other way around. The picture is **upside down**. So is the one in your eye; your brain is used to it.",
+     "set": {
+      "r": {
+       "o": 1
+      },
+      "r3": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "u": {
+       "text": "top goes to bottom"
+      }
+     }
+    },
+    {
+     "md": "For things nearer by, the light meets farther behind the lens. To **focus**, a camera moves its lens. Your eye squeezes its lens fatter instead.",
+     "set": {
+      "u": {
+       "text": "focusing: move the lens or change its shape"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "age",
+   "type": "choice",
+   "prompt": "After about 45, most people need reading glasses. What has changed?",
+   "options": [
+    "The eye's lens has stiffened",
+    "The eye has shrunk a little",
+    "The eye sees less light"
+   ],
+   "answer": 0,
+   "explain": "It can no longer get fat enough for close things. So a glass lens in front does part of the bending.",
+   "feedback": [
+    null,
+    "Its size hardly changes.",
+    "Somewhat, but that isn't why near things blur."
+   ]
+  },
+  {
+   "id": "glass",
+   "type": "scene",
+   "title": "Glasses fix the meeting point",
+   "alt": "A nearsighted eye focuses in front of its screen; a hollow lens moves the focus back.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M168 130a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "el",
+     "shape": "path",
+     "d": "M172 100Q188 130 172 160Q160 130 172 100Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M14 112H172L262 130M14 148H172L262 130",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 262,
+     "y": 130,
+     "r": 5,
+     "color": "coral"
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "d": "M100 84H128Q112 130 128 176H100Q116 130 100 84Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M14 116H114L172 106L292 130M14 144H114L172 154L292 130",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "q",
+     "shape": "ball",
+     "x": 292,
+     "y": 130,
+     "r": 5,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "meets too early: far things blur",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a nearsighted eye, the light meets **before** the back of the eye, so distant things are smeared."
+    },
+    {
+     "md": "A lens that's **thinner** in the middle spreads the light a little first. Now it meets right on the back. That's all glasses do.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "p": {
+       "o": 0
+      },
+      "gl": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "q": {
+       "o": 1
+      },
+      "t": {
+       "text": "with glasses: sharp"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tele",
+   "type": "choice",
+   "prompt": "Why do astronomers want telescopes that are as **wide** as possible?",
+   "options": [
+    "To gather more light and see finer detail",
+    "To get closer to the stars in the night sky",
+    "To keep the stars from moving out of view"
+   ],
+   "answer": 0,
+   "explain": "Twice as wide gathers 4 times the light. The biggest use mirrors, which focus just as lenses do.",
+   "feedback": [
+    null,
+    "A few meters closer to something trillions of miles off.",
+    "A motor does that."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A lens thick in the middle bends light to one point, the {{focus}}. A rounder lens has a {{shorter}} focal length. The picture is {{upside down}}.",
+   "distractors": [
+    "prism",
+    "longer",
+    "in color"
+   ],
+   "explain": "Cameras, eyes and telescopes all run on it.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Where does the heat in the burning dot come from?",
+   "options": [
+    "All the light on the lens, put in one spot",
+    "Warmth stored in the glass from the sun",
+    "The air under it, squeezed until it is hot"
+   ],
+   "answer": 0,
+   "explain": "The leaf gets the light meant for the whole glass.",
+   "feedback": [
+    null,
+    "The glass stays cool.",
+    "Nothing squeezes the air."
+   ],
+   "review": false,
+   "label": "Back to the leaf"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Cover half of a camera's lens with your hand. The picture is…",
+   "options": [
+    "complete, but dimmer",
+    "missing its left half",
+    "missing its top half"
+   ],
+   "answer": 0,
+   "explain": "Every part of the lens makes the whole picture.",
+   "feedback": [
+    null,
+    "Each point uses the entire lens.",
+    "Same reason."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "The picture on the back of your eye is upside down.",
+   "answer": true,
+   "explain": "Your brain has never known it any other way.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A nearsighted person's glasses are…",
+   "options": [
+    "thinner in the middle",
+    "thicker in the middle",
+    "the same all across"
+   ],
+   "answer": 0,
+   "explain": "They spread the light so it meets farther back.",
+   "feedback": [
+    null,
+    "Those are for farsighted people, and for reading.",
+    "That would do nothing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A telescope 3 times as wide gathers how many times the light?",
+   "answer": 9,
+   "explain": "3 × 3.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "In bright light your pupil shrinks, and more of the scene looks sharp. Why?",
+   "options": [
+    "Narrower beams smear less when out of focus",
+    "Bright light makes the eye's lens stronger",
+    "Less light leaves more room for the picture"
+   ],
+   "answer": 0,
+   "explain": "It's why squinting helps, and why photographers use small openings for landscapes.",
+   "feedback": [
+    null,
+    "It's about the opening, not the lens.",
+    "Light doesn't take up room."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A solar oven's curved mirror cooks food because it…",
+   "options": [
+    "gathers sunlight to one spot",
+    "makes the sunlight last longer",
+    "turns cold air into warm air"
+   ],
+   "answer": 0,
+   "explain": "A mirror can focus too.",
+   "feedback": [
+    null,
+    "No.",
+    "It heats the pot, not the air."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

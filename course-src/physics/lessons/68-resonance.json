@@ -1,0 +1,550 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "march",
+   "type": "scene",
+   "title": "Break step!",
+   "alt": "Soldiers marching in step across a thin bridge that starts to bounce.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M20 160H320",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M20 160Q170 200 320 160",
+     "color": "sand",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M20 160V60M320 160V60M20 60Q170 130 320 60",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 80,
+     "y": 134,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "leaf"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 140,
+     "y": 134,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "leaf"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 200,
+     "y": 134,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "leaf"
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 260,
+     "y": 134,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "leaf"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "left, right, left, right",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1831, 74 soldiers marched in step across a bridge in England. It had carried far heavier loads."
+    },
+    {
+     "md": "It began to bounce, higher with each step, and **collapsed**. Since then troops are told to break step on bridges. What did the marching do?",
+     "set": {
+      "b": {
+       "o": 0
+      },
+      "b2": {
+       "o": 1
+      },
+      "m0": {
+       "y": 150
+      },
+      "m1": {
+       "y": 156
+      },
+      "m2": {
+       "y": 156
+      },
+      "m3": {
+       "y": 150
+      },
+      "t": {
+       "text": "higher with each step"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "type": "scene",
+   "title": "Everything has its own rhythm",
+   "alt": "A weight bouncing on a spring at its own steady rate.",
+   "items": [
+    {
+     "id": "top",
+     "shape": "path",
+     "d": "M93 20H247Q250 20 250 23V27Q250 30 247 30H93Q90 30 90 27V23Q90 20 93 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "d": "M170 30l0 6l14 7l-28 7l28 7l-28 7l28 7l-28 7l28 7l-28 7l28 7l-28 7l28 7l-14 7v6",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 146,
+     "d": "M-17 -18H17Q23 -18 23 -12V12Q23 18 17 18H-17Q-23 18 -23 12V-12Q-23 -18 -17 -18Z",
+     "color": "sand"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M230 116V176M230 116l-6 9M230 116l6 9M230 176l-6 -9M230 176l6 -9",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 246,
+     "y": 150,
+     "text": "2 per second",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pull a weight on a spring and let go. It bobs at its **own** steady rate, whether you pull a little or a lot."
+    },
+    {
+     "md": "A stiffer spring bobs faster. A heavier weight bobs slower. This is its **natural frequency**, counted in hertz: bobs per second.",
+     "set": {
+      "t": {
+       "text": "stiffer: faster · heavier: slower"
+      }
+     }
+    },
+    {
+     "md": "Bridges, buildings, wine glasses and car bodies all have one. They're springs too, just stiff ones."
+    }
+   ]
+  },
+  {
+   "id": "heavy",
+   "type": "choice",
+   "prompt": "You load your car's trunk with bricks. How does its bounce on the springs change?",
+   "options": [
+    "It bounces more slowly",
+    "It bounces more quickly",
+    "It bounces the same way"
+   ],
+   "answer": 0,
+   "explain": "More mass on the same springs, so a lower natural frequency.",
+   "feedback": [
+    null,
+    "That takes stiffer springs.",
+    "The mass matters."
+   ]
+  },
+  {
+   "id": "swing",
+   "type": "scene",
+   "title": "Push at the right moment",
+   "alt": "A child on a swing: small pushes in time make it go higher and higher.",
+   "items": [
+    {
+     "id": "fr",
+     "shape": "path",
+     "d": "M120 30L90 210M120 30L150 210M120 30H220M220 30L190 210M220 30L250 210",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 170,
+     "y": 30,
+     "d": "M0 0L0 130",
+     "color": "white",
+     "line": 3,
+     "rot": 20
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 170,
+     "y": 30,
+     "d": "M-12 126H12V134H-12ZM-9 104a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM-3 112H3Q7 112 7 116V124Q7 128 3 128H-3Q-7 128 -7 124V116Q-7 112 -3 112Z",
+     "color": "sand",
+     "rot": 20
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 170,
+     "y": 30,
+     "d": "M0 0L0 130",
+     "color": "white",
+     "line": 3,
+     "o": 0,
+     "rot": 55
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 170,
+     "y": 30,
+     "d": "M-12 126H12V134H-12ZM-9 104a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM-3 112H3Q7 112 7 116V124Q7 128 3 128H-3Q-7 128 -7 124V116Q-7 112 -3 112Z",
+     "color": "sand",
+     "o": 0,
+     "rot": 55
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "a small push…",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Think of a child on a swing. A single push does little."
+    },
+    {
+     "md": "But push **once every swing**, in time, and each push adds to the last. Soon they're flying, though you never pushed hard.",
+     "set": {
+      "r": {
+       "o": 0
+      },
+      "k": {
+       "o": 0
+      },
+      "r2": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "t": {
+       "text": "…every time, in time"
+      }
+     }
+    },
+    {
+     "md": "Matching something's natural frequency is called **resonance**. The soldiers' steps happened to match the bridge's."
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "type": "choice",
+   "prompt": "You push a swing at random moments, just as hard. What happens?",
+   "options": [
+    "It never builds up much",
+    "It builds up just the same",
+    "It builds up even faster"
+   ],
+   "answer": 0,
+   "explain": "Half your pushes work against it.",
+   "feedback": [
+    null,
+    "Only pushes in time add up.",
+    "It's the timing that does it."
+   ]
+  },
+  {
+   "id": "damp",
+   "type": "scene",
+   "title": "A 700-ton pendulum",
+   "alt": "A skyscraper with a huge hanging ball near the top that swings against the building's sway.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 224H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 222,
+     "d": "M-35 -190H35Q40 -190 40 -185V-5Q40 0 35 0H-35Q-40 0 -40 -5V-185Q-40 -190 -35 -190Z",
+     "color": "slate"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 44,
+     "d": "M0 0V36",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 170,
+     "y": 94,
+     "r": 18,
+     "color": "amber"
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 40,
+     "y": 90,
+     "to": [
+      70,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 72,
+     "y": 76,
+     "text": "wind",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 278,
+     "y": 100,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Tall towers sway in the wind, and gusts can come in time with the sway."
+    },
+    {
+     "md": "So Taipei 101 hangs a steel ball of **660 tons** near its top. When the tower leans one way, the ball lags behind and pulls it back.",
+     "set": {
+      "b": {
+       "rot": 4
+      },
+      "c": {
+       "x": 184,
+       "rot": 14
+      },
+      "m": {
+       "x": 176
+      },
+      "t": {
+       "text": "pulls back"
+      }
+     }
+    },
+    {
+     "md": "That takes the energy out and turns it to heat: **damping**. Your car's shock absorbers do it to the springs. Without them you'd bounce for a block after each bump."
+    }
+   ]
+  },
+  {
+   "id": "shock",
+   "type": "choice",
+   "prompt": "A car keeps bouncing long after a bump. What's worn out?",
+   "options": [
+    "The shock absorbers",
+    "The springs themselves",
+    "The rubber on its tires"
+   ],
+   "answer": 0,
+   "explain": "Springs bounce. Shocks are what stops the bounce.",
+   "feedback": [
+    null,
+    "If they were gone, the car would sag.",
+    "They only smooth small bumps."
+   ]
+  },
+  {
+   "id": "freq",
+   "type": "input",
+   "prompt": "A footbridge bobs once every **half second**. How many times a second is that? People walk at about 2 steps a second, so engineers avoid this number.",
+   "answer": 2,
+   "explain": "Two half seconds in a second: 2 hertz.",
+   "unit": "per second"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Everything has a {{natural}} frequency. Small pushes {{in time}} build up a big swing: {{resonance}}. Damping drains it away.",
+   "distractors": [
+    "maximum",
+    "at random",
+    "friction"
+   ],
+   "explain": "It isn't how hard you push. It's when.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why did the bridge fall under such light loads?",
+   "options": [
+    "The steps kept time with its own bounce",
+    "The steps were heavier than any wagon",
+    "The steps wore through the wooden deck"
+   ],
+   "answer": 0,
+   "explain": "Each step added a little more energy than the last bounce lost.",
+   "feedback": [
+    null,
+    "It had held much heavier things.",
+    "It took minutes, not years."
+   ],
+   "review": false,
+   "label": "Back to the bridge"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A washing machine shakes wildly only at one speed as it winds up. Why there?",
+   "options": [
+    "That speed matches its natural frequency",
+    "That speed is the fastest it ever reaches",
+    "That speed is when the water drains out"
+   ],
+   "answer": 0,
+   "explain": "It passes through and calms down on the other side.",
+   "feedback": [
+    null,
+    "It shakes less at top speed.",
+    "Not the cause."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A singer can break a wine glass by holding just the right note.",
+   "answer": true,
+   "explain": "The note must match the glass's own ring, and be loud.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Shorter ruler, sticking out over a table's edge, and you twang it. It buzzes…",
+   "options": [
+    "at a higher pitch",
+    "at a lower pitch",
+    "at the same pitch"
+   ],
+   "answer": 0,
+   "explain": "Shorter is stiffer and lighter, so faster.",
+   "feedback": [
+    null,
+    "That's for a longer one.",
+    "Length matters a lot."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "To get a stuck car out of a rut, people rock it back and forth. That's…",
+   "options": [
+    "pushing in time with its rolling",
+    "wearing the snow down with heat",
+    "making the car a little lighter"
+   ],
+   "answer": 0,
+   "explain": "Resonance, on purpose.",
+   "feedback": [
+    null,
+    "Too little heat.",
+    "Its mass doesn't change."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A tower sways back and forth once every 5 seconds. How many sways in a minute?",
+   "answer": 12,
+   "explain": "60 ÷ 5.",
+   "unit": "sways",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "What does damping do?",
+   "options": [
+    "Turns swinging into heat",
+    "Turns heat into swinging",
+    "Makes things swing longer"
+   ],
+   "answer": 0,
+   "explain": "Energy leaves, and the motion dies away.",
+   "feedback": [
+    null,
+    "Backward.",
+    "The opposite."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

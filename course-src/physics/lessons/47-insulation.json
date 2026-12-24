@@ -1,0 +1,732 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tile",
+   "type": "scene",
+   "title": "Cold tile, warm rug",
+   "alt": "Bare feet, one on tile and one on a rug, in the same room.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M17 170H167Q170 170 170 173V207Q170 210 167 210H17Q14 210 14 207V173Q14 170 17 170Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M173 170H323Q326 170 326 173V207Q326 210 323 210H173Q170 210 170 207V173Q170 170 173 170Z",
+     "color": "sand"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "x": 60,
+     "y": 168,
+     "d": "M0 0H54Q62 0 60 -10Q48 -18 26 -20V-64H0Z",
+     "color": "coral"
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "x": 220,
+     "y": 168,
+     "d": "M0 0H54Q62 0 60 -10Q48 -18 26 -20V-64H0Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 92,
+     "y": 196,
+     "text": "tile",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 248,
+     "y": 196,
+     "text": "rug",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "both are at 68 °F",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Step out of bed onto the tile floor: freezing. Step onto the rug: cozy."
+    },
+    {
+     "md": "Put a thermometer on each. Both read **68 degrees**. Your feet are lying to you. What are they really feeling?"
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "type": "scene",
+   "title": "Handing heat along",
+   "alt": "Heat moves along a bar from a hot end to a cold end, jiggle by jiggle.",
+   "items": [
+    {
+     "id": "fi",
+     "shape": "path",
+     "x": 50,
+     "y": 190,
+     "d": "M0 0C-26 -14 -18 -46 0 -70C18 -46 26 -14 0 0Z",
+     "color": "coral",
+     "s": 0.8
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M58 94H314Q320 94 320 100V138Q320 144 314 144H58Q52 144 52 138V100Q52 94 58 94Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       110
+      ],
+      [
+       70,
+       128
+      ],
+      [
+       96,
+       110
+      ],
+      [
+       96,
+       128
+      ],
+      [
+       122,
+       110
+      ],
+      [
+       122,
+       128
+      ],
+      [
+       148,
+       110
+      ],
+      [
+       148,
+       128
+      ],
+      [
+       174,
+       110
+      ],
+      [
+       174,
+       128
+      ],
+      [
+       200,
+       110
+      ],
+      [
+       200,
+       128
+      ],
+      [
+       226,
+       110
+      ],
+      [
+       226,
+       128
+      ],
+      [
+       252,
+       110
+      ],
+      [
+       252,
+       128
+      ],
+      [
+       278,
+       110
+      ],
+      [
+       278,
+       128
+      ],
+      [
+       304,
+       110
+      ],
+      [
+       304,
+       128
+      ]
+     ],
+     "n": 20,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       110
+      ],
+      [
+       70,
+       128
+      ],
+      [
+       96,
+       110
+      ],
+      [
+       96,
+       128
+      ],
+      [
+       122,
+       110
+      ],
+      [
+       122,
+       128
+      ],
+      [
+       148,
+       110
+      ],
+      [
+       148,
+       128
+      ],
+      [
+       174,
+       110
+      ],
+      [
+       174,
+       128
+      ],
+      [
+       200,
+       110
+      ],
+      [
+       200,
+       128
+      ],
+      [
+       226,
+       110
+      ],
+      [
+       226,
+       128
+      ],
+      [
+       252,
+       110
+      ],
+      [
+       252,
+       128
+      ],
+      [
+       278,
+       110
+      ],
+      [
+       278,
+       128
+      ],
+      [
+       304,
+       110
+      ],
+      [
+       304,
+       128
+      ]
+     ],
+     "n": 4,
+     "r": 7.5,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 120,
+     "y": 74,
+     "to": [
+      90,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 165,
+     "y": 60,
+     "text": "heat flows",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat one end of a bar. The atoms there jiggle hard and bump their neighbors."
+    },
+    {
+     "md": "Those bump the next ones, and the jiggle passes down the bar. That's **conduction**.",
+     "set": {
+      "h": {
+       "n": 12
+      }
+     }
+    },
+    {
+     "md": "Metal passes it on fast, because it has loose electrons that carry energy. Wood, wool and air pass it on slowly.",
+     "set": {
+      "h": {
+       "n": 20
+      },
+      "u": {
+       "text": "copper: over 1,000 times faster than wood"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "feet",
+   "type": "choice",
+   "prompt": "Why does tile feel colder than a rug at the same temperature?",
+   "options": [
+    "It takes heat from your foot faster",
+    "It is really a few degrees colder",
+    "It blows cool air onto your foot"
+   ],
+   "answer": 0,
+   "explain": "Your skin senses how fast it loses heat, not the temperature of the floor.",
+   "feedback": [
+    null,
+    "The thermometer says otherwise.",
+    "Nothing's blowing."
+   ]
+  },
+  {
+   "id": "wall",
+   "type": "scene",
+   "title": "Four things decide",
+   "alt": "A wall with warm air at 20 degrees inside and 0 outside. Thicker insulation lets less heat through.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M18 50H120Q124 50 124 54V196Q124 200 120 200H18Q14 200 14 196V54Q14 50 18 50Z",
+     "color": "coral",
+     "o": 0.3
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M220 50H322Q326 50 326 54V196Q326 200 322 200H220Q216 200 216 196V54Q216 50 220 50Z",
+     "color": "sky",
+     "o": 0.3
+    },
+    {
+     "id": "o2",
+     "shape": "path",
+     "d": "M173 50H219Q220 50 220 51V199Q220 200 219 200H173Q172 200 172 199V51Q172 50 173 50Z",
+     "color": "sky",
+     "o": 0.3
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M133 44H167Q170 44 170 47V203Q170 206 167 206H133Q130 206 130 203V47Q130 44 133 44Z",
+     "color": "sand"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M173 44H207Q210 44 210 47V203Q210 206 207 206H173Q170 206 170 203V47Q170 44 173 44Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "ti",
+     "shape": "text",
+     "x": 68,
+     "y": 80,
+     "text": "20 °C",
+     "size": 17
+    },
+    {
+     "id": "to",
+     "shape": "text",
+     "x": 271,
+     "y": 80,
+     "text": "0 °C",
+     "size": 17
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 60,
+     "y": 124,
+     "to": [
+      210,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 60,
+     "y": 160,
+     "to": [
+      210,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "2 watts through each m²",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heat leaks through a wall in winter. More leaks if the wall is **bigger**, if it's **colder** out, if the wall is **thinner**, or if its stuff conducts well."
+    },
+    {
+     "md": "Double the thickness of the insulation, and **half** as much heat gets through.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "b": {
+       "o": 0
+      },
+      "o2": {
+       "o": 0
+      },
+      "t": {
+       "text": "twice as thick: 1 watt"
+      }
+     }
+    },
+    {
+     "md": "The label on insulation says how well it blocks heat: its **R-value**. R-20 lets through half as much as R-10. Layers simply add up."
+    }
+   ]
+  },
+  {
+   "id": "leak",
+   "type": "input",
+   "prompt": "A wall leaks **{=q} watts** when it's 10 degrees colder outside. How many watts leak when it's **{=10*k} degrees** colder?",
+   "answer": "=q*k",
+   "explain": "{=k} times the difference, {=k} times the leak.",
+   "vars": {
+    "q": [
+     200,
+     300,
+     500
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "watts"
+  },
+  {
+   "id": "rval",
+   "type": "input",
+   "prompt": "An attic has **R-{=r}**. Heat leaks out at **{=l} watts**. You add layers until it's **R-{=r*k}**. How many watts leak now?",
+   "answer": "=l/k",
+   "explain": "{=k} times the R-value, {=l} ÷ {=k} = {=l/k} watts.",
+   "vars": {
+    "r": [
+     10,
+     15
+    ],
+    "k": [
+     2,
+     3
+    ],
+    "l": [
+     600,
+     1200
+    ]
+   },
+   "unit": "watts"
+  },
+  {
+   "id": "fluff",
+   "type": "scene",
+   "title": "The secret is trapped air",
+   "alt": "Wool fibers with pockets of still air between them.",
+   "items": [
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M122 79q5 -34 22 14t13 3M189 67q38 24 26 -18t12 7M147 68q-5 -29 37 7t11 16M71 88q20 40 38 -17t28 17M141 66q-6 -35 37 -12t19 6M76 129q-13 33 29 15t15 -14M188 133q20 -16 31 -14t27 -16M184 67q19 -14 35 14t23 0M159 134q39 18 31 -1t17 -9M218 159q-5 -30 38 -1t26 11M127 153q8 -4 39 -16t13 12M147 81q28 3 24 11t23 -18M211 69q28 31 38 0t20 2M192 123q17 18 22 -15t18 10M218 145q-16 -33 29 16t24 -2M223 109q36 4 20 9t21 -10M196 74q11 -33 26 -2t14 -5M141 110q38 23 22 -10t24 5M180 95q36 -23 33 15t18 6M131 147q36 8 27 -11t12 -9M78 89q22 -11 20 11t28 -9M107 96q-20 -22 33 14t21 19M184 100q40 -24 36 19t30 -17M156 175q35 31 32 5t22 5M66 121q20 11 21 -8t12 -7M152 80q-13 3 39 -17t13 -20M185 79q14 -28 31 19t10 -16M93 138q4 -21 40 -4t21 18M133 120q-13 -26 35 9t25 10M119 70q-11 -27 30 -4t25 -10M172 62q-7 27 31 -11t27 -19M234 127q-1 -29 28 13t21 -10M131 158q-6 28 37 12t20 20M97 138q31 -16 27 5t17 -8",
+     "color": "sand",
+     "line": 3
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       70,
+       90
+      ],
+      [
+       120,
+       70
+      ],
+      [
+       170,
+       110
+      ],
+      [
+       230,
+       80
+      ],
+      [
+       270,
+       130
+      ],
+      [
+       90,
+       150
+      ],
+      [
+       150,
+       160
+      ],
+      [
+       210,
+       160
+      ],
+      [
+       250,
+       180
+      ]
+     ],
+     "n": 9,
+     "r": 10,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "wool, close up",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The best cheap insulator is still **air**. The trouble is keeping it still: loose air flows, and carries heat with it. That's **convection**."
+    },
+    {
+     "md": "So wool, feathers, foam and fiberglass all do one job: hold air in pockets too small to flow. A flattened or soaked jacket has lost its air, and its warmth.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "t": {
+       "text": "little pockets of still air"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "choice",
+   "prompt": "You wrap an ice block in a thick wool blanket. What happens?",
+   "options": [
+    "It melts more slowly",
+    "It melts more quickly",
+    "It melts at the same rate"
+   ],
+   "answer": 0,
+   "explain": "A blanket doesn't make heat. It slows heat down, in or out.",
+   "feedback": [
+    null,
+    "Blankets don't warm things. They only slow the flow.",
+    "Less heat gets in."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Heat moves through solids by {{conduction}}. Twice the insulation lets through {{half}} the heat. Most insulation works by holding still {{air}}.",
+   "distractors": [
+    "radiation",
+    "twice",
+    "water"
+   ],
+   "explain": "Cold never comes in. Heat leaks out.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What do your feet feel on the cold tile?",
+   "options": [
+    "How fast heat is leaving them",
+    "The exact temperature of the tile",
+    "How much the tile weighs on them"
+   ],
+   "answer": 0,
+   "explain": "Socks slow the flow, and the same tile feels fine.",
+   "feedback": [
+    null,
+    "Then the rug would feel the same.",
+    "You're the one doing the pressing."
+   ],
+   "review": false,
+   "label": "Back to the bathroom"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why do pans have wooden or plastic handles?",
+   "options": [
+    "They pass heat along slowly",
+    "They are cold to begin with",
+    "They weigh less than steel"
+   ],
+   "answer": 0,
+   "explain": "Heat takes ages to reach your hand.",
+   "feedback": [
+    null,
+    "They're at room temperature like the pan was.",
+    "Weight isn't the point."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A window leaks 100 W. You swap in one with 4 times the R-value. How many watts leak?",
+   "answer": 25,
+   "explain": "100 ÷ 4.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Double-pane windows work because of the gap between the panes.",
+   "answer": true,
+   "explain": "Glass conducts well. The still gas in between does the insulating.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Lowering your thermostat from 20 to 15 °C when it's 0 °C outside cuts heat loss by…",
+   "options": [
+    "a quarter",
+    "a half",
+    "nothing"
+   ],
+   "answer": 0,
+   "explain": "The difference falls from 20 to 15 degrees.",
+   "feedback": [
+    null,
+    "That would take 10 °C inside.",
+    "Loss follows the difference, so it does help."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Why does a fan feel cool in a warm room?",
+   "options": [
+    "It blows away the warm air by your skin",
+    "It chills the air as it passes the blades",
+    "It pushes the heat of the room outside"
+   ],
+   "answer": 0,
+   "explain": "Fresh air takes heat, and sweat, off you faster. It does nothing for an empty room.",
+   "feedback": [
+    null,
+    "The motor even warms it a little.",
+    "The heat stays in the room."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A steel stud in an insulated wall is a problem because it…",
+   "options": [
+    "gives heat a fast path out",
+    "makes the wall too heavy",
+    "soaks the wool with water"
+   ],
+   "answer": 0,
+   "explain": "Builders call it a thermal bridge.",
+   "feedback": [
+    null,
+    "The wall can take it.",
+    "Not directly."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lift",
+   "type": "scene",
+   "title": "Heavier for a second",
+   "alt": "A person on a scale in an elevator. As it starts up, the scale reads more.",
+   "items": [
+    {
+     "id": "cab",
+     "shape": "path",
+     "d": "M118 40H222Q230 40 230 48V202Q230 210 222 210H118Q110 210 110 202V48Q110 40 118 40Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 166,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.2
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M146 193H194Q198 193 198 197V201Q198 205 194 205H146Q142 205 142 201V197Q142 193 146 193Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 60,
+     "y": 120,
+     "text": "800 N",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 146,
+     "text": "standing still",
+     "size": 13
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 262,
+     "y": 160,
+     "to": [
+      0,
+      -70
+     ],
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You stand on a scale in an elevator. It reads your normal weight: 800 newtons."
+    },
+    {
+     "md": "The doors close, it starts up, and for a moment the scale jumps to **960**. Did you get heavier?",
+     "set": {
+      "u": {
+       "o": 1
+      },
+      "r": {
+       "text": "960 N"
+      },
+      "t": {
+       "text": "starting up"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "type": "scene",
+   "title": "The floor pushes back",
+   "alt": "A person standing on a floor: gravity pulls down 800 newtons, the floor pushes up 800.",
+   "items": [
+    {
+     "id": "floor",
+     "shape": "path",
+     "d": "M64 190H276Q280 190 280 194V202Q280 206 276 206H64Q60 206 60 202V194Q60 190 64 190Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 168,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.2
+    },
+    {
+     "id": "g",
+     "shape": "arrow",
+     "x": 170,
+     "y": 170,
+     "to": [
+      0,
+      66
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "gl",
+     "shape": "text",
+     "x": 182,
+     "y": 228,
+     "text": "800 N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 170,
+     "y": 126,
+     "to": [
+      0,
+      -66
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 182,
+     "y": 84,
+     "text": "800 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 14,
+     "y": 40,
+     "text": "",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Gravity pulls you down with 800 newtons all the time. So why aren't you falling?"
+    },
+    {
+     "md": "The floor pushes **up** on you, just hard enough: 800 newtons. The total is 0, so you stay put.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "fl": {
+       "o": 1
+      },
+      "t": {
+       "text": "net force: 0"
+      }
+     },
+     "more": "It bends a tiny bit under you, like a very stiff mattress. The more it's squeezed, the harder it pushes back.",
+     "ask": "How does a floor push?"
+    },
+    {
+     "md": "That push is called the **normal force**. It's what a scale measures, and what you feel as your weight."
+    }
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "What does a bathroom scale really measure?",
+   "options": [
+    "How hard it pushes up on you",
+    "How much mass you're made of",
+    "How hard gravity pulls on the scale"
+   ],
+   "answer": 0,
+   "explain": "Standing still, that push equals your weight, so nobody notices the difference.",
+   "feedback": [
+    null,
+    "It only works that out, assuming you're standing still on Earth.",
+    "It measures the force between it and your feet."
+   ]
+  },
+  {
+   "id": "up",
+   "type": "scene",
+   "title": "Starting upward",
+   "alt": "Person in an elevator: floor pushes 960 up, gravity 800 down, leaving 160 up.",
+   "items": [
+    {
+     "id": "cab",
+     "shape": "path",
+     "d": "M118 40H222Q230 40 230 48V202Q230 210 222 210H118Q110 210 110 202V48Q110 40 118 40Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.1
+    },
+    {
+     "id": "g",
+     "shape": "arrow",
+     "x": 170,
+     "y": 150,
+     "to": [
+      0,
+      50
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "gl",
+     "shape": "text",
+     "x": 182,
+     "y": 196,
+     "text": "800 N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 170,
+     "y": 110,
+     "to": [
+      0,
+      -50
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 182,
+     "y": 74,
+     "text": "800 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 16,
+     "y": 80,
+     "text": "",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 16,
+     "y": 106,
+     "text": "",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "To get you moving upward, there must be a net force **up**. Gravity hasn't changed, so the floor has to push harder.",
+     "set": {
+      "f": {
+       "s": 1.2
+      },
+      "fl": {
+       "text": "960 N"
+      }
+     }
+    },
+    {
+     "md": "How much harder? You're 80 kg, and the elevator gains 2 m/s each second. That takes 80 × 2 = **160 newtons** extra.",
+     "set": {
+      "t1": {
+       "text": "80 × 2"
+      },
+      "t2": {
+       "text": "= 160 N"
+      }
+     }
+    },
+    {
+     "md": "800 + 160 = **960**. Your feet feel it, your stomach feels it, and the scale shows it.",
+     "set": {
+      "e": {
+       "text": "800 + 160 = 960 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale-up",
+   "type": "input",
+   "prompt": "A **{=m} kg** person (weight {=10*m} N) starts upward at **2 m/s²**. What does the scale read?",
+   "answer": "=12*m",
+   "explain": "{=10*m} to hold them up, plus {=m} × 2 = {=2*m} to speed them up: {=12*m}.",
+   "vars": {
+    "m": [
+     50,
+     60,
+     70
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=2*m",
+     "feedback": "That's only the extra part. The floor still has to hold up the weight."
+    },
+    {
+     "answer": "=8*m",
+     "feedback": "That's for starting downward."
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "type": "choice",
+   "prompt": "Halfway up, the elevator rises at a steady 3 m/s. What does the 800 N person's scale read?",
+   "options": [
+    "800 N",
+    "More than 800 N",
+    "Less than 800 N"
+   ],
+   "answer": 0,
+   "explain": "Steady speed means no acceleration, so no extra push is needed.",
+   "feedback": [
+    null,
+    "Only speeding up on the way up adds push. It's already at full speed.",
+    "That's while slowing down near the top."
+   ]
+  },
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "Starting down, and free fall",
+   "alt": "The scale reads 640 when starting down, and 0 if the cable is cut.",
+   "items": [
+    {
+     "id": "cab",
+     "shape": "path",
+     "d": "M118 40H222Q230 40 230 48V202Q230 210 222 210H118Q110 210 110 202V48Q110 40 118 40Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 166,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.2
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M146 193H194Q198 193 198 197V201Q198 205 194 205H146Q142 205 142 201V197Q142 193 146 193Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 58,
+     "y": 120,
+     "text": "640 N",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 58,
+     "y": 146,
+     "text": "starting down",
+     "size": 13
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 262,
+     "y": 90,
+     "to": [
+      0,
+      60
+     ],
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Starting down, the floor eases away from you. It pushes with less: 800 − 160 = **640**. You feel light."
+    },
+    {
+     "md": "If the elevator fell freely, you'd both fall at the same rate. The scale would read **0**. You'd float.",
+     "set": {
+      "r": {
+       "text": "0 N"
+      },
+      "t": {
+       "text": "falling freely"
+      },
+      "m": {
+       "y": 150
+      },
+      "u": {
+       "s": 1.4
+      }
+     }
+    },
+    {
+     "md": "That's why astronauts float. Gravity is still strong up there, but they and their ship are **falling together**, around the Earth.",
+     "more": "They're moving sideways so fast that the ground curves away as they fall. The lesson on orbits works it out.",
+     "ask": "So why don't they hit the ground?"
+    }
+   ]
+  },
+  {
+   "id": "iss",
+   "type": "choice",
+   "prompt": "Why do astronauts float in the space station?",
+   "options": [
+    "They and the station fall together",
+    "There's no gravity at that height",
+    "The air inside holds them up"
+   ],
+   "answer": 0,
+   "explain": "At 250 miles up, gravity is still about 90% as strong as here.",
+   "feedback": [
+    null,
+    "Without gravity the station would fly off in a straight line.",
+    "Air doesn't hold you up in your living room either."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "What you feel as weight is the floor's {{push}} on you. It grows when you accelerate {{up}} and vanishes when you {{fall}} freely.",
+   "distractors": [
+    "pull",
+    "rest"
+   ],
+   "explain": "Gravity stays the same the whole time.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Did you get heavier when the elevator started up?",
+   "options": [
+    "No, the floor pushed harder to lift you",
+    "Yes, gravity grew for a moment",
+    "Yes, your mass went up as you moved"
+   ],
+   "answer": 0,
+   "explain": "It had to hold you up **and** get you moving.",
+   "feedback": [
+    null,
+    "Gravity didn't change.",
+    "You're still the same 80 kg."
+   ],
+   "review": false,
+   "label": "Back to the elevator"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A crane lifts a 1,000 kg load. When does its cable carry the most force?",
+   "options": [
+    "While the load is starting to rise",
+    "While it rises at a steady speed",
+    "While it hangs still in the air"
+   ],
+   "answer": 0,
+   "explain": "It has to hold the load and speed it up at once. That's when overloaded cables snap.",
+   "feedback": [
+    null,
+    "At steady speed the cable carries just the weight.",
+    "Hanging still, it carries just the weight."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 100 N bag hangs from a spring scale in an elevator falling freely. What does the scale read?",
+   "answer": 0,
+   "explain": "Bag and scale fall together, so the scale pulls on nothing.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "At the top of a roller coaster hill your stomach “drops”. Why?",
+   "options": [
+    "The seat pushes on you less",
+    "Gravity gets weaker up there",
+    "Your stomach falls faster than you"
+   ],
+   "answer": 0,
+   "explain": "The car starts down, and the seat stops holding you up fully.",
+   "feedback": [
+    null,
+    "A hill changes gravity by next to nothing.",
+    "All of you falls at the same rate."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A book lying on a table has no forces on it.",
+   "answer": false,
+   "explain": "Gravity pulls down and the table pushes up. They cancel.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A 50 kg box rides an elevator starting up at 1 m/s². How hard does the floor push up on it?",
+   "answer": 550,
+   "explain": "500 to hold it, plus 50 × 1 = 50.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A shelf holds up 300 N of books. What if you add a 100 N box?",
+   "options": [
+    "It pushes up with 400 N",
+    "It still pushes with 300 N",
+    "It pushes up with 200 N"
+   ],
+   "answer": 0,
+   "explain": "It bends a hair more and pushes back harder, until it can't and breaks.",
+   "feedback": [
+    null,
+    "Then 100 N would be left over, and the box would sink.",
+    "More load needs more push, not less."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

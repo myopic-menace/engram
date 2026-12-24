@@ -1,0 +1,665 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "spin",
+   "type": "scene",
+   "title": "Arms in",
+   "alt": "A skater spinning slowly with arms out, then fast with arms in.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-10 -44a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM-2 -32H2Q10 -32 10 -24V0Q10 8 2 8H-2Q-10 8 -10 0V-24Q-10 -32 -2 -32ZM-1 0H1Q6 0 6 5V45Q6 50 1 50H-1Q-6 50 -6 45V5Q-6 0 -1 0ZM-58 -28H58Q62 -28 62 -24V-23Q62 -19 58 -19H-58Q-62 -19 -62 -23V-24Q-62 -28 -58 -28Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-10 -44a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM-2 -32H2Q10 -32 10 -24V0Q10 8 2 8H-2Q-10 8 -10 0V-24Q-10 -32 -2 -32ZM-1 0H1Q6 0 6 5V45Q6 50 1 50H-1Q-6 50 -6 45V5Q-6 0 -1 0Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M140.6 53A34 34 0 0 1 191.9 44M189.4 35.3L191.9 44L182.9 43.1",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M153 99.4A34 34 0 1 1 191.9 96M200.8 95.2L191.9 96L194.3 87.4",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M60 184H280",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "2 turns a second",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "A skater spins with arms stretched out, about 2 turns a second."
+    },
+    {
+     "md": "They pull their arms in, and whirl around at 6. Nobody pushed them. Where does the extra speed come from?",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "t1": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t": {
+       "text": "6 turns a second"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inertia",
+   "type": "scene",
+   "title": "Harder to spin when it's spread out",
+   "alt": "Two identical weights on a stick, near the middle and then at the ends.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-116 -4H116Q120 -4 120 0V0Q120 4 116 4H-116Q-120 4 -120 0V0Q-120 -4 -116 -4Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 140,
+     "y": 120,
+     "r": 16,
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 200,
+     "y": 120,
+     "r": 16,
+     "color": "sand"
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M149.5 176.4A60 60 0 0 1 140 68M131 67.4L140 68L136.1 76.2",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "easy to spin",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Twirl a stick with two weights near your hand. Easy."
+    },
+    {
+     "md": "Slide the same weights out to the ends, and it's stubborn: hard to start, hard to stop. The mass is the same, just **farther out**.",
+     "set": {
+      "a": {
+       "x": 62
+      },
+      "b": {
+       "x": 278
+      },
+      "t": {
+       "text": "4 times the distance, 16 times as stubborn"
+      },
+      "tr": {
+       "o": 0.35
+      }
+     },
+     "more": "Mass farther out has to travel farther on each turn, so it moves faster. And it's harder to push from the middle. The effect grows with the distance squared.",
+     "ask": "Why does distance matter so much?"
+    },
+    {
+     "md": "That stubbornness is the **moment of inertia**. For turning, it plays the part mass plays for moving.",
+     "set": {
+      "t": {
+       "text": "moment of inertia"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tightrope",
+   "type": "choice",
+   "prompt": "Why does a tightrope walker carry a long pole?",
+   "options": [
+    "It makes them slow to tip over",
+    "It makes them lighter on the rope",
+    "It holds them up against the air"
+   ],
+   "answer": 0,
+   "explain": "Mass far out is stubborn about turning. That gives time to correct a wobble.",
+   "feedback": [
+    null,
+    "The pole adds weight.",
+    "Air has almost nothing to do with it."
+   ]
+  },
+  {
+   "id": "race",
+   "type": "choice",
+   "prompt": "A solid ball and a hollow ring roll down a ramp together. Which wins?",
+   "options": [
+    "The solid ball",
+    "The hollow ring",
+    "They always tie"
+   ],
+   "answer": 0,
+   "explain": "The ring's mass is all at the rim, so more energy goes into spinning it and less into moving along.",
+   "feedback": [
+    null,
+    "It's the most stubborn about spinning.",
+    "Sliding blocks would tie. Rolling things don't."
+   ]
+  },
+  {
+   "id": "ang",
+   "type": "scene",
+   "title": "Nothing pushes, so something stays",
+   "alt": "Bars: arms out, big inertia and slow. Arms in, a third of the inertia and three times the speed. The product stays the same.",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 124,
+     "y": 56,
+     "text": "how spread out",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 252,
+     "y": 56,
+     "text": "spin",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 20,
+     "y": 100,
+     "text": "arms out",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "dots",
+     "at": [
+      [
+       100,
+       95
+      ],
+      [
+       118,
+       95
+      ],
+      [
+       136,
+       95
+      ]
+     ],
+     "n": 3,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "a2",
+     "shape": "dots",
+     "at": [
+      [
+       226,
+       95
+      ],
+      [
+       244,
+       95
+      ],
+      [
+       262,
+       95
+      ]
+     ],
+     "n": 1,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 306,
+     "y": 100,
+     "text": "= 3",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 20,
+     "y": 150,
+     "text": "arms in",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "dots",
+     "at": [
+      [
+       100,
+       145
+      ],
+      [
+       118,
+       145
+      ],
+      [
+       136,
+       145
+      ]
+     ],
+     "n": 1,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "dots",
+     "at": [
+      [
+       226,
+       145
+      ],
+      [
+       244,
+       145
+      ],
+      [
+       262,
+       145
+      ]
+     ],
+     "n": 3,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 306,
+     "y": 150,
+     "text": "= 3",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Spin has its own kind of momentum: **moment of inertia × spin speed**. It's called **angular momentum**.",
+     "set": {
+      "a3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "With no twist from outside it can't change. Pull the arms in, inertia drops to a third, so the spin must **triple**.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Is that free energy? No. Pulling your arms in takes real work, and that work becomes the extra spin.",
+     "set": {
+      "t": {
+       "text": "3 × 1 = 1 × 3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spin-q",
+   "type": "input",
+   "prompt": "A diver turns once a second stretched out. Tucked, their moment of inertia is **1/{=k}** of that. How many turns a second now?",
+   "answer": "=k",
+   "explain": "Inertia ÷ {=k} means spin × {=k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "turns"
+  },
+  {
+   "id": "land",
+   "type": "choice",
+   "prompt": "How does the skater slow down to stop the spin?",
+   "options": [
+    "By stretching their arms out again",
+    "By pulling their arms in tighter",
+    "By standing up on their toes"
+   ],
+   "answer": 0,
+   "explain": "More spread, less spin. Then a skate edge does the rest.",
+   "feedback": [
+    null,
+    "That speeds it up.",
+    "That makes them narrower, if anything."
+   ]
+  },
+  {
+   "id": "fly",
+   "type": "scene",
+   "title": "Spinning things stay put",
+   "alt": "A spinning bicycle wheel stays upright. A flywheel stores energy.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 90,
+     "y": 120,
+     "d": "M-48 0a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ws",
+     "shape": "path",
+     "x": 90,
+     "y": 120,
+     "d": "M0 0L45 0M0 0L31.8 31.8M0 0L0 45M0 0L-31.8 31.8M0 0L-45 0M0 0L-31.8 -31.8M0 0L0 -45M0 0L31.8 -31.8",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M42.5 80.1A62 62 0 0 1 137.5 80.1M136.6 71.2L137.5 80.1L128.8 77.7",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 210,
+     "text": "keeps its direction",
+     "size": 14
+    },
+    {
+     "id": "fw",
+     "shape": "path",
+     "d": "M222 80H296Q304 80 304 88V152Q304 160 296 160H222Q214 160 214 152V88Q214 80 222 80Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M259 50V190",
+     "color": "white",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M222 66Q259 48 296 66M286 56L296 66L282 70",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 259,
+     "y": 210,
+     "text": "stores energy",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Angular momentum has a direction too, along the axle, and it resists being turned. Spinning wheels, tops and thrown footballs hold their aim."
+    },
+    {
+     "md": "A heavy spinning wheel, a **flywheel**, also stores energy. Engines use one to run smoothly between the bangs of the cylinders.",
+     "set": {
+      "fw": {
+       "o": 1
+      },
+      "ax": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "football",
+   "type": "choice",
+   "prompt": "Why does a quarterback put a spin on the ball?",
+   "options": [
+    "So it keeps pointing the same way",
+    "So it weighs less through the air",
+    "So gravity pulls on it more slowly"
+   ],
+   "answer": 0,
+   "explain": "A spiral holds its nose forward and cuts cleanly through the air.",
+   "feedback": [
+    null,
+    "Its weight is the same.",
+    "Gravity doesn't notice spin."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Mass {{farther}} from the middle is harder to spin. With no outside twist, pulling it in makes the spin {{faster}}.",
+   "distractors": [
+    "closer",
+    "slower"
+   ],
+   "explain": "Inertia × spin stays the same: angular momentum.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Where does the skater's extra spin come from?",
+   "options": [
+    "From the work of pulling the arms in",
+    "From the ice pushing on the skates",
+    "From the air closing in behind them"
+   ],
+   "answer": 0,
+   "explain": "Same angular momentum, packed in tighter. And the arms' work pays for the energy.",
+   "feedback": [
+    null,
+    "Ice barely pushes. That's why the spin lasts.",
+    "Air only slows them down."
+   ],
+   "review": false,
+   "label": "Back to the ice"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Where would you put the mass in a flywheel to store the most energy?",
+   "options": [
+    "Out at the rim",
+    "At the center",
+    "Spread evenly"
+   ],
+   "answer": 0,
+   "explain": "Farther out moves faster and is harder to stop.",
+   "feedback": [
+    null,
+    "There it hardly moves.",
+    "Better than the center, but the rim beats it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A cat falling upside down can turn over without pushing on anything.",
+   "answer": true,
+   "explain": "It twists its front and back halves in turn, pulling legs in and stretching them out.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Choking up on a baseball bat (gripping higher) makes it easier to swing because…",
+   "options": [
+    "the mass is closer to your hands",
+    "the bat weighs less that way",
+    "your hands get a longer arm"
+   ],
+   "answer": 0,
+   "explain": "Smaller moment of inertia, quicker swing.",
+   "feedback": [
+    null,
+    "Same bat, same weight.",
+    "The bat sticking out is shorter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "An office chair spins at 1 turn a second with you holding weights out. Pulling them in halves the inertia. How many turns a second?",
+   "answer": 2,
+   "explain": "Half the inertia, twice the spin.",
+   "unit": "turns",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A bike is easy to balance while rolling, mostly because…",
+   "options": [
+    "you steer it back under yourself",
+    "the wheels get lighter with speed",
+    "gravity is weaker when moving"
+   ],
+   "answer": 0,
+   "explain": "Tiny steering corrections do most of it. The spinning wheels help a little.",
+   "feedback": [
+    null,
+    "Wheels keep their weight.",
+    "Gravity doesn't change with speed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Helicopters have a small tail rotor. Without it…",
+   "options": [
+    "the body would spin the other way",
+    "the main rotor would stop turning",
+    "the helicopter would weigh too much"
+   ],
+   "answer": 0,
+   "explain": "Twist the rotor one way, and the body gets twisted the other way. Newton's third law, for turning.",
+   "feedback": [
+    null,
+    "The engine would keep turning it.",
+    "Leaving it off would make it lighter."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

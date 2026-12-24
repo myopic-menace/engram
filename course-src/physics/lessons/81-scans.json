@@ -1,0 +1,496 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "arm",
+   "type": "scene",
+   "title": "Four ways to look inside",
+   "alt": "A person's body with a question mark; four machines are waiting.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 3
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 262,
+     "y": 120,
+     "text": "?",
+     "size": 60,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "broken bone? bleed? baby? tumor?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A patient comes in hurting. The doctor can pick an X-ray, a CT, an ultrasound or an MRI."
+    },
+    {
+     "md": "Each uses a different piece of physics, sees different things, and misses others. How would you choose?"
+    }
+   ]
+  },
+  {
+   "id": "xray",
+   "type": "scene",
+   "title": "X-ray: a shadow",
+   "alt": "X-rays pass through flesh, are partly stopped by bone and leave a shadow.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M30 80H60V160H30Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M64 62H288M64 80H288M64 160H288M64 178H288",
+     "color": "lav",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M64 110H160M64 130H160",
+     "color": "lav",
+     "line": 3
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M160 50H180Q210 50 210 80V160Q210 190 180 190H160Q130 190 130 160V80Q130 50 160 50Z",
+     "color": "coral",
+     "o": 0.4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M164 50H176Q182 50 182 56V184Q182 190 176 190H164Q158 190 158 184V56Q158 50 164 50Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M293 40H301Q304 40 304 43V197Q304 200 301 200H293Q290 200 290 197V43Q290 40 293 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M292 100H302Q304 100 304 102V138Q304 140 302 140H292Q290 140 290 138V102Q290 100 292 100Z",
+     "color": "white",
+     "o": 0.9
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "bone stops more, so it shows white",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "**X-rays** go through flesh, but calcium in bone stops many of them. The picture is a **shadow**. Quick and cheap: best for bones and lungs."
+    },
+    {
+     "md": "A **CT** takes hundreds of X-rays from all sides, and a computer works out a slice. It shows bleeding in the brain in seconds, at a dose of about 100 plain X-rays.",
+     "set": {
+      "t": {
+       "text": "CT: hundreds of shadows, one slice"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ribs",
+   "type": "choice",
+   "prompt": "Why does lung look dark and bone look white on an X-ray?",
+   "options": [
+    "Bone stops more of the rays than air does",
+    "Bone gives off more of its own light than air",
+    "Bone is painted white by the X-ray machine"
+   ],
+   "answer": 0,
+   "explain": "Dark is where rays got through and hit the film.",
+   "feedback": [
+    null,
+    "Nothing in you glows with X-rays.",
+    "It's a shadow."
+   ]
+  },
+  {
+   "id": "us",
+   "type": "scene",
+   "title": "Ultrasound: echoes",
+   "alt": "A probe sends sound pulses that reflect from layers inside the body; the delay gives depth.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M148 20H192Q200 20 200 28V48Q200 56 192 56H148Q140 56 140 48V28Q140 20 148 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M48 60H292Q300 60 300 68V202Q300 210 292 210H48Q40 210 40 202V68Q40 60 48 60Z",
+     "color": "coral",
+     "o": 0.3
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M60 120Q170 100 280 120",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M110 180Q170 150 230 180",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M156 60V104m0 0l-6 -8m6 8l6 -8M156 60V104",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M184 104V62m0 0l-6 8m6 -8l6 8",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Ultrasound** is a squeak at 5 million hertz, far above hearing. It goes in, and wherever tissue changes, a bit of it echoes."
+    },
+    {
+     "md": "The time of each echo gives the depth: sonar, for babies. No radiation, live pictures, fits in a pocket. But it can't get through **bone or air**.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "t": {
+       "text": "later echo = deeper"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "depth1",
+   "type": "input",
+   "prompt": "Sound goes 1.5 mm in a millionth of a second in the body. An echo comes back after **{=2*t} millionths**. How deep is the layer, in mm?",
+   "answer": "=1.5*t",
+   "explain": "Half the time is the way in: {=t} × 1.5 = {=1.5*t}.",
+   "vars": {
+    "t": [
+     20,
+     40,
+     60
+    ]
+   },
+   "unit": "mm",
+   "mistakes": [
+    {
+     "answer": "=3*t",
+     "feedback": "That's down and back. Halve it."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "scene",
+   "title": "MRI: tiny magnets in water",
+   "alt": "Hydrogen nuclei line up in a strong magnet, are tipped by a radio pulse, and sing back as they realign.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M86 110a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z",
+     "color": "slate",
+     "line": 26
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 40,
+     "y": 110,
+     "to": [
+      0,
+      -50
+     ],
+     "color": "lav"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M140 104V78m0 0l-5 7m5 -7l5 7M170 104V78m0 0l-5 7m5 -7l5 7M200 104V78m0 0l-5 7m5 -7l5 7M140 144V118m0 0l-5 7m5 -7l5 7M170 144V118m0 0l-5 7m5 -7l5 7M200 144V118m0 0l-5 7m5 -7l5 7",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M128 90H152m0 0l-7 -5m7 5l-7 5M158 90H182m0 0l-7 -5m7 5l-7 5M188 90H212m0 0l-7 -5m7 5l-7 5M128 130H152m0 0l-7 -5m7 5l-7 5M158 130H182m0 0l-7 -5m7 5l-7 5M188 130H212m0 0l-7 -5m7 5l-7 5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "in the magnet: lined up",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're mostly water, and every hydrogen nucleus is a tiny magnet. An **MRI** puts you in a field 60,000 times Earth's, and they line up."
+    },
+    {
+     "md": "A **radio** pulse at just the right frequency tips them over. Resonance again! As they swing back they send out their own faint radio signal.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "n": {
+       "text": "radio pulse: tipped over"
+      }
+     }
+    },
+    {
+     "md": "Fat, muscle, brain and tumor swing back at different speeds. That gives wonderful pictures of **soft tissue**, with no harmful rays. But it's slow, loud, and no place for metal.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "b": {
+       "o": 0
+      },
+      "n": {
+       "text": "swinging back: they sing"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "metal",
+   "type": "choice",
+   "prompt": "Why must nobody carry an oxygen tank of steel into an MRI room?",
+   "options": [
+    "The magnet would hurl it at the patient",
+    "The magnet would make the oxygen explode",
+    "The magnet would drain the oxygen from it"
+   ],
+   "answer": 0,
+   "explain": "The field never switches off, even at night. People have been killed.",
+   "feedback": [
+    null,
+    "It's the steel that matters.",
+    "The gas stays in."
+   ]
+  },
+  {
+   "id": "pick",
+   "type": "match",
+   "prompt": "Which scan fits best?",
+   "pairs": [
+    [
+     "A possible broken wrist",
+     "X-ray"
+    ],
+    [
+     "A baby at 12 weeks",
+     "Ultrasound"
+    ],
+    [
+     "A torn knee ligament",
+     "MRI"
+    ],
+    [
+     "A car crash victim, unconscious",
+     "CT"
+    ]
+   ],
+   "explain": "Speed matters in a crash. Soft tissue needs MRI. A baby gets no X-rays."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "X-ray and CT see {{shadows}}. Ultrasound hears {{echoes}}. MRI uses magnets and {{radio}} to read the water in you.",
+   "distractors": [
+    "colors",
+    "heat",
+    "lasers"
+   ],
+   "explain": "Bone: X-ray. Bleeding: CT. Baby: ultrasound. Soft tissue: MRI.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Head injury, minutes count, and you suspect a bleed. Which one?",
+   "options": [
+    "CT",
+    "MRI",
+    "Ultrasound"
+   ],
+   "answer": 0,
+   "explain": "It takes seconds and shows blood clearly.",
+   "feedback": [
+    null,
+    "Superb pictures, but half an hour in a loud tube.",
+    "It can't see through the skull."
+   ],
+   "review": false,
+   "label": "Back to the patient"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which scan uses no radiation that can harm cells, and shows a beating heart live?",
+   "options": [
+    "Ultrasound",
+    "CT",
+    "X-ray"
+   ],
+   "answer": 0,
+   "explain": "Just sound.",
+   "feedback": [
+    null,
+    "It uses many X-rays.",
+    "It does use them, though few."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "An MRI uses X-rays.",
+   "answer": false,
+   "explain": "Magnets and radio waves only.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why does the technician put gel on your skin before an ultrasound?",
+   "options": [
+    "Even a thin layer of air blocks the sound",
+    "The gel keeps the probe from getting too cold",
+    "The gel makes the sound louder on its own"
+   ],
+   "answer": 0,
+   "explain": "Air and skin are so different that nearly all of it would bounce.",
+   "feedback": [
+    null,
+    "It's often cold itself.",
+    "It only lets it pass."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which is the worst choice for looking at a lung?",
+   "options": [
+    "Ultrasound",
+    "X-ray",
+    "CT"
+   ],
+   "answer": 0,
+   "explain": "Full of air, so the sound can't get in.",
+   "feedback": [
+    null,
+    "A classic use.",
+    "Even better."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Patients drink a chalky liquid before some X-rays of the stomach. Why?",
+   "options": [
+    "It stops X-rays, so the stomach shows up",
+    "It calms the stomach down so it lies still",
+    "It protects the stomach from the X-rays"
+   ],
+   "answer": 0,
+   "explain": "Barium is a heavy atom, like calcium but more so.",
+   "feedback": [
+    null,
+    "Not its job.",
+    "It doesn't shield anything that matters."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "MRI pictures are built mostly from which atoms?",
+   "options": [
+    "Hydrogen, in water and fat",
+    "Calcium, in bones and teeth",
+    "Iron, in the blood cells"
+   ],
+   "answer": 0,
+   "explain": "That's why dry bone looks dark on it.",
+   "feedback": [
+    null,
+    "That's X-ray's strength.",
+    "There's far too little."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

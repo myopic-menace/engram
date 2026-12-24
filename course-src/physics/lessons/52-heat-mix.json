@@ -1,0 +1,246 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cabin",
+   "type": "scene",
+   "title": "A cabin for the winter",
+   "alt": "A cabin in the snow. It's 20 degrees inside and minus 10 outside.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 170,
+     "y": 206,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 2.3
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 210H326",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "sn",
+     "shape": "path",
+     "d": "M27 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM57 110a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM37 160a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM297 50a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM307 120a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM283 90a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM87 50a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM247 40a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 170,
+     "text": "20 °C",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 44,
+     "y": 196,
+     "text": "−10 °C",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "leaks 3,000 watts",
+     "size": 16,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You've bought a cabin. It's 20 °C inside, −10 °C outside, and it leaks 3,000 watts of heat. Let's cut the bill."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "It's 30 degrees colder outside, and 3,000 watts leak. How many watts leak for each degree of difference?",
+   "answer": 100,
+   "explain": "3,000 ÷ 30.",
+   "review": false,
+   "unit": "watts"
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "Tonight drops to −20 °C, 40 degrees below the inside. At 100 watts per degree, how many watts leak?",
+   "answer": 4000,
+   "explain": "40 × 100.",
+   "unit": "watts"
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "Half of the 3,000 W goes through the roof. You triple the roof's insulation. How many watts does the roof leak now?",
+   "answer": 500,
+   "explain": "1,500 ÷ 3 = 500. The whole cabin is down from 3,000 to 2,000.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 1000,
+     "feedback": "Only half goes through the roof: 1,500 to start with."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "You heat it with electricity. Which uses the least for the same warmth?",
+   "options": [
+    "A heat pump",
+    "A plain heater",
+    "An oil-filled heater"
+   ],
+   "answer": 0,
+   "explain": "It moves 3 units of heat for each unit it uses. Every plain heater is 1 for 1.",
+   "feedback": [
+    null,
+    "1 for 1.",
+    "Also 1 for 1. The oil only evens it out."
+   ]
+  },
+  {
+   "id": "m5",
+   "type": "input",
+   "prompt": "The heat pump gives 4 units of heat for each unit of electricity. To supply 2,000 W of heat, how many watts does it draw?",
+   "answer": 500,
+   "explain": "2,000 ÷ 4.",
+   "unit": "watts"
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "The water pipe runs through the cold crawl space. Why wrap it in foam?",
+   "options": [
+    "So it won't freeze, swell and burst",
+    "So it won't get heavy with frost",
+    "So it won't warm up the crawl space"
+   ],
+   "answer": 0,
+   "explain": "Water swells 9% as it freezes.",
+   "feedback": [
+    null,
+    "Frost weighs little.",
+    "That's a small loss, not the danger."
+   ]
+  },
+  {
+   "id": "m7",
+   "type": "choice",
+   "prompt": "The windows feel chilly to sit near even when shut tight. Thick curtains help because they…",
+   "options": [
+    "trap still air and block your glow",
+    "warm the room with their own heat",
+    "let the cold flow out more easily"
+   ],
+   "answer": 0,
+   "explain": "Less conduction, less radiation from you to the cold glass.",
+   "feedback": [
+    null,
+    "They have none.",
+    "Cold isn't a thing that flows. Heat is."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Same temperature, same size: which takes more energy to warm by 10 degrees?",
+   "options": [
+    "A liter of water",
+    "A liter of air",
+    "They take the same"
+   ],
+   "answer": 0,
+   "explain": "Thousands of times more.",
+   "feedback": [
+    null,
+    "Air has very little stuff in it.",
+    "They're very different."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Insulation goes from R-10 to R-40. A leak of 800 W becomes how many watts?",
+   "answer": 200,
+   "explain": "4 times the R, a quarter of the leak.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Heat can cross empty space.",
+   "answer": true,
+   "explain": "By radiation, as sunlight does.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "An engine takes in 100 J and loses 65 J as heat. How many joules of work?",
+   "answer": 35,
+   "explain": "100 − 65.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "On a hot day, a steel tape measure reads…",
+   "options": [
+    "a hair too short",
+    "a hair too long",
+    "exactly right"
+   ],
+   "answer": 0,
+   "explain": "The tape has grown, so its marks are farther apart, and fewer fit along the thing you measure.",
+   "feedback": [
+    null,
+    "The marks have spread, so you count fewer.",
+    "Close, but surveyors correct for it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "You put a hot pan down on stone. Where does the heat end up?",
+   "options": [
+    "Spread through the stone and air",
+    "Stored for good in the pan",
+    "Gone, as the pan cools down"
+   ],
+   "answer": 0,
+   "explain": "It's all still there, just spread too thin to use.",
+   "feedback": [
+    null,
+    "It cools.",
+    "Energy is never lost."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "car",
+   "type": "scene",
+   "title": "Inside an electric car",
+   "alt": "An electric car with its battery, controller and motor.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 190H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 158,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 3.2
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 170,
+     "y": 158,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 3.2
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M113 166H203Q206 166 206 169V177Q206 180 203 180H113Q110 180 110 177V169Q110 166 113 166Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 158,
+     "y": 232,
+     "text": "battery",
+     "size": 14,
+     "color": "leaf"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M158 220V184",
+     "color": "leaf",
+     "line": 2
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 232,
+     "y": 170,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 266,
+     "y": 232,
+     "text": "motor",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M262 220L236 180",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "no engine, no exhaust",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An electric car: a battery, a box of electronics, and a motor the size of a watermelon that out-pulls a big engine."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "The battery gives DC, but the motor needs its magnetism to keep swinging around. What does the box of electronics do?",
+   "options": [
+    "Turns the current on, off and around",
+    "Raises the battery's stored energy",
+    "Turns the motor's heat into current"
+   ],
+   "answer": 0,
+   "explain": "Transistors flip it thousands of times a second. It's a motor's flipping switch with no moving parts.",
+   "feedback": [
+    null,
+    "Nothing can add energy for free.",
+    "That's not possible here."
+   ]
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "The motor gives 100 N·m at 200 amps. You floor it, and it gets 600 amps. How many N·m now?",
+   "answer": 300,
+   "explain": "Three times the current, three times the twist.",
+   "unit": "N·m"
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "You lift your foot, and the car slows by itself. Why?",
+   "options": [
+    "The motor is now a generator",
+    "The motor is now a heavy fan",
+    "The motor locks its magnets"
+   ],
+   "answer": 0,
+   "explain": "The wheels turn it, and the current it makes pushes back.",
+   "feedback": [
+    null,
+    "No blades.",
+    "Magnets don't lock."
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "input",
+   "prompt": "At home a transformer feeds the charger. It has 300 turns in at 120 volts. How many turns out for 240 volts?",
+   "answer": 600,
+   "explain": "Twice the volts, twice the turns.",
+   "unit": "turns"
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "Which part keeps the car's lane by itself?",
+   "options": [
+    "A camera and a feedback loop",
+    "A stronger magnet and a diode",
+    "A timer and a large capacitor"
+   ],
+   "answer": 0,
+   "explain": "Measure where the lines are, compare, steer, repeat.",
+   "feedback": [
+    null,
+    "Nothing there can see.",
+    "A timer can't see the road."
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "The car should start only if the brake is pressed and the key is inside. That's an…",
+   "options": [
+    "AND",
+    "OR",
+    "either one"
+   ],
+   "answer": 0,
+   "explain": "Both are needed.",
+   "feedback": [
+    null,
+    "Then the key alone would do.",
+    "They're quite different."
+   ]
+  },
+  {
+   "id": "m7",
+   "type": "input",
+   "prompt": "Braking gives back 60% of 500 kJ. How many kJ return to the battery?",
+   "answer": 300,
+   "explain": "0.6 × 500.",
+   "unit": "kJ"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A magnet rests inside a coil. The coil gives…",
+   "options": [
+    "no voltage",
+    "a small voltage",
+    "a large voltage"
+   ],
+   "answer": 0,
+   "explain": "It must change.",
+   "feedback": [
+    null,
+    "None at all.",
+    "None at all."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which lets current through one way only?",
+   "options": [
+    "A diode",
+    "A resistor",
+    "A capacitor"
+   ],
+   "answer": 0,
+   "explain": "A one-way street.",
+   "feedback": [
+    null,
+    "It slows both ways.",
+    "It stores charge."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "10 joules in a hundredth of a second. How many watts?",
+   "answer": 1000,
+   "explain": "10 × 100.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Generators and motors are basically the same machine.",
+   "answer": true,
+   "explain": "Spin it and get current, or give it current and it spins.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A small voltage switches a big current with nothing moving. That's a…",
+   "options": [
+    "transistor",
+    "transformer",
+    "battery"
+   ],
+   "answer": 0,
+   "explain": "The part that computers are made of.",
+   "feedback": [
+    null,
+    "It changes voltage with coils.",
+    "It supplies the push."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A drone wobbles more and more until it crashes. Its loop probably…",
+   "options": [
+    "corrects too hard",
+    "corrects too little",
+    "has too small a battery"
+   ],
+   "answer": 0,
+   "explain": "Each correction overshoots.",
+   "feedback": [
+    null,
+    "It would drift away, not wobble.",
+    "It would sink, not wobble."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

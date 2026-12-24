@@ -1,0 +1,611 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "frame",
+   "type": "scene",
+   "title": "Square or triangle?",
+   "alt": "A square frame of sticks folds over when pushed. A triangle doesn't.",
+   "items": [
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M90 190V90H190V190H90",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M90 190L140 104H240L190 190H90",
+     "color": "sand",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 34,
+     "y": 90,
+     "to": [
+      44,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "at": [
+      [
+       90,
+       190
+      ],
+      [
+       190,
+       190
+      ]
+     ],
+     "n": 2,
+     "r": 7,
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "four sticks, four pins",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pin four sticks together into a square, like a gate. Give the corner a push."
+    },
+    {
+     "md": "It folds flat. No stick bent, no pin broke. So why are bridges and cranes full of **triangles** instead?",
+     "set": {
+      "s1": {
+       "o": 0
+      },
+      "s2": {
+       "o": 1
+      },
+      "f": {
+       "x": 84
+      },
+      "t": {
+       "text": "it just leans over"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tri",
+   "type": "scene",
+   "title": "A shape that can't change",
+   "alt": "A square with one diagonal added. It becomes two triangles and stands firm.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M100 190V90H200V190H100",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M100 190L200 90",
+     "color": "mint",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "at": [
+      [
+       100,
+       190
+      ],
+      [
+       200,
+       190
+      ],
+      [
+       100,
+       90
+      ],
+      [
+       200,
+       90
+      ]
+     ],
+     "n": 4,
+     "r": 7,
+     "color": "white"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 40,
+     "y": 90,
+     "to": [
+      46,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A square's corners can open and close while its sides stay the same length."
+    },
+    {
+     "md": "Add one diagonal. For the square to lean now, the diagonal would have to get **longer or shorter**. A good stick won't.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "t": {
+       "text": "locked"
+      }
+     }
+    },
+    {
+     "md": "You've made two triangles. Three fixed sides make only one shape. A triangle can't change without a side **stretching, squashing or snapping**."
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "choice",
+   "prompt": "A wooden garden gate sags over time. What fixes it?",
+   "options": [
+    "A diagonal board across it",
+    "Another upright in the middle",
+    "A second board along the top"
+   ],
+   "answer": 0,
+   "explain": "The diagonal turns the wobbly rectangle into triangles.",
+   "feedback": [
+    null,
+    "Still all rectangles.",
+    "Still a rectangle, and heavier too."
+   ],
+   "pic": {
+    "scene": "tri",
+    "frame": 0,
+    "set": {
+     "f": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "d": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "scene",
+   "title": "A bridge of triangles",
+   "alt": "A truss bridge under load: the top is squeezed, the bottom pulled, and the diagonals alternate.",
+   "items": [
+    {
+     "id": "bt",
+     "shape": "path",
+     "d": "M40 170H300",
+     "color": "sand",
+     "line": 7
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "d": "M72 100H268",
+     "color": "sand",
+     "line": 7
+    },
+    {
+     "id": "dg",
+     "shape": "path",
+     "d": "M40 170L72 100L105 170M105 170L137 100L170 170M170 170L203 100L235 170M235 170L268 100L300 170",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "bt2",
+     "shape": "path",
+     "d": "M40 170H300",
+     "color": "coral",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "tp2",
+     "shape": "path",
+     "d": "M72 100H268",
+     "color": "sky",
+     "line": 7,
+     "o": 0
+    },
+    {
+     "id": "dc",
+     "shape": "path",
+     "d": "M40 170L72 100M105 170L137 100M235 170L203 100M300 170L268 100",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "path",
+     "d": "M72 100L105 170M137 100L170 170M203 100L170 170M268 100L235 170",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "at": [
+      [
+       40,
+       170
+      ],
+      [
+       105,
+       170
+      ],
+      [
+       170,
+       170
+      ],
+      [
+       235,
+       170
+      ],
+      [
+       300,
+       170
+      ],
+      [
+       72,
+       100
+      ],
+      [
+       137,
+       100
+      ],
+      [
+       203,
+       100
+      ],
+      [
+       268,
+       100
+      ]
+     ],
+     "n": 9,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 170,
+     "y": 176,
+     "to": [
+      0,
+      44
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "d": "M40 178L28 200L52 200ZM300 178L288 200L312 200Z",
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Join many triangles and you get a **truss**. Hang a load from the middle of this bridge."
+    },
+    {
+     "md": "Like any beam, the top is squeezed (blue) and the bottom is pulled (red).",
+     "set": {
+      "bt2": {
+       "o": 1
+      },
+      "tp2": {
+       "o": 1
+      },
+      "bt": {
+       "o": 0
+      },
+      "tp": {
+       "o": 0
+      },
+      "t": {
+       "text": "blue: squeezed · red: pulled"
+      }
+     }
+    },
+    {
+     "md": "The diagonals share out the rest: some pulled, some squeezed. Nothing **bends**. Every bar just pushes or pulls along its length, where it's strongest.",
+     "set": {
+      "dc": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      },
+      "dg": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "type": "choice",
+   "prompt": "In a truss, what does each straight bar feel?",
+   "options": [
+    "Only a pull or a squeeze along it",
+    "Mostly bending in its middle",
+    "Mostly twisting at its two ends"
+   ],
+   "answer": 0,
+   "explain": "That's why thin bars can carry trains.",
+   "feedback": [
+    null,
+    "Loads go in at the joints, so the bars don't bend.",
+    "The joints act like pins."
+   ]
+  },
+  {
+   "id": "light",
+   "type": "scene",
+   "title": "Mostly air",
+   "alt": "A solid beam and a truss of the same strength: the truss weighs a fraction.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M43 60H297Q300 60 300 63V103Q300 106 297 106H43Q40 106 40 103V63Q40 60 43 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "solid beam: 1,000 kg",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M40 210H300M60 164H280M40 210L66 164L92 210M92 210L118 164L144 210M144 210L170 164L196 210M196 210L222 164L248 210M248 210L274 164L300 210",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "truss: about 200 kg",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A truss is an I-beam taken further. Metal only where the forces run, and air everywhere else."
+    },
+    {
+     "md": "For the same strength it can weigh a small fraction as much. Roofs, towers, cranes and the space station are all trusses.",
+     "set": {
+      "t": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "buckle",
+   "type": "choice",
+   "prompt": "Squeeze a long thin bar hard enough and it bows out sideways. What stops that in a truss?",
+   "options": [
+    "Keeping the squeezed bars short or thick",
+    "Painting the squeezed bars against rust",
+    "Making the pulled bars extra short"
+   ],
+   "answer": 0,
+   "explain": "Sudden bowing is called **buckling**. Try it with a drinking straw: a short piece is much harder to buckle.",
+   "feedback": [
+    null,
+    "Rust matters over years, not here.",
+    "Pulled bars can't buckle, so they can be long and thin."
+   ]
+  },
+  {
+   "id": "count",
+   "type": "input",
+   "prompt": "A row of **4** squares is locked with one diagonal in each. How many triangles does that make?",
+   "answer": 8,
+   "explain": "Each diagonal cuts a square in two: 4 × 2 = 8.",
+   "review": false,
+   "unit": "triangles"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A {{triangle}} can't change shape unless a side changes {{length}}. A frame made of them is a {{truss}}.",
+   "distractors": [
+    "square",
+    "color",
+    "beam"
+   ],
+   "explain": "Its bars are only pulled or squeezed, never bent.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why are cranes and bridges built from triangles?",
+   "options": [
+    "Triangles hold their shape",
+    "Triangles are easier to paint",
+    "Triangles use up more steel"
+   ],
+   "answer": 0,
+   "explain": "The square frame folds with no effort. The triangle has to break something first.",
+   "feedback": [
+    null,
+    "They're harder.",
+    "They use far less for the same strength."
+   ],
+   "review": false,
+   "label": "Back to the frame"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A flat-pack bookcase wobbles sideways until you nail on its thin back panel. Why?",
+   "options": [
+    "The panel stops it leaning",
+    "The panel adds a lot of weight",
+    "The panel holds up the shelves"
+   ],
+   "answer": 0,
+   "explain": "A sheet works like a diagonal in both directions.",
+   "feedback": [
+    null,
+    "It's just thin board.",
+    "The pegs do that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which shape stays rigid with pinned corners?",
+   "options": [
+    "Three sides",
+    "Four sides",
+    "Six sides"
+   ],
+   "answer": 0,
+   "explain": "Only the triangle.",
+   "feedback": [
+    null,
+    "It folds.",
+    "It folds even more easily."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "The more material a bridge has, the stronger it always is.",
+   "answer": false,
+   "explain": "Extra material adds weight the bridge must also carry. Where it goes matters more.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A camera tripod has three legs that never rock, even on rough ground. A four-legged table…",
+   "options": [
+    "can rock on uneven ground",
+    "can never rock at all",
+    "rocks only when it's heavy"
+   ],
+   "answer": 0,
+   "explain": "Three points always share a flat plane. A fourth may miss it.",
+   "feedback": [
+    null,
+    "Everyone has met one that does.",
+    "Weight doesn't decide it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Scaffolding has diagonal poles because…",
+   "options": [
+    "they stop it from folding sideways",
+    "they give workers more to climb on",
+    "they hold up most of its weight"
+   ],
+   "answer": 0,
+   "explain": "Without them it's a stack of squares.",
+   "feedback": [
+    null,
+    "That's a bonus at best.",
+    "The uprights do that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which bar is likeliest to buckle?",
+   "options": [
+    "A long thin one being squeezed",
+    "A long thin one being pulled",
+    "A short thick one being squeezed"
+   ],
+   "answer": 0,
+   "explain": "Buckling needs squeeze and slenderness.",
+   "feedback": [
+    null,
+    "Pulling keeps it straight.",
+    "Too stubby to bow."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

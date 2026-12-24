@@ -1,0 +1,894 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ramp",
+   "type": "scene",
+   "title": "Merging",
+   "alt": "A car on a short on-ramp next to a fast lane.",
+   "items": [
+    {
+     "id": "hw",
+     "shape": "path",
+     "d": "M14 70H326M14 128H326",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "dash",
+     "shape": "path",
+     "d": "M20 99H50M80 99H110M140 99H170M200 99H230M260 99H290",
+     "color": "white",
+     "line": 2,
+     "o": 0.5
+    },
+    {
+     "id": "rm",
+     "shape": "path",
+     "d": "M14 214L150 158H326",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 60,
+     "y": 98,
+     "d": "M-39 -30H7Q12 -30 12 -25V5Q12 10 7 10H-39Q-44 10 -44 5V-25Q-44 -30 -39 -30ZM15 -20H28Q31 -20 33 -17L42 -5Q44 -3 44 0V7Q44 10 41 10H15Z",
+     "color": "sky",
+     "s": 0.6
+    },
+    {
+     "id": "trw",
+     "shape": "path",
+     "x": 60,
+     "y": 98,
+     "d": "M-38 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-18 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM21 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+     "color": "slate",
+     "s": 0.6
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 56,
+     "y": 170,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 0.7,
+     "rot": -22
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 56,
+     "y": 170,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.7,
+     "rot": -22
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Traffic: 67 mph. You: 0",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Traffic is flying by at highway speed. You're starting from a stop at the ramp light."
+    },
+    {
+     "md": "How much ramp do you need to match it?",
+     "set": {
+      "tr": {
+       "x": 270
+      },
+      "trw": {
+       "x": 270
+      },
+      "a": {
+       "rot": 0,
+       "x": 210,
+       "y": 144
+      },
+      "aw": {
+       "rot": 0,
+       "x": 210,
+       "y": 144
+      },
+      "l": {
+       "text": "? feet of ramp"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mps",
+   "type": "scene",
+   "title": "Meters per second",
+   "alt": "A ruler of 10 meters, about 33 feet. At 10 meters per second a car covers it in one second.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M30 120H310",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M30 110V130M310 110V130",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 40,
+     "y": 101,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 0.8
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 40,
+     "y": 101,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.8
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "10 meters, about 33 feet",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Physics and engineering measure speed in **meters per second**, because everything else plugs into it. A meter is a long step, about 3 feet."
+    },
+    {
+     "md": "**10 meters per second** is about 22 miles per hour: city speed.",
+     "set": {
+      "c": {
+       "x": 300
+      },
+      "cw": {
+       "x": 300
+      },
+      "a": {
+       "text": "10 m/s ≈ 22 mph"
+      }
+     }
+    },
+    {
+     "md": "So 20 is about 45 miles per hour, and **30 is about 67**: highway speed. That's written 30 m/s.",
+     "set": {
+      "b": {
+       "text": "20 m/s ≈ 45 mph"
+      },
+      "c2": {
+       "text": "30 m/s ≈ 67 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "A cyclist rides at 5 m/s. About how fast is that?",
+   "options": [
+    "11 miles per hour",
+    "2 miles per hour",
+    "50 miles per hour"
+   ],
+   "answer": 0,
+   "explain": "10 m/s is about 22 mph, so 5 is half: about 11.",
+   "feedback": [
+    null,
+    "That's a slow walk, about 1 m/s.",
+    "That's over 20 m/s."
+   ],
+   "review": false
+  },
+  {
+   "id": "acc",
+   "type": "scene",
+   "title": "Gaining speed",
+   "alt": "A car's speed shown second by second: 0, 3, 6, 9, 12 meters per second.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 196H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M32 176H64Q66 176 66 178V178Q66 180 64 180H32Q30 180 30 178V178Q30 176 32 176Z",
+     "color": "amber"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 48,
+     "y": 168,
+     "text": "0 m/s",
+     "size": 13
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 48,
+     "y": 214,
+     "text": "0 s",
+     "size": 13
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M94 149H122Q126 149 126 153V176Q126 180 122 180H94Q90 180 90 176V153Q90 149 94 149Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 108,
+     "y": 141,
+     "text": "3 m/s",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 108,
+     "y": 214,
+     "text": "1 s",
+     "size": 13
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M154 122H182Q186 122 186 126V176Q186 180 182 180H154Q150 180 150 176V126Q150 122 154 122Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 168,
+     "y": 114,
+     "text": "6 m/s",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 168,
+     "y": 214,
+     "text": "2 s",
+     "size": 13
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M214 95H242Q246 95 246 99V176Q246 180 242 180H214Q210 180 210 176V99Q210 95 214 95Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 228,
+     "y": 87,
+     "text": "9 m/s",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 228,
+     "y": 214,
+     "text": "3 s",
+     "size": 13
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "d": "M274 68H302Q306 68 306 72V176Q306 180 302 180H274Q270 180 270 176V72Q270 68 274 68Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v4",
+     "shape": "text",
+     "x": 288,
+     "y": 60,
+     "text": "12 m/s",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 288,
+     "y": 214,
+     "text": "4 s",
+     "size": 13
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 20,
+     "y": 40,
+     "text": "",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Press the gas and your speed grows. Here is the car at the start: 0 m/s."
+    },
+    {
+     "md": "After 1 second it's going 3 m/s. After 2 seconds, 6. Every second adds another 3.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "How much speed you gain each second is the **acceleration**: here, 3 meters per second, every second. A family car does about this with the pedal well down.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "v4": {
+       "o": 1
+      },
+      "n": {
+       "text": "+3 m/s each second"
+      }
+     }
+    },
+    {
+     "md": "It's written **3 m/s²**, said “3 meters per second squared”. The little 2 just means “per second” twice: speed gained, per second.",
+     "set": {
+      "n": {
+       "text": "3 m/s²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gain",
+   "type": "input",
+   "prompt": "A car starts from rest and accelerates at **{=a} m/s²** for **{=t} seconds**. How fast is it going?",
+   "answer": "=a*t",
+   "explain": "It gains {=a} m/s every second, for {=t} seconds: {=a} × {=t} = {=a*t}.",
+   "vars": {
+    "a": [
+     2,
+     3,
+     4
+    ],
+    "t": [
+     5,
+     6,
+     10
+    ]
+   },
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": "=a+t",
+     "feedback": "The gain happens again every second, so multiply."
+    }
+   ]
+  },
+  {
+   "id": "secs",
+   "type": "input",
+   "prompt": "You need to reach **30 m/s** at 3 m/s². How many seconds does it take?",
+   "answer": 10,
+   "explain": "30 ÷ 3 = 10 seconds of gaining 3 each.",
+   "unit": "seconds",
+   "mistakes": [
+    {
+     "answer": 90,
+     "feedback": "Divide the speed you need by the speed you gain each second."
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "type": "scene",
+   "title": "How far in those 10 seconds?",
+   "alt": "Speed rising from 0 to 30. The average is 15, and 15 times 10 seconds is 150 meters.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M140 220V16M230 220V16M50 118H230M50 16H230",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H236",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 140,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 230,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "15",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "30",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 140,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "speed in m/s",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 220L230 16",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "av",
+     "shape": "path",
+     "d": "M50 118L230 118",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 285,
+     "y": 60,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 285,
+     "y": 100,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 285,
+     "y": 124,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your speed climbs steadily from 0 to 30 m/s in 10 seconds. You're slow at first, so you can't just multiply 30 by 10."
+    },
+    {
+     "md": "Use the **average**. Halfway between 0 and 30 is 15 m/s.",
+     "set": {
+      "av": {
+       "o": 1
+      },
+      "t1": {
+       "text": "average 15"
+      }
+     }
+    },
+    {
+     "md": "15 meters a second for 10 seconds is **150 meters**, about 500 feet of ramp.",
+     "set": {
+      "t2": {
+       "text": "15 × 10 ="
+      },
+      "t3": {
+       "text": "150 m"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ramp4",
+   "type": "input",
+   "prompt": "A quicker car reaches 30 m/s in **6 seconds**. Its average speed on the way is 15 m/s. How many meters of ramp does it use?",
+   "answer": 90,
+   "explain": "15 × 6 = 90.",
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 180,
+     "feedback": "That's at full speed the whole way. It starts from 0, so use the average, 15."
+    }
+   ]
+  },
+  {
+   "id": "truck",
+   "type": "choice",
+   "prompt": "A loaded truck gains speed at 1 m/s². What does it need to reach 30 m/s?",
+   "options": [
+    "30 seconds, and a much longer ramp",
+    "3 seconds, and a very short ramp",
+    "10 seconds, the same as the car"
+   ],
+   "answer": 0,
+   "explain": "30 ÷ 1 = 30 seconds at an average of 15 m/s: 450 meters. That's why trucks merge slowly.",
+   "feedback": [
+    null,
+    "At 1 m/s gained each second, it's only at 3 m/s by then.",
+    "The car gains three times as much each second."
+   ]
+  },
+  {
+   "id": "neg",
+   "type": "scene",
+   "title": "Slowing down counts too",
+   "alt": "A car braking: its speed falls 6 meters per second each second, from 18 to 0.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 170H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 60,
+     "y": 151,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 60,
+     "y": 151,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 98,
+     "y": 148,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "vl",
+     "shape": "text",
+     "x": 60,
+     "y": 112,
+     "text": "18 m/s",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "ac",
+     "shape": "arrow",
+     "x": 60,
+     "y": 206,
+     "to": [
+      -44,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 74,
+     "y": 212,
+     "text": "−6 m/s²",
+     "size": 16,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Braking changes your speed too. This car is doing 18 m/s."
+    },
+    {
+     "md": "Hard braking takes away about 6 m/s every second. That's an acceleration of **−6 m/s²**: the same idea, pointing backward.",
+     "set": {
+      "ac": {
+       "o": 1
+      },
+      "al": {
+       "o": 1
+      },
+      "c": {
+       "x": 150
+      },
+      "cw": {
+       "x": 150
+      },
+      "v": {
+       "x": 188,
+       "s": 0.6
+      },
+      "vl": {
+       "x": 150,
+       "text": "12 m/s"
+      }
+     }
+    },
+    {
+     "md": "18, 12, 6, 0: stopped in 3 seconds.",
+     "set": {
+      "c": {
+       "x": 250
+      },
+      "cw": {
+       "x": 250
+      },
+      "v": {
+       "o": 0
+      },
+      "vl": {
+       "x": 250,
+       "text": "0 m/s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "input",
+   "prompt": "You brake at 6 m/s² from **{=6*n} m/s**. How many seconds until you stop?",
+   "answer": "=n",
+   "explain": "Each second takes away 6: {=6*n} ÷ 6 = {=n}.",
+   "vars": {
+    "n": [
+     2,
+     4,
+     5
+    ]
+   },
+   "unit": "seconds"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Acceleration is how much your {{speed}} changes each {{second}}. From a stop, distance is the {{average}} speed × the time.",
+   "distractors": [
+    "top",
+    "mile"
+   ],
+   "explain": "3 m/s² for 10 seconds: up to 30 m/s, at an average of 15, over 150 meters.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do highway on-ramps run a few hundred meters?",
+   "options": [
+    "Ordinary cars need that far to reach traffic speed",
+    "So more cars can wait in line for the light",
+    "Cars gain speed faster on longer roads"
+   ],
+   "answer": 0,
+   "explain": "About 150 meters flat out for a typical car, more for a gentle driver or a truck.",
+   "feedback": [
+    null,
+    "The space at the light is separate. The rest is for speeding up.",
+    "The road doesn't push. The car needs time, and time at speed is distance."
+   ],
+   "review": false,
+   "label": "Back to the ramp"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A sprinter reaches 10 m/s in 2 seconds. What is the acceleration?",
+   "answer": 5,
+   "explain": "10 ÷ 2 = 5 m/s gained each second.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A train gains 1 m/s every second. How fast is it going after 25 seconds from rest?",
+   "answer": 25,
+   "explain": "1 × 25 = 25.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A car holds a steady 30 m/s. What is its acceleration?",
+   "options": [
+    "0 m/s²",
+    "30 m/s²",
+    "3 m/s²"
+   ],
+   "answer": 0,
+   "explain": "The speed isn't changing, so nothing is gained each second.",
+   "feedback": [
+    null,
+    "30 is its speed. Acceleration is the change in speed.",
+    "It has stopped gaining speed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A plane speeds up steadily from 0 to 80 m/s in 30 seconds. What was its average speed in m/s?",
+   "answer": 40,
+   "explain": "Halfway between 0 and 80.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Braking is a kind of acceleration.",
+   "answer": true,
+   "explain": "It's a change of speed each second, pointing backward.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "An electric car goes 0 to 30 m/s in 3 seconds. A van takes 15. The electric car's acceleration is…",
+   "options": [
+    "5 times the van's",
+    "12 times the van's",
+    "the same, since both reach 30"
+   ],
+   "answer": 0,
+   "explain": "10 m/s² against 2 m/s².",
+   "feedback": [
+    null,
+    "Compare 30 ÷ 3 with 30 ÷ 15.",
+    "Same change in speed, but in very different times."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
