@@ -81,7 +81,7 @@ def fission(C):
       [p, n, q1, c, q2, q3, r, q4, rule, back],
       [Ch("p1", "What starts a uranium nucleus splitting?", ["A neutron hitting it", "A spark near the fuel", "A sharp drop in heat"], "It has no charge, so nothing pushes it away.", ["That lights fires.", "No."]),
        TF("p2", "A nuclear power plant can blow up like a nuclear bomb.", False, "Its fuel is far too diluted. The dangers are steam, hydrogen, and leaking radioactive stuff."),
-       Ch("p3", "The clouds over a plant's big towers are…", ["water vapor", "radioactive smoke", "burned uranium"], "Just the cold side of a heat engine. Coal plants have them too.", ["There's no smoke.", "Nothing burns."]),
+       Ch("p3", "The clouds over a plant's big towers are…", ["tiny drops of water", "radioactive smoke", "burned uranium"], "Just the cold side of a heat engine. Coal plants have them too.", ["There's no smoke.", "Nothing burns."]),
        Ch("p4", "If each split sets off less than one other split, the reaction…", ["dies out", "stays steady", "speeds up"], "Fewer each round.", ["That's exactly one.", "That's more than one."]),
        N("p5", "In a chain of doublings, how many splits come in the round after 64?", 128, "splits", "Twice 64."),
        Ch("p6", "A nuclear submarine can stay under water for months because its reactor…", ["needs no air", "makes no heat", "weighs very little"], "Nothing burns, so no oxygen is used. Food runs out first.", ["It makes a lot.", "It's very heavy."])],
@@ -93,7 +93,7 @@ def halflife(C):
     p = Sc("room", "Is it safe yet?", "A sealed room with a warning sign and a count of radioactivity: 800.")
     p.rect("w", 70, 50, 200, 160, "slate", r=6); p.rect("d", 130, 90, 80, 120, "sand", r=4); p.path("s", circ(170, 130, 24), "amber"); p.path("s2", wedge(170, 130, 20, -30, 30) + wedge(170, 130, 20, 90, 150) + wedge(170, 130, 20, 210, 270), "ink"); p.ball("s3", 170, 130, 5, "amber"); p.ground(212); p.text("t", 170, 240, "800 clicks a second", 17, "coral")
     p.frame("Some radioactive iodine spilled in a hospital lab. A counter in the room ticks 800 times a second. The lab may open again at 100.")
-    p.frame("You can't wash the ticking away, cool it, or switch it off. All you can do is **wait**. For how long?")
+    p.frame("You've wiped up what you can. What's left can't be cooled down or switched off. All you can do is **wait**. For how long?")
     a = Sc("dec", "Popcorn atoms", "A grid of 56 unstable atoms; each period half of the remaining ones change.")
     import random; rn = random.Random(8); g = [[f1(66 + 30 * c), f1(48 + 24 * q)] for q in range(7) for c in range(8)]; rn.shuffle(g)
     a.dots("old", g, 56, 8, "slate"); a.dots("n", g, 56, 8.5, "amber"); a.text("t", 170, 232, "at the start: all of them", 16)
@@ -107,23 +107,23 @@ def halflife(C):
     h.text("k", 170, 238, "for the same number of atoms", 14)
     h.frame("A **long** half-life sounds scary, but it means the atoms go off **slowly**. Atom for atom, the short-lived ones are the fierce ones, and they're soon gone.")
     h.frame("The awkward ones are in between, like cesium: strong enough to harm and around for a lifetime. After ten half-lives, about a **thousandth** is left.")
-    s = Sc("ray", "Three kinds, three shields", "Alpha rays are stopped by paper, beta by metal foil, gamma only by thick lead or concrete.")
-    for x, w_, c_, n_ in [(130, 5, "white", "paper"), (200, 9, "slate", "foil"), (270, 30, "slate", "lead")]: s.rect("w%d" % x, x, 40, w_, 150, c_, r=2); s.text("n%d" % x, x + w_ / 2, 210, n_, 14)
+    s = Sc("ray", "Three kinds, three shields", "Alpha rays are stopped by paper, beta by a thin sheet of aluminum, gamma only by thick lead or concrete.")
+    for x, w_, c_, n_ in [(130, 5, "white", "paper"), (200, 9, "slate", "aluminum"), (270, 30, "slate", "lead")]: s.rect("w%d" % x, x, 40, w_, 150, c_, r=2); s.text("n%d" % x, x + w_ / 2, 210, n_, 14)
     for i, (n_, x_, c_) in enumerate([("alpha", 128, "coral"), ("beta", 198, "amber"), ("gamma", 290, "lav")]): s.text("a%d" % i, 20, 70 + 46 * i, n_, 15, c_, anchor="start"); s.arrow("r%d" % i, 74, 65 + 46 * i, x_ - 78, 0, c_)
     s.text("t", 170, 244, "", 15, "mint")
-    s.frame("What comes out differs. **Alpha** is a heavy lump, stopped by paper or your skin. **Beta** is a fast electron, stopped by foil. **Gamma** is light, stopped only by thick lead or concrete.")
+    s.frame("What comes out differs. **Alpha** is a heavy lump, stopped by paper or your skin. **Beta** is a fast electron, stopped by a thin sheet of aluminum. **Gamma** is light, stopped only by thick lead or concrete.")
     s.frame("So to stay safe, use **time, distance and shielding**: be quick, stand back, put something heavy between. Twice as far is a quarter of the dose.", tx(t="twice as far: a quarter"))
     q3 = N("dist", "At 1 meter you'd get **{=d} units** of radiation an hour. How much at **{=k} meters**?", "=d/(k*k)", "units", "{=k} times as far spreads it over {=k} × {=k} = {=k*k} times the area.", [("=d/k", "It spreads in two directions, so divide by {=k} twice.")], vars={"d": [3600], "k": [2, 3, 10]})
     q4 = Ch("swallow", "Why is an alpha source harmless on your palm but deadly if swallowed?", ["Your dead outer skin stops it, your insides can't", "Your stomach acid makes it far more radioactive", "Your body heat makes it shoot out a lot faster"], "Alpha dumps all its energy in a hair's width of living tissue. That's why radon gas in basements matters.", ["Chemistry can't change a nucleus.", "Warmth does nothing to a nucleus."])
     rule = Z("rule", "In each {{half-life}}, half of what's {{left}} decays. Safety is time, {{distance}} and shielding.", ["week", "gone", "washing"], "Ten half-lives leave about a thousandth.")
-    back = Ch("answer", "Why does radioactive waste need so long, when iodine is gone in months?", ["Some of it has half-lives of many centuries", "Some of it grows stronger as the years pass", "Some of it can turn back into fresh uranium"], "Fuel rods hold a whole mix, from days to tens of thousands of years.", ["It only ever fades.", "It doesn't go back."], label="Back to the sealed door", review=False)
+    back = Ch("answer", "The iodine in the lab fades within months. Why does the waste from a power plant need so long?", ["Some of it has half-lives of many centuries", "Some of it grows stronger as the years pass", "Some of it can turn back into fresh uranium"], "Fuel rods hold a whole mix, from days to tens of thousands of years.", ["It only ever fades.", "It doesn't go back."], label="Back to the lab", review=False)
     L(C, "halflife", "How long until the room is safe?", 9, "⏳", "use a half-life to say what's left, and how to protect yourself.",
       [p, a, q1, q2, h, s, q3, q4, rule, back],
       [N("p1", "Half-life 2 hours. You start with 80 units. How many after 6 hours?", 10, "units", "80, 40, 20, 10."),
        TF("p2", "After two half-lives, all of it is gone.", False, "A quarter is left."),
        Ch("p3", "Can you make something less radioactive by heating it?", ["No, nothing chemical reaches the nucleus", "Yes, if you get it hot enough to melt it", "Yes, but only if it is under high pressure"], "Only time, or another nuclear reaction.", ["The atoms melt together, still unstable.", "Pressure doesn't reach it."]),
        Ch("p4", "Nurses step behind a wall during an X-ray, though patients don't. Why?", ["They would get it many times each day", "They are much more sensitive to X-rays", "They would blur the picture by moving"], "One chest X-ray is about as much as a couple of long flights. Thousands add up.", ["Same bodies.", "They're out of the picture."]),
-       Ch("p5", "The best material to stop gamma rays is…", ["thick lead", "thin foil", "heavy paper"], "Lots of heavy atoms in the way.", ["Stops beta.", "Stops alpha."]),
+       Ch("p5", "The best material to stop gamma rays is…", ["thick lead", "thin aluminum", "heavy paper"], "Lots of heavy atoms in the way.", ["Stops beta.", "Stops alpha."]),
        N("p6", "A sample drops from 1,000 to 125 in 30 days. How long is its half-life, in days?", 10, "days", "Three halvings in 30 days.")],
       ("half-life", "What is a half-life?", "The time in which half of the unstable atoms that are left decay. After two half-lives a quarter remains."),
       ("alara", "What three things protect you from radiation?", "Less time, more distance, and shielding. Twice the distance gives a quarter of the dose."))

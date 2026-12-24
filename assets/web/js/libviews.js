@@ -17,7 +17,7 @@
   /* ---------- per-course facts ---------- */
   function lastStudied(cid) {
     var p = st().progress[cid] || {}, t = 0;
-    Object.keys(p).forEach(function (k) { var d = p[k] && p[k].done; if (typeof d === 'number' && d > t) t = d; });
+    Object.keys(p).forEach(function (k) { var d = p[k] && (p[k].last || p[k].done); if (typeof d === 'number' && d > t) t = d; });
     return t || ((st().meta[cid] || {}).added || 0) / 1000;
   }
   function info(cid) {

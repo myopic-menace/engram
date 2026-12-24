@@ -255,7 +255,7 @@ def egg(C):
        N("p3", "A 1 kg ball of clay at 6 m/s hits a still 2 kg block and sticks. How fast do they move?", 2, "m/s", "6 ÷ 3 kg = 2."),
        Ch("p4", "A cue ball hits another ball head-on and stops dead. The other ball…", ["leaves at the cue ball's speed", "leaves at half that speed", "leaves at twice that speed"], "Same mass, and all the momentum is passed on.", ["Then half the momentum would be missing.", "Then momentum would come from nowhere."]),
        TF("p5", "A loaded train at walking pace can have more momentum than a speeding car.", True, "Thousands of tons × a small speed is still enormous. That's why trains need a mile to stop."),
-       Ch("p6", "Following through when you hit a golf ball helps because…", ["the club pushes for a bit longer", "the club gets lighter as it swings", "the ball weighs less in the air"], "Force × time is the momentum the ball gets.", ["Its mass is fixed.", "Its mass is fixed too."])],
+       Ch("p6", "A shot putter turns and stretches before letting go. The ball flies farther because…", ["the hand pushes it for longer", "the ball gets lighter as it turns", "the ball weighs less in the air"], "Force × time is the momentum the ball gets.", ["Its mass is fixed.", "Its mass is fixed too."])],
       ("momentum", "What is momentum?", "Mass × speed (with a direction). In any collision the total stays the same."),
       ("impulse", "How do airbags, mats and soft hands reduce the force of a stop?", "They make it last longer. Force × time is fixed by the momentum, so more time means less force."))
 

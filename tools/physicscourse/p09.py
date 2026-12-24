@@ -296,7 +296,7 @@ def magnet_mix(C):
              N("m2", "The motor gives 100 N·m at 200 amps. You floor it, and it gets 600 amps. How many N·m now?", 300, "N·m", "Three times the current, three times the twist."),
              Ch("m3", "You lift your foot, and the car slows by itself. Why?", ["The motor is now a generator", "The motor is now a heavy fan", "The motor locks its magnets"], "The wheels turn it, and the current it makes pushes back.", ["No blades.", "Magnets don't lock."]),
              N("m4", "At home a transformer feeds the charger. It has 300 turns in at 120 volts. How many turns out for 240 volts?", 600, "turns", "Twice the volts, twice the turns."),
-             Ch("m5", "Which part keeps the car's lane by itself?", ["A camera and a feedback loop", "A stronger magnet and a diode", "A timer and a large capacitor"], "Measure where the lines are, compare, steer, repeat.", ["Nothing there can see.", "A timer can't see the road."]),
+             Ch("m5", "Which part keeps the car in its lane by itself?", ["A camera and a feedback loop", "A stronger magnet and a diode", "A timer and a large capacitor"], "Measure where the lines are, compare, steer, repeat.", ["Nothing there can see.", "A timer can't see the road."]),
              Ch("m6", "The car should start only if the brake is pressed and the key is inside. That's an…", ["AND", "OR", "either one"], "Both are needed.", ["Then the key alone would do.", "They're quite different."]),
              N("m7", "Braking gives back 60% of 500 kJ. How many kJ return to the battery?", 300, "kJ", "0.6 × 500.")]
     L(C, "magnet-mix", "What's inside an electric car?", 8, "🚙", "A mixed review. After this you can explain an electric car with motors, coils, switches and loops.", steps,

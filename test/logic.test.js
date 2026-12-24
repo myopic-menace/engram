@@ -233,6 +233,24 @@ t('decks: every card is seen again in the days before a test', () => {
   assert.deepEqual(L.testPlan(items, '2027-02-10', '2027-02-10'), {});
   const eve = L.testPlan({ a: it(9, '2027-03-01', '2027-01-01') }, '2027-02-09', '2027-02-10'); assert.equal(eve.a, '2027-02-09');
 });
+t('decks: planned day by day, no card comes up twice in the days before a test and none is missed', () => {
+  const add = L.addDays, test = '2027-02-10', seen = {}, items = {};
+  for (let i = 0; i < 40; i++) items['c' + i] = { s: 3 + i * 2, d: 5, due: add('2027-01-25', i), last: '2027-01-20' };
+  for (let day = '2027-01-25'; day < test; day = add(day, 1)) {
+    const plan = L.testPlan(items, day, test), due = Object.keys(items).filter(k => (plan[k] || items[k].due) <= day);
+    if (day >= '2027-02-05') assert.ok(due.length <= 24, due.length + ' cards on ' + day);
+    due.forEach(k => { if (day >= '2027-02-05') seen[k] = (seen[k] || 0) + 1; items[k].last = day; items[k].due = add(day, 20); items[k].s += 10; });
+  }
+  assert.equal(Object.keys(seen).length, 40); assert.ok(Object.values(seen).every(n => n === 1), 'a card came up twice');
+});
+t('decks: the short way of writing a name counts', () => {
+  assert.equal(L.typedName('Tyrannosaurus rex', 'T. rex'), 'right'); assert.equal(L.typedName('Divergent boundary', 'divergent'), 'right'); assert.equal(L.typedName('Banded iron formation', 'BIF'), 'right');
+  assert.equal(L.typedName('Trace fossil', 'body'), 'no'); assert.equal(L.typedName('Corythosaurus', 'duckbill', ['duckbill']), 'right'); assert.equal(L.typedName('Tyrannosaurus rex', 'rex'), 'no');
+});
+t('decks: two of the three wrong names are close to the right one, and none is the right one', () => {
+  const cards = [['Triassic', 'Period 252 to 201 million years ago'], ['Jurassic', 'Period 201 to 143 million years ago'], ['Cretaceous', 'Period 143 to 66 million years ago'], ['Magma', 'Melted rock below ground'], ['Lava', 'Melted rock above ground'], ['Pluton', 'Body of rock cooled deep down'], ['Delta', 'Mud dropped where a river ends']].map(c => ({ front: c[0], back: c[1] }));
+  for (let i = 0; i < 40; i++) { const g = L.lookalikes('Triassic', cards[0].back, cards, L.seeded(i)); assert.equal(new Set(g).size, 3); assert.ok(!g.includes('Triassic')); assert.ok(g.includes('Jurassic') || g.includes('Cretaceous'), g.join()); }
+});
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));
 
 // The validator answers later, so its checks run after the count above.

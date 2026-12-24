@@ -58,10 +58,12 @@
   ];
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /** Pure: the three quests for a day key. */
-  F.questsFor = function (k) { return POOL.map(function (g, i) { return g[hash(k + ':' + i) % g.length]; }); };
+  F.questsFor = function (k, due) { // due: reviews waiting when the day began; without enough of them no quest asks for reviews
+    return POOL.map(function (g, i) { var ok = due == null ? g : g.filter(function (q) { return !(due < ({ review10: 10, quick: 1, clear: 1 }[q.id] || 0)); }); return ok[hash(k + ':' + i) % ok.length]; });
+  };
   function quests() {
     var d = dayRec(today());
-    return F.questsFor(today()).map(function (q) { var v = Math.min(q.goal, q.v(d)); return { id: q.id, text: q.text, goal: q.goal, v: v, done: v >= q.goal }; });
+    return F.questsFor(today(), E.day().dueStart).map(function (q) { var v = Math.min(q.goal, q.v(d)); return { id: q.id, text: q.text, goal: q.goal, v: v, done: v >= q.goal }; });
   }
   F.quests = quests;
   function checkQuests() {
@@ -90,13 +92,17 @@
   F.gapDays = gapDays;
 
   /* ================= Today additions ================= */
+  function quickSays(learned) { // what startQuick will really bring
+    var due = dueNow(), n = Math.min(5, due || learned), one = n === 1;
+    return due ? n + ' quick review' + (one ? '' : 's') + (due > 5 ? ', most at risk first' : '') : n + ' quick question' + (one ? '' : 's') + ' from things you\'ve learned';
+  }
   var todayView = VIEWS.today;
   VIEWS.today = function () {
     var html = todayView.apply(this, arguments);
     if (!Object.keys(C()).length) return html;
-    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).some(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); });
-    if (gap >= 2) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
-    if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + (dueNow() ? '5 quick reviews, most at risk first' : '5 quick questions from things you\'ve learned') + '</div></div>' + ic('play', 18) + '</button>';
+    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).filter(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); }).length;
+    if (gap >= 2 && learned) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
+    if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + quickSays(learned) + '</div></div>' + ic('play', 18) + '</button>';
     var at = html.indexOf('<div class="kicker">');
     html = at < 0 ? html + top : html.slice(0, at) + top + html.slice(at);
     var qc = questCard(), at2 = html.indexOf('<div class="kicker">This week');
@@ -113,13 +119,15 @@
     var cells = '', k = F.dayKey(start), days = 0, best = 0, bestK = null, months = '', lastM = -1, col = 0;
     while (k <= t) {
       var d = F.parseDay(k), dowi = (d.getDay() + 6) % 7, p = F.pointsOf(S.days[k]);
-      if (dowi === 0) { if (d.getMonth() !== lastM && d.getDate() <= 7) { months += '<span style="grid-column:' + (col + 1) + '">' + d.toLocaleDateString(undefined, { month: 'short' }) + '</span>'; lastM = d.getMonth(); } col++; }
-      var lv = !p ? 0 : p < 40 ? 1 : p < 100 ? 2 : p < 180 ? 3 : 4;
-      if (p) { days++; if (p > best) { best = p; bestK = k; } }
+      if (dowi === 0) { if (d.getMonth() !== lastM && d.getDate() <= 7 && col < 49) { // a name needs four weeks of room
+        months += '<span style="grid-column:' + (col + 1) + '">' + d.toLocaleDateString(undefined, { month: 'short' }) + '</span>'; lastM = d.getMonth(); } col++; }
+      var did = active(S.days[k]); // the streak counts every day you did something, points or not
+      var lv = !did && !p ? 0 : p < 40 ? 1 : p < 100 ? 2 : p < 180 ? 3 : 4;
+      if (did || p) { days++; if (p > best) { best = p; bestK = k; } }
       cells += '<i class="l' + lv + (S.pauses[k] && !p ? ' rest' : '') + (k === t ? ' now' : '') + '" style="grid-column:' + col + ';grid-row:' + (dowi + 1) + '" title="' + k + ' · ' + p + ' pts"></i>';
       k = addDays(k, 1);
     }
-    return '<div class="kicker">Your year</div><div class="glass card yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',1fr)">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',1fr)">' + cells + '</div></div>' +
+    return '<div class="kicker">Your year</div><div class="glass card yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + cells + '</div></div>' +
       '<div class="row small" style="margin-top:10px;gap:10px"><span class="grow muted">' + days + ' study day' + (days === 1 ? '' : 's') + ' in the last year' + (bestK ? ' · best day ' + best + ' pts' : '') + '</span><span class="hkey"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div></div>';
   }
   var statsView = VIEWS.stats;
@@ -146,11 +154,11 @@
     return out;
   };
   function recapSheet(wk) {
-    var w = F.weekSummary(wk), acc = w.answered ? Math.round(w.correct / w.answered * 100) : 0;
+    var w = F.weekSummary(wk), acc = w.answered ? Math.round(w.correct / w.answered * 100) + '%' : '—';
     var d0 = F.parseDay(wk), d6 = F.parseDay(addDays(wk, 6)), fmt = function (d) { return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
     var stat = function (v, l) { return '<div class="glass stat"><b>' + v + '</b><span>' + l + '</span></div>'; };
     var html = '<div class="recap"><div class="kicker" style="margin-top:0">Week of ' + fmt(d0) + ' – ' + fmt(d6) + '</div><h3>' + (w.active ? (w.active >= 5 ? 'A strong week' : w.active >= 3 ? 'A solid week' : 'A start') : 'A quiet week') + '</h3>' +
-      '<div class="recapgrid">' + stat(w.pts, 'league points') + stat(w.lessons, 'lessons') + stat(w.reviews, 'reviews') + stat(acc + '%', 'accuracy') + stat(Math.round(w.ms / 60000) + 'm', 'focused') + stat(w.active + '/7', 'days studied') + '</div>' +
+      '<div class="recapgrid">' + stat(w.pts, 'league points') + stat(w.lessons, 'lessons') + stat(w.reviews, 'reviews') + stat(acc, 'accuracy') + stat(E.fmtTime(w.ms), 'focused') + stat(w.active + '/7', 'days studied') + '</div>' +
       '<div class="recaplines">' +
       (w.best ? '<div>' + ic('star', 15) + 'Best day: ' + F.parseDay(w.best.k).toLocaleDateString(undefined, { weekday: 'long' }) + ' · ' + w.best.p + ' pts</div>' : '') +
       '<div>' + ic('trophy', 15) + (w.change > 0 ? 'Promoted to ' + esc(w.div) : w.change < 0 ? 'Moved to ' + esc(w.div) : 'Stayed in ' + esc(w.div)) + '</div>' +

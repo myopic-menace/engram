@@ -251,7 +251,7 @@ def elec_mix(C):
              N("m4", "At 4 amps, how many hours does the full 100 Ah battery run the fridge?", 25, "hours", "100 ÷ 4."),
              Ch("m5", "The pump sits at the far end of a long thin wire and runs weakly. What fixes it?", ["A thicker wire", "A longer wire", "A bigger fuse"], "Less resistance, so less voltage lost on the way.", ["That makes it worse.", "It only lets more current through before blowing."]),
              N("m6", "A wall-style hair dryer needs 1,200 watts. On 12 volts, how many amps is that?", 100, "amps", "1,200 ÷ 12. Ten times what it draws at home, so it needs cables as thick as your finger."),
-             N("m7", "The solar panel gives 100 watts for 5 good hours a day. How many watt-hours is that?", 500, "Wh", "100 × 5. Enough for the lights and about half the fridge's day.")]
+             N("m7", "The solar panel gives 100 watts for 5 good hours a day. How many watt-hours is that?", 500, "Wh", "100 × 5. A bit less than half of what the fridge takes running nonstop.")]
     L(C, "elec-mix", "Can you live in a van on one battery?", 8, "🚐", "A mixed review. After this you can use volts, amps, watts, wiring and battery life on one job.", steps,
       [N("p1", "24 volts across 8 ohms. How many amps?", 3, "amps", "24 ÷ 8."),
        Ch("p2", "In series, two different lamps always share the same…", ["current", "voltage", "power"], "One path, one flow.", ["They share it out, not always equally.", "The higher resistance takes more."]),

@@ -75,7 +75,7 @@ def rain(C):
     q1 = inp("lower", "Water flows at t² gallons an hour. Estimate the total from hour 0 to hour 4 with 1-hour slices, using the rate at the **start** of each hour.", 14, "0 + 1 + 4 + 9 = 14.", unit="gallons", mistakes=[{"answer": 30, "feedback": "That uses the end of each hour: 1 + 4 + 9 + 16."}])
     q2 = choice("thin", "Why do thinner slices give a better answer?", ["The rate barely changes within a thin slice", "Thin slices have less area", "There's less adding up to do"], "So pretending it's constant costs almost nothing.", ["Each has less, but there are more of them.", "There's more adding, not less."])
     n = Scene("sign", "The sign for it", "The integral of t squared from 0 to 3 is 9. The stretched S stands for sum, t squared is the height of a slice, and dt its width.")
-    n.text("S", 92, 128, "∫", 84, "mint"); n.text("t", 116, 66, "3", 16); n.text("b", 116, 160, "0", 16); n.rich("h", 128, 118, "t^2", 34, "sky", anchor="start"); n.text("w", 178, 118, "dt", 34, "sand", anchor="start"); n.text("e", 228, 118, "= 9", 34, anchor="start")
+    n.text("S", 86, 128, "∫", 84, "mint"); n.text("t", 119, 66, "3", 16); n.text("b", 116, 160, "0", 16); n.rich("h", 128, 118, "t^2", 34, "sky", anchor="start"); n.text("w", 178, 118, "dt", 34, "sand", anchor="start"); n.text("e", 228, 118, "= 9", 34, anchor="start")
     n.text("r", 170, 210, "", 16, "amber")
     n.frame("The answer the slices close in on is called the **integral**. It has its own sign, read “the integral from 0 to 3 of t² dt”.")
     n.frame("The ∫ is a stretched **S**, for sum. It says: add up every slice from 0 to 3.", {"r": {"text": "∫ : add up all the slices"}})
@@ -278,7 +278,8 @@ def calculator(C):
     si.text("m", 302, 212, "sin x", 16, "mint"); si.text("r", 50, 232, "x", 17, "amber", anchor="start")
     si.frame("Sine works the same way, in radians. Near 0, the sine of a small angle is almost the angle itself: **sin x ≈ x**.")
     si.frame("It bends down, so take something off: **x − x³ ÷ 6**.", mg(hide("s0"), show("s1"), {"r": {"text": "x − x³/6"}}))
-    si.frame("Then add x⁵ ÷ 120. Each piece keeps the copy close for longer. A calculator uses a list much like this one.", mg(hide("s1"), show("s2"), {"r": {"text": "x − x³/6 + x⁵/120"}}))
+    si.frame("Then add x⁵ ÷ 120. Each piece keeps the copy close for longer. A computer can use a list much like this one.", mg(hide("s1"), show("s2"), {"r": {"text": "x − x³/6 + x⁵/120"}}), ask="Does my pocket calculator do this?",
+             more="Many use a different trick, built from shifting and adding. The idea is the same: a hard button made of easy steps.")
     q4 = choice("small-sine", "sin x ≈ x for small angles in radians. About what is sin(0.05)?", ["0.05", "0.5", "0.87"], "The next piece, x³ ÷ 6, is only 0.00002.", ["That's the sine of 30°, a far bigger angle.", "That's the sine of 60°. 0.05 radians is about 3°."])
     q5 = inp("sine06", "Estimate sin(0.6) with x − x³ ÷ 6. (0.6³ = 0.216, and 0.216 ÷ 6 = 0.036.)", 0.564, "0.6 − 0.036 = 0.564. The true value is 0.5646.", tolerance=0.0005, review=False)
     g = graph("terms", "The dashed curve is " + P("e", "x") + ". Your copy has as many pieces as you like. **Add pieces until the copy passes 7.3 at x = 2.** (The true value there is 7.389.)", x=[-0.2, 2.35], y=[-0.9, 8.6], gridX=0.5, gridY=1,
@@ -286,7 +287,7 @@ def calculator(C):
               plots=[{"expr": "e^x", "color": SKY, "dashed": True, "domain": ["0", "2.15"]}, {"name": "c", "expr": "1" + "".join("+clamp(n-%d,0,1)*x^%d/%d" % (k, k, math.factorial(k)) for k in range(1, 9)), "color": MINT, "domain": ["0", "2.15"]}],
               points=[{"x": "2", "y": "c(2)", "color": AMBER}], readouts=[{"label": "copy at 2", "expr": "c(2)", "digits": 3}], goal={"expr": "c(2)", "above": 7.3, "text": "Pass 7.3 at x = 2"}, explain="Seven pieces give 7.356. Each new one is divided by a bigger factorial, so they soon hardly matter.")
     rule = cloze("rule", "Any smooth curve like eˣ or sin x can be copied with a sum of {{powers}} of x. Match its height, its {{slope}}, its bend, and so on. More pieces keep the copy close for {{longer}}.", ["roots", "area"], "It's called a Taylor series.")
-    back = choice("answer", "How does a calculator find eˣ using only adding and multiplying?", ["It adds up a few terms of a list like 1 + x + x²/2 + x³/6", "It stores every answer in a giant table", "It draws the curve and measures it"], "A handful of terms is enough for all the digits on the screen.", ["There are endlessly many inputs. A table can help start, but the list does the work.", "It has nothing to draw with."], label="Back to the calculator", review=False)
+    back = choice("answer", "How can a chip find eˣ using only adding and multiplying?", ["It adds up a few terms of a list like 1 + x + x²/2 + x³/6", "It stores every answer in a giant table", "It draws the curve and measures it"], "A handful of terms is enough for all the digits on the screen.", ["There are endlessly many inputs. A table can help start, but the list does the work.", "It has nothing to draw with."], label="Back to the calculator", review=False)
     pool = last(
         inp("p1", "Estimate " + P("e", "0.1") + " with 1 + x + x² ÷ 2.", 1.105, "1 + 0.1 + 0.005.", tolerance=0.0004), inp("p2", "What is 3!?", 6, "3 × 2 × 1."),
         choice("p3", "For a small angle x in radians, sin x is close to…", ["x", "1", "x²"], "The first piece of its list.", ["That's cos x near 0.", "Far too small."]),

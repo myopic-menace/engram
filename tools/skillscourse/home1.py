@@ -18,7 +18,7 @@ def build(c):
         F("Pulling a nail leaves a raised edge around the hole. Scrape or press it flat first, or it will always show."),
         F("Press **spackle** in with a putty knife and leave it a little proud, which means slightly higher than the wall.", mix(off("r1", "r2", "t3"), on("f1", "t4")), "What is spackle?", "A soft paste that dries hard, made for small holes. For anything under about half an inch it's all you need."),
         F("It shrinks as it dries. If you had filled it level, you'd now have a dent.", {"f1": {"o": 0}, "f2": {"o": 1}, "t4": {"text": "Filled level, it dries low"}}),
-        F("Filled proud, it dries high. A few light strokes with fine sandpaper bring it down flush.", {"f2": {"o": 0}, "f3": {"o": 1}, "t4": {"text": "Proud, then sanded flush"}}))
+        F("Filled proud, it dries high. A few light strokes with fine sandpaper bring it down flush. **House from before 1978?** Test the paint for lead before you sand. Lesson 4 shows how.", {"f2": {"o": 0}, "f3": {"o": 1}, "t4": {"text": "Proud, then sanded flush"}}))
     soak = S("soak", "The thirsty patch", "A cut through a painted wall. Wet paint sits on the old paint but sinks into the filler.",
         [sec(), path("f", "M150 190V110H190V190Z", 'lav'), rect("np", -10, 96, 360, 13, 'sky', 5, o=0), flow("d1", 160, 112, [0, 58], 'sky', o=0), flow("d2", 180, 112, [0, 58], 'sky', o=0),
          rect("pr", 144, 100, 52, 9, 'mint', 4, o=0), t("t1", 60, 160, "Drywall", 'ink'), t("t2", 170, 80, "New paint", 'sky', o=0), t("t3", 170, 222, "Filler", 'lav')],
@@ -91,7 +91,7 @@ def build(c):
         [rect("w", 10, 16, 320, 196, 'white', 6), hole("h", box(110, 54, 120, 110, 3)),
          rect("s1", 116, 40, 22, 138, 'sand', 3, o=0), rect("s2", 202, 40, 22, 138, 'sand', 3, o=0), rect("np", 113, 57, 114, 104, 'white', 2, o=0),
          dots("sc", 0, [0, 0, 1, 1], 'slate', 4, 8, at=[[127, 47], [213, 47], [127, 171], [213, 171], [127, 70], [213, 70], [127, 148], [213, 148]]), line("tp", "M110 54H230V164H110Z", 'lav', 13, o=0), t("l", 170, 242, "Cut it square")],
-        F("Look inside first with a flashlight, for cables and pipes. Then cut the ragged hole into a neat square with a drywall saw, in short strokes."),
+        F("Look inside first with a flashlight, for cables and pipes. In a house from before 1978, test for lead and asbestos before you cut. Then cut the ragged hole into a neat square with a drywall saw, in short strokes."),
         F("Slip two strips of wood inside, a little longer than the hole. Hold each one and screw through the wall into it.", mix(on("s1", "s2"), {"sc": {"n": 4}, "l": {"text": "Wood strips behind"}})),
         F("Cut a new piece slightly smaller than the hole and screw it to the strips.", {"np": {"o": 1}, "sc": {"n": 8}, "l": {"text": "New piece"}}),
         F("Cover the seams with **joint tape** and joint compound. Without tape, a crack opens along the seam.", {"tp": {"o": 1}, "l": {"text": "Tape on every seam"}}, "Why does it crack?", "The wall moves a little with heat, damp and slamming doors. Compound is brittle. The tape bridges the seam and takes the pull."))

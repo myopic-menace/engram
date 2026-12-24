@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.32.1';
+  E.version = '2.33.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -86,8 +86,8 @@
     return { v: 2, settings: Object.assign({}, DEFAULTS), folders: [], meta: {}, progress: {}, srs: {}, days: {}, pages: {}, intro: {}, miss: {}, pauses: {}, revlog: [], cstats: {}, flags: [], msEarned: {}, msLog: [], resume: null, lastCourse: null, created: Date.now() };
   }
   function loadState() {
-    var raw = (Bridge.call('getState') || {}).state;
-    var st = null;
+    var got = Bridge.call('getState') || {}, raw = got.state, st = null;
+    E.lost = !!got.lost; // there was progress on this phone, and it can't be read
     if (raw) { try { st = JSON.parse(raw); } catch (e) { st = null; } }
     S = migrate(st || freshState());
   }
@@ -106,10 +106,17 @@
   var saveTimer = null;
   function save(now) {
     clearTimeout(saveTimer);
-    var go = function () { Bridge.call('saveState', { state: JSON.stringify(S) }); pushWidget(); };
+    var go = function () { var r = Bridge.call('saveState', { state: JSON.stringify(S) }); pushWidget(); notSaved(r && r.ok === false ? r.error || 'failed' : null); };
     if (now) go(); else saveTimer = setTimeout(go, 250);
   }
   E.save = save;
+  /** Saving failed (a full phone): say so, once every few minutes until it works again. */
+  var toldAt = 0;
+  function notSaved(why) {
+    if (!why) { if (toldAt) { toldAt = 0; ui.toast('Your progress is saved again'); } return; }
+    if (document.hidden || Date.now() - toldAt < 180000) return;
+    toldAt = Date.now(); ui.toast('Your progress isn\'t being saved: ' + why, 8000);
+  }
   E.state = function () { return S; };
   E.today = function () { return L.dayKey(Date.now(), S.settings.dayStart); };
   E.day = function () {
@@ -213,9 +220,11 @@
      Back, Escape, a tap on the dimmed background, or a downward drag on the handle close it. */
   function sheetInert() {
     var top = sheetStack[sheetStack.length - 1];
-    ['#app', '#tabs', '#player', '#toast', '#atoast'].forEach(function (s) { var n = $(s); if (n) { if (top) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
+    var inLesson = $('#player.on:not(.out)'); // a lesson covers the page behind it as well
+    ['#app', '#tabs', '#player', '#toast', '#atoast'].forEach(function (s, i) { var n = $(s); if (n) { if (top || (inLesson && i < 2)) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
     sheetStack.forEach(function (s) { if (s === top) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
   }
+  ui.inert = sheetInert;
   function focusables(el) { return Array.prototype.filter.call(el.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'), function (n) { return !n.disabled && n.offsetParent !== null; }); }
   ui.sheet = function (html, onMount, opts) {
     var el = document.createElement('div'), center = !!(opts && opts.center);
@@ -451,6 +460,8 @@
   var VIEWS = E.VIEWS = {}, BIND = E.BIND = {};
   E._cleanup = [];
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+  /** The day that counts now: at 1 am, with days that start at 4 am, it is still yesterday. */
+  function dayName() { var k = E.today(); return new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
   function weekBars() {
     var today = E.today(), out = [], names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     for (var i = 6; i >= 0; i--) {
@@ -464,7 +475,7 @@
   VIEWS.today = function () {
     var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), st = L.streak(S.days, today, S.pauses), act = L.active(d);
     var ids = Object.keys(COURSES);
-    var html = '<div class="hdr"><div class="grow"><h1>' + greeting() + '</h1><div class="sub">' + new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div><button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>' + greeting() + '</h1><div class="sub">' + dayName() + '</div></div><button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
     html += '<div class="hero"><div class="glass"><div class="flame' + (act ? '' : ' cold') + '">' + IC.flame + '</div><div class="stat-big">' + st + '</div><div class="stat-label">day streak' + (act || !st ? '' : ' · keep it alive') + '</div></div>' +
       '<div class="glass tap" data-go="stats"><div class="ring">' + ring(sc.total / 100, 104, 10) + '<div class="val">' + sc.total + '</div></div><div class="tierchip">' + L.tier(sc.total) + '</div></div></div>';
     if (!ids.length) {
@@ -500,11 +511,11 @@
     function section(fid, name, open) {
       var list = (byFolder[fid] || []).sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); });
       var h = '<div class="folder' + (open ? '' : ' closed') + '" data-folder="' + esc(fid) + '"><div class="folder-h"><button class="row grow" data-toggle="' + esc(fid) + '" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">' + esc(name) + '</span><span class="count">' + list.length + '</span></button>' +
-        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
-      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty — move a course here from its ⋯ menu.</div>';
+        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '" aria-label="Folder options">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
+      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty. Move a course here from its ⋯ menu.</div>';
       list.forEach(function (id) {
         var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
-        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '">' + IC.more + '</button></div>';
+        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '" aria-label="Course options">' + IC.more + '</button></div>';
       });
       return h + '</div></div>';
     }
@@ -678,9 +689,9 @@
 
   VIEWS.course = function (cid) {
     var m = COURSES[cid];
-    if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Not found</h1></div>';
     var pr = courseProgress(cid), nx = nextLesson(cid), p = S.progress[cid] || {}, due = dueCount(cid);
-    var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '">' + IC.more + '</button></div>';
+    var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '" aria-label="Course options">' + IC.more + '</button></div>';
     html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
       '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<p>' + MD.inline(m.description, m._base) + '</p>' : '') +
       '<div class="btnrow">' + (nx ? '<button class="btn primary" data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '">' + IC.play + (pr.done ? 'Continue' : 'Start') + '</button>' : '<button class="btn primary" disabled>' + IC.check + 'Complete</button>') +
@@ -737,7 +748,7 @@
   VIEWS.review = function () {
     var today = E.today(), due = dueCount();
     var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition</div></div></div>';
-    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow — memories strengthen in between') + '</div>' +
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow. Memories strengthen in between.') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, tomorrow = 0, week = 0, total = 0;
     Object.keys(S.srs).forEach(function (k) {
@@ -768,13 +779,14 @@
       var s = L.score(x, S.settings).total; best = Math.max(best, s); if (s >= 100) perfect++;
     });
     var wk = 0; for (var i = 0; i < 7; i++) wk += L.score(S.days[L.addDays(today, -i)], S.settings).total;
+    var first = keys.filter(function (k) { return L.active(S.days[k]); }).sort()[0], since = first ? Math.max(1, Math.min(7, L.daysBetween(first, today) + 1)) : 7; // someone new isn't averaged over days before they started
     var completed = Object.keys(COURSES).filter(function (c) { var p = courseProgress(c); return p.total && p.done === p.total; }).length;
     var html = '<div class="hdr"><div class="grow"><h1>Stats</h1><div class="sub">Productivity score & streaks</div></div></div>';
     html += '<div class="glass card"><div class="row"><div class="ring" style="width:110px;height:110px;flex:none">' + ring(sc.total / 100, 110, 11) + '<div class="val">' + sc.total + '</div></div><div class="grow parts">' +
       [['Learn', sc.parts.learn, (S.days[today] && S.days[today].dueStart) || (d && d.reviews) ? 40 : 65], ['Review', sc.parts.review, 25], ['Accuracy', sc.parts.accuracy, 20], ['Focus', sc.parts.focus, 15]].map(function (p) {
         return '<div class="prow"><span>' + p[0] + '</span><div class="bar"><i style="width:' + (p[2] ? Math.round(p[1] / p[2] * 100) : 0) + '%"></i></div><span>' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
       }).join('') + '</div></div><div class="muted small" style="margin-top:6px">Today: <b style="color:var(--text)">' + L.tier(sc.total) + '</b> · goal ' + S.settings.dailyLessons + ' lesson' + (S.settings.dailyLessons > 1 ? 's' : '') + ' and ' + S.settings.focusMinutes + ' focused min</div></div>';
-    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / 7) + '</b><span>7-day avg</span></div>' +
+    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / since) + '</b><span>7-day avg</span></div>' +
       '<div class="glass"><b>' + best + '</b><span>best day</span></div><div class="glass"><b>' + perfect + '</b><span>peak days</span></div><div class="glass"><b>' + (ans ? Math.round(cor / ans * 100) + '%' : '—') + '</b><span>accuracy</span></div>' +
       '<div class="glass"><b>' + lessons + '</b><span>lessons</span></div><div class="glass"><b>' + reviews + '</b><span>reviews</span></div><div class="glass"><b>' + fmtTime(ms) + '</b><span>learning</span></div></div>';
     html += '<div class="kicker">Last 7 days</div><div class="glass card">' + weekBars() + '</div>';
@@ -799,7 +811,7 @@
     function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" aria-pressed="' + (st[key] === v) + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
     function tog(key) { return '<button class="toggle' + (st[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!st[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     var diag = Bridge.call('diag') || {};
-    var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
+    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Settings</h1></div>';
     // Duskfall has one palette, so the accent picker is gone; the saved accent is kept untouched in settings.
     html += '<div class="kicker">Look</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
@@ -813,7 +825,7 @@
       '<button class="set" style="width:100%;text-align:left" data-act="restore">' + IC.upload.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Restore backup</div><div>Replaces everything on this phone</div></div></button>' +
       '<button class="set" style="width:100%;text-align:left" data-act="sample">' + IC.book.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Reinstall sample course</div><div>Calculus: A First Look</div></div></button></div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
-      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
+      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded. Tap to view.</span>' : 'Crash and error log') + '</div></div></button></div>';
     return html;
   };
   BIND.settings = function (v) {
@@ -881,7 +893,7 @@
   ACTIONS.export = function () {
     var name = 'engram-backup-' + E.today() + '.zip';
     Bridge.async('exportBackup', { state: JSON.stringify(S), name: name }).then(function (r) {
-      if (r && r.ok) ui.toast('Backup saved' + (r.note ? ' — ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
+      if (r && r.ok) ui.toast('Backup saved' + (r.note ? '. ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
     });
   };
   ACTIONS.bin = function () { E.binSheet(); };
@@ -890,17 +902,19 @@
   document.addEventListener('visibilitychange', function () { if (S && COURSES && document.hidden) E.autoBackup(); });
   ACTIONS.restore = function () {
     ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this device with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
-      if (!ok) return;
-      E.autoBackup(true).then(function (b) { // a copy of how things are now comes first
-        return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
-      }).then(function (go) { return go ? Bridge.async('importBackup') : null; }).then(function (r) {
-        if (!r || r.cancelled) return;
-        if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
-        try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
-        lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); E.refresh(); if (E.afterRestore) E.afterRestore(); ui.toast('Backup restored');
-      });
+      if (ok) restore();
     });
   };
+  function restore() {
+    (E.lost ? Promise.resolve() : E.autoBackup(true)).then(function (b) { // a copy of how things are now comes first
+      return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
+    }).then(function (go) { return go ? Bridge.async('importBackup') : null; }).then(function (r) {
+      if (!r || r.cancelled) return;
+      if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
+      try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
+      E.lost = false; lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); E.refresh(); if (E.afterRestore) E.afterRestore(); ui.toast('Backup restored');
+    });
+  }
   ACTIONS.sample = function () {
     Bridge.async('installSample').then(function (r) {
       lessonCache = {}; refreshCourses();
@@ -941,7 +955,7 @@
     Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueOn[today], dueOn: dueOn, next: nx ? nx.lesson.title : '', course: nx ? COURSES[nx.cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
   }
 
-  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
+  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, dayName: dayName, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
 
   /* ================= Errors ================= */
   function reportError(e) {
@@ -991,6 +1005,10 @@
     if (E.Fun && E.Fun.applyLook) E.Fun.applyLook(); // the chosen sky is there from the first screen
     render(true);
     E.handleIntent();
+    if (E.lost) {
+      S.autoAt = E.today(); // no backup of an empty app beside the good ones today
+      ui.confirm('Your progress can\'t be read', 'The file Engram keeps on this device is damaged. Engram saves a copy every day in Download/Engram: choose the newest one to get your progress back. You can also do it later, in Settings.', 'Choose a backup').then(function (ok) { if (ok) restore(); });
+    }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { E.leaving(); return; }
       freshen();

@@ -1,4 +1,4 @@
-/* The two flashcard games. Both show a description and ask for the word; the session, grading and schedule are the normal ones. */
+/* The two flashcard games. Both show a description (or the picture, when the deck shows that first) and ask for the word; the session, grading and schedule are the normal ones. */
 (function () {
   'use strict';
   var E = window.Engram, G = E.Games = {}, BONE = '#EFE6D2';
@@ -27,10 +27,11 @@
       return '<g class="slab' + (k < gone ? ' off' : '') + '"><rect x="' + x + '" y="' + y + '" width="' + (w + 1) + '" height="' + (hh + 1) + '" fill="' + SOIL[(k * 5 + Math.floor(k / cols)) % 6] + '"/><path d="M' + (x + 12) + ' ' + (y + 24) + 'l16-6 14 9M' + (x + 40) + ' ' + (y + 48) + 'l14-5 12 7" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
     }) + '</svg>';
   }
-  G.scene = function (mode, s, text) {
+  G.scene = function (mode, s, text, pic) {
     var g = state(s);
     if (mode === 'dig') return '<div class="digbox">' + digArt(g) + '</div>';
-    return text ? '<div class="sky"><svg class="ground" viewBox="0 0 340 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22l40-10 50 14 60-18 70 16 60-12 60 12v16z" fill="#5a4a4a"/></svg><div class="rock' + (text.length > 110 ? ' long' : '') + '">' + esc(text.length > 240 ? text.slice(0, 237) + '…' : text) + '</div></div>' : '';
+    if (pic) text = '';
+    return text || pic ? '<div class="sky"><svg class="ground" viewBox="0 0 340 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22l40-10 50 14 60-18 70 16 60-12 60 12v16z" fill="#5a4a4a"/></svg><div class="rock' + (pic ? ' withpic' : text.length > 110 ? ' long' : '') + '">' + (pic || esc(text.length > 240 ? text.slice(0, 237) + '…' : text)) + '</div></div>' : '';
   };
   /** Falling rocks: the clock stands still while a menu is open or the app is hidden. With reduced motion the rock waits. */
   G.run = function (mode, s, wrap, landed) {

@@ -302,11 +302,21 @@
   /** A deck card can be studied once two of its three parts (picture, name, description) are there. */
   function cardReady(c) { return [c.img, c.front, c.back].filter(function (x) { return x && String(x).trim(); }).length >= 2; }
   /** A typed name against the card: 'right', 'close' (a small spelling slip) or 'no'. */
-  function typedName(want, got) {
+  function typedName(want, got, also) {
+    var best = 'no', all = [want].concat(also || []), w = String(want || '').trim().split(/\s+/);
+    if (w.length === 2 && /^[A-Z]/.test(w[0]) && /^[a-z]/.test(w[1])) {
+      if (/^(boundary|fossil|wave|rock|formation|fault|plate|layer)$/.test(w[1])) all.push(w[0]); // "divergent" for Divergent boundary
+      else all.push(w[0][0] + ' ' + w[1]); // "T. rex" for Tyrannosaurus rex
+    }
+    if (w.length > 2) all.push(w.filter(function (x) { return !/^(of|the|and|a|an|in)$/i.test(x); }).map(function (x) { return x[0]; }).join('')); // BIF for Banded iron formation
+    all.forEach(function (x, i) { var r = typedOne(x, got, i > 0); if (r === 'right' || (r === 'close' && best === 'no')) best = r; });
+    return best;
+  }
+  function typedOne(want, got, short) {
     function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\s*(the|a|an)\s+/, '').replace(/[^\p{L}\p{N}]/gu, ''); }
     var a = norm(want), b = norm(got); if (!b) return 'no'; if (a === b) return 'right';
     if (/\d/.test(a + b)) return 'no'; // 65 and 66 million are different answers
-    var room = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, prev = [], i, j;
+    var room = a.length >= 9 ? 2 : a.length >= (short ? 7 : 5) ? 1 : 0, prev = [], i, j;
     if (Math.abs(a.length - b.length) > room) return 'no';
     var two = null; for (j = 0; j <= b.length; j++) prev[j] = j;
     for (i = 1; i <= a.length; i++) {
@@ -324,15 +334,30 @@
     var w = String(name || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!w) return text;
     return String(text).replace(new RegExp('(^|[^\\p{L}\\p{N}])' + w + '(?:e?s)?(?=$|[^\\p{L}\\p{N}])', 'giu'), '$1____'); // its plural gives it away too
   }
+  /** Other names to choose from beside `name`, the ones most easily confused with it first: words of the same kind (two eras, two rocks)
+      share words in their descriptions. Two of the closest and one from anywhere, so the list isn't the same every time. */
+  function lookalikes(name, back, cards, rnd) {
+    rnd = rnd || Math.random;
+    function words(t) { var o = {}; (String(t || '').toLowerCase().match(/\p{L}{4,}/gu) || []).forEach(function (w) { if (!/^(with|that|this|from|they|their|them|than|into|over|about|most|some|have|were|when|where|which|made|also|only|very|like|until)$/.test(w)) o[w.replace(/(?:es|s)$/, '')] = 1; }); return o; }
+    var seen = {}, mine = words(name + ' ' + back), many = {}, list = [];
+    seen[String(name).toLowerCase()] = 1;
+    cards.forEach(function (c) { var k = String(c.front || '').toLowerCase(); if (!k || seen[k]) return; seen[k] = 1; var w = words(c.front + ' ' + c.back); Object.keys(w).forEach(function (x) { many[x] = (many[x] || 0) + 1; }); list.push({ n: c.front, w: w, r: rnd() }); });
+    list.forEach(function (x) { x.s = 0; Object.keys(x.w).forEach(function (w) { if (mine[w]) x.s += 1 / many[w] + 0.2; }); });
+    list.sort(function (a, b) { return b.s - a.s || a.r - b.r; });
+    var top = list.slice(0, 4).filter(function (x) { return x.s >= list[0].s / 2; }); if (top.length < 2) top = list.slice(0, 2);
+    var near = shuffle(top, rnd).slice(0, 2), rest = shuffle(list.filter(function (x) { return near.indexOf(x) < 0; }), rnd);
+    return near.concat(rest).slice(0, 3).map(function (x) { return x.n; });
+  }
   /** Before a test every card gets one more look in the last five days, the shakiest closest to the test.
       items: { key: srs item }. Returns { key: earlier due day } for the ones that must move. */
   function testPlan(items, today, test) {
     var out = {}; if (!test || test <= today) return out;
-    var span = Math.min(5, daysBetween(today, test)), first = addDays(test, -span);
-    var keys = Object.keys(items).filter(function (k) { return !isNew(items[k]) && !items[k].suspended; }).sort(function (a, b) { return items[b].s - items[a].s; });
+    // the five days are counted back from the test, so they don't move along with today; what is left is spread over the days left
+    var span = Math.min(5, daysBetween(today, test)), first = addDays(test, -span), since = addDays(test, -5);
+    var keys = Object.keys(items).filter(function (k) { return !isNew(items[k]) && !items[k].suspended && !(items[k].last >= since); }).sort(function (a, b) { return items[b].s - items[a].s; });
     keys.forEach(function (k, i) {
       var it = items[k], slot = addDays(first, Math.floor(i * span / keys.length));
-      if (it.last >= first || it.due <= slot) return; // already had its last look, or comes up sooner anyway
+      if (it.due <= slot) return; // comes up sooner anyway
       out[k] = slot;
     });
     return out;
@@ -406,14 +431,14 @@
     return v;
   }
   /** The concrete step to show: variant `vi` of `step`, with any random numbers filled in (asWritten: left as {=…}). */
-  function resolveStep(step, vi, rnd, asWritten) {
+  function resolveStep(step, vi, rnd, asWritten, kept) { // kept: the numbers this question had before, when its place was saved
     var n = variantCount(step);
     vi = (((vi || 0) % n) + n) % n;
     var base = Object.assign({}, step);
     if (vi > 0) Object.assign(base, step.variants[vi - 1]);
     delete base.variants;
     if (base.vars && !asWritten) {
-      var vals = drawVars(base, rnd || Math.random);
+      var vals = kept && Object.keys(base.vars).every(function (k) { return typeof kept[k] === 'number'; }) ? kept : drawVars(base, rnd || Math.random);
       base = deep(base, vals);
       base._vals = vals;
       delete base.vars; delete base.require;
@@ -608,7 +633,7 @@
     setParams: setParams, makeFsrs: makeFsrs,
     dayKey: dayKey, addDays: addDays, daysBetween: daysBetween, active: active, streak: streak,
     longestStreak: longestStreak, aliveUntil: aliveUntil, score: score, tier: tier,
-    fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
+    fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, lookalikes: lookalikes, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
     migrateItem: migrateItem, isDue: isDue, dueKeys: dueKeys, shuffle: shuffle, seeded: seeded,
     variantCount: variantCount, resolveStep: resolveStep, fill: fill, fmtNum: fmtNum,
     mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, unreadable: unreadable, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum

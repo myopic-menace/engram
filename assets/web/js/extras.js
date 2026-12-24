@@ -25,7 +25,7 @@
     });
     return { subjects: out, total: Math.round(sum * 100) / 100 };
   }
-  function fmtCr(n) { return n >= 10 ? Math.round(n) : n >= 1 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(2).replace(/0$/, ''); }
+  function fmtCr(n) { return !n ? '0' : n >= 10 ? Math.round(n) : n >= 1 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(2).replace(/0$/, ''); }
 
   /* ================= Milestones ================= */
   var STREAK = [3, 7, 14, 30, 60, 100, 200, 365], LESSONS = [1, 10, 25, 50, 100, 250, 500], REVIEWS = [100, 500, 1000, 5000];
@@ -112,14 +112,14 @@
     Object.keys(S.srs).forEach(function (k) {
       if (k.split('|')[0] !== cid) return;
       var it = S.srs[k]; if (it.suspended || (live && !used(k))) return;
-      items++;
+      if (!L.isNew(it)) items++;
       if (it.due <= wk) due7++;
       if (!L.isNew(it)) { rsum += L.retrievability(it, today); rn++; }
     });
     var p = S.progress[cid] || {}, weak = null;
     h.allLessons(m).forEach(function (x) { var r = p[x.lesson.id]; if (r && r.done && r.best != null && r.best < 0.85 && (!weak || r.best < weak.best)) weak = { l: x.lesson, best: r.best }; });
     var c = credit(cid);
-    function cell(v, label) { return '<div class="glass"><b>' + v + '</b><span>' + label + '</span></div>'; }
+    function cell(v, label) { return '<div class="glass"><b' + (String(v).length > 5 ? ' class="long"' : '') + '>' + v + '</b><span>' + label + '</span></div>'; }
     var html = '<div class="kicker">Your stats</div><div class="statgrid cstats">' +
       cell(pr.done + '/' + pr.total, 'lessons') + cell(cs.a ? Math.round(cs.c / cs.a * 100) + '%' : '—', 'accuracy') + cell(h.fmtTime ? h.fmtTime(cs.ms) : E.fmtTime(cs.ms), 'time') +
       cell(cs.rv, 'reviews') + cell(items, 'in memory') + cell(rn ? Math.round(rsum / rn * 100) + '%' : '—', 'recall today') + '</div>';
@@ -215,7 +215,7 @@
   R.restore = function (k) { var S = st(), it = S.srs[k]; if (it) { delete it.removed; if (!it.flagHeld) delete it.suspended; } R.drop(k); E.save(); };
   R.manage = function () {
     var list = R.list().slice().reverse();
-    var html = '<h3>Removed cards</h3><p class="muted small" style="margin:0 0 12px">' + (list.length ? 'These never come back in reviews. Restore one to put it back on its old schedule.' : 'Nothing removed. In a review, tap the flag at the top to remove a card that doesn\'t make sense.') + '</p>' +
+    var html = '<h3>Removed cards</h3><p class="muted small" style="margin:0 0 12px">' + (list.length ? 'These never come back in reviews. Restore one to put it back on its old schedule.' : 'Nothing removed. In a review, tap ⋯ at the top and choose Delete card for one that doesn\'t make sense.') + '</p>' +
       '<div class="flaglist">' + list.map(function (r) {
         return '<div class="glass card" style="padding:12px 14px;margin-bottom:8px"><div class="muted small ellipsis">' + esc(r.ct) + (r.lt ? ' · ' + esc(r.lt) : '') + ' · ' + esc(r.day) + '</div><div style="margin:4px 0 8px">' + esc(r.prompt || r.k) + '</div><button class="btn small" data-restore="' + esc(r.k) + '">Restore</button></div>';
       }).join('') + '</div>';

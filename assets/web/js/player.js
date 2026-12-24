@@ -20,7 +20,7 @@
   function mkEntry(src, o) {
     var e = Object.assign({ src: src }, o);
     if (src) {
-      try { e.step = L.resolveStep(src, o.vi || 0); }
+      try { e.step = L.resolveStep(src, o.vi || 0, null, false, o.vals); delete e.vals; }
       catch (err) { E.reportError(err); e.step = Object.assign({}, src, { _vi: 0 }); }
     }
     return applyEdits(e);
@@ -65,11 +65,12 @@
       '<div class="pbody"></div><div class="pfoot"><button class="btn primary" disabled>Check</button></div><div class="fb"></div>';
     if (session.accent) el.style.setProperty('--ca', E.safeAccent(session.accent)); else el.style.removeProperty('--ca'); // Duskfall: controls keep the one gradient
     clearTimeout(closeTimer); el.classList.remove('out');
-    el.classList.add('on');
+    if (!el.classList.contains('on')) opener = document.activeElement;
+    el.classList.add('on'); E.ui.inert();
     $('#tabs').classList.add('hide');
     $('[data-x]', el).onclick = function () { E.haptic('tap'); P.requestClose(); };
     $('[data-lb]', el).onclick = function () { E.haptic('tap'); lookBack(); };
-    $('[data-prev]', el).onclick = function () { E.haptic('tap'); if (!P.stepBack()) P.undoLast(); };
+    $('[data-prev]', el).onclick = function () { E.haptic('tap'); if (P.stepBack()) return; if (canLookBack()) lookBack(); else P.undoLast(); };
     $('[data-flag]', el).onclick = function () {
       E.haptic('tap'); var en = cur && cur.queue[cur.index]; if (!en) return;
       if (cur.kind !== 'lesson' && en.srsKey && E.state().srs[en.srsKey]) { P.cardMenu(); return; } // reviews: the ⋯ menu
@@ -93,7 +94,7 @@
     var e = cur.queue[cur.index], cs = E.cstat(e && e.cid || cur.cid); if (cs) cs.ms += 1000;
     if (cur.ms % 15000 === 0) { saveResume(); E.save(); }
   }
-  var closeTimer = null;
+  var closeTimer = null, opener = null; // opener: what was tapped to get here; the keyboard goes back to it
   function leave() {
     clearInterval(cur.timer);
     if (cur.ctl && cur.ctl.destroy) cur.ctl.destroy();
@@ -108,15 +109,19 @@
     $('#tabs').classList.remove('hide');
     E.save(); E.refresh();
     clearTimeout(closeTimer);
-    if (E.motionOff()) { el.classList.remove('on'); el.innerHTML = ''; return; }
-    el.classList.add('out'); // slides away, showing the screen underneath
-    closeTimer = setTimeout(function () { el.classList.remove('on', 'out'); el.innerHTML = ''; }, 240);
+    if (E.motionOff()) { el.classList.remove('on'); el.innerHTML = ''; } else el.classList.add('out'); // slides away, showing the screen underneath
+    E.ui.inert();
+    if (opener && opener.isConnected && opener !== document.body) try { opener.focus({ preventScroll: true }); } catch (e) {}
+    opener = null;
+    if (!E.motionOff()) closeTimer = setTimeout(function () { el.classList.remove('on', 'out'); el.innerHTML = ''; }, 240);
   }
   /* Going back: earlier screens can be reread and earlier questions retried, but a second try never changes
      scores, accuracy or the review schedule. Forward again returns to where you were. */
   function revisiting() { return !!cur && cur.index < (cur.maxIndex || 0); }
   function canStepBack() { return !!cur && cur.kind === 'lesson' && !cur.finished && !cur.checking && (cur.index > 0 || !!(cur.ctl && cur.ctl.canBack && cur.ctl.canBack())); }
   P.canStepBack = canStepBack;
+  /* Picked up halfway: there is no screen before this one, but what was explained earlier can still be opened. */
+  function canLookBack() { return !!cur && cur.kind === 'lesson' && !cur.finished && !cur.checking && cur.done > 0 && !canStepBack() && earlierContent(cur.queue[cur.index]).length > 0; }
   P.stepBack = function () {
     if (!canStepBack()) return false;
     if (cur.ctl && cur.ctl.back && cur.ctl.back()) return true; // one step back inside a moving picture
@@ -306,7 +311,7 @@
   P.requestClose = function () {
     if (!cur) return;
     var mid = cur.kind === 'lesson' && !cur.finished && answeredCount() > 0;
-    if (mid) saveResume();
+    if (mid) P.keepPlace();
     close();
     if (mid) E.ui.toast('Saved your place');
   };
@@ -339,11 +344,16 @@
     var m = E.courses()[cur.cid];
     putAside(cur.cid, cur.lesson.id);
     E.state().resume = { cid: cur.cid, lid: cur.lesson.id, ver: (m && m.version) || '', ts: Date.now(),
-      rest: cur.queue.slice(Math.max(cur.index, cur.maxIndex || 0) + settled()).map(function (e) { return { k: e.src._key, r: e.retry ? 1 : 0, t: e.tries || 0 }; }),
+      rest: cur.queue.slice(Math.max(cur.index, cur.maxIndex || 0) + settled()).map(function (e) { var x = { k: e.src._key, r: e.retry ? 1 : 0, t: e.tries || 0 }; if (e.step && e.step._vals) { x.v = e.step._vi || 0; x.n = e.step._vals; } return x; }),
       done: answeredCount(), answered: cur.answered, correct: cur.correct, ms: cur.ms, first: cur.first };
     if (cur.pool) E.state().resume.pool = { row: cur.pool.row, n: cur.pool.n };
   }
-  P.keepPlace = saveResume;
+  /* Leaving with something typed but not checked yet: it's there again when the lesson is picked up. */
+  P.keepPlace = function () {
+    saveResume();
+    var r = E.state().resume, box = $('#player .step input.field, #player .step textarea.field'); if (!r || !cur || r.cid !== cur.cid || r.lid !== (cur.lesson || {}).id) return;
+    if (box && !box.disabled && box.value.trim() && !cur.checking && !revisiting()) r.typed = box.value; else delete r.typed;
+  };
   function setProgress() {
     var ahead = Math.max(cur.index, cur.maxIndex || 0), left = cur.queue.length - ahead, total = cur.done + left + (poolOpen() ? Math.max(0, cur.pool.need - cur.pool.row - (inPool() ? 1 : 0)) : 0);
     var at = cur.done - (ahead - cur.index); // when looking back, the bar steps back too
@@ -352,11 +362,12 @@
     $('#player .pcount').textContent = cur.kind === 'lesson' ? '' : Math.min(cur.index + 1, cur.queue.length) + '/' + cur.queue.length;
     $('#player .pcount').style.width = cur.kind === 'lesson' ? '0px' : '44px'; // fixed for the whole session, so the bar never changes length
   }
+  function tooSoon() { return !!cur && Date.now() - (cur.shownAt || 0) < 300; }
   function footer(label, enabled, onClick, hide) {
     var b = $('#player .pfoot .btn');
     b.textContent = label; b.disabled = !enabled;
     // a double tap must not skip the step that just appeared
-    b.onclick = onClick ? function (e) { if (cur && Date.now() - (cur.shownAt || 0) < 300) return; onClick(e); } : null;
+    b.onclick = onClick ? function (e) { if (!tooSoon()) onClick(e); } : null;
     $('#player .pfoot').style.display = hide ? 'none' : '';
   }
 
@@ -379,7 +390,7 @@
     cur.ctl = null;
     window.removeEventListener('message', onPageMessage);
     var body = $('#player .pbody');
-    body.className = 'pbody';
+    body.className = 'pbody'; body.style.paddingBottom = '';
     body.scrollTop = 0;
     if (cur.index >= cur.queue.length && poolOpen()) { nextPool(); setProgress(); }
     if (cur.index >= cur.queue.length) return finish();
@@ -389,8 +400,8 @@
       cur.snapNow = snapshot(entry);
     }
     $('#player [data-lb]').style.visibility = earlierContent(entry).length ? '' : 'hidden';
-    var pv = $('#player [data-prev]'); pv.style.visibility = canStepBack() || canUndo() ? '' : 'hidden';
-    pv.setAttribute('aria-label', canStepBack() ? 'Previous screen' : 'Undo last answer'); var wantUndo = !canStepBack() && canUndo(); if (pv.classList.contains('undo') !== wantUndo) { pv.classList.toggle('undo', wantUndo); pv.innerHTML = wantUndo ? IC.undo : IC.back; }
+    var pv = $('#player [data-prev]'); pv.style.visibility = canStepBack() || canLookBack() || canUndo() ? '' : 'hidden';
+    pv.setAttribute('aria-label', canStepBack() ? 'Previous screen' : canLookBack() ? 'Earlier in this lesson' : 'Undo last answer'); var wantUndo = !canStepBack() && canUndo(); if (pv.classList.contains('undo') !== wantUndo) { pv.classList.toggle('undo', wantUndo); pv.innerHTML = wantUndo ? IC.undo : IC.back; }
     var fl = $('#player [data-flag]'); if (fl) {
       var menuMode = cur.kind !== 'lesson' && !!entry.srsKey && !!E.state().srs[entry.srsKey];
       fl.style.visibility = menuMode || entry.card || (entry.step && isGraded(entry.step)) ? '' : 'hidden';
@@ -487,11 +498,14 @@
     // "Show what I did": the picture plays out the answer that was picked, then what really happens
     var pic = cur.ctl && cur.ctl.pic, mine = pic && !r.correct && s.shows && s.shows[r.picked];
     if (pic) { $('#player .pbody').scrollTop = 0; if (mine) pic.show(mine.set, 'Your answer', 'mine'); else if (s.after) pic.show(s.after, r.correct ? '' : 'What really happens', ''); }
+    // with a picture on top the choices are below the panel, so it says which one was right
+    if (!r.correct && pic && s.type === 'choice') r.answer = [].concat(s.answer).map(function (i) { return MD.inline(s.options[i], entry.base); }).join(', ');
+    var right = !r.correct && r.answer ? '<div class="correct">Answer: <b>' + r.answer + '</b></div>' : '';
     var html = '<div class="fbh">' + (r.correct ? IC.checkCircle : s.predict ? IC.bulb : IC.xCircle) + title + '</div>';
-    if (!r.correct && r.answer && !mine) html += '<div class="correct">Answer: <b>' + r.answer + '</b></div>';
+    if (!mine) html += right;
     if (mine) html += '<div class="md note">' + MD.render(mine.note, entry.base) + '</div>';
     else if (!r.correct && r.note) html += '<div class="md note">' + MD.render(r.note, entry.base) + '</div>';
-    if (s.explain) html += '<div class="md fbx"' + (mine ? ' hidden' : '') + '>' + MD.render(s.explain, entry.base) + '</div>';
+    if (s.explain) html += '<div class="md fbx"' + (mine ? ' hidden' : '') + '>' + (mine ? right : '') + MD.render(s.explain, entry.base) + '</div>';
     if (s._audioAfter) html += '<div class="saud" style="margin:-4px 0 12px">' + E.Audio.html(s._audioAfter, entry.cid) + '</div>';
     else if (!r.correct && cur.kind === 'lesson' && entry.requeue !== false && (entry.tries || 0) < MAX_RETRIES && !entry.pool && !revisiting()) html += '<div class="md"><p>You\'ll see this one again at the end.</p></div>';
     if (revisiting()) html += '<div class="md small-note"><p>Second look: this one doesn\'t count toward your score or reviews.</p></div>';
@@ -513,6 +527,7 @@
     var fx = $('.fbx', fb); if (fx && s.gloss !== false) E.Vocab.gloss(fx, entry.cid);
     fb.className = 'fb' + (s.predict && !r.correct ? ' neutral' : r.correct ? '' : ' bad');
     requestAnimationFrame(function () { fb.classList.add('on'); });
+    roomAbove(fb, !pic);
     $('#player .pfoot').style.visibility = 'hidden';
     fb.onclick = !chips ? null : function (e) { // one handler at a time: the panel is shared by every question
       var b = e.target.closest('[data-conf]'); if (!b) return;
@@ -526,6 +541,7 @@
       if (mine) { // second half: the same picture, done right
         mine = null; fbAt = Date.now(); pic.show(s.after || {}, 'What really happens', '');
         $('.fbh', fb).textContent = 'What really happens'; var nt = $('.note', fb); if (nt) nt.remove(); if ($('.fbx', fb)) $('.fbx', fb).hidden = false;
+        roomAbove(fb, false);
         fb.classList.remove('bad'); $('.btn.primary', fb).textContent = 'Continue'; return;
       }
       fb.classList.remove('on');
@@ -533,6 +549,17 @@
       cur.checking = false;
       advance();
     };
+  }
+  /* The panel lies over the end of the question: the question gets that much more room to scroll,
+     and the right answer (or what was typed) comes out from behind it by itself. */
+  function roomAbove(fb, show) {
+    var b = $('#player .pbody'); if (!b || b.classList.contains('page-full')) return;
+    var top = innerHeight - fb.offsetHeight; b.style.paddingBottom = Math.max(24, Math.ceil(b.getBoundingClientRect().bottom - top) + 20) + 'px';
+    var at = show && ($('.opt.right', b) || $('input.field, input[type=text], input', b)); if (!at) return;
+    setTimeout(function () { // once the new room is laid out
+      if (!at.isConnected || !fb.classList.contains('on')) return;
+      var hid = at.getBoundingClientRect().bottom + 14 - top; if (hid > 0) b.scrollBy({ top: hid, behavior: E.motionOff() ? 'auto' : 'smooth' });
+    }, 80);
   }
   function advance() {
     E.Audio.stop(); E.closeGloss();
@@ -556,18 +583,18 @@
     return cur.sinceCp >= every && left >= 2; // never just before the last screen
   }
   function showCheckpoint() {
-    cur.sinceCp = 0;
+    cur.sinceCp = 0; cur.shownAt = Date.now();
     setProgress();
     $('#player [data-prev]').style.visibility = 'hidden'; $('#player [data-flag]').style.visibility = 'hidden';
     var body = $('#player .pbody'), left = cur.queue.length - cur.index, total = cur.done + left;
-    body.className = 'pbody'; body.scrollTop = 0;
+    body.className = 'pbody'; body.style.paddingBottom = ''; body.scrollTop = 0;
     body.innerHTML = '<div class="done-wrap step cpwrap"><div class="ring" style="width:120px;height:120px">' + E.ui.ring(cur.done / total, 120, 10) + '<div class="val" style="font-size:22px">' + cur.done + '/' + total + '</div></div>' +
       '<h2>Checkpoint</h2><p>Good place to pause. If you stop here, your place is saved and you\'ll pick up right after this.</p><div class="muted small">About ' + Math.max(1, Math.round(left * 0.5)) + ' min left in this lesson</div></div>';
     E.haptic('tick');
     footer('Keep going', true, function () { E.haptic('tap'); showNext(); });
     var stop = document.createElement('button'); stop.className = 'btn ghost cpstop'; stop.textContent = 'Stop here';
     stop.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
-    stop.onclick = function () { E.haptic('tap'); saveResume(); close(); E.ui.toast('Saved. Pick up any time from Today.'); };
+    stop.onclick = function () { if (tooSoon()) return; E.haptic('tap'); saveResume(); close(); E.ui.toast('Saved. Pick up any time from Today.'); };
     $('#player .pfoot').appendChild(stop);
   }
 
@@ -624,7 +651,7 @@
     if (spec) {
       spec = Object.assign({}, spec); delete spec.goal;
       if (s.ref && !s.figure) spec.md = null;
-      host.innerHTML = '<div class="ctxlabel">' + (s.figure ? '' : 'From earlier — still interactive') + '</div>';
+      host.innerHTML = '<div class="ctxlabel">' + (s.figure ? '' : 'From earlier. You can still move it.') + '</div>';
       var g = G.mount(host, spec, { base: entry.base });
       return g.destroy;
     }
@@ -639,7 +666,7 @@
   }
   function lookBack() {
     var entry = cur.queue[cur.index], items = earlierContent(entry), base = entry.base;
-    var sh = E.ui.sheet('<h3>Earlier in this lesson</h3><div class="lbwrap"></div><div class="btnrow"><button class="btn primary" data-x>Back to the question</button></div>', function (el) {
+    var sh = E.ui.sheet('<h3>Earlier in this lesson</h3><div class="lbwrap"></div><div class="btnrow"><button class="btn primary" data-x>Back to the lesson</button></div>', function (el) {
       $('[data-x]', el).onclick = function () { E.ui.closeSheet(); };
     });
     var host = $('.lbwrap', sh), destroys = [];
@@ -666,6 +693,7 @@
   /* A picture that explains itself: Next moves it on, and the words under it change with it. */
   R.scene = function (s, el, base) {
     var c = ctl(false), k = 0, n = s.frames.length; c.custom = true;
+    el.classList.add('scn');
     el.innerHTML = (s.title ? '<h2 class="sch">' + MD.inline(s.title, base) + '</h2>' : '') + '<div class="scp"></div>' + (n > 1 ? '<div class="scdots" aria-hidden="true">' + s.frames.map(function () { return '<i></i>'; }).join('') + '</div>' : '') + '<div class="scw" aria-live="polite"></div>';
     var pic = E.Scene.mount($('.scp', el), s), w = $('.scw', el);
     function show(move) {
@@ -674,11 +702,23 @@
       el.querySelectorAll('.scdots i').forEach(function (d, i) { d.className = i <= k ? 'on' : ''; });
       footer(k < n - 1 ? 'Next' : 'Continue', true, function () { E.haptic('tap'); if (k < n - 1) { k++; cur.shownAt = Date.now(); show(true); prevBtn(); } else advance(); });
     }
-    function prevBtn() { $('#player [data-prev]').style.visibility = canStepBack() ? '' : 'hidden'; }
+    function prevBtn() { $('#player [data-prev]').style.visibility = canStepBack() || canLookBack() ? '' : 'hidden'; }
     c.back = function () { if (!k) return false; k--; show(true); prevBtn(); return true; };
     c.canBack = function () { return k > 0; };
-    c.destroy = pic.destroy;
-    show(false);
+    /* The words matter as much as the picture: it shrinks until the longest of them fits above the button. */
+    function fit() {
+      var svg = $('svg', el), foot = $('#player .pfoot'); if (!svg || !el.isConnected) return;
+      svg.style.maxHeight = ''; w.style.minHeight = '';
+      var now = w.innerHTML, most = 0; w.style.minHeight = '0';
+      s.frames.forEach(function (f) { w.innerHTML = '<div>' + E.Scene.words(f, base) + '</div>'; most = Math.max(most, w.offsetHeight); });
+      w.innerHTML = now; w.style.minHeight = '';
+      if (getComputedStyle(el).display === 'grid') return; // side by side
+      var over = w.getBoundingClientRect().top + $('#player .pbody').scrollTop + most + 8 - foot.getBoundingClientRect().top;
+      if (over > 0) svg.style.maxHeight = Math.max(120, svg.getBoundingClientRect().height - over) + 'px';
+    }
+    addEventListener('resize', fit);
+    c.destroy = function () { removeEventListener('resize', fit); pic.destroy(); };
+    show(false); fit();
     return c;
   };
   R.choice = function (s, el, base) {
@@ -967,7 +1007,7 @@
           cur.checking = true;
           // one slip in four or more parts still counts (as Hard); more than that is a miss
           var ok = mistakes === 0 || (mistakes === 1 && ask.length >= 4), grade = mistakes === 0 ? 3 : ok ? 2 : 1;
-          setTimeout(function () { if (!cur) return; record(entry, ok, grade); showFeedback(entry, { correct: ok, answer: ok ? null : mistakes + ' misses — the labels are shown on the picture', note: null }); }, 500);
+          setTimeout(function () { if (!cur) return; record(entry, ok, grade); showFeedback(entry, { correct: ok, answer: ok ? null : mistakes + (mistakes === 1 ? ' miss' : ' misses') + '. The names are on the picture now.', note: null }); }, 500);
           return;
         }
         q.innerHTML = '<div class="lbl-ask">Tap: <b>' + MD.inline(ask[k].label, base) + '</b><span class="muted small"> · ' + (k + 1) + ' of ' + ask.length + '</span></div>';
@@ -1224,7 +1264,7 @@
     var sparks = '';
     var cols = ['#86DCCB', '#A8E4F2', '#BFD2FF', '#B3A4E8', '#EFA8C8'];
     for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, r = 70 + (i % 3) * 14; sparks += '<i style="background:' + cols[i % 5] + ';--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (0.15 + i * 0.012).toFixed(3) + 's"></i>'; }
-    var body = $('#player .pbody'); body.className = 'pbody';
+    var body = $('#player .pbody'); body.className = 'pbody'; body.style.paddingBottom = '';
     body.innerHTML = '<div class="done-wrap step"><div class="burst">' + sparks + '<div class="core">' + IC.check + '</div></div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p>' +
       '<div class="done-stats"><div class="glass"><b>' + Math.round(acc * 100) + '%</b><span>accuracy</span></div><div class="glass"><b>' + Math.max(1, Math.round(cur.ms / 60000)) + 'm</b><span>focused</span></div><div class="glass"><b>' + st + '</b><span>day streak</span></div></div>' +
       '<div class="glass card" style="width:100%;max-width:420px;margin-top:12px;display:flex;align-items:center;gap:16px"><div class="ring" style="width:64px;height:64px;flex:none">' + E.ui.ring(sc.total / 100, 64, 7) + '<div class="val" style="font-size:18px">' + sc.total + '</div></div><div style="text-align:left"><div style="font-weight:700">Today\'s score · ' + L.tier(sc.total) + '</div><div class="muted small">' + (sc.total >= 100 ? 'Peak day. Outstanding.' : 'Keep going to raise it') + '</div></div></div></div>';
@@ -1239,7 +1279,7 @@
       footer('Next: ' + next.lesson.title, true, function () { var c2 = cid, l2 = next.lesson.id; close(); P.startLesson(c2, l2); });
       var extra = document.createElement('button'); extra.className = 'btn ghost'; extra.textContent = 'Done for now';
       extra.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
-      extra.onclick = function () { close(); };
+      extra.onclick = function () { if (!tooSoon()) close(); };
       $('#player .pfoot').appendChild(extra);
     } else footer('Done', true, function () { close(); });
   }
@@ -1262,8 +1302,9 @@
       if (fits && !(opts && opts.fresh)) {
         queue = (rs.rest || []).map(function (x) {
           var s = steps.filter(function (y) { return y._key === x.k; })[0];
-          if (s && pool && s.pool) return entryFor(s, Object.assign({ pool: true, requeue: false }, x.r ? { retry: true } : {}));
-          return s ? entryFor(s, x.r ? { retry: true, tries: x.t || 1, vi: x.t || 1 } : {}) : null;
+          var same = x.n ? { vi: x.v || 0, vals: x.n } : {}; // the numbers it already had
+          if (s && pool && s.pool) return entryFor(s, Object.assign({ pool: true, requeue: false }, x.r ? { retry: true } : {}, same));
+          return s ? entryFor(s, Object.assign(x.r ? { retry: true, tries: x.t || 1, vi: x.t || 1 } : {}, same)) : null;
         }).filter(Boolean);
         if (pool && rs.pool) { pool.row = rs.pool.row; pool.n = rs.pool.n; }
         if (queue.length || (rs.done && !(rs.rest || []).length)) /* nothing left: everything was answered, so it opens on the finish */ { session.done = rs.done || 0; session.answered = rs.answered || 0; session.correct = rs.correct || 0; session.ms = rs.ms || 0; session.first = rs.first || {}; }
@@ -1274,7 +1315,10 @@
       session.queue = queue; session.pool = pool;
       S.lastCourse = cid; if (S.meta[cid]) S.meta[cid].last = Date.now();
       open(session);
-      if (resumed) E.ui.toast('Picking up where you left off');
+      if (resumed) {
+        var box = rs.typed && $('#player .step input.field, #player .step textarea.field'); if (box && !box.disabled) { box.value = rs.typed; box.dispatchEvent(new Event('input')); }
+        E.ui.toast('Picking up where you left off');
+      }
     }).catch(function (e) { E.reportError(e); E.ui.toast('Could not open lesson: ' + e.message, 4000); });
   };
   /** Build entries for stored item keys ("course|lesson|step" or "course|card|id"). */

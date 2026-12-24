@@ -243,7 +243,7 @@ def build(c):
 
     # ---------------------------------------------------------------- 8
     night = S("night", "The first cold night", "A house at night with three small alarms and a question mark.",
-        [house("h", 170, 220, 220, 130, 'deep', 56, o=.8), ball("mo", 296, 40, 14, 'white'), rectc("a", 110, 150, 36, 14, 'white', 5), rectc("b", 170, 150, 36, 14, 'white', 5), rectc("d", 230, 150, 36, 14, 'white', 5), t("n", 170, 200, "Three alarms, one night", 'amber', 15)],
+        [house("h", 170, 220, 220, 130, 'deep', 56, o=.8), ball("mo", 296, 40, 14, 'white'), rectc("a", 110, 150, 36, 14, 'white', 5), rectc("b", 170, 150, 36, 14, 'white', 5), rectc("d", 230, 150, 36, 14, 'white', 5), t("n", 170, 200, "Five alarms, one night", 'amber', 15)],
         F("You're watching a friend's old house for the winter. It's the first really cold night."),
         F("By morning, five things will have gone wrong. Each one has a first move."))
     c.lesson("air-mix", "Five alarms before breakfast", 6, "🌙", "A mixed review of the whole unit, told as one night.", [night,

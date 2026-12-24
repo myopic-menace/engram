@@ -34,7 +34,7 @@ import java.nio.file.Files;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class Shots {
     // 2 × 2 on a Pixel is about 180 × 190 dp; the declared minimum is 110 × 110 and it resizes down to 110 × 80.
-    static final String[] SIZES = { "180x190", "110x110", "270x110", "180x80" };
+    static final String[] SIZES = { "180x190", "110x110", "270x110", "180x80", "110x190", "160x160", "360x190", "110x80", "150x120", "400x100" };
 
     @Test
     public void shoot() throws Exception {
@@ -66,6 +66,39 @@ public class Shots {
         // preview-180x190.png (the "active" fixture with the sample numbers) scaled to 2 px per dp.
         Files.copy(new File(out, "active-180x190.png").toPath(), new File(out, "preview-180x190.png").toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         dump.close();
+        look(app, fx, new File(out, "problems.txt"), out);
+    }
+
+    /** Every fixture at every size and at three system font sizes: words that are cut off, squeezed, or outside the widget. */
+    static void look(Context app, File[] fx, File to, File out) throws Exception {
+        PrintWriter p = new PrintWriter(to, "UTF-8");
+        for (float font : new float[] { 1f, 1.3f, 2f }) {
+            android.content.res.Configuration cf = new android.content.res.Configuration(app.getResources().getConfiguration()); cf.fontScale = font;
+            app.getResources().updateConfiguration(cf, app.getResources().getDisplayMetrics());
+            for (File f : fx) for (String sz : SIZES) {
+                if (!f.getName().endsWith(".json")) continue;
+                app.getSharedPreferences("widget", Context.MODE_PRIVATE).edit().putString("data", new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).replace("__TODAY__", WidgetProvider.dayKey(0, 0)).replace("__YESTERDAY__", WidgetProvider.dayKey(0, -1))).commit();
+                int w = Integer.parseInt(sz.split("x")[0]), h = Integer.parseInt(sz.split("x")[1]);
+                String at = f.getName().replace(".json", "") + " " + sz + " text x" + font;
+                View v = draw(app, WidgetProvider.build(app, false, w, h), sz, new File(out, "look-" + at.replace(' ', '-') + ".png"));
+                inside(v, v, at, p);
+            }
+        }
+        p.close();
+    }
+
+    static void inside(View root, View v, String at, PrintWriter p) {
+        if (v.getVisibility() != View.VISIBLE) return;
+        float d = v.getResources().getDisplayMetrics().density;
+        if (v instanceof android.widget.ImageView && ((android.widget.ImageView) v).getDrawable() != null) {
+            int x = 0, y = 0; for (View q = v; q != root; q = (View) q.getParent()) { x += q.getLeft(); y += q.getTop(); }
+            float edge = 8 * d; // nothing nearer to the card's edge than this
+            int dw = ((android.widget.ImageView) v).getDrawable().getIntrinsicWidth(), dh = ((android.widget.ImageView) v).getDrawable().getIntrinsicHeight();
+            if (x < edge || y < edge || x + v.getWidth() > root.getWidth() - edge || y + v.getHeight() > root.getHeight() - edge) p.println(at + ": " + safeName(v) + " reaches the edge, " + Math.round(x / d) + "," + Math.round(y / d) + " to " + Math.round((x + v.getWidth()) / d) + "," + Math.round((y + v.getHeight()) / d));
+            // the number may shrink a little, words may not
+            else if (!safeName(v).equals("w_flame") && Math.min(v.getWidth() / (float) dw, v.getHeight() / (float) dh) < (safeName(v).equals("w_streak") ? .6f : .97f)) p.println(at + ": " + safeName(v) + " is squeezed, " + Math.round(v.getWidth() / d) + "x" + Math.round(v.getHeight() / d) + " for " + Math.round(dw / d) + "x" + Math.round(dh / d));
+        }
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) inside(root, ((ViewGroup) v).getChildAt(i), at, p);
     }
 
     static View draw(Context app, RemoteViews rv, String size, File to) throws Exception {

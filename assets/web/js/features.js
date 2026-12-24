@@ -76,7 +76,7 @@
   /* ================= Weak spots ================= */
   function weakKeys() {
     var s = st(), used = E.inUse();
-    return Object.keys(s.miss).filter(function (k) { return s.miss[k] > 0 && !(s.srs[k] && s.srs[k].suspended) && used(k); }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
+    return Object.keys(s.miss).filter(function (k) { return s.miss[k] > 1 && /* one miss isn't a habit */ !(s.srs[k] && s.srs[k].suspended) && used(k); }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
   }
   E.weakKeys = weakKeys;
   function weakLessons() {
@@ -158,7 +158,7 @@
   }
   VIEWS.today = function () {
     var s = st(), today = E.today(), d = s.days[today] || {}, sc = L.score(d, s.settings), streak = L.streak(s.days, today, s.pauses), act = L.active(d), rest = !!s.pauses[today];
-    var html = '<div class="hdr"><div class="grow"><h1>' + h.greeting() + '</h1><div class="sub">' + new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div>' + (diceOptions().length ? '<button class="iconbtn dicebtn" data-act="dice" aria-label="Pick a lesson for me">' + IC.dice + '</button>' : '') + '<button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>' + h.greeting() + '</h1><div class="sub">' + h.dayName() + '</div></div>' + (diceOptions().length ? '<button class="iconbtn dicebtn" data-act="dice" aria-label="Pick a lesson for me">' + IC.dice + '</button>' : '') + '<button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
     // Duskfall 2.0: Today is the one screen with art. The streak is the glass number; the score sits in a frosted card.
     var note = rest ? 'Rest day' : act || !streak ? '' : 'Keep it alive', size = streak < 100 ? 168 : streak < 1000 ? 132 : 104;
     html = '<div class="art" aria-hidden="true"></div>' + html.replace('class="hdr"', 'class="hdr on-art"') +
@@ -192,7 +192,7 @@
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0, used = E.inUse();
     Object.keys(s.srs).forEach(function (k) {
-      var cid = k.split('|')[0], it = s.srs[k]; if (it.suspended || !used(k)) return; total++;
+      var cid = k.split('|')[0], it = s.srs[k]; if (it.suspended || !used(k)) return; if (!L.isNew(it)) total++; // a card never seen isn't in memory yet
       var off = it.due <= today ? 0 : L.daysBetween(today, it.due);
       if (off === 0) counts[cid] = (counts[cid] || 0) + 1;
       if (off < 7) fc[off]++;
@@ -205,7 +205,7 @@
       return '<div class="col"><div class="n">' + (n || '') + '</div><div class="b alt' + (n ? '' : ' zero') + (j === 0 ? ' today' : '') + '" style="height:' + Math.max(4, n / max * 100) + '%"></div><div class="d">' + (j === 0 ? 'now' : names[dow]) + '</div></div>';
     }).join('') + '</div></div>';
     var weak = weakKeys(), wl = weakLessons();
-    html += '<div class="kicker">Weak spots</div><div class="glass card"><div class="row"><div class="cicon" style="--cacc:var(--lav)">' + ic('target', 26) + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (weak.length ? weak.length + ' item' + (weak.length > 1 ? 's' : '') + ' you keep missing' : 'No weak spots') + '</div><div class="muted small">' + (weak.length ? 'Extra practice. It doesn\'t change the review schedule.' : 'Anything you miss shows up here for extra practice.') + '</div></div></div>' +
+    html += '<div class="kicker">Weak spots</div><div class="glass card"><div class="row"><div class="cicon" style="--cacc:var(--lav)">' + ic('target', 26) + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (weak.length ? weak.length + ' item' + (weak.length > 1 ? 's' : '') + ' you keep missing' : 'No weak spots') + '</div><div class="muted small">' + (weak.length ? 'Extra practice. It doesn\'t change the review schedule.' : 'Anything you miss more than once shows up here for extra practice.') + '</div></div></div>' +
       (weak.length ? '<button class="btn block" style="margin-top:14px" data-act="weak">' + ic('play', 16) + 'Practice ' + Math.min(10, weak.length) + '</button>' : '') +
       wl.map(function (w) { var info = E.lessonInfo(w.cid, w.lid); return '<button class="planrow" style="margin-top:10px" data-play="' + esc(w.cid) + '|' + esc(w.lid) + '"><span class="pnum">' + w.n + '</span><span class="grow"><b>Redo: ' + esc(info.lesson.title) + '</b><small>' + esc(cs[w.cid].title) + ' · most misses come from here</small></span>' + ic('play', 14) + '</button>'; }).join('') + '</div>';
     var cids = Object.keys(counts);
@@ -227,7 +227,7 @@
     function tog(key) { return '<button class="toggle' + (s[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!s[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     function act(name, icon, title, sub) { return '<button class="set" style="width:100%;text-align:left" data-act="' + name + '">' + ic(icon, 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>' + title + '</div><div>' + sub + '</div></div></button>'; }
     var diag = E.Bridge.call('diag') || {}, rest = upcomingRest();
-    var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
+    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Settings</h1></div>';
     // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
     html += '<div class="kicker">Look</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Open to</div></div>' + seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; }) + '</div>' +
@@ -251,7 +251,7 @@
       '<div class="set"><div class="t"><div>Automatic backup</div><div>' + (s.autoBackup === false ? 'Off' : st().autoErr ? 'The last one didn\'t save: ' + esc(st().autoErr) : 'Once a day, to Download/Engram' + (st().autoAt ? ' · last ' + fmtDay(st().autoAt) : '')) + '</div></div><button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button></div>' +
       act('bin', 'trash', 'Recently removed', 'Courses and decks, kept for 30 days') + act('sample', 'book', 'Reinstall built-in courses', 'Every course and flashcard deck that comes with Engram') + '</div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
-      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
+      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded. Tap to view.</span>' : 'Crash and error log') + '</div></div></button></div>';
     return html;
   };
 
@@ -293,7 +293,7 @@
   var nbQuery = '', nbFor = null; // what was searched for, and in which course
   VIEWS.notebook = function (cid) {
     var m = C()[cid];
-    if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Not found</h1></div>';
     if (nbFor !== cid) { nbFor = cid; nbQuery = ''; }
     return '<div' + h.accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"><h1 style="font-size:24px">Notebook</h1><div class="sub ellipsis">' + esc(m.title) + '</div></div></div>' +
       '<div class="search glass">' + ic('search', 20) + '<input type="search" placeholder="Search this course" value="' + esc(nbQuery) + '" autocomplete="off" autocapitalize="off"></div><div id="nb"><div class="muted center" style="padding:30px">Loading…</div></div></div>';
@@ -327,7 +327,7 @@
           else out += '<div class="callout callout-question"><div class="callout-title">' + MD.inline(q.q, base) + '</div><div class="md">' + MD.render(q.a, base) + '</div></div>';
         });
         if (it.cards.length) out += '<div class="kicker" style="margin-left:0">Key facts</div>' + it.cards.map(function (c) { return '<div class="fact"><div class="md q">' + MD.render(c.front, base) + '</div><div class="md a">' + MD.render(c.back, base) + '</div></div>'; }).join('');
-        return out || '<div class="muted small">This lesson is all practice — nothing to reread.</div>';
+        return out || '<div class="muted small">This lesson is all practice, so there is nothing to reread.</div>';
       }
       function draw() {
         var q = nbQuery.trim().toLowerCase(), html = '', lastUnit = null, shown = 0;
