@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Engram build: Gradle-free. Tests must pass before the APK is packaged.
 set -euo pipefail
-VERSION="${VERSION:-2.27.0}"
-CODE="${CODE:-39}"
+VERSION="${VERSION:-2.27.1}"
+CODE="${CODE:-40}"
 TC=${TC:-/root/tc}
 AJ=$TC/aj/android-36/android.jar
 AJRES=$TC/aj/android-34/android.jar  # this aapt2 cannot read the API 35+ resource table
