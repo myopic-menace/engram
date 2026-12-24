@@ -698,11 +698,15 @@
     el.classList.add('scn');
     el.innerHTML = (s.title ? '<h2 class="sch">' + MD.inline(s.title, base) + '</h2>' : '') + '<div class="scp"></div>' + (n > 1 ? '<div class="scdots" aria-hidden="true">' + s.frames.map(function () { return '<i></i>'; }).join('') + '</div>' : '') + '<div class="scw" aria-live="polite"></div>';
     var pic = E.Scene.mount($('.scp', el), s), w = $('.scw', el);
+    var body = $('#player .pbody');
+    /* Words that go on below the edge fade out there, so a sentence cut in half doesn't look like the end. */
+    function more() { if (el.isConnected) body.classList.toggle('more', body.scrollHeight - body.clientHeight - body.scrollTop > 6); }
     function show(move) {
-      if (move) pic.go(k);
+      if (move) { pic.go(k); body.scrollTop = 0; }
       w.innerHTML = '<div class="scf">' + E.Scene.words(s.frames[k], base) + '</div>';
       el.querySelectorAll('.scdots i').forEach(function (d, i) { d.className = i <= k ? 'on' : ''; });
       footer(k < n - 1 ? 'Next' : 'Continue', true, function () { E.haptic('tap'); if (k < n - 1) { k++; cur.shownAt = Date.now(); show(true); prevBtn(); } else advance(); });
+      more();
     }
     function prevBtn() { $('#player [data-prev]').style.visibility = canStepBack() || canLookBack() ? '' : 'hidden'; }
     c.back = function () { if (!k) return false; k--; show(true); prevBtn(); return true; };
@@ -718,9 +722,10 @@
       var over = w.getBoundingClientRect().top + $('#player .pbody').scrollTop + most + 8 - foot.getBoundingClientRect().top;
       if (over > 0) svg.style.maxHeight = Math.max(120, svg.getBoundingClientRect().height - over) + 'px';
     }
-    addEventListener('resize', fit);
-    c.destroy = function () { removeEventListener('resize', fit); pic.destroy(); };
-    show(false); fit();
+    function refit() { fit(); more(); }
+    addEventListener('resize', refit); body.addEventListener('scroll', more, { passive: true });
+    c.destroy = function () { removeEventListener('resize', refit); body.removeEventListener('scroll', more); body.classList.remove('more'); pic.destroy(); };
+    show(false); refit(); setTimeout(more, 400);
     return c;
   };
   R.choice = function (s, el, base) {

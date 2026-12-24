@@ -11,6 +11,9 @@ Also better:
 - **What comes after a review is one tap away**: the rest of the reviews, or the lesson of the day.
 - **Review timing in plain words** in Settings.
 - **A half-typed formula is asked again** instead of marked wrong, and ½, x⁴ and capital letters from a phone keyboard are understood.
+- **After a miss on a picture card** the picture stays in view beside its name.
+- **Words that go on below the edge fade out**, so you can see there's more, and the picture stays put while you scroll on a sideways phone.
+- **CPR and ankle questions in Bushcraft** reworded where two notes disagreed.
 - **Moving pictures and the Library run lighter.**
 - **Bringing in a newer copy of a deck** keeps cards that share a picture together.
 

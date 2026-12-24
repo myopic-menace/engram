@@ -356,6 +356,7 @@
       var rest = !seen && c.img ? pic(cid, c, 'dimg') : seen && text && !helped ? '<div class="dhelp">' + esc(c.back) + '</div>' : '';
       wrap.querySelector('.dfb').innerHTML = '<div class="glass card dres ' + (ok ? 'ok' : 'no') + '">' + '<div class="grow"><b>' + (verdict === 'right' ? 'Right' : verdict === 'close' ? 'Right, spelled ' + esc(c.front) : esc(c.front)) + '</b>' + (!ok && said ? '<small>You ' + (pick ? 'picked ' : 'typed ') + esc(said) + '</small>' : '') + '</div>' + (!ok && !pick && said ? '<button class="btn small" data-knew>I was right</button>' : '') + rest + '</div>';
       if (words && words.isConnected) words.remove();
+      if (seen && pick) wrap.querySelectorAll('.opt').forEach(function (x) { if (!x.classList.contains('right') && !x.classList.contains('wrong')) x.remove(); }); // room for the picture beside its name
       var grade = ok ? (pick || helped || verdict === 'close' ? 2 : 3) : 1; // picking from a list, or with the description open, is easier than recalling, so it counts for a little less
       var kn = wrap.querySelector('[data-knew]'); if (kn) kn.onclick = function () { grade = 3; next(); };
       p.session.shownAt = Date.now(); // a double tap on Check doesn't skip the answer

@@ -181,7 +181,7 @@ def build(c):
         N("cpr", "At least how many inches deep do you push in CPR on an adult?", 2, "inches", "At least 2, and let the chest rise again.", None, None),
         Z("rule", "Bleeding: {{press}}. Burn: cool {{water}}. Ankle: {{four}} steps. No breath: {{push}}.", ["ice", "wait"], "Four problems, four words."),
         P(C("tick", "The tick is on the neck. What do you use?", ["Tweezers, straight out", "A drop of oil", "A hot needle"], "Close to the skin, slowly.")),
-        P(C("ankle", "He limps five steps and the bone doesn't hurt. What is it, most likely?", ["A sprain", "A break", "A snakebite"], "Rest, cool, wrap, raise.")),
+        P(C("ankle", "He limps four steps and the bone doesn't hurt. What is it, most likely?", ["A sprain", "A break", "A snakebite"], "Rest, cool, wrap, raise.")),
         P(C("tq-time", "You've put on a tourniquet. What do you write down?", ["The time", "The blood type", "The weather"], "On the strap or on their forehead.")),
         P(C("snake", "A child comes running: “Something bit me in the grass!” Two holes, and it's swelling. What do you do?", ["Keep them calm and still, call 911", "Tie off the leg over the bite", "Search the grass for the snake"], "And carry them. Don't let them run.")),
         P(C("collapse", "Someone collapses and isn't breathing. There's an AED at the ranger station. Who goes?", ["Someone else, while you push", "You, as you know where it is", "Nobody, it takes too long"], "Pushing doesn't stop.")),
