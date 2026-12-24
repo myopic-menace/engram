@@ -264,7 +264,7 @@
   function fillAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('input[type=range]'), ui.fillRange); }
   document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
   document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
-  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function () { if (!fillQ) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
+  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function (ms) { if (!fillQ && ms.some(function (m) { return m.addedNodes.length && !m.target.ownerSVGElement; }) /* a moving picture redraws itself every frame */) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
   document.addEventListener('keydown', function (e) {
     var top = sheetStack[sheetStack.length - 1]; if (!top) return;
     if (e.key === 'Escape') { e.preventDefault(); ui.closeSheet(); return; }
