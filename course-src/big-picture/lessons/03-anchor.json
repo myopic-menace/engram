@@ -1,0 +1,515 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tag",
+   "type": "scene",
+   "title": "Would you have paid 79 dollars this morning?",
+   "alt": "A jacket price tag. First $79 alone, then $200 crossed out above it.",
+   "items": [
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-72 -60H72Q90 -60 90 -42V42Q90 60 72 60H-72Q-90 60 -90 42V-42Q-90 -60 -72 -60Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 104,
+     "text": "$200",
+     "size": 30,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 94H210",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "$79",
+     "size": 34,
+     "color": "ink"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A jacket costs \\$79. Is that a lot? Hard to say. You've never bought this jacket before."
+    },
+    {
+     "md": "Now the tag also says “was \\$200.” Suddenly \\$79 feels like a gift.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "x": {
+       "o": 1
+      },
+      "b": {
+       "y": 160
+      },
+      "s": {
+       "text": "Same jacket. Same price."
+      }
+     }
+    },
+    {
+     "md": "Nothing about the jacket changed. So what did that crossed-out number do to you?"
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "type": "scene",
+   "title": "A number that has nothing to do with it",
+   "alt": "A wheel stops at 10, then at 65. A bar below shows people's guesses: 25 and 45 percent.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 90,
+     "y": 96,
+     "d": "M-56 0a56 56 0 1 0 112 0a56 56 0 1 0 -112 0",
+     "color": "lav",
+     "line": 8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 90,
+     "y": 108,
+     "text": "10",
+     "size": 36,
+     "color": "amber"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 90,
+     "y": 34,
+     "d": "M-9 -14H9L0 4Z",
+     "color": "white"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 240,
+     "y": 66,
+     "text": "How many African",
+     "size": 14
+    },
+    {
+     "id": "q2",
+     "shape": "text",
+     "x": 240,
+     "y": 86,
+     "text": "countries are in",
+     "size": 14
+    },
+    {
+     "id": "q3",
+     "shape": "text",
+     "x": 240,
+     "y": 106,
+     "text": "the UN?",
+     "size": 14
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 222,
+     "y": 222,
+     "d": "M-14.0 -50H14.0Q22.0 -50 22.0 -42V-8Q22.0 0 14.0 0H-14.0Q-22.0 0 -22.0 -8V-42Q-22.0 -50 -14.0 -50Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 284,
+     "y": 222,
+     "d": "M-14.0 -90H14.0Q22.0 -90 22.0 -82V-8Q22.0 0 14.0 0H-14.0Q-22.0 0 -22.0 -8V-82Q-22.0 -90 -14.0 -90Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 222,
+     "y": 242,
+     "text": "25%",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 284,
+     "y": 242,
+     "text": "45%",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 120,
+     "y": 226,
+     "text": "Typical guess",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a famous study, people spun a wheel. It was rigged to stop at **10** or at **65**. Then came a question about the United Nations."
+    },
+    {
+     "md": "People who saw **10** guessed that about **25%** of the countries were African.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "g": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "People who saw **65** guessed about **45%**. They knew the wheel meant nothing. It pulled them anyway.",
+     "ask": "What's the real answer?",
+     "more": "54 of 193 countries, or 28%.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "n": {
+       "text": "65"
+      }
+     }
+    },
+    {
+     "md": "The first number you meet acts like an **anchor**. You move away from it, but not far enough."
+    }
+   ]
+  },
+  {
+   "id": "wheelq",
+   "type": "choice",
+   "prompt": "Why did 65 lead to higher guesses?",
+   "options": [
+    "People adjusted from 65 and stopped too soon",
+    "People thought that the wheel knew the answer",
+    "People who saw 65 knew less about Africa"
+   ],
+   "answer": 0,
+   "explain": "You start at the anchor and slide until a number feels possible. From above, that's a high number.",
+   "feedback": [
+    null,
+    "They saw it was a game wheel.",
+    "The wheel was spun by chance, so both groups knew the same."
+   ],
+   "pic": {
+    "scene": "wheel",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "pull",
+   "type": "scene",
+   "title": "Who should name the first price?",
+   "alt": "A line of prices from 10 to 20 thousand. A first offer pulls the final deal toward it.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 140H310",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 30,
+     "y": 176,
+     "text": "$10k",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 310,
+     "y": 176,
+     "text": "$20k",
+     "size": 14
+    },
+    {
+     "id": "f",
+     "shape": "ball",
+     "x": 170,
+     "y": 140,
+     "r": 11,
+     "color": "mint",
+     "o": 1
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "Likely deal",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "an",
+     "shape": "path",
+     "x": 260,
+     "y": 112,
+     "d": "M-20 -30H-15V32H-20ZM-13 -28Q4 -36 14 -27Q22 -22 32 -27V0Q20 6 12 0Q2 -8 -13 -1Z",
+     "color": "amber",
+     "s": 0.7,
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 272,
+     "y": 66,
+     "text": "She says $19k",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A used truck could fairly sell for anything between \\$10,000 and \\$20,000."
+    },
+    {
+     "md": "The seller speaks first: “\\$19,000.” Now every number after that is compared with 19. The deal lands higher.",
+     "set": {
+      "an": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "f": {
+       "x": 222
+      },
+      "ft": {
+       "x": 212
+      }
+     }
+    },
+    {
+     "md": "The guard: write down **your own number first**, before you hear or see anyone else's."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "You're selling a couch worth around \\$300. What's a good opening?",
+   "options": [
+    "Name about \\$380 first",
+    "Ask what they'd like to pay",
+    "Say you'll take any offer"
+   ],
+   "answer": 0,
+   "explain": "A high but believable first number pulls the deal your way. An absurd one ends the talk.",
+   "feedback": [
+    null,
+    "Then they drop the anchor, and it will be low.",
+    "The anchor becomes whatever they say, likely \\$50."
+   ],
+   "pic": {
+    "scene": "pull",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "An {{anchor}} is the first number you meet. Later guesses stay too {{close}} to it, even when it means {{nothing}}.",
+   "distractors": [
+    "far",
+    "everything"
+   ],
+   "explain": "It works on experts too. Judges, real estate agents and doctors have all been caught by it in studies."
+  },
+  {
+   "id": "guard",
+   "type": "choice",
+   "prompt": "You want to buy a used car. When do you decide the most you'll pay?",
+   "options": [
+    "Before you see the seller's price",
+    "After you hear the seller's price",
+    "Once the seller has come down a little"
+   ],
+   "answer": 0,
+   "explain": "Look up what similar cars sold for, and write a number down. Then their number has less grip.",
+   "feedback": [
+    null,
+    "By then your number is already pulled.",
+    "Coming down from an anchor is how the anchor works."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the crossed-out \\$200 do?",
+   "options": [
+    "It makes \\$79 look small beside it",
+    "It proves the jacket is good quality",
+    "It shows what other shoppers paid"
+   ],
+   "answer": 0,
+   "explain": "Ask one thing: would I buy this for \\$79 if that were the only number on the tag?",
+   "feedback": [
+    null,
+    "Anyone can print a number.",
+    "Maybe nobody ever paid it. That's why some places have laws about it."
+   ],
+   "label": "Back to the jacket"
+  },
+  {
+   "id": "menu",
+   "type": "choice",
+   "prompt": "A menu has a steak for \\$95 at the top. Few people order it. Why keep it there?",
+   "options": [
+    "It makes the \\$45 dish look reasonable",
+    "It earns the most money of any dish",
+    "It's kept for very hungry guests"
+   ],
+   "answer": 0,
+   "explain": "The \\$95 steak is there to be seen, not eaten.",
+   "feedback": [
+    null,
+    "Hardly anyone buys it.",
+    "Look at what it does to the prices below it."
+   ],
+   "variants": [
+    {
+     "prompt": "A charity form suggests \\$100, \\$250 or \\$500. Before, it suggested \\$20, \\$50 or \\$100. What happens to the average gift?",
+     "options": [
+      "It goes up",
+      "It goes down",
+      "It stays the same"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Some may give nothing, but those who give are pulled up.",
+      "People don't know what's “normal,” so they look at the form."
+     ],
+     "explain": "The suggested numbers are anchors."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "salary",
+   "type": "choice",
+   "prompt": "A job form asks what you earned last time. Why might that cost you money?",
+   "options": [
+    "The new offer gets anchored to the old pay",
+    "They check it with your old boss",
+    "You'd have to pay tax on it again"
+   ],
+   "answer": 0,
+   "explain": "Better: say what the job is worth, from what others in it earn. Some states ban the question.",
+   "feedback": [
+    null,
+    "Even if they do, that isn't what lowers the offer.",
+    "It has nothing to do with taxes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "limit",
+   "type": "choice",
+   "prompt": "A store puts up a sign: “Limit 12 cans per person.” Shoppers buy more cans than without the sign. Why?",
+   "options": [
+    "12 becomes the number they start from",
+    "They all need exactly 12 cans",
+    "The sign makes the cans cheaper"
+   ],
+   "answer": 0,
+   "explain": "In one study, shoppers bought about twice as many.",
+   "feedback": [
+    null,
+    "They bought fewer than 12, just more than usual.",
+    "The price was the same."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "guess",
+   "type": "choice",
+   "prompt": "Before asking your team for estimates, the boss says: “I'm thinking about three weeks, but what do you think?” What's wrong?",
+   "options": [
+    "Everyone's guess is now pulled to three",
+    "Bosses are always worse at guessing",
+    "Three weeks is too short for any project"
+   ],
+   "answer": 0,
+   "explain": "Better: everyone writes a number down first, then you compare.",
+   "feedback": [
+    null,
+    "The boss may be right. The trouble is that you'll never find out.",
+    "You can't know that. That's why you ask."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "know",
+   "type": "truefalse",
+   "prompt": "If you know a number is random, it can't affect your guess.",
+   "answer": false,
+   "explain": "In the wheel study everybody knew. Knowing helps less than having your own number ready.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

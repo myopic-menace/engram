@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .sq { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 4px 0 10px; }
+  .sq button { min-height: 50px; border-radius: 14px; border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.06); color: var(--text); font: 500 19px Jost, system-ui, sans-serif; transition: background .2s; }
+  .sq button.in { background: #FFB59F; color: #2a1510; border-color: transparent; }
+  .sq button.ch { border: 2px solid #FFD98F; }
+</style>
+</head>
+<body>
+  <h3>Build a crowd</h3>
+  <p class="e-small e-muted" id="how">Twenty people. The number says how many must have joined before <b style="color:var(--text)">that person</b> joins. Press start and watch.</p>
+  <div class="e-glass">
+    <div class="sq" id="sq"></div>
+    <p class="e-small" id="note" style="min-height:42px;margin:0 0 8px">There's one 0, one 1, one 2 and so on up to 19.</p>
+    <button class="e-btn primary" id="go" style="width:100%">Start</button>
+  </div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, base = [7, 12, 0, 16, 4, 10, 2, 19, 8, 14, 5, 17, 11, 1, 9, 15, 3, 13, 6, 18], num = base.slice(), busy = 0, runs = 0, edit = 0, changed = -1, ended = 0, b = [];
+  num.forEach(function (v, i) { var e = document.createElement('button'); e.onclick = function () { bump(i); }; $('sq').appendChild(e); b.push(e); });
+  function paint() { b.forEach(function (e, i) { e.textContent = num[i]; e.className = i === changed ? 'ch' : ''; }); }
+  function bump(i) {
+    if (busy || !edit) return; num = base.slice(); changed = i; num[i] = base[i] + 1; paint(); Engram.haptic('tick'); $('go').disabled = false;
+    $('note').innerHTML = 'The ' + base[i] + ' is now a <b>' + num[i] + '</b>: a tiny bit calmer. Everyone else is the same.';
+  }
+  function run() {
+    if (busy) return; busy = 1; $('go').disabled = true; var on = {}, n = 0; paint();
+    var iv = setInterval(function () {
+      var next = num.map(function (v, i) { return i; }).filter(function (i) { return !on[i] && num[i] <= n; });
+      if (!next.length) { clearInterval(iv); busy = 0; runs++; over(n); return; }
+      next.forEach(function (i) { on[i] = 1; b[i].classList.add('in'); }); n += next.length;
+    }, 230);
+  }
+  function over(n) {
+    if (runs === 1) { edit = 1; $('note').innerHTML = 'All <b>20</b> joined. Now tap one person to make them a <b>tiny bit</b> calmer. Can you save the evening?'; $('how').textContent = 'Tap a person to raise their number by 1. Only one change at a time.'; $('go').textContent = 'Start again'; return; }
+    var most = Math.max(ended, 0); ended = Math.max(most, 1); $('go').disabled = false;
+    $('note').innerHTML = n === 20 ? 'Still all 20. Try someone earlier in the chain.' : n <= 3 ? '<b>' + n + '</b> joined. One person, one step calmer, and the evening is quiet. The newspapers would call this crowd peaceful.' : '<b>' + n + '</b> joined, then it stopped. Try someone with a lower number.';
+    if (n < 20) { Engram.haptic('success'); Engram.save({ n: n }); Engram.complete({ correct: true }); }
+  }
+  $('go').onclick = run; paint(); Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

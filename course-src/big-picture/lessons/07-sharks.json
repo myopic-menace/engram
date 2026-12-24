@@ -1,0 +1,577 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shark",
+   "type": "scene",
+   "title": "Which kills more Americans each year?",
+   "alt": "A shark fin in the water and a ladder against a house.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 170Q42 156 84 170T168 170V260H0Z",
+     "color": "deep"
+    },
+    {
+     "id": "fin",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 166Q84 120 112 108Q104 140 116 166Z",
+     "color": "slate"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 268,
+     "y": 150,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 1.5
+    },
+    {
+     "id": "lad",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 206L238 104M228 206L252 104M218 188H232M223 168H237M228 146H242M233 126H247",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 84,
+     "y": 236,
+     "text": "Sharks",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 258,
+     "y": 236,
+     "text": "Ladders",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Say it before you think: sharks or ladders?"
+    },
+    {
+     "md": "Sharks kill about **1** person a year in the US. Falls from ladders kill **hundreds**.",
+     "set": {
+      "a": {
+       "text": "About 1"
+      },
+      "b": {
+       "text": "Hundreds"
+      }
+     }
+    },
+    {
+     "md": "You can picture the shark. There was a movie, with music. Who makes a movie about a ladder?"
+    }
+   ]
+  },
+  {
+   "id": "easy",
+   "type": "scene",
+   "title": "Easy to remember feels like common",
+   "alt": "Two columns: how often it happens, and how easily it comes to mind.",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 96,
+     "y": 28,
+     "text": "What happens",
+     "size": 14
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 246,
+     "y": 28,
+     "text": "What makes the news",
+     "size": 14
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 60,
+     "y": 214,
+     "d": "M-12.0 -150H12.0Q20.0 -150 20.0 -142V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-142Q-20.0 -150 -12.0 -150Z",
+     "color": "lav"
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 130,
+     "y": 214,
+     "d": "M-18.0 -4H18.0Q20.0 -4 20.0 -2.0V-2.0Q20.0 0 18.0 0H-18.0Q-20.0 0 -20.0 -2.0V-2.0Q-20.0 -4 -18.0 -4Z",
+     "color": "coral"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 210,
+     "y": 214,
+     "d": "M-15.0 -10H15.0Q20.0 -10 20.0 -5.0V-5.0Q20.0 0 15.0 0H-15.0Q-20.0 0 -20.0 -5.0V-5.0Q-20.0 -10 -15.0 -10Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 280,
+     "y": 214,
+     "d": "M-12.0 -150H12.0Q20.0 -150 20.0 -142V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-142Q-20.0 -150 -12.0 -150Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 60,
+     "y": 238,
+     "text": "Heart",
+     "size": 13
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 130,
+     "y": 238,
+     "text": "Murder",
+     "size": 13
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 210,
+     "y": 238,
+     "text": "Heart",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 280,
+     "y": 238,
+     "text": "Murder",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Heart disease kills roughly **40 times** as many Americans as murder does."
+    },
+    {
+     "md": "But the news covers murder far more. A quiet heart attack isn't a story.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "l4": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "When you ask yourself “how common is it?”, your mind quietly answers a different question: “**how easily can I think of one?**”"
+    },
+    {
+     "md": "That shortcut is called the **availability heuristic**. A heuristic is a quick rule of thumb: often good, sometimes badly off."
+    }
+   ]
+  },
+  {
+   "id": "what",
+   "type": "choice",
+   "prompt": "Why do people think murder is more common than it is?",
+   "options": [
+    "Examples come to mind easily",
+    "They have read the crime figures",
+    "It happens a lot to people they know"
+   ],
+   "answer": 0,
+   "explain": "Vivid, recent and repeated: that's what memory keeps on top.",
+   "feedback": [
+    null,
+    "The figures would set them straight.",
+    "For most people, it has happened to nobody they know."
+   ],
+   "pic": {
+    "scene": "easy",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "roads",
+   "type": "scene",
+   "title": "The fear that killed people",
+   "alt": "A plane fades while many cars fill the roads.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 64,
+     "d": "M-50 -2L-54 -21H-46L-35 -8H-8L-26 -40H-14L16 -8H40Q58 -7 60 0Q58 7 40 8H16L-14 40H-26L-8 8H-35L-46 21H-54L-50 2Z",
+     "color": "white",
+     "s": 1.1
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 50,
+     "y": 150,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sky",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 130,
+     "y": 150,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "lav",
+     "s": 0.75,
+     "o": 1
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 210,
+     "y": 150,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sand",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 290,
+     "y": 150,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "coral",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 50,
+     "y": 206,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sky",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "x": 130,
+     "y": 206,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "lav",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "x": 210,
+     "y": 206,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sand",
+     "s": 0.75,
+     "o": 1
+    },
+    {
+     "id": "c7",
+     "shape": "path",
+     "x": 290,
+     "y": 206,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "coral",
+     "s": 0.75,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "After the attacks of September 11, 2001, many Americans were afraid to fly. That's easy to understand."
+    },
+    {
+     "md": "Millions **drove** instead. Per mile, driving is far more dangerous than flying.",
+     "set": {
+      "p": {
+       "o": 0.25
+      },
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      },
+      "c5": {
+       "o": 1
+      },
+      "c6": {
+       "o": 1
+      },
+      "c7": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One researcher estimates about **1,500 extra** road deaths in the year that followed. Nobody filmed those crashes.",
+     "set": {
+      "t": {
+       "text": "About 1,500 extra deaths, one at a time"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put the chain in order.",
+   "items": [
+    "A shocking event fills the news",
+    "Flying feels very dangerous",
+    "Many people drive instead",
+    "More people die on the roads"
+   ],
+   "explain": "The attack killed people twice: once directly, once through fear."
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which of these does the news make you **overestimate**?",
+   "options": [
+    "Plane crashes",
+    "Falls in the bathroom",
+    "High blood pressure"
+   ],
+   "answer": 0,
+   "explain": "Rare, sudden and filmed. The other two are common, slow and dull.",
+   "feedback": [
+    null,
+    "When did you last see one on the news?",
+    "It kills quietly, over decades."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "We judge how {{common}} something is by how {{easily}} examples come to mind. The guard: look up the {{number}}.",
+   "distractors": [
+    "slowly",
+    "story"
+   ],
+   "explain": "Vivid isn't the same as likely."
+  },
+  {
+   "id": "rate",
+   "type": "input",
+   "prompt": "A town of **{=1000*n}** people had **{=n}** burglaries last year. For one person, that's 1 in how many?",
+   "answer": 1000,
+   "unit": "",
+   "explain": "{=1000*n} ÷ {=n} = 1,000. Turning a story into “1 in how many” is the fastest cure.",
+   "vars": {
+    "n": [
+     5,
+     8,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n",
+     "feedback": "That's the number of burglaries. Divide the people by it."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do sharks scare us more than ladders?",
+   "options": [
+    "One picture is vivid, the other is dull",
+    "Sharks attack more people than we know",
+    "Ladders have become much safer lately"
+   ],
+   "answer": 0,
+   "explain": "Fear follows pictures. Danger follows numbers.",
+   "feedback": [
+    null,
+    "Attacks are counted carefully, and there are few.",
+    "They still send huge numbers to the hospital."
+   ],
+   "label": "Back to the beach"
+  },
+  {
+   "id": "insure",
+   "type": "choice",
+   "prompt": "Right after a flood, many people buy flood insurance. A few quiet years later, they drop it. Why?",
+   "options": [
+    "The memory fades, though the risk doesn't",
+    "The risk drops after every flood",
+    "Insurance gets cheaper with time"
+   ],
+   "answer": 0,
+   "explain": "The river hasn't changed. What's on top of your mind has.",
+   "feedback": [
+    null,
+    "One flood doesn't use up the next one.",
+    "That would make them keep it."
+   ],
+   "variants": [
+    {
+     "prompt": "You pass a bad crash and drive slowly for a while. An hour later you're speeding again. What changed?",
+     "options": [
+      "How fresh the picture was in your mind",
+      "How dangerous the road ahead was",
+      "How well you were able to drive"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Same kind of road, same speed.",
+      "An hour doesn't change that."
+     ],
+     "explain": "The danger was the same the whole way."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "chores",
+   "type": "choice",
+   "prompt": "Both partners guess what share of the housework they do. The two numbers add up to 130%. Why?",
+   "options": [
+    "Each remembers their own work best",
+    "One of them must be lying about it",
+    "They are counting different houses"
+   ],
+   "answer": 0,
+   "explain": "You were there for all of yours. You see only the results of theirs.",
+   "feedback": [
+    null,
+    "Both can be perfectly honest.",
+    "Same house, two memories."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lottery",
+   "type": "choice",
+   "prompt": "A lottery shows winners in every ad. Why not the losers?",
+   "options": [
+    "Then you'd picture losing instead",
+    "Losers can't be found or named",
+    "Winners are paid for being shown"
+   ],
+   "answer": 0,
+   "explain": "If each loser got one second on TV, you'd watch losers for years before seeing a winner.",
+   "feedback": [
+    null,
+    "They're easy to find. Nearly everyone.",
+    "Even if so, why choose winners?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kidnap",
+   "type": "choice",
+   "prompt": "Most missing children were **not** taken by strangers. Why does it feel as though they were?",
+   "options": [
+    "Those rare cases are covered for weeks",
+    "Police hide the most common causes",
+    "Strangers are dangerous on average"
+   ],
+   "answer": 0,
+   "explain": "Most are runaways or family disputes. A stranger kidnapping is very rare, and unforgettable.",
+   "feedback": [
+    null,
+    "The figures are public.",
+    "Nearly all strangers would help a lost child."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "useful",
+   "type": "choice",
+   "prompt": "When does this shortcut work **well**?",
+   "options": [
+    "When what you've seen is a fair sample",
+    "When the story is especially moving",
+    "When many people share the story"
+   ],
+   "answer": 0,
+   "explain": "You know which roads near you jam up, because you've driven them hundreds of times.",
+   "feedback": [
+    null,
+    "Moving stories bend it the most.",
+    "Sharing makes rare things look common."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "news",
+   "type": "truefalse",
+   "prompt": "If something is in the news every day, it must be happening more than it used to.",
+   "answer": false,
+   "explain": "Coverage and events are different things. Look for the count over the years.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

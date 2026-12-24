@@ -1,0 +1,1081 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "smash",
+   "type": "scene",
+   "title": "How fast were the cars going?",
+   "alt": "Two cars about to touch. Below, two bars: 41 with the word smashed, 32 with the word contacted.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 104,
+     "y": 70,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sky",
+     "s": 1.1
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 236,
+     "y": 70,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "coral",
+     "s": 1.1
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "“How fast were they going when they…”",
+     "size": 14
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 100,
+     "y": 222,
+     "d": "M-22.0 -103H22.0Q30.0 -103 30.0 -95V-8Q30.0 0 22.0 0H-22.0Q-30.0 0 -30.0 -8V-95Q-30.0 -103 -22.0 -103Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 240,
+     "y": 222,
+     "d": "M-22.0 -80H22.0Q30.0 -80 30.0 -72V-8Q30.0 0 22.0 0H-22.0Q-30.0 0 -30.0 -8V-72Q-30.0 -80 -22.0 -80Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "xt",
+     "shape": "text",
+     "x": 100,
+     "y": 244,
+     "text": "“smashed”",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "yt",
+     "shape": "text",
+     "x": 240,
+     "y": 244,
+     "text": "“contacted”",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "xn",
+     "shape": "text",
+     "x": 100,
+     "y": 112,
+     "text": "41 mph",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "yn",
+     "shape": "text",
+     "x": 240,
+     "y": 135,
+     "text": "32 mph",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1974, students watched the same film of a car crash. Then came one question, with one word changed."
+    },
+    {
+     "md": "“…when they **smashed** into each other?” They said about **41** miles an hour.",
+     "set": {
+      "x": {
+       "o": 1
+      },
+      "xt": {
+       "o": 1
+      },
+      "xn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“…when they **contacted** each other?” About **32**. One word moved what they thought they had seen.",
+     "set": {
+      "y": {
+       "o": 1
+      },
+      "yt": {
+       "o": 1
+      },
+      "yn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "type": "choice",
+   "prompt": "Both groups saw the same film. What changed their answers?",
+   "options": [
+    "One word in the question",
+    "How well they could see it",
+    "How old the students were"
+   ],
+   "answer": 0,
+   "explain": "“Smashed” suggests a hard crash, so the memory was rebuilt a little faster.",
+   "feedback": [
+    null,
+    "Same film, same room.",
+    "They were alike in both groups."
+   ],
+   "pic": {
+    "scene": "smash",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "x": {
+     "o": 1
+    },
+    "y": {
+     "o": 1
+    },
+    "xt": {
+     "o": 1
+    },
+    "yt": {
+     "o": 1
+    },
+    "xn": {
+     "o": 1
+    },
+    "yn": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "glass",
+   "type": "scene",
+   "title": "A week later: “Was there broken glass?”",
+   "alt": "Two groups of fifty dots. More of the first group say yes.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4.5,
+     "n": 50,
+     "max": 50,
+     "at": [
+      [
+       38,
+       60
+      ],
+      [
+       50,
+       60
+      ],
+      [
+       62,
+       60
+      ],
+      [
+       74,
+       60
+      ],
+      [
+       86,
+       60
+      ],
+      [
+       98,
+       60
+      ],
+      [
+       110,
+       60
+      ],
+      [
+       122,
+       60
+      ],
+      [
+       134,
+       60
+      ],
+      [
+       146,
+       60
+      ],
+      [
+       38,
+       72
+      ],
+      [
+       50,
+       72
+      ],
+      [
+       62,
+       72
+      ],
+      [
+       74,
+       72
+      ],
+      [
+       86,
+       72
+      ],
+      [
+       98,
+       72
+      ],
+      [
+       110,
+       72
+      ],
+      [
+       122,
+       72
+      ],
+      [
+       134,
+       72
+      ],
+      [
+       146,
+       72
+      ],
+      [
+       38,
+       84
+      ],
+      [
+       50,
+       84
+      ],
+      [
+       62,
+       84
+      ],
+      [
+       74,
+       84
+      ],
+      [
+       86,
+       84
+      ],
+      [
+       98,
+       84
+      ],
+      [
+       110,
+       84
+      ],
+      [
+       122,
+       84
+      ],
+      [
+       134,
+       84
+      ],
+      [
+       146,
+       84
+      ],
+      [
+       38,
+       96
+      ],
+      [
+       50,
+       96
+      ],
+      [
+       62,
+       96
+      ],
+      [
+       74,
+       96
+      ],
+      [
+       86,
+       96
+      ],
+      [
+       98,
+       96
+      ],
+      [
+       110,
+       96
+      ],
+      [
+       122,
+       96
+      ],
+      [
+       134,
+       96
+      ],
+      [
+       146,
+       96
+      ],
+      [
+       38,
+       108
+      ],
+      [
+       50,
+       108
+      ],
+      [
+       62,
+       108
+      ],
+      [
+       74,
+       108
+      ],
+      [
+       86,
+       108
+      ],
+      [
+       98,
+       108
+      ],
+      [
+       110,
+       108
+      ],
+      [
+       122,
+       108
+      ],
+      [
+       134,
+       108
+      ],
+      [
+       146,
+       108
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4.5,
+     "n": 50,
+     "max": 50,
+     "at": [
+      [
+       196,
+       60
+      ],
+      [
+       208,
+       60
+      ],
+      [
+       220,
+       60
+      ],
+      [
+       232,
+       60
+      ],
+      [
+       244,
+       60
+      ],
+      [
+       256,
+       60
+      ],
+      [
+       268,
+       60
+      ],
+      [
+       280,
+       60
+      ],
+      [
+       292,
+       60
+      ],
+      [
+       304,
+       60
+      ],
+      [
+       196,
+       72
+      ],
+      [
+       208,
+       72
+      ],
+      [
+       220,
+       72
+      ],
+      [
+       232,
+       72
+      ],
+      [
+       244,
+       72
+      ],
+      [
+       256,
+       72
+      ],
+      [
+       268,
+       72
+      ],
+      [
+       280,
+       72
+      ],
+      [
+       292,
+       72
+      ],
+      [
+       304,
+       72
+      ],
+      [
+       196,
+       84
+      ],
+      [
+       208,
+       84
+      ],
+      [
+       220,
+       84
+      ],
+      [
+       232,
+       84
+      ],
+      [
+       244,
+       84
+      ],
+      [
+       256,
+       84
+      ],
+      [
+       268,
+       84
+      ],
+      [
+       280,
+       84
+      ],
+      [
+       292,
+       84
+      ],
+      [
+       304,
+       84
+      ],
+      [
+       196,
+       96
+      ],
+      [
+       208,
+       96
+      ],
+      [
+       220,
+       96
+      ],
+      [
+       232,
+       96
+      ],
+      [
+       244,
+       96
+      ],
+      [
+       256,
+       96
+      ],
+      [
+       268,
+       96
+      ],
+      [
+       280,
+       96
+      ],
+      [
+       292,
+       96
+      ],
+      [
+       304,
+       96
+      ],
+      [
+       196,
+       108
+      ],
+      [
+       208,
+       108
+      ],
+      [
+       220,
+       108
+      ],
+      [
+       232,
+       108
+      ],
+      [
+       244,
+       108
+      ],
+      [
+       256,
+       108
+      ],
+      [
+       268,
+       108
+      ],
+      [
+       280,
+       108
+      ],
+      [
+       292,
+       108
+      ],
+      [
+       304,
+       108
+      ]
+     ]
+    },
+    {
+     "id": "a1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 16,
+     "at": [
+      [
+       38,
+       60
+      ],
+      [
+       50,
+       60
+      ],
+      [
+       62,
+       60
+      ],
+      [
+       74,
+       60
+      ],
+      [
+       86,
+       60
+      ],
+      [
+       98,
+       60
+      ],
+      [
+       110,
+       60
+      ],
+      [
+       122,
+       60
+      ],
+      [
+       134,
+       60
+      ],
+      [
+       146,
+       60
+      ],
+      [
+       38,
+       72
+      ],
+      [
+       50,
+       72
+      ],
+      [
+       62,
+       72
+      ],
+      [
+       74,
+       72
+      ],
+      [
+       86,
+       72
+      ],
+      [
+       98,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "b1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 7,
+     "at": [
+      [
+       196,
+       60
+      ],
+      [
+       208,
+       60
+      ],
+      [
+       220,
+       60
+      ],
+      [
+       232,
+       60
+      ],
+      [
+       244,
+       60
+      ],
+      [
+       256,
+       60
+      ],
+      [
+       268,
+       60
+      ]
+     ]
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 92,
+     "y": 38,
+     "text": "Asked “smashed”",
+     "size": 14
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 38,
+     "text": "Asked “hit”",
+     "size": 14
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 92,
+     "y": 146,
+     "text": "",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 250,
+     "y": 146,
+     "text": "",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The same students, one week later. New question: did you see any broken glass?"
+    },
+    {
+     "md": "Of those asked with “smashed,” **16 of 50** said yes. With “hit,” **7 of 50**.",
+     "set": {
+      "a1": {
+       "n": 16
+      },
+      "b1": {
+       "n": 7
+      },
+      "na": {
+       "text": "16 yes"
+      },
+      "nb": {
+       "text": "7 yes"
+      }
+     }
+    },
+    {
+     "md": "There **was no glass** in the film. The word had become part of the memory.",
+     "set": {
+      "e": {
+       "text": "No glass in the film at all"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebuild",
+   "type": "scene",
+   "title": "Not a video. A rebuilt house.",
+   "alt": "A house is taken apart into pieces, then rebuilt with one new piece in another color.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-44 -24H44Q50 -24 50 -18V30Q50 36 44 36H-44Q-50 36 -50 30V-18Q-50 -24 -44 -24Z",
+     "color": "sand"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 170,
+     "y": 128,
+     "d": "M-64 0L0 -48L64 0Z",
+     "color": "coral"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 170,
+     "y": 166,
+     "d": "M-8 -20H8Q12 -20 12 -16V16Q12 20 8 20H-8Q-12 20 -12 16V-16Q-12 -20 -8 -20Z",
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 204,
+     "y": 146,
+     "d": "M-8 -10H8Q12 -10 12 -6V6Q12 10 8 10H-8Q-12 10 -12 6V-6Q-12 -10 -8 -10Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "What happened",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "We think memory is a recording. Press play, and out comes what happened."
+    },
+    {
+     "md": "In fact only **pieces** are stored: a face, a sound, a feeling.",
+     "set": {
+      "r": {
+       "y": 84,
+       "rot": 12
+      },
+      "w": {
+       "x": 110
+      },
+      "d": {
+       "x": 250,
+       "rot": -10
+      },
+      "t": {
+       "text": "What's stored"
+      }
+     }
+    },
+    {
+     "md": "Each time you remember, you **rebuild** it, and fill gaps with what fits: a guess, a photo, someone else's story. Then you store the rebuilt version.",
+     "ask": "Can I tell which piece is new?",
+     "more": "No. It feels exactly like the rest. Vivid and certain doesn't mean true. That's the unsettling part.",
+     "set": {
+      "r": {
+       "y": 128,
+       "rot": 0
+      },
+      "w": {
+       "x": 170
+      },
+      "d": {
+       "x": 170,
+       "rot": 0
+      },
+      "n": {
+       "o": 1
+      },
+      "t": {
+       "text": "What you remember today"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lie",
+   "type": "choice",
+   "prompt": "A witness swears he saw a red jacket. The camera shows blue. Is he lying?",
+   "options": [
+    "Probably not, his memory rebuilt it",
+    "Yes, since nobody mixes up red and blue",
+    "Yes, since he swears that it's true"
+   ],
+   "answer": 0,
+   "explain": "People can be honest, certain and wrong, all at once.",
+   "feedback": [
+    null,
+    "Memory swaps colors easily.",
+    "Being sure is a feeling, not a proof."
+   ],
+   "pic": {
+    "scene": "rebuild",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "police",
+   "type": "choice",
+   "prompt": "How should police question a witness?",
+   "options": [
+    "“Tell me what you saw.”",
+    "“How fast was the red car?”",
+    "“Did he have the knife here?”"
+   ],
+   "answer": 0,
+   "explain": "Open questions add no pieces. The other two hand the witness a color and a knife.",
+   "feedback": [
+    null,
+    "What if it wasn't red, or wasn't fast?",
+    "Now there's a knife in his memory."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Remembering is {{rebuilding}}, not playing back. Each time, new {{pieces}} can slip in, and they feel {{real}}.",
+   "distractors": [
+    "recording",
+    "fake"
+   ],
+   "explain": "The more often a story is told, the smoother it gets, and the less it proves."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "How a false memory is made.",
+   "items": [
+    "You see something, but not everything",
+    "Someone asks a leading question",
+    "You rebuild the scene to fit it",
+    "You store the new version as real"
+   ],
+   "explain": "Nobody lied at any step."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how can you know whether a clear memory is true?",
+   "options": [
+    "Check it against something from that time",
+    "See how certain and vivid it feels to you",
+    "Tell the story again and again to test it"
+   ],
+   "answer": 0,
+   "explain": "A photo, a message, a diary. Not a feeling.",
+   "feedback": [
+    null,
+    "False ones feel just as sure.",
+    "Each telling can change it."
+   ],
+   "label": "Back to the crash"
+  },
+  {
+   "id": "jail",
+   "type": "choice",
+   "prompt": "In well over half of the US cases where DNA later freed a prisoner, one kind of evidence had helped convict them. Which?",
+   "options": [
+    "An eyewitness who was mistaken",
+    "A fingerprint from the wrong hand",
+    "A camera that was set to the wrong time"
+   ],
+   "answer": 0,
+   "explain": "Most of those witnesses were sincere. By the trial, many were certain.",
+   "feedback": [
+    null,
+    "It happens, but far less often.",
+    "It happens, but far less often."
+   ],
+   "variants": [
+    {
+     "prompt": "At a lineup, a witness says “I think it's number 3.” The officer says “Good, that's our man.” At the trial the witness is “absolutely sure.” What happened?",
+     "options": [
+      "The officer's words made her surer",
+      "She remembered better after some time",
+      "The trial helped her to concentrate"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Memory fades with time. It doesn't sharpen.",
+      "She was already sure by then, for the wrong reason."
+     ],
+     "explain": "So good practice is to write down how sure she is at the first moment, by someone who doesn't know the suspect."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "family",
+   "type": "choice",
+   "prompt": "Two sisters clearly remember the **same** funny accident, each as the one who fell. What's likely?",
+   "options": [
+    "One of them borrowed the memory",
+    "Both of them fell on the same day",
+    "One of them is trying to be mean"
+   ],
+   "answer": 0,
+   "explain": "Family stories told often enough grow pictures. Researchers find such disputed memories quite often.",
+   "feedback": [
+    null,
+    "Possible, but the simpler story fits better.",
+    "She believes it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flash",
+   "type": "choice",
+   "prompt": "People remember exactly where they were on September 11, 2001. When researchers compared notes written the day after with memories years later…",
+   "options": [
+    "Many details had changed, but not the certainty",
+    "Every detail was still exactly the same",
+    "Nobody could remember the day at all"
+   ],
+   "answer": 0,
+   "explain": "Strong feelings keep a memory **vivid**. They don't keep it exact.",
+   "feedback": [
+    null,
+    "That's how it feels, and why it was so surprising.",
+    "People remember it very vividly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "diary",
+   "type": "choice",
+   "prompt": "After an important talk about money, what protects you both?",
+   "options": [
+    "A short note to each other the same day",
+    "A promise to remember it exactly",
+    "A talk about it again next year"
+   ],
+   "answer": 0,
+   "explain": "Not because anyone lies, but because both of you will rebuild.",
+   "feedback": [
+    null,
+    "Neither of you can keep it.",
+    "By then you'll have two honest versions."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "good",
+   "type": "choice",
+   "prompt": "Why might a rebuilding memory be **useful**?",
+   "options": [
+    "It lets us mix old pieces into new plans",
+    "It saves us from ever learning anything",
+    "It keeps each day exactly as it was"
+   ],
+   "answer": 0,
+   "explain": "Imagining tomorrow uses the same parts of the brain as remembering yesterday.",
+   "feedback": [
+    null,
+    "We learn all the time.",
+    "That's just what it doesn't do."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hyp",
+   "type": "truefalse",
+   "prompt": "Hypnosis is a good way to get true memories back.",
+   "answer": false,
+   "explain": "It makes people more certain and more open to suggestion, so it adds false pieces. Many courts won't accept it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

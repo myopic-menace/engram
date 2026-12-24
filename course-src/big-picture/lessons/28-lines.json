@@ -1,0 +1,663 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lines",
+   "type": "scene",
+   "title": "Which line matches?",
+   "alt": "One line on the left, three lines A, B and C on the right. A row of people below.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 60,
+     "y": 150,
+     "d": "M0 -96H0Q5 -96 5 -91V-5Q5 0 0 0H0Q-5 0 -5 -5V-91Q-5 -96 0 -96Z",
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 60,
+     "y": 172,
+     "text": "This one",
+     "size": 13
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 160,
+     "y": 166,
+     "d": "M0 -150H0Q5 -150 5 -145V-5Q5 0 0 0H0Q-5 0 -5 -5V-145Q-5 -150 0 -150Z",
+     "color": "white"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 160,
+     "y": 188,
+     "text": "A",
+     "size": 15
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 220,
+     "y": 166,
+     "d": "M0 -96H0Q5 -96 5 -91V-5Q5 0 0 0H0Q-5 0 -5 -5V-91Q-5 -96 0 -96Z",
+     "color": "white"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 220,
+     "y": 188,
+     "text": "B",
+     "size": 15
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 280,
+     "y": 166,
+     "d": "M0 -118H0Q5 -118 5 -113V-5Q5 0 0 0H0Q-5 0 -5 -5V-113Q-5 -118 0 -118Z",
+     "color": "white"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 280,
+     "y": 188,
+     "text": "C",
+     "size": 15
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 40,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 83,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 126,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 169,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 212,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m5",
+     "shape": "path",
+     "x": 255,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "m6",
+     "shape": "path",
+     "x": 298,
+     "y": 226,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.75
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 14,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Easy question: which line on the right is as long as the green one? You'd say **B**. Anyone would."
+    },
+    {
+     "md": "Now you're in a room with six strangers. They answer first. “**C**,” says the first. “C.” “C.” “C.” All six.",
+     "set": {
+      "m0": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m1": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m2": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m3": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m4": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m5": {
+       "y": 222,
+       "s": 0.85
+      },
+      "m6": {
+       "s": 0.75
+      }
+     }
+    },
+    {
+     "md": "Your turn. The others are actors, but you don't know that. What do you say?"
+    }
+   ]
+  },
+  {
+   "id": "say",
+   "type": "choice",
+   "prompt": "What did many people do when it was their turn?",
+   "options": [
+    "Said C, though they saw B",
+    "Said B, and never looked back",
+    "Refused to answer at all"
+   ],
+   "answer": 0,
+   "explain": "Not everyone, and not every time. But far more than anyone had guessed.",
+   "feedback": [
+    null,
+    "Two answers in three were like that. The other third is the surprise.",
+    "They nearly always answered."
+   ],
+   "pic": {
+    "scene": "lines",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "results",
+   "type": "scene",
+   "title": "How often people went along",
+   "alt": "A row of people. Alone almost nobody errs. In the group, a third of answers follow the crowd.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 70,
+     "y": 190,
+     "d": "M-23.5 -3H23.5Q25.0 -3 25.0 -1.5V-1.5Q25.0 0 23.5 0H-23.5Q-25.0 0 -25.0 -1.5V-1.5Q-25.0 -3 -23.5 -3Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 190,
+     "d": "M-17.0 -64H17.0Q25.0 -64 25.0 -56V-8Q25.0 0 17.0 0H-17.0Q-25.0 0 -25.0 -8V-56Q-25.0 -64 -17.0 -64Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 270,
+     "y": 190,
+     "d": "M-20.0 -10H20.0Q25.0 -10 25.0 -5.0V-5.0Q25.0 0 20.0 0H-20.0Q-25.0 0 -25.0 -5.0V-5.0Q-25.0 -10 -20.0 -10Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 70,
+     "y": 214,
+     "text": "Alone",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "Against six",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "text",
+     "x": 270,
+     "y": 214,
+     "text": "With one",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "cl2",
+     "shape": "text",
+     "x": 270,
+     "y": 232,
+     "text": "on your side",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 70,
+     "y": 176,
+     "text": "< 1%",
+     "size": 15
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 170,
+     "y": 116,
+     "text": "1 in 3",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "cn",
+     "shape": "text",
+     "x": 270,
+     "y": 170,
+     "text": "~5%",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 36,
+     "text": "Wrong answers",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Asked alone, people got it wrong less than 1 time in 100. The lines are that clear."
+    },
+    {
+     "md": "In Solomon Asch's experiments in the 1950s, people gave the crowd's wrong answer about **1 time in 3**. Three out of four gave in at least once.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "But put **one** other person in the room who gives the true answer, and nearly all the pressure is gone.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "cl": {
+       "o": 1
+      },
+      "cl2": {
+       "o": 1
+      },
+      "cn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ally",
+   "type": "choice",
+   "prompt": "In a meeting everyone nods at a bad plan. You say: “I'm not sure about this.” What have you done?",
+   "options": [
+    "Made it far easier for others to speak up",
+    "Made everybody else turn against you",
+    "Nothing, since one person can't matter"
+   ],
+   "answer": 0,
+   "explain": "You may not win. But you're the one ally that cuts the pressure.",
+   "feedback": [
+    null,
+    "Often there's relief. You weren't the only one.",
+    "One person was enough in the experiment."
+   ],
+   "pic": {
+    "scene": "results",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "c": {
+     "o": 1
+    },
+    "cl": {
+     "o": 1
+    },
+    "cl2": {
+     "o": 1
+    },
+    "cn": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Two reasons to go along",
+   "alt": "Two boxes: maybe they know better, and I don't want to stand out.",
+   "items": [
+    {
+     "id": "i1",
+     "shape": "path",
+     "x": 92,
+     "y": 70,
+     "d": "M-36 0Q0 -30 36 0Q0 30 -36 0ZM-13 0a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM-7 0a7 7 0 1 1 14 0a7 7 0 1 1 -14 0Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "i2",
+     "shape": "path",
+     "x": 248,
+     "y": 70,
+     "d": "M-34 -24H34Q42 -24 42 -14V8Q42 18 34 18H-2L-18 32V18H-34Q-42 18 -42 8V-14Q-42 -24 -34 -24Z",
+     "color": "amber",
+     "s": 0.9
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 92,
+     "y": 140,
+     "d": "M-65.0 -20.0H65.0Q75.0 -20.0 75.0 -10.0V10.0Q75.0 20.0 65.0 20.0H-65.0Q-75.0 20.0 -75.0 10.0V-10.0Q-75.0 -20.0 -65.0 -20.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 92,
+     "y": 145,
+     "text": "“They may be right”",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 248,
+     "y": 140,
+     "d": "M-65.0 -20.0H65.0Q75.0 -20.0 75.0 -10.0V10.0Q75.0 20.0 65.0 20.0H-65.0Q-75.0 20.0 -75.0 10.0V-10.0Q-75.0 -20.0 -65.0 -20.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 248,
+     "y": 145,
+     "text": "“I'll look odd”",
+     "size": 14
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 92,
+     "y": 190,
+     "text": "For information",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 248,
+     "y": 190,
+     "text": "To fit in",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Afterward, some said: “I thought my eyes were wrong.” Others: “I **knew**, but I didn't want to stand out.”"
+    },
+    {
+     "md": "The first is sensible. If everyone runs, run. The second keeps us liked. Both make groups work, and both can make a whole group wrong.",
+     "ask": "How can a group avoid it?",
+     "more": "Let everyone write down an answer **before** anyone speaks. And thank the one who disagrees, even when they're wrong.",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "You're in a foreign train station. Suddenly everyone hurries to track 9. You follow. Why is that **smart**?",
+   "options": [
+    "They probably know something you don't",
+    "It would look strange to stay behind",
+    "A crowd is always right in the end"
+   ],
+   "answer": 0,
+   "explain": "The others may have understood the announcement. Copying is a good first guess when you know nothing.",
+   "feedback": [
+    null,
+    "That's the other reason.",
+    "Not always. That's this lesson."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "We follow a group for {{information}} or to fit {{in}}. One honest {{ally}} takes away most of the pressure.",
+   "distractors": [
+    "money",
+    "enemy"
+   ],
+   "explain": "Following a group against your own judgment is called conformity."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Run a meeting where people say what they think.",
+   "items": [
+    "Everyone writes down their own view",
+    "The views are read out",
+    "The group discusses them",
+    "The boss speaks last"
+   ],
+   "explain": "If the boss starts, you'll hear the boss's view seven times."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So would **you** say the wrong line?",
+   "options": [
+    "Quite possibly, at least once",
+    "No, only weak people do that",
+    "Yes, every single time"
+   ],
+   "answer": 0,
+   "explain": "Three out of four did. Knowing about it helps, and so does an ally.",
+   "feedback": [
+    null,
+    "They were ordinary students, much like anyone.",
+    "Even in the experiment, most answers were honest."
+   ],
+   "label": "Back to the room"
+  },
+  {
+   "id": "elev",
+   "type": "choice",
+   "prompt": "You enter an elevator where everyone faces the back wall. In a TV experiment, what did most people do?",
+   "options": [
+    "Slowly turned to the back too",
+    "Asked them why they did that",
+    "Got out again as fast as they could"
+   ],
+   "answer": 0,
+   "explain": "One man even took off his hat when the others did.",
+   "feedback": [
+    null,
+    "Hardly anyone did.",
+    "They stayed, and turned."
+   ],
+   "variants": [
+    {
+     "prompt": "A teacher asks: “Does anybody not understand?” Nobody raises a hand. What does it mean?",
+     "options": [
+      "Each one thinks they're the only one",
+      "Everyone has understood all of it",
+      "Nobody has listened to the lesson"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Ask them alone, and you'll hear otherwise.",
+      "They may have listened hard."
+     ],
+     "explain": "Everyone looks around, sees calm faces, and stays silent."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "jury",
+   "type": "choice",
+   "prompt": "Why do juries often vote on paper first?",
+   "options": [
+    "So nobody is swayed by the early voices",
+    "So the judge can check each signature",
+    "So that the result is known more quickly"
+   ],
+   "answer": 0,
+   "explain": "Loud and early voices act as an anchor and as a crowd at once.",
+   "feedback": [
+    null,
+    "Votes are usually unsigned.",
+    "It takes a bit longer."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "size",
+   "type": "choice",
+   "prompt": "With one actor against you there's little effect. With three it's nearly full. What about fifteen?",
+   "options": [
+    "Hardly stronger than three",
+    "Five times stronger than three",
+    "Weaker than with only one"
+   ],
+   "answer": 0,
+   "explain": "Once it feels like “everyone,” more people add little.",
+   "feedback": [
+    null,
+    "You'd think so. It levels off.",
+    "It doesn't drop."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "teen",
+   "type": "choice",
+   "prompt": "A teenager thinks “everyone drinks at parties.” Surveys at the school say 3 in 10 do. What helps most?",
+   "options": [
+    "Showing the real numbers",
+    "Telling them drinking is bad",
+    "Banning all the parties"
+   ],
+   "answer": 0,
+   "explain": "The pressure comes from an imagined crowd. The true number is an ally.",
+   "feedback": [
+    null,
+    "They've heard that.",
+    "The belief would stay."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "good",
+   "type": "choice",
+   "prompt": "When can conformity do **good**?",
+   "options": [
+    "When most people around you recycle",
+    "When you copy an answer you know is wrong",
+    "When nobody dares to report a fault"
+   ],
+   "answer": 0,
+   "explain": "We also copy kindness, tipping and seat belts.",
+   "feedback": [
+    null,
+    "That's Asch's room.",
+    "That one costs lives."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "weak",
+   "type": "truefalse",
+   "prompt": "People who conform in such experiments are unusually weak characters.",
+   "answer": false,
+   "explain": "The situation did most of the work. Add one ally, and the very same kind of people speak up.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

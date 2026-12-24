@@ -1,0 +1,562 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "home",
+   "type": "scene",
+   "title": "He drove home drunk. Nothing happened.",
+   "alt": "A car at night on a road with a house at the end.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 200H320",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 80,
+     "y": 176,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "coral",
+     "s": 1
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 288,
+     "y": 160,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 1
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 60,
+     "y": 50,
+     "r": 16,
+     "color": "white"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "After six beers, a man drives home. He arrives safely and sleeps well."
+    },
+    {
+     "md": "“See? It was fine.” He uses the **result** to judge the **choice**.",
+     "set": {
+      "c": {
+       "x": 196
+      },
+      "t": {
+       "text": "Good result"
+      }
+     }
+    },
+    {
+     "md": "Was it a good choice? If not, why does the happy ending make it feel like one?"
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "type": "scene",
+   "title": "Two questions, not one",
+   "alt": "A grid of four boxes: good or bad choice against good or bad result.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "text",
+     "x": 140,
+     "y": 28,
+     "text": "Good result",
+     "size": 14
+    },
+    {
+     "id": "c2",
+     "shape": "text",
+     "x": 262,
+     "y": 28,
+     "text": "Bad result",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 40,
+     "y": 84,
+     "text": "Good",
+     "size": 14
+    },
+    {
+     "id": "r1b",
+     "shape": "text",
+     "x": 40,
+     "y": 102,
+     "text": "choice",
+     "size": 14
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 40,
+     "y": 184,
+     "text": "Bad",
+     "size": 14
+    },
+    {
+     "id": "r2b",
+     "shape": "text",
+     "x": 40,
+     "y": 202,
+     "text": "choice",
+     "size": 14
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 140,
+     "y": 92,
+     "d": "M-46.0 -43.0H46.0Q56.0 -43.0 56.0 -33.0V33.0Q56.0 43.0 46.0 43.0H-46.0Q-56.0 43.0 -56.0 33.0V-33.0Q-56.0 -43.0 -46.0 -43.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 140,
+     "y": 97,
+     "text": "Earned it",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 262,
+     "y": 92,
+     "d": "M-46.0 -43.0H46.0Q56.0 -43.0 56.0 -33.0V33.0Q56.0 43.0 46.0 43.0H-46.0Q-56.0 43.0 -56.0 33.0V-33.0Q-56.0 -43.0 -46.0 -43.0Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 262,
+     "y": 97,
+     "text": "Bad luck",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 140,
+     "y": 192,
+     "d": "M-46.0 -43.0H46.0Q56.0 -43.0 56.0 -33.0V33.0Q56.0 43.0 46.0 43.0H-46.0Q-56.0 43.0 -56.0 33.0V-33.0Q-56.0 -43.0 -46.0 -43.0Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 140,
+     "y": 197,
+     "text": "Got lucky",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 262,
+     "y": 192,
+     "d": "M-46.0 -43.0H46.0Q56.0 -43.0 56.0 -33.0V33.0Q56.0 43.0 46.0 43.0H-46.0Q-56.0 43.0 -56.0 33.0V-33.0Q-56.0 -43.0 -46.0 -43.0Z",
+     "color": "coral",
+     "o": 0.55
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 262,
+     "y": 197,
+     "text": "Had it coming",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Good choices often end well, and bad ones badly. We expect only these two boxes."
+    },
+    {
+     "md": "But **luck** fills the other two. You can choose well and lose. You can choose badly and win.",
+     "set": {
+      "b": {
+       "o": 0.55
+      },
+      "bt": {
+       "o": 1
+      },
+      "c": {
+       "o": 0.55
+      },
+      "ct": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The drunk driver sits in **“got lucky.”** Judging a choice only by how it turned out is called **outcome bias**.",
+     "set": {
+      "c": {
+       "o": 0.95
+      },
+      "a": {
+       "o": 0.2
+      },
+      "b": {
+       "o": 0.2
+      },
+      "d": {
+       "o": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "box",
+   "type": "choice",
+   "prompt": "A woman checks the reviews, gets three quotes and hires a well-rated roofer. He turns out to be a crook. Which box?",
+   "options": [
+    "Good choice, bad luck",
+    "Bad choice, bad result",
+    "Bad choice, good luck"
+   ],
+   "answer": 0,
+   "explain": "With what she could know, she chose well. Next time she should do the same.",
+   "feedback": [
+    null,
+    "What would you have her do differently, without knowing the end?",
+    "The result was bad, and she'd done her homework."
+   ],
+   "pic": {
+    "scene": "four",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "knew",
+   "type": "scene",
+   "title": "“I knew it all along”",
+   "alt": "A fork with three roads. After the event, one road lights up and the others fade.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 50,
+     "y": 130,
+     "r": 10,
+     "color": "white"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 130Q150 120 280 50",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 130H280",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 130Q150 140 280 210",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "Before",
+     "size": 16
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 290,
+     "y": 50,
+     "r": 12,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Before an election, a war or a match, several roads look possible."
+    },
+    {
+     "md": "Afterward one road has happened. The others fade from memory, and it feels as if there was only ever one.",
+     "set": {
+      "r2": {
+       "o": 0.12
+      },
+      "r3": {
+       "o": 0.12
+      },
+      "e": {
+       "o": 1
+      },
+      "a": {
+       "text": "After"
+      }
+     }
+    },
+    {
+     "md": "That's **hindsight bias**. It makes us blame people for not seeing what nobody could have seen.",
+     "ask": "How can I check myself?",
+     "more": "Write your guess down before the event. The note remembers what you've forgotten."
+    }
+   ]
+  },
+  {
+   "id": "hind",
+   "type": "choice",
+   "prompt": "After a company fails, everyone says “the signs were obvious.” How could you test that?",
+   "options": [
+    "Read what people wrote before it failed",
+    "Ask more people whether they saw it",
+    "See how large the final losses were"
+   ],
+   "answer": 0,
+   "explain": "If the signs were obvious, there should be warnings from before. Often there are very few.",
+   "feedback": [
+    null,
+    "Their memory has already been rewritten.",
+    "A big loss doesn't mean it was easy to see."
+   ],
+   "pic": {
+    "scene": "knew",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "ev",
+   "type": "input",
+   "prompt": "A bet costs **\\$10**. You have a **1 in 2** chance to win **\\${=20+10*n}**. On average, how many dollars is each try worth **after** the cost?",
+   "answer": "=5*n",
+   "unit": "dollars",
+   "explain": "Half of {=20+10*n} is {=10+5*n}. Minus the 10 it costs: {=5*n}. A good bet, even when you lose this one.",
+   "vars": {
+    "n": [
+     2,
+     4,
+     6
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=10+5*n",
+     "feedback": "Close. Now take off the 10 you paid."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Judge a choice by what was {{known}} at the time, not by the {{result}}. Between the two sits {{luck}}.",
+   "distractors": [
+    "feared",
+    "effort"
+   ],
+   "explain": "Good choices win in the long run, not every time."
+  },
+  {
+   "id": "review",
+   "type": "choice",
+   "prompt": "Your team had a lucky success with a risky plan. What should the review say?",
+   "options": [
+    "“We got away with it. Fix the plan.”",
+    "“It worked. Do the same thing again.”",
+    "“It worked, so there's nothing to say.”"
+   ],
+   "answer": 0,
+   "explain": "Lucky wins are the most dangerous teachers. Nobody looks at them closely.",
+   "feedback": [
+    null,
+    "Next time the luck may run out.",
+    "A near miss is the cheapest warning you'll ever get."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So was driving home a good choice?",
+   "options": [
+    "No, he was lucky",
+    "Yes, since he got home",
+    "It depends on the next time"
+   ],
+   "answer": 0,
+   "explain": "Out of many such drives, some end with someone dead. He didn't avoid that by skill.",
+   "feedback": [
+    null,
+    "Then every lucky fool is wise.",
+    "This time can be judged already: he knew the risk."
+   ],
+   "label": "Back to the road"
+  },
+  {
+   "id": "poker",
+   "type": "choice",
+   "prompt": "A poker player bets everything on a hand that wins 8 times in 10. She loses. What should she do next time?",
+   "options": [
+    "Make the same bet again",
+    "Fold when she has that hand",
+    "Wait until her luck is back"
+   ],
+   "answer": 0,
+   "explain": "Two times in ten she'll lose. That was one of them.",
+   "feedback": [
+    null,
+    "She'd throw away the eight wins.",
+    "Luck isn't a thing that comes and goes."
+   ],
+   "variants": [
+    {
+     "prompt": "A man puts his whole savings on one stock and doubles it. What do you say?",
+     "options": [
+      "Lucky result, poor choice",
+      "Great choice, great result",
+      "Great choice, lucky result"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "He could just as well have lost it all.",
+      "Nothing he knew made it safe."
+     ],
+     "explain": "Many others did the same and lost everything. You don't hear from them."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "surgeon",
+   "type": "choice",
+   "prompt": "A surgeon takes on the hardest cases and loses more patients than others do. What should you compare?",
+   "options": [
+    "Her results with others' on equally hard cases",
+    "Her number of deaths with everyone else's",
+    "Her confidence with that of her colleagues"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the best surgeons would look like the worst ones.",
+   "feedback": [
+    null,
+    "That punishes her for taking hard cases.",
+    "Confidence isn't skill."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "seatbelt",
+   "type": "choice",
+   "prompt": "You wore a seat belt for 30 years and never crashed. Was it a waste?",
+   "options": [
+    "No, the choice was right all along",
+    "Yes, since it was never needed",
+    "Only if you never crash at all"
+   ],
+   "answer": 0,
+   "explain": "You buy protection before you know. That's the whole point.",
+   "feedback": [
+    null,
+    "That judges by the result.",
+    "Even then it was right, given what you knew."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "coach",
+   "type": "choice",
+   "prompt": "A coach goes for a risky play with a good chance. It fails, and the papers call him a fool. If it had worked?",
+   "options": [
+    "They'd have called him brave",
+    "They'd have called him a fool too",
+    "They'd have written about the weather"
+   ],
+   "answer": 0,
+   "explain": "Same choice, opposite story. That's outcome bias in print.",
+   "feedback": [
+    null,
+    "Unlikely. Winners get praised.",
+    "They never miss a story."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "diary",
+   "type": "choice",
+   "prompt": "What's the simplest tool against “I knew it all along”?",
+   "options": [
+    "Writing your guess down beforehand",
+    "Trying hard to remember your guess",
+    "Asking a friend what you said then"
+   ],
+   "answer": 0,
+   "explain": "Investors and doctors keep decision diaries for this reason.",
+   "feedback": [
+    null,
+    "Memory quietly edits itself to fit.",
+    "Their memory has been edited too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "always",
+   "type": "truefalse",
+   "prompt": "If you make good decisions, things will always turn out well.",
+   "answer": false,
+   "explain": "They'll turn out well more often. Luck still gets a vote.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

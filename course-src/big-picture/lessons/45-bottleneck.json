@@ -1,0 +1,572 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kitchen",
+   "type": "scene",
+   "title": "Three stations, one slow",
+   "alt": "Three boxes of different heights: chopping thirty, frying ten, plating twenty-five.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 76.0H108Q116 76.0 116 84.0V176.0Q116 184.0 108 184.0H28Q20 184.0 20 176.0V84.0Q20 76.0 28 76.0Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 110.0H210Q218 110.0 218 118.0V142.0Q218 150.0 210 150.0H130Q122 150.0 122 142.0V118.0Q122 110.0 130 110.0Z",
+     "color": "coral"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 85.0H312Q320 85.0 320 93.0V167.0Q320 175.0 312 175.0H232Q224 175.0 224 167.0V93.0Q224 85.0 232 85.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 68,
+     "y": 226,
+     "text": "Chopping",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "Frying",
+     "size": 15
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 272,
+     "y": 226,
+     "text": "Plating",
+     "size": 15
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 68,
+     "y": 136,
+     "text": "30",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "10",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "nc",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "25",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "meals an hour",
+     "size": 13
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 55.0H108Q116 55.0 116 63.0V197.0Q116 205.0 108 205.0H28Q20 205.0 20 197.0V63.0Q20 55.0 28 55.0Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "na2",
+     "shape": "text",
+     "x": 68,
+     "y": 136,
+     "text": "60",
+     "size": 20,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your restaurant is full, and guests wait forever. In the kitchen: chopping does **30** meals an hour, frying **10**, plating **25**."
+    },
+    {
+     "md": "You hire a second cook. He's quick at **chopping**, so you put him there. Now chopping does 60.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "na": {
+       "o": 0
+      },
+      "a2": {
+       "o": 1
+      },
+      "na2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "How many meals leave the kitchen? Still **10**. And in front of the frying pan is a mountain of onions.",
+     "set": {
+      "o": {
+       "text": "10 meals an hour"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where should the second cook have gone?",
+   "options": [
+    "To the frying pan",
+    "To the chopping board",
+    "To the plates"
+   ],
+   "answer": 0,
+   "explain": "Look for the pile. Work heaps up right **before** the bottleneck.",
+   "feedback": [
+    null,
+    "That was the fastest already.",
+    "25 is more than 10."
+   ],
+   "pic": {
+    "scene": "kitchen",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "bottle",
+   "type": "scene",
+   "title": "Widen the narrow part",
+   "alt": "The same three boxes. The frying box grows from ten to twenty.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M28 76.0H108Q116 76.0 116 84.0V176.0Q116 184.0 108 184.0H28Q20 184.0 20 176.0V84.0Q20 76.0 28 76.0Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 110.0H210Q218 110.0 218 118.0V142.0Q218 150.0 210 150.0H130Q122 150.0 122 142.0V118.0Q122 110.0 130 110.0Z",
+     "color": "coral"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 93.0H210Q218 93.0 218 101.0V159.0Q218 167.0 210 167.0H130Q122 167.0 122 159.0V101.0Q122 93.0 130 93.0Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 70.0H210Q218 70.0 218 78.0V182.0Q218 190.0 210 190.0H130Q122 190.0 122 182.0V78.0Q122 70.0 130 70.0Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 85.0H312Q320 85.0 320 93.0V167.0Q320 175.0 312 175.0H232Q224 175.0 224 167.0V93.0Q224 85.0 232 85.0Z",
+     "color": "sky"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 85.0H312Q320 85.0 320 93.0V167.0Q320 175.0 312 175.0H232Q224 175.0 224 167.0V93.0Q224 85.0 232 85.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 68,
+     "y": 136,
+     "text": "30",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "10",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "nc",
+     "shape": "text",
+     "x": 272,
+     "y": 136,
+     "text": "25",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 68,
+     "y": 206,
+     "text": "Chopping",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "Frying",
+     "size": 15
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 272,
+     "y": 206,
+     "text": "Plating",
+     "size": 15
+    },
+    {
+     "id": "o",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "10 out",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "A chain is only as quick as its slowest step: the **bottleneck**. An hour won there is an hour won for the whole kitchen. An hour won elsewhere is **nothing**."
+    },
+    {
+     "md": "Put the cook at the **pan**: 20 meals an hour. Twice as many, with the same people.",
+     "set": {
+      "b": {
+       "o": 0
+      },
+      "b2": {
+       "o": 1
+      },
+      "nb": {
+       "text": "20"
+      },
+      "o": {
+       "text": "20 out"
+      }
+     }
+    },
+    {
+     "md": "A third pan? Frying does 35. Now **plating** is the narrow part, at 25. The bottleneck has moved. Look again.",
+     "set": {
+      "b2": {
+       "o": 0
+      },
+      "c": {
+       "o": 0
+      },
+      "b3": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "nb": {
+       "text": "35"
+      },
+      "o": {
+       "text": "25 out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "type": "choice",
+   "prompt": "40 orders are in line, and the kitchen does 20 an hour. How long does the last guest wait?",
+   "options": [
+    "2 hours",
+    "20 minutes",
+    "4 hours"
+   ],
+   "answer": 0,
+   "explain": "40 divided by 20. It works for any line: people ahead of you, divided by how many are served per hour.",
+   "feedback": [
+    null,
+    "Divide the line by the speed: 40 by 20.",
+    "That was the old kitchen, with 10 an hour."
+   ],
+   "pic": {
+    "scene": "bottle",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "find",
+   "type": "match",
+   "prompt": "Find the bottleneck by its pile.",
+   "pairs": [
+    [
+     "Full waiting room, idle nurses",
+     "The one doctor"
+    ],
+    [
+     "Dirty dishes everywhere",
+     "The dishwasher"
+    ],
+    [
+     "Planes circling above",
+     "The one open runway"
+    ],
+    [
+     "Six drafts, none sent",
+     "Your boss's approval"
+    ]
+   ],
+   "explain": "Where does it pile up, and who stands idle after it?"
+  },
+  {
+   "id": "busy",
+   "type": "choice",
+   "prompt": "The choppers now stand idle half the time. The owner says: “Then chop faster, everyone should be busy!” What's wrong?",
+   "options": [
+    "It just makes the pile of onions larger",
+    "The choppers would become too good at it",
+    "The guests want their onions uncut"
+   ],
+   "answer": 0,
+   "explain": "Outside the bottleneck, some idle time is healthy. Busy isn't the goal. Meals are.",
+   "feedback": [
+    null,
+    "Not a problem.",
+    "Not a problem either."
+   ],
+   "pic": {
+    "scene": "kitchen",
+    "frame": 2,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "How to speed up any chain of steps.",
+   "items": [
+    "Find the pile",
+    "Never let that step stand idle",
+    "Give it more hands or machines",
+    "Look where the pile is now"
+   ],
+   "explain": "Step two is free, and it's the one everybody forgets."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The {{slowest}} step sets the speed of the whole. Time saved {{anywhere}} else is wasted. Once it's fixed, the {{bottleneck}} moves.",
+   "distractors": [
+    "cheapest",
+    "holiday"
+   ],
+   "explain": "Eliyahu Goldratt wrote a whole novel about this, *The Goal*."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So did the second cook do a bad job?",
+   "options": [
+    "No, he did a good job in the wrong place",
+    "Yes, or there would have been more meals",
+    "No, there were just too few hungry guests"
+   ],
+   "answer": 0,
+   "explain": "Before you ask “who's slow?” ask “where's the pile?”",
+   "feedback": [
+    null,
+    "He doubled the chopping. It didn't matter.",
+    "They were waiting at the door."
+   ],
+   "label": "Back to the kitchen"
+  },
+  {
+   "id": "morning",
+   "type": "choice",
+   "prompt": "Each morning your family is late. Showers, breakfast and shoes run fine, but there's one bathroom for five. What helps?",
+   "options": [
+    "One of you showers at night",
+    "Everyone eats breakfast faster",
+    "You put the shoes by the door"
+   ],
+   "answer": 0,
+   "explain": "Take work off the bottleneck.",
+   "feedback": [
+    null,
+    "They'd wait in front of the bathroom, full.",
+    "They'd wait in front of the bathroom, with shoes on."
+   ],
+   "variants": [
+    {
+     "prompt": "A shop has 6 checkouts, but only one card reader that works. More cashiers are hired. The effect?",
+     "options": [
+      "None",
+      "Six times faster",
+      "Twice as fast"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Through one reader?",
+      "Through one reader?"
+     ],
+     "explain": "The narrow part is the card reader."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "plant",
+   "type": "choice",
+   "prompt": "Crops have plenty of water and sun, but little nitrogen. You water twice as much. What happens?",
+   "options": [
+    "Nearly nothing, except wet soil",
+    "They grow twice as fast as before",
+    "They need no nitrogen anymore"
+   ],
+   "answer": 0,
+   "explain": "The scarcest ingredient decides. Farmers have known this since the 1800s as the law of the minimum.",
+   "feedback": [
+    null,
+    "Water wasn't the narrow part.",
+    "They do."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "study2",
+   "type": "choice",
+   "prompt": "You read a lot for an exam but remember little. What's the bottleneck?",
+   "options": [
+    "Recalling it, so test yourself",
+    "Reading, so read even faster",
+    "Buying, so get one more book"
+   ],
+   "answer": 0,
+   "explain": "More input won't help when the narrow part comes after.",
+   "feedback": [
+    null,
+    "More onions.",
+    "More onions."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "full",
+   "type": "choice",
+   "prompt": "A doctor's schedule is planned at **100%**. One patient takes ten minutes longer. What happens to everyone after?",
+   "options": [
+    "They're all late, for the rest of the day",
+    "Only the next one has to wait a little",
+    "Nobody notices, as it evens out soon"
+   ],
+   "answer": 0,
+   "explain": "Without slack a delay never goes away. The nearer to 100%, the longer the lines.",
+   "feedback": [
+    null,
+    "And then the next one, and the next.",
+    "With no gaps, there's nothing to even it out."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "meeting",
+   "type": "choice",
+   "prompt": "A team's work waits for one manager's signature, sometimes for days. Best fix?",
+   "options": [
+    "Let the team decide small things itself",
+    "Ask the team to hand things in sooner",
+    "Hire two more people for the team"
+   ],
+   "answer": 0,
+   "explain": "Take work off the narrow part.",
+   "feedback": [
+    null,
+    "A longer pile on the desk.",
+    "An even longer pile on the desk."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "every",
+   "type": "truefalse",
+   "prompt": "If every step gets 10% faster, that's the cheapest way to be 10% faster.",
+   "answer": false,
+   "explain": "It works, but you'd pay for all of them. Speeding up only the bottleneck gives the same result.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

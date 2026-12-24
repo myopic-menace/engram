@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 12px; }
+  .three input { text-align: center; font-size: 22px; min-height: 58px; padding: 4px; }
+  .rows { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .row { display: flex; justify-content: space-between; padding: 8px 14px; border-radius: 12px; background: rgba(0,0,0,.28); font-variant-numeric: tabular-nums; }
+  .opts { display: grid; gap: 8px; margin-top: 6px; }
+  .opts .e-btn { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 500; justify-content: flex-start; text-align: left; }
+  .wide { width: 100%; }
+</style>
+</head>
+<body>
+  <h3>Find my rule</h3>
+  <p class="e-small e-muted">I have a rule for sets of three numbers. <b style="color:var(--text)">2, 4, 6</b> fits it. Try any three numbers and I'll say whether they fit. Test until you're sure.</p>
+  <div class="e-glass" id="play">
+    <div class="three"><input type="number" inputmode="numeric" aria-label="First number"><input type="number" inputmode="numeric" aria-label="Second number"><input type="number" inputmode="numeric" aria-label="Third number"></div>
+    <button class="e-btn wide" id="test">Test these</button>
+    <div class="rows" id="rows"><div class="row"><span>2, 4, 6</span><b class="e-good">Fits</b></div></div>
+    <button class="e-btn primary wide" id="know" style="margin-top:14px" disabled>I know the rule</button>
+  </div>
+  <div class="e-glass" id="pick" hidden><p>What's my rule?</p><div class="opts" id="opts"></div></div>
+  <div class="e-glass" id="end" hidden></div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, f = document.querySelectorAll('.three input'), yes = 0, no = 0, seen = {};
+  $('test').onclick = function () {
+    var v = [].map.call(f, function (x) { return parseFloat(x.value); });
+    var gap = v.findIndex(function (x) { return isNaN(x); });
+    if (gap >= 0) { f[gap].focus(); return; }
+    var k = v.join(', '); if (!seen[k]) {
+      seen[k] = 1; var ok = v[0] < v[1] && v[1] < v[2]; ok ? yes++ : no++;
+      var d = document.createElement('div'); d.className = 'row e-pop';
+      d.innerHTML = '<span>' + k + '</span><b class="' + (ok ? 'e-good">Fits' : 'e-bad">Doesn\'t fit') + '</b>'; $('rows').insertBefore(d, $('rows').firstChild);
+      Engram.haptic(ok ? 'tick' : 'tap');
+    }
+    if (yes + no >= 3) $('know').disabled = false;
+    f.forEach(function (x) { x.value = ''; });
+  };
+  f.forEach(function (x, i) { x.addEventListener('keydown', function (e) { if (e.key === 'Enter') { if (i < 2) f[i + 1].focus(); else $('test').click(); } }); });
+  $('know').onclick = function () { $('play').hidden = true; $('pick').hidden = false; };
+  ['Even numbers going up by two', 'Any even numbers', 'Any three numbers, each bigger than the last', 'Numbers going up by the same step'].forEach(function (t, i) {
+    var b = document.createElement('button'); b.className = 'e-btn'; b.textContent = t;
+    b.onclick = function () {
+      var n = yes + no; $('pick').hidden = true; $('end').hidden = false;
+      $('end').innerHTML = '<p><b class="' + (i === 2 ? 'e-good">Yes, that\'s it.' : 'e-bad">Not quite.') + '</b> The rule was only this: <b>each number is bigger than the last</b>.</p><p>You ran ' + n + ' tests. ' + yes + ' got a yes and ' + no + ' got a no.</p><p class="e-muted e-small" style="margin:0">' + (no > 1 ? 'Those no answers taught you the most.' : 'Hardly any no answers. That\'s how most people play, and it\'s what this lesson is about.') + '</p>';
+      Engram.haptic(i === 2 ? 'success' : 'tap'); Engram.complete({ correct: i === 2 });
+    };
+    $('opts').appendChild(b);
+  });
+  Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

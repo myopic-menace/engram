@@ -1,0 +1,626 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "Cue, routine, reward",
+   "alt": "A loop of three boxes: cue, routine, reward, joined by arrows.",
+   "items": [
+    {
+     "id": "cue",
+     "shape": "path",
+     "x": 170,
+     "y": 46,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "cuet",
+     "shape": "text",
+     "x": 170,
+     "y": 51,
+     "text": "Cue",
+     "size": 15
+    },
+    {
+     "id": "rou",
+     "shape": "path",
+     "x": 272,
+     "y": 180,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "rout",
+     "shape": "text",
+     "x": 272,
+     "y": 185,
+     "text": "Routine",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "rew",
+     "shape": "path",
+     "x": 68,
+     "y": 180,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "rewt",
+     "shape": "text",
+     "x": 68,
+     "y": 185,
+     "text": "Reward",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236.7 56.9L242.1 62.7L247.1 68.8L251.5 75.3L255.4 82.2L258.7 89.4L261.4 96.8L263.5 104.4L265 112.2L265.8 120L266 127.9L265.5 135.8L264.4 143.6L262.6 151.3L260.2 158.8M268.9 152.1L260.2 158.8L257 148.3",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212.1 212.3L206.4 214.8L200.6 217L194.6 218.8L188.6 220.2L182.4 221.2L176.2 221.8L170 222L163.8 221.8L157.6 221.2L151.4 220.2L145.4 218.8L139.4 217L133.6 214.8L127.9 212.3M133.7 221.7L127.9 212.3L138.7 210.3",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M79.8 158.8L77.4 151.3L75.6 143.6L74.5 135.8L74 127.9L74.2 120L75 112.2L76.5 104.4L78.6 96.8L81.3 89.4L84.6 82.2L88.5 75.3L92.9 68.8L97.9 62.7L103.3 56.9M92.6 59.2L103.3 56.9L101.5 67.8",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "You're bored",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Something sets it off: a buzz, a place, a feeling. That's the **cue**. Here, a dull moment."
+    },
+    {
+     "md": "Your hand does the **routine**. You didn't decide to. The phone is just suddenly there.",
+     "set": {
+      "rou": {
+       "o": 0.55
+      },
+      "rout": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "e": {
+       "text": "Hand, pocket, phone"
+      }
+     }
+    },
+    {
+     "md": "Now and then there's a **reward**: a message, a joke. The brain notes: when bored, do that again. Every round makes the loop deeper.",
+     "set": {
+      "rew": {
+       "o": 0.55
+      },
+      "rewt": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "a3": {
+       "o": 1
+      },
+      "e": {
+       "text": "Something new!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cue",
+   "type": "choice",
+   "prompt": "You always eat chips when you sit down to watch TV. What's the **cue**?",
+   "options": [
+    "Sitting down at the TV",
+    "Chewing the salty chips",
+    "Feeling happy and full"
+   ],
+   "answer": 0,
+   "explain": "Spot the cue first. It's the part you can plan for.",
+   "feedback": [
+    null,
+    "That's the routine.",
+    "That's the reward."
+   ],
+   "pic": {
+    "scene": "loop",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "pigeon",
+   "type": "scene",
+   "title": "The pigeon that wouldn't stop",
+   "alt": "A pigeon-like bird at a button. Two charts: steady reward, and random reward with much more pecking.",
+   "items": [
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 84,
+     "y": 96,
+     "d": "M-30 6Q-30 -14 -8 -14Q4 -14 8 -24Q14 -34 24 -28L34 -22L25 -19Q24 6 4 14L4 26H0V15H-6V26H-10V14L-34 18Z",
+     "color": "sky",
+     "s": 1.3
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 150,
+     "y": 66,
+     "d": "M-6 -14H6Q14 -14 14 -6V6Q14 14 6 14H-6Q-14 14 -14 6V-6Q-14 -14 -6 -14Z",
+     "color": "coral"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 236,
+     "y": 50,
+     "text": "Pecks",
+     "size": 14
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 206,
+     "y": 206,
+     "d": "M-12.0 -30H12.0Q20.0 -30 20.0 -22V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-22Q-20.0 -30 -12.0 -30Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 266,
+     "y": 206,
+     "d": "M-12.0 -136H12.0Q20.0 -136 20.0 -128V-8Q20.0 0 12.0 0H-12.0Q-20.0 0 -20.0 -8V-128Q-20.0 -136 -12.0 -136Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 202,
+     "y": 230,
+     "text": "Food every",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "al2",
+     "shape": "text",
+     "x": 202,
+     "y": 246,
+     "text": "10th peck",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 274,
+     "y": 230,
+     "text": "Food at",
+     "size": 12,
+     "o": 0
+    },
+    {
+     "id": "bl2",
+     "shape": "text",
+     "x": 274,
+     "y": 246,
+     "text": "random",
+     "size": 12,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In the lab of B. F. Skinner, pigeons pecked a button for food."
+    },
+    {
+     "md": "Food after every tenth peck? They pecked, then rested. They knew where they stood.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "al": {
+       "o": 1
+      },
+      "al2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Food **at random**, sometimes after two pecks, sometimes after fifty? They pecked on and on, for hours.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bl2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A slot machine works this way. So does a feed you pull down to refresh. **Maybe** is stronger than **yes**.",
+     "set": {
+      "t": {
+       "text": "“Maybe this time”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "random",
+   "type": "choice",
+   "prompt": "Why is a feed with a **few** great posts harder to leave than one where every post is good?",
+   "options": [
+    "The next one might be the great one",
+    "The few great ones are much funnier",
+    "The dull ones make you feel sleepy"
+   ],
+   "answer": 0,
+   "explain": "Random rewards keep us pulling. The dull ones are part of the machine.",
+   "feedback": [
+    null,
+    "They may be the same posts.",
+    "They don't send you to sleep, sadly."
+   ],
+   "pic": {
+    "scene": "pigeon",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "swap",
+   "type": "scene",
+   "title": "Keep the cue, change what follows",
+   "alt": "The same loop. The phone routine is replaced by a book.",
+   "items": [
+    {
+     "id": "cue",
+     "shape": "path",
+     "x": 170,
+     "y": 46,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "cuet",
+     "shape": "text",
+     "x": 170,
+     "y": 51,
+     "text": "Cue",
+     "size": 15
+    },
+    {
+     "id": "rou",
+     "shape": "path",
+     "x": 272,
+     "y": 180,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "rout",
+     "shape": "text",
+     "x": 272,
+     "y": 185,
+     "text": "Routine",
+     "size": 15
+    },
+    {
+     "id": "rew",
+     "shape": "path",
+     "x": 68,
+     "y": 180,
+     "d": "M-40.0 -19.0H40.0Q50.0 -19.0 50.0 -9.0V9.0Q50.0 19.0 40.0 19.0H-40.0Q-50.0 19.0 -50.0 9.0V-9.0Q-50.0 -19.0 -40.0 -19.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "rewt",
+     "shape": "text",
+     "x": 68,
+     "y": 185,
+     "text": "Reward",
+     "size": 15
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236.7 56.9L242.1 62.7L247.1 68.8L251.5 75.3L255.4 82.2L258.7 89.4L261.4 96.8L263.5 104.4L265 112.2L265.8 120L266 127.9L265.5 135.8L264.4 143.6L262.6 151.3L260.2 158.8M268.9 152.1L260.2 158.8L257 148.3",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212.1 212.3L206.4 214.8L200.6 217L194.6 218.8L188.6 220.2L182.4 221.2L176.2 221.8L170 222L163.8 221.8L157.6 221.2L151.4 220.2L145.4 218.8L139.4 217L133.6 214.8L127.9 212.3M133.7 221.7L127.9 212.3L138.7 210.3",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M79.8 158.8L77.4 151.3L75.6 143.6L74.5 135.8L74 127.9L74.2 120L75 112.2L76.5 104.4L78.6 96.8L81.3 89.4L84.6 82.2L88.5 75.3L92.9 68.8L97.9 62.7L103.3 56.9M92.6 59.2L103.3 56.9L101.5 67.8",
+     "color": "white",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 106,
+     "d": "M-10 -34H10Q18 -34 18 -26V26Q18 34 10 34H-10Q-18 34 -18 26V-26Q-18 -34 -10 -34ZM-13 -26V20H13V-26ZM-3.5 27a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0Z",
+     "color": "coral",
+     "s": 0.7
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 108,
+     "d": "M0 -18Q-16 -28 -36 -22V20Q-16 14 0 24Q16 14 36 20V-22Q16 -28 0 -18ZM-1.5 -14V16H1.5V-14Z",
+     "color": "mint",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 158,
+     "text": "Bored in bed",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "You can't easily delete a loop. The cue still comes, every evening."
+    },
+    {
+     "md": "But you can change what's **easy**. Phone in the kitchen, book on the pillow. The same cue now meets another routine.",
+     "set": {
+      "p": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A new habit took people about **two months** on average in one study, with a wide spread: 18 days to over 8 months. Missing one day did no harm."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "type": "match",
+   "prompt": "Match each part of a morning jog habit.",
+   "pairs": [
+    [
+     "Shoes beside the bed",
+     "Cue"
+    ],
+    [
+     "Running around the park",
+     "Routine"
+    ],
+    [
+     "A hot shower and coffee",
+     "Reward"
+    ]
+   ],
+   "explain": "Make the cue visible and the reward quick."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A habit is a {{cue}}, a routine and a {{reward}}. Changing what's {{easy}} around you beats willpower.",
+   "distractors": [
+    "plan",
+    "forbidden"
+   ],
+   "explain": "People with “strong willpower” mostly turn out to arrange their lives so they need less of it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do you stop reaching for the phone at night?",
+   "options": [
+    "Leave it to charge in another room",
+    "Promise yourself to be much stronger",
+    "Turn it off for one whole weekend"
+   ],
+   "answer": 0,
+   "explain": "Now the routine costs a walk. A tiny bit of trouble stops most loops.",
+   "feedback": [
+    null,
+    "The cue comes when you're tired, and so is your willpower.",
+    "On Monday the cue is back."
+   ],
+   "label": "Back to your pocket"
+  },
+  {
+   "id": "floss",
+   "type": "choice",
+   "prompt": "You want to start flossing. Which plan is most likely to work?",
+   "options": [
+    "“After I brush, I floss one tooth”",
+    "“I'll floss more often from now on”",
+    "“I'll floss for ten minutes a day”"
+   ],
+   "answer": 0,
+   "explain": "A clear cue you already have, and a first step too small to skip.",
+   "feedback": [
+    null,
+    "When, exactly? There's no cue.",
+    "Fine for two days."
+   ],
+   "variants": [
+    {
+     "prompt": "A gym habit keeps failing. You go at “whatever time suits.” What's missing?",
+     "options": [
+      "A fixed cue",
+      "A better gym",
+      "A longer workout"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's not the weak spot.",
+      "That makes it harder to start."
+     ],
+     "explain": "“Straight from work on Monday and Thursday” is a cue. “Whenever” isn't."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "slot",
+   "type": "choice",
+   "prompt": "Slot machines often show two cherries and a near miss. Why build them like that?",
+   "options": [
+    "Almost winning keeps people playing",
+    "It proves that the machine is broken",
+    "It warns people that they'll lose"
+   ],
+   "answer": 0,
+   "explain": "In the brain, a near miss lights up like a small win. It costs the owner nothing.",
+   "feedback": [
+    null,
+    "It's working as designed.",
+    "Then they'd stop. They don't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dop",
+   "type": "choice",
+   "prompt": "**Dopamine**, a messenger in the brain, fires strongly when…",
+   "options": [
+    "Something turns out better than expected",
+    "Something good comes exactly as expected",
+    "You have been happy for a long time"
+   ],
+   "answer": 0,
+   "explain": "It's a “learn this!” signal more than a pleasure juice. When the reward becomes certain, it fades.",
+   "feedback": [
+    null,
+    "Then there's nothing to learn, and it stays quiet.",
+    "It's about surprise, not about being happy."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "move",
+   "type": "choice",
+   "prompt": "People who move to a new house find it easier to change habits. Why?",
+   "options": [
+    "Many old cues are gone",
+    "New houses give more energy",
+    "Moving takes up all their time"
+   ],
+   "answer": 0,
+   "explain": "The chair, the drawer and the route that set things off are gone. A good moment to plan new ones.",
+   "feedback": [
+    null,
+    "It's what's missing that helps.",
+    "For a week. The effect lasts longer."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kid",
+   "type": "choice",
+   "prompt": "A child whines for candy. Usually it gets none, but **sometimes** a parent gives in. What does the child learn?",
+   "options": [
+    "Keep whining, it might work this time",
+    "Whining never works at all",
+    "Ask politely, it works better"
+   ],
+   "answer": 0,
+   "explain": "Random rewards make the strongest habits. Always no, or a clear yes, is kinder.",
+   "feedback": [
+    null,
+    "It does, now and then. That's the trouble.",
+    "Nothing here taught that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "day21",
+   "type": "truefalse",
+   "prompt": "Every new habit takes exactly 21 days.",
+   "answer": false,
+   "explain": "There's no fixed number. In one study it ranged from 18 to 254 days.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

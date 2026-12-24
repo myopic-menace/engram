@@ -1,0 +1,1310 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "news",
+   "type": "scene",
+   "title": "“This doubles your risk!”",
+   "alt": "A newspaper page with a loud headline. Under it, two grids of a thousand people.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 170,
+     "y": 92,
+     "d": "M-22 -30H12L24 -18V30H-22ZM-13 -14V-10H9V-14ZM-13 -4V0H15V-4ZM-13 6V10H15V6ZM-13 16V20H5V16Z",
+     "color": "white",
+     "s": 2.4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "“Bacon raises risk of",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "bowel cancer by 18%!”",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "You see this over breakfast, with a fork in your hand."
+    },
+    {
+     "md": "18 percent of **what**? The headline doesn't say. That missing piece changes everything."
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "type": "choice",
+   "prompt": "What does the headline leave out?",
+   "options": [
+    "How large the risk was to begin with",
+    "Which newspaper paid for the study",
+    "How many people like to eat bacon"
+   ],
+   "answer": 0,
+   "explain": "18% of something large is large. 18% of something tiny is tiny.",
+   "feedback": [
+    null,
+    "Worth knowing, but it isn't what you need first.",
+    "That doesn't change your risk."
+   ],
+   "pic": {
+    "scene": "news",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "absolute",
+   "type": "scene",
+   "title": "18% more of a small number",
+   "alt": "Two groups of a hundred people. In the first, five or so are marked; in the second, six.",
+   "items": [
+    {
+     "id": "g1",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4.6,
+     "n": 100,
+     "max": 100,
+     "at": [
+      [
+       28,
+       58
+      ],
+      [
+       41,
+       58
+      ],
+      [
+       54,
+       58
+      ],
+      [
+       67,
+       58
+      ],
+      [
+       80,
+       58
+      ],
+      [
+       93,
+       58
+      ],
+      [
+       106,
+       58
+      ],
+      [
+       119,
+       58
+      ],
+      [
+       132,
+       58
+      ],
+      [
+       145,
+       58
+      ],
+      [
+       28,
+       71
+      ],
+      [
+       41,
+       71
+      ],
+      [
+       54,
+       71
+      ],
+      [
+       67,
+       71
+      ],
+      [
+       80,
+       71
+      ],
+      [
+       93,
+       71
+      ],
+      [
+       106,
+       71
+      ],
+      [
+       119,
+       71
+      ],
+      [
+       132,
+       71
+      ],
+      [
+       145,
+       71
+      ],
+      [
+       28,
+       84
+      ],
+      [
+       41,
+       84
+      ],
+      [
+       54,
+       84
+      ],
+      [
+       67,
+       84
+      ],
+      [
+       80,
+       84
+      ],
+      [
+       93,
+       84
+      ],
+      [
+       106,
+       84
+      ],
+      [
+       119,
+       84
+      ],
+      [
+       132,
+       84
+      ],
+      [
+       145,
+       84
+      ],
+      [
+       28,
+       97
+      ],
+      [
+       41,
+       97
+      ],
+      [
+       54,
+       97
+      ],
+      [
+       67,
+       97
+      ],
+      [
+       80,
+       97
+      ],
+      [
+       93,
+       97
+      ],
+      [
+       106,
+       97
+      ],
+      [
+       119,
+       97
+      ],
+      [
+       132,
+       97
+      ],
+      [
+       145,
+       97
+      ],
+      [
+       28,
+       110
+      ],
+      [
+       41,
+       110
+      ],
+      [
+       54,
+       110
+      ],
+      [
+       67,
+       110
+      ],
+      [
+       80,
+       110
+      ],
+      [
+       93,
+       110
+      ],
+      [
+       106,
+       110
+      ],
+      [
+       119,
+       110
+      ],
+      [
+       132,
+       110
+      ],
+      [
+       145,
+       110
+      ],
+      [
+       28,
+       123
+      ],
+      [
+       41,
+       123
+      ],
+      [
+       54,
+       123
+      ],
+      [
+       67,
+       123
+      ],
+      [
+       80,
+       123
+      ],
+      [
+       93,
+       123
+      ],
+      [
+       106,
+       123
+      ],
+      [
+       119,
+       123
+      ],
+      [
+       132,
+       123
+      ],
+      [
+       145,
+       123
+      ],
+      [
+       28,
+       136
+      ],
+      [
+       41,
+       136
+      ],
+      [
+       54,
+       136
+      ],
+      [
+       67,
+       136
+      ],
+      [
+       80,
+       136
+      ],
+      [
+       93,
+       136
+      ],
+      [
+       106,
+       136
+      ],
+      [
+       119,
+       136
+      ],
+      [
+       132,
+       136
+      ],
+      [
+       145,
+       136
+      ],
+      [
+       28,
+       149
+      ],
+      [
+       41,
+       149
+      ],
+      [
+       54,
+       149
+      ],
+      [
+       67,
+       149
+      ],
+      [
+       80,
+       149
+      ],
+      [
+       93,
+       149
+      ],
+      [
+       106,
+       149
+      ],
+      [
+       119,
+       149
+      ],
+      [
+       132,
+       149
+      ],
+      [
+       145,
+       149
+      ],
+      [
+       28,
+       162
+      ],
+      [
+       41,
+       162
+      ],
+      [
+       54,
+       162
+      ],
+      [
+       67,
+       162
+      ],
+      [
+       80,
+       162
+      ],
+      [
+       93,
+       162
+      ],
+      [
+       106,
+       162
+      ],
+      [
+       119,
+       162
+      ],
+      [
+       132,
+       162
+      ],
+      [
+       145,
+       162
+      ],
+      [
+       28,
+       175
+      ],
+      [
+       41,
+       175
+      ],
+      [
+       54,
+       175
+      ],
+      [
+       67,
+       175
+      ],
+      [
+       80,
+       175
+      ],
+      [
+       93,
+       175
+      ],
+      [
+       106,
+       175
+      ],
+      [
+       119,
+       175
+      ],
+      [
+       132,
+       175
+      ],
+      [
+       145,
+       175
+      ]
+     ]
+    },
+    {
+     "id": "g2",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4.6,
+     "n": 100,
+     "max": 100,
+     "at": [
+      [
+       196,
+       58
+      ],
+      [
+       209,
+       58
+      ],
+      [
+       222,
+       58
+      ],
+      [
+       235,
+       58
+      ],
+      [
+       248,
+       58
+      ],
+      [
+       261,
+       58
+      ],
+      [
+       274,
+       58
+      ],
+      [
+       287,
+       58
+      ],
+      [
+       300,
+       58
+      ],
+      [
+       313,
+       58
+      ],
+      [
+       196,
+       71
+      ],
+      [
+       209,
+       71
+      ],
+      [
+       222,
+       71
+      ],
+      [
+       235,
+       71
+      ],
+      [
+       248,
+       71
+      ],
+      [
+       261,
+       71
+      ],
+      [
+       274,
+       71
+      ],
+      [
+       287,
+       71
+      ],
+      [
+       300,
+       71
+      ],
+      [
+       313,
+       71
+      ],
+      [
+       196,
+       84
+      ],
+      [
+       209,
+       84
+      ],
+      [
+       222,
+       84
+      ],
+      [
+       235,
+       84
+      ],
+      [
+       248,
+       84
+      ],
+      [
+       261,
+       84
+      ],
+      [
+       274,
+       84
+      ],
+      [
+       287,
+       84
+      ],
+      [
+       300,
+       84
+      ],
+      [
+       313,
+       84
+      ],
+      [
+       196,
+       97
+      ],
+      [
+       209,
+       97
+      ],
+      [
+       222,
+       97
+      ],
+      [
+       235,
+       97
+      ],
+      [
+       248,
+       97
+      ],
+      [
+       261,
+       97
+      ],
+      [
+       274,
+       97
+      ],
+      [
+       287,
+       97
+      ],
+      [
+       300,
+       97
+      ],
+      [
+       313,
+       97
+      ],
+      [
+       196,
+       110
+      ],
+      [
+       209,
+       110
+      ],
+      [
+       222,
+       110
+      ],
+      [
+       235,
+       110
+      ],
+      [
+       248,
+       110
+      ],
+      [
+       261,
+       110
+      ],
+      [
+       274,
+       110
+      ],
+      [
+       287,
+       110
+      ],
+      [
+       300,
+       110
+      ],
+      [
+       313,
+       110
+      ],
+      [
+       196,
+       123
+      ],
+      [
+       209,
+       123
+      ],
+      [
+       222,
+       123
+      ],
+      [
+       235,
+       123
+      ],
+      [
+       248,
+       123
+      ],
+      [
+       261,
+       123
+      ],
+      [
+       274,
+       123
+      ],
+      [
+       287,
+       123
+      ],
+      [
+       300,
+       123
+      ],
+      [
+       313,
+       123
+      ],
+      [
+       196,
+       136
+      ],
+      [
+       209,
+       136
+      ],
+      [
+       222,
+       136
+      ],
+      [
+       235,
+       136
+      ],
+      [
+       248,
+       136
+      ],
+      [
+       261,
+       136
+      ],
+      [
+       274,
+       136
+      ],
+      [
+       287,
+       136
+      ],
+      [
+       300,
+       136
+      ],
+      [
+       313,
+       136
+      ],
+      [
+       196,
+       149
+      ],
+      [
+       209,
+       149
+      ],
+      [
+       222,
+       149
+      ],
+      [
+       235,
+       149
+      ],
+      [
+       248,
+       149
+      ],
+      [
+       261,
+       149
+      ],
+      [
+       274,
+       149
+      ],
+      [
+       287,
+       149
+      ],
+      [
+       300,
+       149
+      ],
+      [
+       313,
+       149
+      ],
+      [
+       196,
+       162
+      ],
+      [
+       209,
+       162
+      ],
+      [
+       222,
+       162
+      ],
+      [
+       235,
+       162
+      ],
+      [
+       248,
+       162
+      ],
+      [
+       261,
+       162
+      ],
+      [
+       274,
+       162
+      ],
+      [
+       287,
+       162
+      ],
+      [
+       300,
+       162
+      ],
+      [
+       313,
+       162
+      ],
+      [
+       196,
+       175
+      ],
+      [
+       209,
+       175
+      ],
+      [
+       222,
+       175
+      ],
+      [
+       235,
+       175
+      ],
+      [
+       248,
+       175
+      ],
+      [
+       261,
+       175
+      ],
+      [
+       274,
+       175
+      ],
+      [
+       287,
+       175
+      ],
+      [
+       300,
+       175
+      ],
+      [
+       313,
+       175
+      ]
+     ]
+    },
+    {
+     "id": "r1",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 5,
+     "max": 5,
+     "at": [
+      [
+       54,
+       71
+      ],
+      [
+       119,
+       97
+      ],
+      [
+       93,
+       123
+      ],
+      [
+       41,
+       149
+      ],
+      [
+       132,
+       162
+      ]
+     ]
+    },
+    {
+     "id": "r2",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 6,
+     "max": 6,
+     "at": [
+      [
+       222,
+       71
+      ],
+      [
+       287,
+       97
+      ],
+      [
+       261,
+       123
+      ],
+      [
+       209,
+       149
+      ],
+      [
+       300,
+       162
+      ],
+      [
+       248,
+       136
+      ]
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 86,
+     "y": 34,
+     "text": "Little bacon",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 254,
+     "y": 34,
+     "text": "Bacon every day",
+     "size": 14
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 86,
+     "y": 212,
+     "text": "About 5 in 100",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 254,
+     "y": 212,
+     "text": "About 6 in 100",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Over a whole **lifetime**, about 5 in 100 people get bowel cancer."
+    },
+    {
+     "md": "Among those who eat bacon **every day**, about 6 in 100. From 5 to 6 is nearly a fifth more: that's the “18%.”",
+     "set": {
+      "r2": {
+       "r": 7.5
+      }
+     }
+    },
+    {
+     "md": "“18% more” is the **relative** risk. “1 more in 100” is the **absolute** risk. Both are true. Only one helps you decide.",
+     "ask": "So is bacon fine?",
+     "more": "Eating it now and then barely moves your risk. Every day for decades moves it a little. You can weigh that against how much you like bacon."
+    }
+   ]
+  },
+  {
+   "id": "abs",
+   "type": "input",
+   "prompt": "A pill cuts the risk of a stroke “**by half**”: from **{=2*n} in 1,000** to **{=n} in 1,000**. How many people in 1,000 does it save from a stroke?",
+   "answer": "=n",
+   "unit": "people",
+   "explain": "{=2*n} − {=n} = {=n} in 1,000. The other {=1000-n} take the pill and would have been fine, or not helped, anyway.",
+   "vars": {
+    "n": [
+     2,
+     3,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 500,
+     "feedback": "“By half” is half of the small number, not half of everyone."
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "The same “doubled,” twice",
+   "alt": "Two rows. A rare risk doubling from 1 to 2 in a million, and a common one doubling from 10 to 20 in 100.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 60,
+     "d": "M-135.0 -23.0H135.0Q145.0 -23.0 145.0 -13.0V13.0Q145.0 23.0 135.0 23.0H-135.0Q-145.0 23.0 -145.0 13.0V-13.0Q-145.0 -23.0 -135.0 -23.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 65,
+     "text": "1 in a million → 2 in a million",
+     "size": 16
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 160,
+     "d": "M-135.0 -23.0H135.0Q145.0 -23.0 145.0 -13.0V13.0Q145.0 23.0 135.0 23.0H-135.0Q-145.0 23.0 -145.0 13.0V-13.0Q-145.0 -23.0 -135.0 -23.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 165,
+     "text": "10 in 100 → 20 in 100",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 170,
+     "y": 106,
+     "text": "Doubled. Who cares?",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "Doubled. Take it seriously.",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "“Doubles your risk” can mean this. You could double it every year and never notice.",
+     "set": {
+      "x": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Or it can mean this. Same words, completely different news.",
+     "set": {
+      "b": {
+       "o": 0.55
+      },
+      "bt": {
+       "o": 1
+      },
+      "y": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So always ask: **doubled from what?**"
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Which news should worry you more?",
+   "options": [
+    "“Risk up from 10 in 100 to 13 in 100”",
+    "“Risk tripled, now 3 in a million”",
+    "“Risk doubled among rare blood types”"
+   ],
+   "answer": 0,
+   "explain": "3 more in every 100 people is a lot. 2 more in a million isn't.",
+   "feedback": [
+    null,
+    "Tripled sounds bigger, but count people.",
+    "Doubled from what? It doesn't say."
+   ],
+   "pic": {
+    "scene": "scale",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Relative}} risk says how many times more. {{Absolute}} risk says how many more {{people}}. Decide by the second one.",
+   "distractors": [
+    "Hidden",
+    "Average",
+    "times"
+   ],
+   "explain": "Ads for medicine like the first for benefits and the second for side effects. Now you'll notice."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Take a scary headline apart.",
+   "items": [
+    "Find what the risk was before",
+    "Find what it is now",
+    "Subtract to get extra cases",
+    "Ask if that's worth changing for"
+   ],
+   "explain": "Four steps, ten seconds, much calmer breakfast."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the bacon headline mean for you?",
+   "options": [
+    "About 1 extra case per 100 daily eaters",
+    "18 in every 100 bacon eaters get cancer",
+    "Bacon is exactly as harmful as smoking"
+   ],
+   "answer": 0,
+   "explain": "Smoking raises lung cancer risk about 15 to 30 **times**. Both are on the “causes cancer” list, but the list says how **sure** we are, not how **much**.",
+   "feedback": [
+    null,
+    "That mixes up the two kinds of percent.",
+    "They're on the same list, but far apart in size."
+   ],
+   "label": "Back to breakfast"
+  },
+  {
+   "id": "ad",
+   "type": "choice",
+   "prompt": "“Our cream cuts wrinkles 50% more than other creams!” What do you ask?",
+   "options": [
+    "How much do the others cut?",
+    "How many wrinkles do I have?",
+    "How long has it been on sale?"
+   ],
+   "answer": 0,
+   "explain": "50% more than almost nothing is still almost nothing.",
+   "feedback": [
+    null,
+    "It doesn't change what the cream does.",
+    "That doesn't tell you what it does."
+   ],
+   "variants": [
+    {
+     "prompt": "A town had 1 murder last year and 2 this year. The headline: “Murders up 100%!” What's a fairer version?",
+     "options": [
+      "“One more murder than last year”",
+      "“Town becomes twice as deadly”",
+      "“Murders likely to reach 4 next year”"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's the same trick in other words.",
+      "One extra case isn't a trend."
+     ],
+     "explain": "With tiny numbers, percents go wild."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "pillscare",
+   "type": "choice",
+   "prompt": "In 1995, a warning said a birth control pill **doubled** the risk of blood clots: from 1 to 2 in 7,000 women. Many stopped at once. What happened?",
+   "options": [
+    "Many more unplanned pregnancies",
+    "Many fewer blood clots that year",
+    "Nothing much changed for them"
+   ],
+   "answer": 0,
+   "explain": "And pregnancy itself raises the risk of clots more than that pill did. One missing number did real harm.",
+   "feedback": [
+    null,
+    "The risk was tiny to begin with.",
+    "Quitting a pill changes something."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "both",
+   "type": "choice",
+   "prompt": "Which sentence gives you the most to work with?",
+   "options": [
+    "“It falls from 4 in 100 to 3 in 100”",
+    "“It cuts your risk by a quarter”",
+    "“It has been shown to lower risk”"
+   ],
+   "answer": 0,
+   "explain": "From it you can work out all the others.",
+   "feedback": [
+    null,
+    "A quarter of what?",
+    "By how much?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "treat",
+   "type": "input",
+   "prompt": "A pill lowers the risk of a heart attack from **{=n+2} in 100** to **{=n} in 100**. How many people must take it for **one** to be spared?",
+   "answer": 50,
+   "unit": "people",
+   "explain": "2 in 100 are spared, so 1 in 50. Doctors call this the “number needed to treat.”",
+   "vars": {
+    "n": [
+     3,
+     4,
+     6
+    ]
+   },
+   "hint": "2 out of every 100 are spared. So 1 out of how many?",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why do headlines prefer “up 18%” to “1 more in 100”?",
+   "options": [
+    "It sounds larger, so more people click",
+    "It's more exact than the other way",
+    "The other number can't be worked out"
+   ],
+   "answer": 0,
+   "explain": "No lie anywhere. Just framing.",
+   "feedback": [
+    null,
+    "Both are equally exact.",
+    "It's in nearly every study."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "same",
+   "type": "truefalse",
+   "prompt": "“Causes cancer” on an official list tells you how dangerous something is.",
+   "answer": false,
+   "explain": "It says how strong the evidence is. Sunlight, bacon and plutonium are all on it.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

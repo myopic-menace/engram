@@ -1,0 +1,604 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "coach",
+   "type": "scene",
+   "title": "“Shouting works. I've seen it.”",
+   "alt": "A pilot's landings over time, bouncing around an average line. One very good, one very bad.",
+   "items": [
+    {
+     "id": "av",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 126H316",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 50,
+     "y": 30,
+     "text": "Better",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "Worse",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "p0",
+     "shape": "ball",
+     "x": 40,
+     "y": 130,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 76,
+     "y": 96,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 112,
+     "y": 150,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 148,
+     "y": 60,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p4",
+     "shape": "ball",
+     "x": 184,
+     "y": 124,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p5",
+     "shape": "ball",
+     "x": 220,
+     "y": 196,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p6",
+     "shape": "ball",
+     "x": 256,
+     "y": 112,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "p7",
+     "shape": "ball",
+     "x": 292,
+     "y": 138,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 148,
+     "y": 40,
+     "text": "Praise!",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 220,
+     "y": 226,
+     "text": "Shouting!",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A flight instructor watches student landings. Some better, some worse, bouncing around the student's usual level."
+    },
+    {
+     "md": "A superb landing gets **praise**. The next one is worse. A terrible landing gets **shouting**. The next one is better.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“So praise spoils them, and shouting works,” he says. He has seen it hundreds of times. He's still wrong. Why?"
+    }
+   ]
+  },
+  {
+   "id": "regress",
+   "type": "scene",
+   "title": "After an extreme, something more normal",
+   "alt": "The same dots. Arrows show that points far from the line are followed by points nearer to it.",
+   "items": [
+    {
+     "id": "av",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 126H316",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 288,
+     "y": 116,
+     "text": "Usual",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "p0",
+     "shape": "ball",
+     "x": 40,
+     "y": 130,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 76,
+     "y": 96,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 112,
+     "y": 150,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p3",
+     "shape": "ball",
+     "x": 148,
+     "y": 60,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p4",
+     "shape": "ball",
+     "x": 184,
+     "y": 124,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p5",
+     "shape": "ball",
+     "x": 220,
+     "y": 196,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p6",
+     "shape": "ball",
+     "x": 256,
+     "y": 112,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "p7",
+     "shape": "ball",
+     "x": 292,
+     "y": 138,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 151,
+     "y": 72,
+     "to": [
+      27,
+      42
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "arrow",
+     "x": 224,
+     "y": 184,
+     "to": [
+      26,
+      -60
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each landing is **skill plus luck**. Skill stays about the same. Luck comes and goes."
+    },
+    {
+     "md": "A superb landing means skill **and** good luck. The luck won't repeat, so the next one is closer to usual.",
+     "set": {
+      "p3": {
+       "r": 12
+      },
+      "u": {
+       "o": 1
+      },
+      "l": {
+       "text": "Down, back toward usual"
+      }
+     }
+    },
+    {
+     "md": "A terrible one means bad luck. That won't repeat either. The next is better, **shouting or not**.",
+     "set": {
+      "p5": {
+       "r": 12
+      },
+      "d": {
+       "o": 1
+      },
+      "l": {
+       "text": "Up, back toward usual"
+      }
+     }
+    },
+    {
+     "md": "This is called **regression to the mean**. “Mean” is just the average. Extremes drift back to it on their own."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "type": "choice",
+   "prompt": "A student's best test ever is a 98. Her usual is 80. What's the best guess for her next test?",
+   "options": [
+    "Somewhere between 80 and 98",
+    "Above 98, she's on a roll",
+    "Below 80, to even things out"
+   ],
+   "answer": 0,
+   "explain": "Some of the 98 was skill, some was luck. The luck probably won't come back.",
+   "feedback": [
+    null,
+    "A roll is mostly luck in a row.",
+    "Luck doesn't owe anyone. It just returns to ordinary."
+   ],
+   "pic": {
+    "scene": "regress",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "cure",
+   "type": "scene",
+   "title": "When do people try a cure?",
+   "alt": "A pain curve going up and down. A pill is taken at the peak, and the pain falls after it.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 24V214H316",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 160C40.8 151 45 127.6 66 130C87 132.4 77.8 172.2 100 168C122.2 163.8 117.2 151.4 140 116C162.8 80.6 153.8 48.8 176 50C198.2 51.2 191.8 88.2 214 120C236.2 151.8 224.2 151.2 250 156C275.8 160.8 285 142 300 136",
+     "color": "coral",
+     "line": 5
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 40,
+     "y": 24,
+     "text": "Pain",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 176,
+     "y": 30,
+     "d": "M-30 -11H30A11 11 0 0 1 30 11H-30A11 11 0 0 1 -30 -11ZM-2 -11V11H1V-11Z",
+     "color": "mint",
+     "s": 0.8,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 258,
+     "y": 86,
+     "text": "“It worked!”",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 180,
+     "y": 240,
+     "text": "Weeks",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bad back has good weeks and bad weeks."
+    },
+    {
+     "md": "When do you finally try something? On the **worst** day. And after the worst day, almost any day is better.",
+     "set": {
+      "p": {
+       "o": 1
+      },
+      "t": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So whatever you took gets the credit: a pill, a bracelet, a prayer, a new mattress. Only a control group can tell."
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "choice",
+   "prompt": "After ten crashes in one year at a crossing, the city puts up a camera. Next year there are six. What should they check?",
+   "options": [
+    "Crashes at similar crossings with no camera",
+    "Whether the camera was a good model",
+    "How fast the drivers there feel they go"
+   ],
+   "answer": 0,
+   "explain": "They chose the spot after its worst year. It would probably have improved anyway.",
+   "feedback": [
+    null,
+    "First find out whether it did anything.",
+    "Feelings won't tell you what would have happened."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "After an {{extreme}} result, the next one is usually closer to the {{average}}. That's regression to the {{mean}}, and it needs no other cause.",
+   "distractors": [
+    "ordinary",
+    "extremes"
+   ],
+   "explain": "It works in both directions: after very good, and after very bad."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "How the coach fools himself, step by step.",
+   "items": [
+    "A landing goes very badly, partly by bad luck",
+    "He shouts",
+    "The next landing is closer to normal",
+    "He decides that shouting works"
+   ],
+   "explain": "Everything he saw is true. Only the “because” is wrong."
+  },
+  {
+   "id": "praise",
+   "type": "choice",
+   "prompt": "What do real studies say about teaching? Praise for good work…",
+   "options": [
+    "Helps more than shouting does",
+    "Makes students lazy and careless",
+    "Has no effect at all on learning"
+   ],
+   "answer": 0,
+   "explain": "Pigeons, rats, children and pilots: rewarding good tries teaches better than punishing bad ones.",
+   "feedback": [
+    null,
+    "That's what the instructor thought he saw.",
+    "It has a clear effect."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the next landing improve after the shouting?",
+   "options": [
+    "His luck went back to normal",
+    "His fear made him concentrate",
+    "He'd rested from the last flight"
+   ],
+   "answer": 0,
+   "explain": "To be sure, stay silent after some bad landings and compare. They'll improve too.",
+   "feedback": [
+    null,
+    "Maybe a little, but it would have improved anyway.",
+    "The same happens with no rest."
+   ],
+   "label": "Back to the runway"
+  },
+  {
+   "id": "cover",
+   "type": "choice",
+   "prompt": "Athletes on the cover of a famous sports magazine often do worse the next season. People speak of a curse. What is it?",
+   "options": [
+    "They were chosen at a lucky peak",
+    "Fame makes them practice less",
+    "Other teams gang up on the cover star"
+   ],
+   "answer": 0,
+   "explain": "You get on the cover after your best season ever. What follows is nearly always less.",
+   "feedback": [
+    null,
+    "Maybe for some. But the drop comes even without that.",
+    "They tried to beat them before, too."
+   ],
+   "variants": [
+    {
+     "prompt": "A new manager takes over the shop with the worst sales in the chain. A year later it's average. Is she a genius?",
+     "options": [
+      "Can't tell yet: the worst often rebound",
+      "Yes, going from worst to average proves it",
+      "No, average means that she failed"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Maybe she is. This can't show it.",
+      "Average is better than worst."
+     ],
+     "explain": "Look at other bad shops that kept their managers."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tall",
+   "type": "choice",
+   "prompt": "Very tall parents tend to have children who are…",
+   "options": [
+    "Tall, but less extreme than they are",
+    "Even taller than they are",
+    "Shorter than most other people"
+   ],
+   "answer": 0,
+   "explain": "This is where the idea was found, in the 1880s. Extreme height is part genes, part luck.",
+   "feedback": [
+    null,
+    "Then people would grow without limit.",
+    "They'll still be above average, most likely."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "school",
+   "type": "choice",
+   "prompt": "Every year the ten worst schools get extra money, and most of them improve. How do you find out if the money helped?",
+   "options": [
+    "Give it to half of them by lottery",
+    "Give it to the ten best schools as well",
+    "Ask the principals if it helped them"
+   ],
+   "answer": 0,
+   "explain": "Then the other half shows what happens without it.",
+   "feedback": [
+    null,
+    "They're likely to drop. That tells you about regression.",
+    "They'll say yes, and mean it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "restaurant",
+   "type": "choice",
+   "prompt": "You had the best meal of your life at a new restaurant. You go back, and it's merely good. The likely reason?",
+   "options": [
+    "The first night was partly lucky",
+    "The cook has become lazy since then",
+    "You ordered the wrong dish this time"
+   ],
+   "answer": 0,
+   "explain": "Everything came together that night. It's still a good restaurant.",
+   "feedback": [
+    null,
+    "No need to blame the cook.",
+    "Perhaps, but you'd expect a letdown anyway."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "notreg",
+   "type": "choice",
+   "prompt": "In which case does regression to the mean **not** explain the change?",
+   "options": [
+    "A child is taller a year later",
+    "A lucky golfer has a worse day",
+    "A sick man feels better in a week"
+   ],
+   "answer": 0,
+   "explain": "Growth is a real, steady change, not luck wearing off.",
+   "feedback": [
+    null,
+    "Good luck fades.",
+    "Bad days fade as well."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "only",
+   "type": "truefalse",
+   "prompt": "If something improves after you act, your action must have caused it.",
+   "answer": false,
+   "explain": "If you acted at the worst moment, it was likely to improve anyway.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .sea { position: relative; height: 128px; border-radius: 14px; background: linear-gradient(rgba(150,203,240,.18), rgba(60,100,170,.34)); overflow: hidden; margin-bottom: 10px; }
+  .sea i { position: absolute; width: 11px; height: 7px; border-radius: 60% 40% 40% 60%; background: #9FE9DC; transition: opacity .5s; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .four .e-btn { padding: 0; min-height: 52px; letter-spacing: 0; font-size: 19px; }
+  .tab { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <h3>Four boats, one sea</h3>
+  <p class="e-small e-muted" id="how">You and three neighbors fish for <b style="color:var(--text)">ten years</b>. Fish left in the sea have young: a half-full sea regrows fastest. Each year, choose how much <b style="color:var(--text)">you</b> catch.</p>
+  <div class="e-glass">
+    <div class="e-row" style="justify-content:space-between"><b id="yr">Year 1 of 10</b><span class="e-small e-muted">Fish left: <b id="left" style="color:var(--text)">100</b></span></div>
+    <div class="sea" id="sea" style="margin-top:8px" role="img" aria-label="Fish in the sea"></div>
+    <p class="e-small" id="note" style="min-height:42px;margin:0">Your nets are ready.</p>
+    <div class="e-small e-muted">Your catch so far: <b id="mine" style="color:var(--text)">0</b></div>
+    <div class="four" id="pick"></div>
+    <div id="end" hidden></div>
+    <button class="e-btn primary" id="go" style="width:100%;margin-top:12px" hidden></button>
+  </div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, S, y, mine, all, round = 1, res = [], done = 0, fish = [], seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 100; i++) { var f = document.createElement('i'); f.style.left = 2 + rnd() * 92 + '%'; f.style.top = 5 + rnd() * 85 + '%'; $('sea').appendChild(f); fish.push(f); }
+  function show() { var k = Math.round(S); fish.forEach(function (f, i) { f.style.opacity = i < k ? 1 : 0; }); $('left').textContent = k; $('mine').textContent = Math.round(mine); $('yr').textContent = y > 10 ? 'After ten years' : 'Year ' + y + ' of 10'; }
+  function start() { S = 100; y = 1; mine = all = 0; $('end').hidden = $('go').hidden = true; $('pick').hidden = false; show(); }
+  function year(me, others) {
+    var want = me + others * 3, k = want > S ? S / want : 1, got = me * k; S -= want * k; mine += got; all += want * k; var grow = .5 * S * (1 - S / 100); S = S < 2 ? 0 : S + grow; y++; return got;
+  }
+  function opts(a, f) { $('pick').innerHTML = ''; a.forEach(function (v) { var b = document.createElement('button'); b.className = 'e-btn'; b.textContent = v; b.onclick = function () { f(v); }; $('pick').appendChild(b); }); }
+  function one(v) {
+    if (y > 10) return; var o = Math.max(10, v), before = S, g = year(v, o); show(); Engram.haptic('tick');
+    $('note').textContent = before < 2 ? 'The nets come up empty.' : g < v - .5 ? 'You got only ' + Math.round(g) + '. There weren’t enough fish.' : v < 10 ? 'You held back with ' + v + '. Your neighbors caught 10 each. They think: “If I don’t, someone else will.”' : 'You caught ' + v + '. Your neighbors saw it and caught ' + o + ' each.';
+    if (y > 10 || S < 2) finish();
+  }
+  function finish() {
+    res.push(all); $('pick').hidden = true; $('go').hidden = false;
+    if (round === 1) { $('note').textContent = ''; $('end').hidden = false; $('end').innerHTML = '<p>The sea is empty after <b>' + (y - 1) + (y === 2 ? ' year' : ' years') + '</b>. All four boats together caught <b>' + Math.round(all) + '</b>. Holding back alone doesn’t save it.</p>'; if (S >= 2) $('end').innerHTML = '<p>There are few fish left. All four boats together caught <b>' + Math.round(all) + '</b>.</p>'; $('go').textContent = 'Now agree on a limit'; }
+    else {
+      var a = Math.round(res[0]), b = Math.round(all); $('end').hidden = false;
+      $('end').innerHTML = '<div class="tab"><span>Everyone for themselves</span><b>' + a + '</b><span>With your limit</span><b>' + b + '</b><span>Fish left in the sea</span><b>' + Math.round(S) + '</b></div><p style="margin:0">' + (S < 10 ? 'That limit was too high. An agreement only helps if it fits the sea. Try a smaller one.' : b > a ? 'Smaller catches, but every year. Together you caught more, and there are fish left for the next ten years.' : 'Very careful. There are lots of fish left, and you could have caught a bit more. Try another limit.') + '</p>';
+      $('go').textContent = 'Try another limit'; if (!done && S >= 10) { done = 1; Engram.haptic('success'); Engram.save({ a: a, b: b }); Engram.complete({ correct: true }); }
+    }
+  }
+  function two(v) { if (y > 10) return; $('pick').hidden = true; $('note').textContent = 'All four catch ' + v + ' a year.'; var iv = setInterval(function () { year(v, v); show(); if (y > 10 || S < 2) { clearInterval(iv); finish(); } }, 350); }
+  $('go').onclick = function () { round = 2; start(); $('note').textContent = 'The four of you meet in the harbor. Pick one limit for every boat, every year.'; $('how').textContent = 'Same sea, same ten years. This time you all keep the same limit.'; opts([2, 3, 4, 6], two); };
+  opts([3, 6, 10, 15], one); start(); Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

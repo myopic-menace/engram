@@ -1,0 +1,335 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "The house looks perfect. Slow down.",
+   "alt": "A house with a price tag, and five labeled traps around it.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "sand",
+     "s": 2
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 66,
+     "y": 50,
+     "text": "Was $450k",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 274,
+     "y": 50,
+     "text": "Five other buyers",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 56,
+     "y": 150,
+     "text": "Paid $600 already",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 284,
+     "y": 150,
+     "text": "Sunset view",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "“Ready in three weeks”",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You've found a house. You love it. The agent says you must decide **today**."
+    },
+    {
+     "md": "There's a lot in the air. Each of these is a pull you've met in this unit.",
+     "set": {
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Take them one by one, and see what's left."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "“It was listed at 450,000. Now it's 390,000!” Which trap is that?",
+   "options": [
+    "Anchoring",
+    "Sunk cost",
+    "Hindsight"
+   ],
+   "answer": 0,
+   "explain": "Compare it with what similar houses sold for, not with its own old tag.",
+   "feedback": [
+    null,
+    "You haven't bought it yet.",
+    "Nothing has happened yet to look back on."
+   ],
+   "pic": {
+    "scene": "house",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "You already paid \\$600 for an inspection. It found a cracked foundation. What does the \\$600 say?",
+   "options": [
+    "Nothing about whether to buy",
+    "You should buy, or it was wasted",
+    "You should pay for a second one"
+   ],
+   "answer": 0,
+   "explain": "The money is sunk. It did its job: it warned you.",
+   "feedback": [
+    null,
+    "That's how a \\$600 cost turns into a \\$60,000 one.",
+    "Maybe, but not because of the first \\$600."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "The seller says the roof can be fixed in three weeks. What do you ask a roofer?",
+   "options": [
+    "How long did the last few jobs take?",
+    "What will you do on the first day?",
+    "Can you promise me three weeks?"
+   ],
+   "answer": 0,
+   "explain": "The outside view beats the film in anyone's head.",
+   "feedback": [
+    null,
+    "That's a step in the film.",
+    "A promise doesn't stop the rain."
+   ],
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "You love it already. How do you test the idea “this is the right house”?",
+   "options": [
+    "Look for reasons **not** to buy it",
+    "List all the things you like about it",
+    "Show it to a friend who loves it too"
+   ],
+   "answer": 0,
+   "explain": "Visit at rush hour, in the rain, at night. Ask what the last owners disliked.",
+   "feedback": [
+    null,
+    "You'll find plenty. You already have them.",
+    "Two filters are no better than one."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put a calm decision in order.",
+   "items": [
+    "Write down your top price at home",
+    "Check what similar houses sold for",
+    "Hunt for reasons not to buy",
+    "Decide by what's ahead of you"
+   ],
+   "explain": "Your own number comes first, before any anchor."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Bad results can follow good {{choices}}, and lucky ones can follow bad. So judge a choice by what you {{knew}}, and learn from a {{written}} guess.",
+   "distractors": [
+    "people",
+    "forgotten"
+   ],
+   "explain": "That's the whole unit in one line."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "You wait two days, and someone else buys it. A year later its price has jumped. Were you wrong to wait?",
+   "options": [
+    "Not by what you knew that day",
+    "Yes, the price proves that you were",
+    "Yes, since you never lose by buying"
+   ],
+   "answer": 0,
+   "explain": "The crack was real, and you couldn't see the future. That's bad luck, if it's bad at all.",
+   "feedback": [
+    null,
+    "That's outcome bias.",
+    "People have lost a great deal on houses."
+   ],
+   "label": "Back to the house"
+  },
+  {
+   "id": "x1",
+   "type": "choice",
+   "prompt": "A gym ad shows six people who lost 50 pounds. What's missing?",
+   "options": [
+    "Everyone it didn't work for",
+    "How much each of them weighed first",
+    "The names of all six people"
+   ],
+   "answer": 0,
+   "explain": "Survivorship bias: the photos are of the winners.",
+   "feedback": [
+    null,
+    "Nice to know, but it's still only the winners.",
+    "Names don't tell you how many failed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x2",
+   "type": "choice",
+   "prompt": "You read about a home break-in and buy three locks. Your smoke alarm has had no battery for a year. Which trap is that?",
+   "options": [
+    "Availability",
+    "Anchoring",
+    "Outcome bias"
+   ],
+   "answer": 0,
+   "explain": "A break-in is easy to picture. Smoke isn't, until it's there.",
+   "feedback": [
+    null,
+    "No number is pulling you.",
+    "You aren't judging a past choice."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x3",
+   "type": "choice",
+   "prompt": "“95% of customers were happy” and “1 in 20 customers was unhappy.” What's the difference?",
+   "options": [
+    "Only the framing",
+    "The first number is larger",
+    "The second is more honest"
+   ],
+   "answer": 0,
+   "explain": "5% is 1 in 20. Same fact.",
+   "feedback": [
+    null,
+    "Do the sum: 100 − 95 = 5, which is 1 in 20.",
+    "Both are honest, and both leave something unsaid."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x4",
+   "type": "choice",
+   "prompt": "A friend is “absolutely certain” about a stock. What do you ask?",
+   "options": [
+    "“What would show you that you're wrong?”",
+    "“How much do you think I could make?”",
+    "“How long have you been certain?”"
+   ],
+   "answer": 0,
+   "explain": "If the answer is “nothing could,” it isn't knowledge.",
+   "feedback": [
+    null,
+    "Now you're in the film together.",
+    "Time doesn't make it truer."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x5",
+   "type": "choice",
+   "prompt": "You've waited 40 minutes for a bus. A cab is there for \\$12. What should decide it?",
+   "options": [
+    "How long the bus will take from now",
+    "How long you've been standing here",
+    "How annoyed you are with the bus"
+   ],
+   "answer": 0,
+   "explain": "The 40 minutes are sunk. If the board says 2 minutes, wait. If it says 30, go.",
+   "feedback": [
+    null,
+    "Gone, whatever you do.",
+    "Understandable, but it doesn't get you home."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x6",
+   "type": "choice",
+   "prompt": "You bet a friend that it won't rain, at 80% sure. It rains. What have you learned?",
+   "options": [
+    "Very little from one day",
+    "That you can't judge weather",
+    "That 80% was much too high"
+   ],
+   "answer": 0,
+   "explain": "One in five times you should be wrong. Keep score over many days.",
+   "feedback": [
+    null,
+    "One miss isn't a pattern.",
+    "It would take many misses to show that."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
