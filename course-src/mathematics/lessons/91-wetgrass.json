@@ -1,0 +1,593 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lawn",
+   "type": "scene",
+   "title": "Wet grass",
+   "alt": "A lawn with drops on it, under a clear sky.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M20 170L26 132L32 170L38 139L44 170L50 133L56 170L62 140L68 170L74 134L80 170L86 141L92 170L98 135L104 170L110 142L116 170L122 136L128 170L134 143L140 170L146 137L152 170L158 144L164 170L170 138L176 170L182 132L188 170L194 139L200 170L206 133L212 170L218 140L224 170L230 134L236 170L242 141L248 170L254 135L260 170L266 142L272 170L278 136L284 170L290 143L296 170L302 137L308 170V196H20Z",
+     "color": "leaf"
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       48,
+       128
+      ],
+      [
+       92,
+       122
+      ],
+      [
+       142,
+       130
+      ],
+      [
+       188,
+       120
+      ],
+      [
+       236,
+       126
+      ],
+      [
+       284,
+       122
+      ]
+     ],
+     "n": 6,
+     "r": 5,
+     "color": "sky"
+    },
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 278,
+     "y": 54,
+     "r": 20,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 160,
+     "y": 234,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "If it **rained**, the grass is wet. You look out, and the grass is wet."
+    },
+    {
+     "md": "Did it rain? Most people say yes without thinking. Can you be **sure**?",
+     "set": {
+      "r": {
+       "text": "so it rained?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "type": "scene",
+   "title": "One rule, four readings",
+   "alt": "The rule: if rain, then wet. Wet, so rain: not certain. No rain, so dry: not certain. Dry, so no rain: certain.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "if rain, then wet",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 26,
+     "y": 92,
+     "text": "wet, so it rained",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 316,
+     "y": 92,
+     "text": "not certain",
+     "size": 16,
+     "color": "coral",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 26,
+     "y": 136,
+     "text": "no rain, so it's dry",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 316,
+     "y": 136,
+     "text": "not certain",
+     "size": 16,
+     "color": "coral",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 26,
+     "y": 180,
+     "text": "dry, so no rain",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 316,
+     "y": 180,
+     "text": "certain!",
+     "size": 16,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The rule promises one thing: rain **always** makes the grass wet. It says nothing about other ways to get wet."
+    },
+    {
+     "md": "A sprinkler does it too. So “wet, so it rained” doesn't follow. That's the **converse**, the rule read backward.",
+     "set": {
+      "a0": {
+       "o": 1
+      },
+      "b0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "For the same reason, no rain doesn't mean dry.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "But if the grass is **dry**, it can't have rained: rain would have wet it. Flip the rule **and** negate both parts. This is the **contrapositive**, and it's always as true as the rule.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dog",
+   "type": "choice",
+   "prompt": "“If a stranger comes, my dog barks.” Which one follows for certain?",
+   "options": [
+    "The dog didn't bark, so no stranger came",
+    "The dog barked, so a stranger came",
+    "No stranger came, so the dog didn't bark"
+   ],
+   "answer": 0,
+   "explain": "Flip it and negate both sides.",
+   "feedback": [
+    null,
+    "It might have been a squirrel.",
+    "It could bark at anything."
+   ]
+  },
+  {
+   "id": "cards",
+   "type": "scene",
+   "title": "Which cards do you turn?",
+   "alt": "Four cards on a table: E, K, 4 and 7. Each has a letter on one side and a number on the other.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M33 60H77Q86 60 86 69V139Q86 148 77 148H33Q24 148 24 139V69Q24 60 33 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 55,
+     "y": 116,
+     "text": "E",
+     "size": 34,
+     "color": "ink"
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "d": "M32 56H78Q90 56 90 68V140Q90 152 78 152H32Q20 152 20 140V68Q20 56 32 56Z",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M109 60H153Q162 60 162 69V139Q162 148 153 148H109Q100 148 100 139V69Q100 60 109 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 131,
+     "y": 116,
+     "text": "K",
+     "size": 34,
+     "color": "ink"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "d": "M108 56H154Q166 56 166 68V140Q166 152 154 152H108Q96 152 96 140V68Q96 56 108 56Z",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M185 60H229Q238 60 238 69V139Q238 148 229 148H185Q176 148 176 139V69Q176 60 185 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 207,
+     "y": 116,
+     "text": "4",
+     "size": 34,
+     "color": "ink"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "d": "M184 56H230Q242 56 242 68V140Q242 152 230 152H184Q172 152 172 140V68Q172 56 184 56Z",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M261 60H305Q314 60 314 69V139Q314 148 305 148H261Q252 148 252 139V69Q252 60 261 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 283,
+     "y": 116,
+     "text": "7",
+     "size": 34,
+     "color": "ink"
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "d": "M260 56H306Q318 56 318 68V140Q318 152 306 152H260Q248 152 248 140V68Q248 56 260 56Z",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each card has a letter on one side and a number on the other. Someone claims: “If a card has a **vowel**, its number is **even**.”",
+     "set": {
+      "r": {
+       "text": "if vowel, then even"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wason",
+   "type": "choice",
+   "prompt": "Which cards must you turn over to check the claim “if vowel, then even”? You see E, K, 4 and 7.",
+   "options": [
+    "E and 7",
+    "E and 4",
+    "All four"
+   ],
+   "answer": 0,
+   "explain": "E might hide an odd number. 7 might hide a vowel. Nothing behind 4 or K could break the rule.",
+   "feedback": [
+    null,
+    "Turn 4: whatever letter is there, the rule survives. It doesn't say only vowels get even numbers.",
+    "K is no vowel, so the claim says nothing about it."
+   ],
+   "pic": {
+    "scene": "cards",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "m0": {
+     "o": 1
+    },
+    "m3": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "counter",
+   "type": "choice",
+   "prompt": "“Every prime number is odd.” How do you prove that wrong?",
+   "options": [
+    "Name one: 2 is prime and even",
+    "Check a thousand primes",
+    "Show that most primes are odd"
+   ],
+   "answer": 0,
+   "explain": "One **counterexample** kills an “every”. No number of examples can prove one.",
+   "feedback": [
+    null,
+    "If they all fit, you still know nothing for sure.",
+    "“Most” doesn't settle “every”."
+   ]
+  },
+  {
+   "id": "negate",
+   "type": "choice",
+   "prompt": "What is the exact opposite of “all swans are white”?",
+   "options": [
+    "At least one swan isn't white",
+    "No swans are white",
+    "All swans are black"
+   ],
+   "answer": 0,
+   "explain": "It takes only one.",
+   "feedback": [
+    null,
+    "That goes too far: there could be some of each.",
+    "The two claims could both be false."
+   ]
+  },
+  {
+   "id": "iff",
+   "type": "truefalse",
+   "prompt": "“If a shape is a square, it has four sides.” So a shape with four sides is a square.",
+   "answer": false,
+   "explain": "That's the converse. A long rectangle is the counterexample. When both directions hold, we say “if and only if”."
+  },
+  {
+   "id": "names",
+   "type": "match",
+   "prompt": "Start from “if it's a dog, it's an animal”. Match each version.",
+   "pairs": [
+    [
+     "If it's an animal, it's a dog",
+     "converse (false)"
+    ],
+    [
+     "If it's not an animal, it's not a dog",
+     "contrapositive (true)"
+    ],
+    [
+     "A cat: an animal that's no dog",
+     "counterexample to the converse"
+    ]
+   ],
+   "explain": "Only the contrapositive comes free with the rule.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "From “if A, then B” you may conclude “if {{not B}}, then not A”. The backward version, “if B, then A”, does {{not}} follow. One {{counterexample}} is enough to break an “every”.",
+   "distractors": [
+    "not A",
+    "always",
+    "example"
+   ],
+   "explain": "Rain wets the grass. So do sprinklers.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The grass is wet. Did it rain?",
+   "options": [
+    "Maybe: the rule alone can't tell you",
+    "Yes, that's what the rule says",
+    "No, it was the sprinkler"
+   ],
+   "answer": 0,
+   "explain": "Wet grass makes rain likelier. That's evidence, not proof.",
+   "feedback": [
+    null,
+    "The rule runs from rain to wet, not back.",
+    "You can't know that either."
+   ],
+   "review": false,
+   "label": "Back to the lawn"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "“If the battery is dead, the car won't start.” The car starts. So…",
+   "options": [
+    "the battery isn't dead",
+    "the battery is dead",
+    "you can't tell anything"
+   ],
+   "answer": 0,
+   "explain": "The contrapositive.",
+   "feedback": [
+    null,
+    "Then it wouldn't start.",
+    "You can: a dead battery would have stopped it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "“If the battery is dead, the car won't start.” The car won't start. So…",
+   "options": [
+    "the battery might be dead",
+    "the battery must be dead",
+    "the battery must be fine"
+   ],
+   "answer": 0,
+   "explain": "It could also be out of gas.",
+   "feedback": [
+    null,
+    "That's the rule read backward.",
+    "Nothing says that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which is a counterexample to “all birds can fly”?",
+   "options": [
+    "A penguin",
+    "An eagle",
+    "A bat"
+   ],
+   "answer": 0,
+   "explain": "A bird that can't fly.",
+   "feedback": [
+    null,
+    "It fits the claim.",
+    "It isn't a bird."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A million examples that fit prove a claim about all numbers.",
+   "answer": false,
+   "explain": "The next one could fail.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "What is the opposite of “it's cold **and** wet”?",
+   "options": [
+    "It's not cold, or it's not wet",
+    "It's not cold and not wet",
+    "It's warm"
+   ],
+   "answer": 0,
+   "explain": "One failed part breaks an “and”.",
+   "feedback": [
+    null,
+    "Too strong: cold and dry would do.",
+    "Cold and dry also counts."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "“Only members may enter.” Ana entered. So…",
+   "options": [
+    "Ana is a member",
+    "Ana may not be a member",
+    "all members entered"
+   ],
+   "answer": 0,
+   "explain": "“If entered, then member.”",
+   "feedback": [
+    null,
+    "Then she'd have broken the rule.",
+    "They may, but they needn't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "The contrapositive of “if it's Sunday, the shop is closed” is…",
+   "options": [
+    "if the shop is open, it isn't Sunday",
+    "if the shop is closed, it's Sunday",
+    "if it isn't Sunday, the shop is open"
+   ],
+   "answer": 0,
+   "explain": "Flip, and negate both.",
+   "feedback": [
+    null,
+    "That's the converse.",
+    "It might also close on holidays."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "6 in 12",
+   "alt": "A house whose roof rises 6 feet for every 12 feet across.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 214H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "wl",
+     "shape": "path",
+     "d": "M83 134H257Q260 134 260 137V211Q260 214 257 214H83Q80 214 80 211V137Q80 134 83 134Z",
+     "color": "slate"
+    },
+    {
+     "id": "rf",
+     "shape": "path",
+     "d": "M64 134L170 81L276 134Z",
+     "color": "sand"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M159 168H181Q184 168 184 171V211Q184 214 181 214H159Q156 214 156 211V171Q156 168 159 168Z",
+     "color": "deep"
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M170 128H276M170 128V84",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "rn",
+     "shape": "text",
+     "x": 222,
+     "y": 150,
+     "text": "12 across",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "rs",
+     "shape": "text",
+     "x": 162,
+     "y": 112,
+     "text": "6",
+     "size": 14,
+     "color": "ink",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A roofer calls this roof “6 in 12”: it goes up 6 inches for every 12 inches across.",
+     "set": {
+      "ln": {
+       "o": 1
+      },
+      "rn": {
+       "o": 1
+      },
+      "rs": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "But the solar panel's instructions want the angle in **degrees**. How do you get from a slope to an angle?",
+     "set": {
+      "r": {
+       "text": "how many degrees?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan",
+   "type": "scene",
+   "title": "The third ratio",
+   "alt": "A right triangle with a rise of 6 and a run of 12. Tangent is rise over run, 0.5. At 45 degrees the rise equals the run and the tangent is 1.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M60 196H260V96",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "d": "M60 196L260 96",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M100 196H220V76",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "d": "M100 196L220 76",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "rn",
+     "shape": "text",
+     "x": 160,
+     "y": 218,
+     "text": "12",
+     "size": 16
+    },
+    {
+     "id": "rs",
+     "shape": "text",
+     "x": 272,
+     "y": 150,
+     "text": "6",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 110,
+     "y": 190,
+     "text": "?",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Sine and cosine need the slanted side. Here you have the other two: the rise and the run."
+    },
+    {
+     "md": "Their ratio is the **tangent**: opposite ÷ next to. That's rise ÷ run, so the tangent of a line's angle is just its **slope**. Here, 6 ÷ 12 = 0.5.",
+     "set": {
+      "r": {
+       "text": "tangent = rise ÷ run = 0.5"
+      }
+     }
+    },
+    {
+     "md": "One tangent you can see: at 45° the rise equals the run, so tan 45° = **1**.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "ah": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      },
+      "rn": {
+       "text": "12"
+      },
+      "rs": {
+       "text": "12",
+       "x": 232
+      },
+      "an": {
+       "text": "45°",
+       "x": 140
+      },
+      "r": {
+       "text": "tan 45° = 12 ÷ 12 = 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan1",
+   "type": "input",
+   "prompt": "A right triangle has 9 opposite the angle and 3 next to it. What is the tangent of the angle?",
+   "answer": 3,
+   "explain": "Opposite ÷ next to = 9 ÷ 3 = 3.",
+   "review": false,
+   "mistakes": [
+    {
+     "answer": 0.3333333333333333,
+     "feedback": "That's upside down: opposite goes on top."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "type": "scene",
+   "title": "Read the table backward",
+   "alt": "A table of tangents: 0.09 at 5 degrees, 0.5 at 27, 1 at 45, 2 at 63. Looking up 0.5 gives about 27 degrees.",
+   "items": [
+    {
+     "id": "a0_0",
+     "shape": "text",
+     "x": 60,
+     "y": 58,
+     "text": "angle",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0_1",
+     "shape": "text",
+     "x": 120,
+     "y": 58,
+     "text": "5°",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0_2",
+     "shape": "text",
+     "x": 176,
+     "y": 58,
+     "text": "27°",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0_3",
+     "shape": "text",
+     "x": 232,
+     "y": 58,
+     "text": "45°",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0_4",
+     "shape": "text",
+     "x": 288,
+     "y": 58,
+     "text": "63°",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a1_0",
+     "shape": "text",
+     "x": 60,
+     "y": 100,
+     "text": "tan",
+     "size": 18
+    },
+    {
+     "id": "a1_1",
+     "shape": "text",
+     "x": 120,
+     "y": 100,
+     "text": "0.09",
+     "size": 18
+    },
+    {
+     "id": "a1_2",
+     "shape": "text",
+     "x": 176,
+     "y": 100,
+     "text": "0.5",
+     "size": 18
+    },
+    {
+     "id": "a1_3",
+     "shape": "text",
+     "x": 232,
+     "y": 100,
+     "text": "1",
+     "size": 18
+    },
+    {
+     "id": "a1_4",
+     "shape": "text",
+     "x": 288,
+     "y": 100,
+     "text": "2",
+     "size": 18
+    },
+    {
+     "id": "hl",
+     "shape": "path",
+     "d": "M158 34H194Q202 34 202 42V106Q202 114 194 114H158Q150 114 150 106V42Q150 34 158 34Z",
+     "color": "amber",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 164,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each angle has its own tangent. So if you know the tangent, you can look up the **angle**."
+    },
+    {
+     "md": "The roof's tangent is 0.5. The angle with that tangent is about **27°**.",
+     "set": {
+      "hl": {
+       "o": 1
+      },
+      "n": {
+       "text": "tan 27° ≈ 0.5"
+      }
+     }
+    },
+    {
+     "md": "Going backward is called the **inverse tangent**. A calculator writes it tan⁻¹: put in a slope, get out an angle.",
+     "set": {
+      "m": {
+       "text": "tan⁻¹(0.5) ≈ 27°"
+      }
+     },
+     "more": "Not here. It's the same sign used for a different job: “undo this function”. sin⁻¹ and cos⁻¹ work the same way. sin 30° = 0.5, so sin⁻¹(0.5) = 30°.",
+     "ask": "Does the −1 mean 1 over it?"
+    }
+   ]
+  },
+  {
+   "id": "what-inv",
+   "type": "choice",
+   "prompt": "What does tan⁻¹(1) ask?",
+   "options": [
+    "Which angle has a tangent of 1?",
+    "What is 1 ÷ tan 1°?",
+    "What is the tangent of 1°?"
+   ],
+   "answer": 0,
+   "explain": "Its answer is 45°, where rise and run are equal.",
+   "feedback": [
+    null,
+    "The ⁻¹ means “undo”, not “one over”.",
+    "That goes forward. The ⁻¹ goes back from a ratio to an angle."
+   ]
+  },
+  {
+   "id": "inv-sin",
+   "type": "input",
+   "prompt": "sin 30° = 0.5. What is sin⁻¹(0.5), in degrees?",
+   "answer": 30,
+   "explain": "The inverse sine asks which angle has a sine of 0.5.",
+   "unit": "degrees"
+  },
+  {
+   "id": "pitch",
+   "type": "graph",
+   "md": "The run is fixed at 12. Slide the rise and watch the angle. **Build a roof at exactly 45°.**",
+   "x": [
+    -1.4,
+    14.6
+   ],
+   "y": [
+    -2,
+    19.5
+   ],
+   "gridX": 2,
+   "gridY": 3,
+   "xLabel": "run",
+   "yLabel": "rise",
+   "params": [
+    {
+     "name": "r",
+     "label": "rise",
+     "min": 0,
+     "max": 18,
+     "value": 6
+    }
+   ],
+   "plots": [
+    {
+     "expr": "r/12*x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "12"
+     ],
+     "width": 4
+    }
+   ],
+   "points": [
+    {
+     "x": "12",
+     "y": "r",
+     "color": "#FFD98F",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "slope",
+     "expr": "r/12",
+     "digits": 2
+    },
+    {
+     "label": "angle",
+     "expr": "atan(r/12)*180/pi",
+     "digits": 0,
+     "unit": "°"
+    }
+   ],
+   "goal": {
+    "expr": "r",
+    "equals": 12,
+    "tolerance": 0.1,
+    "text": "A 45° roof"
+   },
+   "explain": "At 12 in 12, rise equals run: slope 1, angle 45°. Doubling the rise from 6 didn't double the angle: it went from 27° to 45°."
+  },
+  {
+   "id": "tower",
+   "type": "scene",
+   "title": "Measure a tower with your eyes",
+   "alt": "You stand 200 feet from a tower and look up at 45 degrees. The tower is 200 feet above your eyes.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 206H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tw",
+     "shape": "path",
+     "d": "M226 206L232 50L252 50L258 206Z",
+     "color": "sand"
+    },
+    {
+     "id": "me",
+     "shape": "ball",
+     "x": 74,
+     "y": 198,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "lk",
+     "shape": "path",
+     "d": "M74 198L230 50",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 116,
+     "y": 192,
+     "text": "45°",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "ds",
+     "shape": "text",
+     "x": 150,
+     "y": 230,
+     "text": "200 feet",
+     "size": 15
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 268,
+     "y": 130,
+     "text": "?",
+     "size": 18,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Stand 200 feet from a tower. You have to look up at **45°** to see its top."
+    },
+    {
+     "md": "Height = distance × tangent. tan 45° = 1, so the top is **200 feet** above your eyes. Add your own eye height and you're done.",
+     "set": {
+      "ht": {
+       "text": "200 ft"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tower2",
+   "type": "input",
+   "prompt": "You stand **50 feet** from a tree and look up at an angle of about 63°. The tangent of 63° is 2. How much higher than your eyes is the top?",
+   "answer": 100,
+   "explain": "50 × 2 = 100.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "A tangent of 2 means the height is twice the distance, not half."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "The {{tangent}} of an angle is the opposite side ÷ the side next to it: the {{slope}}. To get from a tangent back to the angle, use the {{inverse}} tangent.",
+   "distractors": [
+    "cosine",
+    "square"
+   ],
+   "explain": "Rise over run, and its undo button.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A roof rises 6 for every 12 across. About what angle is that?",
+   "options": [
+    "27°, because its tangent is 0.5",
+    "50°, because its slope is 0.5",
+    "22.5°, half of 45°, because its slope is half"
+   ],
+   "answer": 0,
+   "explain": "tan 27° ≈ 0.5. Slopes and angles don't go up in step, so you look it up.",
+   "feedback": [
+    null,
+    "A slope of 0.5 is a 50% grade, not 50 degrees.",
+    "Tempting, but halving the slope doesn't halve the angle. It's about 27°."
+   ],
+   "review": false,
+   "label": "Back to the roof"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A path climbs 30 feet over 60 feet along. What is the tangent of its angle?",
+   "answer": 0.5,
+   "explain": "30 ÷ 60 = 0.5.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A hillside has a slope of 1. What angle does it make with level ground?",
+   "answer": 45,
+   "explain": "tan 45° = 1.",
+   "unit": "degrees",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which ratio do you use when you know the height and the distance along the ground?",
+   "options": [
+    "Tangent",
+    "Sine",
+    "Cosine"
+   ],
+   "answer": 0,
+   "explain": "Opposite ÷ next to, with no slanted side needed.",
+   "feedback": [
+    null,
+    "Sine needs the slanted side.",
+    "Cosine needs the slanted side."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "You look up at 45° to the top of a building 80 feet away. How much higher than your eyes is the top?",
+   "answer": 80,
+   "explain": "tan 45° = 1, so height = distance.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A wheelchair ramp, 1 up for every 12 along, makes an angle of about 5°.",
+   "answer": true,
+   "explain": "Its tangent is 1 ÷ 12 ≈ 0.08, close to tan 5° ≈ 0.09.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "cos 60° = 0.5. So cos⁻¹(0.5) is…",
+   "options": [
+    "60°",
+    "2",
+    "0.5°"
+   ],
+   "answer": 0,
+   "explain": "The inverse cosine goes from the ratio back to the angle.",
+   "feedback": [
+    null,
+    "That's 1 ÷ 0.5. The ⁻¹ means “undo”.",
+    "0.5 is the ratio. The answer is an angle: 60°."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "A road sign says 100% grade: a slope of 1. How many degrees is that?",
+   "answer": 45,
+   "explain": "Up 100 for every 100 along: 45°. Vertical would be endless percent.",
+   "unit": "degrees",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

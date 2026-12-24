@@ -1,0 +1,716 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "week",
+   "type": "scene",
+   "title": "100 days from now",
+   "alt": "Seven days around a circle, with a marker on Tuesday.",
+   "items": [
+    {
+     "id": "nc",
+     "shape": "path",
+     "d": "M40 122A78 78 0 1 1 196 122A78 78 0 1 1 40 122Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 118,
+     "y": 44,
+     "r": 19,
+     "color": "deep",
+     "text": "Sun",
+     "size": 13
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 179,
+     "y": 73.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Mon",
+     "size": 13
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 194,
+     "y": 139.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Tue",
+     "size": 13
+    },
+    {
+     "id": "n3",
+     "shape": "ball",
+     "x": 151.8,
+     "y": 192.3,
+     "r": 19,
+     "color": "deep",
+     "text": "Wed",
+     "size": 13
+    },
+    {
+     "id": "n4",
+     "shape": "ball",
+     "x": 84.2,
+     "y": 192.3,
+     "r": 19,
+     "color": "deep",
+     "text": "Thu",
+     "size": 13
+    },
+    {
+     "id": "n5",
+     "shape": "ball",
+     "x": 42,
+     "y": 139.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Fri",
+     "size": 13
+    },
+    {
+     "id": "n6",
+     "shape": "ball",
+     "x": 57,
+     "y": 73.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Sat",
+     "size": 13
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M171 139.4A23 23 0 1 1 217 139.4A23 23 0 1 1 171 139.4Z",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 284,
+     "y": 110,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 284,
+     "y": 134,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Today is **Tuesday**. Your visa runs out in 100 days. What day of the week is that?"
+    },
+    {
+     "md": "Counting around the week takes a hundred steps. You need only **two**.",
+     "set": {
+      "r": {
+       "text": "+ 100 days"
+      },
+      "q": {
+       "text": "= ?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "type": "scene",
+   "title": "Whole weeks don't matter",
+   "alt": "Working: 100 is 14 weeks and 2 days, so the day moves on by 2: Tuesday to Thursday.",
+   "items": [
+    {
+     "id": "nc",
+     "shape": "path",
+     "d": "M40 122A78 78 0 1 1 196 122A78 78 0 1 1 40 122Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 118,
+     "y": 44,
+     "r": 19,
+     "color": "deep",
+     "text": "Sun",
+     "size": 13
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 179,
+     "y": 73.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Mon",
+     "size": 13
+    },
+    {
+     "id": "n2",
+     "shape": "ball",
+     "x": 194,
+     "y": 139.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Tue",
+     "size": 13
+    },
+    {
+     "id": "n3",
+     "shape": "ball",
+     "x": 151.8,
+     "y": 192.3,
+     "r": 19,
+     "color": "deep",
+     "text": "Wed",
+     "size": 13
+    },
+    {
+     "id": "n4",
+     "shape": "ball",
+     "x": 84.2,
+     "y": 192.3,
+     "r": 19,
+     "color": "deep",
+     "text": "Thu",
+     "size": 13
+    },
+    {
+     "id": "n5",
+     "shape": "ball",
+     "x": 42,
+     "y": 139.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Fri",
+     "size": 13
+    },
+    {
+     "id": "n6",
+     "shape": "ball",
+     "x": 57,
+     "y": 73.4,
+     "r": 19,
+     "color": "deep",
+     "text": "Sat",
+     "size": 13
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 194,
+     "y": 139.4,
+     "d": "M-23 0A23 23 0 1 1 23 0A23 23 0 1 1 -23 0Z",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 218,
+     "y": 76,
+     "text": "100 = 14 × 7 + 2",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 218,
+     "y": 106,
+     "text": "100 ≡ 2 (mod 7)",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 218,
+     "y": 136,
+     "text": "Tue + 2 = Thu",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every 7 days you're back where you started. So throw away whole weeks: 100 is 14 weeks and **2** days."
+    },
+    {
+     "md": "Only the **remainder** counts. We write 100 ≡ 2 (mod 7): “100 and 2 land on the same spot of a 7-clock”.",
+     "set": {
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two steps from Tuesday: **Thursday**.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "h": {
+       "x": 84.2,
+       "y": 192.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mod",
+   "type": "input",
+   "prompt": "What is the remainder of 45 divided by 7?",
+   "answer": 3,
+   "explain": "45 = 6 × 7 + 3.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "That's how many whole sevens. What's left over?"
+    }
+   ]
+  },
+  {
+   "id": "train",
+   "type": "choice",
+   "prompt": "It's 9 o'clock. What will a 12-hour clock show 40 hours from now?",
+   "options": [
+    "1",
+    "9",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "40 = 3 × 12 + 4, and 9 + 4 = 13, which is 1.",
+   "feedback": [
+    null,
+    "That needs a multiple of 12.",
+    "4 is how far you move on, starting from 9."
+   ]
+  },
+  {
+   "id": "year",
+   "type": "input",
+   "prompt": "A normal year has 365 days = 52 weeks and some extra. By how many weekdays does your birthday move each normal year?",
+   "answer": 1,
+   "explain": "52 × 7 = 364, leaving 1. (In a leap year, 2.)"
+  },
+  {
+   "id": "mult",
+   "type": "scene",
+   "title": "Shrink first, then multiply",
+   "alt": "Working on a 7-clock: 100 × 100 shrinks to 2 × 2 = 4.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 62.9,
+     "y": 40,
+     "text": "100 × 100 on a 7-clock",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 105.5,
+     "y": 88,
+     "text": "100",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 88,
+     "text": "→ 2",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 47.1,
+     "y": 126,
+     "text": "100 × 100",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 126,
+     "text": "→ 2 × 2 = 4",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 89.1,
+     "y": 164,
+     "text": "check",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 164,
+     "text": "→ 7 × 1,428 + 4",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The best part: you can shrink numbers **before** you add or multiply."
+    },
+    {
+     "md": "100 is 2 on this clock, so 100 × 100 is just 4.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It checks out. Computers use this to keep giant numbers small.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "type": "scene",
+   "title": "The last digit of 7¹⁰⁰",
+   "alt": "The last digits of powers of 7 go around in a ring: 7, 9, 3, 1, then 7 again.",
+   "items": [
+    {
+     "id": "kc",
+     "shape": "path",
+     "d": "M38 122A66 66 0 1 1 170 122A66 66 0 1 1 38 122Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "k0",
+     "shape": "ball",
+     "x": 104,
+     "y": 56,
+     "r": 19,
+     "color": "deep",
+     "text": "1",
+     "size": 20
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 170,
+     "y": 122,
+     "r": 19,
+     "color": "deep",
+     "text": "7",
+     "size": 20
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 104,
+     "y": 188,
+     "r": 19,
+     "color": "deep",
+     "text": "9",
+     "size": 20
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 38,
+     "y": 122,
+     "r": 19,
+     "color": "deep",
+     "text": "3",
+     "size": 20
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 200,
+     "y": 74,
+     "text": "7, 49, 343, 2,401…",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 204,
+     "y": 110,
+     "text": "7 → 9 → 3 → 1",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 204,
+     "y": 146,
+     "text": "100 = 25 × 4",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 204,
+     "y": 178,
+     "text": "last digit: 1",
+     "size": 17,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The last digit is the remainder when you divide by 10. What's the last digit of 7 × 7 × … × 7, a hundred sevens?"
+    },
+    {
+     "md": "Follow just the last digits: 7, 9, 3, 1, and then 7 again. They go around in **fours**.",
+     "set": {
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "100 is a whole number of fours, so it ends on the fourth stop: **1**. That number has 85 digits, and you know the last one.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "last2",
+   "type": "input",
+   "prompt": "Last digits of powers of 2 go 2, 4, 8, 6, 2, 4… What is the last digit of $2^{10}$?",
+   "answer": 4,
+   "explain": "10 = 2 × 4 + 2, so the second stop: 4. (It's 1,024.)",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "The third stop. Ten leaves a remainder of 2."
+    }
+   ]
+  },
+  {
+   "id": "nine",
+   "type": "choice",
+   "prompt": "A number divides by 9 exactly when its digits add up to a multiple of 9. Why?",
+   "options": [
+    "10, 100 and 1,000 all leave a remainder of 1",
+    "9 is the biggest digit",
+    "It's a coincidence nobody can explain"
+   ],
+   "answer": 0,
+   "explain": "So 4,527 ≡ 4 + 5 + 2 + 7 = 18 ≡ 0 (mod 9).",
+   "feedback": [
+    null,
+    "True, but it doesn't explain it.",
+    "Shrink first: 10 ≡ 1 (mod 9), so 100 ≡ 1 × 1."
+   ]
+  },
+  {
+   "id": "isbn",
+   "type": "choice",
+   "prompt": "Barcodes and card numbers end in a check digit, chosen so that a certain sum has remainder 0 when divided by 10. What is it for?",
+   "options": [
+    "It catches typing mistakes",
+    "It hides the number",
+    "It makes the number longer to guess"
+   ],
+   "answer": 0,
+   "explain": "Mistype one digit, and the remainder comes out wrong.",
+   "feedback": [
+    null,
+    "Anyone can work it out.",
+    "It's fixed by the others, so it adds nothing to guess."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Two numbers are the same “mod 7” if they leave the same {{remainder}} when divided by 7. You may {{shrink}} numbers to it before adding or {{multiplying}}.",
+   "distractors": [
+    "quotient",
+    "double",
+    "dividing"
+   ],
+   "explain": "Arithmetic on a circle.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Today is Tuesday. What day is it in 100 days?",
+   "options": [
+    "Thursday",
+    "Tuesday",
+    "Wednesday"
+   ],
+   "answer": 0,
+   "explain": "100 leaves 2.",
+   "feedback": [
+    null,
+    "That needs a multiple of 7, like 98.",
+    "One step short: 100 = 98 + 2."
+   ],
+   "review": false,
+   "label": "Back to the visa"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is 50 mod 8, the remainder of 50 ÷ 8?",
+   "answer": 2,
+   "explain": "48 + 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "It's Friday. What day is it in 30 days?",
+   "options": [
+    "Sunday",
+    "Saturday",
+    "Friday"
+   ],
+   "answer": 0,
+   "explain": "30 = 28 + 2.",
+   "feedback": [
+    null,
+    "29 days would do that.",
+    "28 days would."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A baby sleeps at 10 p.m. for 8 hours. At what hour does it wake (a.m.)?",
+   "answer": 6,
+   "explain": "10 + 8 = 18, minus 12.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which of these divides by 9?",
+   "options": [
+    "2,718",
+    "2,719",
+    "3,333"
+   ],
+   "answer": 0,
+   "explain": "2 + 7 + 1 + 8 = 18.",
+   "feedback": [
+    null,
+    "19 isn't a multiple of 9.",
+    "12 isn't a multiple of 9."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "What is the last digit of 13 × 27?",
+   "answer": 1,
+   "explain": "3 × 7 = 21.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "The seats of a Ferris wheel are numbered 0 to 11. From seat 5, move on by 100 seats. Where are you?",
+   "options": [
+    "Seat 9",
+    "Seat 4",
+    "Seat 1"
+   ],
+   "answer": 0,
+   "explain": "100 = 96 + 4, and 5 + 4 = 9.",
+   "feedback": [
+    null,
+    "That's the remainder. Add it to 5.",
+    "Check: 100 ÷ 12 leaves 4."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "On a 10-clock, 7 + 5 = 2.",
+   "answer": true,
+   "explain": "12 leaves 2.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

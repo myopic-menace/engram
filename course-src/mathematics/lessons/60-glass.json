@@ -1,0 +1,572 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "vee",
+   "type": "scene",
+   "title": "Half a glass?",
+   "alt": "A cone-shaped cocktail glass filled to half its height.",
+   "items": [
+    {
+     "id": "lq",
+     "shape": "path",
+     "d": "M120 114L220 114L170 180Z",
+     "color": "pink"
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "d": "M70 48L270 48L170 180Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "sm",
+     "shape": "path",
+     "d": "M170 180V226M134 226H206",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "hf",
+     "shape": "path",
+     "d": "M284 48V180M278 48H290M278 114H290M278 180H290",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 296,
+     "y": 86,
+     "text": "half",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 296,
+     "y": 152,
+     "text": "half",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A cone-shaped cocktail glass, filled to **half its height**."
+    },
+    {
+     "md": "How much of a full drink is that? Not half. Take a guess, then let's find out.",
+     "set": {
+      "h1": {
+       "text": "?"
+      },
+      "h2": {
+       "text": "?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "type": "scene",
+   "title": "The same shape, smaller",
+   "alt": "The drink is a cone with half the height and half the width of the glass, so its volume is one half times one half times one half, an eighth.",
+   "items": [
+    {
+     "id": "lq",
+     "shape": "path",
+     "d": "M58 122L134 122L96 200Z",
+     "color": "pink"
+    },
+    {
+     "id": "gl",
+     "shape": "path",
+     "d": "M20 44L172 44L96 200Z",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 190,
+     "y": 84,
+     "text": "height: × ½",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 190,
+     "y": 120,
+     "text": "width: × ½",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 190,
+     "y": 156,
+     "text": "depth: × ½",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 190,
+     "y": 192,
+     "text": "volume: × ⅛",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The drink is a small cone inside a big one. Same angles, so they're **similar**: everything about the small one is half as big.",
+     "set": {
+      "l0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Half as tall, half as wide, and half as deep, front to back.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So its volume is ½ × ½ × ½ = **one eighth**. At half height, seven eighths of the drink is missing.",
+     "set": {
+      "l3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cube-scale",
+   "type": "input",
+   "prompt": "A model car is {=k} times smaller in every direction than the real one. How many times as much space does the real car take up?",
+   "answer": "=k^3",
+   "explain": "Three directions: {=k} × {=k} × {=k} = {=k^3}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=k^2",
+     "feedback": "That's area, two directions. Space has three."
+    }
+   ]
+  },
+  {
+   "id": "eighty",
+   "type": "choice",
+   "prompt": "You fill the glass to 0.8 of its height. How full is it, about?",
+   "options": [
+    "Half full",
+    "80% full",
+    "64% full"
+   ],
+   "answer": 0,
+   "explain": "0.8 × 0.8 × 0.8 = 0.512.",
+   "feedback": [
+    null,
+    "That would be a straight-sided glass.",
+    "That's 0.8 × 0.8. There are three directions."
+   ]
+  },
+  {
+   "id": "discs",
+   "type": "scene",
+   "title": "Stack it from thin discs",
+   "alt": "A cone made of thin round slices. Each slice's area grows with the square of its height, and together they fill a third of the cylinder.",
+   "items": [
+    {
+     "id": "d0",
+     "shape": "path",
+     "d": "M106.4 194A3.6 2 0 1 0 113.6 194A3.6 2 0 1 0 106.4 194Z",
+     "color": "pink"
+    },
+    {
+     "id": "d1",
+     "shape": "path",
+     "d": "M99.2 182A10.8 2.2 0 1 0 120.8 182A10.8 2.2 0 1 0 99.2 182Z",
+     "color": "pink"
+    },
+    {
+     "id": "d2",
+     "shape": "path",
+     "d": "M92 170A18 3.6 0 1 0 128 170A18 3.6 0 1 0 92 170Z",
+     "color": "pink"
+    },
+    {
+     "id": "d3",
+     "shape": "path",
+     "d": "M84.8 158A25.2 5 0 1 0 135.2 158A25.2 5 0 1 0 84.8 158Z",
+     "color": "pink"
+    },
+    {
+     "id": "d4",
+     "shape": "path",
+     "d": "M77.6 146A32.4 6.5 0 1 0 142.4 146A32.4 6.5 0 1 0 77.6 146Z",
+     "color": "pink"
+    },
+    {
+     "id": "d5",
+     "shape": "path",
+     "d": "M70.4 134A39.6 7.9 0 1 0 149.6 134A39.6 7.9 0 1 0 70.4 134Z",
+     "color": "pink"
+    },
+    {
+     "id": "d6",
+     "shape": "path",
+     "d": "M63.2 122A46.8 9.4 0 1 0 156.8 122A46.8 9.4 0 1 0 63.2 122Z",
+     "color": "pink"
+    },
+    {
+     "id": "d7",
+     "shape": "path",
+     "d": "M56 110A54 10.8 0 1 0 164 110A54 10.8 0 1 0 56 110Z",
+     "color": "pink"
+    },
+    {
+     "id": "d8",
+     "shape": "path",
+     "d": "M48.8 98A61.2 12.2 0 1 0 171.2 98A61.2 12.2 0 1 0 48.8 98Z",
+     "color": "pink"
+    },
+    {
+     "id": "d9",
+     "shape": "path",
+     "d": "M41.6 86A68.4 13.7 0 1 0 178.4 86A68.4 13.7 0 1 0 41.6 86Z",
+     "color": "pink"
+    },
+    {
+     "id": "d10",
+     "shape": "path",
+     "d": "M34.4 74A75.6 15.1 0 1 0 185.6 74A75.6 15.1 0 1 0 34.4 74Z",
+     "color": "pink"
+    },
+    {
+     "id": "d11",
+     "shape": "path",
+     "d": "M27.2 62A82.8 16.6 0 1 0 192.8 62A82.8 16.6 0 1 0 27.2 62Z",
+     "color": "pink"
+    },
+    {
+     "id": "d12",
+     "shape": "path",
+     "d": "M20 50A90 18 0 1 0 200 50A90 18 0 1 0 20 50Z",
+     "color": "pink"
+    },
+    {
+     "id": "cy",
+     "shape": "path",
+     "d": "M16 50V206M204 50V206M16 206A94 18 0 0 0 204 206",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 224,
+     "y": 84,
+     "text": "",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 224,
+     "y": 114,
+     "text": "",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 224,
+     "y": 156,
+     "text": "",
+     "size": 17,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now measure the whole cone the calculus way: as a stack of thin round slices."
+    },
+    {
+     "md": "Say the glass is as wide on each side as it is tall. At height x, the slice is a circle of radius x, with area **πx²**.",
+     "set": {
+      "t": {
+       "text": "slice: π x²"
+      }
+     }
+    },
+    {
+     "md": "Add up the slices: an integral. x² runs backward to x³ ÷ 3, so the cone holds **πx³ ÷ 3**.",
+     "set": {
+      "u": {
+       "text": "all: π x³ ÷ 3"
+      }
+     }
+    },
+    {
+     "md": "A straight-sided glass with the same top holds πx² × x = πx³. So a cone is exactly **one third** of its cylinder. That's where the ⅓ comes from.",
+     "set": {
+      "cy": {
+       "o": 1
+      },
+      "v": {
+       "text": "a third"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "type": "input",
+   "prompt": "A straight-sided glass holds 12 ounces. How much does a cone-shaped one with the same rim and height hold?",
+   "answer": 4,
+   "explain": "A cone is a third of its cylinder: 12 ÷ 3.",
+   "unit": "ounces"
+  },
+  {
+   "id": "why-third",
+   "type": "choice",
+   "prompt": "Where does the one third in a cone's volume come from?",
+   "options": [
+    "Adding up slices that grow like x² gives x³ ÷ 3",
+    "A cone has three sides",
+    "It's a rounded guess from pouring water"
+   ],
+   "answer": 0,
+   "explain": "Raise the power by one, divide by the new power.",
+   "feedback": [
+    null,
+    "A cone has one curved side and one circle.",
+    "Pouring confirms it, but the third is exact."
+   ]
+  },
+  {
+   "id": "fill",
+   "type": "graph",
+   "md": "Across: how high the glass is filled. Up: how much of the full drink that is, x³. **Fill it until it's really half full.**",
+   "x": [
+    -0.09,
+    1.09
+   ],
+   "y": [
+    -0.13,
+    1.12
+   ],
+   "gridX": 0.2,
+   "gridY": 0.2,
+   "xLabel": "height",
+   "yLabel": "drink",
+   "params": [
+    {
+     "name": "h",
+     "label": "height",
+     "min": 0,
+     "max": 1,
+     "value": 0.5
+    }
+   ],
+   "plots": [
+    {
+     "name": "v",
+     "expr": "x^3",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "1"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "h",
+     "y": "v(h)",
+     "color": "#FFD98F",
+     "drag": "h",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "drink",
+     "expr": "100*v(h)",
+     "digits": 0,
+     "unit": "%"
+    }
+   ],
+   "goal": {
+    "expr": "v(h)",
+    "equals": 0.5,
+    "tolerance": 0.016,
+    "text": "Half the drink"
+   },
+   "explain": "Half the drink reaches about 79% of the way up. The last fifth of the height holds the other half."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Scale every length by 2 and area grows {{4}} times, volume {{8}} times. To find a volume, add up thin {{slices}}: a cone comes to a third of its cylinder.",
+   "distractors": [
+    "2",
+    "6"
+   ],
+   "explain": "Two directions for area, three for volume.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The glass is filled to half its height. How much of a full drink is it?",
+   "options": [
+    "One eighth",
+    "One half",
+    "One quarter"
+   ],
+   "answer": 0,
+   "explain": "½ × ½ × ½.",
+   "feedback": [
+    null,
+    "It would be, with straight sides. The bottom of a cone is narrow.",
+    "That's two directions. There's a third."
+   ],
+   "review": false,
+   "label": "Back to the glass"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A cube's sides are made 3 times as long. How many times as much does it hold?",
+   "answer": 27,
+   "explain": "3 × 3 × 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A cylinder holds 30 gallons. What does a cone of the same width and height hold?",
+   "answer": 10,
+   "explain": "A third.",
+   "unit": "gallons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A 12-inch-tall snowman is copied at 24 inches. How much more snow does it need?",
+   "options": [
+    "8 times as much",
+    "2 times as much",
+    "4 times as much"
+   ],
+   "answer": 0,
+   "explain": "2 × 2 × 2.",
+   "feedback": [
+    null,
+    "Only the height doubles.",
+    "That's its surface."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "An ice cream scoop has twice the radius of another. How much more ice cream does it hold?",
+   "options": [
+    "8 times as much",
+    "4 times as much",
+    "2 times as much"
+   ],
+   "answer": 0,
+   "explain": "Volume goes with the cube.",
+   "feedback": [
+    null,
+    "That's how much more wrapper it needs.",
+    "It's bigger in all three directions."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Doubling a cube's size doubles its surface.",
+   "answer": false,
+   "explain": "Surface is area: 2 × 2 = 4 times.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "What does x² run backward to give, at x = 3? (x³ ÷ 3)",
+   "answer": 9,
+   "explain": "27 ÷ 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Why does a small animal lose heat faster for its size than a big one?",
+   "options": [
+    "It has more surface for its volume",
+    "Its blood is colder to begin with",
+    "It has no fat to keep it warm"
+   ],
+   "answer": 0,
+   "explain": "Shrink by half: surface ÷ 4, but volume ÷ 8.",
+   "feedback": [
+    null,
+    "Mammals run at much the same temperature.",
+    "Many small animals have plenty. The geometry works against them."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fair",
+   "type": "scene",
+   "title": "The county fair",
+   "alt": "A fairground with a striped tent and a prize wheel.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 206H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "d": "M40 120L100 60L160 120Z",
+     "color": "coral"
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "d": "M50 120H150Q152 120 152 122V204Q152 206 150 206H50Q48 206 48 204V122Q48 120 50 120Z",
+     "color": "sand"
+    },
+    {
+     "id": "wl",
+     "shape": "path",
+     "d": "M184 126A56 56 0 1 1 296 126A56 56 0 1 1 184 126Z",
+     "color": "slate"
+    },
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M240 126L241.3 76A50 50 0 0 1 282.6 99.9Z",
+     "color": "mint"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M240 126L283.9 102.1A50 50 0 0 1 283.9 149.9Z",
+     "color": "sky"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M240 126L282.6 152.1A50 50 0 0 1 241.3 176Z",
+     "color": "sand"
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "d": "M240 126L238.7 176A50 50 0 0 1 197.4 152.1Z",
+     "color": "lav"
+    },
+    {
+     "id": "w4",
+     "shape": "path",
+     "d": "M240 126L196.1 149.9A50 50 0 0 1 196.1 102.1Z",
+     "color": "leaf"
+    },
+    {
+     "id": "w5",
+     "shape": "path",
+     "d": "M240 126L197.4 99.9A50 50 0 0 1 238.7 76Z",
+     "color": "pink"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "d": "M232 60L248 60L240 78Z",
+     "color": "amber"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M240 182V206",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "games, prizes and claims",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The county fair: a prize wheel, a guess-the-weight stand, a miracle tonic, and a booth taking a poll."
+    },
+    {
+     "md": "Every question uses this unit: counting, probability, false alarms, averages, spread, samples and causes."
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "input",
+   "prompt": "The ice cream stand has 8 flavors and 3 cones. How many one-scoop choices is that?",
+   "answer": 24,
+   "explain": "8 × 3."
+  },
+  {
+   "id": "two-scoops",
+   "type": "input",
+   "prompt": "How many different pairs of flavors can you pick from 8?",
+   "answer": 28,
+   "explain": "8 × 7 ÷ 2.",
+   "mistakes": [
+    {
+     "answer": 56,
+     "feedback": "That counts mint-lemon and lemon-mint separately. Halve it."
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "type": "choice",
+   "prompt": "The wheel has 6 equal wedges, and one wins. What is the chance of winning at least once in 2 spins?",
+   "options": [
+    "$\\dfrac{11}{36}$",
+    "$\\dfrac{2}{6}$",
+    "$\\dfrac{1}{36}$"
+   ],
+   "answer": 0,
+   "explain": "1 − 5/6 × 5/6 = 1 − 25/36.",
+   "feedback": [
+    null,
+    "Adding counts the double win twice.",
+    "That's winning both times."
+   ]
+  },
+  {
+   "id": "worth",
+   "type": "input",
+   "prompt": "The wheel pays \\$9 on one wedge of 6. What is a spin worth on average, in dollars?",
+   "answer": 1.5,
+   "explain": "9 ÷ 6.",
+   "unit": "dollars"
+  },
+  {
+   "id": "cows",
+   "type": "input",
+   "prompt": "Guesses at a pig's weight, in pounds: 180, 190, 200, 210 and 900. What is the median?",
+   "answer": 200,
+   "explain": "The middle of five.",
+   "unit": "pounds"
+  },
+  {
+   "id": "tonic",
+   "type": "choice",
+   "prompt": "“9 of the 10 people who came back for more tonic felt better!” What's the main problem?",
+   "options": [
+    "Those who felt no better didn't come back",
+    "10 people is an odd number",
+    "It should have been 10 of 10"
+   ],
+   "answer": 0,
+   "explain": "The sample picked itself.",
+   "feedback": [
+    null,
+    "Small, yes, but the way they were picked is worse.",
+    "Even a perfect score would prove nothing here."
+   ]
+  },
+  {
+   "id": "poll2",
+   "type": "input",
+   "prompt": "The booth asks 400 people at random. About what is the margin of error, in points? (100 ÷ √400)",
+   "answer": 5,
+   "explain": "√400 = 20.",
+   "review": false,
+   "unit": "points"
+  },
+  {
+   "id": "detector",
+   "type": "choice",
+   "prompt": "A metal detector beeps for every one of the 2 people with a knife, and for 38 others with keys. It beeps for you. The chance you have a knife is…",
+   "options": [
+    "1 in 20",
+    "certain",
+    "1 in 2"
+   ],
+   "answer": 0,
+   "explain": "2 of 40 beeps.",
+   "feedback": [
+    null,
+    "It also beeps for keys.",
+    "38 innocent beeps outnumber the 2."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "In how many orders can 4 riders board a ride one at a time?",
+   "answer": 24,
+   "explain": "4!.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "The chance of rain is 0.2 each day, independently. What is the chance of rain on both days, in percent?",
+   "answer": 4,
+   "explain": "0.2 × 0.2 = 0.04.",
+   "unit": "%",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "On a bell curve, about what share is within 2 SDs of the mean?",
+   "options": [
+    "95%",
+    "68%",
+    "50%"
+   ],
+   "answer": 0,
+   "explain": "And 68% within 1.",
+   "feedback": [
+    null,
+    "That's within 1 SD.",
+    "Half is on each side of the mean."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "What is the mean of 3, 5 and 10?",
+   "answer": 6,
+   "explain": "18 ÷ 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A coin that lands heads four times in a row is due for tails.",
+   "answer": false,
+   "explain": "It has no memory.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A p-value is worked out by assuming that…",
+   "options": [
+    "only luck is at work",
+    "the claim is true",
+    "the sample is huge"
+   ],
+   "answer": 0,
+   "explain": "Then it asks how surprising the data would be.",
+   "feedback": [
+    null,
+    "It starts from the opposite.",
+    "It works for small samples too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "How many pairs are there among 6 people?",
+   "answer": 15,
+   "explain": "6 × 5 ÷ 2.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

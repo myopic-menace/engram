@@ -1,0 +1,753 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "screen",
+   "type": "scene",
+   "title": "65 inches of what?",
+   "alt": "A wide TV with a line from corner to corner marked 65 inches.",
+   "items": [
+    {
+     "id": "fr",
+     "shape": "path",
+     "d": "M60 42H280Q288 42 288 50V170Q288 178 280 178H60Q52 178 52 170V50Q52 42 60 42Z",
+     "color": "slate"
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "d": "M62 48H278Q282 48 282 52V168Q282 172 278 172H62Q58 172 58 168V52Q58 48 62 48Z",
+     "color": "ink"
+    },
+    {
+     "id": "dg",
+     "shape": "path",
+     "d": "M60 170L280 50",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 150,
+     "y": 96,
+     "text": "65 inches",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "d": "M120 178V196M220 178V196",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A “65-inch” TV isn't 65 inches wide. The number is its **diagonal**, corner to corner."
+    },
+    {
+     "md": "Your shelf is 60 inches wide. Will the TV fit? You need the width, and the box only gives you the diagonal.",
+     "set": {
+      "wt": {
+       "text": "how wide?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "squares",
+   "type": "scene",
+   "title": "Squares on the sides",
+   "alt": "A right triangle with sides 3, 4 and 5. The squares on the short sides hold 9 and 16 cells, and the square on the long side holds 25.",
+   "items": [
+    {
+     "id": "s3",
+     "shape": "path",
+     "d": "M91 99H102.7Q104.7 99 104.7 101V112.7Q104.7 114.7 102.7 114.7H91Q89 114.7 89 112.7V101Q89 99 91 99ZM108.7 99H120.3Q122.3 99 122.3 101V112.7Q122.3 114.7 120.3 114.7H108.7Q106.7 114.7 106.7 112.7V101Q106.7 99 108.7 99ZM126.3 99H138Q140 99 140 101V112.7Q140 114.7 138 114.7H126.3Q124.3 114.7 124.3 112.7V101Q124.3 99 126.3 99ZM91 116.7H102.7Q104.7 116.7 104.7 118.7V130.3Q104.7 132.3 102.7 132.3H91Q89 132.3 89 130.3V118.7Q89 116.7 91 116.7ZM108.7 116.7H120.3Q122.3 116.7 122.3 118.7V130.3Q122.3 132.3 120.3 132.3H108.7Q106.7 132.3 106.7 130.3V118.7Q106.7 116.7 108.7 116.7ZM126.3 116.7H138Q140 116.7 140 118.7V130.3Q140 132.3 138 132.3H126.3Q124.3 132.3 124.3 130.3V118.7Q124.3 116.7 126.3 116.7ZM91 134.3H102.7Q104.7 134.3 104.7 136.3V148Q104.7 150 102.7 150H91Q89 150 89 148V136.3Q89 134.3 91 134.3ZM108.7 134.3H120.3Q122.3 134.3 122.3 136.3V148Q122.3 150 120.3 150H108.7Q106.7 150 106.7 148V136.3Q106.7 134.3 108.7 134.3ZM126.3 134.3H138Q140 134.3 140 136.3V148Q140 150 138 150H126.3Q124.3 150 124.3 148V136.3Q124.3 134.3 126.3 134.3Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "s4",
+     "shape": "path",
+     "d": "M142 150H153.5Q155.5 150 155.5 152V163.5Q155.5 165.5 153.5 165.5H142Q140 165.5 140 163.5V152Q140 150 142 150ZM159.5 150H171Q173 150 173 152V163.5Q173 165.5 171 165.5H159.5Q157.5 165.5 157.5 163.5V152Q157.5 150 159.5 150ZM177 150H188.5Q190.5 150 190.5 152V163.5Q190.5 165.5 188.5 165.5H177Q175 165.5 175 163.5V152Q175 150 177 150ZM194.5 150H206Q208 150 208 152V163.5Q208 165.5 206 165.5H194.5Q192.5 165.5 192.5 163.5V152Q192.5 150 194.5 150ZM142 167.5H153.5Q155.5 167.5 155.5 169.5V181Q155.5 183 153.5 183H142Q140 183 140 181V169.5Q140 167.5 142 167.5ZM159.5 167.5H171Q173 167.5 173 169.5V181Q173 183 171 183H159.5Q157.5 183 157.5 181V169.5Q157.5 167.5 159.5 167.5ZM177 167.5H188.5Q190.5 167.5 190.5 169.5V181Q190.5 183 188.5 183H177Q175 183 175 181V169.5Q175 167.5 177 167.5ZM194.5 167.5H206Q208 167.5 208 169.5V181Q208 183 206 183H194.5Q192.5 183 192.5 181V169.5Q192.5 167.5 194.5 167.5ZM142 185H153.5Q155.5 185 155.5 187V198.5Q155.5 200.5 153.5 200.5H142Q140 200.5 140 198.5V187Q140 185 142 185ZM159.5 185H171Q173 185 173 187V198.5Q173 200.5 171 200.5H159.5Q157.5 200.5 157.5 198.5V187Q157.5 185 159.5 185ZM177 185H188.5Q190.5 185 190.5 187V198.5Q190.5 200.5 188.5 200.5H177Q175 200.5 175 198.5V187Q175 185 177 185ZM194.5 185H206Q208 185 208 187V198.5Q208 200.5 206 200.5H194.5Q192.5 200.5 192.5 198.5V187Q192.5 185 194.5 185ZM142 202.5H153.5Q155.5 202.5 155.5 204.5V216Q155.5 218 153.5 218H142Q140 218 140 216V204.5Q140 202.5 142 202.5ZM159.5 202.5H171Q173 202.5 173 204.5V216Q173 218 171 218H159.5Q157.5 218 157.5 216V204.5Q157.5 202.5 159.5 202.5ZM177 202.5H188.5Q190.5 202.5 190.5 204.5V216Q190.5 218 188.5 218H177Q175 218 175 216V204.5Q175 202.5 177 202.5ZM194.5 202.5H206Q208 202.5 208 204.5V216Q208 218 206 218H194.5Q192.5 218 192.5 216V204.5Q192.5 202.5 194.5 202.5Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s5",
+     "shape": "path",
+     "d": "M142.2 98.7L153.3 107L161.6 95.9L150.5 87.6ZM152.4 85.1L163.5 93.4L171.8 82.3L160.7 74ZM162.6 71.5L173.7 79.8L182 68.7L170.9 60.4ZM172.8 57.9L183.9 66.2L192.2 55.1L181.1 46.8ZM183 44.3L194.1 52.6L202.4 41.5L191.3 33.2ZM155.8 108.9L166.9 117.2L175.2 106.1L164.1 97.8ZM166 95.3L177.1 103.6L185.4 92.5L174.3 84.2ZM176.2 81.7L187.3 90L195.6 78.9L184.5 70.6ZM186.4 68.1L197.5 76.4L205.8 65.3L194.7 57ZM196.6 54.5L207.7 62.8L216 51.7L204.9 43.4ZM169.4 119.1L180.5 127.4L188.8 116.3L177.7 108ZM179.6 105.5L190.7 113.8L199 102.7L187.9 94.4ZM189.8 91.9L200.9 100.2L209.2 89.1L198.1 80.8ZM200 78.3L211.1 86.6L219.4 75.5L208.3 67.2ZM210.2 64.7L221.3 73L229.6 61.9L218.5 53.6ZM183 129.3L194.1 137.6L202.4 126.5L191.3 118.2ZM193.2 115.7L204.3 124L212.6 112.9L201.5 104.6ZM203.4 102.1L214.5 110.4L222.8 99.3L211.7 91ZM213.6 88.5L224.7 96.8L233 85.7L221.9 77.4ZM223.8 74.9L234.9 83.2L243.2 72.1L232.1 63.8ZM196.6 139.5L207.7 147.8L216 136.7L204.9 128.4ZM206.8 125.9L217.9 134.2L226.2 123.1L215.1 114.8ZM217 112.3L228.1 120.6L236.4 109.5L225.3 101.2ZM227.2 98.7L238.3 107L246.6 95.9L235.5 87.6ZM237.4 85.1L248.5 93.4L256.8 82.3L245.7 74Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "d": "M140 99L140 150L208 150Z",
+     "color": "white",
+     "line": 3.5
+    },
+    {
+     "id": "ra",
+     "shape": "path",
+     "d": "M140 139H151V150",
+     "color": "white",
+     "line": 1.5
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 128,
+     "y": 129,
+     "text": "3",
+     "size": 15
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 174,
+     "y": 167,
+     "text": "4",
+     "size": 15
+    },
+    {
+     "id": "t5",
+     "shape": "text",
+     "x": 184,
+     "y": 118,
+     "text": "5",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 80,
+     "y": 129,
+     "text": "9",
+     "size": 16,
+     "color": "sky",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 218,
+     "y": 190,
+     "text": "16",
+     "size": 16,
+     "color": "sand",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "n5",
+     "shape": "text",
+     "x": 264,
+     "y": 62,
+     "text": "25",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cut the screen along its diagonal and you get a **right triangle**: one corner is square, 90°. Here's a small one, with sides 3, 4 and 5."
+    },
+    {
+     "md": "Build a square on each short side. They hold 3 × 3 = 9 cells and 4 × 4 = 16 cells.",
+     "set": {
+      "s3": {
+       "o": 1
+      },
+      "s4": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      },
+      "t3": {
+       "o": 0
+      },
+      "t4": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Now the long side: 5 × 5 = 25 cells. And 9 + 16 = **25**. The two small squares exactly fill the big one.",
+     "set": {
+      "s5": {
+       "o": 1
+      },
+      "n5": {
+       "o": 1
+      },
+      "t5": {
+       "o": 0
+      },
+      "r": {
+       "text": "9 + 16 = 25"
+      }
+     }
+    },
+    {
+     "md": "That works for **every** right triangle. It's the **Pythagorean theorem**: a² + b² = c², where c is the longest side, opposite the square corner.",
+     "set": {
+      "r": {
+       "text": "a² + b² = c²"
+      }
+     },
+     "more": "Put four copies of the triangle inside a square whose side is a + b. Arranged one way they leave a tilted square, c². Slide them another way and they leave two squares, a² and b². Same big square, same four triangles, so the leftovers are equal.",
+     "ask": "Why does it always work?"
+    }
+   ]
+  },
+  {
+   "id": "hyp",
+   "type": "input",
+   "prompt": "A right triangle has short sides of 6 and 8. How long is its longest side?",
+   "answer": 10,
+   "explain": "6² + 8² = 36 + 64 = 100, and 10 × 10 = 100.",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "That adds the sides. Add their **squares**, then find the number whose square that is."
+    },
+    {
+     "answer": 100,
+     "feedback": "That's c². Which number times itself makes 100?"
+    }
+   ]
+  },
+  {
+   "id": "where-c",
+   "type": "choice",
+   "prompt": "In a² + b² = c², which side is c?",
+   "options": [
+    "The one opposite the square corner",
+    "The one along the bottom",
+    "Either of the short ones"
+   ],
+   "answer": 0,
+   "explain": "c is always the longest side, across from the 90° corner. It's called the **hypotenuse**.",
+   "feedback": [
+    null,
+    "The triangle can be turned any way up. c is set by the square corner.",
+    "The short sides are a and b, in either order."
+   ],
+   "review": false
+  },
+  {
+   "id": "missing",
+   "type": "scene",
+   "title": "Working back to a short side",
+   "alt": "Working for a 50-inch TV that is 30 inches tall: w squared is 2,500 minus 900, which is 1,600, so w is 40.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 97.9,
+     "y": 40,
+     "text": "30",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 123.7,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 138.3,
+     "y": 40,
+     "text": "+ w",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd3",
+     "shape": "text",
+     "x": 173.6,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd4",
+     "shape": "text",
+     "x": 188.2,
+     "y": 40,
+     "text": "= 50",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd5",
+     "shape": "text",
+     "x": 233.8,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 80.2,
+     "y": 88,
+     "text": "900 + w",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 157.1,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 171.4,
+     "y": 88,
+     "text": "= 2,500",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 142.3,
+     "y": 126,
+     "text": "w",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 157.1,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 171.4,
+     "y": 126,
+     "text": "= 1,600",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 150.7,
+     "y": 164,
+     "text": "w",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 171.4,
+     "y": 164,
+     "text": "= 40",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with an older, squarer 50-inch TV that's 30 inches tall. The diagonal is the longest side, so 30² + w² = 50²."
+    },
+    {
+     "md": "Take 900 from both sides: w² = **1,600**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1l1": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Which number times itself makes 1,600? That's its **square root**: 40 × 40 = 1,600. The old TV is **40 inches** wide.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "leg",
+   "type": "input",
+   "prompt": "A right triangle's longest side is 13, and one short side is 5. How long is the other short side?",
+   "answer": 12,
+   "explain": "13² − 5² = 169 − 25 = 144, and 12 × 12 = 144.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "Subtract the squares, not the sides: 169 − 25."
+    },
+    {
+     "answer": 144,
+     "feedback": "That's the square. Take its square root."
+    }
+   ]
+  },
+  {
+   "id": "wide",
+   "type": "scene",
+   "title": "Back to the shelf",
+   "alt": "The 65-inch TV drawn to scale: 57 inches wide and 32 inches tall, on a 60-inch shelf.",
+   "items": [
+    {
+     "id": "fr",
+     "shape": "path",
+     "d": "M64 52H276Q284 52 284 60V172Q284 180 276 180H64Q56 180 56 172V60Q56 52 64 52Z",
+     "color": "slate"
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "d": "M65 57H275Q279 57 279 61V171Q279 175 275 175H65Q61 175 61 171V61Q61 57 65 57Z",
+     "color": "ink"
+    },
+    {
+     "id": "dg",
+     "shape": "path",
+     "d": "M63 173L277 59",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 150,
+     "y": 100,
+     "text": "65",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 170,
+     "y": 170,
+     "text": "about 57",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 276,
+     "y": 122,
+     "text": "about 32",
+     "size": 15,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M53 184H287Q290 184 290 187V191Q290 194 287 194H53Q50 194 50 191V187Q50 184 53 184Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "60-inch shelf",
+     "size": 14,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "3,249 + 1,024 = 4,273 ≈ 65²",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Today's TVs are wider: 16 across for every 9 up. For a 65-inch screen that's about **57 by 32** inches. Check: 57² + 32² is 4,273, and 65² is 4,225."
+    },
+    {
+     "md": "So the screen fits your 60-inch shelf, with an inch and a half to spare at each end.",
+     "set": {
+      "sh": {
+       "o": 1
+      },
+      "st": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ladder",
+   "type": "graph",
+   "md": "A 13-foot ladder leans on a wall. Slide its foot out from the wall. **Set it so the top touches exactly 12 feet up.**",
+   "x": [
+    -1.4,
+    15.4
+   ],
+   "y": [
+    -1.6,
+    14.6
+   ],
+   "gridX": 2,
+   "gridY": 2,
+   "xLabel": "feet",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "d",
+     "label": "foot",
+     "min": 1,
+     "max": 12,
+     "value": 9
+    }
+   ],
+   "plots": [
+    {
+     "expr": "sqrt(169-d^2)*(1-x/d)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "d"
+     ],
+     "width": 4
+    }
+   ],
+   "points": [
+    {
+     "x": "0",
+     "y": "sqrt(169-d^2)",
+     "color": "#FFD98F",
+     "label": "top"
+    },
+    {
+     "x": "d",
+     "y": "0",
+     "color": "#FFD98F",
+     "drag": "d"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "foot out",
+     "expr": "d",
+     "digits": 1,
+     "unit": "ft"
+    },
+    {
+     "label": "top",
+     "expr": "sqrt(169-d^2)",
+     "digits": 1,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "sqrt(169-d^2)",
+    "equals": 12,
+    "tolerance": 0.05,
+    "text": "Top at 12 feet"
+   },
+   "explain": "With the foot 5 feet out: 5² + 12² = 25 + 144 = 169 = 13²."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In a right triangle, the squares of the two {{short}} sides add up to the square of the {{longest}} side. To get back from a square to a length, take the {{square root}}.",
+   "distractors": [
+    "half",
+    "equal"
+   ],
+   "explain": "a² + b² = c².",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does a 65-inch TV fit on a 60-inch shelf?",
+   "options": [
+    "65 is the diagonal; the width is only about 57 inches",
+    "The frame isn't counted, so it's 5 inches smaller",
+    "Makers round the size up"
+   ],
+   "answer": 0,
+   "explain": "The diagonal is always longer than either side.",
+   "feedback": [
+    null,
+    "A thin frame adds a little. The big difference is diagonal against width.",
+    "It's measured honestly, but corner to corner."
+   ],
+   "review": false,
+   "label": "Back to the shelf"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A right triangle has short sides 3 and 4. How long is the longest side?",
+   "answer": 5,
+   "explain": "9 + 16 = 25 = 5².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "You walk 9 blocks east and 12 blocks north. How many blocks is it back in a straight line?",
+   "answer": 15,
+   "explain": "81 + 144 = 225, and 15 × 15 = 225.",
+   "unit": "blocks",
+   "mistakes": [
+    {
+     "answer": 21,
+     "feedback": "That's the walk along the streets. Straight across: add the squares."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A carpenter marks 3 feet along one wall and 4 feet along the next. The marks are exactly 5 feet apart. What does that prove?",
+   "options": [
+    "The corner is a true 90°",
+    "The walls are the same length",
+    "The floor is level"
+   ],
+   "answer": 0,
+   "explain": "3² + 4² = 5² only happens when the corner is square.",
+   "feedback": [
+    null,
+    "The marks say nothing about where the walls end.",
+    "Level is a different question. This tests the corner."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A right triangle's longest side is 10 and one short side is 6. How long is the other?",
+   "answer": 8,
+   "explain": "100 − 36 = 64 = 8².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "In a right triangle, the longest side equals the two short sides added together.",
+   "answer": false,
+   "explain": "The **squares** add. 3 + 4 is 7, but the long side is 5: cutting the corner is shorter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "How far is the point (8, 6) from the origin?",
+   "answer": 10,
+   "explain": "8 across and 6 up are the short sides: 64 + 36 = 100 = 10².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which of these could be the sides of a right triangle?",
+   "options": [
+    "5, 12, 13",
+    "4, 5, 6",
+    "5, 5, 10"
+   ],
+   "answer": 0,
+   "explain": "25 + 144 = 169 = 13².",
+   "feedback": [
+    null,
+    "16 + 25 = 41, and 6² is 36.",
+    "25 + 25 = 50, and 10² is 100."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

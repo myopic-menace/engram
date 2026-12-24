@@ -1,0 +1,680 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pizza",
+   "type": "scene",
+   "title": "Pick any two",
+   "alt": "A pizza and a list of five toppings.",
+   "items": [
+    {
+     "id": "cr",
+     "shape": "ball",
+     "x": 104,
+     "y": 118,
+     "r": 78,
+     "color": "sand"
+    },
+    {
+     "id": "pp",
+     "shape": "dots",
+     "at": [
+      [
+       84,
+       90
+      ],
+      [
+       124,
+       84
+      ],
+      [
+       70,
+       128
+      ],
+      [
+       110,
+       122
+      ],
+      [
+       142,
+       118
+      ],
+      [
+       92,
+       160
+      ],
+      [
+       128,
+       156
+      ]
+     ],
+     "n": 7,
+     "r": 9,
+     "color": "coral"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 214,
+     "y": 62,
+     "text": "pepperoni",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 214,
+     "y": 90,
+     "text": "mushroom",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 214,
+     "y": 118,
+     "text": "olive",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 214,
+     "y": 146,
+     "text": "onion",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 214,
+     "y": 174,
+     "text": "pepper",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Five toppings. You may pick **two** different ones."
+    },
+    {
+     "md": "5 choices, then 4: that's 20. But is it? Pepperoni-then-olive is the same pizza as olive-then-pepperoni.",
+     "set": {
+      "r": {
+       "text": "5 × 4 = 20 … or fewer?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pairs",
+   "type": "scene",
+   "title": "Every pair, twice",
+   "alt": "Five dots with a line between every two of them: ten lines, one for each pair.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M170 38L249.9 96M170 38L219.4 190M170 38L120.6 190M170 38L90.1 96",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M249.9 96L219.4 190M249.9 96L120.6 190M249.9 96L90.1 96M219.4 190L120.6 190M219.4 190L90.1 96M120.6 190L90.1 96",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 170,
+     "y": 38,
+     "r": 14,
+     "color": "coral"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 249.9,
+     "y": 96,
+     "r": 14,
+     "color": "sand"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 219.4,
+     "y": 190,
+     "r": 14,
+     "color": "leaf"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 120.6,
+     "y": 190,
+     "r": 14,
+     "color": "lav"
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 90.1,
+     "y": 96,
+     "r": 14,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Let each dot be a topping, and each line a two-topping pizza. This one can pair with 4 others."
+    },
+    {
+     "md": "5 dots × 4 lines each is 20 ends. But every line has **two** ends, so it got counted twice. There are 20 ÷ 2 = **10** pizzas.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "r": {
+       "text": "5 × 4 ÷ 2 = 10"
+      }
+     }
+    },
+    {
+     "md": "When order doesn't matter, count as if it did, then **divide by the repeats**. A choice where order doesn't matter is a **combination**."
+    }
+   ]
+  },
+  {
+   "id": "handshakes",
+   "type": "input",
+   "prompt": "{=n} people all shake hands with each other once. How many handshakes?",
+   "answer": "=n*(n-1)/2",
+   "explain": "{=n} × {=n-1} ÷ 2 = {=n*(n-1)/2}.",
+   "vars": {
+    "n": [
+     6,
+     8,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n*(n-1)",
+     "feedback": "Each handshake has two people in it, so that counts it twice. Halve it."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "scene",
+   "title": "Pick three",
+   "alt": "Working: choosing 3 of 5 in order gives 5 × 4 × 3 = 60. Each set of 3 appears in 3 × 2 × 1 = 6 orders. So there are 10 sets.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 86.6,
+     "y": 40,
+     "text": "3 toppings from 5",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 62.2,
+     "y": 88,
+     "text": "in order",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 88,
+     "text": "→ 5 × 4 × 3 = 60",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 61.1,
+     "y": 126,
+     "text": "each set",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 126,
+     "text": "→ 3 × 2 × 1 = 6 orders",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 76.4,
+     "y": 164,
+     "text": "pizzas",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 131.8,
+     "y": 164,
+     "text": "→ 60 ÷ 6 = 10",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now pick **three**. In order, there are 5 × 4 × 3 = 60 ways."
+    },
+    {
+     "md": "But any three toppings can be put in 3 × 2 × 1 = **6** orders, and they're all the same pizza.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So divide by 6: **10** pizzas. It's written “5 choose 3”.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "10 again! Picking the 3 to put **on** is the same as picking the 2 to leave **off**."
+    }
+   ]
+  },
+  {
+   "id": "team",
+   "type": "input",
+   "prompt": "How many teams of 3 can you pick from 6 people?",
+   "answer": 20,
+   "explain": "6 × 5 × 4 = 120, and each team turns up in 6 orders: 120 ÷ 6 = 20.",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "That counts the same team in every order. Divide by 3 × 2 × 1."
+    },
+    {
+     "answer": 60,
+     "feedback": "Three people have 6 orders, not 2."
+    }
+   ]
+  },
+  {
+   "id": "order-matters",
+   "type": "choice",
+   "prompt": "For which of these does the **order** matter?",
+   "options": [
+    "Digits of a PIN",
+    "Toppings on a pizza",
+    "Cards in your hand"
+   ],
+   "answer": 0,
+   "explain": "1234 and 4321 are different codes.",
+   "feedback": [
+    null,
+    "Olive and onion is the same as onion and olive.",
+    "You hold the same hand however they were dealt."
+   ]
+  },
+  {
+   "id": "any",
+   "type": "scene",
+   "title": "As many as you like",
+   "alt": "Five toppings, each with a yes or no: 2 × 2 × 2 × 2 × 2 is 32 pizzas.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 46,
+     "y": 84,
+     "r": 20,
+     "color": "coral"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 46,
+     "y": 126,
+     "text": "pep",
+     "size": 13
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 46,
+     "y": 152,
+     "text": "yes/no",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 108,
+     "y": 84,
+     "r": 20,
+     "color": "sand"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 108,
+     "y": 126,
+     "text": "mush",
+     "size": 13
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 108,
+     "y": 152,
+     "text": "yes/no",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 170,
+     "y": 84,
+     "r": 20,
+     "color": "leaf"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 126,
+     "text": "olive",
+     "size": 13
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 152,
+     "text": "yes/no",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 232,
+     "y": 84,
+     "r": 20,
+     "color": "lav"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 232,
+     "y": 126,
+     "text": "onion",
+     "size": 13
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 232,
+     "y": 152,
+     "text": "yes/no",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 294,
+     "y": 84,
+     "r": 20,
+     "color": "mint"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 294,
+     "y": 126,
+     "text": "pepper",
+     "size": 13
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 294,
+     "y": 152,
+     "text": "yes/no",
+     "size": 13,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 208,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "What if you may have **any** number of toppings, from none to all five?"
+    },
+    {
+     "md": "Don't count pizzas. Ask about each topping: on, or off? That's 2 choices, five times over: 2 × 2 × 2 × 2 × 2 = **32**.",
+     "set": {
+      "n0": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "n3": {
+       "o": 1
+      },
+      "n4": {
+       "o": 1
+      },
+      "r": {
+       "text": "2⁵ = 32 pizzas"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "burger",
+   "type": "input",
+   "prompt": "A burger bar offers 6 extras, and each can be on or off. How many different burgers are there?",
+   "answer": 64,
+   "explain": "2⁶ = 64.",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "Two choices, six times over: 2 × 2 × 2 × 2 × 2 × 2."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "If order doesn't matter, count as if it did, then {{divide}} by the number of {{orders}} each group can be put in. For pairs, that means {{halve}} it.",
+   "distractors": [
+    "multiply",
+    "double"
+   ],
+   "explain": "Same group, counted several times.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Five toppings, pick two different ones. How many pizzas?",
+   "options": [
+    "10",
+    "20",
+    "25"
+   ],
+   "answer": 0,
+   "explain": "5 × 4 ÷ 2.",
+   "feedback": [
+    null,
+    "That counts olive-onion and onion-olive as two pizzas.",
+    "That allows double olive, and counts most pairs twice."
+   ],
+   "review": false,
+   "label": "Back to the pizza"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Each of 5 teams plays every other team once. How many games?",
+   "answer": 10,
+   "explain": "5 × 4 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "How many ways can you choose 2 movies from 7?",
+   "answer": 21,
+   "explain": "7 × 6 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Choosing 8 people from 10 to come along gives as many options as…",
+   "options": [
+    "choosing 2 to stay home",
+    "choosing 5 to come",
+    "putting 8 in order"
+   ],
+   "answer": 0,
+   "explain": "Each choice of 8 leaves out exactly 2.",
+   "feedback": [
+    null,
+    "That's 252 ways, against 45.",
+    "Order doesn't matter here."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "3 light switches, each on or off. How many settings?",
+   "answer": 8,
+   "explain": "2 × 2 × 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A president and a vice president from 10 people. How many ways?",
+   "options": [
+    "90",
+    "45",
+    "100"
+   ],
+   "answer": 0,
+   "explain": "The jobs differ, so order matters: 10 × 9.",
+   "feedback": [
+    null,
+    "That's for two equal seats.",
+    "One person can't hold both."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Choosing 3 from 5 and choosing 2 from 5 give the same count.",
+   "answer": true,
+   "explain": "Picking 3 is the same as leaving out 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "There are 4 friends in a chat. How many different pairs are there?",
+   "answer": 6,
+   "explain": "4 × 3 ÷ 2.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

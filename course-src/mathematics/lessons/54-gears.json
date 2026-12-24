@@ -1,0 +1,654 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bike",
+   "type": "scene",
+   "title": "One turn of the pedals",
+   "alt": "A bike's large front gear with 40 teeth, joined by a chain to a small rear gear with 20 teeth, on a wheel.",
+   "items": [
+    {
+     "id": "wh",
+     "shape": "path",
+     "d": "M174 124A74 74 0 1 1 322 124A74 74 0 1 1 174 124Z",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "ch",
+     "shape": "path",
+     "d": "M92 86L248 103M92 162L248 145",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 92,
+     "y": 124,
+     "d": "M41 0L40.9 3.2L33.6 5.3L33.1 7.9L39 12.7L37.9 15.7L30.3 15.4L29 17.8L33.2 24.1L31.2 26.6L24 24L22.1 25.9L24.1 33.2L21.4 35L15.4 30.3L13 31.4L12.7 39L9.6 39.9L5.3 33.6L2.7 33.9L0 41L-3.2 40.9L-5.3 33.6L-7.9 33.1L-12.7 39L-15.7 37.9L-15.4 30.3L-17.8 29L-24.1 33.2L-26.6 31.2L-24 24L-25.9 22.1L-33.2 24.1L-35 21.4L-30.3 15.4L-31.4 13L-39 12.7L-39.9 9.6L-33.6 5.3L-33.9 2.7L-41 0L-40.9 -3.2L-33.6 -5.3L-33.1 -7.9L-39 -12.7L-37.9 -15.7L-30.3 -15.4L-29 -17.8L-33.2 -24.1L-31.2 -26.6L-24 -24L-22.1 -25.9L-24.1 -33.2L-21.4 -35L-15.4 -30.3L-13 -31.4L-12.7 -39L-9.6 -39.9L-5.3 -33.6L-2.7 -33.9L0 -41L3.2 -40.9L5.3 -33.6L7.9 -33.1L12.7 -39L15.7 -37.9L15.4 -30.3L17.8 -29L24.1 -33.2L26.6 -31.2L24 -24L25.9 -22.1L33.2 -24.1L35 -21.4L30.3 -15.4L31.4 -13L39 -12.7L39.9 -9.6L33.6 -5.3L33.9 -2.7Z",
+     "color": "mint"
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 248,
+     "y": 124,
+     "d": "M23 0L22.7 3.6L15.2 4.9L14.3 7.3L18.6 13.5L16.3 16.3L9.4 12.9L7.3 14.3L7.1 21.9L3.6 22.7L0 16L-2.5 15.8L-7.1 21.9L-10.4 20.5L-9.4 12.9L-11.3 11.3L-18.6 13.5L-20.5 10.4L-15.2 4.9L-15.8 2.5L-23 0L-22.7 -3.6L-15.2 -4.9L-14.3 -7.3L-18.6 -13.5L-16.3 -16.3L-9.4 -12.9L-7.3 -14.3L-7.1 -21.9L-3.6 -22.7L0 -16L2.5 -15.8L7.1 -21.9L10.4 -20.5L9.4 -12.9L11.3 -11.3L18.6 -13.5L20.5 -10.4L15.2 -4.9L15.8 -2.5Z",
+     "color": "sky"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 92,
+     "y": 129,
+     "text": "40",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 248,
+     "y": 129,
+     "text": "20",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On a bike, the front gear has **40 teeth** and the back one **20**. The back wheel is fixed to the back gear."
+    },
+    {
+     "md": "Turn the pedals, the chain turns the gear, the gear turns the wheel, and the wheel rolls you along. How far does one turn of the pedals take you?",
+     "set": {
+      "r": {
+       "text": "pedals → gear → road"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "Rates along a chain multiply",
+   "alt": "Three boxes in a chain: pedals, wheel, road. Each pedal turn gives 2 wheel turns; each wheel turn gives 7 feet; so each pedal turn gives 14 feet.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M24 84H92Q102 84 102 94V122Q102 132 92 132H24Q14 132 14 122V94Q14 84 24 84Z",
+     "color": "mint"
+    },
+    {
+     "id": "c0t",
+     "shape": "text",
+     "x": 58,
+     "y": 113.8,
+     "text": "pedals",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M136 84H204Q214 84 214 94V122Q214 132 204 132H136Q126 132 126 122V94Q126 84 136 84Z",
+     "color": "sky"
+    },
+    {
+     "id": "c1t",
+     "shape": "text",
+     "x": 170,
+     "y": 113.8,
+     "text": "wheel",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M248 84H316Q326 84 326 94V122Q326 132 316 132H248Q238 132 238 122V94Q238 84 248 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "c2t",
+     "shape": "text",
+     "x": 282,
+     "y": 113.8,
+     "text": "road",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 104,
+     "y": 108,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 216,
+     "y": 108,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 113,
+     "y": 66,
+     "text": "× 2",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 225,
+     "y": 66,
+     "text": "× 7 ft",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each pedal turn pulls 40 teeth of chain. That's two turns of a 20-tooth gear: the wheel turns **2** times per pedal turn.",
+     "set": {
+      "t0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Each wheel turn rolls you about **7 feet**.",
+     "set": {
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So one pedal turn is 2 × 7 = **14 feet**. Rates along a chain don't add. They **multiply**.",
+     "set": {
+      "r": {
+       "text": "2 × 7 = 14 feet per pedal turn"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bike2",
+   "type": "input",
+   "prompt": "In a harder gear, each pedal turn gives {=a} wheel turns, and each wheel turn is 7 feet. How far does one pedal turn take you?",
+   "answer": "=7*a",
+   "explain": "{=a} × 7 = {=7*a}.",
+   "vars": {
+    "a": [
+     3,
+     4
+    ]
+   },
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": "=7+a",
+     "feedback": "Every one of those wheel turns is worth 7 feet, so multiply."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "type": "input",
+   "prompt": "A machine makes 5 parts a minute, and each part earns \\$3. How many dollars a minute is that?",
+   "answer": 15,
+   "explain": "5 × 3 = 15.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "inside",
+   "type": "scene",
+   "title": "A function inside a function",
+   "alt": "The function (3x + 1) squared, shown as two stages. The inner stage triples x and adds 1; the outer stage squares the result.",
+   "items": [
+    {
+     "id": "h0",
+     "shape": "text",
+     "x": 109.3,
+     "y": 44,
+     "text": "y = (3x + 1)",
+     "size": 22,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 222,
+     "y": 35.2,
+     "text": "2",
+     "size": 13.6,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M24 84H92Q102 84 102 94V122Q102 132 92 132H24Q14 132 14 122V94Q14 84 24 84Z",
+     "color": "mint"
+    },
+    {
+     "id": "c0t",
+     "shape": "text",
+     "x": 58,
+     "y": 113.4,
+     "text": "x",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M136 84H204Q214 84 214 94V122Q214 132 204 132H136Q126 132 126 122V94Q126 84 136 84Z",
+     "color": "sky"
+    },
+    {
+     "id": "c1t",
+     "shape": "text",
+     "x": 170,
+     "y": 113.4,
+     "text": "3x + 1",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M248 84H316Q326 84 326 94V122Q326 132 316 132H248Q238 132 238 122V94Q238 84 248 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "c2t",
+     "shape": "text",
+     "x": 282,
+     "y": 113.4,
+     "text": "square it",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 104,
+     "y": 108,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 216,
+     "y": 108,
+     "to": [
+      18,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 113,
+     "y": 160,
+     "text": "rate 3",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 236,
+     "y": 160,
+     "text": "rate 2 × (inside)",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 19,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plenty of functions are chains too. In (3x + 1)², x goes into 3x + 1, and that result gets squared."
+    },
+    {
+     "md": "The inside changes at **3** for each 1 of x.",
+     "set": {
+      "t0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Squaring something changes at **2 × that something**: 2(3x + 1).",
+     "set": {
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Multiply along the chain: 2(3x + 1) × 3 = **6(3x + 1)**. This is the **chain rule**: the outside's rate times the inside's rate.",
+     "set": {
+      "r": {
+       "text": "slope = 2(3x + 1) × 3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chain1",
+   "type": "choice",
+   "prompt": "What is the derivative of (5x + 2)²?",
+   "options": [
+    "2(5x + 2) × 5",
+    "2(5x + 2)",
+    "2 × 5x"
+   ],
+   "answer": 0,
+   "explain": "Outside: 2 × the inside. Inside: 5. Multiply them.",
+   "feedback": [
+    null,
+    "That's only the outside's rate. The inside changes at 5 per x.",
+    "Keep the whole inside, then multiply by its rate, 5."
+   ]
+  },
+  {
+   "id": "chain2",
+   "type": "input",
+   "prompt": "The derivative of (2x + 1)³ is 3(2x + 1)² × 2. What is the slope at x = 1?",
+   "answer": 54,
+   "explain": "The inside is 3: 3 × 9 × 2 = 54.",
+   "mistakes": [
+    {
+     "answer": 27,
+     "feedback": "Don't forget the inside's own rate: times 2."
+    }
+   ]
+  },
+  {
+   "id": "spill",
+   "type": "scene",
+   "title": "Rates you can't see directly",
+   "alt": "A round oil slick with its radius growing 2 feet a minute. Its area, pi r squared, grows at 2 pi r times 2.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 96,
+     "y": 124,
+     "r": 56,
+     "color": "slate"
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "d": "M96 124H152",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 122,
+     "y": 118,
+     "text": "r",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 176,
+     "y": 74,
+     "text": "area = πr²",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 176,
+     "y": 106,
+     "text": "its rate: 2πr × r′",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 176,
+     "y": 138,
+     "text": "r = 10, r′ = 2:",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 176,
+     "y": 170,
+     "text": "2π × 10 × 2 = 40π",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "An oil slick spreads in a circle, its radius growing **2 feet a minute**. How fast is the **area** growing? Area depends on the radius, and the radius on time: a chain."
+    },
+    {
+     "md": "Area πr² changes at 2πr per foot of radius. The radius changes at r′ feet a minute. Multiply.",
+     "set": {
+      "l1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "When the radius is 10 feet: 2π × 10 × 2 = 40π, about **126 square feet** a minute. The same steady spread covers more each minute, because the rim is longer.",
+     "set": {
+      "l2": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "slick",
+   "type": "choice",
+   "prompt": "The slick's radius keeps growing 2 feet a minute. When the radius is 20 feet instead of 10, the area is growing…",
+   "options": [
+    "twice as fast",
+    "just as fast",
+    "four times as fast"
+   ],
+   "answer": 0,
+   "explain": "2πr × 2: double r and the rate doubles.",
+   "feedback": [
+    null,
+    "The rim is longer now, so each foot outward covers more.",
+    "The area itself is 4 times as big. Its rate goes with r, not r²."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Chain rule: when one thing drives another, their rates {{multiply}}. For a function inside a function: the {{outside}}'s rate × the {{inside}}'s rate.",
+   "distractors": [
+    "add",
+    "area"
+   ],
+   "explain": "Pedals, wheel, road.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "40 teeth in front, 20 behind, 7 feet per wheel turn. How far does one pedal turn take you?",
+   "options": [
+    "14 feet",
+    "9 feet",
+    "3.5 feet"
+   ],
+   "answer": 0,
+   "explain": "2 wheel turns × 7 feet.",
+   "feedback": [
+    null,
+    "Rates along a chain multiply: 2 × 7.",
+    "The small gear turns **more** often than the big one, not less."
+   ],
+   "review": false,
+   "label": "Back to the bike"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "y grows 4 times as fast as u, and u grows 3 times as fast as x. How many times as fast as x does y grow?",
+   "answer": 12,
+   "explain": "4 × 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What is the derivative of (x + 7)²?",
+   "options": [
+    "2(x + 7)",
+    "2x",
+    "2(x + 7) × 7"
+   ],
+   "answer": 0,
+   "explain": "The inside's rate is 1, so it changes nothing.",
+   "feedback": [
+    null,
+    "Keep the inside whole: x + 7.",
+    "The inside changes at 1 per x, not 7."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "It gets 3 °F colder for each 1,000 feet you climb. A balloon climbs 2,000 feet an hour. How many degrees colder does it get each hour?",
+   "answer": 6,
+   "explain": "3 per thousand × 2 thousand.",
+   "unit": "°F",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "What is the slope of (3x)² at x = 1? (Use the chain rule: 2(3x) × 3.)",
+   "answer": 18,
+   "explain": "2 × 3 × 3 = 18. Check: (3x)² is 9x², and its slope is 18x.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "The derivative of (4x + 1)² is 2(4x + 1).",
+   "answer": false,
+   "explain": "It's missing the inside's rate: times 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A car uses 1 gallon every 30 miles and drives 60 miles an hour. How fast does it burn fuel?",
+   "options": [
+    "2 gallons an hour",
+    "30 gallons an hour",
+    "Half a gallon an hour"
+   ],
+   "answer": 0,
+   "explain": "1/30 gallon a mile × 60 miles an hour.",
+   "feedback": [
+    null,
+    "That's 60 − 30. Rates in a chain multiply.",
+    "It covers 60 miles each hour: two gallons' worth."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Gear A turns twice for each turn of B. B turns 5 times for each turn of C. How many times does A turn for one turn of C?",
+   "answer": 10,
+   "explain": "2 × 5.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

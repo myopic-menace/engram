@@ -1,0 +1,856 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dash",
+   "type": "scene",
+   "title": "Two dials",
+   "alt": "A dashboard with a speedometer and an odometer.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M34 66H150Q160 66 160 76V136Q160 146 150 146H34Q24 146 24 136V76Q24 66 34 66Z",
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 92,
+     "y": 112.5,
+     "text": "speedometer",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M190 66H306Q316 66 316 76V136Q316 146 306 146H190Q180 146 180 136V76Q180 66 190 66Z",
+     "color": "sand"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 248,
+     "y": 112.5,
+     "text": "odometer",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 92,
+     "y": 170,
+     "text": "how fast",
+     "size": 15
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 248,
+     "y": 170,
+     "text": "how far",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two dials. The speedometer shows how fast. The odometer adds up how far."
+    },
+    {
+     "md": "From how far, a **slope** gives you how fast. From how fast, an **area** gives you how far. Are slope and area opposites? If so, you could skip the slices.",
+     "set": {
+      "r": {
+       "text": "slope undoes area?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "type": "scene",
+   "title": "Grow the area a little",
+   "alt": "The area under a curve up to x. Moving x along a tiny step adds a thin strip as tall as the curve there.",
+   "items": [
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M40 200L40 164.8L48.8 159.3L57.6 153.9L66.4 148.7L75.2 143.7L84 139L92.8 134.7L101.6 130.9L110.4 127.4L119.2 124.4L128 121.8L136.8 119.6L145.6 117.8L154.4 116.2L163.2 114.9L172 113.7L180.8 112.6L189.6 111.5L198.4 110.3L207.2 108.8L216 107.1L216 200Z",
+     "color": "sky"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M217.3 200L217.3 106.8L218 106.7L218.7 106.5L219.4 106.4L220.1 106.2L220.8 106L221.5 105.9L222.2 105.7L223 105.5L223.7 105.4L224.4 105.2L225.1 105L225.8 104.8L226.5 104.7L227.2 104.5L227.9 104.3L228.6 104.1L229.3 103.9L230 103.7L230.7 103.5L231.4 103.3L231.4 200Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M40 24V200H320",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M40 164.8L45.5 161.4L51 158L56.5 154.6L62 151.3L67.5 148.1L73 144.9L78.5 141.9L84 139L89.5 136.3L95 133.7L100.5 131.3L106 129.1L111.5 127L117 125.1L122.5 123.4L128 121.8L133.5 120.4L139 119.1L144.5 118L150 117L155.5 116.1L161 115.2L166.5 114.5L172 113.7L177.5 113.1L183 112.4L188.5 111.7L194 110.9L199.5 110.1L205 109.2L210.5 108.2L216 107.1L221.5 105.9L227 104.5L232.5 103L238 101.3L243.5 99.4L249 97.4L254.5 95.2L260 92.8L265.5 90.3L271 87.6L276.5 84.8L282 81.8L287.5 78.7L293 75.5L298.5 72.2L304 68.9",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 128,
+     "y": 178,
+     "text": "area so far",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 216,
+     "y": 218,
+     "text": "x",
+     "size": 15
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 240.2,
+     "y": 151.6,
+     "text": "",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Shade the area under a curve, from the start up to x. Call it the **area so far**."
+    },
+    {
+     "md": "Move x along by a tiny step. The area gains one thin strip: as tall as the curve, and as wide as the step.",
+     "set": {
+      "st": {
+       "o": 1
+      },
+      "h": {
+       "text": "height f(x)"
+      }
+     }
+    },
+    {
+     "md": "So per step of x, the area grows by the curve's **height**. The slope of “area so far” is the curve itself.",
+     "set": {
+      "r": {
+       "text": "slope of the area = the curve's height"
+      }
+     }
+    },
+    {
+     "md": "That's the **fundamental theorem of calculus**. Slopes and areas undo each other, like multiplying and dividing."
+    }
+   ]
+  },
+  {
+   "id": "ftc",
+   "type": "choice",
+   "prompt": "A tank is filling at 5 gallons a minute right now. How fast is the “gallons so far” growing right now?",
+   "options": [
+    "5 gallons a minute",
+    "It depends how full the tank is",
+    "5 times the minutes so far"
+   ],
+   "answer": 0,
+   "explain": "The total grows at exactly the current rate.",
+   "feedback": [
+    null,
+    "However full it is, this minute adds 5.",
+    "That would be the total at a steady rate, not how fast it grows."
+   ]
+  },
+  {
+   "id": "back",
+   "type": "scene",
+   "title": "Run the power rule backward",
+   "alt": "Working: 2x comes from x squared, 3x squared from x cubed, and x squared from x cubed over 3. Raise the power by one and divide by the new power.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 77,
+     "y": 40,
+     "text": "what has this slope?",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 106.6,
+     "y": 88,
+     "text": "2x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 134.4,
+     "y": 88,
+     "text": "← x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 169.4,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 98.7,
+     "y": 126,
+     "text": "3x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 120.1,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 134.4,
+     "y": 126,
+     "text": "← x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 169.4,
+     "y": 118,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 110.2,
+     "y": 164,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 120.1,
+     "y": 156,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 134.4,
+     "y": 164,
+     "text": "← x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r1",
+     "shape": "text",
+     "x": 169.4,
+     "y": 156,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r2",
+     "shape": "text",
+     "x": 182.9,
+     "y": 164,
+     "text": "÷ 3",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 110.6,
+     "y": 202,
+     "text": "x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 120.5,
+     "y": 194,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 134.4,
+     "y": 202,
+     "text": "← x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r1",
+     "shape": "text",
+     "x": 169.4,
+     "y": 194,
+     "text": "4",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r2",
+     "shape": "text",
+     "x": 183.6,
+     "y": 202,
+     "text": "÷ 4",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "So to find an area, look for a function whose **slope** is your curve. What has slope 2x? You know that one: **x²**."
+    },
+    {
+     "md": "What has slope 3x²? That's **x³**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1l1": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l1r1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "What has slope x²? x³ is three times too steep, so take a third of it: **x³ ÷ 3**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2l1": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l2r1": {
+       "o": 1
+      },
+      "l2r2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The pattern: raise the power by **one**, then divide by the **new** power. It's the power rule in reverse.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l3r1": {
+       "o": 1
+      },
+      "l3r2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "anti",
+   "type": "choice",
+   "prompt": "Which function has the slope 4x³?",
+   "options": [
+    "$x^{4}$",
+    "$12x^{2}$",
+    "$4x^{4}$"
+   ],
+   "answer": 0,
+   "explain": "Bring the 4 down and take one off: 4x³.",
+   "feedback": [
+    null,
+    "That's the slope **of** 4x³. Go the other way.",
+    "Its slope is 16x³. Divide by the new power."
+   ]
+  },
+  {
+   "id": "six",
+   "type": "input",
+   "prompt": "Which function has the slope 6x²? (Raise the power by one, then divide by the new power.)",
+   "answer": "2x^3",
+   "explain": "6x³ ÷ 3 = 2x³. Check: the slope of 2x³ is 6x².",
+   "mistakes": [
+    {
+     "answer": "12x",
+     "feedback": "That's the slope of 6x². Go the other way."
+    },
+    {
+     "answer": "6x^3",
+     "feedback": "Divide by the new power, 3."
+    }
+   ],
+   "math": true
+  },
+  {
+   "id": "storm",
+   "type": "scene",
+   "title": "The storm, in one line",
+   "alt": "Working: the rain is x cubed over 3 at 3 minus x cubed over 3 at 0: 9 minus 0 is 9 millimeters. From hour 1 to hour 3 it is 9 minus one third.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 50.4,
+     "y": 40,
+     "text": "area under t",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 163.9,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 172.2,
+     "y": 40,
+     "text": ", from 0 to 3",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 60.8,
+     "y": 88,
+     "text": "reverse",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 132.4,
+     "y": 88,
+     "text": "→ t",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 163.5,
+     "y": 80,
+     "text": "3",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r2",
+     "shape": "text",
+     "x": 177,
+     "y": 88,
+     "text": "÷ 3",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 63.2,
+     "y": 126,
+     "text": "at t = 3",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 132.4,
+     "y": 126,
+     "text": "→ 27 ÷ 3 = 9",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 62.2,
+     "y": 164,
+     "text": "at t = 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 132.4,
+     "y": 164,
+     "text": "→ 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 92.3,
+     "y": 202,
+     "text": "rain",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 132.4,
+     "y": 202,
+     "text": "→ 9 − 0 = 9 mm",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Back to the rain, falling at t². Run it backward: t³ ÷ 3 is the rain so far."
+    },
+    {
+     "md": "At 3 hours: 27 ÷ 3 = 9. At 0 hours: 0.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Take the end minus the start: **9 mm**. Exactly what all those slices were closing in on.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "For any stretch it's **end minus start**, like two readings of an odometer.",
+     "more": "x² + 7 has slope 2x too, because a plain number has no slope. That's why you subtract the start: whatever was added cancels.",
+     "ask": "What if the function had a + 7 on it?"
+    }
+   ]
+  },
+  {
+   "id": "two4",
+   "type": "input",
+   "prompt": "What is the area under y = 2x from x = 1 to x = 4? (The function with slope 2x is x².)",
+   "answer": 15,
+   "explain": "4² − 1² = 16 − 1 = 15.",
+   "mistakes": [
+    {
+     "answer": 16,
+     "feedback": "Subtract the start too: 1² = 1."
+    },
+    {
+     "answer": 9,
+     "feedback": "Square each end first, then subtract."
+    }
+   ]
+  },
+  {
+   "id": "ftcg",
+   "type": "graph",
+   "md": "The line is y = 2x, and the shaded area runs from 0 to x. **Slide until the area is 16.**",
+   "x": [
+    -0.5,
+    5.4
+   ],
+   "y": [
+    -1.3,
+    10.6
+   ],
+   "gridX": 1,
+   "gridY": 2,
+   "params": [
+    {
+     "name": "p",
+     "label": "x",
+     "min": 0,
+     "max": 5,
+     "value": 1
+    }
+   ],
+   "plots": [
+    {
+     "name": "f",
+     "expr": "2x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "5.4"
+     ]
+    }
+   ],
+   "shade": [
+    {
+     "fn": "f",
+     "from": "0",
+     "to": "p",
+     "color": "sky"
+    }
+   ],
+   "points": [
+    {
+     "x": "p",
+     "y": "f(p)",
+     "color": "#FFD98F",
+     "drag": "p"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "area",
+     "expr": "p^2",
+     "digits": 1
+    },
+    {
+     "label": "height",
+     "expr": "2*p",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "p^2",
+    "equals": 16,
+    "tolerance": 0.1,
+    "text": "Area 16"
+   },
+   "explain": "The area so far is x², and 4² = 16. Right there it's growing at 8 per step: the height of the line."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Slopes and areas {{undo}} each other. To find an area, find a function whose {{slope}} is the curve, then take its value at the end {{minus}} its value at the start.",
+   "distractors": [
+    "plus",
+    "repeat"
+   ],
+   "explain": "The fundamental theorem of calculus.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why do the speedometer and the odometer undo each other?",
+   "options": [
+    "The miles grow at exactly the rate the speedometer shows",
+    "They're both connected to the wheels",
+    "Because speed is always bigger than distance"
+   ],
+   "answer": 0,
+   "explain": "Total so far has the rate as its slope.",
+   "feedback": [
+    null,
+    "True, but so is the ABS light. The reason is slope and area.",
+    "They're different units, so neither is bigger."
+   ],
+   "review": false,
+   "label": "Back to the dashboard"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Which function has the slope 2x?",
+   "answer": "x^2",
+   "explain": "The power rule, backward.",
+   "math": true,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is the area under y = 3x² from 0 to 2? (x³ has the slope 3x².)",
+   "answer": 8,
+   "explain": "2³ − 0³.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "An odometer reads 12,040 at noon and 12,190 at 3 pm. How many miles were driven?",
+   "answer": 150,
+   "explain": "End minus start.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which function has the slope 5?",
+   "options": [
+    "5x",
+    "0",
+    "x + 5"
+   ],
+   "answer": 0,
+   "explain": "A line with slope 5.",
+   "feedback": [
+    null,
+    "0 is the slope of 5. Go the other way.",
+    "That line has slope 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "x³ and x³ + 100 have the same slope everywhere.",
+   "answer": true,
+   "explain": "Lifting a curve doesn't make it steeper.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Water flows at 2t gallons a minute, so t² gallons have come out by minute t. How many come out between minutes 3 and 5?",
+   "answer": 16,
+   "explain": "25 − 9.",
+   "unit": "gallons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "The reverse of the power rule is…",
+   "options": [
+    "raise the power by one, then divide by it",
+    "lower the power by one, then divide by it",
+    "raise the power by one, then multiply by it"
+   ],
+   "answer": 0,
+   "explain": "x² → x³ ÷ 3.",
+   "feedback": [
+    null,
+    "The power has to go back **up**.",
+    "Taking the slope would multiply. Undoing it divides."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

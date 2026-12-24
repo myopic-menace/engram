@@ -1,0 +1,1051 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "coin",
+   "type": "scene",
+   "title": "Nine heads",
+   "alt": "Ten coins in a row: nine heads and one tail.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "ball",
+     "x": 50,
+     "y": 74,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c1",
+     "shape": "ball",
+     "x": 110,
+     "y": 74,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c2",
+     "shape": "ball",
+     "x": 170,
+     "y": 74,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c3",
+     "shape": "ball",
+     "x": 230,
+     "y": 74,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c4",
+     "shape": "ball",
+     "x": 290,
+     "y": 74,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c5",
+     "shape": "ball",
+     "x": 50,
+     "y": 140,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c6",
+     "shape": "ball",
+     "x": 110,
+     "y": 140,
+     "r": 24,
+     "color": "slate",
+     "text": "T",
+     "size": 20
+    },
+    {
+     "id": "c7",
+     "shape": "ball",
+     "x": 170,
+     "y": 140,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c8",
+     "shape": "ball",
+     "x": 230,
+     "y": 140,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "c9",
+     "shape": "ball",
+     "x": 290,
+     "y": 140,
+     "r": 24,
+     "color": "sand",
+     "text": "H",
+     "size": 20
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A friend always calls heads. You flip their coin 10 times, and it lands heads **9** times."
+    },
+    {
+     "md": "Is it rigged, or were they lucky? You can't see inside the coin. But you can work out how lucky they'd have to be.",
+     "set": {
+      "r": {
+       "text": "rigged or lucky?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "type": "scene",
+   "title": "If the coin were fair",
+   "alt": "A bar chart of the number of heads in 10 flips of a fair coin, out of 1,024 results: 252 give 5 heads, 10 give 9 and 1 gives 10.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M26.8 185.4H46.2Q47 185.4 47 186.2V186.2Q47 186.9 46.2 186.9H26.8Q26 186.9 26 186.2V186.2Q26 185.4 26.8 185.4ZM55 180.5H72Q74 180.5 74 182.5V184Q74 186 72 186H55Q53 186 53 184V182.5Q53 180.5 55 180.5ZM82 161.2H99Q101 161.2 101 163.2V184Q101 186 99 186H82Q80 186 80 184V163.2Q80 161.2 82 161.2ZM109 120H126Q128 120 128 122V184Q128 186 126 186H109Q107 186 107 184V122Q107 120 109 120ZM136 70.5H153Q155 70.5 155 72.5V184Q155 186 153 186H136Q134 186 134 184V72.5Q134 70.5 136 70.5ZM163 47.4H180Q182 47.4 182 49.4V184Q182 186 180 186H163Q161 186 161 184V49.4Q161 47.4 163 47.4ZM190 70.5H207Q209 70.5 209 72.5V184Q209 186 207 186H190Q188 186 188 184V72.5Q188 70.5 190 70.5ZM217 120H234Q236 120 236 122V184Q236 186 234 186H217Q215 186 215 184V122Q215 120 217 120ZM244 161.2H261Q263 161.2 263 163.2V184Q263 186 261 186H244Q242 186 242 184V163.2Q242 161.2 244 161.2Z",
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M270 180.5H289Q290 180.5 290 181.5V185Q290 186 289 186H270Q269 186 269 185V181.5Q269 180.5 270 180.5ZM296.8 184.4H316.2Q317 184.4 317 185.2V185.2Q317 186 316.2 186H296.8Q296 186 296 185.2V185.2Q296 184.4 296.8 184.4Z",
+     "color": "amber"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 36.5,
+     "y": 204,
+     "text": "0",
+     "size": 13
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 63.5,
+     "y": 204,
+     "text": "1",
+     "size": 13
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 90.5,
+     "y": 204,
+     "text": "2",
+     "size": 13
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 117.5,
+     "y": 204,
+     "text": "3",
+     "size": 13
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 144.5,
+     "y": 204,
+     "text": "4",
+     "size": 13
+    },
+    {
+     "id": "x5",
+     "shape": "text",
+     "x": 171.5,
+     "y": 204,
+     "text": "5",
+     "size": 13
+    },
+    {
+     "id": "x6",
+     "shape": "text",
+     "x": 198.5,
+     "y": 204,
+     "text": "6",
+     "size": 13
+    },
+    {
+     "id": "x7",
+     "shape": "text",
+     "x": 225.5,
+     "y": 204,
+     "text": "7",
+     "size": 13
+    },
+    {
+     "id": "x8",
+     "shape": "text",
+     "x": 252.5,
+     "y": 204,
+     "text": "8",
+     "size": 13
+    },
+    {
+     "id": "x9",
+     "shape": "text",
+     "x": 279.5,
+     "y": 204,
+     "text": "9",
+     "size": 13
+    },
+    {
+     "id": "x10",
+     "shape": "text",
+     "x": 306.5,
+     "y": 204,
+     "text": "10",
+     "size": 13
+    },
+    {
+     "id": "xn",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "heads in 10 flips",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 171,
+     "y": 38,
+     "text": "252",
+     "size": 13
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 250,
+     "y": 90,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 250,
+     "y": 112,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M268 124V172",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Suppose the coin is **fair**. Ten flips can come out 2 × 2 × … × 2 = **1,024** ways, all equally likely. Most give 4, 5 or 6 heads."
+    },
+    {
+     "md": "9 heads happens 10 ways, since the one tail can be any of the ten flips. All 10 heads happens 1 way. That's **11** out of 1,024.",
+     "set": {
+      "ar": {
+       "o": 1
+      },
+      "r": {
+       "text": "9 or more:"
+      },
+      "r2": {
+       "text": "11 of 1,024"
+      }
+     }
+    },
+    {
+     "md": "So a fair coin does this well only about **1 time in 100**. That number is called the **p-value**: how often pure luck would give a result at least this extreme.",
+     "set": {
+      "r2": {
+       "text": "about 1%"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "type": "input",
+   "prompt": "A fair coin is flipped {=n} times. In how many of the {=2^n} equally likely results is it **all** heads?",
+   "answer": 1,
+   "explain": "Only one: heads every time. So the chance is 1 in {=2^n}.",
+   "review": false,
+   "vars": {
+    "n": [
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "fivep",
+   "type": "input",
+   "prompt": "Someone claims to predict coin flips, and gets 5 out of 5. If they're only guessing, the chance of that is 1 in what?",
+   "answer": 32,
+   "explain": "2 × 2 × 2 × 2 × 2 = 32: about 3%.",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Each flip halves the chance: 2⁵."
+    }
+   ]
+  },
+  {
+   "id": "pmean",
+   "type": "choice",
+   "prompt": "A p-value of 1% means…",
+   "options": [
+    "if only luck were at work, a result this extreme would come up 1% of the time",
+    "there's only a 1% chance that the coin is a fair one after all",
+    "in the long run, the coin lands on tails just 1% of the time"
+   ],
+   "answer": 0,
+   "explain": "It starts by **assuming** luck, then asks how surprising the result is.",
+   "feedback": [
+    null,
+    "That swaps the question, the same trap as with the medical test.",
+    "It's about the whole result, not a single flip."
+   ]
+  },
+  {
+   "id": "cutoff",
+   "type": "scene",
+   "title": "How surprised is surprised enough?",
+   "alt": "A line from likely to unlikely with a cutoff at 5 percent. Results beyond it are called statistically significant.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M36 90H234Q240 90 240 96V114Q240 120 234 120H36Q30 120 30 114V96Q30 90 36 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M250 90H304Q310 90 310 96V114Q310 120 304 120H250Q244 120 244 114V96Q244 90 250 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 135,
+     "y": 110,
+     "text": "luck explains it",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 277,
+     "y": 110,
+     "text": "hmm…",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 242,
+     "y": 76,
+     "text": "5%",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 170,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Researchers often draw the line at **5%**. If luck alone would do this less than 1 time in 20, they call it **statistically significant**."
+    },
+    {
+     "md": "Nine heads, at 1%, is past the line. It's good reason to suspect the coin. It isn't proof.",
+     "set": {
+      "r": {
+       "text": "1% → suspicious"
+      }
+     }
+    },
+    {
+     "md": "It doesn't say how **big** an effect is, either. With enough flips, even a coin that lands heads 50.1% of the time will show up as “significant”.",
+     "set": {
+      "r": {
+       "text": "significant ≠ important"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "type": "choice",
+   "prompt": "You flip a coin 10 times and get 6 heads. Luck gives 6 or more about 38% of the time. What do you conclude?",
+   "options": [
+    "This is no evidence that it's rigged",
+    "It's rigged slightly",
+    "It's proven fair"
+   ],
+   "answer": 0,
+   "explain": "Luck does this all the time.",
+   "feedback": [
+    null,
+    "A fair coin does this in more than a third of tries.",
+    "A slightly bent coin could easily give 6 too. You just can't tell."
+   ]
+  },
+  {
+   "id": "many",
+   "type": "scene",
+   "title": "Try enough coins",
+   "alt": "A hundred fair coins, each flipped ten times. By luck, one or so shows nine or more heads.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "at": [
+      [
+       68,
+       30
+      ],
+      [
+       90.6,
+       30
+      ],
+      [
+       113.2,
+       30
+      ],
+      [
+       135.8,
+       30
+      ],
+      [
+       158.4,
+       30
+      ],
+      [
+       181,
+       30
+      ],
+      [
+       203.6,
+       30
+      ],
+      [
+       226.2,
+       30
+      ],
+      [
+       248.8,
+       30
+      ],
+      [
+       271.4,
+       30
+      ],
+      [
+       68,
+       48.5
+      ],
+      [
+       90.6,
+       48.5
+      ],
+      [
+       113.2,
+       48.5
+      ],
+      [
+       135.8,
+       48.5
+      ],
+      [
+       158.4,
+       48.5
+      ],
+      [
+       181,
+       48.5
+      ],
+      [
+       203.6,
+       48.5
+      ],
+      [
+       226.2,
+       48.5
+      ],
+      [
+       248.8,
+       48.5
+      ],
+      [
+       271.4,
+       48.5
+      ],
+      [
+       68,
+       67
+      ],
+      [
+       90.6,
+       67
+      ],
+      [
+       113.2,
+       67
+      ],
+      [
+       135.8,
+       67
+      ],
+      [
+       158.4,
+       67
+      ],
+      [
+       181,
+       67
+      ],
+      [
+       203.6,
+       67
+      ],
+      [
+       226.2,
+       67
+      ],
+      [
+       248.8,
+       67
+      ],
+      [
+       271.4,
+       67
+      ],
+      [
+       68,
+       85.5
+      ],
+      [
+       90.6,
+       85.5
+      ],
+      [
+       113.2,
+       85.5
+      ],
+      [
+       135.8,
+       85.5
+      ],
+      [
+       158.4,
+       85.5
+      ],
+      [
+       181,
+       85.5
+      ],
+      [
+       203.6,
+       85.5
+      ],
+      [
+       226.2,
+       85.5
+      ],
+      [
+       248.8,
+       85.5
+      ],
+      [
+       271.4,
+       85.5
+      ],
+      [
+       68,
+       104
+      ],
+      [
+       90.6,
+       104
+      ],
+      [
+       113.2,
+       104
+      ],
+      [
+       135.8,
+       104
+      ],
+      [
+       158.4,
+       104
+      ],
+      [
+       181,
+       104
+      ],
+      [
+       203.6,
+       104
+      ],
+      [
+       226.2,
+       104
+      ],
+      [
+       248.8,
+       104
+      ],
+      [
+       271.4,
+       104
+      ],
+      [
+       68,
+       122.5
+      ],
+      [
+       90.6,
+       122.5
+      ],
+      [
+       113.2,
+       122.5
+      ],
+      [
+       135.8,
+       122.5
+      ],
+      [
+       158.4,
+       122.5
+      ],
+      [
+       181,
+       122.5
+      ],
+      [
+       203.6,
+       122.5
+      ],
+      [
+       226.2,
+       122.5
+      ],
+      [
+       248.8,
+       122.5
+      ],
+      [
+       271.4,
+       122.5
+      ],
+      [
+       68,
+       141
+      ],
+      [
+       90.6,
+       141
+      ],
+      [
+       113.2,
+       141
+      ],
+      [
+       135.8,
+       141
+      ],
+      [
+       158.4,
+       141
+      ],
+      [
+       181,
+       141
+      ],
+      [
+       203.6,
+       141
+      ],
+      [
+       226.2,
+       141
+      ],
+      [
+       248.8,
+       141
+      ],
+      [
+       271.4,
+       141
+      ],
+      [
+       68,
+       159.5
+      ],
+      [
+       90.6,
+       159.5
+      ],
+      [
+       113.2,
+       159.5
+      ],
+      [
+       135.8,
+       159.5
+      ],
+      [
+       158.4,
+       159.5
+      ],
+      [
+       181,
+       159.5
+      ],
+      [
+       203.6,
+       159.5
+      ],
+      [
+       226.2,
+       159.5
+      ],
+      [
+       248.8,
+       159.5
+      ],
+      [
+       271.4,
+       159.5
+      ],
+      [
+       68,
+       178
+      ],
+      [
+       90.6,
+       178
+      ],
+      [
+       113.2,
+       178
+      ],
+      [
+       135.8,
+       178
+      ],
+      [
+       158.4,
+       178
+      ],
+      [
+       181,
+       178
+      ],
+      [
+       203.6,
+       178
+      ],
+      [
+       226.2,
+       178
+      ],
+      [
+       248.8,
+       178
+      ],
+      [
+       271.4,
+       178
+      ],
+      [
+       68,
+       196.5
+      ],
+      [
+       90.6,
+       196.5
+      ],
+      [
+       113.2,
+       196.5
+      ],
+      [
+       135.8,
+       196.5
+      ],
+      [
+       158.4,
+       196.5
+      ],
+      [
+       181,
+       196.5
+      ],
+      [
+       203.6,
+       196.5
+      ],
+      [
+       226.2,
+       196.5
+      ],
+      [
+       248.8,
+       196.5
+      ],
+      [
+       271.4,
+       196.5
+      ]
+     ],
+     "n": 100,
+     "r": 7.5,
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "at": [
+      [
+       135.8,
+       141
+      ]
+     ],
+     "n": 1,
+     "r": 7.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "100 honest coins, 10 flips each",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's how to fool yourself. Take **100 honest coins** and flip each one 10 times."
+    },
+    {
+     "md": "At 1% each, you expect about **one** to give 9 or more heads. Show people only that coin, and it looks rigged.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "r": {
+       "text": "one looks rigged, by luck"
+      }
+     }
+    },
+    {
+     "md": "The same happens when someone tests 20 foods for a link with headaches and reports the one that “worked”. Ask how many things were tried. Then **test the winner again**, fresh."
+    }
+   ]
+  },
+  {
+   "id": "twenty",
+   "type": "input",
+   "prompt": "20 useless vitamins are each tested, with a 5% cutoff. About how many will look “significant” by luck?",
+   "answer": 1,
+   "explain": "5% of 20."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Assume it was only {{luck}}, then ask how often luck would do this. That's the {{p-value}}. If it's tiny, doubt the luck. But if you try {{many}} things, one will look special by chance.",
+   "distractors": [
+    "skill",
+    "average"
+   ],
+   "explain": "Surprise, measured.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Nine heads out of ten. What's the fair conclusion?",
+   "options": [
+    "Suspicious: a fair coin does that about 1 time in 100, so test it again",
+    "Certain: nine heads in ten flips proves that it's rigged",
+    "Nothing: anything can happen by luck, so ignore it"
+   ],
+   "answer": 0,
+   "explain": "Strong evidence, not proof. More flips would settle it.",
+   "feedback": [
+    null,
+    "Luck does do it, about once in 100 tries.",
+    "True, but some things rarely do, and that's information."
+   ],
+   "review": false,
+   "label": "Back to the coin"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which result makes a coin look most suspicious?",
+   "options": [
+    "60 heads in 100 flips",
+    "6 heads in 10 flips",
+    "3 heads in 5 flips"
+   ],
+   "answer": 0,
+   "explain": "The same 60%, but luck evens out over many flips.",
+   "feedback": [
+    null,
+    "Luck does this often.",
+    "The most ordinary result there is."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A fair coin is flipped 4 times. All heads has a chance of 1 in what?",
+   "answer": 16,
+   "explain": "2 × 2 × 2 × 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "“Statistically significant” means the effect is large.",
+   "answer": false,
+   "explain": "Only that luck is an unlikely explanation.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "100 useless treatments are tested with a 5% cutoff. About how many look like they work?",
+   "answer": 5,
+   "explain": "5% of 100.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A newsletter correctly predicted the market 6 times in a row. Before paying for it, ask…",
+   "options": [
+    "how many other versions were sent out",
+    "how many years it has been running",
+    "how rich its writer has become"
+   ],
+   "answer": 0,
+   "explain": "Send 64 different versions and one is right six times running.",
+   "feedback": [
+    null,
+    "Age isn't the catch here.",
+    "That tells you nothing about luck."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A p-value of 40% means…",
+   "options": [
+    "luck alone would easily produce this",
+    "the effect is 40% strong",
+    "it's 40% proven"
+   ],
+   "answer": 0,
+   "explain": "Two times in five.",
+   "feedback": [
+    null,
+    "It isn't a size.",
+    "It isn't a degree of proof."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "How many equally likely results are there for 6 coin flips?",
+   "answer": 64,
+   "explain": "2⁶.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

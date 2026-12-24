@@ -1,0 +1,793 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "start",
+   "type": "scene",
+   "title": "Forty years ahead",
+   "alt": "A path of coins growing taller from left to right.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M35 173H55Q60 173 60 178V181Q60 186 55 186H35Q30 186 30 181V178Q30 173 35 173Z",
+     "color": "sand"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M77 166.5H97Q102 166.5 102 171.5V181Q102 186 97 186H77Q72 186 72 181V171.5Q72 166.5 77 166.5Z",
+     "color": "sand"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M119 157.4H139Q144 157.4 144 162.4V181Q144 186 139 186H119Q114 186 114 181V162.4Q114 157.4 119 157.4Z",
+     "color": "sand"
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M161 143.1H181Q186 143.1 186 148.1V181Q186 186 181 186H161Q156 186 156 181V148.1Q156 143.1 161 143.1Z",
+     "color": "sand"
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "d": "M203 121H223Q228 121 228 126V181Q228 186 223 186H203Q198 186 198 181V126Q198 121 203 121Z",
+     "color": "sand"
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "d": "M245 89.8H265Q270 89.8 270 94.8V181Q270 186 265 186H245Q240 186 240 181V94.8Q240 89.8 245 89.8Z",
+     "color": "sand"
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "d": "M287 43H307Q312 43 312 48V181Q312 186 307 186H287Q282 186 282 181V48Q282 43 287 43Z",
+     "color": "sand"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M20 188H320",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 45,
+     "y": 210,
+     "text": "25",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 297,
+     "y": 210,
+     "text": "65",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "your age",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Jo is 25 with \\$10,000 saved, a job, and a plan to buy a house. Every big money decision of the next 40 years is ahead."
+    },
+    {
+     "md": "None of it needs a calculator. It needs the right idea at the right moment.",
+     "set": {
+      "r": {
+       "text": "six decisions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "type": "input",
+   "prompt": "\\$10,000 grows 6% a year. By the rule of 72 it doubles every 12 years. How much is it after 36 years, in dollars?",
+   "answer": 80000,
+   "explain": "Three doublings: 20,000, 40,000, 80,000.",
+   "review": false,
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 60000,
+     "feedback": "Doubling again and again multiplies: 2 × 2 × 2 = 8."
+    }
+   ]
+  },
+  {
+   "id": "fee",
+   "type": "scene",
+   "title": "A tiny fee",
+   "alt": "Two rows of doublings over 36 years: at 6 percent, three doublings to 80,000 dollars; at 4 percent, two doublings to 40,000.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 24,
+     "y": 54,
+     "text": "6%",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M24 76H316",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b00",
+     "shape": "ball",
+     "x": 36,
+     "y": 76,
+     "r": 15,
+     "color": "mint",
+     "text": "10",
+     "size": 13
+    },
+    {
+     "id": "b01",
+     "shape": "ball",
+     "x": 123.3,
+     "y": 76,
+     "r": 15,
+     "color": "mint",
+     "text": "20",
+     "size": 13
+    },
+    {
+     "id": "b02",
+     "shape": "ball",
+     "x": 210.7,
+     "y": 76,
+     "r": 15,
+     "color": "mint",
+     "text": "40",
+     "size": 13
+    },
+    {
+     "id": "b03",
+     "shape": "ball",
+     "x": 298,
+     "y": 76,
+     "r": 15,
+     "color": "mint",
+     "text": "80",
+     "size": 13
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 24,
+     "y": 124,
+     "text": "4% (after a 2% fee)",
+     "size": 15,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M24 146H316",
+     "color": "slate",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "b10",
+     "shape": "ball",
+     "x": 36,
+     "y": 146,
+     "r": 15,
+     "color": "coral",
+     "text": "10",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b11",
+     "shape": "ball",
+     "x": 167,
+     "y": 146,
+     "r": 15,
+     "color": "coral",
+     "text": "20",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "b12",
+     "shape": "ball",
+     "x": 298,
+     "y": 146,
+     "r": 15,
+     "color": "coral",
+     "text": "40",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "thousands of dollars, over 36 years",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A friendly adviser offers to look after it for “only 2% a year”."
+    },
+    {
+     "md": "That leaves 4% growth. It now doubles every 18 years: twice instead of three times. The “small” fee eats **half** of what Jo would have had.",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "b10": {
+       "o": 1
+      },
+      "b11": {
+       "o": 1
+      },
+      "b12": {
+       "o": 1
+      },
+      "r": {
+       "text": "80 or 40 thousand"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fee-q",
+   "type": "input",
+   "prompt": "Money at 8% doubles every 9 years. A 2% fee leaves 6%, doubling every 12. After 36 years, how many times as much would there be **without** the fee as with it?",
+   "answer": 2,
+   "explain": "16 times against 8 times.",
+   "mistakes": [
+    {
+     "answer": 16,
+     "feedback": "That's without the fee. Divide by what you have with it, 8."
+    }
+   ]
+  },
+  {
+   "id": "avg",
+   "type": "choice",
+   "prompt": "One fund goes up 50% one year and down 50% the next. Its “average return” is 0%. What happened to \\$100?",
+   "options": [
+    "It's \\$75",
+    "It's \\$100",
+    "It's \\$125"
+   ],
+   "answer": 0,
+   "explain": "100 → 150 → 75. Percents multiply, they don't add.",
+   "feedback": [
+    null,
+    "The 50% down is taken from 150.",
+    "The order doesn't matter: 100 → 50 → 75."
+   ]
+  },
+  {
+   "id": "house",
+   "type": "scene",
+   "title": "The house",
+   "alt": "Working: a loan of 200,000 dollars at half a percent a month. The first month's interest is 1,000. A payment of 1,200 lowers the debt by 200.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 23.9,
+     "y": 40,
+     "text": "borrow $200,000 at 6% a year",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 43.3,
+     "y": 88,
+     "text": "each month",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.1,
+     "y": 88,
+     "text": "→ ½% interest",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 73.6,
+     "y": 126,
+     "text": "month 1",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.1,
+     "y": 126,
+     "text": "→ $1,000 interest",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 43,
+     "y": 164,
+     "text": "pay $1,200",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.1,
+     "y": 164,
+     "text": "→ debt −$200",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 42.6,
+     "y": 202,
+     "text": "pay $1,000",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 146.1,
+     "y": 202,
+     "text": "→ debt never falls",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Jo finds a house and borrows \\$200,000 at 6% a year. That's half a percent a month."
+    },
+    {
+     "md": "In the first month, that's \\$1,000 in interest alone.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Pay \\$1,200, and only \\$200 comes off the debt. But then next month's interest is a little smaller, and so on. It **snowballs**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Pay exactly \\$1,000, and nothing ever changes. It's an equilibrium, and an **unstable** one: pay a little less, and the debt grows by itself.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "interest",
+   "type": "input",
+   "prompt": "Jo still owes \\$120,000 at ½% a month and pays \\$1,200. How much of this payment comes off the debt, in dollars?",
+   "answer": 600,
+   "explain": "Interest is \\$600 now. The other half pays off the debt.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 1200,
+     "feedback": "First comes ½% of 120,000 in interest."
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "type": "graph",
+   "md": "Across: years. Up: what's still owed, in thousands. **Slide the monthly payment until the loan ends at exactly 30 years.** Then see what \\$200 more would do.",
+   "x": [
+    -2.6,
+    33
+   ],
+   "y": [
+    -24,
+    232
+   ],
+   "gridX": 5,
+   "gridY": 50,
+   "xLabel": "years",
+   "yLabel": "owed",
+   "params": [
+    {
+     "name": "p",
+     "label": "pay",
+     "min": 1000,
+     "max": 2000,
+     "value": 1000,
+     "step": 10,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "max(0,p/5-(p/5-200)*1.005^(12*x))",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "33"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "30",
+     "y": "max(0,p/5-(p/5-200)*1.005^360)",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "owed at 30 years",
+     "expr": "max(0,p/5-(p/5-200)*1.005^360)",
+     "digits": 0,
+     "unit": "thousand"
+    },
+    {
+     "label": "paid in all",
+     "expr": "p*360/1000",
+     "digits": 0,
+     "unit": "thousand"
+    }
+   ],
+   "goal": {
+    "expr": "abs(p/5-(p/5-200)*1.005^360)",
+    "below": 2,
+    "text": "Paid off at 30 years"
+   },
+   "explain": "\\$1,200 a month, about \\$432,000 in all for a \\$200,000 loan. At \\$1,400 it's over in about 21 years, with some \\$80,000 less paid."
+  },
+  {
+   "id": "extended",
+   "type": "choice",
+   "prompt": "A store sells a \\$400 phone and offers insurance for \\$100. About 1 phone in 10 breaks. Jo could easily pay for a new one. Take it?",
+   "options": [
+    "No: the expected loss is \\$40",
+    "Yes: \\$100 is less than \\$400",
+    "Yes: insurance is always wise"
+   ],
+   "answer": 0,
+   "explain": "Insure what would ruin you, such as the house. For the rest, the average is all that counts.",
+   "feedback": [
+    null,
+    "Only if it breaks, and that's 1 in 10.",
+    "It pays the store \\$60 on average."
+   ],
+   "review": false
+  },
+  {
+   "id": "eggs",
+   "type": "choice",
+   "prompt": "Jo can put everything into one company or spread it over 100 that rise and fall mostly on their own. Average growth is the same. What does spreading change?",
+   "options": [
+    "It shrinks the ups and downs",
+    "It raises the average growth",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "With 100 independent ones, the luck shrinks by √100 = 10 times. In real markets less so, because they often fall together.",
+   "feedback": [
+    null,
+    "The average stays the same.",
+    "The average does stay, but the risk doesn't."
+   ]
+  },
+  {
+   "id": "retire",
+   "type": "scene",
+   "title": "Never running out",
+   "alt": "Working: a million dollars earning 4 percent makes 40,000 a year. Taking exactly that leaves it whole.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M124 60H216Q230 60 230 74V156Q230 170 216 170H124Q110 170 110 156V74Q110 60 124 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "d": "M124 90H216Q226 90 226 100V156Q226 166 216 166H124Q114 166 114 156V100Q114 90 124 90Z",
+     "color": "sand"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "$1,000,000",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "i",
+     "shape": "arrow",
+     "x": 24,
+     "y": 76,
+     "to": [
+      74,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "it",
+     "shape": "text",
+     "x": 58,
+     "y": 62,
+     "text": "+4% a year",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "o",
+     "shape": "arrow",
+     "x": 242,
+     "y": 150,
+     "to": [
+      74,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "ot",
+     "shape": "text",
+     "x": 282,
+     "y": 136,
+     "text": "spending",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At 65 Jo wants to live off savings. Say they earn 4% a year above inflation."
+    },
+    {
+     "md": "If spending equals growth, the pile never shrinks: 4% of \\$1,000,000 is **\\$40,000** a year, forever.",
+     "set": {
+      "r": {
+       "text": "in = out: $40,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nest",
+   "type": "input",
+   "prompt": "Savings earn 4% a year, after inflation. How much must there be to take out \\$20,000 a year without ever shrinking it, in dollars?",
+   "answer": 500000,
+   "explain": "20,000 ÷ 0.04.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 80000,
+     "feedback": "That earns only 3,200 a year. Divide by 0.04."
+    },
+    {
+     "answer": 800,
+     "feedback": "Divide by 0.04, don't multiply."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Growth {{multiplies}}, so small yearly differences become huge. Interest is charged on what's still {{owed}}. Insure only what would {{ruin}} you.",
+   "distractors": [
+    "adds",
+    "earned",
+    "annoy"
+   ],
+   "explain": "Exponents, feedback and averages.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Which of Jo's choices was worth the most over 36 years?",
+   "options": [
+    "Saying no to the 2% fee",
+    "Skipping the phone insurance",
+    "Rounding the tip down"
+   ],
+   "answer": 0,
+   "explain": "\\$40,000 from one sentence, because it compounds.",
+   "feedback": [
+    null,
+    "That saves about \\$60 on average.",
+    "A few dollars."
+   ],
+   "review": false,
+   "label": "Back to Jo"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "At 3% inflation, about how many years until prices double?",
+   "answer": 24,
+   "explain": "72 ÷ 3.",
+   "unit": "years",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A credit card charges 2% a month on \\$1,500. How many dollars of interest is that in one month?",
+   "answer": 30,
+   "explain": "2% of 1,500.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A price drops 20% and then rises 20%. It ends…",
+   "options": [
+    "4% lower than it began",
+    "where it began",
+    "4% higher"
+   ],
+   "answer": 0,
+   "explain": "0.8 × 1.2 = 0.96.",
+   "feedback": [
+    null,
+    "The 20% up is taken from a smaller price.",
+    "0.8 × 1.2 is less than 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "Your pay rises 5% while prices rise 3%. About how many percent more can you buy?",
+   "answer": 2,
+   "explain": "The difference, roughly.",
+   "unit": "%",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Saving \\$100 a month from 25 to 35 and then stopping can beat saving \\$100 a month from 35 to 65. Why?",
+   "options": [
+    "Early money doubles more times",
+    "You save more in total",
+    "Interest is higher when you're young"
+   ],
+   "answer": 0,
+   "explain": "At 8% or so, the first ten years win. Early deposits get 30 more years of growth.",
+   "feedback": [
+    null,
+    "It's \\$12,000 against \\$36,000.",
+    "The rate doesn't depend on age."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A \\$1 million pile earns 5% and you take out \\$60,000 this year. By how many dollars does it shrink?",
+   "answer": 10000,
+   "explain": "60,000 out, 50,000 in. And next year it earns less.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "Two funds with the same average growth are equally risky.",
+   "answer": false,
+   "explain": "Averages leave out the spread.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

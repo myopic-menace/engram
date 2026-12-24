@@ -1,0 +1,286 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lake",
+   "type": "scene",
+   "title": "A summer at the lake",
+   "alt": "A small lake with a dock, a rowboat and hills behind.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M10 118Q70 40 140 108Q200 48 330 118Z",
+     "color": "slate",
+     "o": 0.7
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M20 118H320Q330 118 330 128V192Q330 202 320 202H20Q10 202 10 192V128Q10 118 20 118Z",
+     "color": "deep"
+    },
+    {
+     "id": "dk",
+     "shape": "path",
+     "d": "M23 106H109Q112 106 112 109V113Q112 116 109 116H23Q20 116 20 113V109Q20 106 23 106Z",
+     "color": "sand"
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M36 116V160M96 116V160",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "d": "M188 128H262L248 150H202Z",
+     "color": "sand"
+    },
+    {
+     "id": "wv",
+     "shape": "path",
+     "d": "M130 176Q142 168 154 176T178 176T202 176T226 176T250 176T274 176T298 176",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "everything here feeds back",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A summer at the lake: weeds spreading, a boat coasting, a dock bobbing, and fish everybody wants to catch."
+    },
+    {
+     "md": "Every question uses this unit: rates that depend on the amount, ceilings, balance, small steps, swings and cycles."
+    }
+   ]
+  },
+  {
+   "id": "cider",
+   "type": "input",
+   "prompt": "Hot cider is 96° warmer than the air. The gap halves every 15 minutes. What's the gap after an hour?",
+   "answer": 6,
+   "explain": "96, 48, 24, 12, 6: four halvings.",
+   "mistakes": [
+    {
+     "answer": 12,
+     "feedback": "That's after 45 minutes."
+    }
+   ]
+  },
+  {
+   "id": "weeds",
+   "type": "input",
+   "prompt": "Weeds can cover at most 60 acres. At how many acres do they spread fastest?",
+   "answer": 30,
+   "explain": "Half of the ceiling.",
+   "unit": "acres"
+  },
+  {
+   "id": "coast",
+   "type": "choice",
+   "prompt": "You stop rowing. Water drag slows the boat in proportion to its speed. The boat…",
+   "options": [
+    "slows quickly at first, then more and more gently",
+    "slows by the same amount each second",
+    "slows gently, then stops suddenly"
+   ],
+   "answer": 0,
+   "explain": "Half the speed, half the drag: a decay curve.",
+   "feedback": [
+    null,
+    "The drag weakens as you slow.",
+    "It's the other way around."
+   ]
+  },
+  {
+   "id": "dock",
+   "type": "choice",
+   "prompt": "The dock bobs up and down after a wave. Where is it moving fastest?",
+   "options": [
+    "Passing its resting level",
+    "At its highest point",
+    "At its lowest point"
+   ],
+   "answer": 0,
+   "explain": "No pull there, all speed.",
+   "feedback": [
+    null,
+    "It stops there for an instant.",
+    "It stops there for an instant."
+   ]
+  },
+  {
+   "id": "step",
+   "type": "input",
+   "prompt": "The lake is 70° and warming at 2° a day. Tomorrow's rate will be 1° a day. Take two one-day steps. What temperature do you get?",
+   "answer": 73,
+   "explain": "70 + 2 = 72, then 72 + 1.",
+   "mistakes": [
+    {
+     "answer": 74,
+     "feedback": "Use the new rate for the second day."
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "type": "choice",
+   "prompt": "The town catches exactly as many fish as the lake adds, with the lake at **a quarter** of what it can hold. One bad year leaves fewer fish. If the town keeps catching the same number…",
+   "options": [
+    "the fish keep shrinking",
+    "the fish come back to that level",
+    "nothing changes"
+   ],
+   "answer": 0,
+   "explain": "Below half, fewer fish means fewer new fish: an unstable balance.",
+   "feedback": [
+    null,
+    "Fewer parents now add less than the catch.",
+    "The lake now adds less than the catch."
+   ]
+  },
+  {
+   "id": "mussels",
+   "type": "input",
+   "prompt": "An invading mussel: each one leaves 5 that survive. What percent must be removed each generation just to stop the growth?",
+   "answer": 80,
+   "explain": "1 − 1/5.",
+   "review": false,
+   "unit": "%"
+  },
+  {
+   "id": "herons",
+   "type": "choice",
+   "prompt": "Frogs boomed this year. What will the herons do?",
+   "options": [
+    "Rise, with a delay",
+    "Fall at once",
+    "Rise before the frogs do"
+   ],
+   "answer": 0,
+   "explain": "Food first, families later.",
+   "feedback": [
+    null,
+    "More food doesn't shrink them.",
+    "They need the frogs first."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A differential equation links a quantity to…",
+   "options": [
+    "its own rate of change",
+    "its square root",
+    "a random number"
+   ],
+   "answer": 0,
+   "explain": "Now decides next.",
+   "feedback": [
+    null,
+    "That's just a formula.",
+    "Nothing random in it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "The slope of sin t is…",
+   "options": [
+    "cos t",
+    "−sin t",
+    "t"
+   ],
+   "answer": 0,
+   "explain": "And the slope of cos t is −sin t.",
+   "feedback": [
+    null,
+    "That's the slope of the slope.",
+    "Waves have wavy slopes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A 100-gallon tank leaks a tenth of what's there each hour. How many gallons are left after 2 one-hour steps?",
+   "answer": 81,
+   "explain": "90, then 81.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A marble on a hilltop is at…",
+   "options": [
+    "an unstable equilibrium",
+    "a stable equilibrium",
+    "no equilibrium"
+   ],
+   "answer": 0,
+   "explain": "Balanced, but a nudge grows.",
+   "feedback": [
+    null,
+    "That's a marble in a bowl.",
+    "It is balanced, just barely."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Four times the mass on a spring makes each bounce how many times as long?",
+   "answer": 2,
+   "explain": "√4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Each case of a cold now infects 1.2 others. The number of new cases…",
+   "options": [
+    "grows",
+    "shrinks",
+    "holds steady"
+   ],
+   "answer": 0,
+   "explain": "More than one each.",
+   "feedback": [
+    null,
+    "That needs less than 1.",
+    "That's exactly 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "Growth that starts by doubling must go on doubling.",
+   "answer": false,
+   "explain": "Room, food or listeners run out.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

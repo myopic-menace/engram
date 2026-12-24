@@ -1,0 +1,723 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "kite",
+   "type": "scene",
+   "title": "Up there somewhere",
+   "alt": "A kite on 100 feet of straight string, at an angle of 30 degrees to the ground.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M20 206H322",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M50 206L249.2 91",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "kt",
+     "shape": "path",
+     "d": "M269.2 67L267.2 95L243.2 105L245.2 77Z",
+     "color": "sky"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 128,
+     "y": 134,
+     "text": "100 ft",
+     "size": 16,
+     "color": "sand"
+    },
+    {
+     "id": "an",
+     "shape": "path",
+     "d": "M96 206L96 205.4L96 204.8L96 204.2L95.9 203.6L95.9 203L95.9 202.4L95.8 201.8L95.7 201.2L95.7 200.6L95.6 200L95.5 199.4L95.4 198.8L95.3 198.2L95.2 197.6L95.1 197L95 196.4L94.9 195.8L94.7 195.3L94.6 194.7L94.4 194.1L94.3 193.5L94.1 192.9L93.9 192.4L93.7 191.8L93.6 191.2L93.4 190.6L93.2 190.1L92.9 189.5L92.7 189L92.5 188.4L92.3 187.8L92 187.3L91.8 186.7L91.5 186.2L91.3 185.7L91 185.1L90.7 184.6L90.4 184.1L90.1 183.5L89.8 183",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 116,
+     "y": 196,
+     "text": "30°",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "hh",
+     "shape": "path",
+     "d": "M249.2 206V105",
+     "color": "mint",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "ht",
+     "shape": "text",
+     "x": 259.2,
+     "y": 160,
+     "text": "how high?",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your kite is out on **100 feet** of string, pulled tight. The string makes an angle of **30°** with the ground."
+    },
+    {
+     "md": "You can't hang a tape measure from a kite. But the angle and the string are enough to know its height.",
+     "set": {
+      "hh": {
+       "o": 1
+      },
+      "ht": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "The angle decides the ratio",
+   "alt": "Two right triangles with a 30 degree angle. In one the slanted side is 100 and the height 50, in the other 60 and 30. Both heights are half.",
+   "items": [
+    {
+     "id": "al",
+     "shape": "path",
+     "d": "M24 206H179.9V116",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "d": "M24 206L179.9 116",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "d": "M206 206H299.5V152",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "d": "M206 206L299.5 152",
+     "color": "sky",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 84,
+     "y": 146,
+     "text": "100",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 187.9,
+     "y": 166,
+     "text": "50",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 70,
+     "y": 200,
+     "text": "30°",
+     "size": 13,
+     "color": "amber"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 240,
+     "y": 172,
+     "text": "60",
+     "size": 16,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 305.5,
+     "y": 184,
+     "text": "30",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 248,
+     "y": 201,
+     "text": "30°",
+     "size": 12,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Draw it as a right triangle. With a 30° angle, the height is exactly **half** the slanted side. 100 feet of string: 50 feet up.",
+     "more": "Flip the triangle over its bottom side and join the two copies. You get a triangle with three 60° corners, so all its sides are equal. The height is half of one side.",
+     "ask": "Why exactly half?"
+    },
+    {
+     "md": "Let the string be 60 feet instead. Same angles, so a similar triangle: the height is still half, 30 feet.",
+     "set": {
+      "al": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "r": {
+       "text": "50 ÷ 100 = 0.5"
+      },
+      "r2": {
+       "text": "30 ÷ 60 = 0.5"
+      }
+     }
+    },
+    {
+     "md": "So the ratio depends only on the **angle**. It has a name: the **sine** of 30°, written sin 30° = 0.5.",
+     "set": {
+      "r": {
+       "text": "sine = height ÷ slanted side"
+      },
+      "r2": {
+       "text": "sin 30° = 0.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s80",
+   "type": "input",
+   "prompt": "Your string is {=L} feet, still at 30°. How high is the kite? (sin 30° = 0.5)",
+   "answer": "=L/2",
+   "explain": "Height = string × sine = {=L} × 0.5 = {=L/2}.",
+   "vars": {
+    "L": [
+     40,
+     80,
+     120,
+     200
+    ]
+   },
+   "unit": "feet"
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "One number for every angle",
+   "alt": "A table. Sine: 0 at 0 degrees, 0.5 at 30, 0.71 at 45, 0.87 at 60 and 1 at 90. Cosine runs the same numbers backward.",
+   "items": [
+    {
+     "id": "a0_0",
+     "shape": "text",
+     "x": 52,
+     "y": 52,
+     "text": "angle",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_1",
+     "shape": "text",
+     "x": 112,
+     "y": 52,
+     "text": "0°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_2",
+     "shape": "text",
+     "x": 164,
+     "y": 52,
+     "text": "30°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_3",
+     "shape": "text",
+     "x": 216,
+     "y": 52,
+     "text": "45°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_4",
+     "shape": "text",
+     "x": 266,
+     "y": 52,
+     "text": "60°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_5",
+     "shape": "text",
+     "x": 312,
+     "y": 52,
+     "text": "90°",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a1_0",
+     "shape": "text",
+     "x": 52,
+     "y": 96,
+     "text": "sin",
+     "size": 17
+    },
+    {
+     "id": "a1_1",
+     "shape": "text",
+     "x": 112,
+     "y": 96,
+     "text": "0",
+     "size": 17
+    },
+    {
+     "id": "a1_2",
+     "shape": "text",
+     "x": 164,
+     "y": 96,
+     "text": "0.5",
+     "size": 17
+    },
+    {
+     "id": "a1_3",
+     "shape": "text",
+     "x": 216,
+     "y": 96,
+     "text": "0.71",
+     "size": 17
+    },
+    {
+     "id": "a1_4",
+     "shape": "text",
+     "x": 266,
+     "y": 96,
+     "text": "0.87",
+     "size": 17
+    },
+    {
+     "id": "a1_5",
+     "shape": "text",
+     "x": 312,
+     "y": 96,
+     "text": "1",
+     "size": 17
+    },
+    {
+     "id": "a2_0",
+     "shape": "text",
+     "x": 52,
+     "y": 140,
+     "text": "cos",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a2_1",
+     "shape": "text",
+     "x": 112,
+     "y": 140,
+     "text": "1",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a2_2",
+     "shape": "text",
+     "x": 164,
+     "y": 140,
+     "text": "0.87",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a2_3",
+     "shape": "text",
+     "x": 216,
+     "y": 140,
+     "text": "0.71",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a2_4",
+     "shape": "text",
+     "x": 266,
+     "y": 140,
+     "text": "0.5",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a2_5",
+     "shape": "text",
+     "x": 312,
+     "y": 140,
+     "text": "0",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "height = string × sin",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 17,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every angle has its sine. Lying flat, 0°, the kite has no height: sin 0° = 0. Straight up, 90°, it's the whole string: sin 90° = 1."
+    },
+    {
+     "md": "The distance along the ground has its own ratio, the **cosine**: ground ÷ slanted side. Flat out, it's the whole string: cos 0° = 1.",
+     "set": {
+      "a2_0": {
+       "o": 1
+      },
+      "a2_1": {
+       "o": 1
+      },
+      "a2_2": {
+       "o": 1
+      },
+      "a2_3": {
+       "o": 1
+      },
+      "a2_4": {
+       "o": 1
+      },
+      "a2_5": {
+       "o": 1
+      },
+      "n2": {
+       "text": "ground = string × cos"
+      }
+     }
+    },
+    {
+     "md": "The two rows are mirror images. What the height gains as the angle grows, the ground distance loses."
+    }
+   ]
+  },
+  {
+   "id": "ground",
+   "type": "input",
+   "prompt": "100 feet of string at **60°**. cos 60° = 0.5. How far along the ground is the spot under the kite?",
+   "answer": 50,
+   "explain": "Ground = string × cosine = 100 × 0.5 = 50.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 87,
+     "feedback": "That's the height, from the sine. The ground distance uses the cosine."
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "You know the slanted side and the angle, and you want the **height**. Which do you use?",
+   "options": [
+    "Sine",
+    "Cosine",
+    "Neither: you need the ground distance first"
+   ],
+   "answer": 0,
+   "explain": "Sine gives the side **opposite** the angle, here the height. Cosine gives the side **next to** it.",
+   "feedback": [
+    null,
+    "Cosine gives the side next to the angle: the ground.",
+    "One side and one angle are enough."
+   ]
+  },
+  {
+   "id": "fly",
+   "type": "graph",
+   "md": "The string is 100 feet. Slide the angle and watch the height. **Fly the kite at about 87 feet.**",
+   "x": [
+    -9,
+    118
+   ],
+   "y": [
+    -11,
+    112
+   ],
+   "gridX": 20,
+   "gridY": 20,
+   "xLabel": "feet",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "a",
+     "label": "angle°",
+     "min": 0,
+     "max": 89,
+     "value": 30,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "tan(a*pi/180)*x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "100*cos(a*pi/180)"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "100*cos(a*pi/180)",
+     "y": "100*sin(a*pi/180)",
+     "color": "#FFD98F",
+     "guides": true,
+     "label": "kite"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "height",
+     "expr": "100*sin(a*pi/180)",
+     "digits": 0,
+     "unit": "ft"
+    },
+    {
+     "label": "along",
+     "expr": "100*cos(a*pi/180)",
+     "digits": 0,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "100*sin(a*pi/180)",
+    "equals": 87,
+    "tolerance": 0.6,
+    "text": "About 87 feet up"
+   },
+   "explain": "At 60°: 100 × 0.87 = 87 feet."
+  },
+  {
+   "id": "ladder",
+   "type": "input",
+   "prompt": "A 20-foot ladder leans at 60°. sin 60° ≈ 0.87. How high up the wall does it reach, in feet?",
+   "answer": 17.4,
+   "explain": "20 × 0.87 = 17.4 feet.",
+   "review": false,
+   "unit": "feet",
+   "tolerance": 0.05
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In a right triangle, {{sine}} = the side opposite the angle ÷ the longest side, and {{cosine}} = the side next to the angle ÷ the longest side. Both depend only on the {{angle}}.",
+   "distractors": [
+    "size",
+    "slope"
+   ],
+   "explain": "Opposite for sine, next to for cosine.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "100 feet of string at 30°. How high is the kite?",
+   "options": [
+    "50 feet",
+    "87 feet",
+    "30 feet"
+   ],
+   "answer": 0,
+   "explain": "100 × sin 30° = 100 × 0.5.",
+   "feedback": [
+    null,
+    "That's how far away it is along the ground: 100 × cos 30°.",
+    "30 is the angle, not a height."
+   ],
+   "review": false,
+   "label": "Back to the kite"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 12-foot ramp makes a 30° angle with the ground. How high does it rise? (sin 30° = 0.5)",
+   "answer": 6,
+   "explain": "12 × 0.5 = 6.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What is sin 90°?",
+   "options": [
+    "1",
+    "0",
+    "0.5"
+   ],
+   "answer": 0,
+   "explain": "Straight up, all of the length is height.",
+   "feedback": [
+    null,
+    "That's sin 0°, lying flat.",
+    "That's sin 30°."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A plane climbs at 30° and has flown 4 miles along its path. How many miles high is it?",
+   "answer": 2,
+   "explain": "4 × sin 30° = 4 × 0.5.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Doubling the size of a right triangle doubles the sine of its angle.",
+   "answer": false,
+   "explain": "Both sides double, so their ratio stays the same.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A 40-foot rope is staked at 60°. cos 60° = 0.5. How far is the stake from the foot of the pole?",
+   "answer": 20,
+   "explain": "40 × 0.5 = 20.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "As a ladder is moved closer to upright, what happens to the sine and cosine of its angle?",
+   "options": [
+    "Sine goes up, cosine goes down",
+    "Both go up",
+    "Sine goes down, cosine goes up"
+   ],
+   "answer": 0,
+   "explain": "It reaches higher, and its foot moves in.",
+   "feedback": [
+    null,
+    "The foot comes closer to the wall, so the cosine falls.",
+    "Upright means more height, and height is the sine."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A slope is 10 feet long at 45°. sin 45° ≈ 0.71. How high is its top?",
+   "options": [
+    "About 7.1 feet",
+    "5 feet",
+    "4.5 feet"
+   ],
+   "answer": 0,
+   "explain": "10 × 0.71.",
+   "feedback": [
+    null,
+    "Half would be right at 30°, not 45°.",
+    "45 is the angle. Multiply the length by its sine."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

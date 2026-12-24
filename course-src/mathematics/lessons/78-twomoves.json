@@ -1,0 +1,1015 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "order",
+   "type": "scene",
+   "title": "Turn, mirror. Mirror, turn.",
+   "alt": "Two grids with the letter F. One is turned and then mirrored, the other mirrored and then turned. They end up in different places.",
+   "items": [
+    {
+     "id": "a0gd",
+     "shape": "path",
+     "d": "M22.5 180V36M55.3 180V36M88 180V36M120.7 180V36M153.5 180V36M16 173.5H160M16 140.7H160M16 108H160M16 75.3H160M16 42.5H160",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "a0ax",
+     "shape": "path",
+     "d": "M10 108H166M88 30V186",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M88 108L88 42.5L130.5 42.5L130.5 57.3L102.7 57.3L102.7 68.7L122.4 68.7L122.4 83.5L102.7 83.5L102.7 108Z",
+     "color": "sand"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 88,
+     "y": 216,
+     "text": "turn, then mirror",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "a1gd",
+     "shape": "path",
+     "d": "M186.5 180V36M219.3 180V36M252 180V36M284.7 180V36M317.5 180V36M180 173.5H324M180 140.7H324M180 108H324M180 75.3H324M180 42.5H324",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "a1ax",
+     "shape": "path",
+     "d": "M174 108H330M252 30V186",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M252 108L252 42.5L294.5 42.5L294.5 57.3L266.7 57.3L266.7 68.7L286.4 68.7L286.4 83.5L266.7 83.5L266.7 108Z",
+     "color": "sand"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 252,
+     "y": 216,
+     "text": "mirror, then turn",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "m00",
+     "shape": "path",
+     "d": "M88 108L22.5 108L22.5 65.5L37.3 65.5L37.3 93.3L48.7 93.3L48.7 73.6L63.5 73.6L63.5 93.3L88 93.3Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m01",
+     "shape": "path",
+     "d": "M88 108L153.5 108L153.5 65.5L138.7 65.5L138.7 93.3L127.3 93.3L127.3 73.6L112.5 73.6L112.5 93.3L88 93.3Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "path",
+     "d": "M252 108L252 42.5L209.5 42.5L209.5 57.3L237.3 57.3L237.3 68.7L217.6 68.7L217.6 83.5L237.3 83.5L237.3 108Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "path",
+     "d": "M252 108L186.5 108L186.5 150.5L201.3 150.5L201.3 122.7L212.7 122.7L212.7 142.4L227.5 142.4L227.5 122.7L252 122.7Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two moves: a quarter **turn** left, and a left-right **mirror**. On the left, turn comes first. On the right, mirror does."
+    },
+    {
+     "md": "After the first move of each…",
+     "set": {
+      "m00": {
+       "o": 1
+      },
+      "m10": {
+       "o": 1
+      },
+      "s0": {
+       "o": 0
+      },
+      "s1": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "…and after the second. Same two moves, different endings! With numbers, 3 × 5 = 5 × 3. What went wrong?",
+     "set": {
+      "m01": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      },
+      "m00": {
+       "o": 0
+      },
+      "m10": {
+       "o": 0
+      },
+      "r": {
+       "text": "not the same"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "socks",
+   "type": "truefalse",
+   "prompt": "“Put on socks, then shoes” gives the same result as “shoes, then socks”.",
+   "answer": false,
+   "explain": "The order of two actions often matters. That's normal, not an error.",
+   "review": false
+  },
+  {
+   "id": "track",
+   "type": "scene",
+   "title": "Two moves in one matrix",
+   "alt": "Following the arrows. Turn: (1, 0) goes to (0, 1), and the mirror leaves it there. Turn: (0, 1) goes to (−1, 0), and the mirror sends it to (1, 0).",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 70,
+     "y": 40,
+     "text": "start",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "turn",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "text",
+     "x": 274,
+     "y": 40,
+     "text": "then mirror",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c00",
+     "shape": "text",
+     "x": 70,
+     "y": 78,
+     "text": "(1, 0)",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "c01",
+     "shape": "text",
+     "x": 170,
+     "y": 78,
+     "text": "(0, 1)",
+     "size": 18,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c02",
+     "shape": "text",
+     "x": 274,
+     "y": 78,
+     "text": "(0, 1)",
+     "size": 18,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "w01",
+     "shape": "arrow",
+     "x": 100,
+     "y": 72,
+     "to": [
+      36,
+      0
+     ],
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "w02",
+     "shape": "arrow",
+     "x": 204,
+     "y": 72,
+     "to": [
+      36,
+      0
+     ],
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "c10",
+     "shape": "text",
+     "x": 70,
+     "y": 112,
+     "text": "(0, 1)",
+     "size": 18,
+     "color": "sky"
+    },
+    {
+     "id": "c11",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "(−1, 0)",
+     "size": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "c12",
+     "shape": "text",
+     "x": 274,
+     "y": 112,
+     "text": "(1, 0)",
+     "size": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w11",
+     "shape": "arrow",
+     "x": 100,
+     "y": 106,
+     "to": [
+      36,
+      0
+     ],
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "w12",
+     "shape": "arrow",
+     "x": 204,
+     "y": 106,
+     "to": [
+      36,
+      0
+     ],
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "mk",
+     "shape": "path",
+     "d": "M137.4 150.4H130.4V217.6H137.4M202.6 150.4H209.6V217.6H202.6",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "m00",
+     "shape": "text",
+     "x": 150.8,
+     "y": 176.3,
+     "text": "0",
+     "size": 24,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m01",
+     "shape": "text",
+     "x": 189.2,
+     "y": 176.3,
+     "text": "1",
+     "size": 24,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "text",
+     "x": 150.8,
+     "y": 209,
+     "text": "1",
+     "size": 24,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "text",
+     "x": 189.2,
+     "y": 209,
+     "text": "0",
+     "size": 24,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 70,
+     "y": 192,
+     "text": "both at once:",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A turn and then a mirror is one combined move, so it has its own matrix. Follow the two arrows through **both** steps."
+    },
+    {
+     "md": "The turn sends (1, 0) to (0, 1), and (0, 1) to (−1, 0).",
+     "set": {
+      "h2": {
+       "o": 1
+      },
+      "c01": {
+       "o": 1
+      },
+      "c11": {
+       "o": 1
+      },
+      "w01": {
+       "o": 1
+      },
+      "w11": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The mirror flips left and right. (0, 1) stays where it is, and (−1, 0) becomes (1, 0).",
+     "set": {
+      "h3": {
+       "o": 1
+      },
+      "c02": {
+       "o": 1
+      },
+      "c12": {
+       "o": 1
+      },
+      "w02": {
+       "o": 1
+      },
+      "w12": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Those landing spots are the columns of the combined matrix. Finding it is called **multiplying matrices**.",
+     "set": {
+      "t": {
+       "o": 1
+      },
+      "mk": {
+       "o": 1
+      },
+      "m00": {
+       "o": 1
+      },
+      "m01": {
+       "o": 1
+      },
+      "m10": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "type": "choice",
+   "prompt": "Now the other order: mirror first, then a quarter turn left. Where does (1, 0) end up?",
+   "options": [
+    "(0, −1)",
+    "(0, 1)",
+    "(−1, 0)"
+   ],
+   "answer": 0,
+   "explain": "The mirror sends it to (−1, 0). A quarter turn left takes “left” to “down”.",
+   "feedback": [
+    null,
+    "That's turn first, then mirror.",
+    "That's after the mirror. Now turn it."
+   ]
+  },
+  {
+   "id": "mult",
+   "type": "scene",
+   "title": "The quick way",
+   "alt": "Working: to multiply two matrices, each entry of the answer is a row of the left one dotted with a column of the right one.",
+   "items": [
+    {
+     "id": "ak",
+     "shape": "path",
+     "d": "M36.7 35.2H29.7V96.8H36.7M95.3 35.2H102.3V96.8H95.3",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "a00",
+     "shape": "text",
+     "x": 48.4,
+     "y": 59,
+     "text": "1",
+     "size": 22,
+     "color": "white"
+    },
+    {
+     "id": "a01",
+     "shape": "text",
+     "x": 83.6,
+     "y": 59,
+     "text": "2",
+     "size": 22,
+     "color": "white"
+    },
+    {
+     "id": "a10",
+     "shape": "text",
+     "x": 48.4,
+     "y": 88.9,
+     "text": "3",
+     "size": 22,
+     "color": "white"
+    },
+    {
+     "id": "a11",
+     "shape": "text",
+     "x": 83.6,
+     "y": 88.9,
+     "text": "0",
+     "size": 22,
+     "color": "white"
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "d": "M138.7 35.2H131.7V96.8H138.7M197.3 35.2H204.3V96.8H197.3",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "b00",
+     "shape": "text",
+     "x": 150.4,
+     "y": 59,
+     "text": "4",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "b01",
+     "shape": "text",
+     "x": 185.6,
+     "y": 59,
+     "text": "1",
+     "size": 22,
+     "color": "sky"
+    },
+    {
+     "id": "b10",
+     "shape": "text",
+     "x": 150.4,
+     "y": 88.9,
+     "text": "5",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "b11",
+     "shape": "text",
+     "x": 185.6,
+     "y": 88.9,
+     "text": "2",
+     "size": 22,
+     "color": "sky"
+    },
+    {
+     "id": "eq",
+     "shape": "text",
+     "x": 221,
+     "y": 74,
+     "text": "=",
+     "size": 22
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "d": "M248.7 35.2H241.7V96.8H248.7M307.3 35.2H314.3V96.8H307.3",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "c00",
+     "shape": "text",
+     "x": 260.4,
+     "y": 59,
+     "text": "14",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c01",
+     "shape": "text",
+     "x": 295.6,
+     "y": 59,
+     "text": "5",
+     "size": 22,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "c10",
+     "shape": "text",
+     "x": 260.4,
+     "y": 88.9,
+     "text": "12",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c11",
+     "shape": "text",
+     "x": 295.6,
+     "y": 88.9,
+     "text": "3",
+     "size": 22,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 66,
+     "y": 122,
+     "text": "second",
+     "size": 13,
+     "color": "slate"
+    },
+    {
+     "id": "g",
+     "shape": "text",
+     "x": 168,
+     "y": 122,
+     "text": "first",
+     "size": 13,
+     "color": "slate"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 170,
+     "y": 158,
+     "text": "(1, 2) · (4, 5) = 4 + 10 = 14",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 170,
+     "y": 188,
+     "text": "(3, 0) · (4, 5) = 12 + 0 = 12",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 170,
+     "y": 218,
+     "text": "(1, 2) · (1, 2) = 5,  (3, 0) · (1, 2) = 3",
+     "size": 17,
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "There's a quick way with numbers. The move done **first** is written on the **right**, next to the thing it moves."
+    },
+    {
+     "md": "Top left: dot the left matrix's first **row** with the right one's first **column**. (1, 2) · (4, 5) = 14.",
+     "set": {
+      "c00": {
+       "o": 1
+      },
+      "l0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Second row, same column: (3, 0) · (4, 5) = 12. That finishes the first column.",
+     "set": {
+      "c10": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then both rows with the second column: 5 and 3. Row by column, four dot products.",
+     "set": {
+      "c01": {
+       "o": 1
+      },
+      "c11": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "entry",
+   "type": "input",
+   "prompt": "In $\\begin{bmatrix}2&1\\\\0&3\\end{bmatrix}$$\\begin{bmatrix}5&1\\\\4&2\\end{bmatrix}$, what number goes in the top left?",
+   "answer": 14,
+   "explain": "(2, 1) · (5, 4) = 10 + 4 = 14.",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Use the whole row and the whole column: 2 × 5 **plus** 1 × 4."
+    },
+    {
+     "answer": 11,
+     "feedback": "Go down the second matrix's first column: 5, then 4."
+    }
+   ]
+  },
+  {
+   "id": "four",
+   "type": "choice",
+   "prompt": "A quarter turn, done four times, multiplies out to…",
+   "options": [
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&-4\\\\4&0\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "Back where you started. This “do nothing” matrix is called the **identity**.",
+   "feedback": [
+    null,
+    "The picture doesn't vanish.",
+    "Repeating a move means multiplying, not adding."
+   ]
+  },
+  {
+   "id": "undo",
+   "type": "scene",
+   "title": "Undoing",
+   "alt": "Undoing a move is its inverse. To undo socks then shoes, take off the shoes and then the socks.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "path",
+     "d": "M40 40H148Q158 40 158 50V74Q158 84 148 84H40Q30 84 30 74V50Q30 40 40 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "a0t",
+     "shape": "text",
+     "x": 94,
+     "y": 68.1,
+     "text": "socks on",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M190 40H298Q308 40 308 50V74Q308 84 298 84H190Q180 84 180 74V50Q180 40 190 40Z",
+     "color": "sky"
+    },
+    {
+     "id": "a1t",
+     "shape": "text",
+     "x": 244,
+     "y": 68.1,
+     "text": "shoes on",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M40 130H148Q158 130 158 140V164Q158 174 148 174H40Q30 174 30 164V140Q30 130 40 130Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b0t",
+     "shape": "text",
+     "x": 94,
+     "y": 158.1,
+     "text": "shoes off",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M190 130H298Q308 130 308 140V164Q308 174 298 174H190Q180 174 180 164V140Q180 130 190 130Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "b1t",
+     "shape": "text",
+     "x": 244,
+     "y": 158.1,
+     "text": "socks off",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "w1",
+     "shape": "arrow",
+     "x": 160,
+     "y": 62,
+     "to": [
+      16,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "w2",
+     "shape": "arrow",
+     "x": 160,
+     "y": 152,
+     "to": [
+      16,
+      0
+     ],
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The matrix that undoes another is its **inverse**. The inverse of a quarter turn left is a quarter turn right."
+    },
+    {
+     "md": "To undo **two** moves, undo the last one first. Shoes come off before socks.",
+     "set": {
+      "b0": {
+       "o": 1
+      },
+      "b0t": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b1t": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      },
+      "r": {
+       "text": "last on, first off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inverse",
+   "type": "choice",
+   "prompt": "A photo is made 2 times wider and 4 times taller. Which matrix undoes it?",
+   "options": [
+    "$\\begin{bmatrix}\\tfrac12&0\\\\0&\\tfrac14\\end{bmatrix}$",
+    "$\\begin{bmatrix}-2&0\\\\0&-4\\end{bmatrix}$",
+    "$\\begin{bmatrix}4&0\\\\0&2\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "Half the width, a quarter of the height.",
+   "feedback": [
+    null,
+    "That flips it and makes it even bigger.",
+    "That stretches it more."
+   ]
+  },
+  {
+   "id": "undo-q",
+   "type": "order",
+   "prompt": "You **wrap** a gift, put it in a **box**, then **tape** the box. Put the undoing in order.",
+   "items": [
+    "Cut the tape",
+    "Open the box",
+    "Unwrap the gift"
+   ],
+   "explain": "Last in, first out.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Multiplying matrices means doing one move after another. The move done first goes on the {{right}}. Each entry is a {{row}} dotted with a {{column}}, and the {{order}} usually matters.",
+   "distractors": [
+    "left",
+    "size"
+   ],
+   "explain": "One matrix for the whole trip.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Turn-then-mirror and mirror-then-turn gave different pictures. Why is that no mistake?",
+   "options": [
+    "Matrix products depend on order",
+    "One of the moves was done wrong",
+    "Mirrors can't be written as matrices"
+   ],
+   "answer": 0,
+   "explain": "AB and BA are usually different.",
+   "feedback": [
+    null,
+    "Both were done right.",
+    "The mirror's matrix is $\\begin{bmatrix}-1&0\\\\0&1\\end{bmatrix}$."
+   ],
+   "review": false,
+   "label": "Back to the two moves"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A game character's arm: rotate it, then move the result with the body. If R is the arm's turn and B the body's, the product is…",
+   "options": [
+    "BR",
+    "RB",
+    "B + R"
+   ],
+   "answer": 0,
+   "explain": "First move on the right.",
+   "feedback": [
+    null,
+    "That does the body first.",
+    "Doing moves in a row is multiplying."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A matrix that doubles areas is followed by one that triples them. How many times bigger do areas get?",
+   "answer": 6,
+   "explain": "Determinants multiply: 2 × 3.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "What undoes a mirror?",
+   "options": [
+    "The same mirror again",
+    "A quarter turn",
+    "Nothing can"
+   ],
+   "answer": 0,
+   "explain": "Flip twice and you're back.",
+   "feedback": [
+    null,
+    "That moves other points.",
+    "Its determinant is −1, not 0, so it can be undone."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "What's the bottom right entry of $\\begin{bmatrix}1&0\\\\2&3\\end{bmatrix}$$\\begin{bmatrix}4&1\\\\0&5\\end{bmatrix}$?",
+   "answer": 17,
+   "explain": "(2, 3) · (1, 5) = 2 + 15.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Doubling a picture's size and then turning it gives the same as turning it and then doubling.",
+   "answer": true,
+   "explain": "Growing evenly in every direction doesn't care about turning. Order **usually** matters, but not always.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Any matrix times the identity gives…",
+   "options": [
+    "the same matrix",
+    "the identity",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "Doing nothing changes nothing.",
+   "feedback": [
+    null,
+    "The other move still happens.",
+    "The identity does nothing. It doesn't erase."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A quarter turn left, twice, is…",
+   "options": [
+    "$\\begin{bmatrix}-1&0\\\\0&-1\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&-2\\\\2&0\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "A half turn: right becomes left, and up becomes down.",
+   "feedback": [
+    null,
+    "That takes four of them.",
+    "Repeating multiplies, it doesn't add."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

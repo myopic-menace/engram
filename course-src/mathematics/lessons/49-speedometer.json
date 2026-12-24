@@ -1,0 +1,783 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dash",
+   "type": "scene",
+   "title": "How fast, right now?",
+   "alt": "A car's speedometer needle pointing between 40 and 60 miles per hour.",
+   "items": [
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M280 170L279.7 161.4L278.6 152.8L277 144.3L274.6 136L271.6 127.9L268 120.1L263.8 112.5L259 105.3L253.6 98.6L247.8 92.2L241.4 86.4L234.7 81L227.5 76.2L219.9 72L212.1 68.4L204 65.4L195.7 63L187.2 61.4L178.6 60.3L170 60L161.4 60.3L152.8 61.4L144.3 63L136 65.4L127.9 68.4L120.1 72L112.5 76.2L105.3 81L98.6 86.4L92.2 92.2L86.4 98.6L81 105.3L76.2 112.5L72 120.1L68.4 127.9L65.4 136L63 144.3L61.4 152.8L60.3 161.4L60 170",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "d": "M70 170L60 170",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 86,
+     "y": 175,
+     "text": "0",
+     "size": 14
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M83.4 120L74.7 115",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 97.3,
+     "y": 133,
+     "text": "20",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M120 83.4L115 74.7",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 128,
+     "y": 102.3,
+     "text": "40",
+     "size": 14
+    },
+    {
+     "id": "t3",
+     "shape": "path",
+     "d": "M170 70L170 60",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 170,
+     "y": 91,
+     "text": "60",
+     "size": 14
+    },
+    {
+     "id": "t4",
+     "shape": "path",
+     "d": "M220 83.4L225 74.7",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 212,
+     "y": 102.3,
+     "text": "80",
+     "size": 14
+    },
+    {
+     "id": "t5",
+     "shape": "path",
+     "d": "M256.6 120L265.3 115",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n5",
+     "shape": "text",
+     "x": 242.7,
+     "y": 133,
+     "text": "100",
+     "size": 14
+    },
+    {
+     "id": "t6",
+     "shape": "path",
+     "d": "M270 170L280 170",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "n6",
+     "shape": "text",
+     "x": 254,
+     "y": 175,
+     "text": "120",
+     "size": 14
+    },
+    {
+     "id": "nd",
+     "shape": "path",
+     "d": "M170 170L146 110",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "pv",
+     "shape": "ball",
+     "x": 170,
+     "y": 170,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Speed is distance ÷ time. Drive 100 miles in 2 hours and you averaged 50 miles an hour."
+    },
+    {
+     "md": "But the speedometer says how fast you're going **right now**. In an instant, no time passes and you cover no distance. That's 0 ÷ 0. So what is it telling you?",
+     "set": {
+      "r": {
+       "text": "right now = 0 miles ÷ 0 hours?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "average",
+   "type": "scene",
+   "title": "Average speed over a stretch",
+   "alt": "Working: a car starting from a stop has gone 5t squared feet after t seconds. At 2 seconds it is at 20 feet and at 4 seconds 80 feet. The average speed between is 30 feet a second.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 105.6,
+     "y": 40,
+     "text": "distance = 5t",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 226.1,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 72.2,
+     "y": 88,
+     "text": "t = 2",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 88,
+     "text": "→ 5 × 4 = 20 ft",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 71.7,
+     "y": 126,
+     "text": "t = 4",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 126,
+     "text": "→ 5 × 16 = 80 ft",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 45.2,
+     "y": 164,
+     "text": "average",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 118.1,
+     "y": 164,
+     "text": "→ 60 ÷ 2 = 30 ft/s",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A car pulls away from a light. After t seconds it has gone **5t²** feet. At 2 seconds: 5 × 2 × 2 = 20 feet."
+    },
+    {
+     "md": "At 4 seconds: 5 × 16 = 80 feet.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Between those moments it covered 60 feet in 2 seconds: an average of **30 feet a second**. But it was speeding up the whole time, so at t = 2 itself it was slower than that.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "avg1",
+   "type": "input",
+   "prompt": "distance = 5t². After 1 second the car has gone 5 feet, and after 3 seconds 45 feet. What is its average speed between those moments?",
+   "answer": 20,
+   "explain": "It covers 45 − 5 = 40 feet in 2 seconds: 40 ÷ 2 = 20.",
+   "unit": "feet per second",
+   "mistakes": [
+    {
+     "answer": 15,
+     "feedback": "That's 45 ÷ 3, from the very start. Use the change in distance and the change in time."
+    }
+   ]
+  },
+  {
+   "id": "shrink",
+   "type": "scene",
+   "title": "Make the stretch shorter",
+   "alt": "A table of average speeds starting from 2 seconds: over 2 seconds 30, over 1 second 25, over a tenth 20.5, over a hundredth 20.05. They close in on 20.",
+   "items": [
+    {
+     "id": "a0_0",
+     "shape": "text",
+     "x": 100,
+     "y": 44,
+     "text": "starting at 2 s, for",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a0_1",
+     "shape": "text",
+     "x": 240,
+     "y": 44,
+     "text": "average speed",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "a1_0",
+     "shape": "text",
+     "x": 100,
+     "y": 78,
+     "text": "2 seconds",
+     "size": 17
+    },
+    {
+     "id": "a1_1",
+     "shape": "text",
+     "x": 240,
+     "y": 78,
+     "text": "30",
+     "size": 17
+    },
+    {
+     "id": "a2_0",
+     "shape": "text",
+     "x": 100,
+     "y": 112,
+     "text": "1 second",
+     "size": 17
+    },
+    {
+     "id": "a2_1",
+     "shape": "text",
+     "x": 240,
+     "y": 112,
+     "text": "25",
+     "size": 17
+    },
+    {
+     "id": "a3_0",
+     "shape": "text",
+     "x": 100,
+     "y": 146,
+     "text": "0.1 second",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a3_1",
+     "shape": "text",
+     "x": 240,
+     "y": 146,
+     "text": "20.5",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a4_0",
+     "shape": "text",
+     "x": 100,
+     "y": 180,
+     "text": "0.01 second",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "a4_1",
+     "shape": "text",
+     "x": 240,
+     "y": 180,
+     "text": "20.05",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "To get closer to “right now”, use a shorter stretch. From 2 to 3 seconds: 45 − 20 = 25 feet in 1 second. An average of 25."
+    },
+    {
+     "md": "A tenth of a second: 20.5. A hundredth: 20.05. The stretch keeps shrinking, but the averages don't shrink to nothing.",
+     "set": {
+      "a3_0": {
+       "o": 1
+      },
+      "a3_1": {
+       "o": 1
+      },
+      "a4_0": {
+       "o": 1
+      },
+      "a4_1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "They close in on **20**. That's the speed at that instant: 20 feet a second. The number a list closes in on is called its **limit**.",
+     "set": {
+      "r": {
+       "text": "limit: 20 feet a second"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "limit1",
+   "type": "choice",
+   "prompt": "Average speeds over shorter and shorter stretches come out as 13, 12.1, 12.01, 12.001. What is the speed at that instant?",
+   "options": [
+    "12",
+    "12.001",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "The numbers close in on 12, as near as you like.",
+   "feedback": [
+    null,
+    "The next one would be nearer still: 12.0001. The limit is where they're heading.",
+    "The time shrinks to 0, but the speed closes in on 12."
+   ]
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "Why it lands exactly on 20",
+   "alt": "Working: the average speed over a stretch of h seconds from t = 2 is 20 plus 5h. As h shrinks to zero that becomes 20.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 54.5,
+     "y": 40,
+     "text": "from t = 2, for h seconds",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 51,
+     "y": 88,
+     "text": "5(2 + h)",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 120.5,
+     "y": 80.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 88,
+     "text": "= 20 + 20h + 5h",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 277.9,
+     "y": 80.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 60.3,
+     "y": 126,
+     "text": "covered",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 126,
+     "text": "= 20h + 5h",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 231,
+     "y": 118.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 100,
+     "y": 164,
+     "text": "÷ h",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 134.1,
+     "y": 164,
+     "text": "= 20 + 5h",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Do every stretch at once. Call its length **h**. The car ends up at 5(2 + h)², which multiplies out to 20 + 20h + 5h².",
+     "more": "(2 + h)² = (2 + h)(2 + h) = 4 + 4h + h². Then times 5: 20 + 20h + 5h².",
+     "ask": "How does it multiply out?"
+    },
+    {
+     "md": "It started at 20 feet, so it **covered** 20h + 5h². Divide by the time, h: the average speed is **20 + 5h**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l1r1": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Check: h = 1 gives 25, and h = 0.1 gives 20.5. Now let h shrink to nothing. The 5h goes with it, and **20** is left."
+    }
+   ]
+  },
+  {
+   "id": "h0",
+   "type": "input",
+   "prompt": "For a different car, the average speed over a stretch of h seconds is 14 + 3h. What is its speed at the instant the stretch begins?",
+   "answer": 14,
+   "explain": "Let h shrink to 0: the 3h vanishes and 14 is left.",
+   "unit": "feet per second",
+   "mistakes": [
+    {
+     "answer": 17,
+     "feedback": "That's the average over a whole second, h = 1. Let h go to 0."
+    }
+   ]
+  },
+  {
+   "id": "secant",
+   "type": "graph",
+   "md": "The curve is the car's distance. The amber line joins t = 2 to a moment h seconds later, and its slope is the average speed. **Shrink h until the average speed is about 20.**",
+   "x": [
+    -0.5,
+    5.4
+   ],
+   "y": [
+    -14,
+    136
+   ],
+   "gridX": 1,
+   "gridY": 20,
+   "xLabel": "seconds",
+   "yLabel": "feet",
+   "params": [
+    {
+     "name": "h",
+     "label": "h",
+     "min": 0.02,
+     "max": 3,
+     "value": 2.5
+    }
+   ],
+   "plots": [
+    {
+     "name": "d",
+     "expr": "5x^2",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "5.4"
+     ]
+    },
+    {
+     "expr": "20+(20+5*h)*(x-2)",
+     "color": "#FFD98F",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": "2",
+     "y": "20",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "2+h",
+     "y": "d(2+h)",
+     "color": "#FFD98F"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "average speed",
+     "expr": "20+5*h",
+     "digits": 1,
+     "unit": "ft/s"
+    }
+   ],
+   "goal": {
+    "expr": "20+5*h",
+    "below": 20.6,
+    "text": "Within 0.6 of 20"
+   },
+   "explain": "As the two points come together, the line settles onto the curve's own direction at t = 2. Its slope there is 20."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Speed at an instant is a {{limit}}: the number that {{average}} speeds close in on as the stretch of time shrinks toward {{zero}}.",
+   "distractors": [
+    "total",
+    "one"
+   ],
+   "explain": "Never 0 ÷ 0. Always a real stretch, getting shorter.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What does a speedometer tell you?",
+   "options": [
+    "What your average speed closes in on over shorter and shorter moments",
+    "Your average speed over the whole time since you set off",
+    "The distance you cover in exactly zero seconds of driving"
+   ],
+   "answer": 0,
+   "explain": "It measures over a very short moment, close enough to the limit.",
+   "feedback": [
+    null,
+    "That's the trip computer's average.",
+    "In zero seconds you cover nothing. The limit avoids ever dividing by zero."
+   ],
+   "review": false,
+   "label": "Back to the dashboard"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A cyclist rides 90 feet in 3 seconds. What is the average speed?",
+   "answer": 30,
+   "explain": "90 ÷ 3 = 30.",
+   "unit": "feet per second",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What number do 0.9, 0.99, 0.999, … close in on?",
+   "options": [
+    "1",
+    "0.999",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "Each is ten times nearer to 1 than the one before.",
+   "feedback": [
+    null,
+    "The next is 0.9999, nearer still.",
+    "They never pass 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "An average over a stretch of h seconds is 8 + h. What is the limit as h shrinks to 0?",
+   "answer": 8,
+   "explain": "The h vanishes and 8 is left.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "To find the speed at an instant, you divide 0 by 0.",
+   "answer": false,
+   "explain": "0 ÷ 0 has no answer. You divide small by small, and see where the results are heading.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A ball has rolled t² feet after t seconds. What is its average speed from t = 3 to t = 5?",
+   "answer": 8,
+   "explain": "25 − 9 = 16 feet in 2 seconds: 16 ÷ 2 = 8.",
+   "unit": "feet per second",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A speed trap times you over 100 feet of road. What does it measure?",
+   "options": [
+    "An average, over that short stretch",
+    "Your speed at one instant",
+    "Your top speed"
+   ],
+   "answer": 0,
+   "explain": "Short, but still a stretch: 100 feet ÷ the time.",
+   "feedback": [
+    null,
+    "It needs two moments, so it's an average between them.",
+    "You could have gone faster anywhere else, or even between the marks."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "1, 1/2, 1/4, 1/8, … What is the limit of this list?",
+   "options": [
+    "0",
+    "1/8",
+    "It has no limit"
+   ],
+   "answer": 0,
+   "explain": "Each is half the last, so they get as near to 0 as you like.",
+   "feedback": [
+    null,
+    "They keep going past 1/8.",
+    "They do close in on one number: 0."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

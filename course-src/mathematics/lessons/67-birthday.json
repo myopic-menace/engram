@@ -1,0 +1,892 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "room",
+   "type": "scene",
+   "title": "23 people in a room",
+   "alt": "Twenty-three dots in a room.",
+   "items": [
+    {
+     "id": "rm",
+     "shape": "path",
+     "d": "M36 30H304Q316 30 316 42V182Q316 194 304 194H36Q24 194 24 182V42Q24 30 36 30Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "pp",
+     "shape": "dots",
+     "at": [
+      [
+       52,
+       60
+      ],
+      [
+       92,
+       60
+      ],
+      [
+       132,
+       60
+      ],
+      [
+       172,
+       60
+      ],
+      [
+       212,
+       60
+      ],
+      [
+       252,
+       60
+      ],
+      [
+       292,
+       60
+      ],
+      [
+       62,
+       98
+      ],
+      [
+       102,
+       98
+      ],
+      [
+       142,
+       98
+      ],
+      [
+       182,
+       98
+      ],
+      [
+       222,
+       98
+      ],
+      [
+       262,
+       98
+      ],
+      [
+       302,
+       98
+      ],
+      [
+       52,
+       136
+      ],
+      [
+       92,
+       136
+      ],
+      [
+       132,
+       136
+      ],
+      [
+       172,
+       136
+      ],
+      [
+       212,
+       136
+      ],
+      [
+       252,
+       136
+      ],
+      [
+       292,
+       136
+      ],
+      [
+       62,
+       174
+      ],
+      [
+       102,
+       174
+      ]
+     ],
+     "n": 23,
+     "r": 11,
+     "color": "sky"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "There are **23 people** in a room, and 365 days in a year."
+    },
+    {
+     "md": "What are the chances that two of them share a birthday? Most people say a few percent. The real answer is about **50%**.",
+     "set": {
+      "r": {
+       "text": "about 50%?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "type": "scene",
+   "title": "Count the pairs, not the people",
+   "alt": "Six people with a line between every pair: 15 lines. With 23 people there are 253.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M120 42L191 83M120 42L191 165M120 42L120 206M120 42L49 165M120 42L49 83",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M191 83L191 165M191 83L120 206M191 83L49 165M191 83L49 83M191 165L120 206M191 165L49 165M191 165L49 83M120 206L49 165M120 206L49 83M49 165L49 83",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 120,
+     "y": 42,
+     "r": 12,
+     "color": "amber"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 191,
+     "y": 83,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 191,
+     "y": 165,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 120,
+     "y": 206,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 49,
+     "y": 165,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "b5",
+     "shape": "ball",
+     "x": 49,
+     "y": 83,
+     "r": 12,
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 222,
+     "y": 80,
+     "text": "you: 5 pairs",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 222,
+     "y": 112,
+     "text": "",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 222,
+     "y": 156,
+     "text": "",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 222,
+     "y": 180,
+     "text": "",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The trap is thinking about **your** birthday. In a room of 6, you make 5 pairs with the others."
+    },
+    {
+     "md": "But any two people can match. That's 6 × 5 ÷ 2 = 15 pairs.",
+     "set": {
+      "l1": {
+       "o": 1
+      },
+      "b": {
+       "text": "everyone: 15"
+      }
+     }
+    },
+    {
+     "md": "With 23 people: 23 × 22 ÷ 2 = **253 pairs**. That's 253 chances for a match, not 22.",
+     "set": {
+      "c": {
+       "text": "23 people:"
+      },
+      "d": {
+       "text": "253 pairs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pairs30",
+   "type": "input",
+   "prompt": "How many pairs are there in a class of {=n} people?",
+   "answer": "=n*(n-1)/2",
+   "explain": "{=n} × {=n-1} ÷ 2 = {=n*(n-1)/2}.",
+   "vars": {
+    "n": [
+     10,
+     20,
+     30
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=n-1",
+     "feedback": "That's only the pairs with **you** in them."
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "type": "scene",
+   "title": "The chance of no match",
+   "alt": "Working: person 2 misses with chance 364 of 365, person 3 with 363 of 365, and so on. Multiplied for 23 people, about 0.49, so a match has chance about 0.51.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 94.6,
+     "y": 40,
+     "text": "nobody matches",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 67.2,
+     "y": 88,
+     "text": "person 2",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 143.8,
+     "y": 88,
+     "text": "→ 364/365",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 67.7,
+     "y": 126,
+     "text": "person 3",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 143.8,
+     "y": 126,
+     "text": "→ 363/365",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 35,
+     "y": 164,
+     "text": "… person 23",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 143.8,
+     "y": 164,
+     "text": "→ 343/365",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 54.9,
+     "y": 202,
+     "text": "all of them",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 143.8,
+     "y": 202,
+     "text": "→ about 0.49",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "“At least one match” is hard to count, so count **no match**. People come in one at a time. Person 2 has 364 free days out of 365."
+    },
+    {
+     "md": "Person 3 has to miss two birthdays: 363 out of 365. And so on, down to 343 for person 23.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Every one of them must miss, so multiply all 22 fractions. Each is close to 1, but together they shrink to about **0.49**.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So the chance of at least one match is 1 − 0.49 = **0.51**: just better than a coin flip."
+    }
+   ]
+  },
+  {
+   "id": "why-multiply",
+   "type": "choice",
+   "prompt": "Why does the chance of “no match” fall so fast as people arrive?",
+   "options": [
+    "Each newcomer has to miss everyone already there",
+    "Birthdays get used up",
+    "More people are born on popular days"
+   ],
+   "answer": 0,
+   "explain": "Each new fraction is a little smaller, and they all multiply.",
+   "feedback": [
+    null,
+    "Days are never used up. A repeat is exactly what we're after.",
+    "That's slightly true, and it only makes a match likelier. It isn't why."
+   ]
+  },
+  {
+   "id": "onemin",
+   "type": "input",
+   "prompt": "In a group of 40, the chance that **no** two share a birthday is about 0.11. What is the chance that at least two do, in percent?",
+   "answer": 89,
+   "explain": "1 − 0.11 = 0.89.",
+   "unit": "%"
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "How fast it climbs",
+   "alt": "A graph of the chance of a shared birthday against the number of people: 12 percent at 10, 51 at 23, 97 at 50.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M96 220V16M142 220V16M188 220V16M234 220V16M280 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 96,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 142,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "30",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 234,
+     "y": 236,
+     "text": "40",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 280,
+     "y": 236,
+     "text": "50",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "60",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "25",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "50",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "75",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "people",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "chance of a match (%)",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L54.6 220L59.2 219.4L63.8 218.3L68.4 216.7L73 214.5L77.6 211.7L82.2 208.5L86.8 204.8L91.4 200.7L96 196.1L100.6 191.2L105.2 185.9L109.8 180.3L114.4 174.5L119 168.4L123.6 162.1L128.2 155.7L132.8 149.2L137.4 142.7L142 136.1L146.6 129.5L151.2 123L155.8 116.5L160.4 110.2L165 104L169.6 98L174.2 92.1L178.8 86.5L183.4 81.1L188 75.9L192.6 71L197.2 66.3L201.8 61.9L206.4 57.8L211 53.9L215.6 50.2L220.2 46.9L224.8 43.7L229.4 40.8L234 38.2L238.6 35.8L243.2 33.5L247.8 31.5L252.4 29.7L257 28L261.6 26.6L266.2 25.2L270.8 24L275.4 23L280 22L284.6 21.2L289.2 20.5L293.8 19.8L298.4 19.3L303 18.8L307.6 18.4L312.2 18L316.8 17.7L321.4 17.4L326 17.2",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 96,
+     "y": 196.1,
+     "r": 6.5,
+     "color": "amber"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 108,
+     "y": 202.1,
+     "text": "12%",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 155.8,
+     "y": 116.5,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 167.8,
+     "y": 122.5,
+     "text": "51%",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 280,
+     "y": 22,
+     "r": 6.5,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 282,
+     "y": 48,
+     "text": "97%",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "With 10 people a match is unlikely: 12%."
+    },
+    {
+     "md": "At 23 it passes a half. At 50 it's 97%: nearly certain.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "To be fully certain you'd need 366 people. But “nearly certain” comes amazingly early, because pairs grow with the **square** of the crowd."
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "type": "graph",
+   "md": "The chance of a match, as a curve. **Slide to the number of people that makes it about 50-50.**",
+   "x": [
+    -4,
+    64
+   ],
+   "y": [
+    -12,
+    108
+   ],
+   "gridX": 10,
+   "gridY": 25,
+   "xLabel": "people",
+   "yLabel": "%",
+   "params": [
+    {
+     "name": "n",
+     "label": "people",
+     "min": 1,
+     "max": 60,
+     "value": 5,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "name": "p",
+     "expr": "100*(1-e^(-x*(x-1)/730))",
+     "color": "#9FE9DC",
+     "domain": [
+      "1",
+      "64"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "n",
+     "y": "p(n)",
+     "color": "#FFD98F",
+     "drag": "n",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "chance",
+     "expr": "p(n)",
+     "digits": 0,
+     "unit": "%"
+    },
+    {
+     "label": "pairs",
+     "expr": "n*(n-1)/2",
+     "digits": 0
+    }
+   ],
+   "goal": {
+    "expr": "abs(p(n)-50)",
+    "below": 1.5,
+    "text": "About 50-50"
+   },
+   "explain": "23 people make 253 pairs, and that's enough."
+  },
+  {
+   "id": "yours",
+   "type": "choice",
+   "prompt": "In that room of 23, what's the chance that someone shares **your** birthday?",
+   "options": [
+    "About 6%",
+    "About 50%",
+    "About 23%"
+   ],
+   "answer": 0,
+   "explain": "Only 22 chances, each 1 in 365.",
+   "feedback": [
+    null,
+    "That's for any two people. You're in just 22 of the 253 pairs.",
+    "22 chances of 1 in 365, not of 1 in 100."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In a big group, coincidences are common, because the number of {{pairs}} grows like the {{square}} of the group's size. To find the chance of a match, start from the chance of {{no match}}.",
+   "distractors": [
+    "people",
+    "half"
+   ],
+   "explain": "Someone, somewhere, will match.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why do 23 people have an even chance of a shared birthday?",
+   "options": [
+    "They make 253 pairs, and any one of them could match",
+    "23 is close to the number of days in a month",
+    "Some birthdays are far more common than others"
+   ],
+   "answer": 0,
+   "explain": "Many small chances add up to a big one.",
+   "feedback": [
+    null,
+    "The day of the month alone isn't enough: the month has to match too.",
+    "They're nearly even, and it works out at about 50% even if they're all equal."
+   ],
+   "review": false,
+   "label": "Back to the room"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "How many pairs are there among 5 people?",
+   "answer": 10,
+   "explain": "5 × 4 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Double the size of a group, and the number of pairs…",
+   "options": [
+    "about quadruples",
+    "doubles",
+    "stays the same"
+   ],
+   "answer": 0,
+   "explain": "Pairs grow like the square.",
+   "feedback": [
+    null,
+    "The people double. Pairs do more.",
+    "More people, more pairs."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "The chance of no match is 0.3. What is the chance of a match, in percent?",
+   "answer": 70,
+   "explain": "1 − 0.3.",
+   "unit": "%",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "You think of an old friend and they call. Over a lifetime, that's…",
+   "options": [
+    "likely to happen now and then",
+    "proof of something strange",
+    "impossible"
+   ],
+   "answer": 0,
+   "explain": "Thousands of thoughts and calls: plenty of pairs.",
+   "feedback": [
+    null,
+    "With enough chances, unlikely things happen.",
+    "Unlikely each time, but there are many times."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "In a group of 366 people, two must share a birthday (ignoring February 29).",
+   "answer": true,
+   "explain": "Only 365 days to go around.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "10 computers must all be linked to each other directly. How many cables?",
+   "answer": 45,
+   "explain": "10 × 9 ÷ 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A website gives users random ID numbers. To avoid two users getting the same one, it needs…",
+   "options": [
+    "far more numbers than users",
+    "as many numbers as users",
+    "a few more numbers than users"
+   ],
+   "answer": 0,
+   "explain": "The birthday problem: pairs pile up fast.",
+   "feedback": [
+    null,
+    "Matches would come almost at once.",
+    "Still far too few. Think of 23 people and 365 days."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
