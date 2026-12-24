@@ -1,0 +1,426 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "clock",
+   "type": "scene",
+   "title": "All of human history in one day",
+   "alt": "A 24-hour clock. Farming starts just after eleven at night, writing at 11:34, engines in the last two minutes.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 118,
+     "d": "M-78 0a78 78 0 1 0 156 0a78 78 0 1 0 -156 0",
+     "color": "slate",
+     "line": 12
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 40L180.2 40.7L190.2 42.7L199.8 45.9L209 50.5L217.5 56.1L225.2 62.8L231.9 70.5L237.5 79L242.1 88.2L245.3 97.8L247.3 107.8L248 118L247.3 128.2L245.3 138.2L242.1 147.8L237.5 157L231.9 165.5L225.2 173.2L217.5 179.9L209 185.5L199.8 190.1L190.2 193.3L180.2 195.3L170 196L159.8 195.3L149.8 193.3L140.2 190.1L131 185.5L122.5 179.9L114.8 173.2L108.1 165.5L102.5 157L97.9 147.8L94.7 138.2L92.7 128.2L92 118L92.7 107.8L94.7 97.8L97.9 88.2L102.5 79L108.1 70.5L114.8 62.8L122.5 56.1L131 50.5L140.2 45.9L149.8 42.7",
+     "color": "sand",
+     "line": 12,
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "ball",
+     "x": 150.6,
+     "y": 42.5,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 161.2,
+     "y": 40.5,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 169.6,
+     "y": 40.0,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 112,
+     "text": "300,000 years",
+     "size": 16
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "= one day",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 16
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 24,
+     "text": "midnight",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "Humans like us have been around for about **300,000 years**. Squeeze that into one day. One hour is 12,500 years. One second is three and a half."
+    },
+    {
+     "md": "All morning, all afternoon, all evening we **hunt and gather** in small groups. No village, no king, no field.",
+     "set": {
+      "w": {
+       "o": 1
+      },
+      "n": {
+       "text": "until 11 p.m.: hunting, gathering"
+      }
+     }
+    },
+    {
+     "md": "At **11:02 p.m.** somebody plants wheat.",
+     "set": {
+      "f": {
+       "o": 1
+      },
+      "n": {
+       "text": "11:02 p.m.  farming"
+      }
+     }
+    },
+    {
+     "md": "At **11:34** somebody writes. Pyramids, Rome, Columbus: all in the last 25 minutes.",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "n": {
+       "text": "11:34 p.m.  writing"
+      }
+     }
+    },
+    {
+     "md": "The steam engine puffs **72 seconds** before midnight. The smartphone comes in the last six.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "n": {
+       "text": "11:58:48  engines"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "most",
+   "type": "choice",
+   "prompt": "What did humans do for most of their history?",
+   "options": [
+    "Hunt and gather",
+    "Farm small fields",
+    "Build large cities"
+   ],
+   "answer": 0,
+   "explain": "23 hours out of 24. Our bodies and minds were shaped in that time.",
+   "feedback": [
+    null,
+    "Only for the last hour.",
+    "Only for the last half hour."
+   ],
+   "pic": {
+    "scene": "clock",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "hockey",
+   "type": "scene",
+   "title": "People on Earth",
+   "alt": "A curve that stays flat for ten thousand years and then shoots up.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 206H316",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 204C57 203.7 69 204.2 120 203C171 201.8 161 202.1 200 200C239 197.9 226 200.2 250 196C274 191.8 267.1 193.8 280 186C292.9 178.2 287 183.8 293 170C299 156.2 296.4 164 300 140C303.6 116 302.3 121.8 305 90C307.7 58.2 307.8 50.8 309 34",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 52,
+     "y": 226,
+     "text": "10,000 BC",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 290,
+     "y": 226,
+     "text": "today",
+     "size": 13
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 130,
+     "y": 60,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ten thousand years ago, perhaps **5 million** people lived on Earth. Fewer than in many a city today.",
+     "set": {
+      "n": {
+       "text": "5 million"
+      }
+     }
+    },
+    {
+     "md": "Around 1800 there was the first **billion**. It had taken all of history.",
+     "set": {
+      "n": {
+       "text": "1800: 1 billion"
+      }
+     }
+    },
+    {
+     "md": "The next seven came in **two hundred years**. Nearly everything around you is from the last minute.",
+     "set": {
+      "n": {
+       "text": "Today: over 8 billion"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "From long ago to now.",
+   "items": [
+    "Cave paintings",
+    "First farms",
+    "First writing",
+    "Roman Empire",
+    "Steam engine"
+   ],
+   "explain": "The first and the second lie at least 20,000 years apart. The last two, about 1,300."
+  },
+  {
+   "id": "rome2",
+   "type": "choice",
+   "prompt": "On this clock, how long ago did the Roman Empire in the west fall?",
+   "options": [
+    "About 7 minutes",
+    "About 2 hours",
+    "About 7 hours"
+   ],
+   "answer": 0,
+   "explain": "1,550 years. It feels ancient, and it's nearly yesterday.",
+   "feedback": [
+    null,
+    "That would be 25,000 years.",
+    "That would be 87,000 years."
+   ],
+   "pic": {
+    "scene": "clock",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "For {{23}} hours people gathered and hunted. {{Farming}} came in the last hour, {{writing}} in the last half hour, engines in the last two minutes.",
+   "distractors": [
+    "12",
+    "Trade"
+   ],
+   "explain": "Hold on to this clock. Every lesson here fits on it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So is the way we live normal?",
+   "options": [
+    "No, it's brand new for our kind",
+    "Yes, people have always lived so",
+    "Yes, since at least the Ice Age"
+   ],
+   "answer": 0,
+   "explain": "Grocery stores, strangers everywhere, growth each year: an experiment, a minute old.",
+   "feedback": [
+    null,
+    "Not for 23 hours and 58 minutes.",
+    "No."
+   ],
+   "label": "Back to the clock"
+  },
+  {
+   "id": "mind2",
+   "type": "choice",
+   "prompt": "We crave sugar and fat, and it harms us. What does the clock explain?",
+   "options": [
+    "For 23 hours they were rare and precious",
+    "Sugar is a completely new substance",
+    "People long ago had no taste for sugar"
+   ],
+   "answer": 0,
+   "explain": "The craving is old, the vending machine is a second old.",
+   "feedback": [
+    null,
+    "Honey is ancient.",
+    "They loved it."
+   ],
+   "variants": [
+    {
+     "prompt": "Why does a stranger's angry comment online hurt so much?",
+     "options": [
+      "For most of our past, a group's anger was deadly",
+      "The human brain can't tell letters from people",
+      "Comments are written in a very unusual way"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "It can.",
+      "They're quite ordinary."
+     ],
+     "explain": "Being thrown out of a band of thirty meant death. The feeling stayed."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "life",
+   "type": "choice",
+   "prompt": "A long life of 80 years: how long on this clock?",
+   "options": [
+    "About 23 seconds",
+    "About 23 minutes",
+    "About 2 hours"
+   ],
+   "answer": 0,
+   "explain": "One second is 3.5 years.",
+   "feedback": [
+    null,
+    "That's 4,800 years.",
+    "That's 25,000 years."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cleo",
+   "type": "choice",
+   "prompt": "Which two are **closer** in time?",
+   "options": [
+    "Cleopatra and the Moon landing",
+    "Cleopatra and the great pyramids",
+    "The first farm and the pyramids"
+   ],
+   "answer": 0,
+   "explain": "The pyramids were about 2,500 years old when she lived. Two thousand years later came the Moon landing.",
+   "feedback": [
+    null,
+    "About 2,500 years.",
+    "About 7,000 years."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nowrite",
+   "type": "choice",
+   "prompt": "Why do we know so little about the first 23 hours?",
+   "options": [
+    "Nobody was able to write anything down",
+    "Nothing at all has survived from back then",
+    "Nobody has ever tried to find out about it"
+   ],
+   "answer": 0,
+   "explain": "We have bones, tools, paintings and genes. But no names and no stories.",
+   "feedback": [
+    null,
+    "Bones, tools and paintings have.",
+    "Thousands do."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "Why did things change so fast at the end?",
+   "options": [
+    "More people, who could store and share ideas",
+    "People's brains became very much larger",
+    "The climate got better every single year"
+   ],
+   "answer": 0,
+   "explain": "A reinforcing loop: more people, more ideas, more food, more people.",
+   "feedback": [
+    null,
+    "They're about the same size as 100,000 years ago.",
+    "It went up and down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dumb",
+   "type": "truefalse",
+   "prompt": "People 50,000 years ago were less clever than we are.",
+   "answer": false,
+   "explain": "The same brain. A baby from back then, raised today, could be your pilot.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

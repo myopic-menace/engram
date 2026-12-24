@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/sdk/engram.css">
+<style>
+  [hidden] { display: none !important; }
+  .score { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+  .score b { display: block; font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .log { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0; }
+  .log i { height: 16px; border-radius: 6px; background: rgba(255,255,255,.08); }
+  .log i.s { background: #9FE9DC; } .log i.k { background: #FFB59F; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two .e-btn { padding: 0 6px; letter-spacing: 0; min-height: 56px; }
+  .tab { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 6px 0 12px; }
+</style>
+</head>
+<body>
+  <h3>Share or keep?</h3>
+  <p class="e-small e-muted" id="how">Eight rounds. Both <b style="color:var(--text)">share</b>: 3 points each. Both <b style="color:var(--text)">keep</b>: 1 each. If only one keeps, that one gets 5 and the other 0. You both choose at the same time.</p>
+  <div class="e-glass">
+    <p style="margin:0 0 10px" id="who"></p>
+    <div class="score"><div><span class="e-small e-muted">You</span><b id="me">0</b></div><div><span class="e-small e-muted" id="nm"></span><b id="it">0</b></div></div>
+    <div class="log" id="a" role="img" aria-label="Your moves"></div><div class="log" id="b" role="img" aria-label="Their moves"></div>
+    <p class="e-small" id="note" style="min-height:42px;margin:0 0 8px"></p>
+    <div class="two" id="pick"><button class="e-btn" id="s">Share</button><button class="e-btn" id="k">Keep</button></div>
+    <div id="end" hidden></div>
+    <button class="e-btn primary" id="go" style="width:100%" hidden></button>
+  </div>
+<script src="/sdk/engram.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, N = 8, who = 0, r, me, it, last, res = [], first = 1;
+  var P = [
+    { n: 'Echo', t: 'You’re playing <b>Echo</b>. Echo starts friendly.', f: function () { return last === null ? 1 : last; }, e: 'Echo shares first, then does whatever <b>you</b> did last. Tit for tat. Whoever shares with Echo has a friend, and whoever cheats gets it back at once.' },
+    { n: 'Grab', t: 'Now you’re playing <b>Grab</b>.', f: function () { return 0; }, e: 'Grab always keeps. There’s nothing to be had from sharing here. That’s why arming can make sense when you can’t trust the other side.' }
+  ];
+  function row(id) { $(id).innerHTML = ''; for (var i = 0; i < N; i++) $(id).appendChild(document.createElement('i')); }
+  function start() { r = me = it = 0; last = null; row('a'); row('b'); $('who').innerHTML = P[who].t; $('nm').textContent = P[who].n; $('me').textContent = $('it').textContent = 0; $('note').textContent = 'Green means shared, orange means kept.'; $('end').hidden = $('go').hidden = true; $('pick').hidden = $('note').hidden = false; }
+  function play(x) {
+    if (r >= N) return; var y = P[who].f(), a = x && y ? 3 : x ? 0 : y ? 5 : 1, b = x && y ? 3 : y ? 0 : x ? 5 : 1;
+    me += a; it += b; last = x; $('a').children[r].className = x ? 's' : 'k'; $('b').children[r].className = y ? 's' : 'k'; r++;
+    $('me').textContent = me; $('it').textContent = it; Engram.haptic('tick');
+    $('note').textContent = x && y ? 'You both shared: 3 and 3.' : x ? P[who].n + ' kept. You get 0.' : y ? 'You kept while ' + P[who].n + ' shared: 5 for you.' : 'You both kept: only 1 each.';
+    if (r === N) finish();
+  }
+  function finish() {
+    res[who] = me; $('pick').hidden = $('note').hidden = true; $('end').hidden = $('go').hidden = false;
+    var h = '<p>' + P[who].e + '</p>';
+    if (who === 0) { h = '<p>You got <b>' + me + '</b>. ' + (me >= 24 ? 'Sharing all the way brings 24' + (me > 24 ? ', and a grab in the last round 26. You noticed that nobody could pay you back.' : '. More than any war of keeping.') : 'Sharing in every round would’ve brought 24, keeping in every round only 12.') + '</p>' + h; $('go').textContent = 'Next opponent'; }
+    else { h += '<div class="tab"><span>Against Echo</span><b>' + res[0] + '</b><span>Against Grab</span><b>' + res[1] + '</b></div><p>Same rules, different neighbor. If you meet again and again, sharing can pay. If you can’t trust the other side, you both end up in the trap.</p>'; $('go').textContent = 'Play again'; if (first) { first = 0; Engram.haptic('success'); Engram.save({ r: res }); Engram.complete({ correct: true }); } }
+    $('end').innerHTML = h;
+  }
+  $('s').onclick = function () { play(1); }; $('k').onclick = function () { play(0); };
+  $('go').onclick = function () { who = who ? 0 : 1; start(); };
+  start(); Engram.onReady(function () {});
+})();
+</script>
+</body>
+</html>

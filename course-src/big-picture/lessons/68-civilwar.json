@@ -1,0 +1,570 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "say",
+   "type": "scene",
+   "title": "Why did the South leave?",
+   "alt": "A sheet of paper with a quotation from Mississippi's declaration.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M44 24H296Q310 24 310 38V170Q310 184 296 184H44Q30 184 30 170V38Q30 24 44 24Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "“Our position is thoroughly",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 84,
+     "text": "identified with the institution",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 108,
+     "text": "of slavery, the greatest material",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 132,
+     "text": "interest of the world.”",
+     "size": 15,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 164,
+     "text": "Mississippi, January 1861",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "1861: eleven states leave the United States. War follows. About **why**, people still argue. States' rights? Tariffs? Honor?"
+    },
+    {
+     "md": "You know the method: ask the source. **Who, when, why.** Mississippi wrote down its reasons at the time:",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "South Carolina, Georgia and Texas wrote much the same. The Confederacy's vice president called slavery its **cornerstone**.",
+     "set": {
+      "n": {
+       "text": "Written before the war"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "type": "choice",
+   "prompt": "Why does a text from January 1861 weigh more than a book from 1890?",
+   "options": [
+    "It was written before anyone had to look good",
+    "Older texts are always closer to the truth",
+    "People could write much better at the time"
+   ],
+   "answer": 0,
+   "explain": "After losing, there's a reason to find nobler reasons. Before, they were proud of it.",
+   "feedback": [
+    null,
+    "Ramses' wall is old.",
+    "No."
+   ],
+   "pic": {
+    "scene": "say",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "money",
+   "type": "scene",
+   "title": "What was at stake",
+   "alt": "Two bars: the enslaved people as property, 3.5 billion dollars; all railroads and factories together, less.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 200,
+     "d": "M-25.0 -150H25.0Q33.0 -150 33.0 -142V-8Q33.0 0 25.0 0H-25.0Q-33.0 0 -33.0 -8V-142Q-33.0 -150 -25.0 -150Z",
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 200,
+     "d": "M-25.0 -95H25.0Q33.0 -95 33.0 -87V-8Q33.0 0 25.0 0H-25.0Q-33.0 0 -33.0 -8V-87Q-33.0 -95 -25.0 -95Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 222,
+     "text": "4 million people,",
+     "size": 13
+    },
+    {
+     "id": "ta2",
+     "shape": "text",
+     "x": 100,
+     "y": 240,
+     "text": "sold as property",
+     "size": 13
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 222,
+     "text": "All railroads and",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "tb2",
+     "shape": "text",
+     "x": 240,
+     "y": 240,
+     "text": "factories together",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 100,
+     "y": 40,
+     "text": "~3.5 billion dollars",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "Four million enslaved people. In the owners' books: about 3.5 billion dollars. The largest “property” in the country, after the land."
+    },
+    {
+     "md": "More than all **railroads and factories** together.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "tb2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Lincoln didn't mean to end slavery at once, only to stop it from **spreading**. For the owners even that was too much. First the interest, then the reason that fits it."
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "type": "choice",
+   "prompt": "“It was about states' rights.” Which follow-up question is best?",
+   "options": [
+    "“The right to do what?”",
+    "“How many states?”",
+    "“Who told you that?”"
+   ],
+   "answer": 0,
+   "explain": "And when free states wanted the right **not** to return people who'd fled, the South was against states' rights.",
+   "feedback": [
+    null,
+    "34, but that doesn't help.",
+    "Useful, but it goes at the person."
+   ],
+   "pic": {
+    "scene": "say",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "lost",
+   "type": "scene",
+   "title": "The story afterward",
+   "alt": "A timeline: 1861 reasons, 1865 end, 1890 to 1920 monuments.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 130H316",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 60,
+     "y": 130,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 120,
+     "y": 130,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 240,
+     "y": 130,
+     "r": 12,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 60,
+     "y": 162,
+     "text": "1861",
+     "size": 14
+    },
+    {
+     "id": "ta2",
+     "shape": "text",
+     "x": 60,
+     "y": 100,
+     "text": "“for slavery”",
+     "size": 13
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 124,
+     "y": 162,
+     "text": "1865",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "tb2",
+     "shape": "text",
+     "x": 130,
+     "y": 100,
+     "text": "free",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 240,
+     "y": 162,
+     "text": "1890–1920",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "tc2",
+     "shape": "text",
+     "x": 240,
+     "y": 100,
+     "text": "“for states' rights”",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "About **700,000** people die. In December 1865, slavery is banned. For a few years Black men vote and hold office.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "tb2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then comes terror, and laws that take the vote away again. And a **new story**: the war was about honor and states' rights, and slavery wasn't so bad.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "tc": {
+       "o": 1
+      },
+      "tc2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Most of the monuments weren't put up after the war. They went up around **1890 to 1920**, just as those laws were made. A monument tells you about the time that **builds** it.",
+     "set": {
+      "n": {
+       "text": "Who built it, when, and why?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "monu",
+   "type": "choice",
+   "prompt": "A statue of a Southern general from 1911, in front of a courthouse. What does it tell you most about?",
+   "options": [
+    "The town in 1911",
+    "The general in 1861",
+    "The stone in the area"
+   ],
+   "answer": 0,
+   "explain": "Who was to walk past it, on their way to the court?",
+   "feedback": [
+    null,
+    "Little. He'd been dead for 40 years.",
+    "A little, too."
+   ],
+   "pic": {
+    "scene": "lost",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put them in order.",
+   "items": [
+    "Three-fifths deal",
+    "Southern states secede",
+    "Slavery is banned",
+    "Black men get the vote on paper",
+    "Laws take it away again"
+   ],
+   "explain": "1787, 1861, 1865, 1870, from 1890. It took until 1965 to get it back."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "For the reasons of a deed, look at what people wrote {{before}} it, not {{after}}. Ask who a story {{helps}}.",
+   "distractors": [
+    "never",
+    "hurts"
+   ],
+   "explain": "It works for wars, companies and yourself."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what was the war about?",
+   "options": [
+    "Slavery, in the words of those who seceded",
+    "Tariffs, as the declarations hardly deny",
+    "Nothing that we could ever still find out"
+   ],
+   "answer": 0,
+   "explain": "Soldiers had many reasons, and most Southerners owned no one. But ask why there **was** a war, and the paper's clear.",
+   "feedback": [
+    null,
+    "They're barely mentioned.",
+    "It's there in black and white."
+   ],
+   "label": "Back to 1861"
+  },
+  {
+   "id": "poor2",
+   "type": "choice",
+   "prompt": "Three out of four white Southern families owned no slaves. Why did many fight anyway?",
+   "options": [
+    "Draft, home, pride, and a rank above others",
+    "They had all been promised their own railroad",
+    "They wanted slavery to be ended a bit later"
+   ],
+   "answer": 0,
+   "explain": "Whoever's poor can still be told that he's better than someone.",
+   "feedback": [
+    null,
+    "No.",
+    "Hardly."
+   ],
+   "variants": [
+    {
+     "prompt": "A firm writes after a scandal: “We've always cared most about safety.” Where do you look?",
+     "options": [
+      "In the emails from before the scandal",
+      "In the ad they've made about it since",
+      "In the firm's birthday book from 1950"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's the monument.",
+      "A bit far back."
+     ],
+     "explain": "Before, not after."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "eman",
+   "type": "choice",
+   "prompt": "Lincoln's proclamation of 1863 freed people only in the rebel states, not in loyal ones. Why?",
+   "options": [
+    "It was a weapon of war, within his powers",
+    "He had forgotten about the other states",
+    "There weren't any enslaved people there"
+   ],
+   "answer": 0,
+   "explain": "And nearly 200,000 Black soldiers then fought for the Union. The ban for everyone came in 1865.",
+   "feedback": [
+    null,
+    "He knew exactly.",
+    "There were almost half a million."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "self2",
+   "type": "choice",
+   "prompt": "Hundreds of thousands fled to the Union lines on their own. What does it change in the story “Lincoln freed the slaves”?",
+   "options": [
+    "Many freed themselves and forced the issue",
+    "It proves that Lincoln was against freedom",
+    "It has nothing whatsoever to do with this"
+   ],
+   "answer": 0,
+   "explain": "Always ask what the people the story's **about** were doing.",
+   "feedback": [
+    null,
+    "It doesn't.",
+    "It has everything to do with it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "toll",
+   "type": "choice",
+   "prompt": "700,000 dead out of 31 million. In today's United States that would be about…",
+   "options": [
+    "7 to 8 million",
+    "1 million",
+    "70,000"
+   ],
+   "answer": 0,
+   "explain": "About one in 45. No other war has cost America more lives.",
+   "feedback": [
+    null,
+    "More: the country's eleven times larger.",
+    "Much more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "recon",
+   "type": "choice",
+   "prompt": "From 1865 to 1877 there were Black congressmen, schools and laws for equal rights. Then the troops left. What does it show?",
+   "options": [
+    "Progress can also run backward",
+    "Progress comes all by itself",
+    "Nothing had changed at all"
+   ],
+   "answer": 0,
+   "explain": "It isn't a staircase. Someone has to hold it.",
+   "feedback": [
+    null,
+    "If only.",
+    "Quite a lot had."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "north",
+   "type": "truefalse",
+   "prompt": "In the North, before the war, Black people had the same rights as white people.",
+   "answer": false,
+   "explain": "Hardly anywhere. Only five states, all in New England, let Black men vote on equal terms.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

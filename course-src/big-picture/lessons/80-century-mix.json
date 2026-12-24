@@ -1,0 +1,371 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "front",
+   "type": "scene",
+   "title": "A newspaper from the future",
+   "alt": "A front page with five headlines.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 14H290Q300 14 300 24V236Q300 246 290 246H50Q40 246 40 236V24Q40 14 50 14Z",
+     "color": "sand"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 46,
+     "text": "THE WORLD TODAY",
+     "size": 19,
+     "color": "ink"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M58 58H282",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "Tension at the border rises",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 120,
+     "text": "Prices up by nine percent",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 152,
+     "text": "“Emergency law only for now”",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 184,
+     "text": "“Never been worse!”",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "Thousands take to the streets",
+     "size": 14,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're on a train. Someone's left a newspaper on the seat. It isn't about your country. Five **headlines**."
+    },
+    {
+     "md": "A few weeks ago you'd have turned the page. Now you know something behind every one."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "choice",
+   "prompt": "“**Tension at the border rises.** Both sides are moving troops, ‘purely for defense.’” What are you thinking of?",
+   "options": [
+    "July 1914",
+    "November 1923",
+    "December 1955"
+   ],
+   "answer": 0,
+   "explain": "Defense that looks like attack. Ask: is there a line on which they talk?",
+   "feedback": [
+    null,
+    "That's the bread.",
+    "That's the bus."
+   ],
+   "pic": {
+    "scene": "front",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "“**Prices up by nine percent.** The government will help everyone with 500 newly printed crowns.” What do you expect?",
+   "options": [
+    "Prices will go on rising",
+    "Prices will come down soon",
+    "Nothing, 500 is too little"
+   ],
+   "answer": 0,
+   "explain": "More tickets, the same bread. (If it's paid for by taxes instead, it's a different matter.)",
+   "feedback": [
+    null,
+    "More money, the same goods.",
+    "For everyone together it's a lot."
+   ],
+   "review": false
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "“**Emergency law only for now.** Courts are to pause for the time being.” Which question comes first?",
+   "options": [
+    "When does it end, and who decides that?",
+    "How many pages does the new law have?",
+    "Is the leader popular with the people?"
+   ],
+   "answer": 0,
+   "explain": "February 28, 1933: “for the time being.” It doesn't have to go that way. But you ask.",
+   "feedback": [
+    null,
+    "No.",
+    "That's when it's dangerous."
+   ],
+   "pic": {
+    "scene": "front",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "“**Never been worse!** says a reader.” Which three numbers do you look up?",
+   "options": [
+    "Child deaths, poverty, war deaths, over time",
+    "Yesterday's, today's and tomorrow's weather",
+    "The reader's age, height and shoe size too"
+   ],
+   "answer": 0,
+   "explain": "Perhaps it's true: the war deaths of the past few years are the highest in decades. That's why you look.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "review": false
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "“**Thousands take to the streets**, completely by surprise.” What do you suspect?",
+   "options": [
+    "Someone's been stacking wood for a long time",
+    "It's got no cause, and will be over tomorrow",
+    "A single tired person has brought it about"
+   ],
+   "answer": 0,
+   "explain": "And thresholds: many had long been thinking it, and thought they were alone.",
+   "feedback": [
+    null,
+    "Hardly.",
+    "That's the fairy tale."
+   ],
+   "review": false
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "An ad on page 5: “We, the leading company, have **always** protected nature.” What do you do?",
+   "options": [
+    "Look at what it wrote before it was criticized",
+    "Believe it, for it's in the newspaper after all",
+    "Look at whether the picture of the forest is nice"
+   ],
+   "answer": 0,
+   "explain": "Before, not after. And look for what's against its own interest.",
+   "feedback": [
+    null,
+    "An ad, paid for.",
+    "It's lovely."
+   ],
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put them in order.",
+   "items": [
+    "Shots in Sarajevo",
+    "Billions for a loaf of bread",
+    "Hitler becomes chancellor",
+    "India is divided",
+    "Montgomery bus boycott",
+    "The Berlin Wall opens"
+   ],
+   "explain": "1914, 1923, 1933, 1947, 1955, 1989."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "History doesn't {{repeat}} itself, but its {{patterns}} do: fear that feeds fear, small {{steps}}, slow good news, long {{work}} behind big days.",
+   "distractors": [
+    "rhyme",
+    "dates",
+    "hats"
+   ],
+   "explain": "You don't get answers from it. You get better questions."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The train arrives. What do you do with the paper?",
+   "options": [
+    "Remember two questions, and look them up later",
+    "Panic, as it's 1914, 1923 and 1933 all at once",
+    "Throw it away, for all that has been before"
+   ],
+   "answer": 0,
+   "explain": "Comparing means seeing what's alike **and** what isn't.",
+   "feedback": [
+    null,
+    "Not every fire becomes a world war. Most go out.",
+    "“Been before” doesn't make it harmless."
+   ],
+   "label": "Back on the train"
+  },
+  {
+   "id": "x1",
+   "type": "choice",
+   "prompt": "“This is just like 1933!” someone says about a law. A good reply?",
+   "options": [
+    "“What's alike, and what's different?”",
+    "“Then we're lost, there's no hope now”",
+    "“You must never compare with 1933”"
+   ],
+   "answer": 0,
+   "explain": "Comparing is how we think. Equating is lazy.",
+   "feedback": [
+    null,
+    "No.",
+    "Without it we'd learn nothing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x2",
+   "type": "choice",
+   "prompt": "Two states each want to cut their armies by half. What needs to come first?",
+   "options": [
+    "A way to check on each other",
+    "A big party with fireworks",
+    "A new flag for both of them"
+   ],
+   "answer": 0,
+   "explain": "Trust, but verify.",
+   "feedback": [
+    null,
+    "Afterward.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x3",
+   "type": "choice",
+   "prompt": "Which was **not** decided by someone far away?",
+   "options": [
+    "The bus boycott in Montgomery",
+    "The border between India and Pakistan",
+    "The division of Africa into colonies"
+   ],
+   "answer": 0,
+   "explain": "By the people who rode the bus.",
+   "feedback": [
+    null,
+    "By a lawyer from London.",
+    "In Berlin."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x4",
+   "type": "choice",
+   "prompt": "What do the twelve men who stepped out and Arkhipov on the submarine have in common?",
+   "options": [
+    "They said no while others were waiting",
+    "They'd been ordered to do it by others",
+    "They became famous right away for it"
+   ],
+   "answer": 0,
+   "explain": "Arkhipov's story was told only decades later.",
+   "feedback": [
+    null,
+    "On the contrary.",
+    "Hardly anyone knew them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x5",
+   "type": "choice",
+   "prompt": "A country has free elections, a free press, and a bad harvest. What does Sen expect?",
+   "options": [
+    "Hardship, but probably no famine",
+    "Certainly a famine within weeks",
+    "No trouble at all for anybody"
+   ],
+   "answer": 0,
+   "explain": "Bad news gets to the top in time.",
+   "feedback": [
+    null,
+    "Not there.",
+    "A bad harvest hurts."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "x6",
+   "type": "choice",
+   "prompt": "Which sentence about the past hundred years is fairest?",
+   "options": [
+    "The worst wars, and the greatest progress ever",
+    "A steady decline, from bad on to even worse",
+    "A straight line up, with nothing in between"
+   ],
+   "answer": 0,
+   "explain": "75 million dots, and four children of eight who now live.",
+   "feedback": [
+    null,
+    "Ask the parents.",
+    "Ask in Leningrad."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

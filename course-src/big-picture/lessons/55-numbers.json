@@ -1,0 +1,515 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "roman",
+   "type": "scene",
+   "title": "Multiply this",
+   "alt": "XLVII times XXIII, and beside it 47 times 23.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 90,
+     "text": "XLVII × XXIII",
+     "size": 28
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "47 × 23",
+     "size": 28,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Try it. No calculator. No, really: what's **XLVII times XXIII**?"
+    },
+    {
+     "md": "Now this one. You learned it in school, with **ten signs** and one very clever idea.",
+     "set": {
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "These signs weren't invented in Europe. They made a journey of **700 years**. Everyone they passed left something in them.",
+     "set": {
+      "n": {
+       "text": "0 1 2 3 4 5 6 7 8 9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hard",
+   "type": "choice",
+   "prompt": "Why's multiplying with Roman numerals so hard?",
+   "options": [
+    "A sign's place doesn't tell its size",
+    "They only go up to one thousand",
+    "Romans were rather bad at counting"
+   ],
+   "answer": 0,
+   "explain": "In 47, the 4 means forty **because** of where it stands. In XLVII you can't line up the columns.",
+   "feedback": [
+    null,
+    "They can go higher.",
+    "They used an abacus, and were quick at it."
+   ],
+   "pic": {
+    "scene": "roman",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "zero",
+   "type": "scene",
+   "title": "What nothing is good for",
+   "alt": "Three boxes for hundreds, tens and ones: three, zero, five.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M44 70H100Q116 70 116 86V142Q116 158 100 158H44Q28 158 28 142V86Q28 70 44 70Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 72,
+     "y": 126,
+     "text": "3",
+     "size": 34,
+     "o": 1
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 72,
+     "y": 180,
+     "text": "hundreds",
+     "size": 14
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M142 70H198Q214 70 214 86V142Q214 158 198 158H142Q126 158 126 142V86Q126 70 142 70Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 170,
+     "y": 126,
+     "text": "0",
+     "size": 34,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "tens",
+     "size": 14
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 70H296Q312 70 312 86V142Q312 158 296 158H240Q224 158 224 142V86Q224 70 240 70Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 268,
+     "y": 126,
+     "text": "5",
+     "size": 34,
+     "o": 1
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 268,
+     "y": 180,
+     "text": "ones",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three hundreds, five ones, and in between… a gap? Is that 35? Or 305? Or 3,005?"
+    },
+    {
+     "md": "**Zero** holds the place open. Now any number, however big, can be written with ten signs.",
+     "set": {
+      "n1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And it became a number in its own right: 5 − 5. Without it, no negative numbers, no computers, no zeros and ones.",
+     "set": {
+      "t": {
+       "text": "5 − 5 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "journey",
+   "type": "scene",
+   "title": "India, Baghdad, Italy",
+   "alt": "A map with an arrow from India to Baghdad to Italy.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M1 108L1 103L2 98L10 92L13 86L16 86L18 88L25 88L37 83L50 82L53 81L60 82L63 80L65 80L65 82L68 82L67 84L68 86L67 89L65 91L66 93L68 93L70 96L82 99L83 102L94 106L97 104L97 101L98 99L102 97L107 98L108 99L113 100L114 102L118 102L126 104L133 102L135 102L136 104L137 103L142 104L144 102L149 90L149 86L148 84L149 83L145 82L143 84L138 85L135 83L132 83L131 84L129 85L125 83L122 83L118 77L119 74L117 72L121 69L126 68L127 66L133 66L141 63L146 62L157 67L163 66L167 64L167 60L151 50L153 50L156 47L154 45L159 43L146 47L146 49L151 50L150 51L142 54L140 53L141 51L137 50L141 48L140 47L135 46L135 45L132 45L128 51L126 52L125 56L122 60L123 64L126 65L126 66L122 66L118 70L117 67L113 67L109 68L111 70L110 70L108 70L106 68L106 69L108 73L107 74L110 77L110 79L107 78L108 80L106 80L107 83L105 84L103 82L101 76L95 69L96 64L84 57L82 54L81 51L79 51L78 52L77 51L78 49L75 49L72 50L73 55L81 63L84 63L85 64L84 64L92 69L92 71L87 68L86 71L88 72L88 74L86 74L85 78L83 78L85 74L82 70L72 64L66 59L65 55L61 54L54 58L47 57L42 59L42 63L39 66L35 66L31 73L33 75L30 79L28 80L25 83L18 83L15 85L13 85L11 82L4 82L4 77L2 75L4 67L3 60L2 59L7 56L26 57L28 55L29 48L23 42L18 40L18 38L22 37L27 38L26 34L29 35L37 32L38 29L45 27L48 21L55 19L59 20L61 18L60 14L64 14L65 16L68 16L68 18L73 16L78 19L89 15L96 16L99 14L340 14L340 161L337 160L338 155L336 146L334 145L331 142L328 135L325 134L325 138L321 137L320 139L314 139L314 142L312 144L308 147L299 156L299 158L292 160L291 181L289 181L288 184L289 185L286 186L283 190L280 186L275 172L273 165L270 160L268 140L263 142L261 142L256 137L258 136L257 134L251 130L247 125L232 126L218 123L217 119L215 118L210 121L199 115L195 107L193 108L191 106L190 108L188 108L190 116L195 120L195 123L197 127L198 122L199 123L199 128L200 130L207 129L215 121L215 126L216 129L223 132L226 136L222 143L220 144L219 149L216 150L215 153L211 154L211 155L202 158L201 161L193 165L190 167L180 170L178 172L173 172L170 163L170 157L165 147L159 140L159 135L157 131L154 129L146 115L145 115L146 110L145 109L145 108L142 116L137 108L143 122L148 130L147 133L152 137L154 150L157 152L160 160L173 173L173 175L171 176L175 181L177 181L198 175L196 185L189 201L50 201L46 196L38 197L29 201L3 201L0 199L0 109ZM193 69L191 75L192 79L197 82L202 82L207 81L207 74L204 73L205 70L203 70L204 67L207 68L210 67L206 62L204 63L203 66L202 60L199 58L195 53L198 53L199 50L204 50L204 44L198 44L191 46L190 48L187 49L184 53L186 56L186 59L193 68L196 69ZM14 16L12 18L13 21L10 24L5 26L0 26L3 22L1 18L7 14L12 14ZM28 14L31 16L34 22L38 22L37 25L36 26L37 28L34 30L23 30L21 32L18 31L15 33L14 32L18 28L21 27L16 27L15 25L19 24L17 22L18 20L22 20L23 18L21 15L16 14ZM73 77L83 77L81 83L73 79ZM59 67L62 66L64 68L64 73L61 74L60 73ZM62 65L60 62L63 59L63 62ZM137 88L144 86L142 88L142 89L139 90ZM109 86L118 88L117 89L112 89L109 88ZM297 195L293 197L291 194L290 189L292 183L294 185L297 192Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "i",
+     "shape": "ball",
+     "x": 285,
+     "y": 130,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "ti",
+     "shape": "text",
+     "x": 289,
+     "y": 156,
+     "text": "India, ~600",
+     "size": 13
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M282 126L227 104L181 96",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 176,
+     "y": 95,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 176,
+     "y": 121,
+     "text": "Baghdad, ~820",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M172 94L113 96L65 83L66 59",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 66,
+     "y": 56,
+     "r": 8,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "tp",
+     "shape": "text",
+     "x": 82,
+     "y": 40,
+     "text": "Pisa, 1202",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**India**, by about 600: nine signs, and a sign for *nothing*. The place of a sign says whether it counts ones, tens or hundreds."
+    },
+    {
+     "md": "**Baghdad**, around 820. In the House of Wisdom, scholars collect books from Greece, Persia and India. One of them, **al-Khwarizmi**, writes on Indian numbers, and on *al-jabr*.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Pisa**, 1202. Fibonacci learned them as a merchant's son in North Africa. His book shows traders how to reckon. Even so, it takes Europe about 300 years to switch.",
+     "ask": "Which words come from him?",
+     "more": "Al-Khwarizmi's name became **algorithm**. His *al-jabr*, “putting back what's broken,” became **algebra**.",
+     "set": {
+      "r2": {
+       "o": 1
+      },
+      "p": {
+       "o": 1
+      },
+      "tp": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "type": "choice",
+   "prompt": "We call them “Arabic” numerals. What would be fairer?",
+   "options": [
+    "Indian, passed on by Arabic scholars",
+    "Greek, passed on by Roman merchants",
+    "Italian, made by Fibonacci of Pisa"
+   ],
+   "answer": 0,
+   "explain": "In Arabic they've been called “Indian numbers” the whole time.",
+   "feedback": [
+    null,
+    "Neither had them.",
+    "He said himself where he'd got them."
+   ],
+   "pic": {
+    "scene": "journey",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "slow2",
+   "type": "choice",
+   "prompt": "Some Italian cities at first **banned** the new numbers in account books. Why might that be?",
+   "options": [
+    "A 0 is easily turned into a 6 or a 9",
+    "They took far too much ink to write",
+    "They were impossible to add up"
+   ],
+   "answer": 0,
+   "explain": "Fear of fraud, and habit. We still write amounts out in words on checks.",
+   "feedback": [
+    null,
+    "Less.",
+    "Quite the reverse."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Ten signs, and a sign's {{place}} tells its size. {{Zero}} keeps the place open. From {{India}}, by way of {{Baghdad}}, to Europe.",
+   "distractors": [
+    "color",
+    "China",
+    "Athens"
+   ],
+   "explain": "Most great ideas have more than one home."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So whose invention are your numbers?",
+   "options": [
+    "Many people's, over many centuries",
+    "One genius's, on one lucky evening",
+    "Europe's, since we use them there"
+   ],
+   "answer": 0,
+   "explain": "That's how it usually goes with the big ones.",
+   "feedback": [
+    null,
+    "It rarely works like that.",
+    "They came late to it."
+   ],
+   "label": "Back to 47 × 23"
+  },
+  {
+   "id": "wisdom",
+   "type": "choice",
+   "prompt": "Many Greek books survive only because they'd been translated into Arabic. What does it say about the “dark” Middle Ages?",
+   "options": [
+    "They were bright in other places",
+    "Nobody could read a book then",
+    "Greek books were not worth much"
+   ],
+   "answer": 0,
+   "explain": "While Paris was a muddy town, Baghdad and Córdoba had libraries and street lamps.",
+   "feedback": [
+    null,
+    "In Baghdad many could.",
+    "They were highly prized."
+   ],
+   "variants": [
+    {
+     "prompt": "Why was Baghdad a good place for new ideas?",
+     "options": [
+      "Trade brought people and books together",
+      "It was far away from any other country",
+      "Only one kind of person was let in"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "The reverse.",
+      "The reverse."
+     ],
+     "explain": "Persians, Arabs, Jews, Christians, Indians: ideas like company."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "word",
+   "type": "choice",
+   "prompt": "Which word does **not** come from Arabic?",
+   "options": [
+    "Triangle",
+    "Algebra",
+    "Zero"
+   ],
+   "answer": 0,
+   "explain": "Triangle is Latin. Zero comes from *sifr*, “empty,” just as *cipher* does.",
+   "feedback": [
+    null,
+    "From *al-jabr*.",
+    "From *sifr*."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "base",
+   "type": "choice",
+   "prompt": "Why ten signs, and not eight or twelve?",
+   "options": [
+    "We have ten fingers",
+    "Ten is the best number",
+    "The king wanted it so"
+   ],
+   "answer": 0,
+   "explain": "The Maya counted in twenties, fingers and toes. Babylon used 60, which is why an hour has 60 minutes.",
+   "feedback": [
+    null,
+    "For dividing, twelve is better.",
+    "No king."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "better",
+   "type": "choice",
+   "prompt": "A better method comes along and it takes 300 years to be used. What's a likely reason?",
+   "options": [
+    "Everyone around still uses the old one",
+    "People were less intelligent back then",
+    "A better method always needs that long"
+   ],
+   "answer": 0,
+   "explain": "Thresholds again. If your partners can't read your numbers, they're no use.",
+   "feedback": [
+    null,
+    "The same brains as ours.",
+    "Some take a year."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "maya",
+   "type": "choice",
+   "prompt": "The Maya in Mexico used a zero as well, long before Columbus. What follows?",
+   "options": [
+    "The idea was found more than once",
+    "They'd sailed to India to get it",
+    "One of the two must be a mistake"
+   ],
+   "answer": 0,
+   "explain": "Like farming and writing.",
+   "feedback": [
+    null,
+    "No sign of it.",
+    "Both are certain."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "arab",
+   "type": "truefalse",
+   "prompt": "Arab scholars merely stored the old knowledge and added nothing.",
+   "answer": false,
+   "explain": "They invented algebra, corrected Greek astronomy and founded the study of light with experiments.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

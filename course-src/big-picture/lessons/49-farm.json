@@ -1,0 +1,516 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "skeleton",
+   "type": "scene",
+   "title": "Two skeletons",
+   "alt": "Two people side by side: a taller hunter and a shorter farmer.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 100,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 2.2
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 240,
+     "y": 132,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sand",
+     "s": 1.85
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 100,
+     "y": 204,
+     "text": "Hunter-gatherer",
+     "size": 15
+    },
+    {
+     "id": "tf",
+     "shape": "text",
+     "x": 240,
+     "y": 204,
+     "text": "Early farmer",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 240,
+     "y": 226,
+     "text": "",
+     "size": 14
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two skeletons from the same region, a few thousand years apart. One hunted and gathered. One farmed. Who was better off?"
+    },
+    {
+     "md": "The farmer is often **shorter**, with worse teeth and signs of hunger and disease. And worked longer hours.",
+     "set": {
+      "n": {
+       "text": "shorter, bad teeth"
+      },
+      "n2": {
+       "text": "taller, varied food"
+      }
+     }
+    },
+    {
+     "md": "So why on Earth did people start farming? And why did they **keep** at it?"
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "scene",
+   "title": "The door that closes behind you",
+   "alt": "Three boxes in a circle: more food per field, more children, need more food.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 46,
+     "d": "M-55.0 -17.0H55.0Q65.0 -17.0 65.0 -7.0V7.0Q65.0 17.0 55.0 17.0H-55.0Q-65.0 17.0 -65.0 7.0V-7.0Q-65.0 -17.0 -55.0 -17.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 51,
+     "text": "Food from fields",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 266,
+     "y": 186,
+     "d": "M-50.0 -17.0H50.0Q60.0 -17.0 60.0 -7.0V7.0Q60.0 17.0 50.0 17.0H-50.0Q-60.0 17.0 -60.0 7.0V-7.0Q-60.0 -17.0 -50.0 -17.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 266,
+     "y": 191,
+     "text": "More children",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 74,
+     "y": 186,
+     "d": "M-48.0 -17.0H48.0Q58.0 -17.0 58.0 -7.0V7.0Q58.0 17.0 48.0 17.0H-48.0Q-58.0 17.0 -58.0 7.0V-7.0Q-58.0 -17.0 -48.0 -17.0Z",
+     "color": "coral",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 74,
+     "y": 191,
+     "text": "More mouths",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236.8 68.1L243 72.7L248.7 77.7L253.8 83.1L258.5 88.8L262.5 94.8L266 101L268.9 107.4L271.2 114L272.8 120.8L273.7 127.6L274 134.4L273.6 141.3L272.6 148.1L270.9 154.8M279.1 147.5L270.9 154.8L267.1 144.5",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M215.6 211.3L209.4 213.6L203.1 215.5L196.7 217.1L190.1 218.4L183.4 219.3L176.7 219.8L170 220L163.3 219.8L156.6 219.3L149.9 218.4L143.3 217.1L136.9 215.5L130.6 213.6L124.4 211.3M130.8 220.3L124.4 211.3L135.1 208.6",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M69.1 154.8L67.4 148.1L66.4 141.3L66 134.4L66.3 127.6L67.2 120.8L68.8 114L71.1 107.4L74 101L77.5 94.8L81.5 88.8L86.2 83.1L91.3 77.7L97 72.7L103.2 68.1M92.2 68.6L103.2 68.1L99.6 78.5",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The Ice Age ends. In a few places wild wheat grows thick. People stay near it. They help it along a little."
+    },
+    {
+     "md": "Those who stay put can have a baby every **two** years instead of every four. A field feeds more people per acre, though not better.",
+     "set": {
+      "m": {
+       "text": "more people"
+      }
+     }
+    },
+    {
+     "md": "Three generations later the wild herds can't feed them all. Nobody can go **back**. It wasn't a decision. It was a trap with a slow door.",
+     "set": {
+      "m": {
+       "text": "no way back"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Early farmers ate worse, yet farming spread. Why?",
+   "options": [
+    "It fed more people, though not better",
+    "It was much more fun than hunting",
+    "Kings forced everyone to do it"
+   ],
+   "answer": 0,
+   "explain": "A hundred thin farmers push out twenty healthy hunters.",
+   "feedback": [
+    null,
+    "Ask your back.",
+    "Kings came later, thanks to farming."
+   ],
+   "pic": {
+    "scene": "trap",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "origins",
+   "type": "scene",
+   "title": "It happened again and again",
+   "alt": "A world map with six dots where farming began on its own.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M58 117L55 110L54 112L48 108L46 103L26 96L23 89L12 76L18 89L12 82L13 81L9 74L5 72L1 63L0 51L3 53L3 50L0 49L0 34L37 34L40 38L52 41L55 47L56 45L55 42L59 39L56 36L58 34L67 34L70 37L74 34L77 39L84 44L84 46L79 48L71 48L65 54L73 50L73 54L75 55L77 55L78 53L79 55L72 58L71 57L74 56L70 56L66 59L67 61L60 64L61 66L60 68L59 65L60 70L53 76L54 86L50 79L44 78L43 80L38 79L34 81L33 87L34 92L37 96L42 94L42 92L46 91L44 99L51 100L50 106L52 110L55 109L58 110L65 104L65 109L67 105L69 107L77 107L76 108L82 114L89 117L90 123L93 125L103 127L109 131L109 136L105 142L102 155L94 160L92 165L86 174L81 173L83 177L82 179L76 180L76 183L73 183L73 185L62 185L67 152L65 149L59 145L53 132L55 127L54 124ZM54 89L62 93L57 93L56 91L52 89L49 90ZM136 111L130 101L132 96L131 90L145 70L149 71L163 68L165 68L164 73L175 78L178 74L187 77L193 77L196 69L185 69L184 64L192 61L202 61L196 56L199 53L194 54L196 56L193 57L191 56L192 55L189 54L185 60L187 62L179 63L181 67L179 69L176 61L168 55L167 58L174 63L172 63L171 67L171 64L163 57L156 59L149 69L145 70L141 68L140 59L150 58L150 55L146 51L150 51L149 49L162 44L162 39L165 37L164 42L169 43L176 42L178 38L181 38L180 35L187 34L339 34L340 35L324 35L316 42L322 43L323 45L320 54L307 64L309 71L305 72L304 64L299 65L299 62L295 65L297 68L300 67L296 71L300 76L300 81L293 89L286 93L284 91L280 94L285 103L284 106L279 110L279 108L273 103L272 109L277 115L278 121L275 119L271 111L270 98L266 99L263 89L257 91L249 99L249 108L246 111L241 99L240 91L237 92L232 85L221 85L220 83L218 84L214 82L213 78L210 78L215 87L217 87L220 84L221 87L224 90L219 97L205 104L204 98L194 81L194 79L194 79L194 79L193 82L191 79L197 95L204 105L206 107L214 105L214 107L210 117L199 130L200 147L194 152L195 159L191 161L191 165L188 169L183 173L174 173L170 163L166 148L168 141L168 136L162 124L164 118L162 116L159 117L157 114L155 114L142 116ZM212 63L212 67L217 68L216 64L218 62L217 60L216 62L213 57L216 56L216 53L211 54L208 57ZM175 34L171 40L168 41L164 35L160 37L158 34ZM69 95L65 97L61 96L64 95L63 93ZM86 51L87 54L86 52L85 53L80 52L84 46L83 49ZM145 42L144 45L140 46L140 43L143 41ZM145 41L145 37L148 36L147 38L149 37L148 40L154 45L154 47L145 49L148 47L145 46L148 43ZM212 147L209 160L207 161L204 157L205 149L212 141ZM292 135L283 134L280 133L281 132L286 132ZM276 129L272 120L267 115L270 115L278 123L281 127L280 132ZM296 122L291 129L286 127L284 122L294 113L297 115L294 118ZM251 113L249 113L249 108L251 112ZM311 169L295 175L291 173L292 170L289 162L290 155L299 152L304 144L309 145L313 139L318 140L316 145L322 149L325 139L330 151L338 161L337 170L334 178L329 181L328 179L326 180L323 179L320 174L318 175L319 172L317 175ZM331 134L335 139L328 134L325 137L319 135L319 131L313 129L312 127L314 126L310 124L314 124L316 128L320 125L327 129L331 132ZM299 125L302 124L299 126L301 130L301 131L299 127L298 131L297 131L296 127L298 122L299 121L304 120L303 122L298 122ZM304 115L302 111L300 112L304 108L305 114L305 112ZM302 102L302 104L298 102L298 95L300 96L300 102ZM316 72L311 73L312 74L310 76L309 74L313 70L317 70L323 62L322 71L317 73ZM322 61L324 55L329 59ZM326 55L324 55L325 42L327 50L326 50Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 200,
+     "y": 71,
+     "r": 7,
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 288,
+     "y": 74,
+     "r": 7,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 32,
+     "y": 95,
+     "r": 7,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 62,
+     "y": 139,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "b4",
+     "shape": "ball",
+     "x": 327,
+     "y": 132,
+     "r": 7,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b5",
+     "shape": "ball",
+     "x": 158,
+     "y": 105,
+     "r": 7,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "Wheat: about 11,000 years ago",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "It began in the **Middle East**, with wheat, barley, sheep and goats."
+    },
+    {
+     "md": "But also in **China**, with rice and millet. In **Mexico**, with corn. In the **Andes**, with potatoes. In New Guinea and Africa too.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "b4": {
+       "o": 1
+      },
+      "b5": {
+       "o": 1
+      },
+      "n": {
+       "text": "Six or more places, on their own"
+      }
+     }
+    },
+    {
+     "md": "These people never met. When many find the same thing at nearly the same time, look for a shared **cause**: after the Ice Age the climate was finally steady."
+    }
+   ]
+  },
+  {
+   "id": "plants",
+   "type": "choice",
+   "prompt": "The Middle East had wheat, barley, peas, sheep, goats, cows and pigs close together. Why does it matter?",
+   "options": [
+    "Few places had so much that could be tamed",
+    "People there worked harder than elsewhere",
+    "Only there did people know about seeds"
+   ],
+   "answer": 0,
+   "explain": "Luck of the map. Of all the large animals on Earth, only about 14 have ever been tamed, and most lived in Europe and Asia.",
+   "feedback": [
+    null,
+    "That's blaming character, not situation.",
+    "Every gatherer knows about seeds."
+   ],
+   "pic": {
+    "scene": "origins",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "after",
+   "type": "order",
+   "prompt": "One thing led to another.",
+   "items": [
+    "A harvest that can be stored",
+    "Someone guards and counts it",
+    "Someone rules those who guard",
+    "Taxes, armies, kings"
+   ],
+   "explain": "You can't tax wild berries. You can tax grain."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Farming fed {{more}} people, but not {{better}}. Once there were too many to hunt, there was no way {{back}}.",
+   "distractors": [
+    "fewer",
+    "forward"
+   ],
+   "explain": "Many small sensible steps can lead somewhere nobody would have chosen."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So who decided to become a farmer?",
+   "options": [
+    "Nobody. It crept up over many lifetimes",
+    "One clever chief, in about 9500 BC",
+    "The gods, as many of them believed"
+   ],
+   "answer": 0,
+   "explain": "From tending wild wheat to living off fields took thousands of years.",
+   "feedback": [
+    null,
+    "No one would've noticed.",
+    "Many did believe that, and it's a good story."
+   ],
+   "label": "Back to the skeletons"
+  },
+  {
+   "id": "same2",
+   "type": "choice",
+   "prompt": "Which modern thing is a trap of the same kind?",
+   "options": [
+    "Cars: now shops are too far to walk",
+    "Umbrellas: now we needn't get wet",
+    "Books: now we can read in bed"
+   ],
+   "answer": 0,
+   "explain": "First it was a choice. Then the world was built around it.",
+   "feedback": [
+    null,
+    "You can leave one at home.",
+    "You can stop anytime."
+   ],
+   "variants": [
+    {
+     "prompt": "Email saves time. So everyone writes more, and everyone must answer. What's this like?",
+     "options": [
+      "Early farming",
+      "The Ice Age",
+      "A cave painting"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That got it started.",
+      "Hardly."
+     ],
+     "explain": "Better for output, not for your day."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "disease",
+   "type": "choice",
+   "prompt": "Why did diseases like measles start only after farming?",
+   "options": [
+    "Crowds of people lived close to animals",
+    "Wheat carries the germs of measles",
+    "Hunters had medicines against them"
+   ],
+   "answer": 0,
+   "explain": "Measles seems to have come from cattle, and needs big towns to keep going.",
+   "feedback": [
+    null,
+    "It doesn't.",
+    "They had too few people for it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "store",
+   "type": "choice",
+   "prompt": "Why could farmers have potters, priests and soldiers?",
+   "options": [
+    "Stored food fed people who didn't farm",
+    "Farmers had a great deal of free time",
+    "Everyone was allowed to choose a job"
+   ],
+   "answer": 0,
+   "explain": "Specialists live on someone else's surplus.",
+   "feedback": [
+    null,
+    "Rather less than before.",
+    "Hardly anyone was."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "corn",
+   "type": "choice",
+   "prompt": "Wild corn had cobs as long as your finger. What made it big?",
+   "options": [
+    "People kept planting the best seeds",
+    "Richer soil in the new American fields",
+    "It was crossed with wheat from Europe"
+   ],
+   "answer": 0,
+   "explain": "Thousands of years of picking. That's evolution, with us doing the choosing.",
+   "feedback": [
+    null,
+    "That isn't passed on.",
+    "They never met before 1492."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "land",
+   "type": "choice",
+   "prompt": "Hunters own what they can carry. What new thing did farmers fight over?",
+   "options": [
+    "Land",
+    "Fire",
+    "Stories"
+   ],
+   "answer": 0,
+   "explain": "A field is worth years of work. You can't just move on.",
+   "feedback": [
+    null,
+    "Everyone had it.",
+    "Everyone had them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "once",
+   "type": "truefalse",
+   "prompt": "Farming was invented once and spread from there around the world.",
+   "answer": false,
+   "explain": "It began separately in at least six places.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

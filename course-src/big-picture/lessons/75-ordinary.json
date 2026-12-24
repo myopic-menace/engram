@@ -1,0 +1,1020 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ladder",
+   "type": "scene",
+   "title": "Never all at once",
+   "alt": "Five steps going up from 1933 to 1942.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 10H318Q328 10 328 20V40Q328 50 318 50H22Q12 50 12 40V20Q12 10 22 10Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "y0",
+     "shape": "text",
+     "x": 50,
+     "y": 35,
+     "text": "1933",
+     "size": 14,
+     "o": 1,
+     "color": "coral"
+    },
+    {
+     "id": "s0",
+     "shape": "text",
+     "x": 204,
+     "y": 35,
+     "text": "Boycott, fired from jobs",
+     "size": 14,
+     "o": 1
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 58H318Q328 58 328 68V88Q328 98 318 98H22Q12 98 12 88V68Q12 58 22 58Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "y1",
+     "shape": "text",
+     "x": 50,
+     "y": 83,
+     "text": "1935",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 204,
+     "y": 83,
+     "text": "No longer citizens",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 106H318Q328 106 328 116V136Q328 146 318 146H22Q12 146 12 136V116Q12 106 22 106Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "y2",
+     "shape": "text",
+     "x": 50,
+     "y": 131,
+     "text": "1938",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 204,
+     "y": 131,
+     "text": "Synagogues burn",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 154H318Q328 154 328 164V184Q328 194 318 194H22Q12 194 12 184V164Q12 154 22 154Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "y3",
+     "shape": "text",
+     "x": 50,
+     "y": 179,
+     "text": "1941",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "s3",
+     "shape": "text",
+     "x": 204,
+     "y": 179,
+     "text": "Mass shootings in the East",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 202H318Q328 202 328 212V232Q328 242 318 242H22Q12 242 12 232V212Q12 202 22 202Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "y4",
+     "shape": "text",
+     "x": 50,
+     "y": 227,
+     "text": "1942",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "s4",
+     "shape": "text",
+     "x": 204,
+     "y": 227,
+     "text": "Death camps",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The Nazis murdered **six million** Jews, two of three in Europe. And hundreds of thousands of Roma, disabled people and others. It didn't begin with camps."
+    },
+    {
+     "md": "It began with words. Then rules: not in this job, not on this bench. Neighbors looked away, or moved into the empty **apartment**.",
+     "set": {
+      "y1": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "y2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Each step made the next one possible. By 1942 it was a **railroad timetable**, forms, and a daily quota.",
+     "set": {
+      "y3": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "y4": {
+       "o": 1
+      },
+      "s4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first4",
+   "type": "choice",
+   "prompt": "What came first?",
+   "options": [
+    "Words and small rules",
+    "Camps and railroads",
+    "War and hunger"
+   ],
+   "answer": 0,
+   "explain": "That's why people who study it listen closely when a group of people is called “vermin.”",
+   "feedback": [
+    null,
+    "That came nine years later.",
+    "The laws of 1935 were made in peacetime."
+   ],
+   "pic": {
+    "scene": "ladder",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "battalion",
+   "type": "scene",
+   "title": "July 13, 1942, before sunrise",
+   "alt": "Five hundred men; twelve step out of the line.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 100,
+     "max": 100,
+     "at": [
+      [
+       26,
+       60
+      ],
+      [
+       38,
+       60
+      ],
+      [
+       50,
+       60
+      ],
+      [
+       62,
+       60
+      ],
+      [
+       74,
+       60
+      ],
+      [
+       86,
+       60
+      ],
+      [
+       98,
+       60
+      ],
+      [
+       110,
+       60
+      ],
+      [
+       122,
+       60
+      ],
+      [
+       134,
+       60
+      ],
+      [
+       146,
+       60
+      ],
+      [
+       158,
+       60
+      ],
+      [
+       170,
+       60
+      ],
+      [
+       182,
+       60
+      ],
+      [
+       194,
+       60
+      ],
+      [
+       206,
+       60
+      ],
+      [
+       218,
+       60
+      ],
+      [
+       230,
+       60
+      ],
+      [
+       242,
+       60
+      ],
+      [
+       254,
+       60
+      ],
+      [
+       266,
+       60
+      ],
+      [
+       278,
+       60
+      ],
+      [
+       290,
+       60
+      ],
+      [
+       302,
+       60
+      ],
+      [
+       314,
+       60
+      ],
+      [
+       26,
+       78
+      ],
+      [
+       38,
+       78
+      ],
+      [
+       50,
+       78
+      ],
+      [
+       62,
+       78
+      ],
+      [
+       74,
+       78
+      ],
+      [
+       86,
+       78
+      ],
+      [
+       98,
+       78
+      ],
+      [
+       110,
+       78
+      ],
+      [
+       122,
+       78
+      ],
+      [
+       134,
+       78
+      ],
+      [
+       146,
+       78
+      ],
+      [
+       158,
+       78
+      ],
+      [
+       170,
+       78
+      ],
+      [
+       182,
+       78
+      ],
+      [
+       194,
+       78
+      ],
+      [
+       206,
+       78
+      ],
+      [
+       218,
+       78
+      ],
+      [
+       230,
+       78
+      ],
+      [
+       242,
+       78
+      ],
+      [
+       254,
+       78
+      ],
+      [
+       266,
+       78
+      ],
+      [
+       278,
+       78
+      ],
+      [
+       290,
+       78
+      ],
+      [
+       302,
+       78
+      ],
+      [
+       314,
+       78
+      ],
+      [
+       26,
+       96
+      ],
+      [
+       38,
+       96
+      ],
+      [
+       50,
+       96
+      ],
+      [
+       62,
+       96
+      ],
+      [
+       74,
+       96
+      ],
+      [
+       86,
+       96
+      ],
+      [
+       98,
+       96
+      ],
+      [
+       110,
+       96
+      ],
+      [
+       122,
+       96
+      ],
+      [
+       134,
+       96
+      ],
+      [
+       146,
+       96
+      ],
+      [
+       158,
+       96
+      ],
+      [
+       170,
+       96
+      ],
+      [
+       182,
+       96
+      ],
+      [
+       194,
+       96
+      ],
+      [
+       206,
+       96
+      ],
+      [
+       218,
+       96
+      ],
+      [
+       230,
+       96
+      ],
+      [
+       242,
+       96
+      ],
+      [
+       254,
+       96
+      ],
+      [
+       266,
+       96
+      ],
+      [
+       278,
+       96
+      ],
+      [
+       290,
+       96
+      ],
+      [
+       302,
+       96
+      ],
+      [
+       314,
+       96
+      ],
+      [
+       26,
+       114
+      ],
+      [
+       38,
+       114
+      ],
+      [
+       50,
+       114
+      ],
+      [
+       62,
+       114
+      ],
+      [
+       74,
+       114
+      ],
+      [
+       86,
+       114
+      ],
+      [
+       98,
+       114
+      ],
+      [
+       110,
+       114
+      ],
+      [
+       122,
+       114
+      ],
+      [
+       134,
+       114
+      ],
+      [
+       146,
+       114
+      ],
+      [
+       158,
+       114
+      ],
+      [
+       170,
+       114
+      ],
+      [
+       182,
+       114
+      ],
+      [
+       194,
+       114
+      ],
+      [
+       206,
+       114
+      ],
+      [
+       218,
+       114
+      ],
+      [
+       230,
+       114
+      ],
+      [
+       242,
+       114
+      ],
+      [
+       254,
+       114
+      ],
+      [
+       266,
+       114
+      ],
+      [
+       278,
+       114
+      ],
+      [
+       290,
+       114
+      ],
+      [
+       302,
+       114
+      ],
+      [
+       314,
+       114
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "mint",
+     "r": 6,
+     "n": 0,
+     "max": 3,
+     "at": [
+      [
+       26,
+       60
+      ],
+      [
+       38,
+       60
+      ],
+      [
+       50,
+       60
+      ]
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 170,
+     "text": "500 men from Hamburg",
+     "size": 15
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "",
+     "size": 15
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "one dot = five men",
+     "size": 12
+    }
+   ],
+   "frames": [
+    {
+     "md": "Battalion 101: dockers, clerks, truck drivers, mostly around 40, few of them Nazis by conviction. In a Polish village their major, in tears, gives them the order: shoot all the women, children and old people."
+    },
+    {
+     "md": "Then he says something unusual: whoever **doesn't feel up to it** may step out."
+    },
+    {
+     "md": "About **twelve** of 500 do.",
+     "set": {
+      "b": {
+       "n": 3
+      },
+      "n2": {
+       "text": "about 12 stepped out"
+      }
+     }
+    },
+    {
+     "md": "Nobody was punished for it. The others shot some 1,500 people that day. By the end of the war, the battalion had shot at least 38,000."
+    }
+   ]
+  },
+  {
+   "id": "why7",
+   "type": "choice",
+   "prompt": "They could've stepped out without being punished. Why did so few do it?",
+   "options": [
+    "They didn't want to leave the others in the lurch",
+    "They had all been looking forward to it for weeks",
+    "They hadn't understood what they were to be doing"
+   ],
+   "answer": 0,
+   "explain": "The historian Christopher Browning read their testimony. Most common: not wanting to look **weak**, not wanting to stand apart. Asch's lines, with rifles.",
+   "feedback": [
+    null,
+    "Many threw up. And went on.",
+    "They had."
+   ],
+   "pic": {
+    "scene": "battalion",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "excuse2",
+   "type": "choice",
+   "prompt": "“They were only following orders.” What does this village show?",
+   "options": [
+    "They'd had a choice, and they knew it",
+    "They'd truly had no choice whatsoever",
+    "They'd had to do it or be shot themselves"
+   ],
+   "answer": 0,
+   "explain": "In decades of trials, no one's found a case of a German being executed for refusing to shoot unarmed people.",
+   "feedback": [
+    null,
+    "The major had offered it.",
+    "That was said later. It doesn't hold up."
+   ],
+   "pic": {
+    "scene": "battalion",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rescue",
+   "type": "scene",
+   "title": "And some did help",
+   "alt": "Two boxes: Denmark and Le Chambon.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 30H152Q166 30 166 44V176Q166 190 152 190H30Q16 190 16 176V44Q16 30 30 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M188 30H310Q324 30 324 44V176Q324 190 310 190H188Q174 190 174 176V44Q174 30 188 30Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 91,
+     "y": 86,
+     "d": "M-46 6H46L34 26H-32ZM-4 2V-40Q24 -30 26 -4L-4 2ZM-9 2V-30Q-28 -18 -30 0Z",
+     "color": "sky",
+     "s": 0.85
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 249,
+     "y": 86,
+     "d": "M-32 -2L0 -30L32 -2H25V28H-25V-2ZM-7 6V28H7V6Z",
+     "color": "amber",
+     "s": 0.95
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 91,
+     "y": 140,
+     "text": "Denmark, 1943",
+     "size": 14
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 91,
+     "y": 162,
+     "text": "about 7,200 saved",
+     "size": 13
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 249,
+     "y": 140,
+     "text": "Le Chambon",
+     "size": 14
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 249,
+     "y": 162,
+     "text": "about 3,500 saved",
+     "size": 13
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "October 1943: the Danes hear that the Jews are to be deported. In a few weeks, fishermen take **7,200** people over to Sweden. More than nine out of ten survive."
+    },
+    {
+     "md": "In the French village of **Le Chambon**, farmers and pastors hide thousands. After the war they're asked why. “What else could we do? They knocked on the door.”"
+    },
+    {
+     "md": "What did helpers have in common? Not that they were saints. Often: someone had **asked** them. And others around them were helping, too.",
+     "set": {
+      "n": {
+       "text": "Someone asked. Others helped."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "type": "choice",
+   "prompt": "What made helping more likely?",
+   "options": [
+    "A clear request, and others who joined in",
+    "A great deal of free time and money",
+    "Never being afraid of anything at all"
+   ],
+   "answer": 0,
+   "explain": "“You, in the yellow jacket.” The bystander lesson, in earnest.",
+   "feedback": [
+    null,
+    "Many were poor.",
+    "They were very much afraid."
+   ],
+   "pic": {
+    "scene": "rescue",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "It went by {{steps}}, was carried out by {{ordinary}} people, and some said {{no}}. So it could be done, and so it could be {{refused}}.",
+   "distractors": [
+    "secret",
+    "yes",
+    "later"
+   ],
+   "explain": "Explaining isn't excusing. It's the only way to recognize it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What does this lesson **not** say?",
+   "options": [
+    "That everyone would've done just the same",
+    "That ordinary people were able to do this",
+    "That there were people who had refused to"
+   ],
+   "answer": 0,
+   "explain": "Some stepped out. The question for each of us isn't “was I there?” but “what do I do at step two?”",
+   "feedback": [
+    null,
+    "It does say that.",
+    "It does say that."
+   ],
+   "label": "Back to the line"
+  },
+  {
+   "id": "step3",
+   "type": "choice",
+   "prompt": "Which moment would have been the easiest to say no?",
+   "options": [
+    "When the first neighbors lost their jobs",
+    "When the trains were already on their way",
+    "When the war was as good as over anyway"
+   ],
+   "answer": 0,
+   "explain": "Early on, it cost a broken friendship. Later, perhaps your life.",
+   "feedback": [
+    null,
+    "Terribly late, and dangerous.",
+    "Too late."
+   ],
+   "variants": [
+    {
+     "prompt": "In a chat group, a group of people is called “rats” for the first time. What does the history suggest?",
+     "options": [
+      "Say something now, while it's still easy",
+      "Wait and see whether it gets any worse",
+      "Leave, for it's no business of yours"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's how one gets from step to step.",
+      "Understandable. But then only the others are left."
+     ],
+     "explain": "One ally changes what others dare to say."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "know2",
+   "type": "choice",
+   "prompt": "After the war many said: “We didn't know.” What did many have to have seen?",
+   "options": [
+    "Neighbors led away, their things auctioned",
+    "Nothing, for it all took place in Poland",
+    "The exact number of people murdered"
+   ],
+   "answer": 0,
+   "explain": "Not everything. But enough to ask, or to not want to ask.",
+   "feedback": [
+    null,
+    "The deportations left from railroad stations in town.",
+    "Hardly anyone knew that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rwanda",
+   "type": "choice",
+   "prompt": "Rwanda, 1994: about 800,000 people are murdered in 100 days, many by neighbors. For months before, the radio had called them “cockroaches.” What do you recognize?",
+   "options": [
+    "Words first, then steps, then neighbors",
+    "A pure outbreak that nobody could foresee",
+    "Something that's only possible in Europe"
+   ],
+   "answer": 0,
+   "explain": "The UN had been warned. It took soldiers away.",
+   "feedback": [
+    null,
+    "It had been prepared.",
+    "Sadly not."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "eich",
+   "type": "choice",
+   "prompt": "Adolf Eichmann organized the trains. At his trial he said he'd never killed anyone himself. What do you answer?",
+   "options": [
+    "Distance doesn't take away responsibility",
+    "Then he's innocent, as he's told us so",
+    "He ought to have been paid less for it"
+   ],
+   "answer": 0,
+   "explain": "The dial, the shares of Banda: far away feels light.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "den",
+   "type": "choice",
+   "prompt": "Why did it work so well in Denmark?",
+   "options": [
+    "Warned in time, Sweden near, and a whole town helping",
+    "Danes are born braver than any other people in Europe",
+    "The Germans hadn't noticed that anybody was leaving"
+   ],
+   "answer": 0,
+   "explain": "Situation and people. Even a German official had passed on the warning.",
+   "feedback": [
+    null,
+    "Attribution error, a friendly one.",
+    "Some did, and looked away."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mon",
+   "type": "truefalse",
+   "prompt": "Only fanatics and sadists took part in the murders.",
+   "answer": false,
+   "explain": "They existed. But hundreds of thousands of ordinary people took part: shooting, driving, stamping, looking away.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

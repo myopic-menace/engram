@@ -1,0 +1,670 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fork",
+   "type": "scene",
+   "title": "The fork",
+   "alt": "A figure at a fork with three signs.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 190,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "mint",
+     "s": 1.4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 150L70 60",
+     "color": "white",
+     "line": 5,
+     "o": 0.6
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 150V50",
+     "color": "white",
+     "line": 5,
+     "o": 0.3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 150L270 60",
+     "color": "white",
+     "line": 5,
+     "o": 0.6
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 44,
+     "text": "A: stay",
+     "size": 16
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "?",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 270,
+     "y": 44,
+     "text": "B: go",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Maya's 34, with a safe job, a bit bored. A friend offers her a place in his new firm: less pay, a share in it, an answer by **Friday**."
+    },
+    {
+     "md": "Think of a decision of **your own** as you go. A move, a job, a big purchase, a talk you've been putting off. Carry it through all five steps."
+    }
+   ]
+  },
+  {
+   "id": "fri",
+   "type": "choice",
+   "prompt": "“An answer by Friday.” What do you ask first?",
+   "options": [
+    "What's really going to happen on Friday?",
+    "Which clothes should I put on for Friday?",
+    "How could I make up my mind by Thursday?"
+   ],
+   "answer": 0,
+   "explain": "Real deadlines exist. Many are only a shop window: “Only 2 left!”",
+   "feedback": [
+    null,
+    "No.",
+    "Slow down first."
+   ],
+   "pic": {
+    "scene": "fork",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "steps",
+   "type": "scene",
+   "title": "Five questions",
+   "alt": "Five rows that fill in: third way, outside view, premortem, test, limits.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 10H318Q328 10 328 20V40Q328 50 318 50H22Q12 50 12 40V20Q12 10 22 10Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 44,
+     "y": 35,
+     "text": "1",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s0",
+     "shape": "text",
+     "x": 190,
+     "y": 35,
+     "text": "What's the third option?",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 58H318Q328 58 328 68V88Q328 98 318 98H22Q12 98 12 88V68Q12 58 22 58Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 44,
+     "y": 83,
+     "text": "2",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 190,
+     "y": 83,
+     "text": "How does it go for others?",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 106H318Q328 106 328 116V136Q328 146 318 146H22Q12 146 12 136V116Q12 106 22 106Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 44,
+     "y": 131,
+     "text": "3",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 190,
+     "y": 131,
+     "text": "It's failed. Why?",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 154H318Q328 154 328 164V184Q328 194 318 194H22Q12 194 12 184V164Q12 154 22 154Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 44,
+     "y": 179,
+     "text": "4",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s3",
+     "shape": "text",
+     "x": 190,
+     "y": 179,
+     "text": "How can I test it small?",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M22 202H318Q328 202 328 212V232Q328 242 318 242H22Q12 242 12 232V212Q12 202 22 202Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 44,
+     "y": 227,
+     "text": "5",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "s4",
+     "shape": "text",
+     "x": 190,
+     "y": 227,
+     "text": "When would I stop?",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "“Yes or no?” is the poorest of all questions. Often there's a **third** way: four days a week? In half a year? Something quite different?",
+     "set": {
+      "s0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The friend says: “90% sure!” Look from the **outside**: about half of new firms are gone after five years. That's no reason for a no. But it is for a cushion.",
+     "set": {
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "“It's two years later, and it's gone wrong. What happened?” Maya writes: money ran out. A fight with the friend. Never saw the kids.",
+     "set": {
+      "s2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Can she try it **first**? Three weekends of working along. Talking to two people who've left.",
+     "set": {
+      "s3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And fix it now, while she's calm: “If my savings fall below six months, I stop.” Then the sunk cost can't talk her into it later.",
+     "set": {
+      "s4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "type": "choice",
+   "prompt": "Which is a real third option for Maya?",
+   "options": [
+    "Working there one day a week for three months",
+    "Say yes, but be very worried while she does",
+    "Say no, but be very sorry about it afterward"
+   ],
+   "answer": 0,
+   "explain": "In one study of business decisions, those with only one option on the table failed more often.",
+   "feedback": [
+    null,
+    "That's A with a stomachache.",
+    "That's B with a stomachache."
+   ],
+   "pic": {
+    "scene": "steps",
+    "frame": 0,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "half2",
+   "type": "choice",
+   "prompt": "About half of new firms are gone after five years. The friend: “Ours is different!” What do you make of it?",
+   "options": [
+    "Start at a half, then adjust a little for him",
+    "Forget the half, since he knows it from inside",
+    "Say no, because a half is always far too little"
+   ],
+   "answer": 0,
+   "explain": "Everyone's “different” from the inside. Dial first, then details.",
+   "feedback": [
+    null,
+    "That's what the other half said, too.",
+    "Depends on what's to be won, and lost."
+   ],
+   "pic": {
+    "scene": "steps",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "rev",
+   "type": "choice",
+   "prompt": "Which decisions deserve much time?",
+   "options": [
+    "Those you can't undo any more",
+    "Those that are about any money",
+    "Those that others find important"
+   ],
+   "answer": 0,
+   "explain": "A door that swings both ways: try it. One that locks behind you: take your time.",
+   "feedback": [
+    null,
+    "You can return a sweater.",
+    "It's your life."
+   ],
+   "pic": {
+    "scene": "steps",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "feel2",
+   "type": "choice",
+   "prompt": "Maya's gut says: go. Does that count?",
+   "options": [
+    "Yes, as a voice, after the five questions",
+    "Yes, as the only one, for it's never wrong",
+    "No, feelings have no business being there"
+   ],
+   "answer": 0,
+   "explain": "What you **want** is something only you can know. What'll **happen** is something the table knows better.",
+   "feedback": [
+    null,
+    "Remember the bat and the ball.",
+    "Without wishes there's nothing to decide."
+   ],
+   "pic": {
+    "scene": "fork",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "note",
+   "type": "scene",
+   "title": "A letter to yourself",
+   "alt": "A sheet of paper with four lines.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 16H270Q280 16 280 26V226Q280 236 270 236H70Q60 236 60 226V26Q60 16 70 16Z",
+     "color": "sand"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 48,
+     "text": "My decision",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 60H260",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 170,
+     "y": 92,
+     "text": "I'm deciding: …",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 128,
+     "text": "Because I expect: …",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 164,
+     "text": "How sure am I: …%",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "I'll look again on: …",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Write it down **before** you know how it turns out. Four lines are enough.",
+     "set": {
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "With a number, and a date. Otherwise, in a year your memory will tell you that you knew it all along.",
+     "set": {
+      "t2": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bad",
+   "type": "choice",
+   "prompt": "Maya goes. After a year the firm goes under. Was it a bad decision?",
+   "options": [
+    "Not necessarily, look at what she'd known then",
+    "Yes, for a bad ending proves a bad decision",
+    "No, for her decisions are always the right ones"
+   ],
+   "answer": 0,
+   "explain": "She had a cushion, a limit, and she learned a lot. Judge the throw, not the dice.",
+   "feedback": [
+    null,
+    "The drunk driver who gets home safe?",
+    "No one's are."
+   ],
+   "pic": {
+    "scene": "note",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Your five questions, in order.",
+   "items": [
+    "What's the third option?",
+    "How does it go for others?",
+    "It's failed. Why?",
+    "How can I test it small?",
+    "When would I stop?"
+   ],
+   "explain": "You can write that on a card."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "You can't choose how it {{ends}}. But you can choose how you {{decide}}, and what you {{learn}} from it.",
+   "distractors": [
+    "begins",
+    "guess",
+    "forget"
+   ],
+   "explain": "That's the big picture, in one line."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The course is over. What's the most useful thing to have left?",
+   "options": [
+    "A small doubt, at the right moment",
+    "A great distrust of everyone else",
+    "A list of mistakes that others make"
+   ],
+   "answer": 0,
+   "explain": "The blind spot's still there. But now you know where to turn your head.",
+   "feedback": [
+    null,
+    "Then you'll only ever see theirs.",
+    "The hardest ones to see are your own."
+   ],
+   "label": "Where you go from here"
+  },
+  {
+   "id": "ten",
+   "type": "choice",
+   "prompt": "Ten minutes, ten months, ten years: you ask how you'll feel about it at each point. What's it good for?",
+   "options": [
+    "Today's fear gets its true size",
+    "You find out what's going to happen",
+    "The decision's put off for ten years"
+   ],
+   "answer": 0,
+   "explain": "The unpleasant talk: bad for ten minutes, good for ten years.",
+   "feedback": [
+    null,
+    "Nobody can.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "A friend can't decide. Which question often helps at once?",
+     "options": [
+      "“What would you tell me to do?”",
+      "“What would your horoscope say?”",
+      "“Why can't you ever decide?”"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "No.",
+      "That's the jerk in the parking lot."
+     ],
+     "explain": "From outside, you see your own case more clearly."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "ask",
+   "type": "choice",
+   "prompt": "Whom do you ask for advice?",
+   "options": [
+    "Someone who's done it, and gains nothing by it",
+    "The one who's selling it, for they know it best",
+    "Everybody, until somebody says what you'd like"
+   ],
+   "answer": 0,
+   "explain": "Ask what they'd do differently, too.",
+   "feedback": [
+    null,
+    "The realtor finds every house lovely.",
+    "That isn't advice, it's an echo."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nothing",
+   "type": "choice",
+   "prompt": "“I'd rather not decide anything for now.” What's that?",
+   "options": [
+    "Also a decision, only without the questions",
+    "The safest way, since nothing can happen",
+    "A good sign that both options are poor"
+   ],
+   "answer": 0,
+   "explain": "Sometimes it's right. But then choose it, with a date.",
+   "feedback": [
+    null,
+    "Time's a pipe that keeps running.",
+    "Perhaps. Look for the third."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "small",
+   "type": "choice",
+   "prompt": "Which restaurant tonight? How long should you think?",
+   "options": [
+    "Take the first one that's good enough",
+    "Compare all 40 of them, with a table",
+    "Until all the restaurants are closed"
+   ],
+   "answer": 0,
+   "explain": "Save your energy for the doors that lock.",
+   "feedback": [
+    null,
+    "By then they've stopped serving.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "back",
+   "type": "choice",
+   "prompt": "A year later you read your letter: “80% sure.” It went wrong. What now?",
+   "options": [
+    "See what I'd missed, and compare it with others",
+    "Tear it up, for I'm just no good at deciding",
+    "Change it to “I'd known it all along,” and smile"
+   ],
+   "answer": 0,
+   "explain": "20% happens one time in five. After ten letters you'll know how good your 80 is.",
+   "feedback": [
+    null,
+    "One throw says little.",
+    "That's precisely why you wrote it down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sure",
+   "type": "truefalse",
+   "prompt": "A good decision always turns out well.",
+   "answer": false,
+   "explain": "It turns out well **more often**. Over a whole life, that's a great deal.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

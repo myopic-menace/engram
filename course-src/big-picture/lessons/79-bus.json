@@ -1,0 +1,1143 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bus",
+   "type": "scene",
+   "title": "Montgomery, December 1, 1955",
+   "alt": "A bus with one seated figure.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 120,
+     "y": 100,
+     "d": "M-34 -24H34Q42 -24 42 -16V8Q42 16 34 16H-34Q-42 16 -42 8V-16Q-42 -24 -34 -24ZM-34 -16V-4H-20V-16ZM-14 -16V-4H0V-16ZM6 -16V-4H20V-16ZM26 -16V8H35V-16ZM-32 17a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM14 17a8 8 0 1 1 16 0a8 8 0 1 1 -16 0Z",
+     "color": "amber",
+     "s": 1.8
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 266,
+     "y": 110,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 266,
+     "y": 170,
+     "text": "Rosa Parks, 42",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "In school you often hear: a tired seamstress didn't feel like getting up. She was arrested, and people were so moved that they stopped riding the bus."
+    },
+    {
+     "md": "Rosa Parks said later: “The only tired I was, was tired of **giving in**.” She'd been secretary of the civil rights group for twelve years, and had been to a training that summer."
+    },
+    {
+     "md": "Nine months before, 15-year-old **Claudette Colvin** had done the same, and been arrested. There was no boycott. Why did it work this time?",
+     "set": {
+      "n": {
+       "text": "The same courage, nine months earlier"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "type": "choice",
+   "prompt": "What was different in December?",
+   "options": [
+    "A plan and a network were ready to go",
+    "The driver had shouted much louder",
+    "It was the first time anyone had refused"
+   ],
+   "answer": 0,
+   "explain": "The spark was the same. This time there was dry wood, and someone who'd stacked it.",
+   "feedback": [
+    null,
+    "No.",
+    "Colvin, Smith and others had."
+   ],
+   "pic": {
+    "scene": "bus",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "network",
+   "type": "scene",
+   "title": "One night",
+   "alt": "A network: one person, a mimeograph, schools, churches, then a whole city.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "ball",
+     "x": 170,
+     "y": 40,
+     "r": 10,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 50L56 100",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "h0",
+     "shape": "ball",
+     "x": 56,
+     "y": 106,
+     "r": 9,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 56,
+     "y": 132,
+     "text": "Women's Council",
+     "size": 12.5,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 50L170 100",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 170,
+     "y": 106,
+     "r": 9,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 132,
+     "text": "Schools",
+     "size": 12.5,
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 50L284 100",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 284,
+     "y": 106,
+     "r": 9,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 284,
+     "y": 132,
+     "text": "Churches",
+     "size": 12.5,
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 64,
+     "max": 64,
+     "at": [
+      [
+       26.0,
+       160
+      ],
+      [
+       45.2,
+       160
+      ],
+      [
+       64.4,
+       160
+      ],
+      [
+       83.6,
+       160
+      ],
+      [
+       102.8,
+       160
+      ],
+      [
+       122.0,
+       160
+      ],
+      [
+       141.2,
+       160
+      ],
+      [
+       160.4,
+       160
+      ],
+      [
+       179.6,
+       160
+      ],
+      [
+       198.8,
+       160
+      ],
+      [
+       218.0,
+       160
+      ],
+      [
+       237.2,
+       160
+      ],
+      [
+       256.4,
+       160
+      ],
+      [
+       275.6,
+       160
+      ],
+      [
+       294.8,
+       160
+      ],
+      [
+       314.0,
+       160
+      ],
+      [
+       26.0,
+       176
+      ],
+      [
+       45.2,
+       176
+      ],
+      [
+       64.4,
+       176
+      ],
+      [
+       83.6,
+       176
+      ],
+      [
+       102.8,
+       176
+      ],
+      [
+       122.0,
+       176
+      ],
+      [
+       141.2,
+       176
+      ],
+      [
+       160.4,
+       176
+      ],
+      [
+       179.6,
+       176
+      ],
+      [
+       198.8,
+       176
+      ],
+      [
+       218.0,
+       176
+      ],
+      [
+       237.2,
+       176
+      ],
+      [
+       256.4,
+       176
+      ],
+      [
+       275.6,
+       176
+      ],
+      [
+       294.8,
+       176
+      ],
+      [
+       314.0,
+       176
+      ],
+      [
+       26.0,
+       192
+      ],
+      [
+       45.2,
+       192
+      ],
+      [
+       64.4,
+       192
+      ],
+      [
+       83.6,
+       192
+      ],
+      [
+       102.8,
+       192
+      ],
+      [
+       122.0,
+       192
+      ],
+      [
+       141.2,
+       192
+      ],
+      [
+       160.4,
+       192
+      ],
+      [
+       179.6,
+       192
+      ],
+      [
+       198.8,
+       192
+      ],
+      [
+       218.0,
+       192
+      ],
+      [
+       237.2,
+       192
+      ],
+      [
+       256.4,
+       192
+      ],
+      [
+       275.6,
+       192
+      ],
+      [
+       294.8,
+       192
+      ],
+      [
+       314.0,
+       192
+      ],
+      [
+       26.0,
+       208
+      ],
+      [
+       45.2,
+       208
+      ],
+      [
+       64.4,
+       208
+      ],
+      [
+       83.6,
+       208
+      ],
+      [
+       102.8,
+       208
+      ],
+      [
+       122.0,
+       208
+      ],
+      [
+       141.2,
+       208
+      ],
+      [
+       160.4,
+       208
+      ],
+      [
+       179.6,
+       208
+      ],
+      [
+       198.8,
+       208
+      ],
+      [
+       218.0,
+       208
+      ],
+      [
+       237.2,
+       208
+      ],
+      [
+       256.4,
+       208
+      ],
+      [
+       275.6,
+       208
+      ],
+      [
+       294.8,
+       208
+      ],
+      [
+       314.0,
+       208
+      ]
+     ]
+    },
+    {
+     "id": "q",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5.5,
+     "n": 0,
+     "max": 64,
+     "at": [
+      [
+       26.0,
+       160
+      ],
+      [
+       45.2,
+       160
+      ],
+      [
+       64.4,
+       160
+      ],
+      [
+       83.6,
+       160
+      ],
+      [
+       102.8,
+       160
+      ],
+      [
+       122.0,
+       160
+      ],
+      [
+       141.2,
+       160
+      ],
+      [
+       160.4,
+       160
+      ],
+      [
+       179.6,
+       160
+      ],
+      [
+       198.8,
+       160
+      ],
+      [
+       218.0,
+       160
+      ],
+      [
+       237.2,
+       160
+      ],
+      [
+       256.4,
+       160
+      ],
+      [
+       275.6,
+       160
+      ],
+      [
+       294.8,
+       160
+      ],
+      [
+       314.0,
+       160
+      ],
+      [
+       26.0,
+       176
+      ],
+      [
+       45.2,
+       176
+      ],
+      [
+       64.4,
+       176
+      ],
+      [
+       83.6,
+       176
+      ],
+      [
+       102.8,
+       176
+      ],
+      [
+       122.0,
+       176
+      ],
+      [
+       141.2,
+       176
+      ],
+      [
+       160.4,
+       176
+      ],
+      [
+       179.6,
+       176
+      ],
+      [
+       198.8,
+       176
+      ],
+      [
+       218.0,
+       176
+      ],
+      [
+       237.2,
+       176
+      ],
+      [
+       256.4,
+       176
+      ],
+      [
+       275.6,
+       176
+      ],
+      [
+       294.8,
+       176
+      ],
+      [
+       314.0,
+       176
+      ],
+      [
+       26.0,
+       192
+      ],
+      [
+       45.2,
+       192
+      ],
+      [
+       64.4,
+       192
+      ],
+      [
+       83.6,
+       192
+      ],
+      [
+       102.8,
+       192
+      ],
+      [
+       122.0,
+       192
+      ],
+      [
+       141.2,
+       192
+      ],
+      [
+       160.4,
+       192
+      ],
+      [
+       179.6,
+       192
+      ],
+      [
+       198.8,
+       192
+      ],
+      [
+       218.0,
+       192
+      ],
+      [
+       237.2,
+       192
+      ],
+      [
+       256.4,
+       192
+      ],
+      [
+       275.6,
+       192
+      ],
+      [
+       294.8,
+       192
+      ],
+      [
+       314.0,
+       192
+      ],
+      [
+       26.0,
+       208
+      ],
+      [
+       45.2,
+       208
+      ],
+      [
+       64.4,
+       208
+      ],
+      [
+       83.6,
+       208
+      ],
+      [
+       102.8,
+       208
+      ],
+      [
+       122.0,
+       208
+      ],
+      [
+       141.2,
+       208
+      ],
+      [
+       160.4,
+       208
+      ],
+      [
+       179.6,
+       208
+      ],
+      [
+       198.8,
+       208
+      ],
+      [
+       218.0,
+       208
+      ],
+      [
+       237.2,
+       208
+      ],
+      [
+       256.4,
+       208
+      ],
+      [
+       275.6,
+       208
+      ],
+      [
+       294.8,
+       208
+      ],
+      [
+       314.0,
+       208
+      ]
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Jo Ann **Robinson**, a teacher, had been planning a boycott for over a year. She hears about the arrest that Thursday night. She goes to the college and runs the copying machine until morning."
+    },
+    {
+     "md": "**35,000** leaflets. Her students and the Women's Council take them to schools, shops and churches on Friday. On Sunday it's in every sermon.",
+     "set": {
+      "l0": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "h0": {
+       "o": 1
+      },
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "On Monday the buses are **empty**. Nine out of ten stay away. In the evening they choose a new pastor in town as their speaker, 26 years old: Martin Luther King.",
+     "set": {
+      "q": {
+       "n": 58
+      },
+      "n": {
+       "text": "9 out of 10 stayed off the buses"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "who3",
+   "type": "choice",
+   "prompt": "Whose name do most people **not** know, although it'd hardly have worked without her?",
+   "options": [
+    "Jo Ann Robinson",
+    "Rosa Parks",
+    "Martin Luther King"
+   ],
+   "answer": 0,
+   "explain": "She'd kept it secret, so as not to endanger her college. Fame isn't a measure of what someone did.",
+   "feedback": [
+    null,
+    "World famous.",
+    "World famous."
+   ],
+   "pic": {
+    "scene": "network",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "thr",
+   "type": "choice",
+   "prompt": "Why did nine out of ten join in on the very first day?",
+   "options": [
+    "Everyone could see that everybody else was in",
+    "There was a fine for anyone taking the bus",
+    "The buses had been painted a different color"
+   ],
+   "answer": 0,
+   "explain": "Read out in all churches at once: suddenly everyone knows that everyone knows. The thresholds fall like dominoes.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pic": {
+    "scene": "network",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "hold",
+   "type": "scene",
+   "title": "How do you hold out for 381 days?",
+   "alt": "Four rows: carpool, money, court, no violence.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 35,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 30,
+     "y": 40,
+     "text": "1",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 186,
+     "y": 40,
+     "text": "A carpool of 300 cars",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 85,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 30,
+     "y": 90,
+     "text": "2",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 186,
+     "y": 90,
+     "text": "It hits the money",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 135,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 30,
+     "y": 140,
+     "text": "3",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 186,
+     "y": 140,
+     "text": "And a court case",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 185,
+     "d": "M-152 -21.0H152Q162 -21.0 162 -11.0V11.0Q162 21.0 152 21.0H-152Q-162 21.0 -162 11.0V-11.0Q-162 -21.0 -152 -21.0Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 30,
+     "y": 190,
+     "text": "4",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 186,
+     "y": 190,
+     "text": "Without hitting back",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Some 40,000 people have to get to work. Pickup points, timetables, collections. It ran better than the bus company.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Three out of four passengers had been Black. The buses run empty, and downtown shops suffer.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Four other women sue, among them Claudette **Colvin**. In November 1956 the Supreme Court decides for them.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "King's house is bombed. A furious crowd gathers. He sends them **home**. The whole country's watching.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why8",
+   "type": "choice",
+   "prompt": "Money, court or the moral example: what won?",
+   "options": [
+    "All of them, each made the others stronger",
+    "Only the judges, the rest was unnecessary",
+    "Only King's speeches, which moved everyone"
+   ],
+   "answer": 0,
+   "explain": "The court ended the law. But without 381 days, who'd have been listening?",
+   "feedback": [
+    null,
+    "Without the boycott it might've been a footnote.",
+    "He'd be the first to disagree."
+   ],
+   "pic": {
+    "scene": "hold",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Behind a famous {{moment}} there's usually long {{work}}: a plan, a {{network}}, and people whose {{names}} we don't know.",
+   "distractors": [
+    "king",
+    "luck",
+    "hats"
+   ],
+   "explain": "Whoever wants to change something can learn from it: stack wood."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why is the story of the tired seamstress told so often?",
+   "options": [
+    "It's short and has one hero",
+    "It's what she'd told herself",
+    "It's been proven by a court"
+   ],
+   "answer": 0,
+   "explain": "And it's convenient: whoever thinks that change just happens needn't do anything.",
+   "feedback": [
+    null,
+    "She'd contradicted it all her life.",
+    "No."
+   ],
+   "label": "Back to the bus"
+  },
+  {
+   "id": "sit",
+   "type": "choice",
+   "prompt": "You want safer crossings at your child's school. What would Robinson do first?",
+   "options": [
+    "Find the ten others who want it, and a list of who decides",
+    "Write one very angry post, and wait to see who likes it",
+    "Hope that somebody famous happens to be passing by"
+   ],
+   "answer": 0,
+   "explain": "Then be ready for the day when everybody's talking about it.",
+   "feedback": [
+    null,
+    "A match on a wet floor.",
+    "No."
+   ],
+   "variants": [
+    {
+     "prompt": "A song goes “viral overnight.” What do you guess?",
+     "options": [
+      "Years of work, and a network that was ready",
+      "It wrote itself on that very same evening",
+      "It must be better than all the other songs"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "No.",
+      "Not necessarily. Thresholds and luck."
+     ],
+     "explain": "Overnight success usually takes ten years."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "nonv",
+   "type": "choice",
+   "prompt": "A study of over 300 uprisings from 1900 to 2006 found: peaceful ones succeeded about twice as often as violent ones. Why might that be?",
+   "options": [
+    "More people dare to join in, even police change sides",
+    "Peaceful people are always right about everything",
+    "Governments find it hard to notice when it's peaceful"
+   ],
+   "answer": 0,
+   "explain": "Grandmothers can come to a march. They seldom join a guerrilla. Lately the gap's got smaller.",
+   "feedback": [
+    null,
+    "No.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "colv",
+   "type": "choice",
+   "prompt": "Why wasn't Claudette Colvin chosen for the campaign?",
+   "options": [
+    "Leaders feared that a girl of 15 would be torn apart in public",
+    "She'd regretted what she'd done, and had said sorry for it",
+    "She'd moved to a different town by the time it had started"
+   ],
+   "answer": 0,
+   "explain": "She's told it herself, without bitterness and very clearly. Movements also decide whose story is told.",
+   "feedback": [
+    null,
+    "Never.",
+    "She testified in the court case."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "time",
+   "type": "choice",
+   "prompt": "Slavery ended in 1865. The bus case was in 1956. What came in between?",
+   "options": [
+    "Terror, unfair laws, and people who fought them",
+    "Ninety quiet years, in which nothing happened",
+    "Equal rights, which had only been lost on buses"
+   ],
+   "answer": 0,
+   "explain": "A straight line only shows up when you leave out a great deal.",
+   "feedback": [
+    null,
+    "Ask Ida B. Wells.",
+    "Schools, votes, homes, courts."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cost",
+   "type": "choice",
+   "prompt": "Who paid a price for the boycott?",
+   "options": [
+    "Many lost their jobs; homes were bombed",
+    "Nobody, as it had been entirely peaceful",
+    "Only the bus company, and only a little"
+   ],
+   "answer": 0,
+   "explain": "Rosa Parks lost her job and had to leave town.",
+   "feedback": [
+    null,
+    "Not hitting back doesn't mean not being hit.",
+    "That, too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "first2",
+   "type": "truefalse",
+   "prompt": "Rosa Parks was the first to refuse to give up her seat.",
+   "answer": false,
+   "explain": "Several had before her. She was the one a movement was ready for.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
