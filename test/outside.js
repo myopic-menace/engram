@@ -67,6 +67,11 @@ check('an answer being written in your own words is kept on leaving', async p =>
   await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(), st = { type: 'explain', prompt: 'Why?', model: 'So.', _key: c.lesson.steps[2]._key }; c.queue[2] = Object.assign({}, c.queue[2], { src: st, step: st }); c.index = c.maxIndex = c.done = 2; Engram.Player.rerender(); });
   await p.fill('#player textarea', 'Because it does'); assert.equal(await p.evaluate(() => { Engram.leaving(); return Engram.state().resume.typed; }), 'Because it does');
 });
+check('a formula that can\'t be read yet is asked again, not graded', async p => {
+  await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(), st = { type: 'input', math: true, prompt: 'Double it', answer: '2x + 2', _key: c.lesson.steps[2]._key }; c.queue[2] = Object.assign({}, c.queue[2], { src: st, step: st }); c.index = c.maxIndex = c.done = 2; Engram.Player.rerender(); });
+  await p.fill('#player .mathin', '2(x+1'); await p.waitForTimeout(400); await p.click('#player .pfoot .btn'); await p.waitForTimeout(200); assert(!await p.evaluate(() => Engram.Player._cur().checking), 'graded a half-typed formula');
+  await p.fill('#player .mathin', '2(X+1)'); await p.click('#player .pfoot .btn'); await p.waitForTimeout(300); assert(!await p.locator('#player .fb .correct').count() && await p.locator('#player .fb .fbh').count(), 'the same formula was marked wrong');
+});
 check('after some reviews the rest are one tap away, then the lesson of the day', async p => {
   await seed(p); const run = async () => { await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.queue.length - 1; const S = Engram.state(), k = [...new Set(c.queue.map(e => e.srsKey))]; k.forEach(x => { S.srs[x].due = EngramLogic.addDays(Engram.today(), 3); }); Engram.Player.buryCurrent(); }); };
   await p.evaluate(() => { const S = Engram.state(), ks = Engram.dueKeys(); S.settings.reviewBatch = 10; ks.slice(14).forEach(k => { S.srs[k].due = EngramLogic.addDays(Engram.today(), 5); }); S.days[Engram.today()] = { lessons: 0, answered: 1, correct: 1, steps: 1, reviews: 0, ms: 0 }; return Engram.Player.startReview(null); }); await p.waitForFunction('Engram.Player._cur()');

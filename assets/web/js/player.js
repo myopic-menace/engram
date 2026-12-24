@@ -827,6 +827,7 @@
     draw();
     c.ready = function () { return inp.value.trim().length > 0; };
     c.check = function () {
+      if (!L.mathReadable(inp.value)) { E.ui.toast('That can\'t be read as a formula yet. Check for a missing bracket'); inp.focus(); return null; }
       inp.blur(); inp.disabled = true;
       var ok = L.checkInput(s, inp.value);
       inp.style.borderColor = ok ? 'var(--teal)' : 'var(--rose)';
