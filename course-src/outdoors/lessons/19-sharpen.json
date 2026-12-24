@@ -1,0 +1,426 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tom",
+   "type": "scene",
+   "title": "The sharp knife is the safe one",
+   "alt": "A knife pressing down on a tomato and squashing it.",
+   "items": [
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 196H294Q300 196 300 202V210Q300 216 294 216H46Q40 216 40 210V202Q40 196 46 196Z",
+     "color": "sand"
+    },
+    {
+     "id": "tm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 196Q96 150 140 134Q170 124 200 134Q244 150 220 196Z",
+     "color": "coral"
+    },
+    {
+     "id": "kn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 124L270 106L276 128L72 134Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 170,
+     "y": 40,
+     "to": [
+      0,
+      50
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 250,
+     "y": 60,
+     "text": "Press, press, slip",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You press, the tomato gives way, and the knife skids off toward your fingers."
+    },
+    {
+     "md": "A sharp blade would have gone in under its own weight. So how do you get an edge back, with a flat stone and ten minutes?",
+     "set": {
+      "n": {
+       "text": "How do I sharpen it?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "type": "scene",
+   "title": "What dull looks like up close",
+   "alt": "The tip of a blade enlarged: rounded when dull, a clean V when sharp.",
+   "items": [
+    {
+     "id": "v",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 40L220 40L170 200Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "du",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 40H220L186 170Q170 196 154 170Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "Dull: the tip is round",
+     "size": 15
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 40L170 200",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 40L170 200",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Up close, an edge is two slopes that meet. On a dull knife, the tip is **round**."
+    },
+    {
+     "md": "Sharpening grinds both slopes until they meet in a **clean V** again. You take off steel at the sides, not at the tip.",
+     "set": {
+      "v": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "du": {
+       "o": 0
+      },
+      "n": {
+       "text": "Sharp: a clean V"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "round",
+   "type": "choice",
+   "prompt": "What has changed on a dull knife?",
+   "options": [
+    "The tip of the edge has gone round",
+    "The steel has become softer",
+    "The blade has become thinner"
+   ],
+   "answer": 0,
+   "explain": "It isn't gone, only rounded or bent.",
+   "feedback": [
+    null,
+    "The steel is the same.",
+    "If anything it's thicker where it matters."
+   ],
+   "pic": {
+    "scene": "edge",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "v": {
+     "o": 1
+    },
+    "s1": {
+     "o": 1
+    },
+    "s2": {
+     "o": 1
+    },
+    "du": {
+     "o": 0
+    },
+    "n": {
+     "text": "Sharp: a clean V"
+    }
+   }
+  },
+  {
+   "id": "angle",
+   "type": "scene",
+   "title": "One angle, both sides",
+   "alt": "A blade on a stone at about 20 degrees.",
+   "items": [
+    {
+     "id": "sn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 176H284Q290 176 290 182V200Q290 206 284 206H56Q50 206 50 200V182Q50 176 56 176Z",
+     "color": "slate"
+    },
+    {
+     "id": "kn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 176L262 96L268 112L110 178Z",
+     "color": "white"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 174C196 171 197.8 160 196 154C194.2 148 185.8 137 184 134",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 226,
+     "y": 156,
+     "text": "20°",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 66,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "Two coins under the back",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lay the blade on the stone and raise its back to about **20 degrees**. For a small knife that's roughly two stacked quarters."
+    },
+    {
+     "md": "Now slide it as if you were shaving a thin slice off the stone, **edge first**, from heel to tip. Keep the angle.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "n": {
+       "text": "Edge first, light pressure"
+      }
+     }
+    },
+    {
+     "md": "Ten strokes on one side, ten on the other. Feel carefully **across** the edge, never along it: a tiny rough lip means you've reached the tip.",
+     "set": {
+      "n": {
+       "text": "10 left, 10 right"
+      }
+     }
+    },
+    {
+     "md": "Finish with lighter and lighter strokes, changing sides each time. Then try it on a sheet of paper.",
+     "set": {
+      "n": {
+       "text": "Test it on paper"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-angle",
+   "type": "choice",
+   "prompt": "Why is it so important to keep the same angle?",
+   "options": [
+    "A wobble rounds the tip again",
+    "The stone would break apart",
+    "The knife gets too hot"
+   ],
+   "answer": 0,
+   "explain": "Steady beats fast.",
+   "feedback": [
+    null,
+    "Stones are tougher than that.",
+    "Not by hand."
+   ],
+   "pic": {
+    "scene": "angle",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "test",
+   "type": "choice",
+   "prompt": "How do you test whether it's sharp?",
+   "options": [
+    "Slice a sheet of paper",
+    "Run a finger along the edge",
+    "Press it against your arm"
+   ],
+   "answer": 0,
+   "explain": "It should glide through without tearing.",
+   "feedback": [
+    null,
+    "Along the edge is how you get cut.",
+    "Let the paper take the risk."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the sharpening in order.",
+   "items": [
+    "Lay the stone on something that won't slip",
+    "Set the angle, about 20 degrees",
+    "Ten strokes on one side",
+    "Ten strokes on the other",
+    "Light strokes, changing sides",
+    "Test on paper, then wipe it"
+   ],
+   "explain": "Both sides get the same."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Keep about {{20}} degrees, slide {{edge}} first, and do {{both}} sides equally.",
+   "distractors": [
+    "70",
+    "back"
+   ],
+   "explain": "Same angle, same count."
+  },
+  {
+   "id": "wet-stone",
+   "type": "choice",
+   "prompt": "Why put water or oil on the stone?",
+   "options": [
+    "It floats away the metal dust",
+    "It makes the steel softer",
+    "It cools down your hands"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the pores clog. Follow what your stone calls for.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "steep",
+   "type": "choice",
+   "prompt": "You sharpen at 40 degrees instead of 20. What do you get?",
+   "options": [
+    "A tough edge that doesn't cut well",
+    "A razor edge that lasts for years",
+    "Exactly the same edge as before"
+   ],
+   "answer": 0,
+   "explain": "That's right for an ax, not for a pocketknife.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "often",
+   "type": "choice",
+   "prompt": "When do you sharpen?",
+   "options": [
+    "A little, often",
+    "Once every few years",
+    "Only when it won't cut at all"
+   ],
+   "answer": 0,
+   "explain": "Two minutes now, or an hour later.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mug",
+   "type": "choice",
+   "prompt": "You have no stone. What at home can do it in a pinch?",
+   "options": [
+    "The rough ring under a ceramic mug",
+    "A piece of soft packing foam",
+    "The flat glass of a window pane"
+   ],
+   "answer": 0,
+   "explain": "Unglazed ceramic is harder than steel.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dish",
+   "type": "choice",
+   "prompt": "What dulls a kitchen knife fastest?",
+   "options": [
+    "Cutting on glass or a plate",
+    "Cutting on a wooden board",
+    "Cutting ripe tomatoes"
+   ],
+   "answer": 0,
+   "explain": "Wood gives. Glass doesn't.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sharp-safe",
+   "type": "truefalse",
+   "prompt": "A sharp knife is safer than a dull one.",
+   "answer": true,
+   "explain": "It goes where you point it, with little force.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

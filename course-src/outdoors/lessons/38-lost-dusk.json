@@ -1,0 +1,288 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dusk",
+   "type": "scene",
+   "title": "A short loop before dinner",
+   "alt": "A person at the edge of a darkening forest with a small pack.",
+   "items": [
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 286,
+     "y": 176,
+     "r": 20,
+     "color": "coral"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 196H336Q340 196 340 200V246Q340 250 336 250H4Q0 250 0 246V200Q0 196 4 196Z",
+     "color": "leaf"
+    },
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 60,
+     "y": 206,
+     "d": "M-4 -42H4Q7 -42 7 -39V-3Q7 0 4 0H-4Q-7 0 -7 -3V-39Q-7 -42 -4 -42Z",
+     "color": "sand"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 60,
+     "y": 206,
+     "d": "M0 -165.2L42 -98L25.2 -98L53.2 -36.4L-53.2 -36.4L-25.2 -98L-42 -98Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 236,
+     "y": 206,
+     "d": "M-3 -36H3Q6 -36 6 -33V-3Q6 0 3 0H-3Q-6 0 -6 -3V-33Q-6 -36 -3 -36Z",
+     "color": "sand"
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 236,
+     "y": 206,
+     "d": "M0 -141.6L36 -84L21.6 -84L45.6 -31.2L-45.6 -31.2L-21.6 -84L-36 -84Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 150,
+     "y": 210,
+     "d": "M-0.9 -55.8H0.9Q13.5 -55.8 13.5 -43.2V-12.6Q13.5 0 0.9 0H-0.9Q-13.5 0 -13.5 -12.6V-43.2Q-13.5 -55.8 -0.9 -55.8Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 150,
+     "y": 139.8,
+     "r": 11.7,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "5:40 PM, 44 °F, light rain",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A two-hour loop before dinner. You took a side path to look at a waterfall. That was an hour ago, and nothing looks familiar."
+    },
+    {
+     "md": "In your pack: a rain jacket, a trash bag, a whistle, a lighter, half a quart of water and a candy bar. Phone at 20%, no signal.",
+     "set": {
+      "n": {
+       "text": "Sunset in 50 minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "type": "choice",
+   "prompt": "Your heart is racing. What's the first thing you do?",
+   "options": [
+    "Sit down and drink some water",
+    "Run back the way you think you came",
+    "Climb the hill for a better view"
+   ],
+   "answer": 0,
+   "explain": "Stop. Then think, observe, plan.",
+   "feedback": [
+    null,
+    "You don't know which way that is.",
+    "Fifty minutes of light, and you'd spend them climbing."
+   ],
+   "pic": {
+    "scene": "dusk",
+    "frame": 0,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "You notice that you're lost, with an hour of light left. What's the very first thing you do?"
+    }
+   ]
+  },
+  {
+   "id": "hour",
+   "type": "order",
+   "prompt": "Fifty minutes of light. Put them in order.",
+   "items": [
+    "Rain jacket on, before you're soaked",
+    "Whistle three times, and listen",
+    "Find a safe spot off the wet ground",
+    "Pile up a thick bed of leaves",
+    "Get into the trash bag with leaves around you"
+   ],
+   "explain": "Dry, heard, safe, warm."
+  },
+  {
+   "id": "phone",
+   "type": "choice",
+   "prompt": "What do you do with the phone?",
+   "options": [
+    "Text 911, then airplane mode",
+    "Leave it on, searching all night",
+    "Use it as a lamp while you build"
+   ],
+   "answer": 0,
+   "explain": "A text can slip through where a call can't. Try again from an open spot in the morning.",
+   "feedback": [
+    null,
+    "Searching for signal empties it by midnight.",
+    "Then it's dead when a bar appears."
+   ]
+  },
+  {
+   "id": "fire",
+   "type": "choice",
+   "prompt": "It's raining, and there's a lighter in your pocket. When do you make a fire?",
+   "options": [
+    "When the bed and roof are ready, if at all",
+    "First of all, before you do anything else",
+    "At once, and inside the pile of dry leaves"
+   ],
+   "answer": 0,
+   "explain": "A fire helps with warmth, light and being seen. But without a dry place it won't save the night.",
+   "feedback": [
+    null,
+    "You could spend your last light on wet sticks.",
+    "Then the bed burns, with you in it."
+   ],
+   "review": false
+  },
+  {
+   "id": "eat",
+   "type": "choice",
+   "prompt": "And the candy bar?",
+   "options": [
+    "Eat it now, it's fuel for the night",
+    "Save it for day three",
+    "Leave it out so that it stays dry"
+   ],
+   "answer": 0,
+   "explain": "Shivering burns sugar.",
+   "feedback": [
+    null,
+    "By then you'll have been found.",
+    "Something else will have it by morning."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Stop}}, stay {{dry}}, get off the {{ground}}, signal in {{threes}}, and stay {{put}}.",
+   "distractors": [
+    "Run",
+    "loud"
+   ],
+   "explain": "That's a boring night. Boring is good."
+  },
+  {
+   "id": "dawn",
+   "type": "choice",
+   "prompt": "It's light again. You're stiff and cold. Do you walk now?",
+   "options": [
+    "Only if you're sure of the way",
+    "Yes, as far as you possibly can",
+    "Yes, downhill along the water"
+   ],
+   "answer": 0,
+   "explain": "Searchers start at your car. Stay near and be easy to see.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "visible",
+   "type": "choice",
+   "prompt": "How do you make yourself visible from the air?",
+   "options": [
+    "Bright things in an open place",
+    "Standing still under the trees",
+    "Waving when it's overhead"
+   ],
+   "answer": 0,
+   "explain": "Spread out the jacket, the trash bag, anything with color.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "answer-w",
+   "type": "choice",
+   "prompt": "At 8 AM you hear one distant whistle. What do you do?",
+   "options": [
+    "Three blasts, and listen for the answer",
+    "Run as fast as you can toward the sound",
+    "Stay quiet so as not to confuse them"
+   ],
+   "answer": 0,
+   "explain": "Let them come to you.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "water",
+   "type": "choice",
+   "prompt": "Your bottle is empty. There's a creek 50 feet away. You have a lighter but no pot. Drink?",
+   "options": [
+    "Yes if you must, an illness comes later",
+    "No, rather go without for three days",
+    "Yes, creeks are always clean"
+   ],
+   "answer": 0,
+   "explain": "Being dehydrated is a danger today. Treat it if there's any way to.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "prevent",
+   "type": "choice",
+   "prompt": "What would have prevented all of this?",
+   "options": [
+    "Telling someone your route and time",
+    "A bigger knife and a hatchet",
+    "A heavier pack with a real tent"
+   ],
+   "answer": 0,
+   "explain": "They'd have called for help at eight in the evening.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "found",
+   "type": "choice",
+   "prompt": "Your friend is found after a night out. They're shivering hard and talking clearly. What do they need?",
+   "options": [
+    "Dry clothes, sugar, something warm",
+    "A good shot of whiskey, then bed",
+    "A long run until they're warm again"
+   ],
+   "answer": 0,
+   "explain": "Mild hypothermia. Watch them for half an hour.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shop",
+   "type": "scene",
+   "title": "A filter, tablets, or a light?",
+   "alt": "A water filter, tablets and a UV light in a store.",
+   "items": [
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 66,
+     "y": 120,
+     "d": "M-8 -55H8Q22 -55 22 -41V41Q22 55 8 55H-8Q-22 55 -22 41V-41Q-22 -55 -8 -55Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 200,
+     "text": "Filter",
+     "size": 15
+    },
+    {
+     "id": "tb0",
+     "shape": "ball",
+     "x": 154,
+     "y": 104,
+     "r": 12,
+     "color": "white"
+    },
+    {
+     "id": "tb1",
+     "shape": "ball",
+     "x": 186,
+     "y": 104,
+     "r": 12,
+     "color": "white"
+    },
+    {
+     "id": "tb2",
+     "shape": "ball",
+     "x": 154,
+     "y": 136,
+     "r": 12,
+     "color": "white"
+    },
+    {
+     "id": "tb3",
+     "shape": "ball",
+     "x": 186,
+     "y": 136,
+     "r": 12,
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "Tablets",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "path",
+     "x": 274,
+     "y": 120,
+     "d": "M-2 -55H2Q12 -55 12 -45V45Q12 55 2 55H-2Q-12 55 -12 45V-45Q-12 -55 -2 -55Z",
+     "color": "lav"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 274,
+     "y": 200,
+     "text": "UV light",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "“Kills 99.9%”",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three products, all saying 99.9%. One lets viruses through. One barely touches a common parasite. One fails in cloudy water."
+    },
+    {
+     "md": "You don't need the best one. You need the one that fits **where you're going**."
+    }
+   ]
+  },
+  {
+   "id": "sieve",
+   "type": "scene",
+   "title": "A filter is a sieve",
+   "alt": "Parasites and bacteria stopped at a filter wall while viruses slip through.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 20H168Q172 20 172 24V78Q172 82 168 82H154Q150 82 150 78V24Q150 20 154 20Z",
+     "color": "sky"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 94H168Q172 94 172 98V152Q172 156 168 156H154Q150 156 150 152V98Q150 94 154 94Z",
+     "color": "sky"
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 168H168Q172 168 172 172V226Q172 230 168 230H154Q150 230 150 226V172Q150 168 154 168Z",
+     "color": "sky"
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 106,
+     "y": 88,
+     "r": 17,
+     "color": "amber"
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 110,
+     "y": 164,
+     "r": 17,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "coral",
+     "r": 7,
+     "n": 9,
+     "max": 9,
+     "box": [
+      30,
+      40,
+      60,
+      170
+     ]
+    },
+    {
+     "id": "v",
+     "shape": "dots",
+     "color": "lav",
+     "r": 2.5,
+     "n": 12,
+     "max": 12,
+     "box": [
+      20,
+      30,
+      110,
+      190
+     ]
+    },
+    {
+     "id": "v2",
+     "shape": "dots",
+     "color": "lav",
+     "r": 3,
+     "n": 0,
+     "max": 16,
+     "box": [
+      186,
+      40,
+      130,
+      170
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 250,
+     "y": 120,
+     "text": "Clean side",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A backpacking **filter** has holes so small that parasites and bacteria get stuck. It works at once, and the water tastes good."
+    },
+    {
+     "md": "**Viruses** are smaller than the holes. They slip through.",
+     "set": {
+      "v2": {
+       "n": 16
+      },
+      "n": {
+       "text": "Viruses get through",
+       "y": 238,
+       "x": 244
+      }
+     }
+    },
+    {
+     "md": "In the backcountry of the US, viruses are rarely the problem, and a filter does the job. Where many people live upstream, add a second step."
+    }
+   ]
+  },
+  {
+   "id": "through",
+   "type": "choice",
+   "prompt": "What gets through a normal hiking filter?",
+   "options": [
+    "Viruses",
+    "Giardia",
+    "Bacteria"
+   ],
+   "answer": 0,
+   "explain": "They're smaller than its holes.",
+   "feedback": [
+    null,
+    "That's the largest of the three. It gets stuck.",
+    "They get stuck as well, in a filter made for them."
+   ],
+   "pic": {
+    "scene": "sieve",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "v2": {
+     "n": 16
+    },
+    "n": {
+     "text": "Viruses get through",
+     "y": 238,
+     "x": 244
+    }
+   }
+  },
+  {
+   "id": "chem",
+   "type": "scene",
+   "title": "Tablets take time",
+   "alt": "Three clocks and three kinds of germs, with ticks for what chlorine dioxide and bleach can kill.",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "text",
+     "x": 178,
+     "y": 50,
+     "text": "Bleach, iodine",
+     "size": 13
+    },
+    {
+     "id": "h2",
+     "shape": "text",
+     "x": 286,
+     "y": 50,
+     "text": "Chlorine dioxide",
+     "size": 13
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 60,
+     "y": 98,
+     "text": "Viruses",
+     "size": 15,
+     "color": "lav"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 60,
+     "y": 146,
+     "text": "Bacteria",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "r3",
+     "shape": "text",
+     "x": 60,
+     "y": 194,
+     "text": "Parasites",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 178,
+     "y": 94,
+     "d": "M-10.8 0L-2.7 8.1L11.7 -9",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 178,
+     "y": 142,
+     "d": "M-10.8 0L-2.7 8.1L11.7 -9",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "x": 178,
+     "y": 190,
+     "d": "M-9 -9L9 9M-9 9L9 -9",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 286,
+     "y": 94,
+     "d": "M-10.8 0L-2.7 8.1L11.7 -9",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 286,
+     "y": 142,
+     "d": "M-10.8 0L-2.7 8.1L11.7 -9",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 286,
+     "y": 196,
+     "text": "Mostly, in hours",
+     "size": 13,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Bleach and iodine** kill viruses and bacteria, but do poorly against parasites, above all one called **Crypto**."
+    },
+    {
+     "md": "**Chlorine dioxide** tablets do better. They kill Giardia, and can deal with Crypto if you wait as long as the package says, often **four hours**.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A **UV light** gets all three kinds, but only in **clear** water, and only while its battery lasts.",
+     "ask": "What about chemicals?",
+     "more": "None of these removes fuel, pesticides, metals or the poison of blue-green algae. Boiling even makes them stronger. If the water has an oily film, smells of chemicals, or is covered in green scum, leave it."
+    }
+   ]
+  },
+  {
+   "id": "hurry",
+   "type": "choice",
+   "prompt": "You drop in a chlorine dioxide tablet and drink ten minutes later. What's the risk?",
+   "options": [
+    "Parasites are still alive",
+    "The tablet is poisonous",
+    "The water is too warm"
+   ],
+   "answer": 0,
+   "explain": "Read the package. For Crypto it's hours, not minutes.",
+   "feedback": [
+    null,
+    "In the right dose it's safe.",
+    "Temperature isn't the problem, though cold water takes longer."
+   ]
+  },
+  {
+   "id": "match",
+   "type": "match",
+   "prompt": "Match the method to its weak spot.",
+   "pairs": [
+    [
+     "Filter",
+     "Viruses"
+    ],
+    [
+     "Bleach",
+     "Crypto"
+    ],
+    [
+     "UV light",
+     "Cloudy water"
+    ],
+    [
+     "Boiling",
+     "Takes fuel and time"
+    ]
+   ],
+   "explain": "Two methods together cover almost everything."
+  },
+  {
+   "id": "algae",
+   "type": "choice",
+   "prompt": "The only pond has green scum on it. Which method makes it safe?",
+   "options": [
+    "None, find other water",
+    "Boiling for ten minutes",
+    "A filter and two tablets"
+   ],
+   "answer": 0,
+   "explain": "Some algae make poisons that survive boiling.",
+   "feedback": [
+    null,
+    "That kills germs, but leaves the poison.",
+    "Neither catches the poison reliably."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Filters miss {{viruses}}. Tablets need {{time}}. UV needs {{clear}} water. Nothing here removes {{chemicals}}.",
+   "distractors": [
+    "parasites",
+    "salt"
+   ],
+   "explain": "Know the weak spot."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "A weekend in the mountains of Colorado, far from towns. What do you pack?",
+   "options": [
+    "A filter, and a few tablets as backup",
+    "Only a small bottle of household bleach",
+    "Nothing at all, since it's fresh snowmelt"
+   ],
+   "answer": 0,
+   "explain": "Fast, tasty, and a second way if it breaks.",
+   "feedback": [
+    null,
+    "Parasites are the main worry there.",
+    "Animals live up there, too."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "freeze",
+   "type": "choice",
+   "prompt": "It's 20 degrees at night. What do you do with your filter?",
+   "options": [
+    "Sleep with it in your sleeping bag",
+    "Leave it filled outside, next to the tent",
+    "Hang it up high in the nearest tree"
+   ],
+   "answer": 0,
+   "explain": "Ice cracks the tiny tubes, and you can't see it.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "travel",
+   "type": "choice",
+   "prompt": "You travel where tap water comes from a crowded river. What's safest?",
+   "options": [
+    "Boiling, or a filter plus tablets",
+    "A filter on its own",
+    "Letting it stand overnight"
+   ],
+   "answer": 0,
+   "explain": "Many people upstream means viruses.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "uv",
+   "type": "choice",
+   "prompt": "The river is brown after a storm. You have a UV light. What now?",
+   "options": [
+    "Clear the water first, then use it",
+    "Hold it in twice as long",
+    "Stir faster"
+   ],
+   "answer": 0,
+   "explain": "Germs hide in the shadow of the mud.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "Your filter is getting slower every day. What does it need?",
+   "options": [
+    "Rinsing backward, as its guide says",
+    "Squeezing the water through harder",
+    "A drop of dish soap in the pouch"
+   ],
+   "answer": 0,
+   "explain": "Its holes are full of what it caught. That's good news.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "salt",
+   "type": "choice",
+   "prompt": "You're by the sea with a filter. Can you drink filtered seawater?",
+   "options": [
+    "No, salt goes through",
+    "Yes, if it tastes fine",
+    "Yes, but only a cup"
+   ],
+   "answer": 0,
+   "explain": "Drinking it makes you thirstier.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bleach-crypto",
+   "type": "truefalse",
+   "prompt": "A few drops of bleach reliably kill every parasite.",
+   "answer": false,
+   "explain": "Crypto shrugs it off. Boil or filter.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

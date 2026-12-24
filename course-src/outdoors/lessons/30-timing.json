@@ -1,0 +1,548 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "late",
+   "type": "scene",
+   "title": "It's only six miles",
+   "alt": "A mountain trail with a low sun.",
+   "items": [
+    {
+     "id": "hl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-20 270C-75.5 262.5 -26.5 233.5 -10 220C6.5 206.5 60 204 90 180C120 156 164.5 67.5 190 60C215.5 52.5 234.5 112 260 130C285.5 148 345 159 360 180C375 201 417 256.5 360 270C303 283.5 35.5 277.5 -20 270Z",
+     "color": "slate"
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 224C22 218.9 70.5 202.6 90 190C109.5 177.4 125 158.6 140 140C155 121.4 182.5 77.1 190 66",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 300,
+     "y": 60,
+     "r": 22,
+     "color": "amber"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 34,
+     "y": 222,
+     "d": "M-0.5 -31H0.5Q7.5 -31 7.5 -24V-7Q7.5 0 0.5 0H-0.5Q-7.5 0 -7.5 -7V-24Q-7.5 -31 -0.5 -31Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 34,
+     "y": 183,
+     "r": 6.5,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 100,
+     "y": 40,
+     "text": "6 miles, 3,000 feet up",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three miles up and three back. You walk three miles in an hour on the sidewalk, so two hours. You start at three."
+    },
+    {
+     "md": "Sunset is at 6:30. At seven you're still an hour from the car, in the dark. Which part of the sum was wrong?",
+     "set": {
+      "sn": {
+       "y": 150
+      },
+      "n": {
+       "text": "Dark, and an hour to go"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "naismith",
+   "type": "scene",
+   "title": "Miles, plus climbing",
+   "alt": "Two bars: time for distance and time for climbing, added up.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 90,
+     "y": 60,
+     "text": "Distance",
+     "size": 15
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M48 74H152Q160 74 160 82V100Q160 108 152 108H48Q40 108 40 100V82Q40 74 48 74Z",
+     "color": "mint"
+    },
+    {
+     "id": "r1t",
+     "shape": "text",
+     "x": 100,
+     "y": 97,
+     "text": "2 hours",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 206,
+     "y": 60,
+     "text": "Climb",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M172 74H246Q254 74 254 82V100Q254 108 246 108H172Q164 108 164 100V82Q164 74 172 74Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r2t",
+     "shape": "text",
+     "x": 209,
+     "y": 97,
+     "text": "1½ hours",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 160,
+     "text": "6 miles ÷ 3 = 2 hours",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "An old rule from Scotland: one hour for every **3 miles**."
+    },
+    {
+     "md": "Plus **half an hour** for every **1,000 feet** you climb. 3,000 feet: an hour and a half.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "r2t": {
+       "o": 1
+      },
+      "s": {
+       "text": "3 × ½ hour = 1½ hours more"
+      }
+     }
+    },
+    {
+     "md": "That's 3½ hours, without a single break. With breaks, photos and tired legs, plan on **five**.",
+     "set": {
+      "s": {
+       "text": "3½ hours, and no breaks yet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "type": "input",
+   "prompt": "**{=3*m} miles** and **{=k*1000} feet** of climbing. How many hours, without breaks?",
+   "answer": "=m+k/2",
+   "explain": "{=3*m} ÷ 3 = {=m}, plus {=k} half hours. Together {=m+k/2}.",
+   "unit": "hours",
+   "vars": {
+    "m": [
+     2,
+     3,
+     4
+    ],
+    "k": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=m",
+     "feedback": "That's the distance. Add half an hour for each 1,000 feet of climbing."
+    }
+   ]
+  },
+  {
+   "id": "forgot",
+   "type": "choice",
+   "prompt": "What was missing from the two-hour plan?",
+   "options": [
+    "The climb, and the breaks",
+    "The weight of the shoes",
+    "The temperature at the top"
+   ],
+   "answer": 0,
+   "explain": "Climbing costs more than walking.",
+   "feedback": [
+    null,
+    "It counts a little. The climb counts for much more.",
+    "That matters for clothes, not for the time."
+   ]
+  },
+  {
+   "id": "turn",
+   "type": "scene",
+   "title": "The turnaround time",
+   "alt": "A clock line from start to sunset with a turnaround mark in the middle.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 130H310",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 30,
+     "y": 130,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 44,
+     "y": 160,
+     "text": "10:00",
+     "size": 14
+    },
+    {
+     "id": "la2",
+     "shape": "text",
+     "x": 44,
+     "y": 178,
+     "text": "Start",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 146,
+     "y": 130,
+     "r": 8,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 146,
+     "y": 160,
+     "text": "1:00",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "lb2",
+     "shape": "text",
+     "x": 146,
+     "y": 178,
+     "text": "Turn around",
+     "size": 13,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 226,
+     "y": 130,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ld",
+     "shape": "text",
+     "x": 226,
+     "y": 160,
+     "text": "4:00",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "ld2",
+     "shape": "text",
+     "x": 226,
+     "y": 178,
+     "text": "Back",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 304,
+     "y": 130,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "le",
+     "shape": "text",
+     "x": 296,
+     "y": 160,
+     "text": "6:30",
+     "size": 14
+    },
+    {
+     "id": "le2",
+     "shape": "text",
+     "x": 296,
+     "y": 178,
+     "text": "Dark",
+     "size": 13,
+     "color": "coral"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 70,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start with the **sunset** and count backward."
+    },
+    {
+     "md": "Be back at least **two hours** before dark. Give the way back as much time as the way up.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "ld": {
+       "o": 1
+      },
+      "ld2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That gives you one time to remember: the **turnaround time**. At one o'clock you turn around, summit or not.",
+     "ask": "Why not decide up there?",
+     "more": "Because up there you're tired, proud, and it's only ten more minutes. You decide better at breakfast. Tell the others the time as well, so that anyone may say it.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "lb2": {
+       "o": 1
+      },
+      "n": {
+       "text": "1:00: turn around, summit or not"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "type": "choice",
+   "prompt": "It's 1:00, your turnaround time. The top is “ten more minutes”. What do you do?",
+   "options": [
+    "Turn around",
+    "Go on, it's so close",
+    "Split up, the fast ones go on"
+   ],
+   "answer": 0,
+   "explain": "Most trouble on mountains happens late and on the way down.",
+   "feedback": [
+    null,
+    "It's twenty with the way back, and often thirty.",
+    "Then two small groups are walking in the dark."
+   ],
+   "pic": {
+    "scene": "turn",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "b": {
+     "o": 1
+    },
+    "lb": {
+     "o": 1
+    },
+    "lb2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "plan",
+   "type": "order",
+   "prompt": "Plan a hike. Put the steps in order.",
+   "items": [
+    "Look up the sunset",
+    "Work out the time from miles and climb",
+    "Add time for breaks",
+    "Set the turnaround time",
+    "Tell someone where and when"
+   ],
+   "explain": "All of it at home, at the kitchen table."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "One hour per {{3}} miles, plus {{half}} an hour per 1,000 feet of climb. Turn around at the {{time}}, not at the top.",
+   "distractors": [
+    "10",
+    "view"
+   ],
+   "explain": "Then add breaks."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Six miles, 3,000 feet, sunset at 6:30. When should you start?",
+   "options": [
+    "In the morning",
+    "Around three",
+    "Right after lunch"
+   ],
+   "answer": 0,
+   "explain": "Five hours of hiking plus two in reserve.",
+   "feedback": [
+    null,
+    "That's how you got here.",
+    "At one it's just possible, with nothing left in reserve."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "light",
+   "type": "choice",
+   "prompt": "It's a two-hour hike on a sunny day. What's in the pack anyway?",
+   "options": [
+    "A headlamp",
+    "A second pair of boots",
+    "A folding chair"
+   ],
+   "answer": 0,
+   "explain": "A twisted ankle turns two hours into six.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "slowest",
+   "type": "choice",
+   "prompt": "Whose speed do you plan with in a group?",
+   "options": [
+    "The slowest person's",
+    "The group leader's",
+    "The average of everyone"
+   ],
+   "answer": 0,
+   "explain": "The group is as fast as its slowest member. Put them in front.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "down",
+   "type": "choice",
+   "prompt": "Is going down always much faster?",
+   "options": [
+    "Not when it's steep and your legs are tired",
+    "Yes, because gravity does all of the work",
+    "Yes, it always takes half as long as going up"
+   ],
+   "answer": 0,
+   "explain": "That's where most people slip.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "winter",
+   "type": "choice",
+   "prompt": "The same hike in December. What changes most?",
+   "options": [
+    "It's dark hours earlier",
+    "The miles get longer",
+    "The hill gets steeper"
+   ],
+   "answer": 0,
+   "explain": "And snow can double the time.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dark",
+   "type": "choice",
+   "prompt": "Darkness has caught you on the trail, without a light. What's the safest?",
+   "options": [
+    "Stop, get warm and wait for light",
+    "Feel your way down slowly",
+    "Run while you can still see a bit"
+   ],
+   "answer": 0,
+   "explain": "Most trails can wait eight hours. Your ankles can't take the fall.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "downhill-plan",
+   "type": "truefalse",
+   "prompt": "The top is the halfway point of a hike.",
+   "answer": true,
+   "explain": "You still have to get down, so half your time and strength belongs to the way back.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "camp",
+   "type": "scene",
+   "title": "Two hours to build a camp",
+   "alt": "An empty clearing with two trees, a creek and a dead tree.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 206H336Q340 206 340 210V246Q340 250 336 250H4Q0 250 0 246V210Q0 206 4 206Z",
+     "color": "leaf"
+    },
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 60,
+     "y": 210,
+     "d": "M-3 -36H3Q6 -36 6 -33V-3Q6 0 3 0H-3Q-6 0 -6 -3V-33Q-6 -36 -3 -36Z",
+     "color": "sand"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 60,
+     "y": 210,
+     "d": "M0 -141.6L36 -84L21.6 -84L45.6 -31.2L-45.6 -31.2L-21.6 -84L-36 -84Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 190,
+     "y": 210,
+     "d": "M-3 -36H3Q6 -36 6 -33V-3Q6 0 3 0H-3Q-6 0 -6 -3V-33Q-6 -36 -3 -36Z",
+     "color": "sand"
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 190,
+     "y": 210,
+     "d": "M0 -141.6L36 -84L21.6 -84L45.6 -31.2L-45.6 -31.2L-21.6 -84L-36 -84Z",
+     "color": "leaf"
+    },
+    {
+     "id": "dt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 210L264 90M266 130L286 106",
+     "color": "sand",
+     "line": 7
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M300 206Q320 226 340 206V230Q320 244 300 230Z",
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 160,
+     "y": 50,
+     "text": "Tarp, 50 feet of cord, trash bag",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Clouds are coming in from the west. You have a tarp, some cord, a trash bag and two hours of light."
+    },
+    {
+     "md": "Two living trees, a dead one, and a creek. Where and how do you build?"
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where does the tarp go?",
+   "options": [
+    "Between the two living trees",
+    "From the dead tree to the creek",
+    "Flat on the bank, by the water"
+   ],
+   "answer": 0,
+   "explain": "Away from the dead one, too: more than its height.",
+   "feedback": [
+    null,
+    "Dead trees fall, and creeks rise.",
+    "That's the low, cold, wet spot."
+   ],
+   "pic": {
+    "scene": "camp",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "A clearing has two living trees, a dead tree and a creek. Where do you put up a tarp?"
+    }
+   ]
+  },
+  {
+   "id": "knot1",
+   "type": "choice",
+   "prompt": "First end of the ridge line, around the tree. Which knot?",
+   "options": [
+    "Bowline",
+    "Slip knot",
+    "Shoelace bow"
+   ],
+   "answer": 0,
+   "explain": "A fixed loop that opens again tomorrow.",
+   "feedback": [
+    null,
+    "It bites into the bark and jams.",
+    "It shakes loose in the wind."
+   ],
+   "review": false
+  },
+  {
+   "id": "knot2",
+   "type": "choice",
+   "prompt": "Which knot lets you tighten the other end later, without untying it?",
+   "options": [
+    "Taut-line hitch",
+    "Bowline",
+    "A double knot"
+   ],
+   "answer": 0,
+   "explain": "Slide it, and it grips.",
+   "feedback": [
+    null,
+    "Its loop never changes size.",
+    "You'd be picking at it in the dark."
+   ]
+  },
+  {
+   "id": "do",
+   "type": "order",
+   "prompt": "Put the evening in order.",
+   "items": [
+    "Look up for dead branches",
+    "Tie the ridge line",
+    "Stake the windy side, low",
+    "Pile up a thick bed",
+    "Stuff the trash bag with leaves"
+   ],
+   "explain": "Roof before rain, bed before dark."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Slope the tarp, turn a {{side}} to the wind, and put more {{under}} you than over you.",
+   "distractors": [
+    "corner",
+    "beside"
+   ],
+   "explain": "Then the storm can come."
+  },
+  {
+   "id": "side",
+   "type": "choice",
+   "prompt": "The clouds come from the west. Which part of the tarp faces west?",
+   "options": [
+    "A low sloping side",
+    "An open end",
+    "The highest corner"
+   ],
+   "answer": 0,
+   "explain": "The wind slides over it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "size",
+   "type": "choice",
+   "prompt": "Do you hang the tarp high, to have more room?",
+   "options": [
+    "No, low and small stays warm",
+    "Yes, warm air needs plenty of room",
+    "Yes, a big one dries much faster"
+   ],
+   "answer": 0,
+   "explain": "You are the only heater.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rumble",
+   "type": "choice",
+   "prompt": "At nine you hear thunder far off. Your camp is among low, even trees. What do you do?",
+   "options": [
+    "Stay there, and spread out",
+    "Move under the one tall pine",
+    "Go up to the ridge to look"
+   ],
+   "answer": 0,
+   "explain": "Low and even is the least bad place.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bed",
+   "type": "choice",
+   "prompt": "The ground feels damp and cold. How thick do you make the bed?",
+   "options": [
+    "As thick as your forearm is long",
+    "As thick as one of your fingers",
+    "One single layer of dry leaves"
+   ],
+   "answer": 0,
+   "explain": "It'll be half as thick once you lie on it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rabbit",
+   "type": "choice",
+   "prompt": "“Up the hole, around the tree, and…”?",
+   "options": [
+    "back down the hole",
+    "over the hill",
+    "around the hole"
+   ],
+   "answer": 0,
+   "explain": "That's the bowline.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "w30",
+   "type": "input",
+   "prompt": "How many minutes do you wait after the last thunder?",
+   "answer": 30,
+   "explain": "Half an hour, every time.",
+   "unit": "minutes",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

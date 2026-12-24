@@ -1,0 +1,508 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "axe",
+   "type": "scene",
+   "title": "The ax glanced off",
+   "alt": "A leg with a deep, bleeding cut.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-112 -30H112Q140 -30 140 -2V2Q140 30 112 30H-112Q-140 30 -140 2V-2Q-140 -30 -112 -30Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 104Q210 116 206 134Q196 124 196 104Z",
+     "color": "coral"
+    },
+    {
+     "id": "bl",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 14,
+     "max": 14,
+     "box": [
+      186,
+      150,
+      60,
+      60
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "It won't stop",
+     "size": 17,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The ax hit a knot and slid into a lower leg. Blood is pumping out and soaking the pants. The road is an hour away."
+    },
+    {
+     "md": "Someone can bleed to death in **five minutes** or less. An ambulance isn't coming that fast. You are the help.",
+     "set": {
+      "n": {
+       "text": "Five minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "type": "scene",
+   "title": "Press, and don't peek",
+   "alt": "Hands pressing cloth onto the wound, then gauze packed into it.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-112 -30H112Q140 -30 140 -2V2Q140 30 112 30H-112Q-140 30 -140 2V-2Q-140 -30 -112 -30Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 124Q186 138 180 158Q168 144 170 124Z",
+     "color": "coral"
+    },
+    {
+     "id": "bl",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 10,
+     "max": 14,
+     "box": [
+      150,
+      176,
+      60,
+      40
+     ]
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 176,
+     "y": 136,
+     "d": "M-29 -13H29Q37 -13 37 -5V5Q37 13 29 13H-29Q-37 13 -37 5V-5Q-37 -13 -29 -13Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "path",
+     "x": 160,
+     "y": 112,
+     "d": "M-19 -12H19Q31 -12 31 0V0Q31 12 19 12H-19Q-31 12 -31 0V0Q-31 -12 -19 -12Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "path",
+     "x": 188,
+     "y": 92,
+     "d": "M-19 -12H19Q31 -12 31 0V0Q31 12 19 12H-19Q-31 12 -31 0V0Q-31 -12 -19 -12Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 176,
+     "y": 30,
+     "to": [
+      0,
+      44
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 74,
+     "y": 60,
+     "text": "Call 911",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Have someone call **911**. Put on gloves if you have them. Find where the blood is coming from."
+    },
+    {
+     "md": "Press a cloth on it with **both hands**, arms straight, your whole weight. Keep pressing. Don't lift it to look.",
+     "set": {
+      "cl": {
+       "o": 1
+      },
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      },
+      "bl": {
+       "n": 3
+      },
+      "n": {
+       "text": "Hard, both hands"
+      }
+     }
+    },
+    {
+     "md": "Is it deep? **Pack** gauze or clean cloth right into the wound until it's full, and then press again.",
+     "set": {
+      "bl": {
+       "n": 0
+      },
+      "n": {
+       "text": "Pack it, press"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "peek",
+   "type": "choice",
+   "prompt": "You've been pressing for a minute. Do you lift the cloth to check?",
+   "options": [
+    "No, keep pressing",
+    "Yes, every minute",
+    "Yes, to put on a fresh one"
+   ],
+   "answer": 0,
+   "explain": "Lifting it tears away the clot. If it soaks through, add more on top.",
+   "feedback": [
+    null,
+    "Each look starts the bleeding again.",
+    "Add it on top of the old one."
+   ],
+   "pic": {
+    "scene": "press",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "tq",
+   "type": "scene",
+   "title": "Still pumping? A tourniquet",
+   "alt": "A tourniquet on the leg, two to three inches closer to the body than the wound.",
+   "items": [
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-112 -30H112Q140 -30 140 -2V2Q140 30 112 30H-112Q-140 30 -140 2V-2Q-140 -30 -112 -30Z",
+     "color": "sand"
+    },
+    {
+     "id": "ct",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 124Q226 138 220 158Q208 144 210 124Z",
+     "color": "coral"
+    },
+    {
+     "id": "bl",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 12,
+     "max": 14,
+     "box": [
+      190,
+      178,
+      60,
+      40
+     ]
+    },
+    {
+     "id": "bd",
+     "shape": "text",
+     "x": 46,
+     "y": 208,
+     "text": "Body side",
+     "size": 13
+    },
+    {
+     "id": "tq",
+     "shape": "path",
+     "x": 140,
+     "y": 150,
+     "d": "M-7 -38H7Q13 -38 13 -32V32Q13 38 7 38H-7Q-13 38 -13 32V-32Q-13 -38 -7 -38Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 140,
+     "y": 104,
+     "d": "M-26 -4.5H26Q30 -4.5 30 -0.5V0.5Q30 4.5 26 4.5H-26Q-30 4.5 -30 0.5V-0.5Q-30 -4.5 -26 -4.5Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "ds",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M156 96H212",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 248,
+     "y": 100,
+     "text": "2 to 3 in",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "Arm or leg only",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "On an **arm or leg**, when pressing isn't enough or the blood is spurting: use a **tourniquet**."
+    },
+    {
+     "md": "Put it **2 to 3 inches** from the wound, on the side toward the body, never on a knee or elbow.",
+     "set": {
+      "tq": {
+       "o": 1
+      },
+      "ds": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      },
+      "n": {
+       "text": "Between wound and body"
+      }
+     }
+    },
+    {
+     "md": "Pull it tight and turn the rod **until the bleeding stops**. It will hurt badly. That's normal.",
+     "set": {
+      "tr": {
+       "o": 1
+      },
+      "bl": {
+       "n": 0
+      },
+      "n": {
+       "text": "Turn until it stops"
+      }
+     }
+    },
+    {
+     "md": "Write down the **time**. Don't loosen it. That's a doctor's job.",
+     "ask": "Will they lose the leg?",
+     "more": "Very unlikely if they reach a hospital within a couple of hours, and people have kept limbs after longer. Bleeding to death takes minutes. A real tourniquet is best: thin cords and belts often don't get tight enough. Free Stop the Bleed classes let you practice.",
+     "set": {
+      "n": {
+       "text": "On at 3:40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "type": "choice",
+   "prompt": "The wound is just under the knee. Where does the tourniquet go?",
+   "options": [
+    "On the thigh, over the knee",
+    "Right on the knee",
+    "Under the wound, by the ankle"
+   ],
+   "answer": 0,
+   "explain": "On a joint, the bone shields the artery.",
+   "feedback": [
+    null,
+    "It can't press the artery shut there.",
+    "The blood comes from the body's side."
+   ]
+  },
+  {
+   "id": "loosen",
+   "type": "choice",
+   "prompt": "It has been on for 20 minutes. Do you loosen it to let some blood through?",
+   "options": [
+    "No, leave it for the hospital",
+    "Yes, for a minute each time",
+    "Yes, if the foot feels cold"
+   ],
+   "answer": 0,
+   "explain": "Old books said so. It costs blood and can bring on shock.",
+   "feedback": [
+    null,
+    "That's the old advice, and it was wrong.",
+    "A cold foot is expected."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "The blood is spurting from an arm. Put it in order.",
+   "items": [
+    "Call 911 or send someone",
+    "Press hard with both hands",
+    "Tourniquet 2 to 3 inches from the wound",
+    "Turn the rod until it stops",
+    "Write down the time"
+   ],
+   "explain": "Pressing starts at once, while others get things ready."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Press}} hard, {{pack}} deep wounds, and for an arm or leg use a tourniquet {{2}} to 3 inches from the wound, and note the {{time}}.",
+   "distractors": [
+    "Wash",
+    "10"
+   ],
+   "explain": "Don't stop until help takes over."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Help is an hour away. Can you wait for it?",
+   "options": [
+    "No, start pressing now",
+    "Yes, if the leg is raised",
+    "Yes, bleeding stops by itself"
+   ],
+   "answer": 0,
+   "explain": "Minutes decide this one.",
+   "feedback": [
+    null,
+    "Raising it doesn't stop an artery.",
+    "Small cuts do. This isn't one."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "neck",
+   "type": "choice",
+   "prompt": "The bleeding is in the groin or the shoulder. A tourniquet doesn't fit. What do you do?",
+   "options": [
+    "Pack the wound and press hard",
+    "Put it on as close as you can",
+    "Wait for the ambulance"
+   ],
+   "answer": 0,
+   "explain": "Cloth right down into it, and your weight on top.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "object",
+   "type": "choice",
+   "prompt": "A branch is sticking out of the leg. Pull it out?",
+   "options": [
+    "No, leave it and press around it",
+    "Yes, pull it, then press on the hole",
+    "Yes, as long as it comes out easily"
+   ],
+   "answer": 0,
+   "explain": "It may be the plug that's holding back the blood.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shock",
+   "type": "choice",
+   "prompt": "They're pale, cold and dizzy, but the bleeding has stopped. What now?",
+   "options": [
+    "Lay them down and keep them warm",
+    "Give them coffee and a snack",
+    "Make them walk around a bit"
+   ],
+   "answer": 0,
+   "explain": "That's shock. Cold makes blood clot badly.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "small",
+   "type": "choice",
+   "prompt": "A small cut, hardly bleeding. What does it need?",
+   "options": [
+    "Clean water, then a bandage",
+    "A tourniquet, just to be safe",
+    "Some mud, so that it seals"
+   ],
+   "answer": 0,
+   "explain": "Rinse it for several minutes. Dirt is the danger there.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nose",
+   "type": "choice",
+   "prompt": "A nosebleed. How do you hold your head?",
+   "options": [
+    "Forward, and pinch the soft part",
+    "Back, so it runs down",
+    "Between the knees"
+   ],
+   "answer": 0,
+   "explain": "Ten minutes without letting go.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "belt",
+   "type": "truefalse",
+   "prompt": "A thin shoelace makes a good tourniquet.",
+   "answer": false,
+   "explain": "It cuts in and doesn't close the artery. It has to be wide, with a rod to twist.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ash",
+   "type": "scene",
+   "title": "Ash is cold on top",
+   "alt": "A fire pit covered in gray ash.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 176H336Q340 176 340 180V246Q340 250 336 250H4Q0 250 0 246V180Q0 176 4 176Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 176Q90 226 170 228T260 176Z",
+     "color": "slate"
+    },
+    {
+     "id": "em",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 0,
+     "max": 12,
+     "box": [
+      120,
+      190,
+      100,
+      26
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "Looks dead. Is it?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Morning. The fire burned out hours ago. There's only gray ash. You pour a cup of water on it and leave."
+    },
+    {
+     "md": "At three in the afternoon the wind picks up. Two inches down, it was still **glowing**.",
+     "set": {
+      "em": {
+       "n": 12
+      },
+      "n": {
+       "text": "Still 600 degrees"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "drown",
+   "type": "scene",
+   "title": "Drown, stir, drown, feel",
+   "alt": "Four steps for putting out a campfire.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 176H336Q340 176 340 180V246Q340 250 336 250H4Q0 250 0 246V180Q0 176 4 176Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 176Q90 226 170 228T260 176Z",
+     "color": "slate"
+    },
+    {
+     "id": "em",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 12,
+     "max": 12,
+     "box": [
+      120,
+      190,
+      100,
+      26
+     ]
+    },
+    {
+     "id": "wt",
+     "shape": "dots",
+     "color": "mint",
+     "r": 6,
+     "n": 0,
+     "max": 20,
+     "box": [
+      100,
+      180,
+      140,
+      34
+     ]
+    },
+    {
+     "id": "po",
+     "shape": "flow",
+     "x": 170,
+     "y": 60,
+     "to": [
+      0,
+      100
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 90L176 214",
+     "color": "sand",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-18 -8H18Q26 -8 26 0V0Q26 8 18 8H-18Q-26 8 -26 0V0Q-26 -8 -18 -8Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 226,
+     "y": 40,
+     "text": "1. Drown it",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Drown** it. Pour on lots of water, until the hissing stops.",
+     "set": {
+      "em": {
+       "n": 6
+      },
+      "wt": {
+       "n": 10
+      }
+     }
+    },
+    {
+     "md": "**Stir** it with a stick, right down to the bottom. Turn over every log.",
+     "set": {
+      "sk": {
+       "o": 1
+      },
+      "po": {
+       "o": 0
+      },
+      "em": {
+       "n": 3
+      },
+      "n": {
+       "text": "2. Stir it"
+      }
+     }
+    },
+    {
+     "md": "**Drown** it again.",
+     "set": {
+      "po": {
+       "o": 1
+      },
+      "sk": {
+       "o": 0
+      },
+      "em": {
+       "n": 0
+      },
+      "wt": {
+       "n": 20
+      },
+      "n": {
+       "text": "3. Drown it again"
+      }
+     }
+    },
+    {
+     "md": "**Feel** it. Hold the back of your hand just over the ashes, then closer. If it's too hot to touch, it's too hot to leave.",
+     "ask": "Can I just bury it?",
+     "more": "No. Under soil the embers stay hot for hours or days and can creep along roots. Dirt can help you stir and cool, but water does the work.",
+     "set": {
+      "hd": {
+       "o": 1
+      },
+      "po": {
+       "o": 0
+      },
+      "n": {
+       "text": "4. Feel it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bury",
+   "type": "choice",
+   "prompt": "You have no water left, so you bury the fire in dirt. Is that enough?",
+   "options": [
+    "No, embers stay hot under soil",
+    "Yes, it takes away the air",
+    "Yes, if the layer is a foot deep"
+   ],
+   "answer": 0,
+   "explain": "Dirt also keeps the heat in, like a blanket. Get water, or let it burn down fully and stir until it's cold.",
+   "feedback": [
+    null,
+    "Embers need very little of it.",
+    "Then nobody sees it still burning."
+   ]
+  },
+  {
+   "id": "feel",
+   "type": "choice",
+   "prompt": "How do you know it's really out?",
+   "options": [
+    "You can hold your hand on the ashes",
+    "You can't see any smoke or flame",
+    "The last flame was an hour ago"
+   ],
+   "answer": 0,
+   "explain": "Start with your hand over it, then lower it slowly.",
+   "feedback": [
+    null,
+    "Hot embers often don't smoke.",
+    "Time doesn't tell you anything."
+   ],
+   "pic": {
+    "scene": "drown",
+    "frame": 2,
+    "set": {}
+   },
+   "after": {
+    "hd": {
+     "o": 1
+    },
+    "po": {
+     "o": 0
+    },
+    "n": {
+     "text": "4. Feel it"
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the fire out. What's the order?",
+   "items": [
+    "Drown it until the hissing stops",
+    "Stir to the very bottom",
+    "Drown it again",
+    "Feel it with the back of your hand"
+   ],
+   "explain": "If it's warm, start over."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "{{Drown}}, stir, drown, {{feel}}. If it's too hot to {{touch}}, it's too hot to leave.",
+   "distractors": [
+    "Bury",
+    "see"
+   ],
+   "explain": "Every time, also for a small one."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "One cup of water on gray ash. Enough?",
+   "options": [
+    "No, embers were glowing underneath",
+    "Yes, the fire was already out",
+    "Yes, on any day without wind"
+   ],
+   "answer": 0,
+   "explain": "Most wildfires in the United States are started by people.",
+   "feedback": [
+    null,
+    "The top was out. The rest wasn't.",
+    "The wind came later."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "wind-fire",
+   "type": "choice",
+   "prompt": "The forest is dry and it's windy. You want a small campfire. What do you do?",
+   "options": [
+    "Skip it and use a stove if allowed",
+    "Build it low, behind a thick bush",
+    "Keep a cup of water right next to it"
+   ],
+   "answer": 0,
+   "explain": "Check for fire bans, too. In a ban, even a small fire is illegal.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "clear",
+   "type": "choice",
+   "prompt": "How far from tents and bushes do you build a fire?",
+   "options": [
+    "At least 15 feet",
+    "About 3 feet",
+    "One big step"
+   ],
+   "answer": 0,
+   "explain": "Sparks travel. Look up for low branches, too.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "leave",
+   "type": "choice",
+   "prompt": "You go to the creek for ten minutes. The fire is small. What about it?",
+   "options": [
+    "Someone stays, or you put it out",
+    "It's fine, it's only ten minutes",
+    "Lay a big log across the top"
+   ],
+   "answer": 0,
+   "explain": "Never leave a fire alone.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rocks",
+   "type": "choice",
+   "prompt": "Why not take stones from a river to ring the fire?",
+   "options": [
+    "Wet ones can burst in the heat",
+    "They're much too smooth to stack",
+    "They make the firewood damp"
+   ],
+   "answer": 0,
+   "explain": "The water inside turns to steam.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "existing",
+   "type": "choice",
+   "prompt": "There's an old fire ring here already. Build your own?",
+   "options": [
+    "No, use the ring",
+    "Yes, a clean one is safer",
+    "Yes, next to it"
+   ],
+   "answer": 0,
+   "explain": "One scar in the ground is enough.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "trash-fire",
+   "type": "truefalse",
+   "prompt": "Cans and foil burn up in a hot campfire.",
+   "answer": false,
+   "explain": "They don't. Carry them out.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

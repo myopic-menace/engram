@@ -1,0 +1,574 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fine",
+   "type": "scene",
+   "title": "“I'm fine. I'm not even cold anymore.”",
+   "alt": "A hiker in the rain who has stopped shivering.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V248Q340 252 336 252H4Q0 252 0 248V226Q0 222 4 222Z",
+     "color": "leaf"
+    },
+    {
+     "id": "rn",
+     "shape": "dots",
+     "color": "mint",
+     "r": 3,
+     "n": 20,
+     "max": 20,
+     "box": [
+      10,
+      20,
+      320,
+      190
+     ]
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 170,
+     "y": 224,
+     "d": "M-1.5 -93H1.5Q22.5 -93 22.5 -72V-21Q22.5 0 1.5 0H-1.5Q-22.5 0 -22.5 -21V-72Q-22.5 -93 -1.5 -93Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 170,
+     "y": 107,
+     "r": 19.5,
+     "color": "sand"
+    },
+    {
+     "id": "z1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 120Q124 128 130 136T130 152",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "z2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 120Q216 128 210 136T210 152",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "Shivering",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your friend has been shivering for an hour. They fumble with a zipper and mumble a bit."
+    },
+    {
+     "md": "Then the shivering stops. “I'm fine now,” they say, and sit down in the rain. Good news?",
+     "set": {
+      "z1": {
+       "o": 0
+      },
+      "z2": {
+       "o": 0
+      },
+      "n": {
+       "text": "It stopped"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "type": "scene",
+   "title": "What the cold takes away",
+   "alt": "A thermometer going down from 98.6 to below 82, with signs at each stage.",
+   "items": [
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 62V190",
+     "color": "white",
+     "line": 20
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 190V72",
+     "color": "coral",
+     "line": 9,
+     "o": 1
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 190V104",
+     "color": "coral",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 190V136",
+     "color": "coral",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "t4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M52 190V166",
+     "color": "coral",
+     "line": 9,
+     "o": 0
+    },
+    {
+     "id": "bb",
+     "shape": "ball",
+     "x": 52,
+     "y": 204,
+     "r": 18,
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 200,
+     "y": 70,
+     "text": "98.6 °F: fine",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 200,
+     "y": 118,
+     "text": "Under 95: shivering, clumsy",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 200,
+     "y": 166,
+     "text": "Under 90: shivering stops, confused",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 200,
+     "y": 212,
+     "text": "Under 82: doesn't wake up",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your body runs at about 98.6 degrees. It fights hard to stay there."
+    },
+    {
+     "md": "Under 95 it's called **hypothermia**. Shivering is the body making heat. Fingers fumble, words slur.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t1": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Colder still, the fuel runs out and the **shivering stops**. The brain slows down: they're confused, sleepy, and may insist they're fine.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      },
+      "t2": {
+       "o": 0
+      }
+     }
+    },
+    {
+     "md": "Then they don't wake up. So “no longer shivering, but odd” is an **emergency**, not good news.",
+     "ask": "Is there an easy sign to remember?",
+     "more": "The “umbles”: stumbles, mumbles, fumbles, grumbles. Someone who does those in the cold is getting too cold, whatever they say.",
+     "set": {
+      "e": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      },
+      "t3": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stopped",
+   "type": "choice",
+   "prompt": "Someone shivered for an hour and then stopped. They're slurring. What does it mean?",
+   "options": [
+    "They're getting worse",
+    "They're warming up",
+    "They're just tired"
+   ],
+   "answer": 0,
+   "explain": "Their body has run out of fuel for shivering.",
+   "feedback": [
+    null,
+    "Then they'd be getting clearer, not duller.",
+    "Tired people make sense when you talk to them."
+   ],
+   "pic": {
+    "scene": "stages",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "d": {
+     "o": 1
+    },
+    "t3": {
+     "o": 1
+    },
+    "t2": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "warm",
+   "type": "scene",
+   "title": "Warm the middle",
+   "alt": "A person lying on a pad, wrapped up, with heat at the chest and armpits.",
+   "items": [
+    {
+     "id": "pd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M48 176H292Q300 176 300 184V186Q300 194 292 194H48Q40 194 40 186V184Q40 176 48 176Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 170,
+     "y": 158.9,
+     "d": "M-43.7 -24.7H58.9Q79.8 -24.7 79.8 -3.8V-3.8Q79.8 17.1 58.9 17.1H-43.7Q-64.6 17.1 -64.6 -3.8V-3.8Q-64.6 -24.7 -43.7 -24.7Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 78.8,
+     "y": 151.3,
+     "r": 22.8,
+     "color": "sand"
+    },
+    {
+     "id": "wr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M118 134H242Q260 134 260 152V158Q260 176 242 176H118Q100 176 100 158V152Q100 134 118 134Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 134,
+     "y": 156,
+     "r": 11,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 168,
+     "y": 156,
+     "r": 11,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "Off the ground, out of the wind",
+     "size": 15
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Get them out of the wind and **off the ground**. Once they're sheltered, take off the wet clothes."
+    },
+    {
+     "md": "Wrap them in everything dry, head too, with something waterproof outside. Put warmth on the **chest and armpits**: warm bottles in a cloth, or a body beside them.",
+     "set": {
+      "wr": {
+       "o": 1
+      },
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "m": {
+       "text": "Chest and armpits"
+      }
+     }
+    },
+    {
+     "md": "Awake and able to swallow? Give warm, **sweet** drinks. No alcohol: it opens the blood vessels in the skin and lets heat out.",
+     "set": {
+      "n": {
+       "text": "Warm and sweet, no alcohol"
+      }
+     }
+    },
+    {
+     "md": "Confused, sleepy or no longer shivering? Lay them flat, be **gentle**, give nothing by mouth and get help. A cold heart can stop from rough handling.",
+     "set": {
+      "n": {
+       "text": "Severe: flat, gentle, get help"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "You have two warm water bottles. Where do they go?",
+   "options": [
+    "Chest and armpits, wrapped in cloth",
+    "Hands and feet, to thaw the fingers",
+    "Straight on the bare neck"
+   ],
+   "answer": 0,
+   "explain": "The heart and lungs come first.",
+   "feedback": [
+    null,
+    "That can send cold blood back to the heart.",
+    "Bare skin that's numb burns easily."
+   ],
+   "pic": {
+    "scene": "warm",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "wr": {
+     "o": 1
+    },
+    "h1": {
+     "o": 1
+    },
+    "h2": {
+     "o": 1
+    },
+    "m": {
+     "text": "Chest and armpits"
+    }
+   }
+  },
+  {
+   "id": "whiskey",
+   "type": "choice",
+   "prompt": "Someone offers whiskey “to warm them up”. What do you say?",
+   "options": [
+    "No, it lets heat escape through the skin",
+    "Yes, but only one small glass to warm up",
+    "Yes, as long as it's mixed with hot tea"
+   ],
+   "answer": 0,
+   "explain": "It feels warm because the heat is leaving.",
+   "feedback": [
+    null,
+    "A little does the same thing.",
+    "Hot tea with sugar is good. The whiskey isn't."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "They're shivering but clear-headed. Put your help in order.",
+   "items": [
+    "Out of the wind and off the ground",
+    "Wet clothes off, dry layers on",
+    "Warmth on the chest and armpits",
+    "A warm, sweet drink",
+    "Rest and watch them for half an hour"
+   ],
+   "explain": "Shelter first, or you're warming the weather."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "When someone in the cold stops {{shivering}} and gets {{confused}}, it's an emergency. Warm the {{chest}}, be gentle, and give no {{alcohol}}.",
+   "distractors": [
+    "hands",
+    "sugar"
+   ],
+   "explain": "Quiet is worse than shaking."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "“I'm fine now.” Do you believe them?",
+   "options": [
+    "No, treat it as an emergency",
+    "Yes, they know best how they feel",
+    "Yes, if they can still walk along"
+   ],
+   "answer": 0,
+   "explain": "The cold brain is the last to know.",
+   "feedback": [
+    null,
+    "Confusion is one of the signs.",
+    "People have walked in circles until they fell."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "undress",
+   "type": "choice",
+   "prompt": "Rescuers sometimes find people in the snow who took their clothes off. Why?",
+   "options": [
+    "Severe cold can feel like burning heat",
+    "Their clothes had become too tight",
+    "They wanted to go for a swim"
+   ],
+   "answer": 0,
+   "explain": "It's a well-known sign of severe hypothermia. Confusion does the rest.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "umbles",
+   "type": "choice",
+   "prompt": "Which of these is an early warning in the cold?",
+   "options": [
+    "They can't work a zipper anymore",
+    "They walk faster than before",
+    "They get hungry around noon"
+   ],
+   "answer": 0,
+   "explain": "Fumbling fingers come early.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "rub",
+   "type": "choice",
+   "prompt": "Should you rub a very cold person's arms and legs hard?",
+   "options": [
+    "No, handle them gently",
+    "Yes, rubbing makes heat",
+    "Yes, but only the feet"
+   ],
+   "answer": 0,
+   "explain": "It sends cold blood inward and can upset the heart.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drink",
+   "type": "choice",
+   "prompt": "They're too sleepy to hold a cup. Do you pour in some hot tea?",
+   "options": [
+    "No, they could choke",
+    "Yes, slowly",
+    "Yes, with a straw"
+   ],
+   "answer": 0,
+   "explain": "Nothing by mouth unless they're wide awake.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dead",
+   "type": "choice",
+   "prompt": "You find someone cold, stiff and not moving. No breath you can see. What do you do?",
+   "options": [
+    "Call 911 and start CPR if they aren't breathing",
+    "Assume that it's too late and wait for help",
+    "Put them right next to a big fire at once"
+   ],
+   "answer": 0,
+   "explain": "Cold protects the brain. People have been brought back after a long time.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fifty",
+   "type": "truefalse",
+   "prompt": "Hypothermia only happens below freezing.",
+   "answer": false,
+   "explain": "Rain and wind at 50 degrees are enough.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

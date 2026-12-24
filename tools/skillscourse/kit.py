@@ -89,6 +89,12 @@ def outlet(p, x, y, c='white', o=None):
     f = lambda dy: "M-9 {0}V{1}M9 {0}V{1}M0 {2}V{3}".format(dy - 8, dy + 2, dy + 11, dy + 12)
     return [rectc(p + 'p', x, y, 54, 88, c, 10, **kw), line(p + 's', f(-20) + f(20), 'ink', 4.5, x, y, **kw)]
 
+def rope(i, p, c='sand', w=9, **k):
+    """A piece of rope through points. Its dark edge hides what lies under it, so the order of the pieces shows over and under. Items i and i+'_'."""
+    d = sp(p, False)
+    return [line(i + '_', d, 'ink', w + 6, **k), line(i, d, c, w, **k)]
+def ropes(*ids): return [x for i in ids for x in (i + '_', i)]
+
 
 # ---------------------------------------------------------------- frames
 def on(*ids): return {i: {"o": 1} for i in ids}

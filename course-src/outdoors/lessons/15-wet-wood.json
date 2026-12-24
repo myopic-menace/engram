@@ -1,0 +1,555 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "soaked",
+   "type": "scene",
+   "title": "It has rained for two days",
+   "alt": "Rain falling on trees and on branches on the ground.",
+   "items": [
+    {
+     "id": "rn",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 24,
+     "max": 24,
+     "box": [
+      10,
+      10,
+      320,
+      180
+     ]
+    },
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 70,
+     "y": 214,
+     "d": "M-3.5 -39H3.5Q6.5 -39 6.5 -36V-3Q6.5 0 3.5 0H-3.5Q-6.5 0 -6.5 -3V-36Q-6.5 -39 -3.5 -39Z",
+     "color": "sand"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 70,
+     "y": 214,
+     "d": "M0 -153.4L39 -91L23.4 -91L49.4 -33.8L-49.4 -33.8L-23.4 -91L-39 -91Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 280,
+     "y": 214,
+     "d": "M-4 -42H4Q7 -42 7 -39V-3Q7 0 4 0H-4Q-7 0 -7 -3V-39Q-7 -42 -4 -42Z",
+     "color": "sand"
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 280,
+     "y": 214,
+     "d": "M0 -165.2L42 -98L25.2 -98L53.2 -36.4L-53.2 -36.4L-25.2 -98L-42 -98Z",
+     "color": "leaf"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 212H336Q340 212 340 216V248Q340 252 336 252H4Q0 252 0 248V216Q0 212 4 212Z",
+     "color": "leaf"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 160,
+     "y": 216,
+     "d": "M-30 -5H30Q35 -5 35 0V0Q35 5 30 5H-30Q-35 5 -35 0V0Q-35 -5 -30 -5Z",
+     "color": "sand",
+     "rot": 6
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 186,
+     "y": 224,
+     "d": "M-25.5 -4.5H25.5Q30 -4.5 30 0V0Q30 4.5 25.5 4.5H-25.5Q-30 4.5 -30 0V0Q-30 -4.5 -25.5 -4.5Z",
+     "color": "sand",
+     "rot": -8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 176,
+     "y": 90,
+     "text": "Everything drips",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The leaves are soup. Every stick on the ground is soaked through. You need a fire."
+    },
+    {
+     "md": "There's dry wood within thirty feet of you. Hundreds of pounds of it. Where?",
+     "set": {
+      "n": {
+       "text": "Where is dry wood?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inside",
+   "type": "scene",
+   "title": "Up, and inside",
+   "alt": "A dead standing tree with dry twigs, and a wet log split open to show dry wood inside.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V246Q340 250 336 250H4Q0 250 0 246V226Q0 222 4 222Z",
+     "color": "leaf"
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 226V60",
+     "color": "sand",
+     "line": 14
+    },
+    {
+     "id": "tw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 100L40 82M80 124L124 104M80 148L42 134M80 170L120 156",
+     "color": "sand",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 176,
+     "y": 60,
+     "text": "Dead, but standing",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "x": 246,
+     "y": 160,
+     "d": "M-49 -23H49Q65 -23 65 -7V7Q65 23 49 23H-49Q-65 23 -65 7V-7Q-65 -23 -49 -23Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "lc",
+     "shape": "path",
+     "x": 246,
+     "y": 160,
+     "d": "M-56 -10H56Q62 -10 62 -4V4Q62 10 56 10H-56Q-62 10 -62 4V-4Q-62 -10 -56 -10Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 246,
+     "y": 116,
+     "text": "Split it",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 246,
+     "y": 208,
+     "text": "Dry inside",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Off the ground.** Dead branches still on the tree dry in every breeze. Look low on evergreens, under the living branches."
+    },
+    {
+     "md": "Test it: dry wood **snaps**. If it bends, leave it.",
+     "set": {
+      "a": {
+       "text": "Snap? Take it."
+      }
+     }
+    },
+    {
+     "md": "**Inside.** Rain only wets the outside of a dead log. Split it, and the middle is dry.",
+     "set": {
+      "lg": {
+       "o": 1
+      },
+      "lc": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where do you look for dry kindling after rain?",
+   "options": [
+    "On dead twigs still on the tree",
+    "Under the leaves on the ground",
+    "On green branches at the top"
+   ],
+   "answer": 0,
+   "explain": "They hang in the wind, not in the mud.",
+   "feedback": [
+    null,
+    "That's the wettest place in the forest.",
+    "Living wood is full of water."
+   ],
+   "pic": {
+    "scene": "soaked",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "snap",
+   "type": "choice",
+   "prompt": "You bend a dead twig and it folds without a sound. What does it mean?",
+   "options": [
+    "Too damp, leave it",
+    "Good, it's flexible",
+    "Too old to burn"
+   ],
+   "answer": 0,
+   "explain": "Dry wood breaks with a clean snap.",
+   "feedback": [
+    null,
+    "Flexible means wet.",
+    "Old is fine. Damp isn't."
+   ]
+  },
+  {
+   "id": "split",
+   "type": "choice",
+   "prompt": "A log is dripping wet. Is it useless?",
+   "options": [
+    "No, split it, the inside is dry",
+    "Yes, it's soaked right to the core",
+    "No, burn it whole, right on top"
+   ],
+   "answer": 0,
+   "explain": "Rain only gets a little way into a dead, solid log.",
+   "feedback": [
+    null,
+    "Only rotten wood soaks through.",
+    "The wet outside would kill your fire."
+   ],
+   "pic": {
+    "scene": "inside",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "lg": {
+     "o": 1
+    },
+    "lc": {
+     "o": 1
+    },
+    "b": {
+     "o": 1
+    },
+    "d": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "feather",
+   "type": "scene",
+   "title": "The feather stick",
+   "alt": "A stick with thin curls shaved along one side, still attached.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 170,
+     "y": 150,
+     "d": "M-127 -11H127Q135 -11 135 -3V3Q135 11 127 11H-127Q-135 11 -135 3V-3Q-135 -11 -127 -11Z",
+     "color": "sand"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 140C73 136.7 87.9 124.6 90 118C92.1 111.4 87.3 98.1 84 96C80.7 93.9 70.4 102.8 68 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 140C103 136.7 117.9 124.6 120 118C122.1 111.4 117.3 98.1 114 96C110.7 93.9 100.4 102.8 98 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 140C133 136.7 147.9 124.6 150 118C152.1 111.4 147.3 98.1 144 96C140.7 93.9 130.4 102.8 128 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M160 140C163 136.7 177.9 124.6 180 118C182.1 111.4 177.3 98.1 174 96C170.7 93.9 160.4 102.8 158 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M190 140C193 136.7 207.9 124.6 210 118C212.1 111.4 207.3 98.1 204 96C200.7 93.9 190.4 102.8 188 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M220 140C223 136.7 237.9 124.6 240 118C242.1 111.4 237.3 98.1 234 96C230.7 93.9 220.4 102.8 218 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 140C253 136.7 267.9 124.6 270 118C272.1 111.4 267.3 98.1 264 96C260.7 93.9 250.4 102.8 248 104",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "Dry wood from inside a log",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "No dry tinder? Make some. Take a stick from the middle of a split log."
+    },
+    {
+     "md": "Lay the knife flat and shave thin curls, but **don't cut them off**. Turn the stick a little and shave the next.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      },
+      "c5": {
+       "o": 1
+      },
+      "c6": {
+       "o": 1
+      },
+      "n": {
+       "text": "Curls stay on"
+      }
+     }
+    },
+    {
+     "md": "Three or four of these light like paper, because thin curls are tinder and the stick is kindling.",
+     "ask": "What else burns when it's wet?",
+     "more": "Birch bark, even dripping, because it's full of oil. The sticky orange resin of pines. A cotton ball with petroleum jelly, or a strip of bicycle tube from your pack.",
+     "set": {
+      "n": {
+       "text": "Tinder and kindling in one"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Make a fire in the rain. Put it in order.",
+   "items": [
+    "Put up a roof or find a dry overhang",
+    "Collect dead twigs off the trees",
+    "Split a log and shave feather sticks",
+    "Lay a platform of sticks on the wet ground",
+    "Light it, and dry more wood beside it"
+   ],
+   "explain": "The ground is wet, too. Build on a raft."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Dry wood is {{off}} the ground and {{inside}} the log. If it {{snaps}}, take it.",
+   "distractors": [
+    "under",
+    "bends"
+   ],
+   "explain": "Up and inside."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Where are those hundreds of pounds of dry wood?",
+   "options": [
+    "In standing dead trees and split logs",
+    "Deep down under the wet leaves",
+    "Nowhere, you wait for the sun"
+   ],
+   "answer": 0,
+   "explain": "You only have to open it.",
+   "feedback": [
+    null,
+    "That's a sponge.",
+    "It might be three more days."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "birch",
+   "type": "choice",
+   "prompt": "Which bark burns even when it's wet?",
+   "options": [
+    "Birch",
+    "Oak",
+    "Maple"
+   ],
+   "answer": 0,
+   "explain": "It's full of oil. Take it from dead trees or from the ground.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "raft",
+   "type": "choice",
+   "prompt": "The ground is wet or covered in snow. What goes under the fire?",
+   "options": [
+    "A platform of thick sticks",
+    "A layer of green moss",
+    "Nothing, fire dries it"
+   ],
+   "answer": 0,
+   "explain": "Otherwise the meltwater puts it out from below.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rotten",
+   "type": "choice",
+   "prompt": "A log crumbles in your hand like cake. Firewood?",
+   "options": [
+    "No, it soaks up water like a sponge",
+    "Yes, soft wood is the quickest to light",
+    "Yes, it's already in nice small pieces"
+   ],
+   "answer": 0,
+   "explain": "Look for solid wood that sounds hard.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dry-more",
+   "type": "choice",
+   "prompt": "The fire burns at last. What do you do with the wet sticks?",
+   "options": [
+    "Stand them beside it to dry",
+    "Put them all on at once",
+    "Throw them far away"
+   ],
+   "answer": 0,
+   "explain": "Each batch dries the next.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "curl",
+   "type": "choice",
+   "prompt": "Why leave the curls attached to a feather stick?",
+   "options": [
+    "They burn together and light the stick",
+    "It looks better in photos",
+    "They'd be too heavy loose"
+   ],
+   "answer": 0,
+   "explain": "Loose shavings blow away.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "green",
+   "type": "truefalse",
+   "prompt": "Fresh green wood is a good choice when everything else is wet.",
+   "answer": false,
+   "explain": "It can be half water. It smokes and won't light.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

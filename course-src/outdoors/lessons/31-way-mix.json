@@ -1,0 +1,289 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fog",
+   "type": "scene",
+   "title": "Fog on the way to the cabin",
+   "alt": "A map with a cabin, a creek, and close contour lines.",
+   "items": [
+    {
+     "id": "mp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M32 20H308Q316 20 316 28V226Q316 234 308 234H32Q24 234 24 226V28Q24 20 32 20Z",
+     "color": "white"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 60C70.5 61.8 107.5 72.6 130 72C152.5 71.4 186 56.9 210 56C234 55.1 278 64.5 290 66",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 68C70.5 69.8 107.5 80.6 130 80C152.5 79.4 186 64.9 210 64C234 63.1 278 72.5 290 74",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 76C70.5 77.8 107.5 88.6 130 88C152.5 87.4 186 72.9 210 72C234 71.1 278 80.5 290 82",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 84C70.5 85.8 107.5 96.6 130 96C152.5 95.4 186 80.9 210 80C234 79.1 278 88.5 290 90",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 92C70.5 93.8 107.5 104.6 130 104C152.5 103.4 186 88.9 210 88C234 87.1 278 96.5 290 98",
+     "color": "sand",
+     "line": 2.5
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 170C42 168.5 84.5 159.1 110 160C135.5 160.9 169.7 176.3 200 176C230.3 175.7 295.2 160.7 312 158",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "me",
+     "shape": "ball",
+     "x": 80,
+     "y": 212,
+     "r": 7,
+     "color": "coral"
+    },
+    {
+     "id": "lm",
+     "shape": "text",
+     "x": 116,
+     "y": 217,
+     "text": "You",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 146L236 132L248 122L260 132L260 146Z",
+     "color": "ink"
+    },
+    {
+     "id": "lc",
+     "shape": "text",
+     "x": 200,
+     "y": 142,
+     "text": "Cabin",
+     "size": 13,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The cabin is a mile and a half away, on the other side of the creek. Fog is rolling in. It's two o'clock."
+    },
+    {
+     "md": "You have a map, a compass, and a sky that's about to disappear. North of the cabin the brown lines are nearly touching."
+    }
+   ]
+  },
+  {
+   "id": "cliff",
+   "type": "choice",
+   "prompt": "What's north of the cabin?",
+   "options": [
+    "A steep slope or a cliff",
+    "A wide, flat meadow",
+    "A large, shallow lake"
+   ],
+   "answer": 0,
+   "explain": "Lines close together. Don't overshoot in the fog.",
+   "feedback": [
+    null,
+    "There the lines would be far apart.",
+    "That would be blue."
+   ],
+   "pic": {
+    "scene": "fog",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "On a topographic map, brown lines nearly touch just north of your cabin. What's there?"
+    }
+   ]
+  },
+  {
+   "id": "set",
+   "type": "input",
+   "prompt": "On the map the cabin is at 50°. Declination is 12° east. What do you set?",
+   "answer": 38,
+   "explain": "East is least: 50 − 12 = 38.",
+   "unit": "°",
+   "mistakes": [
+    {
+     "answer": 62,
+     "feedback": "That's for west. East is least."
+    }
+   ]
+  },
+  {
+   "id": "creek",
+   "type": "choice",
+   "prompt": "Why is the creek a gift in the fog?",
+   "options": [
+    "You can't miss it, and it tells you where you are",
+    "It's the shortest way down to the valley",
+    "Fog doesn't form over moving water"
+   ],
+   "answer": 0,
+   "explain": "A long line across your way is called a handrail or a backstop.",
+   "feedback": [
+    null,
+    "Maybe, but that's not where you're going.",
+    "It does, very much so."
+   ],
+   "review": false
+  },
+  {
+   "id": "walk",
+   "type": "order",
+   "prompt": "Go. What's the order?",
+   "items": [
+    "Tell the others the plan",
+    "Set the compass with the correction",
+    "Walk from tree to tree to the creek",
+    "Check the map at the creek",
+    "Count your steps for the last bit"
+   ],
+   "explain": "Short legs, with a check at each end."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Close lines are {{steep}}, east is {{least}}, and the {{creek}} is your backstop.",
+   "distractors": [
+    "best",
+    "sun"
+   ],
+   "explain": "Map, compass, landmark."
+  },
+  {
+   "id": "sun",
+   "type": "choice",
+   "prompt": "The fog lifts for a minute. The sun is ahead of you and it's about noon. Which way are you facing?",
+   "options": [
+    "South",
+    "North",
+    "East"
+   ],
+   "answer": 0,
+   "explain": "At midday the sun is in the south.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "time",
+   "type": "input",
+   "prompt": "1.5 miles and 1,000 feet of climb. How many hours without breaks?",
+   "answer": 1,
+   "explain": "Half an hour plus half an hour.",
+   "unit": "hour",
+   "mistakes": [
+    {
+     "answer": 0.5,
+     "feedback": "Add half an hour for the climb."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lost",
+   "type": "choice",
+   "prompt": "You've walked for an hour and there's no creek. What do you do?",
+   "options": [
+    "Stop, think, observe, plan",
+    "Go faster, it must come soon",
+    "Turn right and keep going"
+   ],
+   "answer": 0,
+   "explain": "And if it gets dark: stay and make shelter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "phone",
+   "type": "choice",
+   "prompt": "Your phone shows a blue dot on an empty gray screen. What did you forget?",
+   "options": [
+    "To save the map offline",
+    "To charge it up fully",
+    "To switch on the sound"
+   ],
+   "answer": 0,
+   "explain": "GPS works without a signal. The map doesn't, unless it's saved.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "night",
+   "type": "choice",
+   "prompt": "At night the sky clears. Which star shows north?",
+   "options": [
+    "Polaris",
+    "The brightest one",
+    "The one over the cabin"
+   ],
+   "answer": 0,
+   "explain": "From the front of the Big Dipper's cup.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "moss",
+   "type": "choice",
+   "prompt": "Someone suggests following the moss. What do you say?",
+   "options": [
+    "It grows on every side in damp woods",
+    "Good idea, it's always north",
+    "Yes, but only on oak trees"
+   ],
+   "answer": 0,
+   "explain": "Trust the compass.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
