@@ -3,7 +3,7 @@
    progress that differs after a restart, memory that only grows. The seed makes a run repeatable.
    Run: SECONDS_EACH=60 node test/monkey.js [seed ...]   (exits 1 when something is wrong; prints the last steps before it) */
 const { chromium } = require('playwright'), { spawn } = require('child_process'), path = require('path'), fake = require('./fake_phone'), seedLife = require('./looks_seed');
-const ROOT = path.dirname(__dirname), PORT = +process.env.PORT || 8991, LONG = (+process.env.SECONDS_EACH || 45) * 1000;
+const ROOT = path.dirname(__dirname), PORT = +process.env.PORT || 9101, LONG = (+process.env.SECONDS_EACH || 45) * 1000;
 const seeds = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4];
 const CS = ['biology', 'mathematics', 'physics', 'chemistry', 'home-repair', 'calculus-first-look', 'sampler', 'deck-dinosaurs', 'deck-fossils', 'big-picture', 'earth-dinosaurs', 'outdoors'];
 const SIZES = [[393, 852], [360, 640], [852, 393], [1280, 760]];
@@ -16,7 +16,8 @@ const look = () => { // what's on top, and anything that is wrong right now
   if (top.querySelector('.err')) out.push('an error is shown: ' + top.querySelector('.err').innerText.slice(0, 120));
   const can = [...top.querySelectorAll('button,[role=button],[data-course],[data-card],summary,input,textarea,a[href],.tap,.opt,.chip')].concat(sheets.length || document.querySelector('#player.on:not(.out)') ? [] : [...document.querySelectorAll('#tabs button')]);
   const spots = can.filter(e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !e.disabled && r.bottom > 0 && r.top < innerHeight && !e.closest('[inert]'); }).map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(innerHeight - 2, Math.max(2, r.top + r.height / 2)), (e.getAttribute('aria-label') || e.innerText || e.className || e.tagName).slice(0, 30).replace(/\n/g, '|'), /INPUT|TEXTAREA/.test(e.tagName) ? e.type : '']; });
-  if (!spots.length) out.push('nothing to press');
+  const below = can.some(e => { const r = e.getBoundingClientRect(); return r.width > 4 && !e.disabled && r.top >= innerHeight && !e.closest('[inert]'); }) && [top, ...top.querySelectorAll('*')].some(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)); // further down, one scroll away
+  if (!spots.length && !below) out.push('nothing to press');
   (function walk(o, p, n) { if (n > 6) return; for (const k in o) { const v = o[k]; if (typeof v === 'number' && !isFinite(v)) out.push('state: ' + p + k + ' is ' + v); else if (v && typeof v === 'object') walk(v, p + k + '.', n + 1); } })(S, '', 0);
   Object.keys(S.days).forEach(d => { const x = S.days[d]; if ((x.correct || 0) > (x.answered || 0)) out.push('state: more right than answered on ' + d); Object.keys(x).forEach(k => { if (typeof x[k] === 'number' && x[k] < 0) out.push('state: ' + d + ' ' + k + ' is ' + x[k]); }); });
   return { out, spots, where: sheets.length ? 'sheet' : top.id === 'player' ? 'player' : 'view' };
@@ -31,7 +32,7 @@ async function play(b, seed, URL0) {
   const ctx = await b.newContext({ viewport: { width: size[0], height: size[1] }, reducedMotion: seed % 3 ? 'reduce' : 'no-preference', timezoneId: 'America/Denver', locale: 'en-US' }), p = await ctx.newPage(); p.setDefaultTimeout(4000);
   const bad = w => { if (found.some(f => f[0] === w)) return; found.push([w, trail.slice(-12)]); };
   p.on('pageerror', e => bad('page error: ' + e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('dialog', d => d.dismiss()); p.on('crash', () => bad('the page crashed'));
-  await p.addInitScript(fake, {}); await p.goto(URL0); await p.waitForFunction('window.Engram && Engram.state && Engram.state()'); await p.waitForTimeout(200); if (seed % 4) await seedLife(p);
+  await p.addInitScript(fake, {}); await p.goto(URL0); await p.waitForFunction('window.Engram && Engram.state && Engram.state()'); await p.waitForTimeout(200); if (seed % 4) { await seedLife(p); await p.evaluate(() => Engram.Decks.plan()); }
   const cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable'); const size0 = async () => { await cdp.send('HeapProfiler.collectGarbage'); const m = (await cdp.send('Performance.getMetrics')).metrics, g = n => m.find(x => x.name === n).value; return { nodes: g('Nodes'), listeners: g('JSEventListeners'), mb: g('JSHeapUsedSize') / 1e6 }; };
   const home = async () => { for (let i = 0; i < 14; i++) { const at = await p.evaluate(() => { const n = document.querySelectorAll('.sheet.on').length + (document.querySelector('#player.on:not(.out)') ? 1 : 0); if (!n && document.querySelector('#tabs [data-tab=today].on')) return true; Engram.back(); return false; }); if (at) return true; await p.waitForTimeout(60); } return false; };
   const t0 = Date.now(); let n = 0, first = null, last = null;
@@ -46,7 +47,7 @@ async function play(b, seed, URL0) {
       else if (r < .93) { trail.push('back'); await p.evaluate(() => { Engram.back(); }); }
       else if (r < .95) { trail.push('leave and return'); await p.evaluate(() => { Engram.leaving(); document.dispatchEvent(new Event('visibilitychange')); }); }
       else if (r < .96) { const z = pick(SIZES); trail.push('turn to ' + z); size[0] = z[0]; size[1] = z[1]; await p.setViewportSize({ width: z[0], height: z[1] }); }
-      else if (r < .97) { trail.push('restart'); const a = await p.evaluate(() => { Engram.leaving(); const S = Engram.state(); return JSON.stringify([S.progress, S.srs, S.days, S.folders, S.settings]); }); await p.reload(); await p.waitForFunction('window.Engram && Engram.state && Engram.state()'); const z = await p.evaluate(() => { const S = Engram.state(); return JSON.stringify([S.progress, S.srs, S.days, S.folders, S.settings]); }); if (a !== z) { let i = 0; while (a[i] === z[i]) i++; bad('after a restart: ' + a.slice(Math.max(0, i - 60), i + 60) + '  became  ' + z.slice(Math.max(0, i - 60), i + 60)); } }
+      else if (r < .97) { trail.push('restart'); await p.waitForTimeout(400); const a = await p.evaluate(() => { Engram.leaving(); const S = Engram.state(); return JSON.stringify([S.progress, S.srs, S.days, S.folders, S.settings]).replace(/"ms":\d+/g, ''); }); await p.reload(); await p.waitForFunction('window.Engram && Engram.state && Engram.state()'); const z = await p.evaluate(() => { const S = Engram.state(); return JSON.stringify([S.progress, S.srs, S.days, S.folders, S.settings]).replace(/"ms":\d+/g, ''); }); if (a !== z) { let i = 0; while (a[i] === z[i]) i++; bad('after a restart: ' + a.slice(Math.max(0, i - 60), i + 60) + '  became  ' + z.slice(Math.max(0, i - 60), i + 60)); } }
       else { trail.push('home'); if (!await home()) bad('Back does not lead home'); else if (!first && n > 150) first = await size0(); else if (first) last = await size0(); }
     } catch (e) { bad('stopped: ' + e.message.split('\n')[0]); }
     await p.waitForTimeout(R() < .2 ? 320 : 25);

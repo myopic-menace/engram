@@ -360,7 +360,8 @@
     var at = document.activeElement, kept = !anim && at && old.contains(at) && at.matches(':focus-visible') ? focusables(old).indexOf(at) : -1, keptTag = at && at.tagName; // redrawn in place: the keyboard stays where it was
     var fn = VIEWS[route.name] || VIEWS.today;
     var html;
-    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; }
+    dueNow = {};
+    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; } finally { dueNow = null; }
     var v = document.createElement('div'); v.id = 'view';
     v.innerHTML = html;
     if (anim && !motionOff()) {
@@ -453,7 +454,13 @@
   E.inUse = inUse;
   /** What a review would really ask today. */
   E.dueKeys = function (cid) { return L.dueKeys(S.srs, E.today(), cid || null).filter(inUse()); };
-  function dueCount(cid) { return E.dueKeys(cid).length; }
+  /* A screen asks for the count of every course: while one is being drawn, all of them are counted once. */
+  var dueNow = null;
+  function dueCount(cid) {
+    if (!dueNow) return E.dueKeys(cid).length;
+    if (!dueNow.by) { dueNow.by = {}; dueNow.all = 0; E.dueKeys().forEach(function (k) { var c = k.split('|')[0]; dueNow.by[c] = (dueNow.by[c] || 0) + 1; dueNow.all++; }); }
+    return cid ? dueNow.by[cid] || 0 : dueNow.all;
+  }
   E.dueCount = dueCount;
 
   /* ================= Views ================= */
