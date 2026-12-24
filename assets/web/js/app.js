@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.32.1';
+  E.version = '2.33.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -512,7 +512,7 @@
       var list = (byFolder[fid] || []).sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); });
       var h = '<div class="folder' + (open ? '' : ' closed') + '" data-folder="' + esc(fid) + '"><div class="folder-h"><button class="row grow" data-toggle="' + esc(fid) + '" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">' + esc(name) + '</span><span class="count">' + list.length + '</span></button>' +
         (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '" aria-label="Folder options">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
-      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty — move a course here from its ⋯ menu.</div>';
+      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty. Move a course here from its ⋯ menu.</div>';
       list.forEach(function (id) {
         var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
         h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '" aria-label="Course options">' + IC.more + '</button></div>';
@@ -748,7 +748,7 @@
   VIEWS.review = function () {
     var today = E.today(), due = dueCount();
     var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition</div></div></div>';
-    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow — memories strengthen in between') + '</div>' +
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' + (due ? 'Up to ' + Math.min(due, S.settings.reviewBatch) + ' items per session' : 'Come back tomorrow. Memories strengthen in between.') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, tomorrow = 0, week = 0, total = 0;
     Object.keys(S.srs).forEach(function (k) {
@@ -825,7 +825,7 @@
       '<button class="set" style="width:100%;text-align:left" data-act="restore">' + IC.upload.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Restore backup</div><div>Replaces everything on this phone</div></div></button>' +
       '<button class="set" style="width:100%;text-align:left" data-act="sample">' + IC.book.replace('<svg', '<svg style="width:22px;height:22px;color:var(--text2)"') + '<div class="t"><div>Reinstall sample course</div><div>Calculus: A First Look</div></div></button></div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
-      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
+      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded. Tap to view.</span>' : 'Crash and error log') + '</div></div></button></div>';
     return html;
   };
   BIND.settings = function (v) {
@@ -893,7 +893,7 @@
   ACTIONS.export = function () {
     var name = 'engram-backup-' + E.today() + '.zip';
     Bridge.async('exportBackup', { state: JSON.stringify(S), name: name }).then(function (r) {
-      if (r && r.ok) ui.toast('Backup saved' + (r.note ? ' — ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
+      if (r && r.ok) ui.toast('Backup saved' + (r.note ? '. ' + r.note : '')); else if (r && !r.cancelled) ui.toast('Backup failed: ' + (r.error || ''));
     });
   };
   ACTIONS.bin = function () { E.binSheet(); };

@@ -343,6 +343,7 @@
       if (words && words.isConnected) words.remove();
       var grade = ok ? (pick || helped || verdict === 'close' ? 2 : 3) : 1; // picking from a list, or with the description open, is easier than recalling, so it counts for a little less
       var kn = wrap.querySelector('[data-knew]'); if (kn) kn.onclick = function () { grade = 3; next(); };
+      p.session.shownAt = Date.now(); // a double tap on Check doesn't skip the answer
       p.footer('Next', true, next); E.haptic(ok ? 'success' : 'error');
       var gone = false; function next() { if (gone) return; gone = true; p.record(entry, grade >= 2, grade); p.advance(); }
       wrap.scrollIntoView({ block: 'end' });

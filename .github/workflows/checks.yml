@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parts: ['pictures numbers outside', 'flows laptop', 'screens-phone screens-side', 'screens-big screens-small', 'screens-laptop widgets']
+        parts: ['pictures numbers outside', 'flows laptop monkey', 'screens-phone screens-side', 'screens-big screens-small', 'screens-laptop widgets']
     steps:
       - uses: actions/checkout@v4
         with:

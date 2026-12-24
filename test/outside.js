@@ -7,7 +7,7 @@ const ROOT = path.dirname(__dirname), PORT = +process.env.PORT || 8981, CS = ['b
 const BIO = 'ev.biology2', T = [];
 const check = (name, f, opt) => T.push([name, f, opt || {}]);
 const said = async (p, re) => { await p.waitForFunction(s => new RegExp(s).test((document.querySelector('#toast.on') || {}).textContent || ''), re.source, { timeout: 3000 }).catch(async () => { throw new Error('never says ' + re + ', but: ' + await p.evaluate(() => document.querySelector('#toast').textContent)); }); };
-const lesson = async (p, n) => { await p.evaluate(([c, n]) => { const S = Engram.state(); return Engram.Player.startLesson(c, Engram.courses()[c].units[0].lessons[0].id, { fresh: true }); }, [BIO, n]); await p.waitForFunction('Engram.Player._cur()'); };
+const lesson = async (p, n) => { await p.evaluate(([c, n]) => { return Engram.Player.startLesson(c, Engram.courses()[c].units[0].lessons[0].id, { fresh: true }); }, [BIO, n]); await p.waitForFunction('Engram.Player._cur()'); };
 const go = (p, r, a) => p.evaluate(([r, a]) => { Engram.go(r, a); return new Promise(f => setTimeout(f, 120)); }, [r, a]);
 const views = async p => { for (const [r, a] of [['today'], ['library'], ['course', BIO], ['review'], ['stats'], ['settings'], ['collection'], ['notebook', BIO]]) { await go(p, r, a); const t = await p.evaluate(() => document.querySelector('.view:not(.leave)').innerText); assert(t.length > 20, r + ' is empty'); assert(!/undefined|NaN|\[object|Invalid Date/.test(t), r + ' says ' + (/.{0,30}(undefined|NaN|\[object|Invalid Date).{0,30}/.exec(t) || [])[0]); } };
 
@@ -53,6 +53,19 @@ check('on its side and on a small phone with large text, the words of every pict
       for (let k = 0; k < 6; k++) { const r = await p.evaluate(() => { const e = document.querySelector('#player .scw'); return e && e.lastElementChild.getBoundingClientRect().bottom > document.querySelector('#player .pfoot').getBoundingClientRect().top + 8; }); if (r === null) break; if (r) bad.push(w + 'x' + h + ' ' + l + ' screen ' + (k + 1)); await p.click('#player .pfoot .btn'); await p.waitForTimeout(330); } }
   }
   assert.deepEqual(bad, []);
+});
+check('a quick second tap never skips a pause, an answer or the end of a lesson', async p => {
+  const twice = async sel => { const b = await p.locator(sel).last().boundingBox(); for (let i = 0; i < 2; i++) { await p.mouse.click(b.x + b.width / 2, b.y + b.height - 8); await p.waitForTimeout(40); } await p.waitForTimeout(200); };
+  await p.evaluate(() => { Engram.state().settings.checkpointEvery = 3; }); await lesson(p); await p.waitForTimeout(350);
+  await p.evaluate(() => { const c = Engram.Player._cur(), mk = k => ({ src: { type: 'text', md: 'Words ' + k, _key: 'w' + k }, step: { type: 'text', md: 'Words ' + k }, base: c.queue[0].base, cid: c.cid, lid: c.lesson.id }); c.lesson.steps.forEach(s => { delete s.checkpoint; }); c.queue = [1, 2, 3, 4, 5, 6].map(mk); c.index = c.maxIndex = 0; c.pool = null; c.sinceCp = 2; Engram.Player.rerender(); });
+  await p.waitForTimeout(350); await twice('#player .pfoot .btn'); assert(await p.locator('#player .cpwrap').count(), 'the second tap pressed a button on the pause');
+  await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.maxIndex = 5; Engram.Player.rerender(); }); await p.waitForTimeout(350); await twice('#player .pfoot .btn'); assert(await p.locator('#player .done-wrap').count(), 'the second tap closed the end of the lesson');
+  await p.waitForTimeout(1000); await p.evaluate(() => { const c = Engram.Decks.list()[0]; Engram.Decks.plan(); const S = Engram.state(); Engram.courses()[c].cards.forEach(x => { S.srs[c + '|card|' + x.id] = EngramLogic.newItem(Engram.today()); }); return Engram.Player.startReview(c, 'type'); });
+  await p.waitForSelector('#player .dtype'); await p.fill('#player .dtype', 'nothing like it'); await p.waitForTimeout(350); await twice('#player .pfoot .btn'); assert(await p.locator('#player .dres').count(), 'the second tap skipped the answer');
+});
+check('an answer being written in your own words is kept on leaving', async p => {
+  await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(), st = { type: 'explain', prompt: 'Why?', model: 'So.', _key: c.lesson.steps[2]._key }; c.queue[2] = Object.assign({}, c.queue[2], { src: st, step: st }); c.index = c.maxIndex = c.done = 2; Engram.Player.rerender(); });
+  await p.fill('#player textarea', 'Because it does'); assert.equal(await p.evaluate(() => { Engram.leaving(); return Engram.state().resume.typed; }), 'Because it does');
 });
 check('midnight passes while the app is open', async p => {
   await go(p, 'today'); const a = await p.textContent('.view:not(.leave) .sub'); await p.clock.setSystemTime(new Date(Date.now() + 864e5)); await p.evaluate(() => Engram.clock()); await p.waitForTimeout(300);

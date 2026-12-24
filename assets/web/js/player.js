@@ -351,7 +351,7 @@
   /* Leaving with something typed but not checked yet: it's there again when the lesson is picked up. */
   P.keepPlace = function () {
     saveResume();
-    var r = E.state().resume, box = $('#player .step input.field'); if (!r || !cur || r.cid !== cur.cid || r.lid !== (cur.lesson || {}).id) return;
+    var r = E.state().resume, box = $('#player .step input.field, #player .step textarea.field'); if (!r || !cur || r.cid !== cur.cid || r.lid !== (cur.lesson || {}).id) return;
     if (box && !box.disabled && box.value.trim() && !cur.checking && !revisiting()) r.typed = box.value; else delete r.typed;
   };
   function setProgress() {
@@ -362,11 +362,12 @@
     $('#player .pcount').textContent = cur.kind === 'lesson' ? '' : Math.min(cur.index + 1, cur.queue.length) + '/' + cur.queue.length;
     $('#player .pcount').style.width = cur.kind === 'lesson' ? '0px' : '44px'; // fixed for the whole session, so the bar never changes length
   }
+  function tooSoon() { return !!cur && Date.now() - (cur.shownAt || 0) < 300; }
   function footer(label, enabled, onClick, hide) {
     var b = $('#player .pfoot .btn');
     b.textContent = label; b.disabled = !enabled;
     // a double tap must not skip the step that just appeared
-    b.onclick = onClick ? function (e) { if (cur && Date.now() - (cur.shownAt || 0) < 300) return; onClick(e); } : null;
+    b.onclick = onClick ? function (e) { if (!tooSoon()) onClick(e); } : null;
     $('#player .pfoot').style.display = hide ? 'none' : '';
   }
 
@@ -582,7 +583,7 @@
     return cur.sinceCp >= every && left >= 2; // never just before the last screen
   }
   function showCheckpoint() {
-    cur.sinceCp = 0;
+    cur.sinceCp = 0; cur.shownAt = Date.now();
     setProgress();
     $('#player [data-prev]').style.visibility = 'hidden'; $('#player [data-flag]').style.visibility = 'hidden';
     var body = $('#player .pbody'), left = cur.queue.length - cur.index, total = cur.done + left;
@@ -593,7 +594,7 @@
     footer('Keep going', true, function () { E.haptic('tap'); showNext(); });
     var stop = document.createElement('button'); stop.className = 'btn ghost cpstop'; stop.textContent = 'Stop here';
     stop.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
-    stop.onclick = function () { E.haptic('tap'); saveResume(); close(); E.ui.toast('Saved. Pick up any time from Today.'); };
+    stop.onclick = function () { if (tooSoon()) return; E.haptic('tap'); saveResume(); close(); E.ui.toast('Saved. Pick up any time from Today.'); };
     $('#player .pfoot').appendChild(stop);
   }
 
@@ -650,7 +651,7 @@
     if (spec) {
       spec = Object.assign({}, spec); delete spec.goal;
       if (s.ref && !s.figure) spec.md = null;
-      host.innerHTML = '<div class="ctxlabel">' + (s.figure ? '' : 'From earlier — still interactive') + '</div>';
+      host.innerHTML = '<div class="ctxlabel">' + (s.figure ? '' : 'From earlier. You can still move it.') + '</div>';
       var g = G.mount(host, spec, { base: entry.base });
       return g.destroy;
     }
@@ -1006,7 +1007,7 @@
           cur.checking = true;
           // one slip in four or more parts still counts (as Hard); more than that is a miss
           var ok = mistakes === 0 || (mistakes === 1 && ask.length >= 4), grade = mistakes === 0 ? 3 : ok ? 2 : 1;
-          setTimeout(function () { if (!cur) return; record(entry, ok, grade); showFeedback(entry, { correct: ok, answer: ok ? null : mistakes + ' misses — the labels are shown on the picture', note: null }); }, 500);
+          setTimeout(function () { if (!cur) return; record(entry, ok, grade); showFeedback(entry, { correct: ok, answer: ok ? null : mistakes + (mistakes === 1 ? ' miss' : ' misses') + '. The names are on the picture now.', note: null }); }, 500);
           return;
         }
         q.innerHTML = '<div class="lbl-ask">Tap: <b>' + MD.inline(ask[k].label, base) + '</b><span class="muted small"> · ' + (k + 1) + ' of ' + ask.length + '</span></div>';
@@ -1278,7 +1279,7 @@
       footer('Next: ' + next.lesson.title, true, function () { var c2 = cid, l2 = next.lesson.id; close(); P.startLesson(c2, l2); });
       var extra = document.createElement('button'); extra.className = 'btn ghost'; extra.textContent = 'Done for now';
       extra.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
-      extra.onclick = function () { close(); };
+      extra.onclick = function () { if (!tooSoon()) close(); };
       $('#player .pfoot').appendChild(extra);
     } else footer('Done', true, function () { close(); });
   }
@@ -1315,7 +1316,7 @@
       S.lastCourse = cid; if (S.meta[cid]) S.meta[cid].last = Date.now();
       open(session);
       if (resumed) {
-        var box = rs.typed && $('#player .step input.field'); if (box && !box.disabled) { box.value = rs.typed; box.dispatchEvent(new Event('input')); }
+        var box = rs.typed && $('#player .step input.field, #player .step textarea.field'); if (box && !box.disabled) { box.value = rs.typed; box.dispatchEvent(new Event('input')); }
         E.ui.toast('Picking up where you left off');
       }
     }).catch(function (e) { E.reportError(e); E.ui.toast('Could not open lesson: ' + e.message, 4000); });

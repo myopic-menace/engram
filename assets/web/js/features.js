@@ -251,7 +251,7 @@
       '<div class="set"><div class="t"><div>Automatic backup</div><div>' + (s.autoBackup === false ? 'Off' : st().autoErr ? 'The last one didn\'t save: ' + esc(st().autoErr) : 'Once a day, to Download/Engram' + (st().autoAt ? ' · last ' + fmtDay(st().autoAt) : '')) + '</div></div><button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button></div>' +
       act('bin', 'trash', 'Recently removed', 'Courses and decks, kept for 30 days') + act('sample', 'book', 'Reinstall built-in courses', 'Every course and flashcard deck that comes with Engram') + '</div>';
     html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
-      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded — tap to view</span>' : 'Crash and error log') + '</div></div></button></div>';
+      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded. Tap to view.</span>' : 'Crash and error log') + '</div></div></button></div>';
     return html;
   };
 
@@ -327,7 +327,7 @@
           else out += '<div class="callout callout-question"><div class="callout-title">' + MD.inline(q.q, base) + '</div><div class="md">' + MD.render(q.a, base) + '</div></div>';
         });
         if (it.cards.length) out += '<div class="kicker" style="margin-left:0">Key facts</div>' + it.cards.map(function (c) { return '<div class="fact"><div class="md q">' + MD.render(c.front, base) + '</div><div class="md a">' + MD.render(c.back, base) + '</div></div>'; }).join('');
-        return out || '<div class="muted small">This lesson is all practice — nothing to reread.</div>';
+        return out || '<div class="muted small">This lesson is all practice, so there is nothing to reread.</div>';
       }
       function draw() {
         var q = nbQuery.trim().toLowerCase(), html = '', lastUnit = null, shown = 0;
