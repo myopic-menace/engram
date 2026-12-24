@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from kit import Course  # noqa: E402
-import u1, u2, u3, u4, u5, u6, u7, u8, u9  # noqa: E402
+import u1, u2, u3, u4, u5, u6, u7, u8, u9, u10  # noqa: E402
 
 HEAD = {
     "format": 1,
@@ -40,7 +40,7 @@ HEAD = {
 def build(out):
     if os.path.isdir(out): shutil.rmtree(out)
     c = Course(out)
-    for u in (u1, u2, u3, u4, u5, u6, u7, u8, u9): u.build(c)
+    for u in (u1, u2, u3, u4, u5, u6, u7, u8, u9, u10): u.build(c)
     c.write(HEAD)
     return c
 

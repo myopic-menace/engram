@@ -1,0 +1,714 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "phone",
+   "type": "scene",
+   "title": "Four digits",
+   "alt": "A phone lock screen with a keypad and four empty circles.",
+   "items": [
+    {
+     "id": "ph",
+     "shape": "path",
+     "d": "M128 14H212Q230 14 230 32V216Q230 234 212 234H128Q110 234 110 216V32Q110 14 128 14Z",
+     "color": "slate"
+    },
+    {
+     "id": "em",
+     "shape": "dots",
+     "at": [
+      [
+       146,
+       48
+      ],
+      [
+       162,
+       48
+      ],
+      [
+       178,
+       48
+      ],
+      [
+       194,
+       48
+      ]
+     ],
+     "n": 4,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "k0",
+     "shape": "ball",
+     "x": 138,
+     "y": 92,
+     "r": 13,
+     "color": "deep",
+     "text": "1",
+     "size": 14
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 170,
+     "y": 92,
+     "r": 13,
+     "color": "deep",
+     "text": "2",
+     "size": 14
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 202,
+     "y": 92,
+     "r": 13,
+     "color": "deep",
+     "text": "3",
+     "size": 14
+    },
+    {
+     "id": "k3",
+     "shape": "ball",
+     "x": 138,
+     "y": 130,
+     "r": 13,
+     "color": "deep",
+     "text": "4",
+     "size": 14
+    },
+    {
+     "id": "k4",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 13,
+     "color": "deep",
+     "text": "5",
+     "size": 14
+    },
+    {
+     "id": "k5",
+     "shape": "ball",
+     "x": 202,
+     "y": 130,
+     "r": 13,
+     "color": "deep",
+     "text": "6",
+     "size": 14
+    },
+    {
+     "id": "k6",
+     "shape": "ball",
+     "x": 138,
+     "y": 168,
+     "r": 13,
+     "color": "deep",
+     "text": "7",
+     "size": 14
+    },
+    {
+     "id": "k7",
+     "shape": "ball",
+     "x": 170,
+     "y": 168,
+     "r": 13,
+     "color": "deep",
+     "text": "8",
+     "size": 14
+    },
+    {
+     "id": "k8",
+     "shape": "ball",
+     "x": 202,
+     "y": 168,
+     "r": 13,
+     "color": "deep",
+     "text": "9",
+     "size": 14
+    },
+    {
+     "id": "k9",
+     "shape": "ball",
+     "x": 170,
+     "y": 206,
+     "r": 13,
+     "color": "deep",
+     "text": "0",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 284,
+     "y": 124,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your phone locks with a **4-digit** code. Someone finds it and starts guessing."
+    },
+    {
+     "md": "How many codes are there? Listing them would take all day. There's a faster way to count.",
+     "set": {
+      "r": {
+       "text": "how many?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "type": "scene",
+   "title": "Choices multiply",
+   "alt": "A tree: three shirts, each paired with two pairs of pants, giving six outfits.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "path",
+     "d": "M54 124L128 56",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 138,
+     "y": 56,
+     "r": 13,
+     "color": "mint"
+    },
+    {
+     "id": "b00",
+     "shape": "path",
+     "d": "M152 56L226 41",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p00",
+     "shape": "ball",
+     "x": 238,
+     "y": 41,
+     "r": 10,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b01",
+     "shape": "path",
+     "d": "M152 56L226 71",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p01",
+     "shape": "ball",
+     "x": 238,
+     "y": 71,
+     "r": 10,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M54 124L128 124",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 138,
+     "y": 124,
+     "r": 13,
+     "color": "sky"
+    },
+    {
+     "id": "b10",
+     "shape": "path",
+     "d": "M152 124L226 109",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p10",
+     "shape": "ball",
+     "x": 238,
+     "y": 109,
+     "r": 10,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b11",
+     "shape": "path",
+     "d": "M152 124L226 139",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p11",
+     "shape": "ball",
+     "x": 238,
+     "y": 139,
+     "r": 10,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "d": "M54 124L128 192",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 138,
+     "y": 192,
+     "r": 13,
+     "color": "sand"
+    },
+    {
+     "id": "b20",
+     "shape": "path",
+     "d": "M152 192L226 177",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p20",
+     "shape": "ball",
+     "x": 238,
+     "y": 177,
+     "r": 10,
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b21",
+     "shape": "path",
+     "d": "M152 192L226 207",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "p21",
+     "shape": "ball",
+     "x": 238,
+     "y": 207,
+     "r": 10,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "o",
+     "shape": "ball",
+     "x": 46,
+     "y": 124,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 138,
+     "y": 26,
+     "text": "3 shirts",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 238,
+     "y": 26,
+     "text": "2 pants",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Start small. You have 3 shirts. That's 3 choices."
+    },
+    {
+     "md": "For **each** shirt there are 2 pairs of pants. So 3 × 2 = **6** outfits.",
+     "set": {
+      "b00": {
+       "o": 1
+      },
+      "b01": {
+       "o": 1
+      },
+      "b10": {
+       "o": 1
+      },
+      "b11": {
+       "o": 1
+      },
+      "b20": {
+       "o": 1
+      },
+      "b21": {
+       "o": 1
+      },
+      "p00": {
+       "o": 1
+      },
+      "p01": {
+       "o": 1
+      },
+      "p10": {
+       "o": 1
+      },
+      "p11": {
+       "o": 1
+      },
+      "p20": {
+       "o": 1
+      },
+      "p21": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "r": {
+       "text": "3 × 2 = 6 outfits"
+      }
+     }
+    },
+    {
+     "md": "That's the rule for counting: when you make one choice **and then** another, multiply."
+    }
+   ]
+  },
+  {
+   "id": "outfits",
+   "type": "input",
+   "prompt": "A café has {=a} sandwiches, {=b} sides and 2 drinks. How many different lunches (one of each) are there?",
+   "answer": "=2*a*b",
+   "explain": "{=a} × {=b} × 2 = {=2*a*b}.",
+   "vars": {
+    "a": [
+     4,
+     5
+    ],
+    "b": [
+     3,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a+b+2",
+     "feedback": "Every sandwich goes with every side and every drink. Multiply."
+    }
+   ]
+  },
+  {
+   "id": "codes",
+   "type": "scene",
+   "title": "Count the codes",
+   "alt": "Working: ten choices for each of four digits, 10,000 codes. With no repeats, 10 × 9 × 8 × 7 is 5,040. Four known digits in unknown order: 24.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 105.9,
+     "y": 40,
+     "text": "a 4-digit code",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 66.2,
+     "y": 88,
+     "text": "any digits",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 143.4,
+     "y": 88,
+     "text": "= 10 × 10 × 10 × 10",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 143.4,
+     "y": 126,
+     "text": "= 10,000",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 59,
+     "y": 164,
+     "text": "no repeats",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 143.4,
+     "y": 164,
+     "text": "= 10 × 9 × 8 × 7 = 5,040",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 27.6,
+     "y": 202,
+     "text": "4 known digits",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 143.4,
+     "y": 202,
+     "text": "= 4 × 3 × 2 × 1 = 24",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each of the four digits can be any of 10. So there are 10 × 10 × 10 × 10 = **10,000** codes."
+    },
+    {
+     "md": "If no digit may repeat, the choices run down: 10, then 9 left, then 8, then 7. That's **5,040**. Banning repeats makes a code *easier* to guess.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now look at the screen. Smudges on four keys give away the digits, but not their order. 4 × 3 × 2 × 1 = **24** codes to try.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Ways to put things in order come up so often that they have a name: 4 × 3 × 2 × 1 is **4 factorial**, written 4!. An ordering is called a **permutation**."
+    }
+   ]
+  },
+  {
+   "id": "shelf",
+   "type": "input",
+   "prompt": "In how many different orders can you line up 5 books?",
+   "answer": 120,
+   "explain": "5 × 4 × 3 × 2 × 1 = 120.",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "Once a book is placed, it's used up: 5, then 4, then 3…"
+    },
+    {
+     "answer": 15,
+     "feedback": "Multiply the choices, don't add them."
+    }
+   ]
+  },
+  {
+   "id": "podium",
+   "type": "input",
+   "prompt": "8 runners race. In how many ways can gold, silver and bronze be handed out?",
+   "answer": 336,
+   "explain": "8 × 7 × 6 = 336.",
+   "mistakes": [
+    {
+     "answer": 512,
+     "feedback": "That lets one runner win two medals. The choices run down: 8, 7, 6."
+    }
+   ]
+  },
+  {
+   "id": "six-digit",
+   "type": "choice",
+   "prompt": "You switch from a 4-digit to a 6-digit code. How many times as many codes are there?",
+   "options": [
+    "100 times",
+    "1.5 times",
+    "20 times"
+   ],
+   "answer": 0,
+   "explain": "Two more digits, each × 10.",
+   "feedback": [
+    null,
+    "Six is 1.5 times four, but each digit multiplies the count by 10.",
+    "Two extra digits multiply: 10 × 10."
+   ]
+  },
+  {
+   "id": "grow",
+   "type": "order",
+   "prompt": "Put these from fewest to most.",
+   "items": [
+    "Orders of 4 smudged digits",
+    "Outcomes of 10 coin flips",
+    "4-digit codes with no repeats",
+    "All 4-digit codes"
+   ],
+   "explain": "24, then 1,024, then 5,040, then 10,000.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Making one choice and then another? {{Multiply}} the numbers of choices. Putting n things in order can be done in n {{factorial}} ways: n × (n − 1) × … × 1.",
+   "distractors": [
+    "Add",
+    "squared"
+   ],
+   "explain": "Choices multiply.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why is a 4-digit code with four clear smudges on the screen so weak?",
+   "options": [
+    "Only the order is unknown, and there are just 24 orders",
+    "Smudges show the order too",
+    "There are only 4 codes left"
+   ],
+   "answer": 0,
+   "explain": "4! = 24, against 10,000.",
+   "feedback": [
+    null,
+    "They only show which keys. The order still has to be guessed.",
+    "4 digits, but 4 × 3 × 2 × 1 orders."
+   ],
+   "review": false,
+   "label": "Back to the phone"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A coin is flipped 3 times. How many different results are there, such as heads-heads-tails?",
+   "answer": 8,
+   "explain": "2 × 2 × 2.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is 3!?",
+   "answer": 6,
+   "explain": "3 × 2 × 1.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "In how many orders can 3 people stand in line?",
+   "answer": 6,
+   "explain": "3 × 2 × 1.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A license plate has 3 letters then 3 digits. How many plates is that?",
+   "options": [
+    "26 × 26 × 26 × 10 × 10 × 10",
+    "26 × 3 × 10 × 3",
+    "26 + 26 + 26 + 10 + 10 + 10"
+   ],
+   "answer": 0,
+   "explain": "One factor for each space.",
+   "feedback": [
+    null,
+    "Each space is its own choice of 26 or 10.",
+    "Choices multiply."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A menu has 6 mains and 4 desserts. How many two-course meals?",
+   "answer": 24,
+   "explain": "6 × 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "Banning repeated digits makes a passcode harder to guess.",
+   "answer": false,
+   "explain": "It removes codes: 5,040 instead of 10,000.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "A bike lock has 3 dials with 10 digits each. You know the first digit. How many codes are left to try?",
+   "answer": 100,
+   "explain": "10 × 10.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

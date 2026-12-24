@@ -582,6 +582,101 @@
      "src": "lessons/63-totals-mix.json"
     }
    ]
+  },
+  {
+   "id": "chance",
+   "title": "Chance and data",
+   "description": "How likely things are, what evidence is worth, and how numbers mislead.",
+   "lessons": [
+    {
+     "id": "passcode",
+     "title": "How safe is a four-digit passcode?",
+     "minutes": 8,
+     "icon": "🔐",
+     "description": "After this you can count choices by multiplying, and count orders with factorials.",
+     "src": "lessons/64-passcode.json"
+    },
+    {
+     "id": "toppings",
+     "title": "How many different pizzas can you order?",
+     "minutes": 8,
+     "icon": "🍕",
+     "description": "After this you can count groups where order doesn't matter.",
+     "src": "lessons/65-toppings.json"
+    },
+    {
+     "id": "dice",
+     "title": "Which total should you bet on?",
+     "minutes": 10,
+     "icon": "🎲",
+     "description": "After this you can work out simple probabilities, combine independent ones, and handle “at least one”.",
+     "src": "lessons/66-dice.json"
+    },
+    {
+     "id": "birthday",
+     "title": "Do two people here share a birthday?",
+     "minutes": 9,
+     "icon": "🎂",
+     "description": "After this you can explain why coincidences are common, by counting pairs.",
+     "src": "lessons/67-birthday.json"
+    },
+    {
+     "id": "positive",
+     "title": "The test is positive. How worried should you be?",
+     "minutes": 10,
+     "icon": "🧪",
+     "description": "After this you can work out what a positive result really means, by picturing a crowd.",
+     "src": "lessons/68-positive.json"
+    },
+    {
+     "id": "lottery",
+     "title": "Is a lottery ticket ever worth it?",
+     "minutes": 10,
+     "icon": "🎟️",
+     "description": "After this you can work out what a gamble is worth on average, and when the average isn't what matters.",
+     "src": "lessons/69-lottery.json"
+    },
+    {
+     "id": "typical",
+     "title": "What's typical, and what's unusual?",
+     "minutes": 10,
+     "icon": "📏",
+     "description": "After this you can choose between a mean and a median, and use the standard deviation to say how unusual something is.",
+     "src": "lessons/70-typical.json"
+    },
+    {
+     "id": "poll",
+     "title": "How can 1,000 people speak for millions?",
+     "minutes": 10,
+     "icon": "🗳️",
+     "description": "After this you can estimate a poll's margin of error, and spot a sample that can't be trusted.",
+     "src": "lessons/71-poll.json"
+    },
+    {
+     "id": "rigged",
+     "title": "Is this coin rigged?",
+     "minutes": 10,
+     "icon": "🪙",
+     "description": "After this you can say what a p-value means, and why trying many things turns up false winners.",
+     "src": "lessons/72-rigged.json"
+    },
+    {
+     "id": "icecream",
+     "title": "Does ice cream cause drowning?",
+     "minutes": 9,
+     "icon": "🍦",
+     "description": "After this you can read a correlation, look for the hidden cause, and say how a trial settles it.",
+     "src": "lessons/73-icecream.json"
+    },
+    {
+     "id": "chance-mix",
+     "title": "The county fair",
+     "minutes": 7,
+     "icon": "🎠",
+     "description": "A mixed review. After this you can choose between counting, chances, averages and samples.",
+     "src": "lessons/74-chance-mix.json"
+    }
+   ]
   }
  ],
  "cards": [
@@ -1232,6 +1327,126 @@
    "lesson": "calculator",
    "front": "What is sin x close to when x is a small angle in radians?",
    "back": "**x** itself. sin 0.05 ≈ 0.05. The next piece, −x³/6, is tiny."
+  },
+  {
+   "id": "multiply-choices",
+   "lesson": "passcode",
+   "front": "How do you count the results of one choice followed by another?",
+   "back": "**Multiply.** 3 shirts and 2 pants make 6 outfits. Four digits make 10 × 10 × 10 × 10 codes."
+  },
+  {
+   "id": "factorial",
+   "lesson": "passcode",
+   "front": "How many ways can you put 5 things in order?",
+   "back": "**5! = 5 × 4 × 3 × 2 × 1 = 120.** The choices run down as things are used up."
+  },
+  {
+   "id": "combination",
+   "lesson": "toppings",
+   "front": "How do you count groups when order doesn't matter?",
+   "back": "Count as if it did, then **divide by the orders** each group has. 2 from 5: 5 × 4 ÷ 2 = 10."
+  },
+  {
+   "id": "subsets",
+   "lesson": "toppings",
+   "front": "8 extras, each on or off. How do you count all the possible combinations?",
+   "back": "**2 choices each, multiplied**: 2⁸ = 256."
+  },
+  {
+   "id": "probability",
+   "lesson": "dice",
+   "front": "How do you work out a probability by counting?",
+   "back": "**Ways to win ÷ all the equally likely ways.** A total of 7 on two dice: 6 of 36, or 1/6."
+  },
+  {
+   "id": "at-least-one",
+   "lesson": "dice",
+   "front": "What's the quick way to find the chance of “at least one”?",
+   "back": "**1 − the chance of none.** At least one 6 in two rolls: 1 − 5/6 × 5/6 = 11/36."
+  },
+  {
+   "id": "birthday-problem",
+   "lesson": "birthday",
+   "front": "How many people does it take for a 50% chance of a shared birthday, and why so few?",
+   "back": "**23.** They make 253 **pairs**, and any pair could match."
+  },
+  {
+   "id": "pairs-square",
+   "lesson": "birthday",
+   "front": "How does the number of pairs grow with a group's size?",
+   "back": "Like its **square**: n × (n − 1) ÷ 2. Twice the people, about four times the pairs."
+  },
+  {
+   "id": "bayes",
+   "lesson": "positive",
+   "front": "A disease is rare and a test has a few false alarms. Why are most positives wrong?",
+   "back": "There are far more **healthy** people to give false alarms than sick ones to find. Picture 100 people: 1 real case, 5 false alarms."
+  },
+  {
+   "id": "given-swap",
+   "lesson": "positive",
+   "front": "Is P(sick, given positive) the same as P(positive, given sick)?",
+   "back": "**No.** Nearly all pro basketball players are tall, but hardly any tall people are pros."
+  },
+  {
+   "id": "expected-value",
+   "lesson": "lottery",
+   "front": "What is expected value?",
+   "back": "Each payout × its chance, added up: the **average** result over many plays. \\$500 at 1 in 1,000 is worth 50 cents."
+  },
+  {
+   "id": "insurance",
+   "lesson": "lottery",
+   "front": "Insurance loses money on average. Why can it still be wise?",
+   "back": "The average ignores **how bad the worst case is**. A small steady cost beats a loss that would ruin you."
+  },
+  {
+   "id": "mean-median",
+   "lesson": "typical",
+   "front": "When is the median a better “typical” than the mean?",
+   "back": "When a few values are huge, as with pay or house prices. They drag the mean, but not the **middle** value."
+  },
+  {
+   "id": "two-sd",
+   "lesson": "typical",
+   "front": "On a bell curve, how much lies within 1 and within 2 standard deviations of the mean?",
+   "back": "About **68%** within 1, and about **95%** within 2."
+  },
+  {
+   "id": "margin-error",
+   "lesson": "poll",
+   "front": "About how big is a random poll's margin of error?",
+   "back": "**1 ÷ √n.** 1,000 people: about 3 points. To halve it, ask **four times** as many."
+  },
+  {
+   "id": "sample-bias",
+   "lesson": "poll",
+   "front": "Why can a poll of millions be worse than a poll of 1,000?",
+   "back": "If people aren't picked **at random**, more of them just repeats the same mistake."
+  },
+  {
+   "id": "p-value",
+   "lesson": "rigged",
+   "front": "What does a p-value of 1% mean?",
+   "back": "**If only luck were at work**, a result at least this extreme would turn up 1% of the time. It isn't the chance that luck was the cause."
+  },
+  {
+   "id": "many-tests",
+   "lesson": "rigged",
+   "front": "You test 20 useless things with a 5% cutoff. What happens?",
+   "back": "About **one** looks like it works, by luck alone. Test the winner again."
+  },
+  {
+   "id": "correlation",
+   "lesson": "icecream",
+   "front": "What does a correlation r near 1, 0 or −1 mean?",
+   "back": "**1**: they rise together, close to a line. **0**: no line. **−1**: one falls as the other rises. It never says why."
+  },
+  {
+   "id": "confounder",
+   "lesson": "icecream",
+   "front": "Two things rise together. Name two explanations besides “A causes B”.",
+   "back": "**B causes A**, or a hidden **third thing** causes both, the way hot weather sells ice cream and fills beaches."
   }
  ]
 }

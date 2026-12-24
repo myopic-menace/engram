@@ -1,0 +1,762 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "1,000 people for 330 million",
+   "alt": "A headline: 52 percent support the plan. Poll of 1,000 people, margin of error 3 points.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M44 34H296Q306 34 306 44V154Q306 164 296 164H44Q34 164 34 154V44Q34 34 44 34Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 74,
+     "text": "52% support the plan",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 108,
+     "text": "poll of 1,000 people",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "margin of error: ± 3 points",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A poll asked **1,000** people, in a country of 330 million. It claims to be within 3 points."
+    },
+    {
+     "md": "Nobody asked you, or anyone you know. How can so few speak for so many?",
+     "set": {
+      "r": {
+       "text": "1 person in 330,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "soup",
+   "type": "scene",
+   "title": "One spoonful",
+   "alt": "Two pots of soup, a small one and a huge one, each tasted with the same spoon.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "d": "M52 110H108Q120 110 120 122V172Q120 184 108 184H52Q40 184 40 172V122Q40 110 52 110Z",
+     "color": "sand"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "d": "M176 54H300Q316 54 316 70V168Q316 184 300 184H176Q160 184 160 168V70Q160 54 176 54Z",
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M80 100V52",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "k1",
+     "shape": "ball",
+     "x": 80,
+     "y": 104,
+     "r": 9,
+     "color": "white"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M238 44V10",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "k2",
+     "shape": "ball",
+     "x": 238,
+     "y": 48,
+     "r": 9,
+     "color": "white"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "same spoon, same answer",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "How do you know if soup needs salt? You taste a **spoonful**. A bigger pot doesn't need a bigger spoon."
+    },
+    {
+     "md": "It works on one condition: the pot was **stirred**. A sample has to be picked at **random**, so that everyone has the same chance of being in it."
+    }
+   ]
+  },
+  {
+   "id": "bigpot",
+   "type": "choice",
+   "prompt": "A city of 1 million and a country of 300 million are both polled, at random. For the same accuracy, the country's sample needs to be…",
+   "options": [
+    "about the same size",
+    "300 times as big",
+    "about 17 times as big"
+   ],
+   "answer": 0,
+   "explain": "Same spoon, bigger pot.",
+   "feedback": [
+    null,
+    "What matters is the size of the spoon, not the pot.",
+    "Even the square root of 300 isn't needed. The population's size drops out."
+   ]
+  },
+  {
+   "id": "table",
+   "type": "scene",
+   "title": "How far off can luck put you?",
+   "alt": "A table of margins of error: 100 people about 10 points, 400 about 5, 1,000 about 3, 10,000 about 1. The margin is about 1 over the square root of the sample.",
+   "items": [
+    {
+     "id": "t0_0",
+     "shape": "text",
+     "x": 100,
+     "y": 44,
+     "text": "people asked",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t0_1",
+     "shape": "text",
+     "x": 240,
+     "y": 44,
+     "text": "margin",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t1_0",
+     "shape": "text",
+     "x": 100,
+     "y": 78,
+     "text": "100",
+     "size": 17
+    },
+    {
+     "id": "t1_1",
+     "shape": "text",
+     "x": 240,
+     "y": 78,
+     "text": "± 10 points",
+     "size": 17
+    },
+    {
+     "id": "t2_0",
+     "shape": "text",
+     "x": 100,
+     "y": 112,
+     "text": "400",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t2_1",
+     "shape": "text",
+     "x": 240,
+     "y": 112,
+     "text": "± 5 points",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_0",
+     "shape": "text",
+     "x": 100,
+     "y": 146,
+     "text": "1,000",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_1",
+     "shape": "text",
+     "x": 240,
+     "y": 146,
+     "text": "± 3 points",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_0",
+     "shape": "text",
+     "x": 100,
+     "y": 180,
+     "text": "10,000",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_1",
+     "shape": "text",
+     "x": 240,
+     "y": 180,
+     "text": "± 1 point",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Even a fair sample has luck in it. Ask 100 people, and you'll usually land within about **10 points** of the truth."
+    },
+    {
+     "md": "Ask 400 and it's 5. Ask 1,000 and it's about 3.",
+     "set": {
+      "t2_0": {
+       "o": 1
+      },
+      "t2_1": {
+       "o": 1
+      },
+      "t3_0": {
+       "o": 1
+      },
+      "t3_1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The rule of thumb: margin ≈ **1 ÷ √n**, where n is how many you ask. √100 = 10, and 1 ÷ 10 is 0.10, 10 points.",
+     "set": {
+      "t4_0": {
+       "o": 1
+      },
+      "t4_1": {
+       "o": 1
+      },
+      "r": {
+       "text": "margin ≈ 1 ÷ √n"
+      }
+     }
+    },
+    {
+     "md": "The square root is a hard bargain. To **halve** the margin, ask **four times** as many. That's why most polls stop near 1,000. “Usually” here means about 95% of the time."
+    }
+   ]
+  },
+  {
+   "id": "margin",
+   "type": "input",
+   "prompt": "A random poll asks {=n} people. About what is its margin of error, in points? (100 ÷ √{=n})",
+   "answer": "=100/sqrt(n)",
+   "explain": "√{=n} = {=sqrt(n)}, and 100 ÷ {=sqrt(n)} = {=100/sqrt(n)}.",
+   "vars": {
+    "n": [
+     400,
+     2500,
+     625
+    ]
+   },
+   "unit": "points"
+  },
+  {
+   "id": "halve",
+   "type": "choice",
+   "prompt": "A poll of 1,000 has a margin of 3 points. How many people would bring it down to about 1.5?",
+   "options": [
+    "4,000",
+    "2,000",
+    "1,500"
+   ],
+   "answer": 0,
+   "explain": "Half the margin needs four times the people.",
+   "feedback": [
+    null,
+    "Twice the people only shrinks it by a factor of √2, to about 2.1.",
+    "The margin shrinks with the square root, much more slowly."
+   ]
+  },
+  {
+   "id": "close",
+   "type": "scene",
+   "title": "Reading a close race",
+   "alt": "Two bars with error ranges: 52 percent plus or minus 3 and 48 plus or minus 3. The ranges overlap.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M40 180H312",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 72,
+     "y": 200,
+     "text": "44",
+     "size": 13
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 104,
+     "y": 200,
+     "text": "46",
+     "size": 13
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 136,
+     "y": 200,
+     "text": "48",
+     "size": 13
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 168,
+     "y": 200,
+     "text": "50",
+     "size": 13
+    },
+    {
+     "id": "x4",
+     "shape": "text",
+     "x": 200,
+     "y": 200,
+     "text": "52",
+     "size": 13
+    },
+    {
+     "id": "x5",
+     "shape": "text",
+     "x": 232,
+     "y": 200,
+     "text": "54",
+     "size": 13
+    },
+    {
+     "id": "x6",
+     "shape": "text",
+     "x": 264,
+     "y": 200,
+     "text": "56",
+     "size": 13
+    },
+    {
+     "id": "x7",
+     "shape": "text",
+     "x": 296,
+     "y": 200,
+     "text": "58",
+     "size": 13
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M152 80H248M152 72V88M248 72V88",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "ab",
+     "shape": "ball",
+     "x": 200,
+     "y": 80,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 200,
+     "y": 60,
+     "text": "plan A: 52",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M88 140H184M88 132V148M184 132V148",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "bb",
+     "shape": "ball",
+     "x": 136,
+     "y": 140,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 136,
+     "y": 120,
+     "text": "plan B: 48",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "ov",
+     "shape": "path",
+     "d": "M156 66H180Q184 66 184 70V150Q184 154 180 154H156Q152 154 152 150V70Q152 66 156 66Z",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plan A is at 52, plan B at 48. With a margin of 3, A's true support is likely between 49 and 55. B's is between 45 and 51."
+    },
+    {
+     "md": "The ranges **overlap**. This poll can't tell you who's ahead. A 4-point lead sounds clear, but here it's within luck's reach.",
+     "set": {
+      "ov": {
+       "o": 1
+      },
+      "r": {
+       "text": "overlap: too close to call"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bias",
+   "type": "scene",
+   "title": "A big sample can still be wrong",
+   "alt": "In 1936 a magazine polled over two million people and called the election for the loser.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M34 44H306Q316 44 316 54V84Q316 94 306 94H34Q24 94 24 84V54Q24 44 34 44Z",
+     "color": "coral"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 74.8,
+     "text": "1936: 2.4 million replies → wrong",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M34 112H306Q316 112 316 122V152Q316 162 306 162H34Q24 162 24 152V122Q24 112 34 112Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 170,
+     "y": 142.8,
+     "text": "a small random sample → right",
+     "size": 16,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1936 a US magazine got **2.4 million** replies and announced that Landon would beat Roosevelt. Roosevelt won 46 of 48 states."
+    },
+    {
+     "md": "It had mailed car owners and phone owners, who were better off, and only the keenest wrote back. George Gallup, with a far smaller but more balanced sample, got it right.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "r": {
+       "text": "stirred beats big"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bias-q",
+   "type": "choice",
+   "prompt": "A radio show asks listeners to call in and vote, and 50,000 do. What's the main problem?",
+   "options": [
+    "Only keen listeners of that show are in the sample",
+    "50,000 is too few",
+    "50,000 is too many to count properly"
+   ],
+   "answer": 0,
+   "explain": "It wasn't stirred. No margin of error can fix that.",
+   "feedback": [
+    null,
+    "At random, 50,000 would be accurate to half a point.",
+    "Counting is the easy part."
+   ]
+  },
+  {
+   "id": "margin-g",
+   "type": "graph",
+   "md": "Across: people asked. Up: the margin of error. **How many people get you down to about 4 points?**",
+   "x": [
+    -150,
+    2650
+   ],
+   "y": [
+    -2.4,
+    21
+   ],
+   "gridX": 500,
+   "gridY": 5,
+   "xLabel": "people",
+   "yLabel": "points",
+   "params": [
+    {
+     "name": "n",
+     "label": "people",
+     "min": 25,
+     "max": 2500,
+     "value": 100,
+     "snap": 25
+    }
+   ],
+   "plots": [
+    {
+     "name": "m",
+     "expr": "100/sqrt(x)",
+     "color": "#9FE9DC",
+     "domain": [
+      "23",
+      "2600"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "n",
+     "y": "m(n)",
+     "color": "#FFD98F",
+     "drag": "n",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "margin",
+     "expr": "m(n)",
+     "digits": 1,
+     "unit": "points"
+    }
+   ],
+   "goal": {
+    "expr": "m(n)",
+    "equals": 4,
+    "tolerance": 0.06,
+    "text": "About 4 points"
+   },
+   "explain": "√625 = 25, and 100 ÷ 25 = 4. Look how flat the curve gets: after that, each extra point costs far more people."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A random sample's margin of error is about 1 ÷ the {{square root}} of its size. To halve it, ask {{four}} times as many. If the sample isn't {{random}}, size doesn't help.",
+   "distractors": [
+    "two",
+    "large"
+   ],
+   "explain": "Stir first, then taste.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How can 1,000 people speak for 330 million?",
+   "options": [
+    "Picked at random, luck puts them only about 3 points off",
+    "They're experts on the country",
+    "The other 330 million are phoned later"
+   ],
+   "answer": 0,
+   "explain": "1 ÷ √1,000 is about 0.03.",
+   "feedback": [
+    null,
+    "They should be ordinary people, picked blindly.",
+    "No need. One stirred spoonful is enough."
+   ],
+   "review": false,
+   "label": "Back to the headline"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A random poll of 100 people: about what is the margin of error, in points?",
+   "answer": 10,
+   "explain": "1 ÷ √100 = 0.1.",
+   "unit": "points",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What makes a sample trustworthy?",
+   "options": [
+    "It's chosen at random",
+    "It's huge",
+    "Everyone in it volunteered"
+   ],
+   "answer": 0,
+   "explain": "Everyone needs the same chance of being picked.",
+   "feedback": [
+    null,
+    "The 1936 poll was huge, and wrong.",
+    "Volunteers are rarely typical."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A margin is 6 points with 280 people. Roughly how many people would make it 3?",
+   "answer": 1120,
+   "explain": "Four times as many: 280 × 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Candidate A has 51%, B has 49%, with a margin of 3 points. Who's ahead?",
+   "options": [
+    "You can't tell from this poll",
+    "A, for certain",
+    "B, probably"
+   ],
+   "answer": 0,
+   "explain": "The gap is well within the margin.",
+   "feedback": [
+    null,
+    "A is a slight favorite at best.",
+    "Nothing here favors B."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Online reviews are a random sample of customers.",
+   "answer": false,
+   "explain": "Mostly the delighted and the furious write them.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "To check a truckload of apples, you look only at the top layer. The danger is…",
+   "options": [
+    "the bottom may be different",
+    "apples aren't people",
+    "the truck is too big"
+   ],
+   "answer": 0,
+   "explain": "Not stirred.",
+   "feedback": [
+    null,
+    "Sampling works for apples too.",
+    "The size of the pot doesn't matter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "What is 100 ÷ √10,000? (√10,000 = 100.)",
+   "answer": 1,
+   "explain": "10,000 people give a margin of about 1 point.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
