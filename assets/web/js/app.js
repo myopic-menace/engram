@@ -86,8 +86,8 @@
     return { v: 2, settings: Object.assign({}, DEFAULTS), folders: [], meta: {}, progress: {}, srs: {}, days: {}, pages: {}, intro: {}, miss: {}, pauses: {}, revlog: [], cstats: {}, flags: [], msEarned: {}, msLog: [], resume: null, lastCourse: null, created: Date.now() };
   }
   function loadState() {
-    var raw = (Bridge.call('getState') || {}).state;
-    var st = null;
+    var got = Bridge.call('getState') || {}, raw = got.state, st = null;
+    E.lost = !!got.lost; // there was progress on this phone, and it can't be read
     if (raw) { try { st = JSON.parse(raw); } catch (e) { st = null; } }
     S = migrate(st || freshState());
   }
@@ -106,10 +106,17 @@
   var saveTimer = null;
   function save(now) {
     clearTimeout(saveTimer);
-    var go = function () { Bridge.call('saveState', { state: JSON.stringify(S) }); pushWidget(); };
+    var go = function () { var r = Bridge.call('saveState', { state: JSON.stringify(S) }); pushWidget(); notSaved(r && r.ok === false ? r.error || 'failed' : null); };
     if (now) go(); else saveTimer = setTimeout(go, 250);
   }
   E.save = save;
+  /** Saving failed (a full phone): say so, once every few minutes until it works again. */
+  var toldAt = 0;
+  function notSaved(why) {
+    if (!why) { if (toldAt) { toldAt = 0; ui.toast('Your progress is saved again'); } return; }
+    if (document.hidden || Date.now() - toldAt < 180000) return;
+    toldAt = Date.now(); ui.toast('Your progress isn\'t being saved: ' + why, 8000);
+  }
   E.state = function () { return S; };
   E.today = function () { return L.dayKey(Date.now(), S.settings.dayStart); };
   E.day = function () {
@@ -893,17 +900,19 @@
   document.addEventListener('visibilitychange', function () { if (S && COURSES && document.hidden) E.autoBackup(); });
   ACTIONS.restore = function () {
     ui.confirm('Restore a backup?', 'This replaces all progress, folders and courses on this device with the backup. A copy of what you have now is saved to Download/Engram first.', 'Choose file', true).then(function (ok) {
-      if (!ok) return;
-      E.autoBackup(true).then(function (b) { // a copy of how things are now comes first
-        return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
-      }).then(function (go) { return go ? Bridge.async('importBackup') : null; }).then(function (r) {
-        if (!r || r.cancelled) return;
-        if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
-        try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
-        lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); E.refresh(); if (E.afterRestore) E.afterRestore(); ui.toast('Backup restored');
-      });
+      if (ok) restore();
     });
   };
+  function restore() {
+    (E.lost ? Promise.resolve() : E.autoBackup(true)).then(function (b) { // a copy of how things are now comes first
+      return !b || b.ok ? true : ui.confirm('Restore without a copy?', 'What you have now couldn\'t be saved first (' + (b.error || 'failed') + '). Restoring replaces it.', 'Restore anyway', true);
+    }).then(function (go) { return go ? Bridge.async('importBackup') : null; }).then(function (r) {
+      if (!r || r.cancelled) return;
+      if (!r.ok) { ui.toast('Restore failed: ' + (r.error || '')); return; }
+      try { S = migrate(JSON.parse(r.state)); } catch (e) { ui.toast('Backup file is damaged'); return; }
+      E.lost = false; lessonCache = {}; refreshCourses(); applyTheme(); save(true); E.go('today'); E.refresh(); if (E.afterRestore) E.afterRestore(); ui.toast('Backup restored');
+    });
+  }
   ACTIONS.sample = function () {
     Bridge.async('installSample').then(function (r) {
       lessonCache = {}; refreshCourses();
@@ -994,6 +1003,10 @@
     if (E.Fun && E.Fun.applyLook) E.Fun.applyLook(); // the chosen sky is there from the first screen
     render(true);
     E.handleIntent();
+    if (E.lost) {
+      S.autoAt = E.today(); // no backup of an empty app beside the good ones today
+      ui.confirm('Your progress can\'t be read', 'The file Engram keeps on this device is damaged. Engram saves a copy every day in Download/Engram: choose the newest one to get your progress back. You can also do it later, in Settings.', 'Choose a backup').then(function (ok) { if (ok) restore(); });
+    }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { E.leaving(); return; }
       freshen();

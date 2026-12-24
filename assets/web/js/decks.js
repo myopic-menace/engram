@@ -188,7 +188,7 @@
     ui.menu(m.title, [
       { label: 'Rename', icon: 'edit', go: function () { ui.prompt('Rename deck', m.title).then(function (t) { if (t) { m.title = t; write(cid); E.refresh(); } }); } },
       { label: m.test ? 'Change test date' : 'Set a test date', icon: 'clock', go: function () { testDate(cid); } },
-      m.cards.length ? { label: 'What to show first', icon: 'cards', go: function () { ui.menu('Show first', ASK.map(function (a) { return { label: a[1], sel: (m.ask || '') === a[0], go: function () { m.ask = a[0]; write(cid); } }; })); } } : null,
+      m.cards.length ? { label: 'What to show first', icon: 'cards', go: function () { ui.menu('Show first', ASK.map(function (a) { return { label: a[1], sel: (m.ask || '') === a[0], go: function () { m.ask = a[0]; write(cid); E.refresh(); } }; })); } } : null,
       m.cards.length ? { label: 'Save as a file to share', icon: 'download', go: function () {
         E.Bridge.async('exportDeck', { id: cid, name: (m.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'deck') + '.zip' }).then(function (r) { if (r && r.ok) ui.toast('Deck saved'); else if (r && !r.cancelled) ui.toast('Couldn\'t save: ' + (r.error || '')); });
       } } : null,
@@ -322,22 +322,26 @@
     if (ask === 'name' && c.front) return { name: 1 };
     return c.img ? { img: 1 } : c.front ? { name: 1 } : { text: 1 };
   };
-  /** The word is asked for from its description (or its picture when it has none). */
+  /** The word is asked for from what the deck shows first: its picture, or its description (also when that is all there is). */
   function ask(cid, c, wrap, entry, p) {
-    var it = S().srs[key(cid, c.id)], names = {}, others = [];
-    ready(cid).forEach(function (x) { var k = (x.front || '').toLowerCase(); if (x.front && k !== c.front.toLowerCase() && !names[k]) { names[k] = 1; others.push(x.front); } });
+    var it = S().srs[key(cid, c.id)], others = L.lookalikes(c.front, c.back, ready(cid));
     var game = p.mode === 'dig' || p.mode === 'rocks', known = it && (it.reps || 0) >= 1 && it.s >= 1.2, pick = others.length && (game || p.mode === 'quiz' && !known); // the quiz lets you pick a new word, and has you type one you got before
-    var opts = pick ? L.shuffle(L.shuffle(others).slice(0, 3).concat(c.front)) : [], done = false;
-    var text = c.back ? L.hideName(c.back, c.front) : '', scene = game && pick ? E.Games.scene(p.mode, p.session, text) : '';
-    wrap.innerHTML = (scene || '') + (scene && p.mode === 'rocks' && text ? '' : '<div class="glass card dask">' + (c.back ? '<div>' + esc(L.hideName(c.back, c.front)) + '</div>' : pic(cid, c, 'dimg')) + '</div>') +
+    var opts = pick ? L.shuffle(others.concat(c.front)) : [], done = false, seen = !!c.img && (!C()[cid].ask || !c.back), helped = false; // seen: asked from the picture
+    var text = c.back ? L.hideName(c.back, c.front) : '', scene = game && pick ? E.Games.scene(p.mode, p.session, text, seen ? pic(cid, c, 'rockpic') : '') : '';
+    wrap.innerHTML = (scene || '') + (scene && p.mode === 'rocks' && (seen || text) ? '' : '<div class="glass card dask' + (seen ? ' seen' : '') + '">' + (seen ? pic(cid, c, 'dimg') + (text ? '<button class="hintbtn" data-words>' + ic('bulb', 16) + 'Show the description</button>' : '') : '<div>' + esc(text) + '</div>') + '</div>') +
       (pick ? '<div class="opts' + (scene ? ' dpair' : '') + '">' + opts.map(function (o, i) { return '<button class="opt" data-o="' + i + '"><span class="key">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' : '<input class="field dtype" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">') + '<div class="dfb" aria-live="polite"></div>';
+    var words = wrap.querySelector('[data-words]');
+    if (words) words.onclick = function () { helped = true; E.haptic('tick'); words.outerHTML = '<div class="dhelp">' + esc(text) + '</div>'; };
     function settle(verdict, said) {
       if (done) return; done = true;
       var ok = verdict !== 'no';
       if (scene) E.Games.answered(p.mode, p.session, entry.key, ok, wrap);
       if (scene && ok) { E.haptic('success'); wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { if (E.Player._cur() === p.session && wrap.isConnected) { p.record(entry, true, 2); p.advance(); } }, 700); return; }
-      wrap.querySelector('.dfb').innerHTML = '<div class="glass card dres ' + (ok ? 'ok' : 'no') + '">' + (c.back ? pic(cid, c, 'dthumb') : '') + '<div class="grow"><b>' + (verdict === 'right' ? 'Right' : verdict === 'close' ? 'Right, spelled ' + esc(c.front) : esc(c.front)) + '</b>' + (!ok && said ? '<small>You ' + (pick ? 'picked ' : 'typed ') + esc(said) + '</small>' : '') + '</div>' + (!ok && !pick && said ? '<button class="btn small" data-knew>I was right</button>' : '') + '</div>';
-      var grade = ok ? (pick || verdict === 'close' ? 2 : 3) : 1; // picking from a list is easier than recalling, so it counts for a little less
+      // the other half of the card, big enough to learn from: the picture after a description, the description after a picture
+      var rest = !seen && c.img ? pic(cid, c, 'dimg') : seen && text && !helped ? '<div class="dhelp">' + esc(c.back) + '</div>' : '';
+      wrap.querySelector('.dfb').innerHTML = '<div class="glass card dres ' + (ok ? 'ok' : 'no') + '">' + '<div class="grow"><b>' + (verdict === 'right' ? 'Right' : verdict === 'close' ? 'Right, spelled ' + esc(c.front) : esc(c.front)) + '</b>' + (!ok && said ? '<small>You ' + (pick ? 'picked ' : 'typed ') + esc(said) + '</small>' : '') + '</div>' + (!ok && !pick && said ? '<button class="btn small" data-knew>I was right</button>' : '') + rest + '</div>';
+      if (words && words.isConnected) words.remove();
+      var grade = ok ? (pick || helped || verdict === 'close' ? 2 : 3) : 1; // picking from a list, or with the description open, is easier than recalling, so it counts for a little less
       var kn = wrap.querySelector('[data-knew]'); if (kn) kn.onclick = function () { grade = 3; next(); };
       p.footer('Next', true, next); E.haptic(ok ? 'success' : 'error');
       var gone = false; function next() { if (gone) return; gone = true; p.record(entry, grade >= 2, grade); p.advance(); }
@@ -356,7 +360,7 @@
       return;
     }
     var inp = wrap.querySelector('input');
-    function check() { if (done) return; inp.readOnly = true; inp.blur(); settle(L.typedName(c.front, inp.value), inp.value.trim()); }
+    function check() { if (done) return; inp.readOnly = true; inp.blur(); settle(L.typedName(c.front, inp.value, c.also), inp.value.trim()); }
     function foot() { if (!done) p.footer(inp.value.trim() ? 'Check' : 'I don\'t know', true, check); }
     inp.addEventListener('input', foot); foot();
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && inp.value.trim()) { e.preventDefault(); e.stopPropagation(); check(); } });

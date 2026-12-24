@@ -8,7 +8,7 @@ def build(c):
     # ---------------------------------------------------------------- 1
     trip = S("trip", "The heater and the hair dryer together. Click. Dark.", "A heater and a hair dryer plugged into one circuit. The breaker trips.",
         [outlet("o", 60, 120), rectc("ht", 170, 70, 84, 50, 'amber', 8), t("lh", 170, 115, "Heater", None, 14), rectc("hd", 170, 170, 70, 26, 'coral', 10), t("ld", 170, 204, "Hair dryer", None, 14), line("w1", "M88 100H128", 'coral', 4), line("w2", "M88 140Q110 170 134 170", 'coral', 4), rectc("bk", 286, 120, 44, 84, 'slate', 8), rectc("sw", 286, 102, 20, 32, 'mint', 5), t("lb", 286, 186, "Breaker", None, 14)],
-        F("Each one alone is fine. Together, half the house goes dark.", {"sw": {"y": 138}, "ht": {"o": .4}, "hd": {"o": .4}}),
+        F("Each one alone is fine. Together, the whole room goes dark.", {"sw": {"y": 138}, "ht": {"o": .4}, "hd": {"o": .4}}),
         F("Nothing is broken. A switch called a **circuit breaker** just did its job. What job is that?"))
     heat = S("heat", "Wires are like water pipes", "A wire carrying more and more current gets hot.",
         [line("w", "M20 120H320", 'slate', 20), flow("f", 34, 120, [270, 0], 'amber', dot=True, count=3), line("hw", "M20 120H320", 'coral', 26, o=0), t("a", 170, 80, "Current, in amps", 'amber'), t("b", 170, 170, "Wire in the wall", 'slate'), flame("fl", 170, 206, .9, 'coral', o=0)],

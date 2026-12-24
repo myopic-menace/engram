@@ -9,7 +9,7 @@ def build(c):
     clear = S("clear", "The clearest stream you've ever seen", "A clear mountain stream with a cup beside it.",
         [blob("bk", [(-20, 260), (-20, 170), (80, 150), (200, 170), (360, 140), (360, 260)], 'slate'), path("st", "M-10 196Q90 176 190 196T350 186V226Q250 240 170 224T-10 232Z", 'mint'), path("cp", "M246 118H290L282 160H254Z", 'white'), t("n", 130, 80, "Cold, clear, no smell")],
         F("It runs over clean stones, ice cold. You can see every pebble. Your bottle is empty."),
-        F("Three days later, you can't get off the toilet. What was in it?", {"n": {"text": "What was in it?"}}))
+        F("Ten days later, you can't get off the toilet. What was in it?", {"n": {"text": "What was in it?"}}))
     germs = S("germs", "Too small to see", "A magnified drop of clear water with parasites, bacteria and viruses.",
         [ball("dr", 170, 128, 100, 'sky', o=.28), ball("p1", 128, 96, 17, 'amber', o=0), ball("p2", 214, 158, 17, 'amber', o=0), dots("b", 0, [104, 80, 130, 100], 'coral', 6, 12), dots("v", 0, [100, 70, 140, 110], 'lav', 2.5, 22), t("n", 170, 248, "One clear drop", None, 14)],
         F("Upstream, a deer or a hiker used the bathroom. What they left behind is far too small to see."),

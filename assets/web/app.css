@@ -1234,3 +1234,9 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
   .seg button { min-width: 38px; padding: 6px 5px; font-size: 13.5px; } .set { gap: 8px; }
   .cstats b { font-size: 24px; line-height: 32px; } .statgrid b.long { font-size: 18px; }
 }
+/* flashcards asked from the picture, and the card's other half after an answer */
+.dask.seen { padding: 14px; } .dask.seen .dimg { display: block; margin: 0 auto; min-height: 0; max-height: 36vh; } .dask .hintbtn { margin-top: 12px; }
+.dhelp { font-size: 17px; line-height: 1.45; color: var(--sk-soft); white-space: pre-line; overflow-wrap: anywhere; } .dask .dhelp { margin-top: 12px; }
+.dres { flex-wrap: wrap; } .dres .dimg, .dres .dhelp { flex: 1 1 100%; min-height: 0; max-height: 34vh; } .dres .dhelp { max-height: none; }
+.rock.withpic { width: 60%; left: 20%; padding: 12px; border-radius: 26px 32px 28px 34px; } .rockpic { display: block; margin: 0 auto; max-width: 100%; max-height: 22vh; object-fit: contain; border-radius: 16px; }
+@media (max-height: 700px) { .dask.seen .dimg { max-height: 23vh; } .digbox svg { max-height: 104px; } }

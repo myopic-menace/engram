@@ -281,7 +281,7 @@ public class MainActivity extends Activity {
             return store.importZip(tmp);
         } catch (Exception e) {
             JSONObject o = new JSONObject();
-            try { o.put("ok", false); o.put("error", "Could not read the file: " + e.getMessage()); } catch (Exception ignored) { }
+            try { o.put("ok", false); o.put("error", "Couldn't read the file: " + CourseStore.why(e)); } catch (Exception ignored) { }
             return o;
         } finally {
             tmp.delete();
@@ -373,7 +373,7 @@ public class MainActivity extends Activity {
 
     private static String err(Exception e) {
         JSONObject o = new JSONObject();
-        try { o.put("ok", false); o.put("error", e.getMessage() != null ? e.getMessage() : e.toString()); } catch (Exception ignored) { }
+        try { o.put("ok", false); o.put("error", CourseStore.why(e)); } catch (Exception ignored) { }
         return o.toString();
     }
 
@@ -524,7 +524,7 @@ public class MainActivity extends Activity {
         final Context ctx = this;
         JSONObject o = new JSONObject();
         switch (method) {
-            case "getState": o.put("state", store.readState()); return o.toString();
+            case "getState": { String s = store.readState(); o.put("state", s); if (s == null && store.lostState()) o.put("lost", true); return o.toString(); }
             case "saveState": store.writeState(a.getString("state")); return "{\"ok\":true}";
             case "listCourses": o.put("courses", store.list()); return o.toString();
             case "deleteCourse": o.put("ok", store.delete(a.getString("id"))); return o.toString();

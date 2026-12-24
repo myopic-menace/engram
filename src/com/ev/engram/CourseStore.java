@@ -61,6 +61,14 @@ public final class CourseStore {
         return readValid(bak);
     }
 
+    /** True when there was progress here once and none of it can be read (not on a first start). */
+    public synchronized boolean lostState() {
+        String[] names = root.list();
+        if (readValid(new File(root, "state.json")) != null || readValid(new File(root, "state.bak")) != null || names == null) return false;
+        for (String n : names) if (n.equals("state.bak") || n.startsWith("state.corrupt-")) return true;
+        return false;
+    }
+
     private static String readValid(File f) {
         if (!f.isFile()) return null;
         try {
@@ -276,7 +284,7 @@ public final class CourseStore {
         } catch (ZipException e) {
             fail(res, "That file isn't a valid zip.");
         } catch (Exception e) {
-            fail(res, "Import failed: " + e.getMessage());
+            fail(res, "Import failed: " + why(e));
         } finally {
             if (tmp != null) deleteTree(tmp);
         }
@@ -502,6 +510,10 @@ public final class CourseStore {
     }
 
     /* ---------------- Utils ---------------- */
+    static boolean full(Throwable e) { return String.valueOf(e).contains("ENOSPC") || String.valueOf(e).contains("No space left"); }
+    /** What went wrong, in words for a person. */
+    static String why(Throwable e) { return full(e) ? "this device is full. Free up some space and try again." : e.getMessage() != null ? e.getMessage() : e.toString(); }
+
     public static byte[] readAll(InputStream in) throws IOException {
         try (InputStream i = in) {
             ByteArrayOutputStream bo = new ByteArrayOutputStream();

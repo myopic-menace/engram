@@ -8,7 +8,7 @@ def build(c):
     # ---------------------------------------------------------------- 1
     two = S("two", "Two shelters, one freezing night", "A large shelter and a tiny one, each with a person inside.",
         [poly("bg", [(20, 214), (110, 60), (200, 214)], 'leaf'), hole("bi", pts([(50, 214), (110, 106), (170, 214)])), person("p", 116, 214, .62, lying=True), poly("sm", [(222, 214), (274, 150), (326, 214)], 'leaf'), hole("si", pts([(238, 214), (274, 172), (310, 214)])), person("q", 280, 212, .5, lying=True), t("a", 110, 238, "Room to stand", None, 14), t("b", 274, 238, "Barely fits", None, 14)],
-        F("Both are made of branches and leaves. One took four hours and you can stand up in it. In the other you can hardly turn over."),
+        F("Both are made of branches and leaves. One took four hours and you can stand up in it. The other took two, and you can hardly turn over in it."),
         F("It's going to be 30 degrees tonight. You have no sleeping bag. Which one do you want?"))
     air = S("air", "You are the heater", "A person warming the air of a big space and of a small space.",
         [rect("b", 24, 50, 140, 150, 'slate', 14, o=.5), rect("s", 206, 124, 112, 76, 'slate', 14, o=.5), person("p", 98, 196, .72, lying=True), person("q", 266, 196, .72, lying=True), dots("d1", 6, [36, 62, 116, 90], 'amber', 5, 14), dots("d2", 14, [214, 132, 96, 36], 'amber', 5, 14), t("a", 94, 228, "Heat spreads thin", 'sky', 14), t("c", 262, 228, "Heat stays close", 'amber', 14)],
@@ -33,7 +33,7 @@ def build(c):
         P(C("fire-in", "Can you light a small fire inside a leaf shelter?", ["No, it burns and it fills with smoke", "Yes, if it's really small", "Yes, near the door"], "Dry leaves all around you: one spark is enough.")),
         P(TF("heater", "In a shelter without a fire, all the warmth comes from your own body.", True, "That's why the space has to be small.")),
     ], [("hut-size", "How big should an emergency shelter be?", "Just **big enough to lie in**. Your body is the only heater."),
-        ("hut-first", "What do you build first: roof or bed?", "The **bed**. The ground steals heat fastest.")])
+        ("hut-first", "A leaf shelter on a dry evening. What do you build first: roof or bed?", "The **bed**. The ground steals heat fastest.")])
 
     # ---------------------------------------------------------------- 2
     spot = S("spot", "A flat spot, right by the creek", "A valley with a tent by a creek, a dead tree, and a slope.",

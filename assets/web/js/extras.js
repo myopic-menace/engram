@@ -112,7 +112,7 @@
     Object.keys(S.srs).forEach(function (k) {
       if (k.split('|')[0] !== cid) return;
       var it = S.srs[k]; if (it.suspended || (live && !used(k))) return;
-      items++;
+      if (!L.isNew(it)) items++;
       if (it.due <= wk) due7++;
       if (!L.isNew(it)) { rsum += L.retrievability(it, today); rn++; }
     });

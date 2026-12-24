@@ -58,10 +58,12 @@
   ];
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /** Pure: the three quests for a day key. */
-  F.questsFor = function (k) { return POOL.map(function (g, i) { return g[hash(k + ':' + i) % g.length]; }); };
+  F.questsFor = function (k, due) { // due: reviews waiting when the day began; without enough of them no quest asks for reviews
+    return POOL.map(function (g, i) { var ok = due == null ? g : g.filter(function (q) { return !(due < ({ review10: 10, quick: 1, clear: 1 }[q.id] || 0)); }); return ok[hash(k + ':' + i) % ok.length]; });
+  };
   function quests() {
     var d = dayRec(today());
-    return F.questsFor(today()).map(function (q) { var v = Math.min(q.goal, q.v(d)); return { id: q.id, text: q.text, goal: q.goal, v: v, done: v >= q.goal }; });
+    return F.questsFor(today(), E.day().dueStart).map(function (q) { var v = Math.min(q.goal, q.v(d)); return { id: q.id, text: q.text, goal: q.goal, v: v, done: v >= q.goal }; });
   }
   F.quests = quests;
   function checkQuests() {
@@ -90,13 +92,17 @@
   F.gapDays = gapDays;
 
   /* ================= Today additions ================= */
+  function quickSays(learned) { // what startQuick will really bring
+    var due = dueNow(), n = Math.min(5, due || learned), one = n === 1;
+    return due ? n + ' quick review' + (one ? '' : 's') + (due > 5 ? ', most at risk first' : '') : n + ' quick question' + (one ? '' : 's') + ' from things you\'ve learned';
+  }
   var todayView = VIEWS.today;
   VIEWS.today = function () {
     var html = todayView.apply(this, arguments);
     if (!Object.keys(C()).length) return html;
-    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).some(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); });
-    if (gap >= 2) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
-    if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + (dueNow() ? '5 quick reviews, most at risk first' : '5 quick questions from things you\'ve learned') + '</div></div>' + ic('play', 18) + '</button>';
+    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).filter(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); }).length;
+    if (gap >= 2 && learned) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
+    if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + quickSays(learned) + '</div></div>' + ic('play', 18) + '</button>';
     var at = html.indexOf('<div class="kicker">');
     html = at < 0 ? html + top : html.slice(0, at) + top + html.slice(at);
     var qc = questCard(), at2 = html.indexOf('<div class="kicker">This week');
@@ -115,8 +121,9 @@
       var d = F.parseDay(k), dowi = (d.getDay() + 6) % 7, p = F.pointsOf(S.days[k]);
       if (dowi === 0) { if (d.getMonth() !== lastM && d.getDate() <= 7 && col < 49) { // a name needs four weeks of room
         months += '<span style="grid-column:' + (col + 1) + '">' + d.toLocaleDateString(undefined, { month: 'short' }) + '</span>'; lastM = d.getMonth(); } col++; }
-      var lv = !p ? 0 : p < 40 ? 1 : p < 100 ? 2 : p < 180 ? 3 : 4;
-      if (p) { days++; if (p > best) { best = p; bestK = k; } }
+      var did = active(S.days[k]); // the streak counts every day you did something, points or not
+      var lv = !did && !p ? 0 : p < 40 ? 1 : p < 100 ? 2 : p < 180 ? 3 : 4;
+      if (did || p) { days++; if (p > best) { best = p; bestK = k; } }
       cells += '<i class="l' + lv + (S.pauses[k] && !p ? ' rest' : '') + (k === t ? ' now' : '') + '" style="grid-column:' + col + ';grid-row:' + (dowi + 1) + '" title="' + k + ' · ' + p + ' pts"></i>';
       k = addDays(k, 1);
     }

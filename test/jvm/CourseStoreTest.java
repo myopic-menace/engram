@@ -71,6 +71,7 @@ public class CourseStoreTest {
         Files.write(new File(root, "state.json").toPath(), "{\"v\":1".getBytes());
         check("{\"v\":10}".equals(s.readState()), "corrupt state falls back to bak: " + s.readState());
         check(root.list((d, n) -> n.startsWith("state.corrupt-")).length == 1, "corrupt copy kept");
+        check(!s.lostState(), "a recovered save is not a lost one");
         s.writeState("{\"v\":12}"); check("{\"v\":12}".equals(s.readState()), "state writable after recovery");
         // 10. interrupted import is repaired on next start
         File c = s.coursesDir();

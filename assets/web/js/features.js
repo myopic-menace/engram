@@ -76,7 +76,7 @@
   /* ================= Weak spots ================= */
   function weakKeys() {
     var s = st(), used = E.inUse();
-    return Object.keys(s.miss).filter(function (k) { return s.miss[k] > 0 && !(s.srs[k] && s.srs[k].suspended) && used(k); }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
+    return Object.keys(s.miss).filter(function (k) { return s.miss[k] > 1 && /* one miss isn't a habit */ !(s.srs[k] && s.srs[k].suspended) && used(k); }).sort(function (a, b) { return s.miss[b] - s.miss[a]; });
   }
   E.weakKeys = weakKeys;
   function weakLessons() {
@@ -192,7 +192,7 @@
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0, used = E.inUse();
     Object.keys(s.srs).forEach(function (k) {
-      var cid = k.split('|')[0], it = s.srs[k]; if (it.suspended || !used(k)) return; total++;
+      var cid = k.split('|')[0], it = s.srs[k]; if (it.suspended || !used(k)) return; if (!L.isNew(it)) total++; // a card never seen isn't in memory yet
       var off = it.due <= today ? 0 : L.daysBetween(today, it.due);
       if (off === 0) counts[cid] = (counts[cid] || 0) + 1;
       if (off < 7) fc[off]++;
@@ -205,7 +205,7 @@
       return '<div class="col"><div class="n">' + (n || '') + '</div><div class="b alt' + (n ? '' : ' zero') + (j === 0 ? ' today' : '') + '" style="height:' + Math.max(4, n / max * 100) + '%"></div><div class="d">' + (j === 0 ? 'now' : names[dow]) + '</div></div>';
     }).join('') + '</div></div>';
     var weak = weakKeys(), wl = weakLessons();
-    html += '<div class="kicker">Weak spots</div><div class="glass card"><div class="row"><div class="cicon" style="--cacc:var(--lav)">' + ic('target', 26) + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (weak.length ? weak.length + ' item' + (weak.length > 1 ? 's' : '') + ' you keep missing' : 'No weak spots') + '</div><div class="muted small">' + (weak.length ? 'Extra practice. It doesn\'t change the review schedule.' : 'Anything you miss shows up here for extra practice.') + '</div></div></div>' +
+    html += '<div class="kicker">Weak spots</div><div class="glass card"><div class="row"><div class="cicon" style="--cacc:var(--lav)">' + ic('target', 26) + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (weak.length ? weak.length + ' item' + (weak.length > 1 ? 's' : '') + ' you keep missing' : 'No weak spots') + '</div><div class="muted small">' + (weak.length ? 'Extra practice. It doesn\'t change the review schedule.' : 'Anything you miss more than once shows up here for extra practice.') + '</div></div></div>' +
       (weak.length ? '<button class="btn block" style="margin-top:14px" data-act="weak">' + ic('play', 16) + 'Practice ' + Math.min(10, weak.length) + '</button>' : '') +
       wl.map(function (w) { var info = E.lessonInfo(w.cid, w.lid); return '<button class="planrow" style="margin-top:10px" data-play="' + esc(w.cid) + '|' + esc(w.lid) + '"><span class="pnum">' + w.n + '</span><span class="grow"><b>Redo: ' + esc(info.lesson.title) + '</b><small>' + esc(cs[w.cid].title) + ' · most misses come from here</small></span>' + ic('play', 14) + '</button>'; }).join('') + '</div>';
     var cids = Object.keys(counts);
