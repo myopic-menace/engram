@@ -40,7 +40,7 @@ def speedometer(C):
               readouts=[{"label": "average speed", "expr": "20+5*h", "digits": 1, "unit": "ft/s"}], goal={"expr": "20+5*h", "below": 20.6, "text": "Within 0.6 of 20"},
               explain="As the two points come together, the line settles onto the curve's own direction at t = 2. Its slope there is 20.")
     rule = cloze("rule", "Speed at an instant is a {{limit}}: the number that {{average}} speeds close in on as the stretch of time shrinks toward {{zero}}.", ["total", "one"], "Never 0 ÷ 0. Always a real stretch, getting shorter.")
-    back = choice("answer", "What does a speedometer tell you?", ["The number your average speed closes in on over shorter and shorter moments", "Your average speed since you set off", "The distance covered in zero seconds"], "It measures over a very short moment, close enough to the limit.",
+    back = choice("answer", "What does a speedometer tell you?", ["What your average speed closes in on over shorter and shorter moments", "Your average speed over the whole time since you set off", "The distance you cover in exactly zero seconds of driving"], "It measures over a very short moment, close enough to the limit.",
                   ["That's the trip computer's average.", "In zero seconds you cover nothing. The limit avoids ever dividing by zero."], label="Back to the dashboard", review=False)
     pool = last(
         inp("p1", "A cyclist rides 90 feet in 3 seconds. What is the average speed?", 30, "90 ÷ 3 = 30.", unit="feet per second"),
@@ -140,7 +140,7 @@ def landing(C):
                 [("A number in front just waits: 7x² is seven times as steep as x². So 7 × 2x = **14x**.", 1), ("5x is a line with slope **5**.", 2), ("9 never changes, so its slope is **0**. Lifting a whole curve 9 higher doesn't make it any steeper.", 3),
                  ("Then add the pieces: **14x + 5**.", 4)], x=140, sign="→")
     q3 = inp("poly", "Find the derivative of 3x² + 4x + 10.", "6x + 4", "3 × 2x = 6x, then 4, and the 10 drops out.", math=True, mistakes=[{"answer": "6x + 14", "feedback": "The 10 never changes, so its slope is 0."}, {"answer": "3x + 4", "feedback": "Bring the 2 down: 3 × 2 = 6."}])
-    q4 = choice("const", "Why does the + 10 vanish from a derivative?", ["Raising a whole curve by 10 doesn't change its steepness", "10 is too small to matter", "Because 10 isn't a square"], "A slope compares heights, and both move up by the same 10.", ["+ 1,000,000 would vanish too.", "Any plain number vanishes, whatever it is."], review=False)
+    q4 = choice("const", "Why does the + 10 vanish from a derivative?", ["Lifting a curve doesn't make it steeper", "10 is too small to matter for the slope", "Only squares and cubes have derivatives"], "A slope compares heights, and both move up by the same 10.", ["+ 1,000,000 would vanish too.", "Any plain number vanishes, whatever it is."], review=False)
     v = working("ball", "How fast is the ball?", "Working: h = 64t − 16t squared, so its speed is 64 − 32t. At 0 seconds that is 64, at 2 seconds 0, and at 4 seconds −64.", "h = 64t − 16t^2",
                 [("speed", "64 − 32t"), ("t = 0", "64"), ("t = 2", "0"), ("t = 4", "64 − 128 = −64")],
                 [("Take the derivative of the height: 64 − 16 × 2t. The ball's speed is **64 − 32t**.", 1), ("At the start it's 64 feet a second, as thrown. At t = 2 it's **0**: the top, where it hangs for an instant.", 3),
@@ -191,7 +191,7 @@ def box(C):
     k.frame("Plot the volume. It isn't a parabola, so “halfway between the roots” won't find the top.")
     k.frame("But look at the slope. Climbing, it's positive. Coming down, it's negative.", show("up", "dn", "ut", "dt"))
     k.frame("In between, right at the top, it has to be **zero**. So to find a top, find where the **derivative is 0**.", show("fl", "tp", "ft"))
-    q2 = choice("flat", "Why is the slope zero at the top of a smooth hill?", ["The curve stops rising and hasn't started falling", "The height there is zero", "The curve is steepest there"], "Positive before, negative after, so zero in between.", ["The height is at its greatest. It's the slope that is 0.", "It's the flattest spot."])
+    q2 = choice("flat", "Why is the slope zero at the top of a smooth hill?", ["It has stopped rising but isn't falling yet", "The height of the curve is zero there", "The curve is at its very steepest there"], "Positive before, negative after, so zero in between.", ["The height is at its greatest. It's the slope that is 0.", "It's the flattest spot."])
     w = working("solve", "Find it exactly", "Working: V = 144x − 48x squared + 4x cubed. Its derivative is 144 − 96x + 12x squared, which factors into 12 times (x − 2)(x − 6), and is zero at 2 and 6.", "V = 144x − 48x^2 + 4x^3",
                 [("slope", "144 − 96x + 12x^2"), ("", "12(x − 2)(x − 6)"), ("x", "2 or 6")],
                 [("Multiply V out: (12 − 2x)² is 144 − 48x + 4x², and times x gives this.", 0), ("Power rule, piece by piece: **144 − 96x + 12x²**.", 1), ("That factors into 12(x − 2)(x − 6). Check: (x − 2)(x − 6) = x² − 8x + 12, and 12 times that matches.", 2),
@@ -258,11 +258,11 @@ def raise_price(C):
     pool = last(
         inp("p1", "A rectangle is 5 by 8. Only the 5 side is growing, by 1 a second. How fast is the area growing?", 8, "1 × 8 = 8: one strip, 8 long."),
         inp("p2", "f = 3, f′ = 2, g = 5, g′ = 4. How fast is f × g changing?", 22, "2 × 5 + 3 × 4 = 10 + 12."),
-        choice("p3", "A farm's harvest is acres × bushels per acre. Acres are shrinking, yield is rising. The harvest…", ["could go either way: compare the two strips", "must shrink", "must grow"], "One strip is lost and one gained.", ["A rising yield might more than make up for it.", "Losing enough land would outweigh the better yield."]),
+        choice("p3", "A farm's harvest is acres × bushels per acre. Acres are shrinking, yield is rising. The harvest…", ["could go either way", "must shrink", "must grow"], "One strip is lost and one gained.", ["A rising yield might more than make up for it.", "Losing enough land would outweigh the better yield."]),
         tf("p4", "The derivative of f × g is f′ × g′.", False, "x × x would then have slope 1 × 1 = 1, but the slope of x² is 2x."),
         inp("p5", "You earn \\$20 an hour for 40 hours. Your rate rises \\$1 a year and your hours stay the same. How much more do you earn each week, each year?", 40, "1 × 40 + 20 × 0.", unit="dollars"),
         inp("p6", "A square's sides are 10 and each grows by 1 a second. How fast is its area growing?", 20, "1 × 10 + 10 × 1. It's 2x with x = 10."),
-        choice("p7", "Why can you ignore the little corner between the strips?", ["It's a tiny change times a tiny change, so it vanishes first", "It's always negative", "It belongs to someone else's rectangle"], "0.01 × 0.01 is only 0.0001.", ["Its sign doesn't matter. Its size does.", "It's real, just far too small to count in the limit."]))
+        choice("p7", "Why can you ignore the little corner between the strips?", ["It's a tiny change times a tiny change", "It's always negative, so it cancels", "It isn't part of the new rectangle"], "0.01 × 0.01 is only 0.0001.", ["Its sign doesn't matter. Its size does.", "It's real, just far too small to count in the limit."]))
     C.lesson("raise-price", "Does raising the price bring in more?", 9, "☕", "After this you can find how fast a product changes when both its parts are changing.",
              [p, s, q1, q2, w_, q3, v, q4, q5, rule, back] + pool,
              cards=[("product-rule", "What is the product rule?", "**(f × g)′ = f′ × g + f × g′.** Picture a rectangle: each side's growth adds a strip as long as the other side."),
@@ -340,7 +340,7 @@ def natural(C):
     s.frame("Monthly gives \\$2.61, daily \\$2.71. More often always helps, but by less and less.", show(t[3], t[4]))
     s.frame("Every second: \\$2.718. It's closing in on a limit: 2.71828… The number is called **e**. Even paid nonstop, \\$1 can't pass \\$2.72.", mg(show(t[5]), {"r": {"text": "the limit: e ≈ 2.718"}}))
     q1 = inp("twice", "\\$100 at 100% a year, paid as 50% twice a year. How much after one year?", 225, "100 → 150 → 225.", unit="dollars", mistakes=[{"answer": 200, "feedback": "The second 50% is taken on \\$150, not \\$100."}])
-    q2 = choice("limit-e", "Paying interest more and more often makes the total…", ["close in on a limit, about 2.718 times", "grow without limit", "stay exactly double"], "Each split helps less than the last.", ["Each step up adds less than the one before, and the total settles.", "Interest on interest adds a bit more than double."], review=False)
+    q2 = choice("limit-e", "Paying interest more and more often makes the total…", ["close in on about 2.718 times", "grow and grow without any limit", "stay at exactly double"], "Each split helps less than the last.", ["Each step up adds less than the one before, and the total settles.", "Interest on interest adds a bit more than double."], review=False)
     sl = Scene("own", "Its own slope", "A graph of e to the x. At height 1 its slope is 1, at height 2 its slope is 2, and at height 4 its slope is 4.")
     X, Y = sl.axes("a", (0, 2), (0, 8), (0, .5, 1, 1.5, 2), range(0, 9, 2), xname="x", yname="height", xfmt=lambda v: str(v))
     E_ = math.exp
@@ -365,7 +365,7 @@ def natural(C):
     r.frame("Asking “what power of e gives 2?” is a logarithm. It's written **ln**, the natural log: ln 2 ≈ 0.69.")
     q5 = choice("ln", "What does ln 10 ask?", ["What power of e makes 10?", "What is e times 10?", "How many tens make e?"], "It's a logarithm that counts in e's instead of tens. ln 10 ≈ 2.3.", ["A logarithm finds a power, not a product.", "It's the other way around: how many e's, multiplied, make 10."])
     g = graph("steps", "The dots show \\$1 at 100% interest, split into n payments. The line is e. **Split it enough times to pass \\$2.70.**", x=[-8, 128], y=[1.85, 2.85], gridX=20, gridY=0.2, xLabel="payments", yLabel="dollars",
-              params=[{"name": "n", "label": "payments", "min": 1, "max": 120, "value": 2, "step": 1, "digits": 0}], plots=[{"name": "c", "expr": "(1+1/x)^x", "color": MINT, "domain": ["1", "128"]}, {"expr": "e", "color": AMBER, "dashed": True}],
+              params=[{"name": "n", "label": "splits", "min": 1, "max": 120, "value": 2, "step": 1, "digits": 0}], plots=[{"name": "c", "expr": "(1+1/x)^x", "color": MINT, "domain": ["1", "128"]}, {"expr": "e", "color": AMBER, "dashed": True}],
               points=[{"x": "n", "y": "c(n)", "color": AMBER, "drag": "n"}], readouts=[{"label": "$1 becomes", "expr": "c(n)", "digits": 3}], goal={"expr": "c(n)", "above": 2.7, "text": "Pass 2.70"},
               explain="It takes about 74 payments to pass 2.70. Going on forever only reaches 2.718…")
     rule = cloze("rule", "{{e}} ≈ 2.718 is what nonstop 100% growth turns 1 into. The function $e^{x}$ is its own {{derivative}}: it always grows as fast as it is {{big}}.", ["π", "old"], "The more there is, the faster it grows.")
