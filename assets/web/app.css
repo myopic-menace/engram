@@ -619,7 +619,7 @@ html.shape-tile .node .disc { border-radius: 22%; } html.shape-shield .node .dis
 .lcover.big .lglyph { font-size: 48px; } .lglyph img { width: 44px; height: 44px; border-radius: 10px; }
 .lring { position: relative; display: inline-grid; place-items: center; border-radius: 50%; flex: none; }
 .lring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; }
-.lring b { position: relative; font-size: 12px; font-weight: 750; } .lring b small { font-size: 8px; opacity: .7; }
+.lring b { position: relative; font-size: 12px; font-weight: 750; } .lring b small { font-size: 9.5px; opacity: .7; }
 .lgrid { display: grid; grid-template-columns: 1fr 1fr; }
 .lcard { position: relative; display: flex; flex-direction: column; }
 .lcard .lring-at { position: absolute; top: 14px; right: 14px; }
@@ -1227,3 +1227,10 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
 @media (min-width: 1160px) { #app .view { padding-left: calc(50% - 560px); padding-right: calc(50% - 560px); } }
 /* 2.24: a photo inside a question fits the screen and leaves room for the answers */
 .prompt img { display: block; max-width: 100%; max-height: min(240px, 32vh); margin: 0 auto 14px; border-radius: 16px; }
+/* 2.32.3 looks check: small phones and long numbers */
+.statgrid b.long { font-size: 22px; line-height: 32px; }
+@media (max-width: 359px) {
+  .lcard .lcover { place-items: center start; padding-left: 14px; }
+  .seg button { min-width: 38px; padding: 6px 5px; font-size: 13.5px; } .set { gap: 8px; }
+  .cstats b { font-size: 24px; line-height: 32px; } .statgrid b.long { font-size: 18px; }
+}

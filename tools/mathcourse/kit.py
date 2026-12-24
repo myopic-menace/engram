@@ -236,7 +236,7 @@ class Scene:
             if v == yr[0] == 0 and xr[0] == 0: continue          # one 0 at the corner is enough
             if yl is None or v in yl: s.text("%sy%d" % (p, i), x0 - 7, Y(v) + size * .35, yfmt(v), size, anchor="end")
         if xname: s.text(p + "xn", (x0 + x1) / 2, y0 + 34, xname, size + 1, "mint")
-        if yname: s.add(p + "yn", "text", x=13, y=(y0 + y1) / 2, text=yname, size=size + 1, color="mint", rot=-90)
+        if yname: s.add(p + "yn", "text", x=16, y=(y0 + y1) / 2, text=yname, size=size + 1, color="mint", rot=-90)
         return X, Y
 
     # ---- frames

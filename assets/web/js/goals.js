@@ -113,13 +113,14 @@
     var cells = '', k = F.dayKey(start), days = 0, best = 0, bestK = null, months = '', lastM = -1, col = 0;
     while (k <= t) {
       var d = F.parseDay(k), dowi = (d.getDay() + 6) % 7, p = F.pointsOf(S.days[k]);
-      if (dowi === 0) { if (d.getMonth() !== lastM && d.getDate() <= 7) { months += '<span style="grid-column:' + (col + 1) + '">' + d.toLocaleDateString(undefined, { month: 'short' }) + '</span>'; lastM = d.getMonth(); } col++; }
+      if (dowi === 0) { if (d.getMonth() !== lastM && d.getDate() <= 7 && col < 49) { // a name needs four weeks of room
+        months += '<span style="grid-column:' + (col + 1) + '">' + d.toLocaleDateString(undefined, { month: 'short' }) + '</span>'; lastM = d.getMonth(); } col++; }
       var lv = !p ? 0 : p < 40 ? 1 : p < 100 ? 2 : p < 180 ? 3 : 4;
       if (p) { days++; if (p > best) { best = p; bestK = k; } }
       cells += '<i class="l' + lv + (S.pauses[k] && !p ? ' rest' : '') + (k === t ? ' now' : '') + '" style="grid-column:' + col + ';grid-row:' + (dowi + 1) + '" title="' + k + ' · ' + p + ' pts"></i>';
       k = addDays(k, 1);
     }
-    return '<div class="kicker">Your year</div><div class="glass card yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',1fr)">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',1fr)">' + cells + '</div></div>' +
+    return '<div class="kicker">Your year</div><div class="glass card yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + cells + '</div></div>' +
       '<div class="row small" style="margin-top:10px;gap:10px"><span class="grow muted">' + days + ' study day' + (days === 1 ? '' : 's') + ' in the last year' + (bestK ? ' · best day ' + best + ' pts' : '') + '</span><span class="hkey"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div></div>';
   }
   var statsView = VIEWS.stats;
@@ -146,11 +147,11 @@
     return out;
   };
   function recapSheet(wk) {
-    var w = F.weekSummary(wk), acc = w.answered ? Math.round(w.correct / w.answered * 100) : 0;
+    var w = F.weekSummary(wk), acc = w.answered ? Math.round(w.correct / w.answered * 100) + '%' : '—';
     var d0 = F.parseDay(wk), d6 = F.parseDay(addDays(wk, 6)), fmt = function (d) { return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
     var stat = function (v, l) { return '<div class="glass stat"><b>' + v + '</b><span>' + l + '</span></div>'; };
     var html = '<div class="recap"><div class="kicker" style="margin-top:0">Week of ' + fmt(d0) + ' – ' + fmt(d6) + '</div><h3>' + (w.active ? (w.active >= 5 ? 'A strong week' : w.active >= 3 ? 'A solid week' : 'A start') : 'A quiet week') + '</h3>' +
-      '<div class="recapgrid">' + stat(w.pts, 'league points') + stat(w.lessons, 'lessons') + stat(w.reviews, 'reviews') + stat(acc + '%', 'accuracy') + stat(Math.round(w.ms / 60000) + 'm', 'focused') + stat(w.active + '/7', 'days studied') + '</div>' +
+      '<div class="recapgrid">' + stat(w.pts, 'league points') + stat(w.lessons, 'lessons') + stat(w.reviews, 'reviews') + stat(acc, 'accuracy') + stat(E.fmtTime(w.ms), 'focused') + stat(w.active + '/7', 'days studied') + '</div>' +
       '<div class="recaplines">' +
       (w.best ? '<div>' + ic('star', 15) + 'Best day: ' + F.parseDay(w.best.k).toLocaleDateString(undefined, { weekday: 'long' }) + ' · ' + w.best.p + ' pts</div>' : '') +
       '<div>' + ic('trophy', 15) + (w.change > 0 ? 'Promoted to ' + esc(w.div) : w.change < 0 ? 'Moved to ' + esc(w.div) : 'Stayed in ' + esc(w.div)) + '</div>' +

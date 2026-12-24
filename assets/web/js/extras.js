@@ -119,7 +119,7 @@
     var p = S.progress[cid] || {}, weak = null;
     h.allLessons(m).forEach(function (x) { var r = p[x.lesson.id]; if (r && r.done && r.best != null && r.best < 0.85 && (!weak || r.best < weak.best)) weak = { l: x.lesson, best: r.best }; });
     var c = credit(cid);
-    function cell(v, label) { return '<div class="glass"><b>' + v + '</b><span>' + label + '</span></div>'; }
+    function cell(v, label) { return '<div class="glass"><b' + (String(v).length > 5 ? ' class="long"' : '') + '>' + v + '</b><span>' + label + '</span></div>'; }
     var html = '<div class="kicker">Your stats</div><div class="statgrid cstats">' +
       cell(pr.done + '/' + pr.total, 'lessons') + cell(cs.a ? Math.round(cs.c / cs.a * 100) + '%' : '—', 'accuracy') + cell(h.fmtTime ? h.fmtTime(cs.ms) : E.fmtTime(cs.ms), 'time') +
       cell(cs.rv, 'reviews') + cell(items, 'in memory') + cell(rn ? Math.round(rsum / rn * 100) + '%' : '—', 'recall today') + '</div>';

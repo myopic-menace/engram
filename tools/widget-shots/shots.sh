@@ -65,3 +65,6 @@ if ! (cd "$HERE" && mvn -B -Dstage="$S" -Dshots.out="$OUT" test) > "$LOG" 2>&1; 
   echo "✗ widget pictures failed, full log: $LOG" >&2; exit 1
 fi
 echo "✓ $(ls "$OUT"/*.png | wc -l) widget pictures in $OUT"
+# problems.txt: words cut, squeezed or too near the edge at any size and system text size
+if [ -s "$OUT/problems.txt" ]; then cat "$OUT/problems.txt"; exit 1; fi
+echo "✓ nothing is cut or squeezed at any size"

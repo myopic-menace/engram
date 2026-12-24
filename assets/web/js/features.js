@@ -158,7 +158,7 @@
   }
   VIEWS.today = function () {
     var s = st(), today = E.today(), d = s.days[today] || {}, sc = L.score(d, s.settings), streak = L.streak(s.days, today, s.pauses), act = L.active(d), rest = !!s.pauses[today];
-    var html = '<div class="hdr"><div class="grow"><h1>' + h.greeting() + '</h1><div class="sub">' + new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div>' + (diceOptions().length ? '<button class="iconbtn dicebtn" data-act="dice" aria-label="Pick a lesson for me">' + IC.dice + '</button>' : '') + '<button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>' + h.greeting() + '</h1><div class="sub">' + h.dayName() + '</div></div>' + (diceOptions().length ? '<button class="iconbtn dicebtn" data-act="dice" aria-label="Pick a lesson for me">' + IC.dice + '</button>' : '') + '<button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
     // Duskfall 2.0: Today is the one screen with art. The streak is the glass number; the score sits in a frosted card.
     var note = rest ? 'Rest day' : act || !streak ? '' : 'Keep it alive', size = streak < 100 ? 168 : streak < 1000 ? 132 : 104;
     html = '<div class="art" aria-hidden="true"></div>' + html.replace('class="hdr"', 'class="hdr on-art"') +

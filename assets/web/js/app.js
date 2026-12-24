@@ -451,6 +451,8 @@
   var VIEWS = E.VIEWS = {}, BIND = E.BIND = {};
   E._cleanup = [];
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+  /** The day that counts now: at 1 am, with days that start at 4 am, it is still yesterday. */
+  function dayName() { var k = E.today(); return new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
   function weekBars() {
     var today = E.today(), out = [], names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     for (var i = 6; i >= 0; i--) {
@@ -464,7 +466,7 @@
   VIEWS.today = function () {
     var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), st = L.streak(S.days, today, S.pauses), act = L.active(d);
     var ids = Object.keys(COURSES);
-    var html = '<div class="hdr"><div class="grow"><h1>' + greeting() + '</h1><div class="sub">' + new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div><button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>' + greeting() + '</h1><div class="sub">' + dayName() + '</div></div><button class="iconbtn" data-go="settings" aria-label="Settings">' + IC.gear + '</button></div>';
     html += '<div class="hero"><div class="glass"><div class="flame' + (act ? '' : ' cold') + '">' + IC.flame + '</div><div class="stat-big">' + st + '</div><div class="stat-label">day streak' + (act || !st ? '' : ' · keep it alive') + '</div></div>' +
       '<div class="glass tap" data-go="stats"><div class="ring">' + ring(sc.total / 100, 104, 10) + '<div class="val">' + sc.total + '</div></div><div class="tierchip">' + L.tier(sc.total) + '</div></div></div>';
     if (!ids.length) {
@@ -768,13 +770,14 @@
       var s = L.score(x, S.settings).total; best = Math.max(best, s); if (s >= 100) perfect++;
     });
     var wk = 0; for (var i = 0; i < 7; i++) wk += L.score(S.days[L.addDays(today, -i)], S.settings).total;
+    var first = keys.filter(function (k) { return L.active(S.days[k]); }).sort()[0], since = first ? Math.max(1, Math.min(7, L.daysBetween(first, today) + 1)) : 7; // someone new isn't averaged over days before they started
     var completed = Object.keys(COURSES).filter(function (c) { var p = courseProgress(c); return p.total && p.done === p.total; }).length;
     var html = '<div class="hdr"><div class="grow"><h1>Stats</h1><div class="sub">Productivity score & streaks</div></div></div>';
     html += '<div class="glass card"><div class="row"><div class="ring" style="width:110px;height:110px;flex:none">' + ring(sc.total / 100, 110, 11) + '<div class="val">' + sc.total + '</div></div><div class="grow parts">' +
       [['Learn', sc.parts.learn, (S.days[today] && S.days[today].dueStart) || (d && d.reviews) ? 40 : 65], ['Review', sc.parts.review, 25], ['Accuracy', sc.parts.accuracy, 20], ['Focus', sc.parts.focus, 15]].map(function (p) {
         return '<div class="prow"><span>' + p[0] + '</span><div class="bar"><i style="width:' + (p[2] ? Math.round(p[1] / p[2] * 100) : 0) + '%"></i></div><span>' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
       }).join('') + '</div></div><div class="muted small" style="margin-top:6px">Today: <b style="color:var(--text)">' + L.tier(sc.total) + '</b> · goal ' + S.settings.dailyLessons + ' lesson' + (S.settings.dailyLessons > 1 ? 's' : '') + ' and ' + S.settings.focusMinutes + ' focused min</div></div>';
-    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / 7) + '</b><span>7-day avg</span></div>' +
+    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / since) + '</b><span>7-day avg</span></div>' +
       '<div class="glass"><b>' + best + '</b><span>best day</span></div><div class="glass"><b>' + perfect + '</b><span>peak days</span></div><div class="glass"><b>' + (ans ? Math.round(cor / ans * 100) + '%' : '—') + '</b><span>accuracy</span></div>' +
       '<div class="glass"><b>' + lessons + '</b><span>lessons</span></div><div class="glass"><b>' + reviews + '</b><span>reviews</span></div><div class="glass"><b>' + fmtTime(ms) + '</b><span>learning</span></div></div>';
     html += '<div class="kicker">Last 7 days</div><div class="glass card">' + weekBars() + '</div>';
@@ -941,7 +944,7 @@
     Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueOn[today], dueOn: dueOn, next: nx ? nx.lesson.title : '', course: nx ? COURSES[nx.cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
   }
 
-  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
+  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, dayName: dayName, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
 
   /* ================= Errors ================= */
   function reportError(e) {

@@ -379,7 +379,7 @@
     cur.ctl = null;
     window.removeEventListener('message', onPageMessage);
     var body = $('#player .pbody');
-    body.className = 'pbody';
+    body.className = 'pbody'; body.style.paddingBottom = '';
     body.scrollTop = 0;
     if (cur.index >= cur.queue.length && poolOpen()) { nextPool(); setProgress(); }
     if (cur.index >= cur.queue.length) return finish();
@@ -513,6 +513,7 @@
     var fx = $('.fbx', fb); if (fx && s.gloss !== false) E.Vocab.gloss(fx, entry.cid);
     fb.className = 'fb' + (s.predict && !r.correct ? ' neutral' : r.correct ? '' : ' bad');
     requestAnimationFrame(function () { fb.classList.add('on'); });
+    roomAbove(fb, !pic);
     $('#player .pfoot').style.visibility = 'hidden';
     fb.onclick = !chips ? null : function (e) { // one handler at a time: the panel is shared by every question
       var b = e.target.closest('[data-conf]'); if (!b) return;
@@ -526,6 +527,7 @@
       if (mine) { // second half: the same picture, done right
         mine = null; fbAt = Date.now(); pic.show(s.after || {}, 'What really happens', '');
         $('.fbh', fb).textContent = 'What really happens'; var nt = $('.note', fb); if (nt) nt.remove(); if ($('.fbx', fb)) $('.fbx', fb).hidden = false;
+        roomAbove(fb, false);
         fb.classList.remove('bad'); $('.btn.primary', fb).textContent = 'Continue'; return;
       }
       fb.classList.remove('on');
@@ -533,6 +535,17 @@
       cur.checking = false;
       advance();
     };
+  }
+  /* The panel lies over the end of the question: the question gets that much more room to scroll,
+     and the right answer (or what was typed) comes out from behind it by itself. */
+  function roomAbove(fb, show) {
+    var b = $('#player .pbody'); if (!b || b.classList.contains('page-full')) return;
+    var top = innerHeight - fb.offsetHeight; b.style.paddingBottom = Math.max(24, Math.ceil(b.getBoundingClientRect().bottom - top) + 20) + 'px';
+    var at = show && ($('.opt.right', b) || $('input.field, input[type=text], input', b)); if (!at) return;
+    setTimeout(function () { // once the new room is laid out
+      if (!at.isConnected || !fb.classList.contains('on')) return;
+      var hid = at.getBoundingClientRect().bottom + 14 - top; if (hid > 0) b.scrollBy({ top: hid, behavior: E.motionOff() ? 'auto' : 'smooth' });
+    }, 80);
   }
   function advance() {
     E.Audio.stop(); E.closeGloss();
@@ -560,7 +573,7 @@
     setProgress();
     $('#player [data-prev]').style.visibility = 'hidden'; $('#player [data-flag]').style.visibility = 'hidden';
     var body = $('#player .pbody'), left = cur.queue.length - cur.index, total = cur.done + left;
-    body.className = 'pbody'; body.scrollTop = 0;
+    body.className = 'pbody'; body.style.paddingBottom = ''; body.scrollTop = 0;
     body.innerHTML = '<div class="done-wrap step cpwrap"><div class="ring" style="width:120px;height:120px">' + E.ui.ring(cur.done / total, 120, 10) + '<div class="val" style="font-size:22px">' + cur.done + '/' + total + '</div></div>' +
       '<h2>Checkpoint</h2><p>Good place to pause. If you stop here, your place is saved and you\'ll pick up right after this.</p><div class="muted small">About ' + Math.max(1, Math.round(left * 0.5)) + ' min left in this lesson</div></div>';
     E.haptic('tick');
@@ -1224,7 +1237,7 @@
     var sparks = '';
     var cols = ['#86DCCB', '#A8E4F2', '#BFD2FF', '#B3A4E8', '#EFA8C8'];
     for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, r = 70 + (i % 3) * 14; sparks += '<i style="background:' + cols[i % 5] + ';--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (0.15 + i * 0.012).toFixed(3) + 's"></i>'; }
-    var body = $('#player .pbody'); body.className = 'pbody';
+    var body = $('#player .pbody'); body.className = 'pbody'; body.style.paddingBottom = '';
     body.innerHTML = '<div class="done-wrap step"><div class="burst">' + sparks + '<div class="core">' + IC.check + '</div></div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p>' +
       '<div class="done-stats"><div class="glass"><b>' + Math.round(acc * 100) + '%</b><span>accuracy</span></div><div class="glass"><b>' + Math.max(1, Math.round(cur.ms / 60000)) + 'm</b><span>focused</span></div><div class="glass"><b>' + st + '</b><span>day streak</span></div></div>' +
       '<div class="glass card" style="width:100%;max-width:420px;margin-top:12px;display:flex;align-items:center;gap:16px"><div class="ring" style="width:64px;height:64px;flex:none">' + E.ui.ring(sc.total / 100, 64, 7) + '<div class="val" style="font-size:18px">' + sc.total + '</div></div><div style="text-align:left"><div style="font-weight:700">Today\'s score · ' + L.tier(sc.total) + '</div><div class="muted small">' + (sc.total >= 100 ? 'Peak day. Outstanding.' : 'Keep going to raise it') + '</div></div></div></div>';

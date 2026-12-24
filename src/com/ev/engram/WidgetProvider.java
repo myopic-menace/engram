@@ -115,23 +115,41 @@ public class WidgetProvider extends AppWidgetProvider {
         if (due > 0) line = due + (due == 1 ? " review due" : " reviews due");
         else if (!next.isEmpty()) line = "Next: " + next;
         else line = activeToday ? "All done today" : "Tap to learn";
-        // 20dp of room on every side leaves less for the words, so a small widget drops lines from the bottom up
-        // (the whole widget needs 164dp of height), then the title, then shrinks the number; a narrow one drops "day streak".
-        boolean tall = hdp == 0 || hdp >= 164, mid = hdp == 0 || hdp >= 144, title = hdp == 0 || hdp >= 117;
-        v.setViewVisibility(R.id.w_line, tall ? View.VISIBLE : View.GONE);
-        v.setViewVisibility(R.id.w_score, mid ? View.VISIBLE : View.GONE);
-        v.setViewVisibility(R.id.w_title, title ? View.VISIBLE : View.GONE);
-        int need = 32 + 21 * String.valueOf(streak).length() + 61;
-        boolean label = wdp == 0 || wdp - 40 >= need;
         // The words are drawn here, in Jost, and handed over as pictures: a launcher builds a widget's views with a
         // restricted context, which refuses the app's own fonts, so a TextView would fall back to the phone's letters.
         // Each picture carries its words as its description, for TalkBack.
+        // 20dp of room on every side leaves less for the words. They are measured, so a small widget, or a phone set to
+        // larger text, first takes a smaller number (without "day streak" where it is narrow), then drops the title,
+        // the score and the last line when they don't fit, instead of squeezing them.
+        float d = c.getResources().getDisplayMetrics().density;
         int room = (wdp == 0 ? 240 : wdp) - 40;
+        float wide = (room - 32) * d, left = hdp == 0 ? 1e6f : (hdp - 40 + 1) * d;
         String n = String.valueOf(streak);
-        words(c, v, R.id.w_title, "Engram", words(c, "ENGRAM", R.font.jost_medium, 12.5f, 0xFFD6F6F2, .16f, room, 1));
-        words(c, v, R.id.w_streak, n + " day streak", streakRow(c, n, label ? "day streak" : null, hdp == 0 || hdp >= 94 ? 37 : 26));
-        words(c, v, R.id.w_score, score + ", " + tier, words(c, score + " · " + tier, R.font.jost_medium, 14, 0xFFF4F6FA, 0, room, 1));
-        words(c, v, R.id.w_line, line, words(c, line, R.font.jost_regular, 13, 0xFFAEB6CC, 0, room, 2));
+        Bitmap row = null;
+        for (float sp : new float[] { 37, 26, 19, 14 }) {
+            row = streakRow(c, n, "day streak", sp);
+            if (row.getWidth() > wide) row = streakRow(c, n, null, sp);
+            if (row.getWidth() <= wide && row.getHeight() <= left) break;
+        }
+        left -= Math.max(26 * d, row.getHeight()); // the flame beside it is 26dp
+        Bitmap title = oneLine(c, "ENGRAM", 12.5f, 0xFFD6F6F2, .16f, room);
+        Bitmap mark = oneLine(c, score + " · " + tier, 14, 0xFFF4F6FA, 0, room);
+        if (mark == null) mark = words(c, String.valueOf(score), R.font.jost_medium, 14, 0xFFF4F6FA, 0, room, 1);
+        Bitmap last = words(c, line, R.font.jost_regular, 13, 0xFFAEB6CC, 0, room, 2);
+        boolean top = title != null && left >= title.getHeight() + 8 * d;
+        if (top) left -= title.getHeight() + 8 * d;
+        boolean mid = (top || title == null) && left >= mark.getHeight() + 8 * d;
+        if (mid) left -= mark.getHeight() + 8 * d;
+        if (last.getHeight() + d > left) last = words(c, line, R.font.jost_regular, 13, 0xFFAEB6CC, 0, room, 1);
+        boolean low = mid && left >= last.getHeight() + d;
+        v.setViewVisibility(R.id.w_title, top ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_score, mid ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_line, low ? View.VISIBLE : View.GONE);
+        v.setViewLayoutMargin(R.id.w_row, RemoteViews.MARGIN_TOP, top ? 8 : 0, TypedValue.COMPLEX_UNIT_DIP);
+        if (title != null) words(c, v, R.id.w_title, "Engram", title);
+        words(c, v, R.id.w_streak, n + " day streak", row);
+        words(c, v, R.id.w_score, score + ", " + tier, mark);
+        words(c, v, R.id.w_line, line, last);
         Intent i = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pi = PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         v.setOnClickPendingIntent(android.R.id.background, pi);
@@ -164,6 +182,14 @@ public class WidgetProvider extends AppWidgetProvider {
         Bitmap b = Bitmap.createBitmap(dm, w, Math.max(1, l.getHeight()), Bitmap.Config.ARGB_8888);
         l.draw(new Canvas(b));
         return b;
+    }
+
+    /** A whole line in medium weight, a little smaller where it's narrow; null when it still doesn't fit. */
+    static Bitmap oneLine(Context c, String t, float sp, int color, float tracking, int roomDp) {
+        float room = roomDp * c.getResources().getDisplayMetrics().density;
+        for (float s = sp; s >= sp * .75f; s -= .5f)
+            if (Layout.getDesiredWidth(t, paint(c, R.font.jost_medium, s, color, tracking)) + 1 <= room) return words(c, t, R.font.jost_medium, s, color, tracking, roomDp, 1);
+        return null;
     }
 
     /** The streak number, light, with "day streak" beside it on the same baseline (label null: the number alone). */
