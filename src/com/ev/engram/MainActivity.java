@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
     private final Map<Integer, Integer> requestCb = new HashMap<>();
     private String pendingBackupState, pendingDeck;
     private ValueCallback<Uri[]> pickCb;
-    private volatile String pendingIntentResult;
+    private final java.util.ArrayList<String> pendingImports = new java.util.ArrayList<>(); // done before the page was ready; guarded by itself
     private OnBackInvokedCallback backCb;
     // text-to-speech for language courses (uses whatever TTS engine is installed; none is bundled)
     private TextToSpeech tts;
@@ -212,22 +212,56 @@ public class MainActivity extends Activity {
     /* ---------------- Opening zips from other apps ---------------- */
     private void handleIntent(Intent intent) {
         if (intent == null) return;
-        Uri uri = null;
-        if (Intent.ACTION_VIEW.equals(intent.getAction())) uri = intent.getData();
-        else if (Intent.ACTION_SEND.equals(intent.getAction())) uri = sendStream(intent);
-        if (uri == null) return;
-        final Uri u = uri;
+        final java.util.List<Uri> files = files(intent);
+        if (files.isEmpty()) return;
         intent.setAction(Intent.ACTION_MAIN); // don't re-import on recreate
         io.execute(new Runnable() {
-            @Override public void run() { deliverImport(importFromUri(u).toString()); }
+            @Override public void run() {
+                if (files.size() == 1) { deliverImport(importFromUri(files.get(0)).toString()); return; }
+                org.json.JSONArray all = new org.json.JSONArray(); // each on its own: one bad file doesn't end the rest
+                for (Uri u : files) {
+                    JSONObject r = importFromUri(u);
+                    try { r.put("file", nameOf(u)); } catch (org.json.JSONException ignored) { }
+                    all.put(r);
+                }
+                try { deliverImport(new JSONObject().put("ok", true).put("many", all).toString()); } catch (org.json.JSONException ignored) { }
+            }
         });
+    }
+
+    private String nameOf(Uri u) {
+        try (android.database.Cursor c = getContentResolver().query(u, new String[]{ android.provider.OpenableColumns.DISPLAY_NAME }, null, null, null)) {
+            if (c != null && c.moveToFirst() && c.getString(0) != null) return c.getString(0);
+        } catch (Exception ignored) { }
+        return String.valueOf(u.getLastPathSegment());
+    }
+
+    /** What another app opened with Engram or shared to it. */
+    @SuppressWarnings("deprecation")
+    static java.util.List<Uri> files(Intent i) {
+        java.util.LinkedHashSet<Uri> out = new java.util.LinkedHashSet<>();
+        String act = i.getAction();
+        if (Intent.ACTION_VIEW.equals(act)) out.add(i.getData());
+        else if (Intent.ACTION_SEND.equals(act) || Intent.ACTION_SEND_MULTIPLE.equals(act)) {
+            if (Intent.ACTION_SEND.equals(act)) out.add(sendStream(i));
+            else {
+                java.util.ArrayList<?> l = null;
+                try { l = i.getParcelableArrayListExtra(Intent.EXTRA_STREAM); } catch (RuntimeException ignored) { }
+                if (l != null) for (Object o : l) if (o instanceof Uri) out.add((Uri) o);
+            }
+            out.remove(null);
+            android.content.ClipData c = i.getClipData(); // some apps only fill in the newer list
+            if (out.isEmpty() && c != null) for (int k = 0; k < c.getItemCount(); k++) out.add(c.getItemAt(k).getUri());
+        }
+        out.remove(null);
+        return new java.util.ArrayList<>(out);
     }
 
     private void deliverImport(String r) {
         if (booted) {
             final String js = "Engram.afterImport(" + r + ")";
             ui.post(new Runnable() { @Override public void run() { if (web != null) web.evaluateJavascript(js, null); } });
-        } else pendingIntentResult = r;
+        } else synchronized (pendingImports) { pendingImports.add(r); }
     }
 
     @SuppressWarnings("deprecation")
@@ -656,7 +690,8 @@ public class MainActivity extends Activity {
                 return "{\"ok\":true}";
             }
             case "pendingIntent": {
-                String r = pendingIntentResult; pendingIntentResult = null;
+                String r;
+                synchronized (pendingImports) { r = pendingImports.isEmpty() ? null : pendingImports.remove(0); }
                 if (r == null) return null;
                 o.put("kind", "import"); o.put("result", new JSONObject(r));
                 return o.toString();
@@ -669,6 +704,7 @@ public class MainActivity extends Activity {
                 TextToSpeech t = engineFor(lang);
                 if (t == null) {
                     o.put("ok", false);
+                    if (othersStarting()) pendingSpeech = new String[]{text, lang, String.valueOf(rate)}; // said when the one that has it is awake
                     o.put("reason", othersStarting() ? "starting" : (ttsState == -1 && others.isEmpty()) ? "no-engine" : "no-voice");
                     return o.toString();
                 }
@@ -747,12 +783,17 @@ public class MainActivity extends Activity {
             @Override public void onInit(int status) {
                 ttsState = status == TextToSpeech.SUCCESS ? 2 : -1;
                 startOthers();
-                if (pendingSpeech != null) {
-                    String[] p = pendingSpeech; TextToSpeech t = engineFor(p[1]);
-                    if (t != null) { pendingSpeech = null; speakNow(t, p[0], p[1], Float.parseFloat(p[2])); }
-                }
+                speakPending();
             }
         });
+    }
+    /** Says what was asked for while the voices were waking up, as soon as one of them can. */
+    private void speakPending() {
+        String[] p = pendingSpeech;
+        if (p == null) return;
+        TextToSpeech t = engineFor(p[1]);
+        if (t != null) { pendingSpeech = null; speakNow(t, p[0], p[1], Float.parseFloat(p[2])); }
+        else if (ttsState != 1 && !othersStarting()) pendingSpeech = null; // none has it: the page says so
     }
     /** Start every other installed engine in the background so its languages are known. */
     private void startOthers() {
@@ -767,10 +808,7 @@ public class MainActivity extends Activity {
                 others.put(name, new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
                     @Override public void onInit(int status) {
                         otherState.put(name, status == TextToSpeech.SUCCESS ? 2 : -1);
-                        if (pendingSpeech != null) {
-                            String[] p = pendingSpeech; TextToSpeech t = engineFor(p[1]);
-                            if (t != null) { pendingSpeech = null; speakNow(t, p[0], p[1], Float.parseFloat(p[2])); }
-                        }
+                        speakPending();
                     }
                 }, name));
             }
@@ -798,6 +836,7 @@ public class MainActivity extends Activity {
         t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "engram");
     }
 
+    /** One result per course. One that can't be copied (a full phone) doesn't end the rest. */
     private org.json.JSONArray installBuiltins(boolean onlyUpdate) throws IOException {
         org.json.JSONArray out = new org.json.JSONArray();
         String[] names = getAssets().list("builtin");
@@ -808,15 +847,21 @@ public class MainActivity extends Activity {
         for (String n : names) {
             if (!n.endsWith(".zip")) continue;
             File tmp = new File(getCacheDir(), "builtin-" + n);
-            try (InputStream in = getAssets().open("builtin/" + n); OutputStream os = new FileOutputStream(tmp)) {
-                byte[] b = new byte[65536]; int r; while ((r = in.read(b)) > 0) os.write(b, 0, r);
-            }
-            String id = CourseStore.peekId(tmp);
-            boolean isNew = id != null && !offered.contains(id);
-            JSONObject r = store.importZip(tmp, onlyUpdate && !isNew);
-            out.put(r);
-            if (id != null && (r.optBoolean("ok") || r.optBoolean("skipped"))) offered.add(id); // one that failed (a full phone) is tried again
-            tmp.delete();
+            try {
+                try (InputStream in = getAssets().open("builtin/" + n); OutputStream os = new FileOutputStream(tmp)) {
+                    byte[] b = new byte[65536]; int r; while ((r = in.read(b)) > 0) os.write(b, 0, r);
+                }
+                String id = CourseStore.peekId(tmp);
+                boolean isNew = id != null && !offered.contains(id);
+                JSONObject r = store.importZip(tmp, onlyUpdate && !isNew);
+                out.put(r);
+                if (id != null && (r.optBoolean("ok") || r.optBoolean("skipped"))) offered.add(id); // one that failed (a full phone) is tried again
+            } catch (Exception e) {
+                App.logError(this, "built-in " + n + ": " + e);
+                JSONObject r = new JSONObject();
+                try { r.put("ok", false); r.put("error", String.valueOf(e.getMessage())); } catch (org.json.JSONException ignored) { }
+                out.put(r);
+            } finally { tmp.delete(); }
         }
         prefs.edit().putStringSet("offered", offered).apply();
         return out;

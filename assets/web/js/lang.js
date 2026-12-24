@@ -27,10 +27,8 @@
     }
     if (E.Bridge.native) {
       var args = { text: r.text, lang: r.lang, rate: slow ? 0.6 : 0.95 }, res = E.Bridge.call('speak', args) || {};
-      if (!res.ok && res.reason === 'starting') { // other voice apps are still waking up: try once more
-        setTimeout(function () { var r2 = E.Bridge.call('speak', args) || {}; if (!r2.ok && r2.reason !== 'starting') missing(r.lang); }, 1200);
-        return;
-      }
+      // the voice apps are still waking up: the word is said as soon as one that has the language is ready
+      if (res.starting || res.reason === 'starting') { awaitVoice(r.lang); return; }
       if (!res.ok) missing(r.lang);
       return;
     }
@@ -39,6 +37,19 @@
       window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
     }
   };
+  /** Waits until every voice app has answered, up to 20 seconds. If none has the language, says so instead of staying silent. */
+  var waiting = null;
+  function awaitVoice(lang) {
+    var left = 20; clearTimeout(waiting);
+    (function look() {
+      waiting = setTimeout(function () {
+        var i = A.voiceInfo(lang);
+        if (i.ready) return;
+        if (i.starting && --left > 0) return look();
+        missing(lang);
+      }, 1000);
+    })();
+  }
   /* ---------- No voice for a language: show how to get one (once per session, then a short reminder) ---------- */
   var VOICE_APPS = [
     { pkg: 'org.woheller69.ttsengine', name: 'SherpaTTS', badge: 'Recommended · no Google',
@@ -99,6 +110,7 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden && E.Bridge.native && Object.keys(shown).length) E.Bridge.call('ttsRefresh'); });
 
   A.stop = function () {
+    clearTimeout(waiting);
     if (player) { try { player.pause(); } catch (e) {} player = null; }
     if (E.Bridge.native) E.Bridge.call('stopSpeech');
     else if (window.speechSynthesis) window.speechSynthesis.cancel();

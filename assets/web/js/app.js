@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.26.1';
+  E.version = '2.32.1';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -847,6 +847,7 @@
   ACTIONS.newfolder = function () { ui.prompt('New folder', '', 'Create').then(function (n) { if (n) { newFolder(n); save(); E.refresh(); haptic('success'); } }); };
   function afterImport(r) {
     if (!r || r.cancelled) return;
+    if (r.many) { afterImports(r.many); return; }
     if (!r.ok) { haptic('error'); ui.sheet('<h3>Couldn\'t import</h3><p class="muted">' + esc(r.error || 'Unknown error') + '</p><div class="btnrow"><button class="btn" data-x>OK</button></div>', function (el) { $('[data-x]', el).onclick = ui.closeSheet; }); return; }
     Object.keys(lessonCache).forEach(function (k) { if (k.split('|')[0] === r.id) delete lessonCache[k]; });
     var isNew = !S.meta[r.id];
@@ -862,6 +863,16 @@
       route = { name: 'library' }; history = []; render(true);
       setTimeout(function () { chooseFolder(r.id, sug); }, 400);
     } else E.refresh();
+  }
+  /** Several files at once, shared from another app: one message for all of them, and which ones didn't work. */
+  function afterImports(list) {
+    var ok = list.filter(function (r) { return r.ok; }), bad = list.filter(function (r) { return !r.ok; });
+    lessonCache = {}; refreshCourses();
+    ok.forEach(function (r) { if (r.replaced) syncCards(r.id); });
+    save(); E.refresh(); haptic(bad.length ? 'error' : 'success');
+    var said = ok.length ? 'Imported ' + ok.length + ' of ' + list.length + ' files' : 'Couldn\'t import';
+    if (!bad.length) { ui.toast('Imported ' + ok.length + ' files'); return; }
+    ui.sheet('<h3>' + said + '</h3>' + bad.map(function (r) { return '<p class="muted">' + (r.file ? esc(r.file) + ': ' : '') + esc(r.error || 'Unknown error') + '</p>'; }).join('') + '<div class="btnrow"><button class="btn" data-x>OK</button></div>', function (el) { $('[data-x]', el).onclick = ui.closeSheet; });
   }
   E.afterImport = afterImport;
   ACTIONS.export = function () {
@@ -891,7 +902,8 @@
     Bridge.async('installSample').then(function (r) {
       lessonCache = {}; refreshCourses();
       (r.results || []).forEach(function (x) { if (x.ok) { placeSample(x.id); } });
-      save(); ui.toast('Built-in courses and decks installed'); E.refresh();
+      var rs = r.results || [], bad = rs.filter(function (x) { return !x.ok && !x.skipped; }).length;
+      save(); ui.toast(!r.ok ? 'Couldn\'t install: ' + (r.error || '') : bad ? bad + ' of ' + rs.length + ' built-in courses couldn\'t be installed' : 'Built-in courses and decks installed'); E.refresh();
     });
   };
   /** File a built-in course in its suggested folder (call after refreshCourses so the manifest is known). */
@@ -946,8 +958,7 @@
     r.setProperty('--st', top + 'px'); r.setProperty('--sb', bottom + 'px'); r.setProperty('--kb', (kb || 0) + 'px');
   };
   E.handleIntent = function () {
-    var r = Bridge.call('pendingIntent');
-    if (r && r.kind === 'import') afterImport(r.result);
+    for (var r; (r = Bridge.call('pendingIntent')) && r.kind === 'import';) afterImport(r.result);
   };
   var booted = false;
   function boot(token) {
