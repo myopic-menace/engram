@@ -1,0 +1,927 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bank",
+   "type": "scene",
+   "title": "100 percent interest",
+   "alt": "One dollar at 100 percent a year becomes 2 dollars after a year. Paid twice a year it becomes 2.25.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M50 60H140Q150 60 150 70V110Q150 120 140 120H50Q40 120 40 110V70Q40 60 50 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 95,
+     "y": 97.9,
+     "text": "$1",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "ar",
+     "shape": "arrow",
+     "x": 160,
+     "y": 90,
+     "to": [
+      26,
+      0
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M210 60H300Q310 60 310 70V110Q310 120 300 120H210Q200 120 200 110V70Q200 60 210 60Z",
+     "color": "mint"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 255,
+     "y": 97.9,
+     "text": "$2",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "100% a year, paid once",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 190,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Imagine a bank that pays **100%** interest a year. Your \\$1 becomes \\$2."
+    },
+    {
+     "md": "Another bank offers the same 100%, but split up and paid more often: monthly, daily, every second. Interest earns interest. Could \\$1 grow without limit?",
+     "set": {
+      "r": {
+       "text": "pay it more and more often?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "often",
+   "type": "scene",
+   "title": "Pay it more often",
+   "alt": "A table. Paid once: 2.00. Twice: 2.25. Monthly: 2.61. Daily: 2.71. Every second: 2.718. The totals close in on a number.",
+   "items": [
+    {
+     "id": "t0_0",
+     "shape": "text",
+     "x": 100,
+     "y": 40,
+     "text": "paid",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t0_1",
+     "shape": "text",
+     "x": 246,
+     "y": 40,
+     "text": "$1 becomes",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t1_0",
+     "shape": "text",
+     "x": 100,
+     "y": 72,
+     "text": "once",
+     "size": 17
+    },
+    {
+     "id": "t1_1",
+     "shape": "text",
+     "x": 246,
+     "y": 72,
+     "text": "2.00",
+     "size": 17
+    },
+    {
+     "id": "t2_0",
+     "shape": "text",
+     "x": 100,
+     "y": 104,
+     "text": "twice",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t2_1",
+     "shape": "text",
+     "x": 246,
+     "y": 104,
+     "text": "2.25",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_0",
+     "shape": "text",
+     "x": 100,
+     "y": 136,
+     "text": "monthly",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_1",
+     "shape": "text",
+     "x": 246,
+     "y": 136,
+     "text": "2.61",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_0",
+     "shape": "text",
+     "x": 100,
+     "y": 168,
+     "text": "daily",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_1",
+     "shape": "text",
+     "x": 246,
+     "y": 168,
+     "text": "2.71",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t5_0",
+     "shape": "text",
+     "x": 100,
+     "y": 200,
+     "text": "every second",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t5_1",
+     "shape": "text",
+     "x": 246,
+     "y": 200,
+     "text": "2.718…",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Paid once: 1 × 2 = **\\$2**."
+    },
+    {
+     "md": "Paid twice, 50% each time: 1 × 1.5 × 1.5 = **\\$2.25**. The second payment is taken on \\$1.50.",
+     "set": {
+      "t2_0": {
+       "o": 1
+      },
+      "t2_1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Monthly gives \\$2.61, daily \\$2.71. More often always helps, but by less and less.",
+     "set": {
+      "t3_0": {
+       "o": 1
+      },
+      "t3_1": {
+       "o": 1
+      },
+      "t4_0": {
+       "o": 1
+      },
+      "t4_1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Every second: \\$2.718. It's closing in on a limit: 2.71828… The number is called **e**. Even paid nonstop, \\$1 can't pass \\$2.72.",
+     "set": {
+      "t5_0": {
+       "o": 1
+      },
+      "t5_1": {
+       "o": 1
+      },
+      "r": {
+       "text": "the limit: e ≈ 2.718"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "twice",
+   "type": "input",
+   "prompt": "\\$100 at 100% a year, paid as 50% twice a year. How much after one year?",
+   "answer": 225,
+   "explain": "100 → 150 → 225.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 200,
+     "feedback": "The second 50% is taken on \\$150, not \\$100."
+    }
+   ]
+  },
+  {
+   "id": "limit-e",
+   "type": "choice",
+   "prompt": "Paying interest more and more often makes the total…",
+   "options": [
+    "close in on a limit, about 2.718 times",
+    "grow without limit",
+    "stay exactly double"
+   ],
+   "answer": 0,
+   "explain": "Each split helps less than the last.",
+   "feedback": [
+    null,
+    "Each step up adds less than the one before, and the total settles.",
+    "Interest on interest adds a bit more than double."
+   ],
+   "review": false
+  },
+  {
+   "id": "own",
+   "type": "scene",
+   "title": "Its own slope",
+   "alt": "A graph of e to the x. At height 1 its slope is 1, at height 2 its slope is 2, and at height 4 its slope is 4.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "0.5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "1.5",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "8",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "x",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "height",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 194.5L55.9 193.4L61.8 192.2L67.7 191L73.6 189.7L79.5 188.4L85.4 187.1L91.3 185.6L97.1 184.1L103 182.5L108.9 180.9L114.8 179.2L120.7 177.4L126.6 175.6L132.5 173.6L138.4 171.6L144.3 169.5L150.2 167.3L156.1 165L162 162.6L167.9 160.1L173.8 157.5L179.7 154.7L185.6 151.9L191.4 148.9L197.3 145.8L203.2 142.6L209.1 139.2L215 135.7L220.9 132L226.8 128.2L232.7 124.2L238.6 120L244.5 115.6L250.4 111.1L256.3 106.3L262.2 101.3L268.1 96.2L274 90.8L279.9 85.1L285.8 79.2L291.6 73.1L297.5 66.7L303.4 60L309.3 53L315.2 45.7L321.1 38.1L327 30.2L332.9 21.9",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "d": "M50 194.5L85.9 187.9",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 50,
+     "y": 194.5,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 62,
+     "y": 214.5,
+     "text": "slope 1",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M109.8 182.3L181.5 155.7",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 145.7,
+     "y": 169,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 157.7,
+     "y": 189,
+     "text": "slope 2",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M205.4 144.5L277.2 91.5",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 241.3,
+     "y": 118,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 253.3,
+     "y": 138,
+     "text": "slope 4",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now graph $e^{x}$: steady, nonstop growth. At the start its height is 1, and its slope is **1**."
+    },
+    {
+     "md": "Where its height is 2, its slope is **2**.",
+     "set": {
+      "t1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Where its height is 4, its slope is **4**. The curve is always growing at exactly the rate of what's already there. $e^{x}$ is **its own derivative**.",
+     "set": {
+      "t2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's why it's everywhere. Bacteria, savings, a rumor: the more there is, the faster it grows. Things like that follow e."
+    }
+   ]
+  },
+  {
+   "id": "ownslope",
+   "type": "input",
+   "prompt": "At some point the curve $e^{x}$ is 7 high. What is its slope there?",
+   "answer": 7,
+   "explain": "It's its own derivative: height and slope are always equal."
+  },
+  {
+   "id": "which-e",
+   "type": "choice",
+   "prompt": "Which of these grows at a rate that matches its own size?",
+   "options": [
+    "A colony of bacteria with plenty of food",
+    "A tank filled by a steady tap",
+    "A child's height"
+   ],
+   "answer": 0,
+   "explain": "Twice the bacteria, twice as many dividing.",
+   "feedback": [
+    null,
+    "The tap runs just as fast however full the tank is: a straight line.",
+    "Children don't grow faster the taller they are."
+   ]
+  },
+  {
+   "id": "rate",
+   "type": "scene",
+   "title": "Any rate, any time",
+   "alt": "The formula for nonstop growth: start times e to the rate times time. Doubling takes about 0.69 divided by the rate.",
+   "items": [
+    {
+     "id": "f0",
+     "shape": "text",
+     "x": 81.1,
+     "y": 56,
+     "text": "amount = start × e",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "f1",
+     "shape": "text",
+     "x": 250.1,
+     "y": 47.6,
+     "text": "rt",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 66.8,
+     "y": 112,
+     "text": "rate 5%",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 112,
+     "text": "→ r = 0.05",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 93.3,
+     "y": 148,
+     "text": "e",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 103.5,
+     "y": 140.8,
+     "text": "0.69",
+     "size": 11.2,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 148,
+     "text": "→ 2",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 55.6,
+     "y": 184,
+     "text": "rt = 0.69",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 184,
+     "text": "→ doubled",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 123.1,
+     "y": 220,
+     "text": "t",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 133.8,
+     "y": 220,
+     "text": "→ 0.69 ÷ 0.05 ≈ 14",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "For any rate r and time t, nonstop growth gives **start × e to the power rt**. A 5% yearly rate is r = 0.05.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "$e^{0.69}$ is about 2. So anything growing this way has **doubled** when rt reaches 0.69.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1l1": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At 5%, that's 0.69 ÷ 0.05, about 14 years. It's the **rule of 72** again: 72 is close to 69, and easier to divide.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Asking “what power of e gives 2?” is a logarithm. It's written **ln**, the natural log: ln 2 ≈ 0.69."
+    }
+   ]
+  },
+  {
+   "id": "ln",
+   "type": "choice",
+   "prompt": "What does ln 10 ask?",
+   "options": [
+    "What power of e makes 10?",
+    "What is e times 10?",
+    "How many tens make e?"
+   ],
+   "answer": 0,
+   "explain": "It's a logarithm that counts in e's instead of tens. ln 10 ≈ 2.3.",
+   "feedback": [
+    null,
+    "A logarithm finds a power, not a product.",
+    "It's the other way around: how many e's, multiplied, make 10."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "graph",
+   "md": "The dots show \\$1 at 100% interest, split into n payments. The line is e. **Split it enough times to pass \\$2.70.**",
+   "x": [
+    -8,
+    128
+   ],
+   "y": [
+    1.85,
+    2.85
+   ],
+   "gridX": 20,
+   "gridY": 0.2,
+   "xLabel": "payments",
+   "yLabel": "dollars",
+   "params": [
+    {
+     "name": "n",
+     "label": "payments",
+     "min": 1,
+     "max": 120,
+     "value": 2,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "name": "c",
+     "expr": "(1+1/x)^x",
+     "color": "#9FE9DC",
+     "domain": [
+      "1",
+      "128"
+     ]
+    },
+    {
+     "expr": "e",
+     "color": "#FFD98F",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": "n",
+     "y": "c(n)",
+     "color": "#FFD98F",
+     "drag": "n"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "$1 becomes",
+     "expr": "c(n)",
+     "digits": 3
+    }
+   ],
+   "goal": {
+    "expr": "c(n)",
+    "above": 2.7,
+    "text": "Pass 2.70"
+   },
+   "explain": "It takes about 74 payments to pass 2.70. Going on forever only reaches 2.718…"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "{{e}} ≈ 2.718 is what nonstop 100% growth turns 1 into. The function $e^{x}$ is its own {{derivative}}: it always grows as fast as it is {{big}}.",
+   "distractors": [
+    "π",
+    "old"
+   ],
+   "explain": "The more there is, the faster it grows.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does e turn up wherever things grow by themselves?",
+   "options": [
+    "It describes growth whose speed matches its size at every moment",
+    "It's the biggest growth rate possible",
+    "It was chosen as a round number for banks"
+   ],
+   "answer": 0,
+   "explain": "Height equals slope: that's $e^{x}$.",
+   "feedback": [
+    null,
+    "Any rate is possible. e is about growing nonstop, at whatever rate.",
+    "2.71828… is anything but round. It falls out of the limit."
+   ],
+   "review": false,
+   "label": "Back to the bank"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A curve is its own derivative. Its height is 12. What is its slope?",
+   "answer": 12,
+   "explain": "Height and slope are equal.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "About how big is e?",
+   "options": [
+    "2.718",
+    "3.142",
+    "1.618"
+   ],
+   "answer": 0,
+   "explain": "2.71828…",
+   "feedback": [
+    null,
+    "That's π.",
+    "That's the golden ratio."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "\\$200 at 100% a year, paid as 50% twice. How much after a year?",
+   "answer": 450,
+   "explain": "200 → 300 → 450.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "\\$1 at 100% interest, compounded every single second, becomes thousands of dollars in a year.",
+   "answer": false,
+   "explain": "It becomes about \\$2.72. The limit is e.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "ln is a logarithm that counts…",
+   "options": [
+    "how many e's are multiplied",
+    "how many 10s are multiplied",
+    "how many 2s are multiplied"
+   ],
+   "answer": 0,
+   "explain": "The natural logarithm: base e.",
+   "feedback": [
+    null,
+    "That's plain log.",
+    "That's log base 2."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "Something grows nonstop at 10% a year, r = 0.1. Doubling needs rt ≈ 0.7. About how many years is that?",
+   "answer": 7,
+   "explain": "0.7 ÷ 0.1 = 7.",
+   "unit": "years",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A population's growth rate is always 3% of its size. Its graph is…",
+   "options": [
+    "an exponential curve",
+    "a straight line",
+    "a parabola"
+   ],
+   "answer": 0,
+   "explain": "Its slope goes with its height.",
+   "feedback": [
+    null,
+    "A line's slope never changes.",
+    "A parabola's slope goes with x, not with its own height."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

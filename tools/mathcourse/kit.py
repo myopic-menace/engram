@@ -89,7 +89,7 @@ def tw(text, size):
 def _parts(spec):
     """'10^-1 ÷ 10^-4' -> [('n', '10'), ('e', '−1'), ('n', ' ÷ 10'), ('e', '−4')]"""
     out, i = [], 0
-    for m in re.finditer(r"\^(-?[0-9a-z]+)", spec):
+    for m in re.finditer(r"\^(-?[0-9a-z]+(?:\.[0-9]+)?)", spec):
         if m.start() > i: out.append(("n", spec[i:m.start()]))
         out.append(("e", m.group(1).replace("-", "−")))
         i = m.end()
@@ -478,3 +478,69 @@ SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 def sup(b, e):
     """A power for words inside a picture, where maths formatting isn't available."""
     return str(b) + str(e).translate(SUP)
+
+
+# ---------------------------------------------------------------- shorthand for units 7 and later
+def last(*qs):
+    """Marks questions as closing questions that stay out of review."""
+    for q in qs: q["pool"], q["review"] = True, False
+    return list(qs)
+
+
+def working(id, title, alt, head, rows, frames, x=150, y=88, size=20, gap=38, sign="=", foot=None):
+    """Working written line by line under an amber heading. frames: (words, lines showing by then[, extra `set`[, more[, ask]]])."""
+    s = Scene(id, title, alt)
+    if head: s.rich("hd", 170, 40, head, 21, "amber")
+    ids = s.eqlines("l", x, y, rows, size=size, gap=gap, shown=frames[0][1], sign=sign)
+    if foot is not None: s.text("ft", 170, 240, foot, 15, "mint")
+    done = frames[0][1]
+    for fr in frames:
+        md, n = fr[0], fr[1]
+        st = show(*ids[done:n]) if n > done else {}
+        if len(fr) > 2 and fr[2]: st = mg(st, fr[2])
+        s.frame(md, st or None, more=(fr[3] if len(fr) > 3 else None), ask=(fr[4] if len(fr) > 4 else None))
+        done = max(done, n)
+    return s
+
+
+def plane(sc, n, p="a", cx=170, cy=126, px=106, every=1, labels=True, m=None, size=11):
+    """A square grid from −n to n with the axes through the middle. m: half-height in units, if not n. Returns X, Y."""
+    u = px / n
+    m = n if m is None else m
+    X, Y = (lambda v: cx + v * u), (lambda v: cy - v * u)
+    vs = [i * every for i in range(-int(n // every), int(n // every) + 1)]
+    ws = [i * every for i in range(-int(m // every), int(m // every) + 1)]
+    sc.path(p + "gd", "".join("M{} {}V{}".format(f1(X(v)), f1(Y(-m)), f1(Y(m))) for v in vs) + "".join("M{} {}H{}".format(f1(X(-n)), f1(Y(v)), f1(X(n))) for v in ws), "slate", line=1, o=.45)
+    sc.path(p + "ax", "M{} {}H{}M{} {}V{}".format(f1(X(-n) - 6), cy, f1(X(n) + 6), cx, f1(Y(m) - 6), f1(Y(-m) + 6)), "white", line=2)
+    if labels:
+        fm = lambda v: ("−%d" % -v) if v < 0 else str(v)
+        for i, v in enumerate(vs):
+            if v: sc.text("%sx%d" % (p, i), X(v), cy + 14, fm(v), size)
+        for i, v in enumerate(ws):
+            if v: sc.text("%sy%d" % (p, i), cx - 6, Y(v) + 4, fm(v), size, anchor="end")
+    return X, Y
+
+
+def arc(cx, cy, r, a0, a1, n=40):
+    """An open arc in screen units; degrees counterclockwise from three o'clock, as on a graph."""
+    return seg(*[(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy - r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)])
+
+
+def circle(cx, cy, r):
+    return "M{} {}A{} {} 0 1 1 {} {}A{} {} 0 1 1 {} {}Z".format(f1(cx - r), f1(cy), f1(r), f1(r), f1(cx + r), f1(cy), f1(r), f1(r), f1(cx - r), f1(cy))
+
+
+def arrowline(x0, y0, x1, y1, hd=11):
+    """A straight arrow as one open path (for arrows that belong to a graph)."""
+    a = math.atan2(y1 - y0, x1 - x0)
+    h = lambda o: (x1 - hd * math.cos(a + o), y1 - hd * math.sin(a + o))
+    return seg((x0, y0), (x1, y1)) + seg(h(.5), (x1, y1), h(-.5))
+
+
+def table(sc, p, xs, rows, y=60, gap=36, size=18, head="mint", shown=None):
+    """Rows of words in columns. Returns the ids, row by row. The first `shown` rows are visible (default all)."""
+    out = []
+    for i, r in enumerate(rows):
+        o = None if shown is None or i < shown else 0
+        out.append([sc.text("%s%d_%d" % (p, i, j), xs[j], y + i * gap, t, size, (head if i == 0 else None), o=o) for j, t in enumerate(r) if t != ""])
+    return out

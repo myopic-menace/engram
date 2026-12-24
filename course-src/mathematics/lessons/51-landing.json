@@ -1,0 +1,783 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "throw",
+   "type": "scene",
+   "title": "The ball again",
+   "alt": "A ball thrown straight up at 64 feet per second; its height is 64t minus 16t squared.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M40 206H300",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "up",
+     "shape": "path",
+     "d": "M150 194V66",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "d": "M190 66V194",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 150,
+     "y": 180,
+     "to": [
+      0,
+      -50
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 190,
+     "y": 90,
+     "to": [
+      0,
+      60
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 170,
+     "y": 58,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 32,
+     "text": "h = 64t − 16t²",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Remember the ball thrown straight up at 64 feet a second? Its height after t seconds is h = 64t − 16t²."
+    },
+    {
+     "md": "It lands after 4 seconds. How **fast** is it going when it hits your hand? Speed is the slope of height, so you need a derivative.",
+     "set": {
+      "r": {
+       "text": "how fast at t = 4?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pattern",
+   "type": "scene",
+   "title": "Spot the pattern",
+   "alt": "A table of derivatives: x gives 1, x squared gives 2x, x cubed gives 3x squared, x to the fourth gives 4x cubed.",
+   "items": [
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 119.8,
+     "y": 88,
+     "text": "x",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 137,
+     "y": 88,
+     "text": "→ 1",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 110.4,
+     "y": 126,
+     "text": "x",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l1",
+     "shape": "text",
+     "x": 121.3,
+     "y": 117.2,
+     "text": "2",
+     "size": 13.6,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 137,
+     "y": 126,
+     "text": "→ 2x",
+     "size": 22,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 110.8,
+     "y": 164,
+     "text": "x",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l1",
+     "shape": "text",
+     "x": 121.7,
+     "y": 155.2,
+     "text": "3",
+     "size": 13.6,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 137,
+     "y": 164,
+     "text": "→ 3x",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r1",
+     "shape": "text",
+     "x": 188.2,
+     "y": 155.2,
+     "text": "2",
+     "size": 13.6,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 110.1,
+     "y": 202,
+     "text": "x",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l1",
+     "shape": "text",
+     "x": 121,
+     "y": 193.2,
+     "text": "4",
+     "size": 13.6,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 137,
+     "y": 202,
+     "text": "→ 4x",
+     "size": 22,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r1",
+     "shape": "text",
+     "x": 189.4,
+     "y": 193.2,
+     "text": "3",
+     "size": 13.6,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 42,
+     "text": "function → its slope",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Working out a limit every time would be slow. The line y = x has slope 1, and x² has slope 2x."
+    },
+    {
+     "md": "Do the same shrinking-step work for x³ and x⁴ and you get **3x²** and **4x³**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2l1": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l2r1": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3l1": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      },
+      "l3r1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The pattern: the power comes **down in front**, and the power drops by **one**. That's the **power rule**.",
+     "set": {
+      "r": {
+       "text": "bring the power down, then take 1 off it"
+      }
+     },
+     "more": "(x + h)³ is three (x + h)s multiplied. To get one h you pick it from one of the three brackets and x from the other two: three ways, so 3x²h. Every other piece has h² or more, and vanishes as h shrinks.",
+     "ask": "Why does it work?"
+    }
+   ]
+  },
+  {
+   "id": "pow5",
+   "type": "choice",
+   "prompt": "What is the derivative of $x^{5}$?",
+   "options": [
+    "$5x^{4}$",
+    "$5x^{5}$",
+    "$4x^{5}$"
+   ],
+   "answer": 0,
+   "explain": "Bring the 5 down in front, then lower the power by one.",
+   "feedback": [
+    null,
+    "The power also drops by one: 5 becomes 4.",
+    "The 5 goes in front, and the power becomes 4."
+   ]
+  },
+  {
+   "id": "cube",
+   "type": "input",
+   "prompt": "The derivative of x³ is 3x². What is the slope of x³ at x = 2?",
+   "answer": 12,
+   "explain": "3 × 2² = 3 × 4 = 12.",
+   "mistakes": [
+    {
+     "answer": 8,
+     "feedback": "That's the height, 2³. The slope is 3x²."
+    },
+    {
+     "answer": 36,
+     "feedback": "Square the 2 first, then times 3."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "type": "scene",
+   "title": "One piece at a time",
+   "alt": "Working: the derivative of 7x squared is 14x. The derivative of 5x is 5. The derivative of 9 is 0. So 7x squared + 5x + 9 has derivative 14x + 5.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 111.2,
+     "y": 40,
+     "text": "7x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 133.3,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 147.9,
+     "y": 40,
+     "text": "+ 5x + 9",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 111.1,
+     "y": 88,
+     "text": "7x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0l1",
+     "shape": "text",
+     "x": 132.1,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 88,
+     "text": "→ 7 × 2x = 14x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 118.8,
+     "y": 126,
+     "text": "5x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 126,
+     "text": "→ 5",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 127.7,
+     "y": 164,
+     "text": "9",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 164,
+     "text": "→ 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 79.9,
+     "y": 202,
+     "text": "all of it",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 146.4,
+     "y": 202,
+     "text": "→ 14x + 5",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A number in front just waits: 7x² is seven times as steep as x². So 7 × 2x = **14x**."
+    },
+    {
+     "md": "5x is a line with slope **5**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "9 never changes, so its slope is **0**. Lifting a whole curve 9 higher doesn't make it any steeper.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then add the pieces: **14x + 5**.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "poly",
+   "type": "input",
+   "prompt": "Find the derivative of 3x² + 4x + 10.",
+   "answer": "6x + 4",
+   "explain": "3 × 2x = 6x, then 4, and the 10 drops out.",
+   "mistakes": [
+    {
+     "answer": "6x + 14",
+     "feedback": "The 10 never changes, so its slope is 0."
+    },
+    {
+     "answer": "3x + 4",
+     "feedback": "Bring the 2 down: 3 × 2 = 6."
+    }
+   ],
+   "math": true
+  },
+  {
+   "id": "const",
+   "type": "choice",
+   "prompt": "Why does the + 10 vanish from a derivative?",
+   "options": [
+    "Raising a whole curve by 10 doesn't change its steepness",
+    "10 is too small to matter",
+    "Because 10 isn't a square"
+   ],
+   "answer": 0,
+   "explain": "A slope compares heights, and both move up by the same 10.",
+   "feedback": [
+    null,
+    "+ 1,000,000 would vanish too.",
+    "Any plain number vanishes, whatever it is."
+   ],
+   "review": false
+  },
+  {
+   "id": "ball",
+   "type": "scene",
+   "title": "How fast is the ball?",
+   "alt": "Working: h = 64t − 16t squared, so its speed is 64 − 32t. At 0 seconds that is 64, at 2 seconds 0, and at 4 seconds −64.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 104.4,
+     "y": 40,
+     "text": "h = 64t − 16t",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 227.4,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 76.4,
+     "y": 88,
+     "text": "speed",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 88,
+     "text": "→ 64 − 32t",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 87.7,
+     "y": 126,
+     "text": "t = 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 126,
+     "text": "→ 64",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 88.1,
+     "y": 164,
+     "text": "t = 2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 164,
+     "text": "→ 0",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 87.6,
+     "y": 202,
+     "text": "t = 4",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 202,
+     "text": "→ 64 − 128 = −64",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take the derivative of the height: 64 − 16 × 2t. The ball's speed is **64 − 32t**."
+    },
+    {
+     "md": "At the start it's 64 feet a second, as thrown. At t = 2 it's **0**: the top, where it hangs for an instant.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At t = 4: 64 − 128 = **−64**. The minus sign means downward. It lands exactly as fast as it left.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Every second takes off 32. That's gravity: speed changes by **32 feet a second, every second**. The derivative of speed is **acceleration**."
+    }
+   ]
+  },
+  {
+   "id": "rocket",
+   "type": "input",
+   "prompt": "A toy rocket's height is h = 96t − 16t², so its speed is 96 − 32t. At what time does it reach the top?",
+   "answer": 3,
+   "explain": "At the top the speed is 0: 32t = 96, so t = 3.",
+   "unit": "seconds"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Power rule: bring the {{power}} down in front, then lower it by {{one}}. Plain numbers have a slope of {{zero}}.",
+   "distractors": [
+    "two",
+    "x"
+   ],
+   "explain": "x³ → 3x², 5x → 5, 9 → 0.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The ball's height is 64t − 16t². How fast is it going at t = 4, when it lands?",
+   "options": [
+    "64 feet a second, downward",
+    "0, because its height is 0",
+    "128 feet a second, downward"
+   ],
+   "answer": 0,
+   "explain": "64 − 32 × 4 = −64.",
+   "feedback": [
+    null,
+    "Height 0 isn't speed 0. Your hand would disagree.",
+    "128 is only the part gravity adds. Take away the 64 it started with."
+   ],
+   "review": false,
+   "label": "Back to the ball"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is the derivative of x³?",
+   "answer": "3x^2",
+   "explain": "Power down in front, then one off it.",
+   "math": true,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is the derivative of 8x?",
+   "answer": 8,
+   "explain": "A line with slope 8.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "What is the derivative of 5x²?",
+   "answer": "10x",
+   "explain": "5 × 2x.",
+   "math": true,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "What is the slope of y = 7 anywhere?",
+   "answer": 0,
+   "explain": "A flat line.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A car has gone t² + 3t feet after t seconds, so its speed is 2t + 3. How fast is it going at t = 5?",
+   "answer": 13,
+   "explain": "2 × 5 + 3 = 13.",
+   "unit": "feet per second",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Speed is the derivative of distance. What is the derivative of speed?",
+   "options": [
+    "Acceleration",
+    "Distance",
+    "Time"
+   ],
+   "answer": 0,
+   "explain": "How fast the speed is changing.",
+   "feedback": [
+    null,
+    "That's going the other way.",
+    "Time is what everything is measured against."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "A ball's speed is 40 − 32t feet per second. How much speed does it lose each second?",
+   "answer": 32,
+   "explain": "The slope of 40 − 32t is −32.",
+   "unit": "feet per second",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

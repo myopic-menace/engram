@@ -1,0 +1,651 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sun",
+   "type": "scene",
+   "title": "Too tall to measure",
+   "alt": "A tall tree and a person on flat ground, each with a shadow. The person is 6 feet tall with a 4-foot shadow. The tree's shadow is 20 feet.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M12 206H328",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M69 120H71Q74 120 74 123V203Q74 206 71 206H69Q66 206 66 203V123Q66 120 69 120Z",
+     "color": "sand"
+    },
+    {
+     "id": "lf",
+     "shape": "path",
+     "d": "M34 92A36 36 0 1 1 106 92A36 36 0 1 1 34 92Z",
+     "color": "leaf"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M70 210H170",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 122,
+     "y": 98,
+     "text": "?",
+     "size": 22,
+     "color": "amber"
+    },
+    {
+     "id": "ts",
+     "shape": "text",
+     "x": 120,
+     "y": 234,
+     "text": "shadow 20 ft",
+     "size": 14
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 240,
+     "y": 182,
+     "r": 6,
+     "color": "sky"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M239 188H241Q245 188 245 192V202Q245 206 241 206H239Q235 206 235 202V192Q235 188 239 188Z",
+     "color": "sky"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M240 210H260",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 240,
+     "y": 166,
+     "text": "6 ft",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "ps",
+     "shape": "text",
+     "x": 258,
+     "y": 234,
+     "text": "shadow 4 ft",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "You want to know how tall a tree is, without climbing it. It's a sunny day, and its shadow is **20 feet** long."
+    },
+    {
+     "md": "Next to it stands someone **6 feet** tall, with a **4-foot** shadow. That's everything you need."
+    }
+   ]
+  },
+  {
+   "id": "rays",
+   "type": "scene",
+   "title": "The same sun, the same shape",
+   "alt": "Two right triangles made by the sun's rays. The small one is 6 up and 4 along, the big one 20 along. Both have the same angles.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M12 206H328",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M50 56L50 206L150 206Z",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M236 176L236 206L256 206Z",
+     "color": "sky",
+     "line": 3.5
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M24 17L50 56",
+     "color": "amber",
+     "line": 2,
+     "o": 0.7
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M196 116L236 176",
+     "color": "amber",
+     "line": 2,
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 34,
+     "y": 136,
+     "text": "?",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 100,
+     "y": 228,
+     "text": "20",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 224,
+     "y": 196,
+     "text": "6",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 247,
+     "y": 228,
+     "text": "4",
+     "size": 15
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 214,
+     "y": 58,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "r2t",
+     "shape": "text",
+     "x": 214,
+     "y": 86,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The sun is so far away that its rays arrive side by side, at the same slant. So the tree and the person make triangles with the **same angles**."
+    },
+    {
+     "md": "Triangles with the same angles are the same **shape**, just bigger or smaller. They're called **similar**. Every side is scaled by the same number."
+    },
+    {
+     "md": "The tree's shadow is 20 and the person's is 4: 20 ÷ 4 = **5 times** as long.",
+     "set": {
+      "r": {
+       "text": "shadow: 4 × 5 = 20"
+      }
+     }
+    },
+    {
+     "md": "So the tree is 5 times as tall as the person: 6 × 5 = **30 feet**.",
+     "set": {
+      "r2t": {
+       "text": "height: 6 × 5 = 30"
+      },
+      "a": {
+       "text": "30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pole",
+   "type": "input",
+   "prompt": "A 6-foot person has a 4-foot shadow. At the same moment a flagpole's shadow is **12 feet**. How tall is the pole?",
+   "answer": 18,
+   "explain": "12 ÷ 4 = 3 times the shadow, so 3 times the height: 6 × 3 = 18.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "That adds the 8-foot difference. Similar shapes **multiply**: the shadow is 3 times as long."
+    }
+   ]
+  },
+  {
+   "id": "same-time",
+   "type": "choice",
+   "prompt": "Why do both shadows have to be measured at the same moment?",
+   "options": [
+    "The sun moves, and the slant of its rays changes",
+    "Shadows get darker during the day",
+    "The tree grows"
+   ],
+   "answer": 0,
+   "explain": "The triangles are similar only when the rays hit at the same slant.",
+   "feedback": [
+    null,
+    "Darkness doesn't change a length.",
+    "Not in an afternoon. The sun's angle is what changes."
+   ],
+   "review": false
+  },
+  {
+   "id": "ratio",
+   "type": "scene",
+   "title": "Two ways to use it",
+   "alt": "The same answer two ways: compare the two shadows, times 5, or compare height with shadow, times 1.5.",
+   "items": [
+    {
+     "id": "a0_1",
+     "shape": "text",
+     "x": 170,
+     "y": 58,
+     "text": "shadow",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a0_2",
+     "shape": "text",
+     "x": 270,
+     "y": 58,
+     "text": "height",
+     "size": 18,
+     "color": "mint"
+    },
+    {
+     "id": "a1_0",
+     "shape": "text",
+     "x": 70,
+     "y": 102,
+     "text": "person",
+     "size": 18
+    },
+    {
+     "id": "a1_1",
+     "shape": "text",
+     "x": 170,
+     "y": 102,
+     "text": "4",
+     "size": 18
+    },
+    {
+     "id": "a1_2",
+     "shape": "text",
+     "x": 270,
+     "y": 102,
+     "text": "6",
+     "size": 18
+    },
+    {
+     "id": "a2_0",
+     "shape": "text",
+     "x": 70,
+     "y": 146,
+     "text": "tree",
+     "size": 18
+    },
+    {
+     "id": "a2_1",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "20",
+     "size": 18
+    },
+    {
+     "id": "a2_2",
+     "shape": "text",
+     "x": 270,
+     "y": 146,
+     "text": "30",
+     "size": 18
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You can compare **downward**: from person to tree, everything is × 5.",
+     "set": {
+      "d": {
+       "text": "down: × 5 and × 5"
+      }
+     }
+    },
+    {
+     "md": "Or **across**: a height is 6 ÷ 4 = 1.5 times its shadow. The tree is too: 20 × 1.5 = 30. Same answer, so pick whichever is easier.",
+     "set": {
+      "e": {
+       "text": "across: × 1.5 and × 1.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "across",
+   "type": "input",
+   "prompt": "At this time of day, every height is 1.5 times its shadow. A building's shadow is **60 feet**. How tall is it?",
+   "answer": 90,
+   "explain": "60 × 1.5 = 90. Sixty, plus half of sixty.",
+   "unit": "feet"
+  },
+  {
+   "id": "sunline",
+   "type": "graph",
+   "md": "Every upright thing puts a point on this line: shadow across, height up. **Slide to the shadow a 45-foot pole would have.**",
+   "x": [
+    -4,
+    44
+   ],
+   "y": [
+    -7,
+    66
+   ],
+   "gridX": 10,
+   "gridY": 10,
+   "xLabel": "shadow",
+   "yLabel": "height",
+   "params": [
+    {
+     "name": "s",
+     "label": "shadow",
+     "min": 0,
+     "max": 40,
+     "value": 4
+    }
+   ],
+   "plots": [
+    {
+     "name": "h",
+     "expr": "1.5x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "44"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "s",
+     "y": "h(s)",
+     "color": "#FFD98F",
+     "drag": "s",
+     "guides": true
+    }
+   ],
+   "readouts": [
+    {
+     "label": "height",
+     "expr": "h(s)",
+     "digits": 1,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "h(s)",
+    "equals": 45,
+    "tolerance": 0.4,
+    "text": "A height of 45 feet"
+   },
+   "explain": "45 ÷ 1.5 = 30 feet of shadow."
+  },
+  {
+   "id": "bigger",
+   "type": "scene",
+   "title": "Sides and areas scale differently",
+   "alt": "A small triangle 3 by 4 and one twice its size, 6 by 8. The big one is made of four small ones.",
+   "items": [
+    {
+     "id": "sm",
+     "shape": "path",
+     "d": "M60 132L60 210L164 210Z",
+     "color": "sky"
+    },
+    {
+     "id": "x0",
+     "shape": "path",
+     "d": "M60 132L60 54L164 132Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "d": "M164 210L164 132L268 210Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "d": "M164 132L60 132L164 210Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 216,
+     "y": 60,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "rb",
+     "shape": "text",
+     "x": 216,
+     "y": 88,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's a triangle 4 along and 3 up."
+    },
+    {
+     "md": "Double both sides and the shape stays the same. But it takes **four** small triangles to fill the big one. Sides × 2, area × 4: the pizza rule again.",
+     "set": {
+      "x0": {
+       "o": 1
+      },
+      "x1": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "r": {
+       "text": "sides × 2"
+      },
+      "rb": {
+       "text": "area × 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "print",
+   "type": "choice",
+   "prompt": "You enlarge a photo so each side is 3 times as long. How much more paper does it use?",
+   "options": [
+    "9 times as much",
+    "3 times as much",
+    "6 times as much"
+   ],
+   "answer": 0,
+   "explain": "Area grows with the square of the scale: 3 × 3.",
+   "feedback": [
+    null,
+    "That's how the sides grow. Area grows in both directions.",
+    "Multiply the two 3s, don't add them."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Triangles with the same {{angles}} are {{similar}}: every side of one is the matching side of the other, {{multiplied}} by the same number.",
+   "distractors": [
+    "areas",
+    "added"
+   ],
+   "explain": "Same shape, different size.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The person is 6 feet tall with a 4-foot shadow. The tree's shadow is 20 feet. How tall is the tree?",
+   "options": [
+    "30 feet",
+    "22 feet",
+    "24 feet"
+   ],
+   "answer": 0,
+   "explain": "The shadow is 5 times as long, so the height is too: 6 × 5.",
+   "feedback": [
+    null,
+    "That adds 2 feet to the shadow. Similar shapes multiply.",
+    "That's 20 + 4. Find how many times longer the shadow is."
+   ],
+   "review": false,
+   "label": "Back to the tree"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 5-foot child has a 2-foot shadow. A lamp post's shadow is 8 feet. How tall is the post?",
+   "answer": 20,
+   "explain": "8 ÷ 2 = 4 times, and 5 × 4 = 20.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Two similar triangles: one has sides 3, 5 and 7. The other's shortest side is 6. What is its longest side?",
+   "answer": 14,
+   "explain": "6 is 3 × 2, so every side doubles: 7 × 2 = 14.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A map uses 1 inch for 10 miles. Two towns are 4.5 inches apart. How far is that?",
+   "options": [
+    "45 miles",
+    "14.5 miles",
+    "40 miles"
+   ],
+   "answer": 0,
+   "explain": "A map is a similar shape: every inch is × 10 miles.",
+   "feedback": [
+    null,
+    "Multiply by 10, don't add it.",
+    "Don't drop the half inch: it's 5 miles."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Two right triangles are always similar.",
+   "answer": false,
+   "explain": "They share one angle, 90°. The other angles have to match too: a long thin one and a stubby one don't.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A model car is built at 1/20 of full size. The model is 9 inches long. How many inches long is the real car?",
+   "answer": 180,
+   "explain": "9 × 20 = 180 inches, which is 15 feet.",
+   "unit": "inches",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A logo is doubled in height and width. The ink it needs…",
+   "options": [
+    "goes up 4 times",
+    "doubles",
+    "goes up 8 times"
+   ],
+   "answer": 0,
+   "explain": "Ink covers area: 2 × 2.",
+   "feedback": [
+    null,
+    "Only the sides double.",
+    "8 would be for something solid: 2 × 2 × 2."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Your shadow is exactly as long as you are tall. At that moment a tower's shadow is 85 feet. How tall is the tower?",
+   "answer": 85,
+   "explain": "Every height equals its shadow right then: a ratio of 1.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

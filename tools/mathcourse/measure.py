@@ -9,7 +9,7 @@ open(FR + '/measure.html', 'w').write('''<!DOCTYPE html><html><head><meta charse
 <div class="scene"><svg viewBox="0 0 340 260" width="340"><text id="t" style="font-size:100px"></text></svg></div></body></html>''')
 srv = subprocess.Popen([sys.executable, FR + '/serve.py', ROOT + '/assets', FR, str(PORT)])
 time.sleep(.8)
-chars = [chr(c) for c in range(33, 127)] + list('−×÷→≈√·¢°“”‘’…—–²³¹')
+chars = [chr(c) for c in range(33, 127)] + list('−×÷→≈√·¢°“”‘’…—–²³¹←π∫′½¼⅓⅛≤≥∞≡ₙλθ')
 try:
     with sync_playwright() as p:
         chrome = os.environ.get('CHROME') or next((c for c in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser') if os.path.exists(c)), None)

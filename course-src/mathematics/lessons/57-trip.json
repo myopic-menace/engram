@@ -1,0 +1,792 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "broken",
+   "type": "scene",
+   "title": "The odometer is broken",
+   "alt": "A car's trip shown as a speed graph; the distance is unknown.",
+   "items": [
+    {
+     "id": "cd",
+     "shape": "path",
+     "d": "M54 40H286Q300 40 300 54V100Q300 114 286 114H54Q40 114 40 100V54Q40 40 54 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 58,
+     "y": 72,
+     "text": "speed: recorded all day",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 58,
+     "y": 98,
+     "text": "distance: broken",
+     "size": 16,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 172,
+     "text": "",
+     "size": 19,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your car logged its **speed** all day. But the odometer, which counts the miles, was broken."
+    },
+    {
+     "md": "Can you get the distance back from the speeds alone?",
+     "set": {
+      "r": {
+       "text": "speed → distance?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "type": "scene",
+   "title": "Distance is an area",
+   "alt": "A graph of speed against time: 60 miles an hour for 2 hours, then 30 for 1 hour. The shaded areas are 120 and 30 miles.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M119 220V16M188 220V16M257 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 119,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 257,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "60",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "hours",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "miles an hour",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "d": "M50 220L50 67L188 67L188 220Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "d": "M188 220L188 143.5L257 143.5L257 220Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M50.0 67H188",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M188 143.5H257",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 119,
+     "y": 153.7,
+     "text": "60 × 2 = 120",
+     "size": 16,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 222.5,
+     "y": 189.4,
+     "text": "30",
+     "size": 16,
+     "color": "ink",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two hours at a steady 60 miles an hour. Speed is the height, time runs along."
+    },
+    {
+     "md": "Distance = speed × time = 60 × 2 = **120 miles**. But height × width is also the **area** of the block under the line.",
+     "set": {
+      "f1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Then one hour at 30: another block, 30 more miles. The whole trip is the whole area: **150 miles**.",
+     "set": {
+      "f2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "blocks",
+   "type": "input",
+   "prompt": "You drive {=a} hours at 50 miles an hour, then 1 hour at 20. How far is that altogether?",
+   "answer": "=50*a+20",
+   "explain": "50 × {=a} = {=50*a}, plus 20.",
+   "vars": {
+    "a": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "miles"
+  },
+  {
+   "id": "ramp",
+   "type": "scene",
+   "title": "Speeding up",
+   "alt": "A graph of speed rising in a straight line from 0 to 80 feet a second over 10 seconds. The area under it is a triangle of 400 feet.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M105.2 220V16M160.4 220V16M215.6 220V16M270.8 220V16M326 220V16M50 179.2H326M50 138.4H326M50 97.6H326M50 56.8H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 105.2,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.4,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 215.6,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 270.8,
+     "y": 236,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 183.4,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 142.6,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 101.8,
+     "text": "60",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 61,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay5",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "100",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "feet a second",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M50 220L326 56.8L326 220Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "d": "M50.0 220V56.8H326",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M50 220L326 56.8",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 243.2,
+     "y": 179.2,
+     "text": "400 ft",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now a car speeds up steadily, from 0 to 80 feet a second in 10 seconds. There's no single speed to multiply by."
+    },
+    {
+     "md": "The area still works. It's a triangle: half of the 10 × 80 box, so **400 feet**.",
+     "set": {
+      "fl": {
+       "o": 1
+      },
+      "bx": {
+       "o": 1
+      },
+      "n": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Makes sense: its average speed was 40 feet a second, and 40 × 10 = 400."
+    }
+   ]
+  },
+  {
+   "id": "tri",
+   "type": "input",
+   "prompt": "A sprinter speeds up steadily from 0 to 30 feet a second over 4 seconds. How far do they run in that time?",
+   "answer": 60,
+   "explain": "Half of 4 × 30: half of 120.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "That's the whole box, as if they ran at 30 from the start. The triangle is half."
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "type": "choice",
+   "prompt": "A graph shows water flowing from a hose: gallons a minute up, minutes along. What is the area under it?",
+   "options": [
+    "Gallons that came out",
+    "How fast the flow is changing",
+    "Minutes the hose ran"
+   ],
+   "answer": 0,
+   "explain": "Gallons a minute × minutes = gallons.",
+   "feedback": [
+    null,
+    "That's the graph's slope.",
+    "That's just the width."
+   ]
+  },
+  {
+   "id": "neg",
+   "type": "scene",
+   "title": "Going backward",
+   "alt": "A speed graph that goes above zero and then below it. The area above counts forward and the area below counts backward.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M40 130H316M40 34V226",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "d": "M40.1 60H159.9Q160 60 160 60.1V129.9Q160 130 159.9 130H40.1Q40 130 40 129.9V60.1Q40 60 40.1 60Z",
+     "color": "sky"
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "d": "M160.1 130H239.9Q240 130 240 130.1V164.9Q240 165 239.9 165H160.1Q160 165 160 164.9V130.1Q160 130 160.1 130Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M40 60H160",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M160 165H240",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 100,
+     "y": 100,
+     "text": "+90",
+     "size": 17,
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 200,
+     "y": 153,
+     "text": "−30",
+     "size": 17,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 24,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Forward at 30 feet a second for 3 seconds: 90 feet."
+    },
+    {
+     "md": "Then reverse at 15 for 2 seconds. Negative speed puts the area **below** the axis, and it counts as −30.",
+     "set": {
+      "f2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "You end up 90 − 30 = **60 feet** from where you started.",
+     "set": {
+      "r": {
+       "text": "90 − 30 = 60 feet away"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "back1",
+   "type": "input",
+   "prompt": "An elevator rises at 8 feet a second for 5 seconds, then comes down at 8 feet a second for 2 seconds. How far is it from where it started?",
+   "answer": 24,
+   "explain": "8 × 5 = 40 up, 8 × 2 = 16 down: 40 − 16.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 56,
+     "feedback": "That's the total distance traveled. Coming down counts as minus."
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "type": "graph",
+   "md": "The car speeds up by 6 feet a second every second. The shaded area is how far it has gone. **Slide the time until it has gone 75 feet.**",
+   "x": [
+    -0.7,
+    8.6
+   ],
+   "y": [
+    -7,
+    54
+   ],
+   "gridX": 1,
+   "gridY": 10,
+   "xLabel": "seconds",
+   "yLabel": "ft/s",
+   "params": [
+    {
+     "name": "t",
+     "label": "time",
+     "min": 0,
+     "max": 8,
+     "value": 1
+    }
+   ],
+   "plots": [
+    {
+     "name": "v",
+     "expr": "6x",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "8.6"
+     ]
+    }
+   ],
+   "shade": [
+    {
+     "fn": "v",
+     "from": "0",
+     "to": "t",
+     "color": "sky"
+    }
+   ],
+   "points": [
+    {
+     "x": "t",
+     "y": "v(t)",
+     "color": "#FFD98F",
+     "drag": "t"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "distance",
+     "expr": "3*t^2",
+     "digits": 0,
+     "unit": "ft"
+    }
+   ],
+   "goal": {
+    "expr": "3*t^2",
+    "equals": 75,
+    "tolerance": 0.7,
+    "text": "75 feet"
+   },
+   "explain": "At 5 seconds the speed is 30, and half of 5 × 30 is 75."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "The {{area}} under a speed graph is the {{distance}} covered. Area below the axis counts as {{negative}}.",
+   "distractors": [
+    "slope",
+    "time"
+   ],
+   "explain": "Rate × time, added up.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you get the miles back from a day's record of speeds?",
+   "options": [
+    "Find the area under the speed graph",
+    "Find the slope of the speed graph",
+    "Take the highest speed times the hours"
+   ],
+   "answer": 0,
+   "explain": "Each stretch of time adds speed × time, and that's area.",
+   "feedback": [
+    null,
+    "The slope tells you acceleration.",
+    "You weren't at top speed all day."
+   ],
+   "review": false,
+   "label": "Back to the car"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "3 hours at 40 miles an hour, then 2 hours at 60. How many miles?",
+   "answer": 240,
+   "explain": "120 + 120.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A car brakes steadily from 60 feet a second to 0 in 4 seconds. How far does it travel?",
+   "answer": 120,
+   "explain": "Half of 4 × 60.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A graph shows dollars earned per hour against hours worked. The area under it is…",
+   "options": [
+    "your total pay",
+    "your raise",
+    "your hourly rate"
+   ],
+   "answer": 0,
+   "explain": "Dollars per hour × hours.",
+   "feedback": [
+    null,
+    "That's its slope.",
+    "That's its height."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A tap runs at 2 gallons a minute for 10 minutes, then 5 gallons a minute for 4. How many gallons?",
+   "answer": 40,
+   "explain": "20 + 20.",
+   "unit": "gallons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "If a speed graph is flat, the car isn't moving.",
+   "answer": false,
+   "explain": "Flat means steady speed. Only a line at 0 means parked.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "You walk east at 4 feet a second for 10 seconds, then west at 4 feet a second for 10 seconds. How far are you from the start?",
+   "answer": 0,
+   "explain": "40 − 40.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Two cars take 10 seconds. One holds 50 feet a second. The other speeds up steadily from 0 to 100. Who goes further?",
+   "options": [
+    "Neither: they tie",
+    "The one that reaches 100",
+    "The steady one"
+   ],
+   "answer": 0,
+   "explain": "50 × 10 = 500, and half of 10 × 100 = 500.",
+   "feedback": [
+    null,
+    "It spent the first half going slower than 50.",
+    "The other makes up all the lost ground."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

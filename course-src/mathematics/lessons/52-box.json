@@ -1,0 +1,1029 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "sheet",
+   "type": "scene",
+   "title": "One sheet, one box",
+   "alt": "A square of cardboard 12 inches on a side, with a small square marked in each corner. Cut them out and fold up the sides to make an open box.",
+   "items": [
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M100 34H240Q242 34 242 36V176Q242 178 240 178H100Q98 178 98 176V36Q98 34 100 34Z",
+     "color": "sand"
+    },
+    {
+     "id": "ac",
+     "shape": "path",
+     "d": "M100 34H108Q110 34 110 36V44Q110 46 108 46H100Q98 46 98 44V36Q98 34 100 34ZM232 34H240Q242 34 242 36V44Q242 46 240 46H232Q230 46 230 44V36Q230 34 232 34ZM100 166H108Q110 166 110 168V176Q110 178 108 178H100Q98 178 98 176V168Q98 166 100 166ZM232 166H240Q242 166 242 168V176Q242 178 240 178H232Q230 178 230 176V168Q230 166 232 166Z",
+     "color": "coral"
+    },
+    {
+     "id": "fd",
+     "shape": "path",
+     "d": "M110 34V178M230 34V178M98 46H242M98 166H242",
+     "color": "ink",
+     "line": 1.2,
+     "o": 0.6
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "12 inches",
+     "size": 14
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Take a 12-inch square of cardboard. Cut a small square out of each corner, fold up the sides, and you have an open box."
+    },
+    {
+     "md": "Small corners make a wide, shallow tray. Big corners make a tall, skinny one. Which cut holds the **most**?",
+     "set": {
+      "r": {
+       "text": "how big should the corners be?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vol",
+   "type": "scene",
+   "title": "Build the formula",
+   "alt": "The sheet with corner cuts of x. The base is 12 minus 2x on each side and the height is x. Volumes: 1 gives 100, 2 gives 128, 3 gives 108, 4 gives 64.",
+   "items": [
+    {
+     "id": "sh",
+     "shape": "path",
+     "d": "M22 40H162Q164 40 164 42V182Q164 184 162 184H22Q20 184 20 182V42Q20 40 22 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "ac",
+     "shape": "path",
+     "d": "M22 40H42Q44 40 44 42V62Q44 64 42 64H22Q20 64 20 62V42Q20 40 22 40ZM142 40H162Q164 40 164 42V62Q164 64 162 64H142Q140 64 140 62V42Q140 40 142 40ZM22 160H42Q44 160 44 162V182Q44 184 42 184H22Q20 184 20 182V162Q20 160 22 160ZM142 160H162Q164 160 164 162V182Q164 184 162 184H142Q140 184 140 182V162Q140 160 142 160Z",
+     "color": "coral"
+    },
+    {
+     "id": "bx",
+     "shape": "text",
+     "x": 92,
+     "y": 118,
+     "text": "12 − 2x",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "cx",
+     "shape": "text",
+     "x": 32,
+     "y": 57,
+     "text": "x",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 222,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "t0_0",
+     "shape": "text",
+     "x": 216,
+     "y": 58,
+     "text": "cut x",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t0_1",
+     "shape": "text",
+     "x": 288,
+     "y": 58,
+     "text": "holds",
+     "size": 17,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t1_0",
+     "shape": "text",
+     "x": 216,
+     "y": 90,
+     "text": "1",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t1_1",
+     "shape": "text",
+     "x": 288,
+     "y": 90,
+     "text": "100",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t2_0",
+     "shape": "text",
+     "x": 216,
+     "y": 122,
+     "text": "2",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t2_1",
+     "shape": "text",
+     "x": 288,
+     "y": 122,
+     "text": "128",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_0",
+     "shape": "text",
+     "x": 216,
+     "y": 154,
+     "text": "3",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t3_1",
+     "shape": "text",
+     "x": 288,
+     "y": 154,
+     "text": "108",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_0",
+     "shape": "text",
+     "x": 216,
+     "y": 186,
+     "text": "4",
+     "size": 17,
+     "o": 0
+    },
+    {
+     "id": "t4_1",
+     "shape": "text",
+     "x": 288,
+     "y": 186,
+     "text": "64",
+     "size": 17,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Call the cut **x**. Each side of the base loses two cuts, so the base is 12 − 2x by 12 − 2x. The height is x."
+    },
+    {
+     "md": "Volume = base × base × height: **V = x(12 − 2x)²**.",
+     "set": {
+      "f": {
+       "text": "V = x(12 − 2x)²"
+      }
+     }
+    },
+    {
+     "md": "Try some. x = 1: 1 × 10 × 10 = 100. x = 2: 2 × 8 × 8 = 128. x = 3: 3 × 6 × 6 = 108. The best is somewhere near **2**. Exactly 2, or 1.9, or 2.1?",
+     "set": {
+      "t0_0": {
+       "o": 1
+      },
+      "t0_1": {
+       "o": 1
+      },
+      "t1_0": {
+       "o": 1
+      },
+      "t1_1": {
+       "o": 1
+      },
+      "t2_0": {
+       "o": 1
+      },
+      "t2_1": {
+       "o": 1
+      },
+      "t3_0": {
+       "o": 1
+      },
+      "t3_1": {
+       "o": 1
+      },
+      "t4_0": {
+       "o": 1
+      },
+      "t4_1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "v4",
+   "type": "input",
+   "prompt": "V = x(12 − 2x)². How many cubic inches does the box hold when x = 4?",
+   "answer": 64,
+   "explain": "12 − 8 = 4, so 4 × 4 × 4 = 64.",
+   "review": false,
+   "unit": "cubic inches"
+  },
+  {
+   "id": "peak",
+   "type": "scene",
+   "title": "At the top, the slope is zero",
+   "alt": "A graph of volume against the size of the cut. It rises to a peak at 2 and falls to zero at 6. A flat tangent line touches the peak.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M96 220V16M142 220V16M188 220V16M234 220V16M280 220V16M326 220V16M50 169H326M50 118H326M50 67H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 96,
+     "y": 236,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 142,
+     "y": 236,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 188,
+     "y": 236,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 234,
+     "y": 236,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 280,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax6",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 173.2,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 122.2,
+     "text": "80",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 71.2,
+     "text": "120",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "160",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "cut in inches",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "cubic inches",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M50 220L55.8 198L61.5 177.8L67.2 159.5L73 142.9L78.8 127.9L84.5 114.6L90.2 102.8L96 92.5L101.8 83.6L107.5 76.2L113.2 70L119 65.1L124.8 61.4L130.5 58.8L136.2 57.3L142 56.8L147.8 57.3L153.5 58.6L159.2 60.8L165 63.8L170.8 67.5L176.5 71.9L182.2 76.8L188 82.3L193.8 88.3L199.5 94.7L205.2 101.4L211 108.4L216.8 115.7L222.5 123.2L228.2 130.8L234 138.4L239.8 146L245.5 153.6L251.2 161.1L257 168.4L262.8 175.4L268.5 182.1L274.2 188.5L280 194.5L285.8 200L291.5 204.9L297.2 209.3L303 213L308.8 216L314.5 218.2L320.2 219.5L326 220",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "up",
+     "shape": "path",
+     "d": "M66.1 142.2L125.9 42.8",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "d": "M201.8 95.6L266.2 181.2",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M100.6 56.8L183.4 56.8",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "tp",
+     "shape": "ball",
+     "x": 142,
+     "y": 56.8,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ut",
+     "shape": "text",
+     "x": 115.2,
+     "y": 118,
+     "text": "slope +",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 246,
+     "y": 125.7,
+     "text": "slope −",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 144,
+     "y": 38.9,
+     "text": "slope 0",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Plot the volume. It isn't a parabola, so “halfway between the roots” won't find the top."
+    },
+    {
+     "md": "But look at the slope. Climbing, it's positive. Coming down, it's negative.",
+     "set": {
+      "up": {
+       "o": 1
+      },
+      "dn": {
+       "o": 1
+      },
+      "ut": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "In between, right at the top, it has to be **zero**. So to find a top, find where the **derivative is 0**.",
+     "set": {
+      "fl": {
+       "o": 1
+      },
+      "tp": {
+       "o": 1
+      },
+      "ft": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "Why is the slope zero at the top of a smooth hill?",
+   "options": [
+    "The curve stops rising and hasn't started falling",
+    "The height there is zero",
+    "The curve is steepest there"
+   ],
+   "answer": 0,
+   "explain": "Positive before, negative after, so zero in between.",
+   "feedback": [
+    null,
+    "The height is at its greatest. It's the slope that is 0.",
+    "It's the flattest spot."
+   ]
+  },
+  {
+   "id": "solve",
+   "type": "scene",
+   "title": "Find it exactly",
+   "alt": "Working: V = 144x − 48x squared + 4x cubed. Its derivative is 144 − 96x + 12x squared, which factors into 12 times (x − 2)(x − 6), and is zero at 2 and 6.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 63.6,
+     "y": 40,
+     "text": "V = 144x − 48x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 210.6,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 225.2,
+     "y": 40,
+     "text": "+ 4x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd3",
+     "shape": "text",
+     "x": 268.5,
+     "y": 31.6,
+     "text": "3",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 79.5,
+     "y": 88,
+     "text": "slope",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 88,
+     "text": "= 144 − 96x + 12x",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 278,
+     "y": 80.8,
+     "text": "2",
+     "size": 11.2,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 126,
+     "text": "= 12(x − 2)(x − 6)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 113.6,
+     "y": 164,
+     "text": "x",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 127.8,
+     "y": 164,
+     "text": "= 2 or 6",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Multiply V out: (12 − 2x)² is 144 − 48x + 4x², and times x gives this."
+    },
+    {
+     "md": "Power rule, piece by piece: **144 − 96x + 12x²**.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      },
+      "l0r1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That factors into 12(x − 2)(x − 6). Check: (x − 2)(x − 6) = x² − 8x + 12, and 12 times that matches.",
+     "set": {
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A product is 0 when a piece is 0: at x = 2 or x = 6. Cutting 6 leaves no base at all, so the answer is **2 inches**, exactly.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "best",
+   "type": "input",
+   "prompt": "A shop's daily profit at a price of x dollars has slope 40 − 4x. At what price is the profit greatest?",
+   "answer": 10,
+   "explain": "The slope is 0 when 4x = 40, so x = 10.",
+   "unit": "dollars",
+   "mistakes": [
+    {
+     "answer": 40,
+     "feedback": "Set the whole slope to 0: 40 − 4x = 0, so x = 10."
+    }
+   ]
+  },
+  {
+   "id": "minmax",
+   "type": "scene",
+   "title": "Top, bottom or neither",
+   "alt": "Three curves with a flat spot: a hilltop, the bottom of a bowl, and a rising curve that pauses.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M32 162L34.8 155.3L37.7 149.2L40.5 143.6L43.3 138.7L46.2 134.3L49 130.5L51.8 127.3L54.7 124.7L57.5 122.6L60.3 121.2L63.2 120.3L66 120L68.8 120.3L71.7 121.2L74.5 122.6L77.3 124.7L80.2 127.3L83 130.5L85.8 134.3L88.7 138.7L91.5 143.6L94.3 149.2L97.2 155.3L100 162",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 66,
+     "y": 120,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 66,
+     "y": 204,
+     "text": "a top",
+     "size": 15
+    },
+    {
+     "id": "s0",
+     "shape": "text",
+     "x": 66,
+     "y": 228,
+     "text": "+ then −",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M136 78L138.8 84.7L141.7 90.8L144.5 96.4L147.3 101.3L150.2 105.7L153 109.5L155.8 112.7L158.7 115.3L161.5 117.4L164.3 118.8L167.2 119.7L170 120L172.8 119.7L175.7 118.8L178.5 117.4L181.3 115.3L184.2 112.7L187 109.5L189.8 105.7L192.7 101.3L195.5 96.4L198.3 90.8L201.2 84.7L204 78",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 204,
+     "text": "a bottom",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "− then +",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M240 162L242.8 152.4L245.7 144.3L248.5 137.7L251.3 132.4L254.2 128.3L257 125.2L259.8 123L262.7 121.6L265.5 120.7L268.3 120.2L271.2 120L274 120L276.8 120L279.7 119.8L282.5 119.3L285.3 118.4L288.2 117L291 114.8L293.8 111.7L296.7 107.6L299.5 102.3L302.3 95.7L305.2 87.6L308 78",
+     "color": "sand",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 274,
+     "y": 120,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 274,
+     "y": 204,
+     "text": "neither",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 274,
+     "y": 228,
+     "text": "+ then +",
+     "size": 14,
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A slope of 0 means “flat here”. If the slope goes from + to −, it's a **top**."
+    },
+    {
+     "md": "From − to + is a **bottom**: the least of something, like the cheapest route or the lowest cost.",
+     "set": {
+      "c1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "From + to + it only paused. So after finding where the slope is 0, check each side.",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bottom",
+   "type": "choice",
+   "prompt": "A delivery route's cost has slope −5 just before a certain speed, 0 at it and +5 just after. At that speed the cost is…",
+   "options": [
+    "at its lowest",
+    "at its highest",
+    "zero"
+   ],
+   "answer": 0,
+   "explain": "Falling, flat, rising: the bottom.",
+   "feedback": [
+    null,
+    "That would be + then −.",
+    "The slope is zero, not the cost."
+   ]
+  },
+  {
+   "id": "boxg",
+   "type": "graph",
+   "md": "Slide the cut and watch both the volume and the slope. **Find the biggest box.**",
+   "x": [
+    -0.6,
+    6.6
+   ],
+   "y": [
+    -18,
+    152
+   ],
+   "gridX": 1,
+   "gridY": 20,
+   "xLabel": "cut",
+   "yLabel": "holds",
+   "params": [
+    {
+     "name": "c",
+     "label": "cut",
+     "min": 0,
+     "max": 6,
+     "value": 4
+    }
+   ],
+   "plots": [
+    {
+     "name": "v",
+     "expr": "x*(12-2x)^2",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "6"
+     ]
+    },
+    {
+     "expr": "v(c)+12*(c-2)*(c-6)*(x-c)",
+     "color": "#FFD98F",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": "c",
+     "y": "v(c)",
+     "color": "#FFD98F",
+     "drag": "c"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "holds",
+     "expr": "v(c)",
+     "digits": 0,
+     "unit": "cu in"
+    },
+    {
+     "label": "slope",
+     "expr": "12*(c-2)*(c-6)",
+     "digits": 0
+    }
+   ],
+   "goal": {
+    "expr": "abs(c-2)",
+    "below": 0.02,
+    "text": "The biggest box"
+   },
+   "explain": "At a cut of 2 inches the slope is 0 and the box holds 2 × 8 × 8 = 128 cubic inches."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "To find the most or least of something, find where its derivative is {{zero}}. If the slope goes from + to −, it's a {{top}}. From − to +, a {{bottom}}.",
+   "distractors": [
+    "one",
+    "root"
+   ],
+   "explain": "Flat, then check both sides.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you know 2 inches is exactly the best cut, not just near it?",
+   "options": [
+    "The slope of the volume is exactly 0 there",
+    "It beat 1 and 3 in the table",
+    "It's a sixth of 12"
+   ],
+   "answer": 0,
+   "explain": "The derivative found it without trying every size.",
+   "feedback": [
+    null,
+    "That only shows it's near the top. 2.1 might have been better.",
+    "True, but that's a result, not a reason."
+   ],
+   "review": false,
+   "label": "Back to the box"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A curve's slope is 2x − 10. At what x is it flat?",
+   "answer": 5,
+   "explain": "2x = 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "y = 12x − x². Its slope is 12 − 2x. What x gives the biggest y?",
+   "answer": 6,
+   "explain": "12 − 2x = 0 at x = 6.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The slope goes from − to 0 to +. That spot is…",
+   "options": [
+    "a bottom",
+    "a top",
+    "neither"
+   ],
+   "answer": 0,
+   "explain": "Falling, then rising.",
+   "feedback": [
+    null,
+    "A top is + then −.",
+    "The slope changed sign, so it did turn."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Wherever the slope is 0, the curve is at its highest.",
+   "answer": false,
+   "explain": "It could be a bottom, or just a pause in a climb.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "What is the slope of x³ − 12x at x = 2? (Its derivative is 3x² − 12.)",
+   "answer": 0,
+   "explain": "3 × 4 − 12 = 0: a flat spot.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Fuel used per mile falls as you speed up, then rises again. To find the thriftiest speed, look for where…",
+   "options": [
+    "its slope is 0",
+    "it is 0",
+    "its slope is greatest"
+   ],
+   "answer": 0,
+   "explain": "The bottom of the curve is flat.",
+   "feedback": [
+    null,
+    "A car always uses some fuel.",
+    "That's where it's getting worse fastest."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Profit is 60x − 3x², so its slope is 60 − 6x. Which x makes the most?",
+   "answer": 10,
+   "explain": "6x = 60.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

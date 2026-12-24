@@ -1,0 +1,769 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ramp",
+   "type": "scene",
+   "title": "How steep, right here?",
+   "alt": "A skate ramp that curves up like a bowl, flat at the bottom and steep at the top. A skater is part of the way up.",
+   "items": [
+    {
+     "id": "rp",
+     "shape": "path",
+     "d": "M40 206L40 206L47.6 205.9L55.2 205.6L62.8 205L70.4 204.2L78 203.2L85.6 202L93.2 200.6L100.8 199L108.4 197.1L116 195L123.6 192.7L131.2 190.2L138.8 187.4L146.4 184.4L154 181.2L161.6 177.8L169.2 174.2L176.8 170.4L184.4 166.3L192 162L199.6 157.5L207.2 152.8L214.8 147.8L222.4 142.6L230 137.2L237.6 131.6L245.2 125.8L252.8 119.8L260.4 113.5L268 107L275.6 100.3L283.2 93.4L290.8 86.2L298.4 78.8L306 71.2L306 206Z",
+     "color": "slate"
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M40 206L47.6 205.9L55.2 205.6L62.8 205L70.4 204.2L78 203.2L85.6 202L93.2 200.6L100.8 199L108.4 197.1L116 195L123.6 192.7L131.2 190.2L138.8 187.4L146.4 184.4L154 181.2L161.6 177.8L169.2 174.2L176.8 170.4L184.4 166.3L192 162L199.6 157.5L207.2 152.8L214.8 147.8L222.4 142.6L230 137.2L237.6 131.6L245.2 125.8L252.8 119.8L260.4 113.5L268 107L275.6 100.3L283.2 93.4L290.8 86.2L298.4 78.8L306 71.2",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "sk",
+     "shape": "ball",
+     "x": 189,
+     "y": 153,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 74,
+     "y": 190,
+     "text": "flat",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 262,
+     "y": 58,
+     "text": "steep",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A straight ramp has one slope. A skate ramp curves: flat at the bottom, nearly a wall at the top."
+    },
+    {
+     "md": "So how steep is it exactly where the skater is? Slope needs two points, a rise and a run, and this is only one.",
+     "set": {
+      "r": {
+       "text": "the slope at one point?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "type": "scene",
+   "title": "Zoom in",
+   "alt": "A curve seen at three zooms around the point (2, 4) of y = x squared. The closer you look, the straighter it gets, until it matches a line of slope 4.",
+   "items": [
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M90 182L94 180.7L98 179.3L102 177.8L106 176.1L110 174.2L114 172.3L118 170.2L122 167.9L126 165.5L130 163L134 160.3L138 157.5L142 154.6L146 151.5L150 148.2L154 144.9L158 141.4L162 137.7L166 133.9L170 130L174 125.9L178 121.7L182 117.4L186 112.9L190 108.2L194 103.5L198 98.6L202 93.5L206 88.3L210 83L214 77.5L218 71.9L222 66.2L226 60.3L230 54.3L234 48.1L238 41.8L242 35.3L246 28.7L250 22",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M90 200L94 197L98 193.9L102 190.8L106 187.6L110 184.4L114 181.1L118 177.8L122 174.4L126 171L130 167.5L134 164L138 160.4L142 156.8L146 153.1L150 149.4L154 145.6L158 141.8L162 137.9L166 134L170 130L174 126L178 121.9L182 117.8L186 113.6L190 109.4L194 105.1L198 100.8L202 96.4L206 92L210 87.5L214 83L218 78.4L222 73.8L226 69.1L230 64.4L234 59.6L238 54.8L242 49.9L246 45L250 40",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M90 208L94 204.2L98 200.4L102 196.6L106 192.7L110 188.9L114 185L118 181.2L122 177.3L126 173.4L130 169.5L134 165.6L138 161.7L142 157.8L146 153.8L150 149.9L154 145.9L158 142L162 138L166 134L170 130L174 126L178 122L182 118L186 113.9L190 109.9L194 105.8L198 101.8L202 97.7L206 93.6L210 89.5L214 85.4L218 81.3L222 77.2L226 73L230 68.9L234 64.7L238 60.6L242 56.4L246 52.2L250 48",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "tl",
+     "shape": "path",
+     "d": "M90 210L250 50",
+     "color": "amber",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 7,
+     "color": "amber"
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "d": "M82 30H258Q270 30 270 42V218Q270 230 258 230H82Q70 230 70 218V42Q70 30 82 30Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 22,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's y = x² around the point where x = 2. It clearly bends.",
+     "set": {
+      "l": {
+       "text": "wide view"
+      }
+     }
+    },
+    {
+     "md": "Zoom in on the point. The bend is still there, but it's getting hard to see.",
+     "set": {
+      "c0": {
+       "o": 0
+      },
+      "c1": {
+       "o": 1
+      },
+      "l": {
+       "text": "closer"
+      }
+     }
+    },
+    {
+     "md": "Closer still, and the curve is almost a straight line. **That** line has a slope: the slope of the curve at that point. It's called the **tangent line**.",
+     "set": {
+      "c1": {
+       "o": 0
+      },
+      "c2": {
+       "o": 1
+      },
+      "tl": {
+       "o": 1
+      },
+      "l": {
+       "text": "much closer"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "zoomq",
+   "type": "choice",
+   "prompt": "Why can a curve have a slope at a single point?",
+   "options": [
+    "Close up, it looks like a straight line, and that line has a slope",
+    "Because every curve is made of short straight pieces",
+    "Because the slope is the same all along it"
+   ],
+   "answer": 0,
+   "explain": "The closer you zoom, the better the line fits.",
+   "feedback": [
+    null,
+    "Smooth curves have no straight pieces at all. They only get closer and closer to straight.",
+    "The slope changes from point to point. That's what makes it a curve."
+   ],
+   "review": false
+  },
+  {
+   "id": "sq",
+   "type": "scene",
+   "title": "The slope of x², everywhere at once",
+   "alt": "Working: from x to x + h, the rise of x squared is 2xh + h squared. Divided by h that is 2x + h, which closes in on 2x.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 83.3,
+     "y": 40,
+     "text": "slope of y = x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 209.8,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 224.4,
+     "y": 40,
+     "text": "at x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 105.6,
+     "y": 88,
+     "text": "rise",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 142.1,
+     "y": 88,
+     "text": "= (x + h)",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 215.1,
+     "y": 80.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r2",
+     "shape": "text",
+     "x": 228.3,
+     "y": 88,
+     "text": "− x",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r3",
+     "shape": "text",
+     "x": 254.6,
+     "y": 80.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 142.1,
+     "y": 124,
+     "text": "= 2xh + h",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 224.6,
+     "y": 116.4,
+     "text": "2",
+     "size": 11.8,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 54.5,
+     "y": 160,
+     "text": "rise ÷ run",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 142.1,
+     "y": 160,
+     "text": "= 2x + h",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 84.3,
+     "y": 196,
+     "text": "h → 0",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 142.1,
+     "y": 196,
+     "text": "= 2x",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Same trick as the speedometer. Step a little way along, from x to x + h, and see how far the curve rises."
+    },
+    {
+     "md": "(x + h)² is x² + 2xh + h². Take away x² and the rise is **2xh + h²**.",
+     "set": {
+      "l1r0": {
+       "o": 1
+      },
+      "l1r1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Divide by the run, h: the slope is **2x + h**.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Shrink h to nothing, and the slope of x² at any point is **2x**. At x = 2 it's 4. At x = 5 it's 10.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "at",
+   "type": "input",
+   "prompt": "The slope of y = x² at any point is 2x. What is its slope at x = {=a}?",
+   "answer": "=2*a",
+   "explain": "2 × {=a} = {=2*a}.",
+   "vars": {
+    "a": [
+     3,
+     6,
+     7,
+     -1
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a*a",
+     "feedback": "That's the **height** of the curve there. The slope is 2x."
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "A function that gives slopes",
+   "alt": "Two graphs: y = x squared, and its slope 2x, a straight line that is negative on the left, zero in the middle and positive on the right.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M20 178.8V121.2M44 178.8V121.2M68 178.8V121.2M92 178.8V121.2M116 178.8V121.2M140 178.8V121.2M164 178.8V121.2M20 174H164M20 150H164M20 126H164",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M14 150H170M92 115.2V184.8",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "d": "M22.4 49.1L25.3 57.3L28.2 65.2L31.1 72.7L34 79.9L36.9 86.7L39.8 93.2L42.7 99.4L45.6 105.1L48.5 110.6L51.4 115.7L54.3 120.4L57.2 124.8L60.1 128.8L63 132.5L65.9 135.8L68.8 138.8L71.7 141.4L74.6 143.7L77.5 145.6L80.4 147.2L83.3 148.4L86.2 149.3L89.1 149.8L92 150L94.9 149.8L97.8 149.3L100.7 148.4L103.6 147.2L106.5 145.6L109.4 143.7L112.3 141.4L115.2 138.8L118.1 135.8L121 132.5L123.9 128.8L126.8 124.8L129.7 120.4L132.6 115.7L135.5 110.6L138.4 105.1L141.3 99.4L144.2 93.2L147.1 86.7L150 79.9L152.9 72.7L155.8 65.2L158.7 57.3L161.6 49.1",
+     "color": "mint",
+     "line": 3.5
+    },
+    {
+     "id": "bgd",
+     "shape": "path",
+     "d": "M186 196V64M208 196V64M230 196V64M252 196V64M274 196V64M296 196V64M318 196V64M186 196H318M186 174H318M186 152H318M186 130H318M186 108H318M186 86H318M186 64H318",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "bax",
+     "shape": "path",
+     "d": "M180 130H324M252 58V202",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "sl",
+     "shape": "path",
+     "d": "M190.4 191.6L313.6 68.4",
+     "color": "sky",
+     "line": 3.5,
+     "o": 0
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 44,
+     "y": 102,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 208,
+     "y": 174,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 92,
+     "y": 30,
+     "text": "height: x²",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 252,
+     "y": 30,
+     "text": "slope: 2x",
+     "size": 15,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At x = −2 the curve is heading **down**: its slope is 2 × −2 = −4.",
+     "set": {
+      "r": {
+       "text": "x = −2: slope −4, falling"
+      }
+     }
+    },
+    {
+     "md": "The rule 2x is a new function. Give it an x and it returns the slope there. It's called the **derivative** of x².",
+     "set": {
+      "sl": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At the bottom, x = 0, the slope is **0**: flat. The derivative crosses zero exactly where the curve turns.",
+     "set": {
+      "m1": {
+       "x": 92,
+       "y": 150
+      },
+      "m2": {
+       "x": 252,
+       "y": 130
+      },
+      "r": {
+       "text": "x = 0: slope 0, flat"
+      }
+     }
+    },
+    {
+     "md": "It's written **f′(x)**, said “f prime of x”. If f(x) = x², then f′(x) = 2x.",
+     "set": {
+      "m1": {
+       "x": 140,
+       "y": 102
+      },
+      "m2": {
+       "x": 296,
+       "y": 86
+      },
+      "r": {
+       "text": "f′(2) = 4, rising"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "type": "choice",
+   "prompt": "At some point f′(x) = −3. What is the curve doing there?",
+   "options": [
+    "Falling, 3 down for each 1 along",
+    "Sitting 3 below zero",
+    "Turning around"
+   ],
+   "answer": 0,
+   "explain": "The derivative is the slope, and a negative slope falls.",
+   "feedback": [
+    null,
+    "That would be its height, f(x). f′(x) is the slope.",
+    "It turns where the slope is 0."
+   ]
+  },
+  {
+   "id": "read",
+   "type": "choice",
+   "prompt": "f(x) = x², f′(x) = 2x. What do f(5) = 25 and f′(5) = 10 tell you?",
+   "options": [
+    "At x = 5 the curve is 25 high and climbing at 10 per step",
+    "The curve is 10 high and climbing at 25",
+    "The curve rises 10 between 0 and 5"
+   ],
+   "answer": 0,
+   "explain": "f gives the height, f′ the slope.",
+   "feedback": [
+    null,
+    "Those are swapped: f is the height.",
+    "It rises 25 between 0 and 5. 10 is how steep it is at the end."
+   ],
+   "review": false
+  },
+  {
+   "id": "tangent",
+   "type": "graph",
+   "md": "Slide the point along y = x². The amber line is the tangent. **Find the point where the slope is exactly 3.**",
+   "x": [
+    -3.4,
+    3.4
+   ],
+   "y": [
+    -2.4,
+    9.4
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "p",
+     "label": "x",
+     "min": -2.8,
+     "max": 2.8,
+     "value": -1
+    }
+   ],
+   "plots": [
+    {
+     "name": "f",
+     "expr": "x^2",
+     "color": "#9FE9DC"
+    },
+    {
+     "expr": "p^2+2*p*(x-p)",
+     "color": "#FFD98F",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "x": "p",
+     "y": "f(p)",
+     "color": "#FFD98F",
+     "drag": "p"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "slope",
+     "expr": "2*p",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "2*p",
+    "equals": 3,
+    "tolerance": 0.06,
+    "text": "A slope of 3"
+   },
+   "explain": "The slope is 2x, and 2x = 3 when x = 1.5."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "The {{derivative}} of a function gives its {{slope}} at every point. For x² it is {{2x}}. Where the curve is flat, it is zero.",
+   "distractors": [
+    "height",
+    "x²"
+   ],
+   "explain": "One function for how high, another for how steep.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How do you find how steep a curved ramp is at one spot?",
+   "options": [
+    "Take a short step along it, and see what rise ÷ run closes in on as the step shrinks",
+    "Divide its height there by its distance from the start",
+    "Take the average of its flattest and steepest parts"
+   ],
+   "answer": 0,
+   "explain": "That limit is the derivative.",
+   "feedback": [
+    null,
+    "That's the slope of a straight line from the start, not of the ramp itself there.",
+    "Two far-away places say nothing about this one."
+   ],
+   "review": false,
+   "label": "Back to the ramp"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "f′(x) = 2x. What is f′(10)?",
+   "answer": 20,
+   "explain": "2 × 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "The slope of y = x² is 2x. At what x is the slope 8?",
+   "answer": 4,
+   "explain": "2x = 8, so x = 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A hiking trail's height has derivative 0 at a certain spot. There, the trail is…",
+   "options": [
+    "level",
+    "at sea level",
+    "at its start"
+   ],
+   "answer": 0,
+   "explain": "Slope 0: neither climbing nor falling.",
+   "feedback": [
+    null,
+    "That's its height being 0, not its slope.",
+    "The slope says nothing about where the trail starts."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "The derivative of a straight line y = 5x is 5 everywhere.",
+   "answer": true,
+   "explain": "A line has the same slope at every point.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "f(t) is how many miles you've driven after t hours. What is f′(t)?",
+   "options": [
+    "Your speed at that moment",
+    "Your distance so far",
+    "Your arrival time"
+   ],
+   "answer": 0,
+   "explain": "Miles per hour: how fast the distance is changing.",
+   "feedback": [
+    null,
+    "That's f(t) itself.",
+    "Neither function tells you that directly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "What is the slope of y = x² at x = −3?",
+   "answer": -6,
+   "explain": "2 × −3 = −6: heading down.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "f is a town's population. f′ is negative this year. The population is…",
+   "options": [
+    "shrinking",
+    "below zero",
+    "very small"
+   ],
+   "answer": 0,
+   "explain": "A negative rate of change.",
+   "feedback": [
+    null,
+    "A population can't be. It's the change that's negative.",
+    "A huge city can shrink too."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

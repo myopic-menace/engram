@@ -1,0 +1,243 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cabin",
+   "type": "scene",
+   "title": "A weekend at the cabin",
+   "alt": "An A-frame cabin beside a lake, with a tall pine.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 200H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "d": "M60 200L120 80L180 200Z",
+     "color": "sand"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "d": "M109 158H131Q134 158 134 161V197Q134 200 131 200H109Q106 200 106 197V161Q106 158 109 158Z",
+     "color": "deep"
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "d": "M240 160H244Q246 160 246 162V198Q246 200 244 200H240Q238 200 238 198V162Q238 160 240 160Z",
+     "color": "sand"
+    },
+    {
+     "id": "pn",
+     "shape": "path",
+     "d": "M242 56L274 164L210 164Z",
+     "color": "leaf"
+    },
+    {
+     "id": "lk",
+     "shape": "path",
+     "d": "M196 216C230 208 280 208 322 216",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "one cabin, eight sums",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A weekend of repairs at a lakeside cabin: a ladder, a pine tree, a zip line, a roof, a water wheel and a loon on the lake."
+    },
+    {
+     "md": "Every question uses this unit: right triangles, similar triangles, sine, cosine, tangent, radians and waves."
+    }
+   ]
+  },
+  {
+   "id": "ladder2",
+   "type": "input",
+   "prompt": "The foot of a ladder is 6 feet from the wall and it touches 8 feet up. How long is the ladder?",
+   "answer": 10,
+   "explain": "36 + 64 = 100 = 10².",
+   "unit": "feet"
+  },
+  {
+   "id": "pine",
+   "type": "input",
+   "prompt": "A 3-foot stick has a 2-foot shadow. The pine's shadow is 30 feet. How tall is the pine?",
+   "answer": 45,
+   "explain": "30 ÷ 2 = 15 times, and 3 × 15 = 45.",
+   "unit": "feet"
+  },
+  {
+   "id": "zip",
+   "type": "input",
+   "prompt": "The zip line is 200 feet long, at 30° to the ground. How much higher is its top than its bottom? (sin 30° = 0.5)",
+   "answer": 100,
+   "explain": "200 × 0.5 = 100.",
+   "unit": "feet"
+  },
+  {
+   "id": "aframe",
+   "type": "choice",
+   "prompt": "The roof goes up 10 feet for every 10 feet across. What angle is it?",
+   "options": [
+    "45°",
+    "50°",
+    "30°"
+   ],
+   "answer": 0,
+   "explain": "Slope 1, and tan 45° = 1.",
+   "feedback": [
+    null,
+    "Rise and run are equal, and that's exactly 45°.",
+    "At 30° the rise is well short of the run."
+   ]
+  },
+  {
+   "id": "wheel2",
+   "type": "input",
+   "prompt": "The old water wheel has a radius of 3 feet. It turns through 4 radians. How far does a point on the rim move?",
+   "answer": 12,
+   "explain": "Radius × angle = 3 × 4.",
+   "unit": "feet"
+  },
+  {
+   "id": "wheel3",
+   "type": "choice",
+   "prompt": "The wheel's center is 4 feet higher than the stream, and its radius is 3 feet. How high is a bucket on the rim at its lowest?",
+   "options": [
+    "1 foot",
+    "3 feet",
+    "7 feet"
+   ],
+   "answer": 0,
+   "explain": "The sine is −1 at the bottom: 4 − 3.",
+   "feedback": [
+    null,
+    "That's the radius. Take it from the center's height.",
+    "That's the top: 4 + 3."
+   ],
+   "review": false
+  },
+  {
+   "id": "loon",
+   "type": "input",
+   "prompt": "Two loons call. One is at 700 Hz, the other an octave higher. What is the higher one's frequency?",
+   "answer": 1400,
+   "explain": "An octave up doubles the frequency.",
+   "review": false,
+   "unit": "Hz"
+  },
+  {
+   "id": "height-steps",
+   "type": "order",
+   "prompt": "Put the steps in order: finding a height from a string and an angle.",
+   "items": [
+    "Draw the right triangle",
+    "Look up the angle's sine",
+    "Multiply the string's length by it",
+    "Check the height is less than the string"
+   ],
+   "explain": "The slanted side is the longest, so a height bigger than the string means a slip."
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A right triangle has short sides 5 and 12. How long is the longest side?",
+   "answer": 13,
+   "explain": "25 + 144 = 169 = 13².",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which gives the side **next to** the angle, from the slanted side?",
+   "options": [
+    "Cosine",
+    "Sine",
+    "Tangent"
+   ],
+   "answer": 0,
+   "explain": "Next to ÷ slanted side.",
+   "feedback": [
+    null,
+    "Sine gives the side opposite.",
+    "Tangent compares the two short sides."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "How many degrees is π ÷ 2 radians?",
+   "answer": 90,
+   "explain": "π is 180°, and half of that is 90°.",
+   "unit": "degrees",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A wave swings between −6 and 6. What is its amplitude?",
+   "answer": 6,
+   "explain": "From the middle, 0, up to 6.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "tan⁻¹(1) is…",
+   "options": [
+    "45°",
+    "1°",
+    "90°"
+   ],
+   "answer": 0,
+   "explain": "The angle whose tangent is 1.",
+   "feedback": [
+    null,
+    "The answer is an angle whose slope is 1.",
+    "A vertical line has no tangent at all."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A photo 4 inches wide and 6 inches tall is enlarged to 12 inches wide. How tall is it now?",
+   "answer": 18,
+   "explain": "12 ÷ 4 = 3 times, and 6 × 3 = 18.",
+   "unit": "inches",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "sin 90° = 1.",
+   "answer": true,
+   "explain": "Straight up: all height.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

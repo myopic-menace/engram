@@ -1,0 +1,237 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "launch",
+   "type": "scene",
+   "title": "Launch day",
+   "alt": "A model rocket on a launch pad.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M16 206H324",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "pad",
+     "shape": "path",
+     "d": "M133 196H207Q210 196 210 199V203Q210 206 207 206H133Q130 206 130 203V199Q130 196 133 196Z",
+     "color": "slate"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M162 96H178Q184 96 184 102V182Q184 188 178 188H162Q156 188 156 182V102Q156 96 162 96Z",
+     "color": "sky"
+    },
+    {
+     "id": "ns",
+     "shape": "path",
+     "d": "M156 100L184 100L170 58Z",
+     "color": "coral"
+    },
+    {
+     "id": "fn",
+     "shape": "path",
+     "d": "M156 160L138 192L156 188ZM184 160L202 192L184 188Z",
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "a school rocket club's launch day",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A school rocket club: rockets, a parachute, a T-shirt stand and a video that takes off."
+    },
+    {
+     "md": "Every question uses this unit: limits, slopes, the power, product and chain rules, tops and bottoms, and e."
+    }
+   ]
+  },
+  {
+   "id": "avgr",
+   "type": "input",
+   "prompt": "A rocket has climbed 4t² feet after t seconds. What is its average speed from t = 1 to t = 3?",
+   "answer": 16,
+   "explain": "36 − 4 = 32 feet in 2 seconds.",
+   "unit": "feet per second"
+  },
+  {
+   "id": "instr",
+   "type": "input",
+   "prompt": "Height 4t² has speed 8t. How fast is the rocket going at t = 3?",
+   "answer": 24,
+   "explain": "8 × 3.",
+   "unit": "feet per second"
+  },
+  {
+   "id": "top",
+   "type": "input",
+   "prompt": "Its engine off, the rocket's height is 160t − 16t², so its speed is 160 − 32t. After how many seconds is it highest?",
+   "answer": 5,
+   "explain": "The speed is 0 when 32t = 160.",
+   "unit": "seconds"
+  },
+  {
+   "id": "deriv",
+   "type": "input",
+   "prompt": "Find the derivative of 2x³ + 6x.",
+   "answer": "6x^2 + 6",
+   "explain": "2 × 3x² = 6x², and 6x gives 6.",
+   "math": true
+  },
+  {
+   "id": "shirts",
+   "type": "choice",
+   "prompt": "The stand's profit has slope +30 at a price of \\$10, 0 at \\$14 and −30 at \\$18. The best price is…",
+   "options": [
+    "\\$14",
+    "\\$10",
+    "\\$18"
+   ],
+   "answer": 0,
+   "explain": "+ then −, so the flat spot is the top.",
+   "feedback": [
+    null,
+    "Profit is still climbing at \\$10.",
+    "Profit is already falling by \\$18."
+   ]
+  },
+  {
+   "id": "chute",
+   "type": "input",
+   "prompt": "The parachute slows the rocket by 3 feet a second for each square foot of cloth, and 4 square feet open each second. How much speed does it lose each second?",
+   "answer": 12,
+   "explain": "3 × 4: rates along a chain multiply.",
+   "review": false,
+   "unit": "feet per second"
+  },
+  {
+   "id": "sales",
+   "type": "input",
+   "prompt": "They sell 50 shirts at \\$10. The price rises \\$1 an hour while sales fall by 3 shirts an hour. How fast are takings changing, in dollars?",
+   "answer": 20,
+   "explain": "1 × 50 + 10 × (−3) = 50 − 30.",
+   "unit": "dollars an hour",
+   "mistakes": [
+    {
+     "answer": -3,
+     "feedback": "Don't multiply the two rates. Each strip is a rate times the **other** amount."
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "type": "choice",
+   "prompt": "The video's views always grow at 20% of the total so far. What kind of curve is that?",
+   "options": [
+    "Exponential, built on e",
+    "A straight line",
+    "A parabola"
+   ],
+   "answer": 0,
+   "explain": "It grows as fast as it is big.",
+   "feedback": [
+    null,
+    "A line adds the same amount each hour.",
+    "Its slope goes with its own size, not with time."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "What is the derivative of x²?",
+   "answer": "2x",
+   "explain": "Power down, one off.",
+   "math": true,
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "4.1, 4.01, 4.001, … What is the limit?",
+   "answer": 4,
+   "explain": "They close in on 4.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "f′ = 0 with − before and + after. That's…",
+   "options": [
+    "a bottom",
+    "a top",
+    "a mistake"
+   ],
+   "answer": 0,
+   "explain": "Falling, then rising.",
+   "feedback": [
+    null,
+    "A top is + then −.",
+    "It's fine: a flat spot between."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "The slope of a curve is 3x − 12. Where is it flat?",
+   "answer": 4,
+   "explain": "3x = 12.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "The derivative of (2x + 5)² is…",
+   "options": [
+    "2(2x + 5) × 2",
+    "2(2x + 5)",
+    "(2)²"
+   ],
+   "answer": 0,
+   "explain": "Outside's rate times inside's rate.",
+   "feedback": [
+    null,
+    "Times the inside's rate, 2.",
+    "The inside stays whole."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "eˣ is its own derivative.",
+   "answer": true,
+   "explain": "Its slope is always its height.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "What is the derivative of 9x + 100?",
+   "answer": 9,
+   "explain": "A line's slope. The 100 drops out.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

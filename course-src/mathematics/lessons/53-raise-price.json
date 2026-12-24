@@ -1,0 +1,613 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cafe",
+   "type": "scene",
+   "title": "Dearer coffee, fewer customers",
+   "alt": "A café sign: 4 dollars a cup, 100 cups a day, 400 dollars.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M74 40H266Q280 40 280 54V146Q280 160 266 160H74Q60 160 60 146V54Q60 40 74 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 82,
+     "text": "$4 a cup",
+     "size": 22,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 114,
+     "text": "100 cups a day",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "$400 a day",
+     "size": 19,
+     "color": "mint"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A café sells **100 cups** a day at **\\$4**. That's \\$400 a day."
+    },
+    {
+     "md": "Prices go up a little every month, and a few customers drift away. Is the café taking in more, or less? Two things are changing at once.",
+     "set": {
+      "q": {
+       "text": "price up, customers down"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rect",
+   "type": "scene",
+   "title": "Takings are a rectangle",
+   "alt": "A rectangle 100 cups wide and 4 dollars tall. Raising the price adds a strip along the top; losing customers removes a strip from the side.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M63 80H257Q260 80 260 83V187Q260 190 257 190H63Q60 190 60 187V83Q60 80 63 80Z",
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M63 58H257Q260 58 260 61V75Q260 78 257 78H63Q60 78 60 75V61Q60 58 63 58Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M239 80H257Q260 80 260 83V187Q260 190 257 190H239Q236 190 236 187V83Q236 80 239 80Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 160,
+     "y": 212,
+     "text": "100 cups",
+     "size": 15
+    },
+    {
+     "id": "hl",
+     "shape": "text",
+     "x": 50,
+     "y": 140,
+     "text": "$4",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 160,
+     "y": 48,
+     "text": "gain: 100 cups × the raise",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "loss: $4 × the cups lost",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Takings = cups × price: the area of a rectangle, 100 wide and 4 tall."
+    },
+    {
+     "md": "Raise the price a little and you add a thin strip on top: 100 cups × the raise.",
+     "set": {
+      "t": {
+       "o": 1
+      },
+      "tt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Lose a few customers and you lose a strip at the side: \\$4 × the cups lost.",
+     "set": {
+      "l": {
+       "o": 1
+      },
+      "lt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The tiny corner where the strips would meet is a small change times a small change. As the changes shrink, it shrinks to nothing far faster, so ignore it."
+    }
+   ]
+  },
+  {
+   "id": "strip",
+   "type": "input",
+   "prompt": "100 cups at \\$4. The price is going up by \\$0.10 a month. How many dollars a day does that add to takings each month, before losing any customers?",
+   "answer": 10,
+   "explain": "The top strip: 100 × 0.10 = 10.",
+   "unit": "dollars"
+  },
+  {
+   "id": "side",
+   "type": "input",
+   "prompt": "100 cups at \\$4. The café is losing 2 cups a day, every month. How many dollars a day does that cost each month?",
+   "answer": 8,
+   "explain": "The side strip: 4 × 2 = 8.",
+   "review": false,
+   "unit": "dollars"
+  },
+  {
+   "id": "rule1",
+   "type": "scene",
+   "title": "Add the two strips",
+   "alt": "Working: takings T = price times cups. Its rate of change is price rate times cups plus price times cup rate: 0.10 times 100 plus 4 times minus 2, which is plus 2.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 100.9,
+     "y": 40,
+     "text": "takings = p × c",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 49.2,
+     "y": 88,
+     "text": "change",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 116.1,
+     "y": 88,
+     "text": "= p′ × c + p × c′",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 116.1,
+     "y": 126,
+     "text": "= 0.10 × 100 + 4 × (−2)",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 116.1,
+     "y": 164,
+     "text": "= 10 − 8 = 2",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Write p′ for how fast the price is changing, and c′ for the cups. The change in takings is **p′ × c + p × c′**: one strip plus the other."
+    },
+    {
+     "md": "The price rises 0.10 a month and the cups fall by 2.",
+     "set": {
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "10 − 8 = **+2**. Takings are growing by \\$2 a day each month. This is the **product rule**: each part takes its turn to change while the other holds still.",
+     "set": {
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "turns",
+   "type": "choice",
+   "prompt": "f and g are both changing. How fast does f × g change?",
+   "options": [
+    "f′ × g + f × g′",
+    "f′ × g′",
+    "f′ + g′"
+   ],
+   "answer": 0,
+   "explain": "Two strips: one for each part's change.",
+   "feedback": [
+    null,
+    "That's only the tiny corner, the part that vanishes.",
+    "That's how a **sum** changes. A product's strips are as long as the other side."
+   ]
+  },
+  {
+   "id": "check",
+   "type": "scene",
+   "title": "Check it on x³",
+   "alt": "Working: x cubed is x squared times x. The product rule gives 2x times x plus x squared times 1, which is 3x squared, matching the power rule.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 121.3,
+     "y": 40,
+     "text": "x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 131.7,
+     "y": 31.6,
+     "text": "3",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 145.9,
+     "y": 40,
+     "text": "= x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd3",
+     "shape": "text",
+     "x": 175.6,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd4",
+     "shape": "text",
+     "x": 190.2,
+     "y": 40,
+     "text": "× x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 60,
+     "y": 88,
+     "text": "change",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 130.4,
+     "y": 88,
+     "text": "= 2x × x + x",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r1",
+     "shape": "text",
+     "x": 238.1,
+     "y": 80,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r2",
+     "shape": "text",
+     "x": 252,
+     "y": 88,
+     "text": "× 1",
+     "size": 20,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 130.4,
+     "y": 126,
+     "text": "= 2x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 170.8,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r2",
+     "shape": "text",
+     "x": 184.7,
+     "y": 126,
+     "text": "+ x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r3",
+     "shape": "text",
+     "x": 213.3,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 130.4,
+     "y": 164,
+     "text": "= 3x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r1",
+     "shape": "text",
+     "x": 170.2,
+     "y": 156,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Test it on something you know. x³ is x² × x. The parts change at 2x and at 1."
+    },
+    {
+     "md": "The product rule gives 2x × x + x² × 1.",
+     "set": {
+      "l1r0": {
+       "o": 1
+      },
+      "l1r1": {
+       "o": 1
+      },
+      "l1r2": {
+       "o": 1
+      },
+      "l1r3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's **3x²**, just as the power rule says.",
+     "set": {
+      "l2r0": {
+       "o": 1
+      },
+      "l2r1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "type": "input",
+   "prompt": "A garden is 10 feet by 6. Its length grows 2 feet a year and its width 1 foot a year. How fast is its area growing right now?",
+   "answer": 22,
+   "explain": "2 × 6 + 10 × 1 = 12 + 10 = 22.",
+   "unit": "square feet a year",
+   "mistakes": [
+    {
+     "answer": 2,
+     "feedback": "That multiplies the two rates: only the tiny corner. Each strip is a rate times the **other** side."
+    },
+    {
+     "answer": 3,
+     "feedback": "Each foot gained runs the whole length of the other side."
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "type": "choice",
+   "prompt": "Later, coffee is \\$5 and the café sells 80 cups. The price still rises \\$0.10 a month and it still loses 2 cups a month. Takings are now…",
+   "options": [
+    "shrinking by \\$2 a month",
+    "still growing by \\$2 a month",
+    "holding steady"
+   ],
+   "answer": 0,
+   "explain": "0.10 × 80 = 8 gained, 5 × 2 = 10 lost.",
+   "feedback": [
+    null,
+    "The strips changed: fewer cups gain less, dearer cups lose more.",
+    "8 gained and 10 lost don't balance."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Product rule: (f × g)′ = {{f′}} × g + f × {{g′}}. Each part takes a turn to change while the other {{holds still}}.",
+   "distractors": [
+    "vanishes",
+    "f"
+   ],
+   "explain": "Two strips.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "100 cups at \\$4, price rising \\$0.10 a month, losing 2 cups a month. Are takings going up?",
+   "options": [
+    "Yes, by about \\$2 a day each month",
+    "No, because customers are leaving",
+    "Yes, by \\$10 a day each month"
+   ],
+   "answer": 0,
+   "explain": "+10 from the price, −8 from the lost cups.",
+   "feedback": [
+    null,
+    "They cost \\$8, but the raise brings in \\$10.",
+    "That forgets the \\$8 lost with the customers."
+   ],
+   "review": false,
+   "label": "Back to the café"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A rectangle is 5 by 8. Only the 5 side is growing, by 1 a second. How fast is the area growing?",
+   "answer": 8,
+   "explain": "1 × 8 = 8: one strip, 8 long.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "f = 3, f′ = 2, g = 5, g′ = 4. How fast is f × g changing?",
+   "answer": 22,
+   "explain": "2 × 5 + 3 × 4 = 10 + 12.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A farm's harvest is acres × bushels per acre. Acres are shrinking, yield is rising. The harvest…",
+   "options": [
+    "could go either way: compare the two strips",
+    "must shrink",
+    "must grow"
+   ],
+   "answer": 0,
+   "explain": "One strip is lost and one gained.",
+   "feedback": [
+    null,
+    "A rising yield might more than make up for it.",
+    "Losing enough land would outweigh the better yield."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "The derivative of f × g is f′ × g′.",
+   "answer": false,
+   "explain": "x × x would then have slope 1 × 1 = 1, but the slope of x² is 2x.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "You earn \\$20 an hour for 40 hours. Your rate rises \\$1 a year and your hours stay the same. How much more do you earn each week, each year?",
+   "answer": 40,
+   "explain": "1 × 40 + 20 × 0.",
+   "unit": "dollars",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A square's sides are 10 and each grows by 1 a second. How fast is its area growing?",
+   "answer": 20,
+   "explain": "1 × 10 + 10 × 1. It's 2x with x = 10.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Why can you ignore the little corner between the strips?",
+   "options": [
+    "It's a tiny change times a tiny change, so it vanishes first",
+    "It's always negative",
+    "It belongs to someone else's rectangle"
+   ],
+   "answer": 0,
+   "explain": "0.01 × 0.01 is only 0.0001.",
+   "feedback": [
+    null,
+    "Its sign doesn't matter. Its size does.",
+    "It's real, just far too small to count in the limit."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

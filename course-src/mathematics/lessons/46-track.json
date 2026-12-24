@@ -1,0 +1,689 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "track",
+   "type": "scene",
+   "title": "An unfair start?",
+   "alt": "A running track with lanes. The runners start at staggered marks, the outside ones further forward.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M110 68H230A50 50 0 0 1 230 168H110A50 50 0 0 1 110 68Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M110 56H230A62 62 0 0 1 230 180H110A62 62 0 0 1 110 56Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M110 44H230A74 74 0 0 1 230 192H110A74 74 0 0 1 110 44Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "d": "M110 32H230A86 86 0 0 1 230 204H110A86 86 0 0 1 110 32Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "r0",
+     "shape": "ball",
+     "x": 126,
+     "y": 174,
+     "r": 6,
+     "color": "mint"
+    },
+    {
+     "id": "r1",
+     "shape": "ball",
+     "x": 152,
+     "y": 186,
+     "r": 6,
+     "color": "sky"
+    },
+    {
+     "id": "r2",
+     "shape": "ball",
+     "x": 178,
+     "y": 198,
+     "r": 6,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 122,
+     "text": "one lap",
+     "size": 16
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a one-lap race, the runners start at different marks. The outside lanes get a head start."
+    },
+    {
+     "md": "Each lane is about 4 feet further out than the one inside it. How big should the head start be?",
+     "set": {
+      "r": {
+       "text": "how far ahead?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "radian",
+   "type": "scene",
+   "title": "Wrap the radius around",
+   "alt": "A circle. A piece of string as long as the radius, laid along the rim, marks out an angle of one radian, about 57 degrees. About 6.28 of them go all the way around.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M38 124A82 82 0 1 1 202 124A82 82 0 1 1 38 124Z",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "ra",
+     "shape": "path",
+     "d": "M120 124H202",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "d": "M202 124L202 122L201.9 119.9L201.8 117.9L201.6 115.8L201.4 113.8L201.1 111.7L200.7 109.7L200.4 107.7L199.9 105.7L199.5 103.7L198.9 101.7L198.3 99.8L197.7 97.8L197 95.9L196.3 94L195.5 92.1L194.7 90.2L193.8 88.3L192.9 86.5L192 84.7L191 82.9L189.9 81.1L188.8 79.4L187.7 77.7L186.5 76L185.3 74.4L184 72.8L182.7 71.2L181.4 69.6L180 68.1L178.6 66.6L177.1 65.2L175.6 63.8L174.1 62.4L172.6 61.1L171 59.8L169.4 58.5L167.7 57.3L166 56.1L164.3 55",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M120 124L164.3 55",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "a3",
+     "shape": "path",
+     "d": "M164.3 55L160.5 52.7L156.7 50.7L152.7 48.8L148.6 47.2L144.5 45.7L140.3 44.5L136 43.6L131.6 42.8L127.3 42.3L122.9 42.1L118.5 42L114.1 42.2L109.8 42.6L105.4 43.3L101.1 44.2L96.9 45.3L92.7 46.7L88.6 48.2L84.6 50L80.7 52L76.9 54.2L73.2 56.7L69.7 59.3L66.3 62L63.1 65L60 68.1L57.1 71.4L54.3 74.9L51.8 78.5L49.5 82.2L47.3 86L45.4 89.9L43.7 94L42.2 98.1L40.9 102.3L39.9 106.6L39.1 110.9L38.5 115.2L38.1 119.6L38 124",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "a6",
+     "shape": "path",
+     "d": "M38 124L38.3 130.4L39 136.8L40.3 143.1L42 149.3L44.2 155.4L46.9 161.2L50.1 166.8L53.7 172.2L57.6 177.3L62 182L66.7 186.4L71.8 190.3L77.2 193.9L82.8 197.1L88.6 199.8L94.7 202L100.9 203.7L107.2 205L113.6 205.7L120 206L126.4 205.7L132.8 205L139.1 203.7L145.3 202L151.4 199.8L157.2 197.1L162.8 193.9L168.2 190.3L173.3 186.4L178 182L182.4 177.3L186.3 172.2L189.9 166.8L193.1 161.2L195.8 155.4L198 149.3L199.7 143.1L201 136.8L201.7 130.4L202 124",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 160,
+     "y": 144,
+     "text": "radius",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 226,
+     "y": 66,
+     "text": "",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 226,
+     "y": 98,
+     "text": "",
+     "size": 16,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 226,
+     "y": 130,
+     "text": "",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Degrees cut a circle into 360 parts, a number someone picked long ago. There's a more natural way: use the circle's own **radius**."
+    },
+    {
+     "md": "Lay a piece of string as long as the radius along the rim. The angle it covers is **1 radian**, about 57°.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "r1": {
+       "o": 1
+      },
+      "n1": {
+       "text": "1 radian"
+      }
+     }
+    },
+    {
+     "md": "Half the circle takes a bit more than three radii: 3.14 of them. That's **π**, pi. So 180° is π radians.",
+     "set": {
+      "a3": {
+       "o": 1
+      },
+      "n2": {
+       "text": "half: π ≈ 3.14"
+      }
+     }
+    },
+    {
+     "md": "All the way around is twice that, **2π**, about 6.28 radii. That's why the distance around a circle is 2πr.",
+     "set": {
+      "a6": {
+       "o": 1
+      },
+      "n3": {
+       "text": "full: 2π ≈ 6.28"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "quarter",
+   "type": "choice",
+   "prompt": "180° is π radians. How many radians is 90°?",
+   "options": [
+    "π ÷ 2",
+    "2π",
+    "π ÷ 4"
+   ],
+   "answer": 0,
+   "explain": "90° is half of 180°, so half of π.",
+   "feedback": [
+    null,
+    "That's a full turn, 360°.",
+    "That's 45°, half of 90°."
+   ]
+  },
+  {
+   "id": "arc",
+   "type": "scene",
+   "title": "Angle × radius = distance",
+   "alt": "Working: distance along the rim is radius times angle in radians. Radius 10 and 2 radians gives 20.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 52.8,
+     "y": 40,
+     "text": "distance = radius × angle",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 94,
+     "y": 88,
+     "text": "1 radian",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 163.8,
+     "y": 88,
+     "text": "→ 1 radius of rim",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 84.1,
+     "y": 126,
+     "text": "2 radians",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 163.8,
+     "y": 126,
+     "text": "→ 2 radii of rim",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 24.6,
+     "y": 164,
+     "text": "r = 10, 2 radians",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 163.8,
+     "y": 164,
+     "text": "→ 10 × 2 = 20",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "This is what radians are for. One radian covers one radius of rim."
+    },
+    {
+     "md": "Two radians cover two radii. So the distance along the rim is just **radius × angle**.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "On a circle of radius 10, turning 2 radians moves you 10 × 2 = **20**. No 360 anywhere.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arc1",
+   "type": "input",
+   "prompt": "A circle has a radius of {=r} feet. You go around it through {=a} radians. How far do you travel?",
+   "answer": "=r*a",
+   "explain": "Radius × angle = {=r} × {=a} = {=r*a}.",
+   "vars": {
+    "r": [
+     5,
+     8,
+     20
+    ],
+    "a": [
+     2,
+     3
+    ]
+   },
+   "unit": "feet"
+  },
+  {
+   "id": "arc2",
+   "type": "input",
+   "prompt": "You ride 30 feet along a circle of radius 10 feet. Through how many radians did you turn?",
+   "answer": 3,
+   "explain": "30 feet is 3 radii, so 3 radians: 30 ÷ 10.",
+   "unit": "radians",
+   "mistakes": [
+    {
+     "answer": 300,
+     "feedback": "Divide: how many 10-foot radii fit in 30 feet?"
+    }
+   ]
+  },
+  {
+   "id": "stagger",
+   "type": "scene",
+   "title": "Only the gap matters",
+   "alt": "Two half-circles at the ends of the track, one 4 feet further out. Around a full turn the outer one is 2 pi times 4 feet longer: about 25 feet.",
+   "items": [
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M250 176L249.8 169.7L249 163.5L247.8 157.3L246.1 151.3L243.9 145.4L241.3 139.7L238.2 134.2L234.7 129L230.8 124L226.6 119.4L222 115.2L217 111.3L211.8 107.8L206.3 104.7L200.6 102.1L194.7 99.9L188.7 98.2L182.5 97L176.3 96.2L170 96L163.7 96.2L157.5 97L151.3 98.2L145.3 99.9L139.4 102.1L133.7 104.7L128.2 107.8L123 111.3L118 115.2L113.4 119.4L109.2 124L105.3 129L101.8 134.2L98.7 139.7L96.1 145.4L93.9 151.3L92.2 157.3L91 163.5L90.2 169.7L90 176",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M282 176L281.7 167.2L280.6 158.5L278.9 149.9L276.5 141.4L273.5 133.1L269.8 125.2L265.5 117.5L260.6 110.2L255.2 103.3L249.2 96.8L242.7 90.8L235.8 85.4L228.5 80.5L220.8 76.2L212.9 72.5L204.6 69.5L196.1 67.1L187.5 65.4L178.8 64.3L170 64L161.2 64.3L152.5 65.4L143.9 67.1L135.4 69.5L127.1 72.5L119.2 76.2L111.5 80.5L104.2 85.4L97.3 90.8L90.8 96.8L84.8 103.3L79.4 110.2L74.5 117.5L70.2 125.2L66.5 133.1L63.5 141.4L61.1 149.9L59.4 158.5L58.3 167.2L58 176",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M250 176H282",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "gt",
+     "shape": "text",
+     "x": 266,
+     "y": 198,
+     "text": "4 ft",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 150,
+     "text": "2π × r",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 48,
+     "text": "2π × (r + 4)",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The straights are the same length in every lane. Only the two bends differ, and together they make one **full turn**: 2π radians."
+    },
+    {
+     "md": "The inside runner covers 2π × r on the bends. One lane out, it's 2π × (r + 4)."
+    },
+    {
+     "md": "Multiply out: 2π × r + 2π × 4. The extra is 2π × 4, about 6.28 × 4 ≈ **25 feet**. The radius has dropped out completely.",
+     "set": {
+      "c": {
+       "text": "extra = 2π × 4 ≈ 25 ft"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dropout",
+   "type": "choice",
+   "prompt": "A track with bends twice as wide also has 4-foot lanes. How does its head start per lane compare?",
+   "options": [
+    "It's the same, about 25 feet",
+    "Twice as big",
+    "Half as big"
+   ],
+   "answer": 0,
+   "explain": "The extra distance is 2π × 4, and the bend's radius isn't in it.",
+   "feedback": [
+    null,
+    "The bends are longer, but for both runners. Only the 4-foot gap counts.",
+    "The radius cancels out completely."
+   ]
+  },
+  {
+   "id": "arcwalk",
+   "type": "graph",
+   "md": "Half of a circle with a radius of 5. The angle is in radians. **Walk exactly 10 along the rim.**",
+   "x": [
+    -6.6,
+    6.6
+   ],
+   "y": [
+    -1.4,
+    6.4
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "t",
+     "label": "angle",
+     "min": 0,
+     "max": 3.1,
+     "value": 0.5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "sqrt(25-x^2)",
+     "color": "mist",
+     "domain": [
+      "-5",
+      "5"
+     ]
+    },
+    {
+     "expr": "sqrt(25-x^2)",
+     "color": "#9FE9DC",
+     "domain": [
+      "5*cos(t)",
+      "5"
+     ],
+     "width": 5
+    }
+   ],
+   "points": [
+    {
+     "x": "5*cos(t)",
+     "y": "5*sin(t)",
+     "color": "#FFD98F"
+    },
+    {
+     "x": "0",
+     "y": "0",
+     "color": "mist"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "walked",
+     "expr": "5*t",
+     "digits": 1
+    },
+    {
+     "label": "in degrees",
+     "expr": "t*180/pi",
+     "digits": 0,
+     "unit": "°"
+    }
+   ],
+   "goal": {
+    "expr": "5*t",
+    "equals": 10,
+    "tolerance": 0.06,
+    "text": "Walk 10"
+   },
+   "explain": "10 is two radii, so 2 radians: about 115°."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An angle in {{radians}} counts how many radii fit along the rim. A full turn is {{2π}} of them. Distance along the rim = {{radius}} × angle.",
+   "distractors": [
+    "degrees",
+    "π"
+   ],
+   "explain": "The circle measures itself.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Each lane is 4 feet further out. Why is the head start about 25 feet a lane?",
+   "options": [
+    "Going around a full turn 4 feet further out adds 2π × 4 feet",
+    "The outside runner has to run 4 extra feet, times 6 lanes",
+    "It makes up for wind on the outside"
+   ],
+   "answer": 0,
+   "explain": "2π × 4 ≈ 6.28 × 4 ≈ 25.",
+   "feedback": [
+    null,
+    "The extra comes from the full turn: 2π, about 6.28, times 4.",
+    "It's pure geometry: it makes every lane the same length."
+   ],
+   "review": false,
+   "label": "Back to the track"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "How many degrees is π radians?",
+   "options": [
+    "180°",
+    "360°",
+    "90°"
+   ],
+   "answer": 0,
+   "explain": "Half a turn.",
+   "feedback": [
+    null,
+    "That's 2π.",
+    "That's π ÷ 2."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A wheel of radius 2 feet turns through 5 radians. How far does it roll?",
+   "answer": 10,
+   "explain": "2 × 5 = 10.",
+   "unit": "feet",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A rope fits snugly around a basketball. You want it to float 1 foot off the ball all the way around. How much rope must you add?",
+   "options": [
+    "About 6.3 feet",
+    "About 1 foot",
+    "About 3 feet"
+   ],
+   "answer": 0,
+   "explain": "2π × 1 ≈ 6.28. It would be the same 6.3 feet for a rope around the Earth.",
+   "feedback": [
+    null,
+    "1 foot further out all the way around: 2π × 1.",
+    "That's π. A full turn is 2π."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "Take π as 3. About how far is it around a circle with a radius of 10 feet?",
+   "answer": 60,
+   "explain": "2 × 3 × 10 = 60.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That uses π once. The distance around is **2**πr."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "1 radian is the same size of angle on a small circle and a large one.",
+   "answer": true,
+   "explain": "It's always one radius of rim, whatever the radius: about 57°.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A circular path has a radius of 50 feet. You walk 100 feet along it. How many radians is that?",
+   "answer": 2,
+   "explain": "100 ÷ 50 = 2.",
+   "unit": "radians",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Which is the bigger angle?",
+   "options": [
+    "2 radians",
+    "90°",
+    "1 radian"
+   ],
+   "answer": 0,
+   "explain": "2 radians is about 115°.",
+   "feedback": [
+    null,
+    "90° is π ÷ 2, about 1.57 radians.",
+    "1 radian is about 57°."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
