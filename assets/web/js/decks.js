@@ -50,18 +50,18 @@
     S().meta[id] = { folder: null, added: Date.now(), last: Date.now() }; E.save();
     return id;
   };
-  function pic(cid, c, cls) { return c.img ? '<img class="' + cls + '" src="' + esc(E.url(cid, c.img)) + '" alt="">' : ''; }
+  function pic(cid, c, cls, open) { if (c.box && E.Labels.on(c)) return E.Labels.picture(cid, c, cls, open); return c.img ? '<img class="' + cls + '" src="' + esc(E.url(cid, c.img)) + '" alt="">' : ''; }
   function thumb(cid) {
     var c = (C()[cid].cards || []).filter(function (x) { return x.img; })[0];
-    return c ? pic(cid, c, 'dthumb') : '<span class="dthumb">' + ic('cards', 24) + '</span>';
+    return c ? pic(cid, { img: c.img }, 'dthumb') : '<span class="dthumb">' + ic('cards', 24) + '</span>';
   }
 
   /* ---------- Pictures: made smaller on the phone, so a deck stays light ---------- */
-  function shrink(file) {
+  function shrink(file, side) {
     return new Promise(function (res, rej) {
       var u = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
-        var k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+        var k = Math.min(1, (side || 1200) / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
         cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
         cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u);
         res(cv.toDataURL('image/webp', 0.85));
@@ -70,8 +70,8 @@
       im.src = u;
     });
   }
-  function storePicture(cid, file) {
-    return shrink(file).then(function (data) {
+  function storePicture(cid, file, side) {
+    return shrink(file, side).then(function (data) {
       var name = rid() + (/^data:image\/webp/.test(data) ? '.webp' : '.png');
       var r = E.Bridge.call('savePicture', { id: cid, name: name, data: data.slice(data.indexOf(',') + 1) });
       if (!r || !r.ok) throw new Error((r && r.error) || 'Couldn\'t save the picture');
@@ -101,6 +101,19 @@
         if (first) E.go('card', cid + '|' + first); else E.refresh();
       });
     });
+  }
+
+  D.kit = { find: find, key: key, rid: rid, write: write, begun: begun, schedule: schedule, storePicture: storePicture, choose: choose }; // for labels.js
+  /** The rows of a deck: a labeled picture is one row, however many labels it has. */
+  function rowsOf(cid, cards) {
+    var seen = {};
+    return cards.map(function (c) {
+      if (c.box) {
+        if (seen[c.img]) return ''; seen[c.img] = 1; var all = cards.filter(function (x) { return x.box && x.img === c.img; });
+        return '<button class="course tap dcard" data-label="' + esc(c.img) + '">' + pic(cid, { img: c.img }, 'dthumb') + '<div class="grow"><div>Picture with ' + n(all.length, 'label') + '</div><div class="meta dclip">' + esc(all.map(function (x) { return x.front || 'no name yet'; }).join(', ')) + '</div></div></button>';
+      }
+      return '<button class="course tap dcard" data-card="' + esc(c.id) + '">' + pic(cid, c, 'dthumb') + '<div class="grow"><div>' + (esc(c.front) || '<span class="muted">No name yet</span>') + '</div>' + (c.back ? '<div class="meta dclip">' + esc(c.back) + '</div>' : c.front ? '<div class="meta">No description yet</div>' : '') + '</div></button>';
+    }).join('');
   }
 
   /* ---------- Library ---------- */
@@ -148,9 +161,7 @@
     var md = mode();
     html += '<div class="glass card dstudy"><button class="btn primary block" data-study' + (ok ? '' : ' disabled') + '>' + ic('play', 18) + (due || (ok && !begun(cid)) ? 'Study ' + n(due || ok, 'card') : ok ? 'Practice ' + (ok === 1 ? '1 card' : 'all ' + ok) : 'Name your cards first') + '</button>' +
       '<div class="dmodes" role="group" aria-label="Study with">' + MODES.map(function (w) { return '<button data-mode="' + w[0] + '" aria-pressed="' + (md === w[0]) + '" class="' + (md === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div></div>';
-    return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div><div class="glass card rowlist">' + cards.map(function (c) {
-      return '<button class="course tap dcard" data-card="' + esc(c.id) + '">' + pic(cid, c, 'dthumb') + '<div class="grow"><div>' + (esc(c.front) || '<span class="muted">No name yet</span>') + '</div>' + (c.back ? '<div class="meta dclip">' + esc(c.back) + '</div>' : c.front ? '<div class="meta">No description yet</div>' : '') + '</div></button>';
-    }).join('') + '</div>';
+    return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div><div class="glass card rowlist">' + rowsOf(cid, cards) + '</div>';
   };
   var MODES = [['cards', 'Cards'], ['type', 'Type'], ['quiz', 'Quiz'], ['game', 'Game']];
   /** The way used last is the one the Study button starts. */
@@ -160,10 +171,11 @@
     if (S().meta[cid]) S().meta[cid].last = Date.now();
     D.plan(cid); E.save();
     v.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-mode],[data-study],[data-add],[data-card],[data-dmenu]'); if (!t) return;
+      var t = e.target.closest('[data-mode],[data-study],[data-add],[data-card],[data-label],[data-dmenu]'); if (!t) return;
       E.haptic('tap'); var d = t.dataset;
       if (d.mode) { S().deckMode = d.mode; E.save(); v.querySelectorAll('[data-mode]').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
       else if (d.card) E.go('card', cid + '|' + d.card);
+      else if (d.label) E.go('label', cid + '|' + d.label);
       else if (d.study != null) study(cid, mode());
       else if (d.dmenu != null) menu(cid);
       else E.go('cardlist', cid);
@@ -174,7 +186,8 @@
       if (names(cid).length < 3) { ui.toast('Games need at least 3 named cards'); return; }
       ui.menu('Game', [
         { label: 'Fossil dig', icon: 'search', go: function () { study(cid, 'dig'); } },
-        { label: 'Falling rocks', icon: 'down', go: function () { study(cid, 'rocks'); } }
+        { label: 'Falling rocks', icon: 'down', go: function () { study(cid, 'rocks'); } },
+        { label: 'Two players', icon: 'trophy', go: function () { E.Duel.setup(cid); } }
       ]);
       return;
     }
@@ -219,12 +232,13 @@
     v.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tabto]'); if (t && !t.classList.contains('on')) { E.haptic('tick'); E.go(t.dataset.tabto, t.dataset.tabto === 'card' ? cid + '|' : cid, { replace: true }); }
       if (e.target.closest('[data-pics]')) addPictures(cid);
+      if (e.target.closest('[data-labels]')) E.Labels.start(cid);
     });
   }
   VIEWS.cardlist = function (cid) {
     var head = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Add cards</h1></div>';
     if (!C()[cid]) return head;
-    return head + addTabs(cid, false) + '<div class="dform"><p class="muted small" style="margin:0">One card per line: name - description</p><textarea class="field ta dlist" rows="9" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts">' + esc(listText[cid] || '') + '</textarea><p class="muted small dcount" aria-live="polite"></p><button class="btn primary block" data-make disabled>Add</button><button class="btn ghost block" data-pics>Start from pictures</button></div>';
+    return head + addTabs(cid, false) + '<div class="dform"><p class="muted small" style="margin:0">One card per line: name - description</p><textarea class="field ta dlist" rows="9" aria-label="Your list" placeholder="Trilobite - Sea animal with a hard shell in three parts">' + esc(listText[cid] || '') + '</textarea><p class="muted small dcount" aria-live="polite"></p><button class="btn primary block" data-make disabled>Add</button><button class="btn ghost block" data-pics>Start from pictures</button><button class="btn ghost block" data-labels>Label a picture</button></div>';
   };
   BIND.cardlist = function (v, cid) {
     h.bindCommon(v); if (!C()[cid]) return; bindTabs(v, cid);
@@ -245,7 +259,7 @@
 
   /* ---------- Write or change one card ---------- */
   function form(cid, c) {
-    return '<button class="dpic' + (c.img ? ' has' : '') + '" data-pic>' + (c.img ? pic(cid, c, '') + '<span class="dpicx" data-nopic role="button" aria-label="Remove picture">' + ic('close', 18) + '</span>' : ic('plus', 22) + '<span>Add a picture</span>') + '</button>' +
+    return (c.box ? pic(cid, c, 'dimg', true) : '<button class="dpic' + (c.img ? ' has' : '') + '" data-pic>' + (c.img ? pic(cid, c, '') + '<span class="dpicx" data-nopic role="button" aria-label="Remove picture">' + ic('close', 18) + '</span>' : ic('plus', 22) + '<span>Add a picture</span>') + '</button>') +
       '<input class="field" data-f="front" placeholder="Name" aria-label="Name" autocapitalize="sentences" value="' + esc(c.front || '') + '">' +
       '<textarea class="field ta" data-f="back" rows="4" placeholder="Description" aria-label="Description">' + esc(c.back || '') + '</textarea>';
   }
@@ -271,7 +285,7 @@
     root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); root.querySelector('textarea').focus(); } });
     return ed;
   }
-  function waiting(cid, except) { return C()[cid].cards.filter(function (c) { return !L.cardReady(c) && c.id !== except; }); }
+  function waiting(cid, except) { return C()[cid].cards.filter(function (c) { return !c.box && !L.cardReady(c) && c.id !== except; }); }
   var draft = null, redraw = false; // the new card on screen, kept while its picture is added
   VIEWS.card = function (arg) {
     var cid = arg.split('|')[0], id = arg.slice(cid.length + 1), m = C()[cid], c = m && (id ? find(cid, id) : (draft = draft && draft.cid === cid ? draft : { cid: cid, c: { id: rid(), front: '', back: '' } }).c);
@@ -279,7 +293,7 @@
     if (!c) return head + '</div><div class="muted">This card is gone.</div>';
     var left = id ? waiting(cid, id).length : 0;
     return head + (id ? '<button class="iconbtn" data-del aria-label="Delete card">' + IC.trash + '</button>' : '') + '</div>' + (id ? '' : addTabs(cid, true)) + '<div class="dform">' + form(cid, c) +
-      '<button class="btn primary block" data-next>' + (left ? 'Next · ' + left + ' left to name' : id ? 'Done' : 'Add and keep going') + '</button>' + (id ? '' : '<button class="btn ghost block" data-pics>Start from pictures</button>') + '</div>';
+      '<button class="btn primary block" data-next>' + (left ? 'Next · ' + left + ' left to name' : id ? 'Done' : 'Add and keep going') + '</button>' + (id ? '' : '<button class="btn ghost block" data-pics>Start from pictures</button><button class="btn ghost block" data-labels>Label a picture</button>') + '</div>';
   };
   BIND.card = function (v, arg) {
     h.bindCommon(v);
@@ -314,7 +328,7 @@
     var words = '';
     if (parts.name && c.front) words += '<div class="dname">' + esc(c.front) + '</div>';
     if (parts.text && c.back) words += '<div class="dtext">' + esc(c.back) + '</div>';
-    return '<div class="dface">' + (parts.img ? pic(cid, c, 'dimg') : '') + words + '</div>' + (hint ? '<div class="tap">Tap to flip</div>' : '');
+    return '<div class="dface">' + (parts.img ? pic(cid, c, 'dimg', !!parts.name) : '') + words + '</div>' + (hint ? '<div class="tap">Tap to flip</div>' : '');
   }
   /** The first side shows one thing to recall from; the other side always shows the whole card. */
   D.firstSide = function (c, ask) {
@@ -324,9 +338,10 @@
   };
   /** The word is asked for from what the deck shows first: its picture, or its description (also when that is all there is). */
   function ask(cid, c, wrap, entry, p) {
-    var it = S().srs[key(cid, c.id)], others = L.lookalikes(c.front, c.back, ready(cid));
+    if (c.box && C()[cid].ask === 'name' && (p.mode === 'quiz' || p.mode === 'type') && E.Labels.canSpot(cid, c)) { E.Labels.spot(cid, c, wrap, entry, p); return; } // the name is shown, its place on the picture is asked
+    var it = S().srs[key(cid, c.id)], others = L.lookalikes(c.front, c.back, c.box ? E.Labels.near(cid, c, ready(cid)) : ready(cid));
     var game = p.mode === 'dig' || p.mode === 'rocks', known = it && (it.reps || 0) >= 1 && it.s >= 1.2, pick = others.length && (game || p.mode === 'quiz' && !known); // the quiz lets you pick a new word, and has you type one you got before
-    var opts = pick ? L.shuffle(others.concat(c.front)) : [], done = false, seen = !!c.img && (!C()[cid].ask || !c.back), helped = false; // seen: asked from the picture
+    var opts = pick ? L.shuffle(others.concat(c.front)) : [], done = false, seen = !!c.img && (!C()[cid].ask || !c.back || !!c.box), helped = false; // seen: asked from the picture
     var text = c.back ? L.hideName(c.back, c.front) : '', scene = game && pick ? E.Games.scene(p.mode, p.session, text, seen ? pic(cid, c, 'rockpic') : '') : '';
     wrap.innerHTML = (scene || '') + (scene && p.mode === 'rocks' && (seen || text) ? '' : '<div class="glass card dask' + (seen ? ' seen' : '') + '">' + (seen ? pic(cid, c, 'dimg') + (text ? '<button class="hintbtn" data-words>' + ic('bulb', 16) + 'Show the description</button>' : '') : '<div>' + esc(text) + '</div>') + '</div>') +
       (pick ? '<div class="opts' + (scene ? ' dpair' : '') + '">' + opts.map(function (o, i) { return '<button class="opt" data-o="' + i + '"><span class="key">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' : '<input class="field dtype" aria-label="Type the word" placeholder="Type the word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">') + '<div class="dfb" aria-live="polite"></div>';
@@ -334,7 +349,7 @@
     if (words) words.onclick = function () { helped = true; E.haptic('tick'); words.outerHTML = '<div class="dhelp">' + esc(text) + '</div>'; };
     function settle(verdict, said) {
       if (done) return; done = true;
-      var ok = verdict !== 'no';
+      var ok = verdict !== 'no'; if (c.box) E.Labels.reveal(wrap);
       if (scene) E.Games.answered(p.mode, p.session, entry.key, ok, wrap);
       if (scene && ok) { E.haptic('success'); wrap.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { if (E.Player._cur() === p.session && wrap.isConnected) { p.record(entry, true, 2); p.advance(); } }, 700); return; }
       // the other half of the card, big enough to learn from: the picture after a description, the description after a picture

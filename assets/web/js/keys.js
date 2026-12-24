@@ -5,7 +5,8 @@
   var E = window.Engram, html = document.documentElement;
   var KEYS = [
     ['In a lesson or review', [['Space or Enter', 'Main button, or flip the card'], ['1 to 9', 'Pick an answer or a tile'], ['Backspace', 'Take the last tile back'], ['T or F', 'True or false'], ['← →', 'Not yet or Got it; back and on']]],
-    ['Everywhere', [['Esc', 'Back'], ['Ctrl 1 to 4', 'Today, Library, Review, Stats'], ['/', 'Search'], ['↑ ↓ Page Up Page Down', 'Scroll, or move in a menu'], ['Ctrl Enter', 'Save or go on while typing'], ['Ctrl + and Ctrl −', 'Lesson text size']]]
+    ['Everywhere', [['Esc', 'Back'], ['Ctrl 1 to 4', 'Today, Library, Review, Stats'], ['/', 'Search'], ['↑ ↓ Page Up Page Down', 'Scroll, or move in a menu'], ['Ctrl Enter', 'Save or go on while typing'], ['Ctrl + and Ctrl −', 'Lesson text size']]],
+    ['Two players', [['1 to 4', 'The left player\'s answers'], ['7 to 0', 'The right player\'s answers']]]
   ];
   E.ACTIONS.keys = function () {
     E.ui.sheet('<h3>Keyboard</h3>' + KEYS.map(function (g) { return '<div class="kicker">' + g[0] + '</div><div class="infolist">' + g[1].map(function (k) { return '<div class="inforow"><span class="muted">' + k[1] + '</span><b>' + k[0] + '</b></div>'; }).join('') + '</div>'; }).join('') + '<div class="btnrow"><button class="btn primary" data-x>Done</button></div>', function (el) { el.querySelector('[data-x]').onclick = E.ui.closeSheet; });

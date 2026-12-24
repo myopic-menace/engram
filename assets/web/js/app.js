@@ -326,7 +326,7 @@
   var history = [];
   function isTab(n) { return TABS.some(function (t) { return t[0] === n; }); }
   function tabIndex(n) { for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === n) return i; return -1; }
-  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' ? 'library' : n === 'settings' ? 'today' : n; }
+  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' || n === 'label' ? 'library' : n === 'settings' ? 'today' : n; }
   function motionOff() { return !!S.settings.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   E.go = function (name, arg, opts) {
     var v = $('#view');
@@ -582,6 +582,7 @@
   function courseMenu(cid) {
     var m = COURSES[cid], arch = !isLive(cid);
     ui.menu(m.title, [
+      E.Duel && !arch ? { label: 'Two players', icon: 'trophy', go: function () { E.Duel.setup(cid); } } : null,
       { label: 'Move to folder', icon: 'move', go: function () { chooseFolder(cid, m.suggestedFolder); } },
       E.Flags && E.Flags.count(cid) ? { label: 'Flagged questions (' + E.Flags.count(cid) + ')', icon: 'flag', go: function () { E.Flags.manage(cid); } } : null,
       arch ? { label: 'Restore from archive', icon: 'upload', go: function () { setArchived(cid, false); } }

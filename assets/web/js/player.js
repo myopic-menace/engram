@@ -96,6 +96,7 @@
   }
   var closeTimer = null, opener = null; // opener: what was tapped to get here; the keyboard goes back to it
   function leave() {
+    if (E.Pad) E.Pad.close();
     clearInterval(cur.timer);
     if (cur.ctl && cur.ctl.destroy) cur.ctl.destroy();
     window.removeEventListener('message', onPageMessage);
@@ -381,7 +382,7 @@
   }
 
   function showNext() {
-    cur.shownAt = Date.now();
+    cur.shownAt = Date.now(); if (E.Pad) E.Pad.close();
     while (cur.queue[cur.index] && cur.queue[cur.index].gone) cur.index++; // skipped or removed, and then an earlier answer was undone
     var oldStop = $('#player .cpstop'); if (oldStop) oldStop.remove();
     cur.hintUsed = false;
@@ -433,7 +434,7 @@
     if (!c || cur.checking) return;
     var r = c.check();
     if (!r) return;
-    cur.checking = true;
+    cur.checking = true; if (E.Pad) E.Pad.close();
     record(entry, r.correct);
     showFeedback(entry, r);
   }
@@ -619,7 +620,8 @@
     var hasCtx = s.type !== 'graph' && s.type !== 'text' && s.type !== 'page' && (s.ref || s.figure || s.pic);
     wrap.innerHTML = head + (hasCtx ? '<div class="sctx"></div>' : '') + audio + prompt + '<div class="sbody"></div>' + hint;
     if (s.audio && s.autoplay !== false && (s.autoplay || s.type !== 'text')) setTimeout(function () { if (cur && cur.queue[cur.index] === entry) E.Audio.play(s.audio, entry.cid); }, 350);
-    var hb = $('.hintbtn', wrap);
+    if (E.Pad) E.Pad.offer(entry, wrap);
+    var hb = s.hint && $('.hintbtn', wrap);
     if (hb) hb.onclick = function () { $('.hint', wrap).style.display = ''; hb.style.display = 'none'; cur.hintUsed = true; E.haptic('tap'); };
     var ctxDestroy = hasCtx ? renderContext(s, $('.sctx', wrap), entry) : null;
     var c = fn(s, $('.sbody', wrap), base, entry, body);
