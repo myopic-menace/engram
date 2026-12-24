@@ -1,0 +1,471 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "down",
+   "type": "scene",
+   "title": "He just fell over",
+   "alt": "A person lying on the ground, not moving.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 196H336Q340 196 340 200V246Q340 250 336 250H4Q0 250 0 246V200Q0 196 4 196Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 184,
+     "y": 178.9,
+     "d": "M-43.7 -24.7H58.9Q79.8 -24.7 79.8 -3.8V-3.8Q79.8 17.1 58.9 17.1H-43.7Q-64.6 17.1 -64.6 -3.8V-3.8Q-64.6 -24.7 -43.7 -24.7Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 92.8,
+     "y": 171.3,
+     "r": 22.8,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 80,
+     "text": "“Hey! Are you OK?”",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A man on the trail in front of you drops to the ground. You shake his shoulder and shout. Nothing."
+    },
+    {
+     "md": "He isn't breathing, or he only gasps now and then. His heart has stopped. For every minute without help, his chances fall by about a tenth.",
+     "set": {
+      "n": {
+       "text": "No breath. Only gasps."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "type": "scene",
+   "title": "You are his heart",
+   "alt": "Hands pressing down on the middle of a chest.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 206H336Q340 206 340 210V246Q340 250 336 250H4Q0 250 0 246V210Q0 206 4 206Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ch",
+     "shape": "path",
+     "x": 170,
+     "y": 176,
+     "d": "M-94 -30H94Q120 -30 120 -4V4Q120 30 94 30H-94Q-120 30 -120 4V-4Q-120 -30 -94 -30Z",
+     "color": "sky"
+    },
+    {
+     "id": "hr",
+     "shape": "ball",
+     "x": 170,
+     "y": 178,
+     "r": 13,
+     "color": "coral"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 170,
+     "y": 132,
+     "d": "M-18 -12H18Q28 -12 28 -2V2Q28 12 18 12H-18Q-28 12 -28 2V-2Q-28 -12 -18 -12Z",
+     "color": "sand"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 26L164 124M190 26L176 124",
+     "color": "sand",
+     "line": 16
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 270,
+     "y": 60,
+     "to": [
+      0,
+      60
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 66,
+     "y": 60,
+     "text": "Hard and fast",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Call **911** on speaker. Send someone for an **AED**. Kneel beside him, heel of your hand on the **middle of the chest**, the other on top."
+    },
+    {
+     "md": "Arms straight, press down at least **2 inches**, and let the chest come all the way up again.",
+     "set": {
+      "hd": {
+       "y": 142
+      },
+      "ar": {
+       "y": 10
+      },
+      "ch": {
+       "s": 0.97
+      },
+      "n": {
+       "text": "At least 2 inches"
+      }
+     }
+    },
+    {
+     "md": "**100 to 120** a minute. That's the beat of “Stayin' Alive”. Don't stop until help takes over or he moves.",
+     "set": {
+      "hd": {
+       "y": 132
+      },
+      "ar": {
+       "y": 0
+      },
+      "ch": {
+       "s": 1
+      },
+      "n": {
+       "text": "100 to 120"
+      }
+     }
+    },
+    {
+     "md": "Every push moves blood to his brain. Trade places every **two minutes**. It's exhausting.",
+     "ask": "And the breaths?",
+     "more": "If you've learned it: 30 pushes, 2 breaths. For drowning, for children, and when help is far off, breaths matter a lot. If you haven't learned it, or don't want to, just push. That's far better than nothing.",
+     "set": {
+      "n": {
+       "text": "Swap: 2 minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gasp",
+   "type": "choice",
+   "prompt": "He doesn't respond, and gasps every ten seconds or so. Is he breathing?",
+   "options": [
+    "No, start CPR",
+    "Yes, put him on his side",
+    "Yes, wait and watch"
+   ],
+   "answer": 0,
+   "explain": "Those gasps come from a dying brain, not from breathing.",
+   "feedback": [
+    null,
+    "That's for people who breathe normally.",
+    "Each minute costs a tenth of his chance."
+   ],
+   "pic": {
+    "scene": "down",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "n": {
+     "text": "No breath. Only gasps."
+    }
+   }
+  },
+  {
+   "id": "hurt",
+   "type": "choice",
+   "prompt": "You're afraid of hurting him. What's true?",
+   "options": [
+    "Without CPR he's dead, so push",
+    "Better to wait for professionals",
+    "Push only lightly, to be safe"
+   ],
+   "answer": 0,
+   "explain": "Ribs can crack. They heal. Good Samaritan laws protect people who help.",
+   "feedback": [
+    null,
+    "By then it's usually too late.",
+    "Under 2 inches hardly moves any blood."
+   ]
+  },
+  {
+   "id": "rate",
+   "type": "input",
+   "prompt": "You count **{=n} pushes** in 15 seconds. How many is that in a minute?",
+   "answer": "=n*4",
+   "explain": "{=n} × 4 = {=n*4}. The goal is 100 to 120.",
+   "unit": "a minute",
+   "vars": {
+    "n": [
+     25,
+     28,
+     30
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "aed",
+   "type": "scene",
+   "title": "The box that talks",
+   "alt": "An AED with two pads, one under the right collarbone, one on the left side.",
+   "items": [
+    {
+     "id": "ch",
+     "shape": "path",
+     "x": 210,
+     "y": 134,
+     "d": "M-50 -85H50Q90 -85 90 -45V45Q90 85 50 85H-50Q-90 85 -90 45V-45Q-90 -85 -50 -85Z",
+     "color": "sky"
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 172,
+     "y": 92,
+     "d": "M-13 -17H13Q21 -17 21 -9V9Q21 17 13 17H-13Q-21 17 -21 9V-9Q-21 -17 -13 -17Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 262,
+     "y": 164,
+     "d": "M-13 -17H13Q21 -17 21 -9V9Q21 17 13 17H-13Q-21 17 -21 9V-9Q-21 -17 -13 -17Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "bx",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M30 90H84Q94 90 94 100V164Q94 174 84 174H30Q20 174 20 164V100Q20 90 30 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 57,
+     "y": 138,
+     "text": "AED",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M94 116L151 96",
+     "color": "slate",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M94 150Q160 214 241 170",
+     "color": "slate",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 96,
+     "y": 40,
+     "text": "Turn it on, and listen",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An **AED** can restart the rhythm. Open it, turn it on, and do what it **says**."
+    },
+    {
+     "md": "Bare, dry chest. One pad under his right collarbone, the other on his left side under the armpit. The box has pictures.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "w1": {
+       "o": 1
+      },
+      "w2": {
+       "o": 1
+      },
+      "n": {
+       "text": "Two pads, bare skin"
+      }
+     }
+    },
+    {
+     "md": "When it says “stand clear”, nobody touches him. It only shocks if it finds a rhythm that needs it. Then go straight back to **pushing**.",
+     "set": {
+      "n": {
+       "text": "Stand clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "aed-harm",
+   "type": "choice",
+   "prompt": "Could an AED shock someone who doesn't need it?",
+   "options": [
+    "No, it checks the rhythm first",
+    "Yes, so only doctors may use it",
+    "Yes, if you press the wrong button"
+   ],
+   "answer": 0,
+   "explain": "It won't let you.",
+   "feedback": [
+    null,
+    "It's built for people without training.",
+    "The button does nothing unless a shock is needed."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "He doesn't respond and isn't breathing. Put it in order.",
+   "items": [
+    "Call 911 on speaker, send for an AED",
+    "Hands on the middle of the chest",
+    "Push 2 inches, 100 to 120 a minute",
+    "Put on the AED when it comes",
+    "Go back to pushing after the shock"
+   ],
+   "explain": "Pause as little as possible."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Call 911. Push {{hard}} and {{fast}}: {{2}} inches, {{100}} to 120 a minute, in the middle of the chest.",
+   "distractors": [
+    "5",
+    "gently"
+   ],
+   "explain": "Four numbers and words that save lives."
+  },
+  {
+   "id": "alone",
+   "type": "choice",
+   "prompt": "You're alone with your phone. In which order?",
+   "options": [
+    "Call on speaker, then push while you talk",
+    "Push for ten full minutes, and then call",
+    "Run for help first, then come back to him"
+   ],
+   "answer": 0,
+   "explain": "The dispatcher will count with you.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "breathing",
+   "type": "choice",
+   "prompt": "Someone is unconscious but breathing normally. What do you do?",
+   "options": [
+    "Roll them on their side and call 911",
+    "Start pushing on the chest right away",
+    "Sit them up and give them some water"
+   ],
+   "answer": 0,
+   "explain": "On the side, the tongue and vomit don't block the airway.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drown",
+   "type": "choice",
+   "prompt": "You pull someone from a lake. They aren't breathing. What's special here?",
+   "options": [
+    "They need breaths as well as pushes",
+    "Press the water out of the belly first",
+    "Hang them head down for a minute first"
+   ],
+   "answer": 0,
+   "explain": "Their body has run out of oxygen.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold-cpr",
+   "type": "choice",
+   "prompt": "It's a person found in the snow, ice cold. Does CPR make sense?",
+   "options": [
+    "Yes, cold protects the brain",
+    "No, it's too late",
+    "Only after warming them for an hour"
+   ],
+   "answer": 0,
+   "explain": "“Nobody is dead until they're warm and dead.”",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "choke",
+   "type": "choice",
+   "prompt": "Someone eating suddenly can't speak, cough or breathe. What do you do?",
+   "options": [
+    "5 blows on the back, 5 thrusts on the belly",
+    "Give them a glass of water to wash it down",
+    "Wait and see whether they can cough it out"
+   ],
+   "answer": 0,
+   "explain": "Repeat until it comes out. If they pass out, start CPR.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "class",
+   "type": "truefalse",
+   "prompt": "Reading about CPR is as good as taking a class.",
+   "answer": false,
+   "explain": "Practice on a dummy. It takes a couple of hours, and your hands will remember.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

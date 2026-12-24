@@ -1,0 +1,436 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "panhandle",
+   "type": "scene",
+   "title": "The pot tipped over",
+   "alt": "A hand with a red burn beside a pot.",
+   "items": [
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 96,
+     "y": 170,
+     "d": "M-74 -28H74Q100 -28 100 -2V2Q100 28 74 28H-74Q-100 28 -100 2V-2Q-100 -28 -74 -28Z",
+     "color": "sand"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 214,
+     "y": 168,
+     "d": "M-7 -33H7Q33 -33 33 -7V7Q33 33 7 33H-7Q-33 33 -33 7V-7Q-33 -33 -7 -33Z",
+     "color": "sand"
+    },
+    {
+     "id": "bn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 156C156 151.2 178 145.7 190 146C202 146.3 224.9 152.3 230 158C235.1 163.7 231.5 179.2 224 184C216.5 188.8 191.1 190.9 180 190C168.9 189.1 154.5 183.1 150 178C145.5 172.9 144 160.8 150 156Z",
+     "color": "coral"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 276,
+     "y": 80,
+     "d": "M-25 -23H25Q35 -23 35 -13V13Q35 23 25 23H-25Q-35 23 -35 13V-13Q-35 -23 -25 -23Z",
+     "color": "slate",
+     "rot": 38
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 120,
+     "y": 60,
+     "text": "Boiling water on a hand",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Boiling water over the back of a hand. It's red, it stings, and someone runs up with butter."
+    },
+    {
+     "md": "Someone else says ice, and a third says toothpaste. They're all wrong, and the clock is running.",
+     "set": {
+      "n": {
+       "text": "Butter? Ice?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coolwater",
+   "type": "scene",
+   "title": "Cool, running, long",
+   "alt": "Water running over the burned hand with a clock.",
+   "items": [
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 96,
+     "y": 170,
+     "d": "M-74 -28H74Q100 -28 100 -2V2Q100 28 74 28H-74Q-100 28 -100 2V-2Q-100 -28 -74 -28Z",
+     "color": "sand"
+    },
+    {
+     "id": "hd",
+     "shape": "path",
+     "x": 214,
+     "y": 168,
+     "d": "M-7 -33H7Q33 -33 33 -7V7Q33 33 7 33H-7Q-33 33 -33 7V-7Q-33 -33 -7 -33Z",
+     "color": "sand"
+    },
+    {
+     "id": "bn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 156C156 151.2 178 145.7 190 146C202 146.3 224.9 152.3 230 158C235.1 163.7 231.5 179.2 224 184C216.5 188.8 191.1 190.9 180 190C168.9 189.1 154.5 183.1 150 178C145.5 172.9 144 160.8 150 156Z",
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "flow",
+     "x": 180,
+     "y": 60,
+     "to": [
+      0,
+      84
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "w2",
+     "shape": "flow",
+     "x": 206,
+     "y": 60,
+     "to": [
+      0,
+      84
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "At least 10 minutes",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "cv",
+     "shape": "path",
+     "x": 190,
+     "y": 168,
+     "d": "M-36 -30H36Q50 -30 50 -16V16Q50 30 36 30H-36Q-50 30 -50 16V-16Q-50 -30 -36 -30Z",
+     "color": "white",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The skin goes on cooking after the pot is gone. **Cool running water** stops it. At least **10 minutes**, 20 is better."
+    },
+    {
+     "md": "**Not ice**: it freezes skin that's already hurt. **Not butter**: it keeps the heat in and the dirt.",
+     "set": {
+      "n": {
+       "text": "No ice, no butter"
+      }
+     }
+    },
+    {
+     "md": "Take off **rings** before it swells. Then cover it loosely with something clean that doesn't stick. Leave **blisters** closed.",
+     "set": {
+      "cv": {
+       "o": 1
+      },
+      "w1": {
+       "o": 0
+      },
+      "w2": {
+       "o": 0
+      },
+      "n": {
+       "text": "Clean, loose cover"
+      }
+     }
+    },
+    {
+     "md": "Get help for burns that are white or black, bigger than **3 inches**, or on the face, hands, feet, joints or groin.",
+     "set": {
+      "n": {
+       "text": "Hand: have it seen"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "what",
+   "type": "choice",
+   "prompt": "Boiling water on a hand. What goes on it?",
+   "options": [
+    "Cool running water",
+    "Ice from the cooler",
+    "Butter or an oily cream"
+   ],
+   "answer": 0,
+   "explain": "Right away, for 10 minutes or longer.",
+   "feedback": [
+    null,
+    "Too cold. It does more damage.",
+    "It seals in the heat."
+   ],
+   "pic": {
+    "scene": "panhandle",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "pop-b",
+   "type": "choice",
+   "prompt": "A blister has formed on the burn. Do you open it?",
+   "options": [
+    "No, it protects the skin",
+    "Yes, to let out the heat",
+    "Yes, with a clean needle"
+   ],
+   "answer": 0,
+   "explain": "Skin is the best bandage there is.",
+   "feedback": [
+    null,
+    "The heat is long gone. Germs get in instead.",
+    "Even clean, you're opening a door."
+   ]
+  },
+  {
+   "id": "ring-b",
+   "type": "choice",
+   "prompt": "Why do the rings come off first?",
+   "options": [
+    "The fingers will swell",
+    "Metal gets hot in water",
+    "They could get lost"
+   ],
+   "answer": 0,
+   "explain": "In half an hour they might have to be cut off.",
+   "feedback": [
+    null,
+    "Not in cool water.",
+    "That's the smallest problem here."
+   ],
+   "review": false
+  },
+  {
+   "id": "blister",
+   "type": "scene",
+   "title": "The other kind of blister",
+   "alt": "A heel with a hot spot and a ring of padding around it.",
+   "items": [
+    {
+     "id": "hl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 60C72.9 45 130.5 41 150 50C169.5 59 176.5 100.5 190 120C203.5 139.5 238.5 164.4 240 180C241.5 195.6 221 218 200 224C179 230 120.4 231.1 100 220C79.6 208.9 70 174 64 150C58 126 47.1 75 60 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "sp",
+     "shape": "ball",
+     "x": 156,
+     "y": 168,
+     "r": 17,
+     "color": "coral"
+    },
+    {
+     "id": "rg",
+     "shape": "path",
+     "x": 156,
+     "y": 168,
+     "d": "M-28 0A28 28 0 1 0 28 0A28 28 0 1 0 -28 0Z",
+     "color": "lav",
+     "line": 13,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 262,
+     "y": 80,
+     "text": "A warm spot",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On the trail most blisters come from **rubbing**. First you feel a warm spot on the heel. That's the moment to stop."
+    },
+    {
+     "md": "Dry it, and put tape or a **ring of padding** around it, so that nothing touches it. Change into dry socks.",
+     "set": {
+      "rg": {
+       "o": 1
+      },
+      "n": {
+       "text": "A ring around it"
+      }
+     }
+    },
+    {
+     "md": "Is there a blister already? Leave it closed if you can. If it opens, wash it and cover it, and watch for spreading **redness**.",
+     "set": {
+      "n": {
+       "text": "Keep it closed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "warm-spot",
+   "type": "choice",
+   "prompt": "Two miles in, your heel feels warm. The others want to go on. What do you do?",
+   "options": [
+    "Stop and tape it now",
+    "Tape it at the camp tonight",
+    "Loosen the laces and go on"
+   ],
+   "answer": 0,
+   "explain": "Two minutes now, or two days of limping.",
+   "feedback": [
+    null,
+    "By tonight it's a blister.",
+    "A loose shoe rubs more."
+   ],
+   "pic": {
+    "scene": "blister",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "rg": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Treat a burn. Put it in order.",
+   "items": [
+    "Get away from the heat",
+    "Take off rings and watches",
+    "Cool water for 10 minutes or more",
+    "Cover it loosely with something clean",
+    "Decide whether a doctor should see it"
+   ],
+   "explain": "The water starts as soon as possible, even while you pull off the ring."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Cool {{running}} water for {{10}} minutes or more. No {{ice}}, no {{butter}}, and leave blisters {{closed}}.",
+   "distractors": [
+    "2",
+    "open"
+   ],
+   "explain": "Water first, everything else later."
+  },
+  {
+   "id": "size",
+   "type": "choice",
+   "prompt": "Which burn needs a doctor?",
+   "options": [
+    "A palm-sized one on the hand",
+    "A red dot on the forearm",
+    "Mild sunburn on the shoulders"
+   ],
+   "answer": 0,
+   "explain": "Bigger than 3 inches, or on hands, face, feet, joints or groin.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "clothes",
+   "type": "choice",
+   "prompt": "Someone's sleeve is on fire. What do they do?",
+   "options": [
+    "Stop, drop and roll",
+    "Run to the lake",
+    "Wave the arm to put it out"
+   ],
+   "answer": 0,
+   "explain": "Running fans the flames.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stuck",
+   "type": "choice",
+   "prompt": "Cloth is stuck to a deep burn. Pull it off?",
+   "options": [
+    "No, cool it and leave it",
+    "Yes, in one quick pull",
+    "Yes, but wet it first"
+   ],
+   "answer": 0,
+   "explain": "Cut around it. The hospital does the rest.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "no-tap",
+   "type": "choice",
+   "prompt": "There's no tap in the woods. How do you cool a burn?",
+   "options": [
+    "Creek or bottle water, poured slowly",
+    "A handful of snow, pressed onto it",
+    "Cool mud from the edge of the creek"
+   ],
+   "answer": 0,
+   "explain": "If you have only a little, use wet cloths and keep changing them. Creek water isn't sterile, so rinse with clean water at the end.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sock",
+   "type": "choice",
+   "prompt": "What prevents blisters best?",
+   "options": [
+    "Boots that fit, and dry socks",
+    "New boots on the big day",
+    "Two pairs of cotton socks"
+   ],
+   "answer": 0,
+   "explain": "Wear in new boots on short walks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "white",
+   "type": "truefalse",
+   "prompt": "A burn that doesn't hurt is a mild one.",
+   "answer": false,
+   "explain": "Very deep burns destroy the nerves. White, leathery and painless is serious.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

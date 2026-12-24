@@ -1,0 +1,401 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "whiteout",
+   "type": "scene",
+   "title": "The road is gone",
+   "alt": "A car half buried in snow.",
+   "items": [
+    {
+     "id": "fl",
+     "shape": "dots",
+     "color": "white",
+     "r": 4,
+     "n": 22,
+     "max": 22,
+     "box": [
+      6,
+      76,
+      328,
+      110
+     ]
+    },
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 190V156Q72 146 90 144L118 112Q124 106 136 106H206Q218 106 226 114L250 144Q272 148 274 160V190Z",
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "ball",
+     "x": 116,
+     "y": 190,
+     "r": 17,
+     "color": "ink"
+    },
+    {
+     "id": "w2",
+     "shape": "ball",
+     "x": 230,
+     "y": 190,
+     "r": 17,
+     "color": "ink"
+    },
+    {
+     "id": "wn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M128 142L142 118H168V142ZM178 142V118H202L220 142Z",
+     "color": "sky"
+    },
+    {
+     "id": "sd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-20 260C-77 249.5 -32 202.6 -20 190C-8 177.4 34.5 175.1 60 176C85.5 176.9 121.5 194.2 150 196C178.5 197.8 218.5 191.9 250 188C281.5 184.1 343.5 159.2 360 170C376.5 180.8 417 246.5 360 260C303 273.5 37 270.5 -20 260Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "8 °F, wind 40",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The car slid into a drift on a county road. You can't see the hood. The last house was a mile or so back."
+    },
+    {
+     "md": "Half a tank of gas, a jacket, no blanket. It's four in the afternoon, and the plows won't come before morning.",
+     "set": {
+      "n": {
+       "text": "14 hours until light"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "type": "choice",
+   "prompt": "The last house is about a mile back. Do you walk?",
+   "options": [
+    "No, stay with the car",
+    "Yes, a mile takes 20 minutes",
+    "Yes, one goes and one stays"
+   ],
+   "answer": 0,
+   "explain": "People lose their way within sight of the car. The car keeps out the wind and is easy to find.",
+   "feedback": [
+    null,
+    "Not in 40-mile wind when you can't see your feet.",
+    "Then rescuers have two people to find."
+   ],
+   "pic": {
+    "scene": "whiteout",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "Your car is stuck in a blizzard, and there's a house about a mile back. Do you walk?"
+    }
+   ]
+  },
+  {
+   "id": "tailpipe",
+   "type": "scene",
+   "title": "Ten minutes an hour",
+   "alt": "A car with its tailpipe under snow and exhaust creeping back in.",
+   "items": [
+    {
+     "id": "cr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 180V146Q42 136 60 134L88 102Q94 96 106 96H190Q202 96 210 104L234 134Q256 138 258 150V180Z",
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "ball",
+     "x": 90,
+     "y": 180,
+     "r": 17,
+     "color": "ink"
+    },
+    {
+     "id": "w2",
+     "shape": "ball",
+     "x": 214,
+     "y": 180,
+     "r": 17,
+     "color": "ink"
+    },
+    {
+     "id": "wn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 132L112 108H142V132ZM152 132V108H186L206 132Z",
+     "color": "sky"
+    },
+    {
+     "id": "ep",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M257 168H277Q280 168 280 171V174Q280 177 277 177H257Q254 177 254 174V171Q254 168 257 168Z",
+     "color": "slate"
+    },
+    {
+     "id": "sd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 210C223.1 204 238 179.6 244 170C250 160.4 266.1 147.5 276 146C285.9 144.5 301.9 150.4 310 160C318.1 169.6 341.1 202.5 330 210C318.9 217.5 248.9 216 236 210Z",
+     "color": "white"
+    },
+    {
+     "id": "co",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 14,
+     "max": 14,
+     "box": [
+      96,
+      104,
+      104,
+      40
+     ]
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 196H336Q340 196 340 200V246Q340 250 336 250H4Q0 250 0 246V200Q0 196 4 196Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 66,
+     "text": "Pipe blocked: gas inside",
+     "size": 16,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Snow over the **exhaust pipe** pushes the gas back into the car. **Carbon monoxide** has no smell, and it kills people in stuck cars every winter."
+    },
+    {
+     "md": "So **dig out the pipe** before each start. Run the engine about **10 minutes** an hour, with a window on the side away from the wind open a crack.",
+     "ask": "Will the gas last?",
+     "more": "At idle most cars burn less than half a gallon an hour. Ten minutes an hour makes half a tank last for days.",
+     "set": {
+      "sd": {
+       "o": 0
+      },
+      "co": {
+       "n": 0
+      },
+      "n": {
+       "text": "Clear pipe, 10 minutes an hour"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "type": "choice",
+   "prompt": "What do you do before you start the engine, every time?",
+   "options": [
+    "Clear the snow from the exhaust pipe",
+    "Turn the heater up as far as it goes",
+    "Close all of the windows tightly"
+   ],
+   "answer": 0,
+   "explain": "Snow drifts back within the hour.",
+   "feedback": [
+    null,
+    "That comes after.",
+    "Open one a crack instead."
+   ],
+   "pic": {
+    "scene": "tailpipe",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "sd": {
+     "o": 0
+    },
+    "co": {
+     "n": 0
+    },
+    "n": {
+     "text": "Clear pipe, 10 minutes an hour"
+    }
+   }
+  },
+  {
+   "id": "total",
+   "type": "input",
+   "prompt": "Ten minutes of engine each hour, for **{=h} hours**. How many minutes is that in all?",
+   "answer": "=10*h",
+   "explain": "{=h} × 10 = {=10*h}.",
+   "unit": "minutes",
+   "vars": {
+    "h": [
+     6,
+     12,
+     14
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "settle",
+   "type": "order",
+   "prompt": "Settle in for the night. What's the order?",
+   "items": [
+    "Call 911 and say where you are",
+    "Tie something bright to the antenna",
+    "Clear the exhaust pipe",
+    "Put on everything you have, sit close together",
+    "Engine 10 minutes an hour, and move your arms and legs"
+   ],
+   "explain": "Tell them, show them, then stay warm."
+  },
+  {
+   "id": "insulate",
+   "type": "choice",
+   "prompt": "You have no blanket. What in the car keeps you warm?",
+   "options": [
+    "Floor mats, maps, seat covers stuffed around you",
+    "The metal of the car jack, warmed up in your hands",
+    "Snow packed against the inside of all the doors"
+   ],
+   "answer": 0,
+   "explain": "Anything that traps air.",
+   "feedback": [
+    null,
+    "Metal takes heat from you.",
+    "Snow outside the doors, maybe. Inside, it melts on you."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Stay with the {{car}}. Clear the {{exhaust}}, run it {{10}} minutes an hour, window open a {{crack}}.",
+   "distractors": [
+    "60",
+    "house"
+   ],
+   "explain": "Air, heat, and easy to find."
+  },
+  {
+   "id": "head",
+   "type": "choice",
+   "prompt": "After an hour of engine time you both have headaches. What do you do?",
+   "options": [
+    "Engine off, doors open, fresh air",
+    "Sleep it off",
+    "Drink something and turn up the heat"
+   ],
+   "answer": 0,
+   "explain": "Think of CO at once. Then check the pipe.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "snow-eat",
+   "type": "choice",
+   "prompt": "You're thirsty. There's snow everywhere. What do you do?",
+   "options": [
+    "Melt it first, in a bottle or can",
+    "Eat it by the handful",
+    "Wait, you won't need water"
+   ],
+   "answer": 0,
+   "explain": "Eating it costs heat you need.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sleep",
+   "type": "choice",
+   "prompt": "Can you both sleep?",
+   "options": [
+    "Take turns, one stays awake",
+    "Yes, with the engine running",
+    "Never, not a minute"
+   ],
+   "answer": 0,
+   "explain": "Someone has to watch the pipe, the cold and the road.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "kit",
+   "type": "choice",
+   "prompt": "What belongs in the trunk every winter?",
+   "options": [
+    "Blanket, water, food, shovel, flashlight",
+    "A spare bumper and a can of good wax",
+    "A folding table with four chairs"
+   ],
+   "answer": 0,
+   "explain": "Add a phone charger and a bag of sand.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "signal",
+   "type": "choice",
+   "prompt": "The snow stops in the night. How do people see you?",
+   "options": [
+    "Hood up, bright cloth, dome light while running",
+    "Headlights and hazard lights on all night long",
+    "Honking the horn without ever taking a break"
+   ],
+   "answer": 0,
+   "explain": "The dome light uses little power.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "umbles",
+   "type": "choice",
+   "prompt": "Your passenger has been shivering for hours. Now they've stopped, and they're mumbling. What is it?",
+   "options": [
+    "Severe cold: warm the chest, tell 911",
+    "They've warmed up nicely, so let them sleep",
+    "They're only hungry"
+   ],
+   "answer": 0,
+   "explain": "No more shivering plus confusion is an emergency.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

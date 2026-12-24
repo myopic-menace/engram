@@ -1,0 +1,267 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pack",
+   "type": "scene",
+   "title": "Three friends, one bad afternoon",
+   "alt": "Three people under dark clouds with a small pack between them.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 60C35.5 52.2 73.5 36.4 90 34C106.5 31.6 132 44.6 150 44C168 43.4 192 30 210 30C228 30 255.6 38.6 270 44C284.4 49.4 309 60 306 66C303 72 277.9 81 250 84C222.1 87 151.5 89.6 120 86C88.5 82.4 44.5 67.8 40 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V248Q340 252 336 252H4Q0 252 0 248V226Q0 222 4 222Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 80,
+     "y": 224,
+     "d": "M-1.1 -68.2H1.1Q16.5 -68.2 16.5 -52.8V-15.4Q16.5 0 1.1 0H-1.1Q-16.5 0 -16.5 -15.4V-52.8Q-16.5 -68.2 -1.1 -68.2Z",
+     "color": "sky"
+    },
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 80,
+     "y": 138.2,
+     "r": 14.3,
+     "color": "sand"
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 170,
+     "y": 224,
+     "d": "M-1.1 -68.2H1.1Q16.5 -68.2 16.5 -52.8V-15.4Q16.5 0 1.1 0H-1.1Q-16.5 0 -16.5 -15.4V-52.8Q-16.5 -68.2 -1.1 -68.2Z",
+     "color": "lav"
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 170,
+     "y": 138.2,
+     "r": 14.3,
+     "color": "sand"
+    },
+    {
+     "id": "db",
+     "shape": "path",
+     "x": 260,
+     "y": 224,
+     "d": "M-1.1 -68.2H1.1Q16.5 -68.2 16.5 -52.8V-15.4Q16.5 0 1.1 0H-1.1Q-16.5 0 -16.5 -15.4V-52.8Q-16.5 -68.2 -1.1 -68.2Z",
+     "color": "amber"
+    },
+    {
+     "id": "dh",
+     "shape": "ball",
+     "x": 260,
+     "y": 138.2,
+     "r": 14.3,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 106,
+     "text": "48 °F, wind, rain by five",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three friends on a day hike. It's 48 degrees, the wind is up, and the trail split twice without a sign."
+    },
+    {
+     "md": "Ana is soaked from a slip in the creek. Ben says he knows the way. Cole is quiet and keeps dropping things.",
+     "set": {
+      "n": {
+       "text": "Who worries you most?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cole",
+   "type": "choice",
+   "prompt": "Cole mumbles, drops the map and says he's “just tired”. What are you thinking of?",
+   "options": [
+    "Hypothermia",
+    "Heat stroke",
+    "Hunger"
+   ],
+   "answer": 0,
+   "explain": "Mumbles and fumbles. Look after him now.",
+   "feedback": [
+    null,
+    "At 48 degrees and windy, it isn't heat.",
+    "Hunger makes people grumpy, not clumsy."
+   ],
+   "pic": {
+    "scene": "pack",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "It's 48 degrees and windy. A hiker mumbles and keeps dropping things. What are you thinking of?"
+    }
+   ]
+  },
+  {
+   "id": "ana",
+   "type": "choice",
+   "prompt": "Ana is wet but cheerful. What does she do now?",
+   "options": [
+    "Changes into dry layers and a shell",
+    "Keeps walking so her shirt dries on her",
+    "Sits down on a rock in the sun"
+   ],
+   "answer": 0,
+   "explain": "Before she starts to shiver.",
+   "feedback": [
+    null,
+    "That dries it with her body heat, and she needs that.",
+    "Rock pulls heat out of her, and there's no sun."
+   ],
+   "review": false
+  },
+  {
+   "id": "ben",
+   "type": "choice",
+   "prompt": "Ben “knows the way”, but nobody has seen a trail marker for half an hour. What do you suggest?",
+   "options": [
+    "Stop, and go back over the map together",
+    "Trust him and hurry on before the rain comes",
+    "Split up, so that you find the trail faster"
+   ],
+   "answer": 0,
+   "explain": "Stop, think, observe, plan.",
+   "feedback": [
+    null,
+    "Every step makes the search area bigger.",
+    "Now three people are lost, one at a time."
+   ],
+   "variants": [
+    {
+     "prompt": "One friend “knows the way”, but there's been no trail marker for half an hour. What do you suggest?"
+    }
+   ]
+  },
+  {
+   "id": "do",
+   "type": "order",
+   "prompt": "It's an hour until dark. Put the plan in order.",
+   "items": [
+    "Everyone out of the wind",
+    "Dry clothes for the wet and the cold one",
+    "Something sweet to eat and drink",
+    "Three whistle blasts, then listen",
+    "Pile up leaves to sleep on"
+   ],
+   "explain": "Shelter, warmth, fuel, signal."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Out of the {{wind}}, into {{dry}} clothes, off the {{ground}}, and then {{signal}}.",
+   "distractors": [
+    "hunt",
+    "trail"
+   ],
+   "explain": "The first hour in one line."
+  },
+  {
+   "id": "leave",
+   "type": "choice",
+   "prompt": "Cole says he'll be fine sitting here alone while you two look for the trail. Yes?",
+   "options": [
+    "No, stay together",
+    "Yes, he needs rest",
+    "Yes, for an hour"
+   ],
+   "answer": 0,
+   "explain": "Someone with the umbles must never be left alone.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "food",
+   "type": "choice",
+   "prompt": "You have three sandwiches. When do you eat them?",
+   "options": [
+    "Now, it's fuel for a cold night",
+    "On day three, when it gets serious",
+    "Only if someone faints"
+   ],
+   "answer": 0,
+   "explain": "Warm bodies need fuel.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fire",
+   "type": "choice",
+   "prompt": "Ben wants to build a big fire first. The rain starts in ten minutes. What comes first?",
+   "options": [
+    "A roof, then the fire",
+    "The fire, it dries everything",
+    "Neither, just wait"
+   ],
+   "answer": 0,
+   "explain": "A fire without a roof is gone in ten minutes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hot-day",
+   "type": "choice",
+   "prompt": "A month later it's 98 degrees, and Ben is confused and stumbling. What now?",
+   "options": [
+    "Call 911 and cool him with water",
+    "Wrap him up in a warm blanket",
+    "Give him a salty snack and wait"
+   ],
+   "answer": 0,
+   "explain": "Confused in the heat means heat stroke.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rule3",
+   "type": "input",
+   "prompt": "By the rule of threes, about how many hours do you have without shelter in bad weather?",
+   "answer": 3,
+   "explain": "That's why shelter comes before water and food.",
+   "unit": "hours",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "quiet",
+   "type": "truefalse",
+   "prompt": "In a cold group, the person to watch is the one who complains loudest.",
+   "answer": false,
+   "explain": "It's the quiet one.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

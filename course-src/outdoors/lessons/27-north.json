@@ -1,0 +1,593 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "moss",
+   "type": "scene",
+   "title": "Does moss grow on the north side?",
+   "alt": "A tree trunk with moss all the way around.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 220H336Q340 220 340 224V246Q340 250 336 250H4Q0 250 0 246V224Q0 220 4 220Z",
+     "color": "leaf"
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M134 10H206Q212 10 212 16V216Q212 222 206 222H134Q128 222 128 216V16Q128 10 134 10Z",
+     "color": "sand"
+    },
+    {
+     "id": "ms",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 8,
+     "n": 16,
+     "max": 16,
+     "box": [
+      128,
+      90,
+      26,
+      126
+     ]
+    },
+    {
+     "id": "m2",
+     "shape": "dots",
+     "color": "leaf",
+     "r": 8,
+     "n": 0,
+     "max": 16,
+     "box": [
+      184,
+      90,
+      26,
+      126
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 276,
+     "y": 90,
+     "text": "North?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your phone is dead and the car is north of here. Moss grows on the north side of trees. Everyone knows that."
+    },
+    {
+     "md": "You walk around the trunk. There's moss on **every** side. It grows where it's damp, and in thick forest that's everywhere. So what can you trust?",
+     "set": {
+      "m2": {
+       "n": 16
+      },
+      "n": {
+       "text": "All around"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shadow",
+   "type": "scene",
+   "title": "A stick, a shadow, 15 minutes",
+   "alt": "A stick with two shadow tips marked, and a line between them running west to east.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 84H336Q340 84 340 88V246Q340 250 336 250H4Q0 250 0 246V88Q0 84 4 84Z",
+     "color": "sand"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 170V52",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 296,
+     "y": 226,
+     "r": 17,
+     "color": "amber"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 170L112 132",
+     "color": "ink",
+     "line": 5
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 112,
+     "y": 132,
+     "r": 7,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 170L226 128",
+     "color": "ink",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 226,
+     "y": 128,
+     "r": 7,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "we",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 132L226 128",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 88,
+     "y": 138,
+     "text": "W",
+     "size": 18,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 250,
+     "y": 134,
+     "text": "E",
+     "size": 18,
+     "o": 0,
+     "color": "ink"
+    },
+    {
+     "id": "no",
+     "shape": "arrow",
+     "x": 210,
+     "y": 74,
+     "to": [
+      0,
+      -46
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "nn",
+     "shape": "text",
+     "x": 234,
+     "y": 58,
+     "text": "N",
+     "size": 18,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Push a stick into flat ground. Put the sun at your back and mark the **tip** of the shadow with a stone.",
+     "set": {
+      "p1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Wait at least **15 minutes**. The sun moves west, so the shadow moves **east**. Mark the new tip.",
+     "set": {
+      "s2": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "sn": {
+       "x": 44,
+       "y": 226
+      },
+      "s1": {
+       "o": 0.3
+      }
+     }
+    },
+    {
+     "md": "The line between the stones runs roughly **west to east**. The first mark is west.",
+     "set": {
+      "we": {
+       "o": 1
+      },
+      "w": {
+       "o": 1
+      },
+      "e": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Stand with west on your left and east on your right. You're facing **north**. That works anywhere in the United States.",
+     "ask": "How exact is it?",
+     "more": "Within about 20 degrees, better around noon and with a longer wait. It's good for “the road is north”, not for finding a tent in the fog.",
+     "set": {
+      "no": {
+       "o": 1
+      },
+      "nn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first-mark",
+   "type": "choice",
+   "prompt": "Your first shadow mark is on the left, the second on the right. Where's west?",
+   "options": [
+    "At the first mark",
+    "At the second mark",
+    "Straight ahead"
+   ],
+   "answer": 0,
+   "explain": "The sun goes west, so the shadow creeps east.",
+   "feedback": [
+    null,
+    "That's east. The shadow moves away from the sun.",
+    "Ahead of you is north."
+   ],
+   "pic": {
+    "scene": "shadow",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "we": {
+     "o": 1
+    },
+    "w": {
+     "o": 1
+    },
+    "e": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "moss-q",
+   "type": "choice",
+   "prompt": "Why can't you trust moss?",
+   "options": [
+    "It grows wherever it's damp",
+    "It only grows on the south side",
+    "It moves with the seasons"
+   ],
+   "answer": 0,
+   "explain": "In a wet forest that's all the way around.",
+   "feedback": [
+    null,
+    "It has no fixed side.",
+    "It grows far too slowly for that."
+   ]
+  },
+  {
+   "id": "star",
+   "type": "scene",
+   "title": "The star that stays put",
+   "alt": "The Big Dipper with its two end stars pointing to the North Star.",
+   "items": [
+    {
+     "id": "d0",
+     "shape": "ball",
+     "x": 40,
+     "y": 96,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d1",
+     "shape": "ball",
+     "x": 74,
+     "y": 110,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d2",
+     "shape": "ball",
+     "x": 104,
+     "y": 124,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d3",
+     "shape": "ball",
+     "x": 134,
+     "y": 142,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d4",
+     "shape": "ball",
+     "x": 140,
+     "y": 186,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d5",
+     "shape": "ball",
+     "x": 196,
+     "y": 190,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "d6",
+     "shape": "ball",
+     "x": 202,
+     "y": 150,
+     "r": 5,
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 96L74 110L104 124L134 142L140 186L196 190L202 150L134 142",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M196 190L202 150L236 40",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ps",
+     "shape": "ball",
+     "x": 236,
+     "y": 40,
+     "r": 8,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "pl",
+     "shape": "text",
+     "x": 282,
+     "y": 64,
+     "text": "Polaris",
+     "size": 15,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 100,
+     "y": 224,
+     "text": "Big Dipper",
+     "size": 15
+    },
+    {
+     "id": "dn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M236 60V216",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "nn",
+     "shape": "text",
+     "x": 262,
+     "y": 210,
+     "text": "North",
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At night, find the **Big Dipper**: four stars for the cup, three for the handle."
+    },
+    {
+     "md": "Take the two stars at the front of the cup. Follow them out of the cup, about **five times** the distance between them.",
+     "set": {
+      "pt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "There's **Polaris**, the North Star. It isn't the brightest, but all the others turn around it. Straight under it is north.",
+     "set": {
+      "ps": {
+       "o": 1
+      },
+      "pl": {
+       "o": 1
+      },
+      "dn": {
+       "o": 1
+      },
+      "nn": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "polaris",
+   "type": "order",
+   "prompt": "Find north at night. Put it in order.",
+   "items": [
+    "Find the Big Dipper",
+    "Find the two stars at the front of its cup",
+    "Follow their line five times as far",
+    "Look for a lone star: Polaris",
+    "Drop straight down to the horizon"
+   ],
+   "explain": "That point on the horizon is north."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "The first shadow mark is {{west}}. The front stars of the {{Dipper}} point to {{Polaris}}, and that's north.",
+   "distractors": [
+    "east",
+    "Moon"
+   ],
+   "explain": "One for the day, one for the night."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The car is north. How do you find the way by day?",
+   "options": [
+    "Stick, shadow, two marks",
+    "Follow the mossy side of the trees",
+    "Walk toward the sun"
+   ],
+   "answer": 0,
+   "explain": "Then pick a landmark in that direction and walk to it.",
+   "feedback": [
+    null,
+    "It would send you in circles.",
+    "At noon the sun is in the south."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "noon",
+   "type": "choice",
+   "prompt": "In the US, where's the sun around the middle of the day?",
+   "options": [
+    "In the south",
+    "In the north",
+    "Straight up, always"
+   ],
+   "answer": 0,
+   "explain": "So shadows at noon point north. The shortest one of the day is the best pointer.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "set",
+   "type": "choice",
+   "prompt": "The sun is setting. You want to walk north. Where should the sun be?",
+   "options": [
+    "On your left",
+    "On your right",
+    "At your back"
+   ],
+   "answer": 0,
+   "explain": "It sets roughly in the west, and west is left of north.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bright",
+   "type": "choice",
+   "prompt": "Someone points at the brightest star and says it's Polaris. What do you say?",
+   "options": [
+    "Check it with the Dipper first",
+    "Yes, it's always the brightest",
+    "No, Polaris can't be seen at all"
+   ],
+   "answer": 0,
+   "explain": "Plenty of stars and planets are brighter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "circles",
+   "type": "choice",
+   "prompt": "Why do people without a landmark walk in circles?",
+   "options": [
+    "Small errors add up and nobody notices",
+    "One leg is always much stronger",
+    "The Earth turns under them"
+   ],
+   "answer": 0,
+   "explain": "Pick a tree ahead, walk to it, pick the next.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wait",
+   "type": "choice",
+   "prompt": "You mark two shadow tips only one minute apart. What's wrong?",
+   "options": [
+    "They're too close to give a clear line",
+    "The shadow goes backward at first",
+    "Nothing, one minute is plenty"
+   ],
+   "answer": 0,
+   "explain": "Longer waits, better lines.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "polaris-move",
+   "type": "truefalse",
+   "prompt": "Polaris stays in nearly the same place all night.",
+   "answer": true,
+   "explain": "It's almost exactly over the North Pole.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

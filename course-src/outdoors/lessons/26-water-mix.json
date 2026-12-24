@@ -1,0 +1,235 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lake",
+   "type": "scene",
+   "title": "Day two at the lake",
+   "alt": "A lake with a tent, a pot and a pack.",
+   "items": [
+    {
+     "id": "lk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 180Q80 164 170 176T350 170V260H-10Z",
+     "color": "mint"
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 168L256 104L302 166Z",
+     "color": "amber"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 80,
+     "y": 146,
+     "d": "M-19 -19H19Q27 -19 27 -11V11Q27 19 19 19H-19Q-27 19 -27 11V-11Q-27 -19 -19 -19Z",
+     "color": "slate"
+    },
+    {
+     "id": "gs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 180Q280 186 350 174V204Q280 214 222 200Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 150,
+     "y": 60,
+     "text": "8,000 feet, one pot, no filter",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The filter froze last night. You're at 8,000 feet with a pot, a stove and a hungry group."
+    },
+    {
+     "md": "The lake is clear on this side. Around the corner, a green skin floats on it.",
+     "set": {
+      "gs": {
+       "o": 1
+      },
+      "n": {
+       "text": "Drink from here?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "frozen",
+   "type": "choice",
+   "prompt": "Why not just use the filter after it has thawed?",
+   "options": [
+    "Ice may have cracked it inside",
+    "It now tastes of plastic",
+    "It only works when it's cold"
+   ],
+   "answer": 0,
+   "explain": "You can't see the crack. Germs find it.",
+   "feedback": [
+    null,
+    "Taste isn't the danger.",
+    "It works at any temperature over freezing."
+   ],
+   "variants": [
+    {
+     "prompt": "A hiking filter froze solid overnight. Why don't you trust it after it thaws?"
+    }
+   ]
+  },
+  {
+   "id": "boil",
+   "type": "input",
+   "prompt": "You boil lake water at 8,000 feet. For how many minutes?",
+   "answer": 3,
+   "explain": "Over 6,500 feet it's 3 minutes.",
+   "unit": "minutes",
+   "mistakes": [
+    {
+     "answer": 1,
+     "feedback": "That's for lower down. Water boils cooler up here."
+    }
+   ]
+  },
+  {
+   "id": "scum",
+   "type": "choice",
+   "prompt": "Could you boil the water from the green side as well?",
+   "options": [
+    "No, some algae poisons survive it",
+    "Yes, if you boil it for ten minutes",
+    "Yes, after straining it through a cloth"
+   ],
+   "answer": 0,
+   "explain": "Take water far from the scum, or from the stream that feeds the lake.",
+   "feedback": [
+    null,
+    "Boiling can even concentrate them.",
+    "Poison goes through cloth."
+   ],
+   "pic": {
+    "scene": "lake",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "camp",
+   "type": "order",
+   "prompt": "Evening. Put it in order.",
+   "items": [
+    "Cook 100 yards from the tent",
+    "Eat, and wash up away from the lake",
+    "Put all food and toothpaste in the canister",
+    "Store it 100 yards from the tent",
+    "Check the tent for wrappers"
+   ],
+   "explain": "Smells stay out of the bedroom."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Clear isn't {{clean}}, algae means {{leave}}, and only {{certain}} plants are food.",
+   "distractors": [
+    "boil",
+    "green"
+   ],
+   "explain": "Three quick rules."
+  },
+  {
+   "id": "onion",
+   "type": "choice",
+   "prompt": "Someone brings a handful of “wild onions” for the soup. Nobody knows them well. What do you say?",
+   "options": [
+    "Leave them out",
+    "Boil them for longer",
+    "Everyone tries one"
+   ],
+   "answer": 0,
+   "explain": "Death camas looks almost the same.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heat",
+   "type": "choice",
+   "prompt": "Tomorrow will be hot, with no water for eight miles. When do you start?",
+   "options": [
+    "At dawn",
+    "At noon",
+    "After lunch"
+   ],
+   "answer": 0,
+   "explain": "Sweat is what you save.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bear",
+   "type": "choice",
+   "prompt": "At dusk a black bear sniffs around the kitchen, 80 yards off. What do you do?",
+   "options": [
+    "Stand together, make noise, give it a way out",
+    "Run for the tent and zip it up behind all of you",
+    "Throw it some bread to calm it down a little"
+   ],
+   "answer": 0,
+   "explain": "Never feed it, never corner it, never run.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tab",
+   "type": "choice",
+   "prompt": "You find some chlorine dioxide tablets. When can you drink?",
+   "options": [
+    "After the time on the package",
+    "As soon as they've dissolved",
+    "When the taste is gone"
+   ],
+   "answer": 0,
+   "explain": "For Crypto it's hours.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "thirst",
+   "type": "choice",
+   "prompt": "A friend saves water “for later” and has a headache. What do you say?",
+   "options": [
+    "Drink now, and rest in the shade",
+    "Good, that's how it lasts",
+    "Take one sip an hour"
+   ],
+   "answer": 0,
+   "explain": "It only works inside the body.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rinse",
+   "type": "truefalse",
+   "prompt": "If you boil your drinking water, you can brush your teeth with lake water.",
+   "answer": false,
+   "explain": "You swallow enough of it to get sick.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
