@@ -28,6 +28,11 @@
     box = document.createElement('div'); box.className = 'pad'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Scratch paper');
     box.innerHTML = '<div class="padbar"><button class="iconbtn" data-p="undo" aria-label="Undo the last line">' + IC.undo + '</button><button class="iconbtn" data-p="rub" aria-label="Eraser" aria-pressed="false">' + ERASER + '</button><button class="iconbtn" data-p="clear" aria-label="Clear the paper">' + IC.trash + '</button><span class="grow"></span><button class="btn small" data-p="done">Done</button></div><canvas aria-label="Write here"></canvas>';
     player.insertBefore(box, player.querySelector('.pfoot')); player.classList.add('padon');
+    // the question stays readable: the paper takes what is left under it, between half and seven tenths of the screen
+    var body = player.querySelector('.pbody'), ask = body.querySelector('.prompt') || body.querySelector('.sbody') || body;
+    body.scrollTop += ask.getBoundingClientRect().top - body.getBoundingClientRect().top - 6;
+    var room = player.getBoundingClientRect().bottom - ask.getBoundingClientRect().bottom - 14; box.style.flexBasis = Math.max(50, Math.min(70, 100 * room / player.clientHeight)) + '%';
+    body.scrollTop += ask.getBoundingClientRect().top - body.getBoundingClientRect().top - 6;
     var cv = box.querySelector('canvas'), x = cv.getContext('2d'), dpr = 1, W = 0, H = 0, top = 0, line = null, rub = false, pts = {}, pan = null, pen = false, past = [], mine = now;
     function size() { var r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(3, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); }
     function draw() {

@@ -181,7 +181,7 @@
     }, { center: true });
   }
   function end() { clear(); g = null; root.classList.remove('on'); root.innerHTML = ''; document.documentElement.classList.remove('dueling'); E.refresh(); }
-  U.isOpen = function () { return !!g; };
+  U.isOpen = function () { return !!g; }; U.end = end;
   U._game = function () { return g; };
 
   /* The first finger down wins, so answers count on touch, not on release: two people press at nearly the same moment. */

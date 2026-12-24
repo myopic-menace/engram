@@ -251,6 +251,16 @@ t('decks: two of the three wrong names are close to the right one, and none is t
   const cards = [['Triassic', 'Period 252 to 201 million years ago'], ['Jurassic', 'Period 201 to 143 million years ago'], ['Cretaceous', 'Period 143 to 66 million years ago'], ['Magma', 'Melted rock below ground'], ['Lava', 'Melted rock above ground'], ['Pluton', 'Body of rock cooled deep down'], ['Delta', 'Mud dropped where a river ends']].map(c => ({ front: c[0], back: c[1] }));
   for (let i = 0; i < 40; i++) { const g = L.lookalikes('Triassic', cards[0].back, cards, L.seeded(i)); assert.equal(new Set(g).size, 3); assert.ok(!g.includes('Triassic')); assert.ok(g.includes('Jurassic') || g.includes('Cretaceous'), g.join()); }
 });
+const W = require('../assets/web/js/words.js');
+t('labels: words on one line or stacked close together are one label, columns are not', () => {
+  const w = (text, x, y, ww) => ({ text, x, y, w: ww, h: 22, sure: 90 }), g = W.group([w('Secondary', 100, 100, 120), w('cone', 130, 128, 60), w('Magma', 500, 100, 90), w('chamber', 598, 100, 100), w('Vent', 100, 400, 60)], 1000, 700);
+  assert.deepEqual(g.map(x => x.text).sort(), ['Magma chamber', 'Secondary cone', 'Vent']);
+});
+t('labels: a tap finds the ink under it and nothing on empty paper', () => {
+  const gray = new Uint8Array(1000 * 600).fill(240); for (let y = 200; y < 224; y++) for (let x = 300; x < 420; x++) if (x % 12 < 5) gray[y * 1000 + x] = 20;
+  const b = W.labelAt(gray, 1000, 600, 350, 212); assert.ok(b && b.x <= 300 && b.x + b.w >= 412 && b.y <= 200 && b.y + b.h >= 223 && b.w < 180, JSON.stringify(b));
+  assert.equal(W.labelAt(gray, 1000, 600, 700, 450), null);
+});
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));
 
 // The validator answers later, so its checks run after the count above.

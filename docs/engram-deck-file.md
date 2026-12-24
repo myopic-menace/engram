@@ -32,6 +32,7 @@ img/fault.png
 - Text is plain text. No Markdown, HTML or `$` math. Line breaks (`\n`) are kept.
 - `id` of the deck: lowercase letters, digits, dots and dashes, starting `deck.`. Use the same one every time to add to a deck already on the phone.
 - `id` of a card: short, unique in the deck, no `|`. Never change it later, because progress is tied to it.
+- A label on a picture: `"box": [x, y, width, height]` is where the word stands on `img`, as parts of the picture from 0 to 1, and `"size": [width, height]` is the picture in pixels. The app covers the word and asks for it. Several cards share one picture this way. Needs Engram 2.34 or later; older versions show the whole picture.
 - Pictures: `.webp`, `.png`, `.jpg` or `.gif`, in `img/`, names in plain letters, digits, dots and dashes. About 1200 pixels on the long side is plenty.
 - Importing a deck again updates the cards that match by `id`, adds new ones, and keeps the cards that were added on the phone. It never removes a card. A test date and "what to show first" set in the app also stay.
 
