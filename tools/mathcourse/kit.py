@@ -544,3 +544,20 @@ def table(sc, p, xs, rows, y=60, gap=36, size=18, head="mint", shown=None):
         o = None if shown is None or i < shown else 0
         out.append([sc.text("%s%d_%d" % (p, i, j), xs[j], y + i * gap, t, size, (head if i == 0 else None), o=o) for j, t in enumerate(r) if t != ""])
     return out
+
+
+def matrix(sc, p, x, y, m, size=22, o=None, colors=("mint", "sky")):
+    """A 2 × 2 grid of numbers in square brackets, centered on x, y. m: ((a, b), (c, d)). Each column has its own color. Returns the ids."""
+    dx, dy, w, h = size * .8, size * .68, size * 1.65, size * 1.4
+    sc.path(p + "k", "M{} {}H{}V{}H{}M{} {}H{}V{}H{}".format(*[f1(v) for v in (x - w + 7, y - h, x - w, y + h, x - w + 7, x + w - 7, y - h, x + w, y + h, x + w - 7)]), "white", line=2.5, o=o)
+    ids = [p + "k"]
+    for i in range(2):
+        for j in range(2):
+            v = m[i][j]
+            ids.append(sc.text("%s%d%d" % (p, i, j), x + (2 * j - 1) * dx, y + (2 * i - 1) * dy + size * .36, ("−%s" % str(v)[1:]) if str(v)[0] == "-" else str(v), size, colors[j], o=o))
+    return ids
+
+
+def MX(a, b, c, d):
+    """A 2 × 2 matrix for prose, row by row."""
+    return "$\\begin{bmatrix}%s&%s\\\\%s&%s\\end{bmatrix}$" % (a, b, c, d)

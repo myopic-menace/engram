@@ -1,0 +1,952 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "photo",
+   "type": "scene",
+   "title": "Turn it, stretch it",
+   "alt": "A letter F on a grid, and the same letter turned a quarter turn to the left.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M64 224V12M99.3 224V12M134.7 224V12M170 224V12M205.3 224V12M240.7 224V12M276 224V12M64 224H276M64 188.7H276M64 153.3H276M64 118H276M64 82.7H276M64 47.3H276M64 12H276",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M58 118H282M170 6V230",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M170 118L170 47.3L215.9 47.3L215.9 63.2L185.9 63.2L185.9 75.6L207.1 75.6L207.1 91.5L185.9 91.5L185.9 118Z",
+     "color": "sand"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M170 118L99.3 118L99.3 72.1L115.2 72.1L115.2 102.1L127.6 102.1L127.6 80.9L143.5 80.9L143.5 102.1L170 102.1Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You tap “rotate” on a photo. A million points all have to move to the right place, at once."
+    },
+    {
+     "md": "The phone doesn't store a million instructions. It stores **four numbers**. Which four?",
+     "set": {
+      "g": {
+       "o": 1
+      },
+      "r": {
+       "text": "four numbers do it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cols",
+   "type": "scene",
+   "title": "Follow two arrows",
+   "alt": "Two arrows, (1, 0) in mint and (0, 1) in sky. After a quarter turn the first points up, (0, 1), and the second points left, (−1, 0). Written as columns, those are the matrix.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M20 208V40M62 208V40M104 208V40M146 208V40M188 208V40M20 208H188M20 166H188M20 124H188M20 82H188M20 40H188",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M14 124H194M104 34V214",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M104 124L104 40L158.6 40L158.6 58.9L122.9 58.9L122.9 73.6L148.1 73.6L148.1 92.5L122.9 92.5L122.9 124Z",
+     "color": "sand",
+     "o": 0.3
+    },
+    {
+     "id": "e1",
+     "shape": "path",
+     "d": "M104 124L146 124M136.3 118.7L146 124L136.3 129.3",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "d": "M104 124L104 82M98.7 91.7L104 82L109.3 91.7",
+     "color": "sky",
+     "line": 5
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M104 124L20 124L20 69.4L38.9 69.4L38.9 105.1L53.6 105.1L53.6 79.9L72.5 79.9L72.5 105.1L104 105.1Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "d": "M104 124L104 82M98.7 91.7L104 82L109.3 91.7",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "d": "M104 124L62 124M71.7 129.3L62 124L71.7 118.7",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 226,
+     "y": 62,
+     "text": "(1, 0)",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 226,
+     "y": 88,
+     "text": "(0, 1)",
+     "size": 17,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 226,
+     "y": 62,
+     "text": "(1, 0) → (0, 1)",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 226,
+     "y": 88,
+     "text": "(0, 1) → (−1, 0)",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "mk",
+     "shape": "path",
+     "d": "M237.4 126.4H230.4V193.6H237.4M302.6 126.4H309.6V193.6H302.6",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "m00",
+     "shape": "text",
+     "x": 250.8,
+     "y": 152.3,
+     "text": "0",
+     "size": 24,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m01",
+     "shape": "text",
+     "x": 289.2,
+     "y": 152.3,
+     "text": "−1",
+     "size": 24,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "text",
+     "x": 250.8,
+     "y": 185,
+     "text": "1",
+     "size": 24,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "text",
+     "x": 289.2,
+     "y": 185,
+     "text": "0",
+     "size": 24,
+     "color": "sky",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Watch only two arrows: one step right, (1, 0), and one step up, (0, 1)."
+    },
+    {
+     "md": "After a quarter turn left, the first points up: (0, 1). The second points left: (−1, 0).",
+     "set": {
+      "f": {
+       "o": 0
+      },
+      "e1": {
+       "o": 0
+      },
+      "e2": {
+       "o": 0
+      },
+      "t1": {
+       "o": 0
+      },
+      "t2": {
+       "o": 0
+      },
+      "g": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "u1": {
+       "o": 1
+      },
+      "u2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Write the two landing spots as **columns**. That grid of numbers is a **matrix**, and it's the whole instruction.",
+     "set": {
+      "mk": {
+       "o": 1
+      },
+      "m00": {
+       "o": 1
+      },
+      "m01": {
+       "o": 1
+      },
+      "m10": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "Which matrix makes a picture twice as wide and leaves its height alone?",
+   "options": [
+    "$\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$",
+    "$\\begin{bmatrix}2&2\\\\0&0\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "(1, 0) goes to (2, 0): that's the first column. (0, 1) stays put.",
+   "feedback": [
+    null,
+    "That one makes it twice as tall.",
+    "The second column says where (0, 1) lands. It should stay at (0, 1)."
+   ]
+  },
+  {
+   "id": "apply",
+   "type": "scene",
+   "title": "Where does any point go?",
+   "alt": "Working: the matrix with columns (2, 1) and (−1, 1) sends the point (3, 2) to 3 times the first column plus 2 times the second: (4, 5).",
+   "items": [
+    {
+     "id": "mk",
+     "shape": "path",
+     "d": "M52.7 31.2H45.7V92.8H52.7M111.3 31.2H118.3V92.8H111.3",
+     "color": "white",
+     "line": 2.5
+    },
+    {
+     "id": "m00",
+     "shape": "text",
+     "x": 64.4,
+     "y": 55,
+     "text": "2",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "m01",
+     "shape": "text",
+     "x": 99.6,
+     "y": 55,
+     "text": "−1",
+     "size": 22,
+     "color": "sky"
+    },
+    {
+     "id": "m10",
+     "shape": "text",
+     "x": 64.4,
+     "y": 84.9,
+     "text": "1",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "m11",
+     "shape": "text",
+     "x": 99.6,
+     "y": 84.9,
+     "text": "1",
+     "size": 22,
+     "color": "sky"
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 134,
+     "y": 70,
+     "text": "acts on (3, 2)",
+     "size": 18,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 42.5,
+     "y": 132,
+     "text": "(3, 2)",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 89.4,
+     "y": 132,
+     "text": "→ 3 right + 2 up",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 26.5,
+     "y": 170,
+     "text": "lands at",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 89.4,
+     "y": 170,
+     "text": "→ 3 × (2, 1) + 2 × (−1, 1)",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 89.4,
+     "y": 208,
+     "text": "→ (6, 3) + (−2, 2) = (4, 5)",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Here's another matrix. Where does it send the point (3, 2)? That point is 3 steps right and 2 steps up.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The steps have moved. A step right is now (2, 1), and a step up is now (−1, 1). Take 3 of one and 2 of the other.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "(6, 3) + (−2, 2) = **(4, 5)**. Every point in the picture works this way.",
+     "set": {
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "apply-q",
+   "type": "choice",
+   "prompt": "Where does $\\begin{bmatrix}1&3\\\\0&2\\end{bmatrix}$ send the point (2, 1)?",
+   "options": [
+    "(5, 2)",
+    "(2, 2)",
+    "(4, 2)"
+   ],
+   "answer": 0,
+   "explain": "2 × (1, 0) + 1 × (3, 2) = (5, 2).",
+   "feedback": [
+    null,
+    "The step up leans over too: it adds 3 to the right.",
+    "2 × 1 + 1 × 3 is 5."
+   ]
+  },
+  {
+   "id": "det",
+   "type": "scene",
+   "title": "How much bigger?",
+   "alt": "A unit square becomes a slanted box with sides (3, 1) and (1, 2). Its area is 5.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M71 172V32M106 172V32M141 172V32M176 172V32M211 172V32M36 137H211M36 102H211M36 67H211M36 32H211",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M36 26V172H217",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 36,
+     "y": 188,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 71,
+     "y": 188,
+     "text": "1",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 106,
+     "y": 188,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 141,
+     "y": 188,
+     "text": "3",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 176,
+     "y": 188,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 211,
+     "y": 188,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 29,
+     "y": 141.2,
+     "text": "1",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 29,
+     "y": 106.2,
+     "text": "2",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 29,
+     "y": 71.2,
+     "text": "3",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 29,
+     "y": 36.2,
+     "text": "4",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "u",
+     "shape": "path",
+     "d": "M36 172L71 172L71 137L36 137Z",
+     "color": "sand"
+    },
+    {
+     "id": "q",
+     "shape": "path",
+     "d": "M36 172L141 137L176 67L71 102Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "path",
+     "d": "M36 172L141 137M130.2 135L141 137L133.5 145.1",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "path",
+     "d": "M36 172L71 102M62 108.3L71 102L71.4 113",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "mk",
+     "shape": "path",
+     "d": "M246.7 53.2H239.7V114.8H246.7M305.3 53.2H312.3V114.8H305.3",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "m00",
+     "shape": "text",
+     "x": 258.4,
+     "y": 77,
+     "text": "3",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m01",
+     "shape": "text",
+     "x": 293.6,
+     "y": 77,
+     "text": "1",
+     "size": 22,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "m10",
+     "shape": "text",
+     "x": 258.4,
+     "y": 106.9,
+     "text": "1",
+     "size": 22,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "m11",
+     "shape": "text",
+     "x": 293.6,
+     "y": 106.9,
+     "text": "2",
+     "size": 22,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "area 1",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "One more thing hides in the four numbers. Start with a square of area 1."
+    },
+    {
+     "md": "This matrix turns it into a slanted box. How much bigger is it?",
+     "set": {
+      "u": {
+       "o": 0
+      },
+      "q": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "mk": {
+       "o": 1
+      },
+      "m00": {
+       "o": 1
+      },
+      "m01": {
+       "o": 1
+      },
+      "m10": {
+       "o": 1
+      },
+      "m11": {
+       "o": 1
+      },
+      "t": {
+       "text": "area = ?"
+      }
+     }
+    },
+    {
+     "md": "Multiply down the diagonal, subtract the other diagonal: 3 × 2 − 1 × 1 = **5**. This is the **determinant**, and every shape in the picture grows by it.",
+     "set": {
+      "t": {
+       "text": "3 × 2 − 1 × 1 = 5"
+      }
+     }
+    },
+    {
+     "md": "If it's 0, the picture is squashed flat onto a line. If it's negative, the picture has been flipped, like in a mirror."
+    }
+   ]
+  },
+  {
+   "id": "det-q",
+   "type": "input",
+   "prompt": "What is the determinant of $\\begin{bmatrix}4&1\\\\2&3\\end{bmatrix}$?",
+   "answer": 10,
+   "explain": "4 × 3 − 1 × 2 = 10.",
+   "mistakes": [
+    {
+     "answer": 14,
+     "feedback": "Subtract the second diagonal, don't add it."
+    }
+   ]
+  },
+  {
+   "id": "box-g",
+   "type": "graph",
+   "md": "The two sides of the box are the matrix's columns: (a, 1) and (1, 2). **Slide a until the area is 7.**",
+   "x": [
+    -0.8,
+    6.4
+   ],
+   "y": [
+    -0.9,
+    4.2
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "a",
+     "label": "a",
+     "min": 1,
+     "max": 5,
+     "value": 1.5
+    }
+   ],
+   "plots": [
+    {
+     "expr": "x/a",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "a"
+     ],
+     "width": 4
+    },
+    {
+     "expr": "2x",
+     "color": "#A9D8F5",
+     "domain": [
+      "0",
+      "1"
+     ],
+     "width": 4
+    },
+    {
+     "expr": "2+(x-1)/a",
+     "color": "mist",
+     "domain": [
+      "1",
+      "a+1"
+     ]
+    },
+    {
+     "expr": "1+2(x-a)",
+     "color": "mist",
+     "domain": [
+      "a",
+      "a+1"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "a",
+     "y": "1",
+     "color": "#FFD98F",
+     "drag": "a"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "area",
+     "expr": "2*a-1",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "2*a-1",
+    "equals": 7,
+    "tolerance": 0.05,
+    "text": "Area 7"
+   },
+   "explain": "a × 2 − 1 × 1 = 7, so a = 4."
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "$\\begin{bmatrix}2&4\\\\1&2\\end{bmatrix}$ has a determinant of 2 × 2 − 4 × 1 = 0. What does it do to a photo?",
+   "options": [
+    "Squashes it onto one line",
+    "Leaves it as it is",
+    "Makes it disappear at once to a dot"
+   ],
+   "answer": 0,
+   "explain": "Both columns point the same way, so everything lands on the line through (2, 1). There's no undoing that.",
+   "feedback": [
+    null,
+    "Leaving it alone is $\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$, with determinant 1.",
+    "Only all zeros would do that. Here there's still a line."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A matrix's {{columns}} say where (1, 0) and (0, 1) land. Its {{determinant}}, ad − bc, says how many times bigger every {{area}} gets.",
+   "distractors": [
+    "rows",
+    "angle"
+   ],
+   "explain": "Two landing spots tell you everything.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Which four numbers turn a photo a quarter turn to the left?",
+   "options": [
+    "$\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}-1&0\\\\0&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "(1, 0) lands on (0, 1), and (0, 1) lands on (−1, 0). Read the columns.",
+   "feedback": [
+    null,
+    "That sends (1, 0) to (−1, 0): a mirror image.",
+    "That leaves everything alone."
+   ],
+   "review": false,
+   "label": "Back to the photo"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Where does $\\begin{bmatrix}5&2\\\\7&1\\end{bmatrix}$ send (1, 0)?",
+   "options": [
+    "(5, 7)",
+    "(5, 2)",
+    "(2, 1)"
+   ],
+   "answer": 0,
+   "explain": "The first column.",
+   "feedback": [
+    null,
+    "That's the first row. Read down.",
+    "That's where (0, 1) goes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "What is the determinant of $\\begin{bmatrix}3&0\\\\0&3\\end{bmatrix}$?",
+   "answer": 9,
+   "explain": "Three times as wide and three times as tall: 9 times the area.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "$\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$ does what to a picture?",
+   "options": [
+    "Flips it upside down, like a reflection in water",
+    "Turns it a quarter turn",
+    "Shrinks it"
+   ],
+   "answer": 0,
+   "explain": "(0, 1) goes to (0, −1). Left and right stay.",
+   "feedback": [
+    null,
+    "A turn would move (1, 0) as well.",
+    "The determinant is −1, so areas stay the same size."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A matrix has determinant 6. A logo of area 2 is sent through it. What's the new area?",
+   "answer": 12,
+   "explain": "2 × 6.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which matrix leaves every picture alone?",
+   "options": [
+    "$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "Each arrow lands where it started.",
+   "feedback": [
+    null,
+    "Both arrows land on (1, 1): squashed flat.",
+    "Everything lands on (0, 0)."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Where does $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$ send (4, 5)?",
+   "options": [
+    "(8, 15)",
+    "(6, 8)",
+    "(8, 5)"
+   ],
+   "answer": 0,
+   "explain": "4 × (2, 0) + 5 × (0, 3).",
+   "feedback": [
+    null,
+    "Multiply, don't add.",
+    "The height triples too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "If a matrix has determinant 0, you can undo what it did.",
+   "answer": false,
+   "explain": "Many points land on the same spot, so you can't tell which one came from where.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

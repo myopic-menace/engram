@@ -1,0 +1,834 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "Straight up, by map",
+   "alt": "A map of a hill drawn as rings of equal height, with a hiker at one side.",
+   "items": [
+    {
+     "id": "k0",
+     "shape": "path",
+     "d": "M142.7 122A27.3 20 0 1 1 197.3 122A27.3 20 0 1 1 142.7 122Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "d": "M115.4 122A54.6 40 0 1 1 224.6 122A54.6 40 0 1 1 115.4 122Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "d": "M88.1 122A81.9 60 0 1 1 251.9 122A81.9 60 0 1 1 88.1 122Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "d": "M60.8 122A109.2 80 0 1 1 279.2 122A109.2 80 0 1 1 60.8 122Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "k4",
+     "shape": "path",
+     "d": "M33.5 122A136.5 100 0 1 1 306.5 122A136.5 100 0 1 1 33.5 122Z",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "top",
+     "shape": "path",
+     "d": "M170 112L178 128L162 128Z",
+     "color": "amber"
+    },
+    {
+     "id": "me",
+     "shape": "ball",
+     "x": 252,
+     "y": 178,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 304,
+     "y": 208,
+     "text": "you",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A hill on a map. Each ring joins points of the **same height**. You're on the slope, in thick fog."
+    },
+    {
+     "md": "You can only feel the ground under your feet. Which way is steepest?",
+     "set": {
+      "r": {
+       "text": "which way is up?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Two slopes are enough",
+   "alt": "From your spot, a step east climbs 3 and a step north climbs 4. The arrow (3, 4) points up the steepest way, with slope 5.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M24 224V24M44 224V24M64 224V24M84 224V24M104 224V24M124 224V24M144 224V24M164 224V24M184 224V24M204 224V24M224 224V24M24 224H224M24 204H224M24 184H224M24 164H224M24 144H224M24 124H224M24 104H224M24 84H224M24 64H224M24 44H224M24 24H224",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M18 124H230M124 18V230",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M124 124L184 124M174.3 118.7L184 124L174.3 129.3",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M124 124L124 44M118.7 53.7L124 44L129.3 53.7",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M124 124L184 44M174 48.6L184 44L182.4 54.9",
+     "color": "amber",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M44 64L204 184",
+     "color": "white",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "me",
+     "shape": "ball",
+     "x": 124,
+     "y": 124,
+     "r": 7,
+     "color": "white"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 240,
+     "y": 70,
+     "text": "east: 3",
+     "size": 16,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 240,
+     "y": 96,
+     "text": "north: 4",
+     "size": 16,
+     "color": "sky",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 240,
+     "y": 130,
+     "text": "steepest: 5",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 240,
+     "y": 164,
+     "text": "flat this way",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Feel two directions. One step **east** climbs 3 feet."
+    },
+    {
+     "md": "One step **north** climbs 4. Each is a slope with the other direction held still: a **partial derivative**.",
+     "set": {
+      "n": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Put them together as an arrow: (3, 4). It's the **gradient**, and it points the steepest way up. Its length, √(9 + 16) = **5**, is how steep that is.",
+     "set": {
+      "gr": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At a right angle to it, the ground is **flat**. That's the direction of the map's ring.",
+     "set": {
+      "fl": {
+       "o": 1
+      },
+      "t4": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steep",
+   "type": "input",
+   "prompt": "East climbs 5 feet a step, and north climbs 12. How many feet a step is the steepest climb?",
+   "answer": 13,
+   "explain": "√(25 + 144) = 13.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 17,
+     "feedback": "The parts are the short sides of a right triangle. Use Pythagoras."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "type": "choice",
+   "prompt": "The gradient at your spot is (2, −1). Water spilled there runs toward…",
+   "options": [
+    "(−2, 1)",
+    "(2, −1)",
+    "(1, 2)"
+   ],
+   "answer": 0,
+   "explain": "Water takes the steepest way **down**: the exact opposite.",
+   "feedback": [
+    null,
+    "That's the steepest way up.",
+    "That's a right angle to it: level ground."
+   ]
+  },
+  {
+   "id": "partial",
+   "type": "scene",
+   "title": "One letter at a time",
+   "alt": "Working: for h = x squared times y, treating y as a plain number gives 2xy, and treating x as a plain number gives x squared. At (3, 2) these are 12 and 9.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 124.6,
+     "y": 40,
+     "text": "h = x",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd1",
+     "shape": "text",
+     "x": 172,
+     "y": 31.6,
+     "text": "2",
+     "size": 13,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "hd2",
+     "shape": "text",
+     "x": 186.6,
+     "y": 40,
+     "text": "× y",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 46.6,
+     "y": 88,
+     "text": "hold y still",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 142.4,
+     "y": 88,
+     "text": "→ 2x × y",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 46.8,
+     "y": 126,
+     "text": "hold x still",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 142.4,
+     "y": 126,
+     "text": "→ x",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r1",
+     "shape": "text",
+     "x": 177.4,
+     "y": 118,
+     "text": "2",
+     "size": 12.4,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 65.7,
+     "y": 164,
+     "text": "at (3, 2)",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 142.4,
+     "y": 164,
+     "text": "→ (12, 9)",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "With a formula it's just as easy. To see how h changes with x, pretend y is a plain number, like 7."
+    },
+    {
+     "md": "The slope of 7x² is 7 × 2x. So here it's y × 2x.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Now hold x still. The slope of 9 × y is 9, so here it's x².",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      },
+      "l1r1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "At x = 3, y = 2 the gradient is (2 × 3 × 2, 3²) = (12, 9).",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "partial-q",
+   "type": "choice",
+   "prompt": "f = x² + 5y. What is its gradient at (3, 1)?",
+   "options": [
+    "(6, 5)",
+    "(9, 5)",
+    "(6, 6)"
+   ],
+   "answer": 0,
+   "explain": "2x = 6 with y held still, and 5 with x held still.",
+   "feedback": [
+    null,
+    "9 is x² itself. Its slope is 2x.",
+    "The slope in y is just 5: the 6 from x doesn't join it."
+   ]
+  },
+  {
+   "id": "learn",
+   "type": "scene",
+   "title": "Rolling downhill to learn",
+   "alt": "A bowl-shaped curve of error. A ball at the left steps down along the slope, with smaller steps near the bottom.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M112.5 206V24M181 206V24M249.5 206V24M318 206V24M44 145.3H318M44 84.7H318M44 24H318",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M44 18V206H324",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 44,
+     "y": 222,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 112.5,
+     "y": 222,
+     "text": "2",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 181,
+     "y": 222,
+     "text": "4",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 249.5,
+     "y": 222,
+     "text": "6",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 318,
+     "y": 222,
+     "text": "8",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 37,
+     "y": 149.5,
+     "text": "6",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 37,
+     "y": 88.9,
+     "text": "12",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 37,
+     "y": 28.2,
+     "text": "18",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 181,
+     "y": 240,
+     "text": "one setting",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 115,
+     "text": "error",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M44 44.2L49.7 57.4L55.4 70.1L61.1 82.1L66.8 93.7L72.5 104.6L78.2 115L84 124.8L89.7 134.1L95.4 142.8L101.1 151L106.8 158.5L112.5 165.6L118.2 172L123.9 177.9L129.6 183.2L135.3 188L141 192.2L146.8 195.9L152.5 199L158.2 201.5L163.9 203.5L169.6 204.9L175.3 205.7L181 206L186.7 205.7L192.4 204.9L198.1 203.5L203.8 201.5L209.5 199L215.2 195.9L221 192.2L226.7 188L232.4 183.2L238.1 177.9L243.8 172L249.5 165.6L255.2 158.5L260.9 151L266.6 142.8L272.3 134.1L278 124.8L283.8 115L289.5 104.6L295.2 93.7L300.9 82.1L306.6 70.1L312.3 57.4L318 44.2",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "tr",
+     "shape": "dots",
+     "at": [
+      [
+       44,
+       44.2
+      ],
+      [
+       112.5,
+       165.6
+      ],
+      [
+       146.8,
+       195.9
+      ]
+     ],
+     "n": 3,
+     "r": 5,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 44,
+     "y": 44.2,
+     "r": 10,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 181,
+     "y": 60,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now flip the goal: go **down**. An AI model starts with random settings and a big error. The error is its hill."
+    },
+    {
+     "md": "It checks the slope and takes a step downhill. Steep ground means a big step.",
+     "set": {
+      "b": {
+       "x": 112.5,
+       "y": 165.6
+      },
+      "t": {
+       "text": "step 1"
+      }
+     }
+    },
+    {
+     "md": "Again and again, with smaller steps as the ground levels off.",
+     "set": {
+      "tr": {
+       "o": 1
+      },
+      "b": {
+       "x": 163.9,
+       "y": 203.5
+      },
+      "t": {
+       "text": "step 3"
+      }
+     }
+    },
+    {
+     "md": "This is **gradient descent**. Real models do it with billions of settings at once. The gradient is just a longer list."
+    }
+   ]
+  },
+  {
+   "id": "step",
+   "type": "input",
+   "prompt": "The error is x², and you're at x = 5, where the slope is 10. You move by 0.1 × the slope, downhill. What's your new x?",
+   "answer": 4,
+   "explain": "5 − 0.1 × 10 = 4. The error drops from 25 to 16.",
+   "mistakes": [
+    {
+     "answer": 6,
+     "feedback": "That's uphill. The slope is positive, so go left."
+    },
+    {
+     "answer": -5,
+     "feedback": "Take a tenth of the slope, not all of it."
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "type": "graph",
+   "md": "You stand at x = 7. The next step is (step size) × slope, downhill. **Pick the step size that lands you at the very bottom.** Then try a bigger one.",
+   "x": [
+    -2.6,
+    8.6
+   ],
+   "y": [
+    -2,
+    21
+   ],
+   "gridX": 1,
+   "gridY": 5,
+   "params": [
+    {
+     "name": "r",
+     "label": "step size",
+     "min": 0.05,
+     "max": 1,
+     "value": 0.1
+    }
+   ],
+   "plots": [
+    {
+     "expr": "(x-3)^2",
+     "color": "#9FE9DC"
+    }
+   ],
+   "points": [
+    {
+     "x": "7",
+     "y": "16",
+     "color": "mist",
+     "label": "you"
+    },
+    {
+     "x": "7-8*r",
+     "y": "(4-8*r)^2",
+     "color": "#FFD98F",
+     "label": "next"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "next x",
+     "expr": "7-8*r",
+     "digits": 1
+    }
+   ],
+   "goal": {
+    "expr": "r",
+    "equals": 0.5,
+    "tolerance": 0.01,
+    "text": "Land at the bottom"
+   },
+   "explain": "The slope at 7 is 8, and the bottom is 4 away. Smaller steps are slow. At 1 you jump clean over to x = −1, just as high as before, and never settle."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Hold every letter but one still, and you get a {{partial}} derivative. All of them together are the {{gradient}}, which points the steepest way {{up}}.",
+   "distractors": [
+    "total",
+    "determinant",
+    "down"
+   ],
+   "explain": "A list of slopes, read as an arrow.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "You feel +3 a step east and +4 a step north. Which way is steepest?",
+   "options": [
+    "Between them, a bit nearer north",
+    "Due north, since 4 beats 3",
+    "Due east"
+   ],
+   "answer": 0,
+   "explain": "The arrow (3, 4) climbs 5 a step, more than either alone.",
+   "feedback": [
+    null,
+    "Leaning toward east as well climbs even faster.",
+    "East is the gentler of the two."
+   ],
+   "review": false,
+   "label": "Back to the fog"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A gradient is (6, 8). How steep is the steepest way up?",
+   "answer": 10,
+   "explain": "√(36 + 64).",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Walking along a ring on a hiking map, your height…",
+   "options": [
+    "stays the same",
+    "rises as fast as possible",
+    "falls slowly"
+   ],
+   "answer": 0,
+   "explain": "That's what a ring is.",
+   "feedback": [
+    null,
+    "That's straight across the rings.",
+    "The ring joins equal heights."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Where the rings on a map are packed close together, the hill is…",
+   "options": [
+    "steep",
+    "flat",
+    "high"
+   ],
+   "answer": 0,
+   "explain": "A lot of height in a short distance.",
+   "feedback": [
+    null,
+    "There the rings are far apart.",
+    "Rings say how fast height changes. The numbers on them say how high."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "At the very top of a smooth hill, the gradient is…",
+   "options": [
+    "(0, 0)",
+    "as large as it gets",
+    "pointing straight up"
+   ],
+   "answer": 0,
+   "explain": "Flat in every direction. That's how you find a top or a bottom.",
+   "feedback": [
+    null,
+    "It's largest on the steep sides.",
+    "It points along the map, not into the sky."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "f = 4x + 7y. If x goes up by 1 and y stays, how much does f go up?",
+   "answer": 4,
+   "explain": "That's the partial derivative in x.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "f = x × y. Its gradient at (2, 5) is…",
+   "options": [
+    "(5, 2)",
+    "(2, 5)",
+    "(10, 10)"
+   ],
+   "answer": 0,
+   "explain": "Hold y at 5: the slope in x is 5. Hold x at 2: it's 2.",
+   "feedback": [
+    null,
+    "They swap: x's slope is y.",
+    "10 is f itself."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "truefalse",
+   "prompt": "Gradient descent always finds the lowest point there is.",
+   "answer": false,
+   "explain": "It can stop in a small dip and miss a deeper valley beyond the next ridge.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

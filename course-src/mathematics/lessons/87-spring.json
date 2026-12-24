@@ -1,0 +1,828 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cart",
+   "type": "scene",
+   "title": "Pull and let go",
+   "alt": "A cart on a spring, stretched to the right of its rest point.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "d": "M30 60V160",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M30 160H320",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "sp",
+     "shape": "path",
+     "d": "M32 130L40 130L44.5 119L53.5 141L62.5 119L71.5 141L80.5 119L89.5 141L98.5 119L107.5 141L116.5 119L125.5 141L134.5 119L143.5 141L152.5 119L161.5 141L170.5 119L179.5 141L188.5 119L197.5 141L202 130L210 130",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "ct",
+     "shape": "path",
+     "d": "M218 106H262Q270 106 270 114V144Q270 152 262 152H218Q210 152 210 144V114Q210 106 218 106Z",
+     "color": "mint"
+    },
+    {
+     "id": "rest",
+     "shape": "path",
+     "d": "M190 80V160",
+     "color": "amber",
+     "line": 2
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 190,
+     "y": 72,
+     "text": "rest",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A cart on a spring. Pull it to the right and let go. It rushes back, past the middle, and out the other side."
+    },
+    {
+     "md": "Nobody pushes it. Why doesn't it stop in the middle, where the spring is slack?",
+     "set": {
+      "r": {
+       "text": "why overshoot?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "Pull and speed take turns",
+   "alt": "Three positions of the cart. Far right: big pull left, no speed. Middle: no pull, top speed. Far left: big pull right, no speed.",
+   "items": [
+    {
+     "id": "f0",
+     "shape": "path",
+     "d": "M30 66H310",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M30 46L38 46L43.3 38L53.8 54L64.4 38L74.9 54L85.5 38L96.1 54L106.6 38L117.2 54L127.7 38L138.3 54L148.8 38L159.4 54L169.9 38L180.5 54L191.1 38L201.6 54L212.2 38L222.7 54L228 46L236 46",
+     "color": "sky",
+     "line": 2.5
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M242 30H270Q276 30 276 36V58Q276 64 270 64H242Q236 64 236 58V36Q236 30 242 30Z",
+     "color": "mint"
+    },
+    {
+     "id": "f1",
+     "shape": "path",
+     "d": "M30 138H310",
+     "color": "slate",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M30 118L38 118L41.4 110L48.3 126L55.2 110L62.1 126L69 110L75.9 126L82.8 110L89.7 126L96.6 110L103.4 126L110.3 110L117.2 126L124.1 110L131 126L137.9 110L144.8 126L151.7 110L158.6 126L162 118L170 118",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M176 102H204Q210 102 210 108V130Q210 136 204 136H176Q170 136 170 130V108Q170 102 176 102Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "f2",
+     "shape": "path",
+     "d": "M30 210H310",
+     "color": "slate",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M30 190L38 190L39.6 182L42.8 198L46.1 182L49.3 198L52.5 182L55.7 198L58.9 182L62.2 198L65.4 182L68.6 198L71.8 182L75.1 198L78.3 182L81.5 198L84.7 182L87.9 198L91.2 182L94.4 198L96 190L104 190",
+     "color": "sky",
+     "line": 2.5,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M110 174H138Q144 174 144 180V202Q144 208 138 208H110Q104 208 104 202V180Q104 174 110 174Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a0",
+     "shape": "arrow",
+     "x": 232,
+     "y": 24,
+     "to": [
+      -52,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 172,
+     "y": 29,
+     "text": "pull",
+     "size": 14,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 164,
+     "y": 98,
+     "to": [
+      -52,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 104,
+     "y": 103,
+     "text": "speed",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 150,
+     "y": 170,
+     "to": [
+      52,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 210,
+     "y": 175,
+     "text": "pull",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "At the right end the spring pulls hardest, and the cart isn't moving yet. Twice the stretch, twice the pull."
+    },
+    {
+     "md": "In the middle there's **no pull**, but by now the cart has its **top speed**. Nothing stops it, so it sails through.",
+     "set": {
+      "f1": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "On the left the spring pushes back. The cart slows, stops and returns.",
+     "set": {
+      "f2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The rule: how fast the speed changes = −(a number) × position. Always a pull **toward** the middle.",
+     "set": {
+      "r": {
+       "text": "acceleration = −k × position"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "Where on its swing does a playground swing move fastest?",
+   "options": [
+    "At the bottom",
+    "At the ends",
+    "Halfway up"
+   ],
+   "answer": 0,
+   "explain": "No pull left there, and all the speed gathered.",
+   "feedback": [
+    null,
+    "At the ends it stops for an instant.",
+    "It's still speeding up there."
+   ]
+  },
+  {
+   "id": "waves",
+   "type": "scene",
+   "title": "Which curve does this?",
+   "alt": "A sine wave with its slope drawn under it. Where the sine crosses upward the slope is 1, at the top 0, crossing down −1. The slopes trace a cosine.",
+   "items": [
+    {
+     "id": "x0",
+     "shape": "path",
+     "d": "M28 66H320",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M34 66L38.7 62L43.3 58.1L48 54.3L52.7 50.5L57.3 47L62 43.7L66.7 40.6L71.3 37.8L76 35.3L80.7 33.1L85.3 31.3L90 29.9L94.7 28.8L99.3 28.2L104 28L108.7 28.2L113.3 28.8L118 29.9L122.7 31.3L127.3 33.1L132 35.3L136.7 37.8L141.3 40.6L146 43.7L150.7 47L155.3 50.5L160 54.3L164.7 58.1L169.3 62L174 66L178.7 70L183.3 73.9L188 77.7L192.7 81.5L197.3 85L202 88.3L206.7 91.4L211.3 94.2L216 96.7L220.7 98.9L225.3 100.7L230 102.1L234.7 103.2L239.3 103.8L244 104L248.7 103.8L253.3 103.2L258 102.1L262.7 100.7L267.3 98.9L272 96.7L276.7 94.2L281.3 91.4L286 88.3L290.7 85L295.3 81.5L300 77.7L304.7 73.9L309.3 70L314 66",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 306,
+     "y": 44,
+     "text": "sin t",
+     "size": 14,
+     "color": "mint",
+     "anchor": "end"
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "d": "M28 176H320",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M34 138L38.7 138.2L43.3 138.8L48 139.9L52.7 141.3L57.3 143.1L62 145.3L66.7 147.8L71.3 150.6L76 153.7L80.7 157L85.3 160.5L90 164.3L94.7 168.1L99.3 172L104 176L108.7 180L113.3 183.9L118 187.7L122.7 191.5L127.3 195L132 198.3L136.7 201.4L141.3 204.2L146 206.7L150.7 208.9L155.3 210.7L160 212.1L164.7 213.2L169.3 213.8L174 214L178.7 213.8L183.3 213.2L188 212.1L192.7 210.7L197.3 208.9L202 206.7L206.7 204.2L211.3 201.4L216 198.3L220.7 195L225.3 191.5L230 187.7L234.7 183.9L239.3 180L244 176L248.7 172L253.3 168.1L258 164.3L262.7 160.5L267.3 157L272 153.7L276.7 150.6L281.3 147.8L286 145.3L290.7 143.1L295.3 141.3L300 139.9L304.7 138.8L309.3 138.2L314 138",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 306,
+     "y": 130,
+     "text": "its slope",
+     "size": 14,
+     "color": "sky",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "tn",
+     "shape": "path",
+     "d": "M21 77L47 55M91 28L117 28M161 55L187 77M231 104L257 104",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "dots",
+     "at": [
+      [
+       34,
+       138
+      ],
+      [
+       104,
+       176
+      ],
+      [
+       174,
+       214
+      ],
+      [
+       244,
+       176
+      ]
+     ],
+     "n": 4,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Which curve has a slope whose slope is its own **opposite**? You've met it: the wave from the Ferris wheel."
+    },
+    {
+     "md": "Read off the slope of sin t. Crossing upward: 1. At the top: 0. Crossing down: −1. At the bottom: 0.",
+     "set": {
+      "tn": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The slopes make a wave too: the **cosine**. The slope of sin is cos.",
+     "set": {
+      "w1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "r": {
+       "text": "slope of sin t = cos t"
+      }
+     }
+    },
+    {
+     "md": "Do it again: the slope of cos is **−sin**. Two steps bring you to the opposite of where you began, exactly the spring's rule.",
+     "set": {
+      "r": {
+       "text": "slope of the slope of sin t = −sin t"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cos0",
+   "type": "choice",
+   "prompt": "sin t is at its lowest point. What is its slope there?",
+   "options": [
+    "0",
+    "−1",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "Flat for an instant, like every top and bottom. The cosine is 0 there.",
+   "feedback": [
+    null,
+    "−1 is its height.",
+    "That's where it crosses going up."
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "Position is sin t. What is the acceleration, the slope of the slope?",
+   "options": [
+    "−sin t",
+    "cos t",
+    "sin t"
+   ],
+   "answer": 0,
+   "explain": "sin → cos → −sin.",
+   "feedback": [
+    null,
+    "That's the speed, one step.",
+    "Minus: it always pulls back toward the middle."
+   ]
+  },
+  {
+   "id": "time",
+   "type": "scene",
+   "title": "How long is one bounce?",
+   "alt": "Working: the time for one bounce goes with the square root of weight over stiffness. Four times the weight doubles it. Four times the stiffness halves it.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 52.1,
+     "y": 40,
+     "text": "time ~ √(mass ÷ stiffness)",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 59.1,
+     "y": 88,
+     "text": "4 × the mass",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 172.1,
+     "y": 88,
+     "text": "→ 2 × the time",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 59.4,
+     "y": 126,
+     "text": "9 × the mass",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 172.1,
+     "y": 126,
+     "text": "→ 3 × the time",
+     "size": 19,
+     "anchor": "start"
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 78,
+     "y": 164,
+     "text": "4 × as stiff",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 172.1,
+     "y": 164,
+     "text": "→ ½ the time",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 71.3,
+     "y": 202,
+     "text": "twice as far",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 172.1,
+     "y": 202,
+     "text": "→ same time!",
+     "size": 19,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A heavier cart is slower to turn around. But it goes with the **square root**: four times the mass, twice the time."
+    },
+    {
+     "md": "A stiffer spring pulls it back sooner.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "And the surprise: pull it **twice as far** and a bounce takes just as long. Longer trip, but a stronger pull. That's why clocks can trust a swing.",
+     "set": {
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mass",
+   "type": "input",
+   "prompt": "A child bobs on a spring horse once every 1 second. A parent weighs 4 times as much. How many seconds does one bob take now?",
+   "answer": 2,
+   "explain": "√4 = 2.",
+   "unit": "seconds",
+   "mistakes": [
+    {
+     "answer": 4,
+     "feedback": "It goes with the square root of the mass."
+    }
+   ]
+  },
+  {
+   "id": "shock",
+   "type": "graph",
+   "md": "A car hits a bump. With weak shock absorbers it keeps bouncing. **Turn up the damping until the bounce after the first dip is under 5%.**",
+   "x": [
+    -0.4,
+    12.6
+   ],
+   "y": [
+    -112,
+    116
+   ],
+   "gridX": 2,
+   "gridY": 50,
+   "xLabel": "time",
+   "yLabel": "% of the bump",
+   "params": [
+    {
+     "name": "d",
+     "label": "damping",
+     "min": 0,
+     "max": 0.9,
+     "value": 0.05
+    }
+   ],
+   "plots": [
+    {
+     "name": "f",
+     "expr": "100*exp(-d*x)*cos(x)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "12.6"
+     ]
+    },
+    {
+     "expr": "100*exp(-d*x)",
+     "color": "mist",
+     "dashed": true,
+     "domain": [
+      "0",
+      "12.6"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "2*pi",
+     "y": "f(2*pi)",
+     "color": "#FFD98F",
+     "label": "next bounce"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "next bounce",
+     "expr": "f(2*pi)",
+     "digits": 0,
+     "unit": "%"
+    }
+   ],
+   "goal": {
+    "expr": "f(2*pi)",
+    "below": 5,
+    "text": "Under 5%"
+   },
+   "explain": "Friction feeds in a push against the **speed**, and the wave shrinks inside a decaying envelope: your exponential and your sine, multiplied."
+  },
+  {
+   "id": "push",
+   "type": "choice",
+   "prompt": "To get a friend high on a swing, you should push…",
+   "options": [
+    "once each swing, in time with it",
+    "as fast as you can",
+    "harder and harder, at random moments"
+   ],
+   "answer": 0,
+   "explain": "Small pushes that keep time add up. That's **resonance**, and it's also why bridges get dampers.",
+   "feedback": [
+    null,
+    "Half of those pushes would work against the swing.",
+    "Badly timed pushes cancel."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A pull toward the middle that grows with {{distance}} makes a {{sine}} wave. The slope of sin is {{cos}}, and the slope of cos is −sin.",
+   "distractors": [
+    "speed",
+    "straight",
+    "tan"
+   ],
+   "explain": "Springs, swings, strings and tides.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why doesn't the cart stop in the middle?",
+   "options": [
+    "There's no pull there, but it has its top speed",
+    "The spring pushes it through",
+    "Its weight keeps pulling it"
+   ],
+   "answer": 0,
+   "explain": "With nothing to slow it, it carries on.",
+   "feedback": [
+    null,
+    "The spring is slack there.",
+    "Weight pulls down, not sideways."
+   ],
+   "review": false,
+   "label": "Back to the cart"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A spring pulls with 6 pounds when stretched 2 inches. How many pounds at 5 inches?",
+   "answer": 15,
+   "explain": "3 pounds per inch.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "The slope of sin t at t = 0 is…",
+   "options": [
+    "1",
+    "0",
+    "−1"
+   ],
+   "answer": 0,
+   "explain": "cos 0 = 1. It's climbing its steepest.",
+   "feedback": [
+    null,
+    "Its **height** is 0 there.",
+    "That's half a wave later."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A pendulum's time goes with the square root of its length. One swings in 2 seconds. How many seconds for one 9 times as long?",
+   "answer": 6,
+   "explain": "√9 = 3 times as long.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "You pull a pendulum back a little farther. Each swing takes…",
+   "options": [
+    "about the same time",
+    "much longer",
+    "much less time"
+   ],
+   "answer": 0,
+   "explain": "Farther to go, but a stronger pull.",
+   "feedback": [
+    null,
+    "It goes faster, too.",
+    "It has farther to go, too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "With no friction at all, a spring would…",
+   "options": [
+    "bounce forever",
+    "stop after a while",
+    "bounce higher each time"
+   ],
+   "answer": 0,
+   "explain": "Nothing takes its energy.",
+   "feedback": [
+    null,
+    "Something would have to slow it.",
+    "That needs someone pushing in time."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "truefalse",
+   "prompt": "A bouncing cart speeds up fastest when it's moving fastest.",
+   "answer": false,
+   "explain": "At top speed there's no pull at all. The pull is greatest at the ends.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "A guitar string is made tighter. It vibrates…",
+   "options": [
+    "faster, so the note is higher",
+    "slower, so the note is lower",
+    "at the same speed, but louder"
+   ],
+   "answer": 0,
+   "explain": "Stiffer means a quicker return.",
+   "feedback": [
+    null,
+    "Tighter pulls it back sooner.",
+    "Loudness is how far you pluck it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

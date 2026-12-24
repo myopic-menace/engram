@@ -1,0 +1,997 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "One, three, nine",
+   "alt": "One infected person passes it to three, and each of those to three more: nine.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 170,
+     "y": 36,
+     "r": 13,
+     "color": "coral"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M170 50L66 98",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 66,
+     "y": 110,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "m00",
+     "shape": "path",
+     "d": "M66 123L34 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c00",
+     "shape": "ball",
+     "x": 34,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m01",
+     "shape": "path",
+     "d": "M66 123L66 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c01",
+     "shape": "ball",
+     "x": 66,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m02",
+     "shape": "path",
+     "d": "M66 123L98 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c02",
+     "shape": "ball",
+     "x": 98,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M170 50L170 98",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 170,
+     "y": 110,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "m10",
+     "shape": "path",
+     "d": "M170 123L138 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c10",
+     "shape": "ball",
+     "x": 138,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m11",
+     "shape": "path",
+     "d": "M170 123L170 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c11",
+     "shape": "ball",
+     "x": 170,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m12",
+     "shape": "path",
+     "d": "M170 123L202 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c12",
+     "shape": "ball",
+     "x": 202,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M170 50L274 98",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 274,
+     "y": 110,
+     "r": 12,
+     "color": "coral"
+    },
+    {
+     "id": "m20",
+     "shape": "path",
+     "d": "M274 123L242 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c20",
+     "shape": "ball",
+     "x": 242,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m21",
+     "shape": "path",
+     "d": "M274 123L274 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c21",
+     "shape": "ball",
+     "x": 274,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "m22",
+     "shape": "path",
+     "d": "M274 123L306 172",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "c22",
+     "shape": "ball",
+     "x": 306,
+     "y": 183,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone brings a new illness to town. Each sick person passes it to **3** others. Then 9, then 27."
+    },
+    {
+     "md": "Vaccinating every single person is hopeless. How many are **enough** to stop it?",
+     "set": {
+      "r": {
+       "text": "how many are enough?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "type": "scene",
+   "title": "Break the chain",
+   "alt": "One sick person meets three others. Two of the three are immune, so only one catches it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 170,
+     "y": 50,
+     "r": 16,
+     "color": "coral"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "d": "M170 68L70 134",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 70,
+     "y": 150,
+     "r": 15,
+     "color": "coral"
+    },
+    {
+     "id": "v0",
+     "shape": "ball",
+     "x": 70,
+     "y": 150,
+     "r": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 70,
+     "y": 188,
+     "text": "immune",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "d": "M170 68L170 134",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 170,
+     "y": 150,
+     "r": 15,
+     "color": "coral"
+    },
+    {
+     "id": "v1",
+     "shape": "ball",
+     "x": 170,
+     "y": 150,
+     "r": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 188,
+     "text": "immune",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M170 68L270 134",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 270,
+     "y": 150,
+     "r": 15,
+     "color": "coral"
+    },
+    {
+     "id": "v2",
+     "shape": "ball",
+     "x": 270,
+     "y": 150,
+     "r": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 270,
+     "y": 188,
+     "text": "immune",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "R = 3",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The number each case infects, when nobody is immune, is called **R**. Here it's 3."
+    },
+    {
+     "md": "Suppose 2 of every 3 people are immune. The sick person still **meets** three, but only one catches it.",
+     "set": {
+      "v0": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "t0": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "b0": {
+       "o": 0
+      },
+      "b2": {
+       "o": 0
+      },
+      "r": {
+       "text": "3 × ⅓ = 1"
+      }
+     }
+    },
+    {
+     "md": "One case makes one case: it no longer grows. A little more immunity and each case makes **less than one**. The outbreak shrinks by itself.",
+     "set": {
+      "r": {
+       "text": "below 1, it dies out"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "eff",
+   "type": "input",
+   "prompt": "R is 5, and 60% of people are immune. How many others does each case infect now?",
+   "answer": 2,
+   "explain": "40% can still catch it: 5 × 0.4 = 2. Still growing.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "60% are immune, so only 40% of the 5 catch it."
+    }
+   ]
+  },
+  {
+   "id": "thresh",
+   "type": "scene",
+   "title": "Enough is enough",
+   "alt": "Working: R times the share who can catch it must be at most 1. So that share is 1 over R, and the immune share is 1 minus 1 over R. For R = 3 that's 67 percent, for R = 5, 80 percent, for measles, R = 15, 93 percent.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 19.7,
+     "y": 40,
+     "text": "immune share needed = 1 − 1/R",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 81.6,
+     "y": 88,
+     "text": "R = 2",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 88,
+     "text": "→ 50%",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 82.2,
+     "y": 126,
+     "text": "R = 3",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 126,
+     "text": "→ 67%",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 81.8,
+     "y": 164,
+     "text": "R = 5",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 164,
+     "text": "→ 80%",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3l0",
+     "shape": "text",
+     "x": 72.3,
+     "y": 202,
+     "text": "R = 15",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3r0",
+     "shape": "text",
+     "x": 136.4,
+     "y": 202,
+     "text": "→ 93%  (measles)",
+     "size": 20,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "For each case to make at most one, R × (share who can catch it) must be 1 or less. That share is at most 1/R."
+    },
+    {
+     "md": "So for R = 2, half must be immune. For R = 3, two thirds.",
+     "set": {
+      "l0l0": {
+       "o": 1
+      },
+      "l0r0": {
+       "o": 1
+      },
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The more it spreads, the more you need. Measles is around 15: 1 − 1/15 is **93%**. That's why small dips in vaccination bring it back.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      },
+      "l3l0": {
+       "o": 1
+      },
+      "l3r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Above the line, even people who can't be vaccinated are protected. It's called **herd immunity**."
+    }
+   ]
+  },
+  {
+   "id": "need",
+   "type": "input",
+   "prompt": "R is 4. What percent of people must be immune to stop the growth?",
+   "answer": 75,
+   "explain": "1 − ¼.",
+   "unit": "%",
+   "mistakes": [
+    {
+     "answer": 25,
+     "feedback": "That's the share who may still catch it."
+    }
+   ]
+  },
+  {
+   "id": "leaky",
+   "type": "choice",
+   "prompt": "R is 5, so 80% must be immune. The vaccine works for 90% of the people who get it. How many need the shot?",
+   "options": [
+    "More than 80%, about 89%",
+    "Exactly 80%",
+    "Fewer, about 72%"
+   ],
+   "answer": 0,
+   "explain": "80 ÷ 0.9 ≈ 89. Not everyone who gets it is protected.",
+   "feedback": [
+    null,
+    "90% of 80% is only 72% immune.",
+    "That's how many would be immune if 80% got the shot."
+   ]
+  },
+  {
+   "id": "wave",
+   "type": "scene",
+   "title": "Rise, peak, fall",
+   "alt": "The number sick at once rises, peaks when enough people are immune, and falls. With fewer contacts the hump is lower and later.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M102.8 208V26M157.6 208V26M212.4 208V26M267.2 208V26M322 208V26M48 162.5H322M48 117H322M48 71.5H322M48 26H322",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M48 20V208H328",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 48,
+     "y": 224,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 102.8,
+     "y": 224,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 157.6,
+     "y": 224,
+     "text": "40",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 212.4,
+     "y": 224,
+     "text": "60",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 267.2,
+     "y": 224,
+     "text": "80",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 322,
+     "y": 224,
+     "text": "100",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 41,
+     "y": 166.7,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 41,
+     "y": 121.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 41,
+     "y": 75.7,
+     "text": "30",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay4",
+     "shape": "text",
+     "x": 41,
+     "y": 30.2,
+     "text": "40",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 185,
+     "y": 242,
+     "text": "days",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 117,
+     "text": "% sick at once",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M48 207.5L51.3 207.3L54.6 206.8L57.9 206.1L61.2 205L64.4 203.3L67.7 200.6L71 196.4L74.3 190L77.6 180.6L80.9 167.4L84.2 150.1L87.5 129.4L90.7 107.8L94 88.7L97.3 75.6L100.6 70.2L103.9 72.3L107.2 80.1L110.5 91.4L113.8 104.5L117 117.8L120.3 130.4L123.6 142.1L126.9 152.4L130.2 161.4L133.5 169.1L136.8 175.7L140.1 181.2L143.4 185.9L146.6 189.7L149.9 192.9L153.2 195.6L156.5 197.8L159.8 199.6L163.1 201.1L166.4 202.4L169.7 203.4L172.9 204.2L176.2 204.9L179.5 205.4L182.8 205.9L186.1 206.3L189.4 206.6L192.7 206.8L196 207.1L199.2 207.2L202.5 207.4L205.8 207.5L209.1 207.6L212.4 207.7L215.7 207.7L219 207.8L222.3 207.8L225.6 207.8L228.8 207.9L232.1 207.9L235.4 207.9L238.7 207.9L242 207.9L245.3 208L248.6 208L251.9 208L255.1 208L258.4 208L261.7 208L265 208L268.3 208L271.6 208L274.9 208L278.2 208L281.4 208L284.7 208L288 208L291.3 208",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M48 207.5L51.3 207.5L54.6 207.4L57.9 207.3L61.2 207.1L64.4 207L67.7 206.8L71 206.6L74.3 206.3L77.6 206L80.9 205.6L84.2 205.2L87.5 204.7L90.7 204.2L94 203.5L97.3 202.7L100.6 201.9L103.9 200.8L107.2 199.7L110.5 198.4L113.8 196.9L117 195.2L120.3 193.3L123.6 191.3L126.9 189L130.2 186.6L133.5 184L136.8 181.3L140.1 178.6L143.4 175.9L146.6 173.2L149.9 170.7L153.2 168.3L156.5 166.3L159.8 164.7L163.1 163.4L166.4 162.6L169.7 162.3L172.9 162.4L176.2 162.9L179.5 163.8L182.8 165.1L186.1 166.7L189.4 168.5L192.7 170.5L196 172.6L199.2 174.8L202.5 177L205.8 179.2L209.1 181.4L212.4 183.5L215.7 185.5L219 187.4L222.3 189.2L225.6 190.9L228.8 192.4L232.1 193.9L235.4 195.2L238.7 196.5L242 197.6L245.3 198.6L248.6 199.6L251.9 200.4L255.1 201.2L258.4 201.9L261.7 202.5L265 203.1L268.3 203.6L271.6 204.1L274.9 204.5L278.2 204.9L281.4 205.2L284.7 205.5L288 205.8L291.3 206L294.6 206.2L297.9 206.4L301.2 206.6L304.5 206.7L307.8 206.9L311 207L314.3 207.1L317.6 207.2L320.9 207.3",
+     "color": "mint",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "pk",
+     "shape": "ball",
+     "x": 101.2,
+     "y": 70.1,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 113.2,
+     "y": 72.1,
+     "text": "each case makes 1",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 246,
+     "y": 110,
+     "text": "fewer contacts",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Leave it alone and it still peaks. As people catch it and recover, they become immune."
+    },
+    {
+     "md": "The **peak** comes when the immune share reaches the line, 1 − 1/R. From then on each case makes less than one.",
+     "set": {
+      "pk": {
+       "o": 1
+      },
+      "pt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Cut contacts and R itself drops. The wave is lower and later, and **fewer** people catch it in total. This is “flattening the curve”.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "ft": {
+       "o": 1
+      },
+      "pk": {
+       "o": 0.4
+      },
+      "pt": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "peak",
+   "type": "choice",
+   "prompt": "At the peak of an outbreak with R = 2, about how many people are already immune or sick?",
+   "options": [
+    "Half",
+    "Everyone",
+    "One in ten"
+   ],
+   "answer": 0,
+   "explain": "Growth stops when each case makes one: 2 × ½.",
+   "feedback": [
+    null,
+    "It turns around long before that.",
+    "2 × 0.9 = 1.8: still growing fast."
+   ]
+  },
+  {
+   "id": "line",
+   "type": "graph",
+   "md": "Across: the share who are immune. Up: how many people each case infects, starting from R = 6. **Slide until each case infects just one.**",
+   "x": [
+    -9,
+    106
+   ],
+   "y": [
+    -0.8,
+    6.8
+   ],
+   "gridX": 20,
+   "gridY": 1,
+   "xLabel": "% immune",
+   "yLabel": "new cases each",
+   "params": [
+    {
+     "name": "v",
+     "label": "immune",
+     "min": 0,
+     "max": 100,
+     "value": 20
+    }
+   ],
+   "plots": [
+    {
+     "expr": "6*(1-x/100)",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "100"
+     ]
+    },
+    {
+     "expr": "1",
+     "color": "mist",
+     "dashed": true,
+     "domain": [
+      "0",
+      "106"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "v",
+     "y": "6*(1-v/100)",
+     "color": "#FFD98F",
+     "drag": "v"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "each case infects",
+     "expr": "6*(1-v/100)",
+     "digits": 2
+    }
+   ],
+   "goal": {
+    "expr": "6*(1-v/100)",
+    "equals": 1,
+    "tolerance": 0.05,
+    "text": "Just one"
+   },
+   "explain": "About 83%: 1 − 1/6. One percent more or less decides whether it fades or flares."
+  },
+  {
+   "id": "fade",
+   "type": "input",
+   "prompt": "Now each case infects only half a person on average. 800 are sick this week. A week is one round. How many new cases in three rounds' time?",
+   "answer": 100,
+   "explain": "400, 200, 100.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "R is how many people one case infects when nobody is {{immune}}. An outbreak shrinks once each case makes less than {{one}} new one. That takes an immune share of {{1 − 1/R}}.",
+   "distractors": [
+    "sick",
+    "zero",
+    "1/R"
+   ],
+   "explain": "You don't need everyone.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Each case infects 3 others. What's enough to stop it?",
+   "options": [
+    "A bit over two thirds immune",
+    "Everyone immune",
+    "A third immune"
+   ],
+   "answer": 0,
+   "explain": "3 × ⅓ = 1. Beyond that, it shrinks.",
+   "feedback": [
+    null,
+    "The last third is protected by the others.",
+    "3 × ⅔ = 2: it still doubles."
+   ],
+   "review": false,
+   "label": "Back to the town"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "R is 10. What percent must be immune to stop it?",
+   "answer": 90,
+   "explain": "1 − 1/10.",
+   "unit": "%",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "One person tells 2 others, who each tell 2 new ones, and so on. How many are told in the 5th round?",
+   "answer": 32,
+   "explain": "2, 4, 8, 16, 32.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Each case now infects 0.9 others. The outbreak is…",
+   "options": [
+    "shrinking",
+    "growing slowly",
+    "steady"
+   ],
+   "answer": 0,
+   "explain": "Less than 1, so each round is smaller.",
+   "feedback": [
+    null,
+    "Growing needs more than 1.",
+    "Steady is exactly 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Masks halve the chance of passing on an illness with R = 1.8. It now…",
+   "options": [
+    "dies out",
+    "still spreads",
+    "spreads twice as fast"
+   ],
+   "answer": 0,
+   "explain": "0.9, under 1.",
+   "feedback": [
+    null,
+    "1.8 ÷ 2 is below 1.",
+    "Halving makes it slower."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "At the peak of an outbreak, new infections stop.",
+   "answer": false,
+   "explain": "They keep coming, but as many people recover as fall ill.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which idea spreads by the same math?",
+   "options": [
+    "A video people pass to friends",
+    "A letter sent to one person",
+    "A clock ticking"
+   ],
+   "answer": 0,
+   "explain": "Shares per viewer is its R.",
+   "feedback": [
+    null,
+    "It isn't passed on.",
+    "Each tick doesn't cause more ticks."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "R is 2 and 30% are immune. How many does each case infect?",
+   "answer": 1.4,
+   "explain": "2 × 0.7.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

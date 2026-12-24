@@ -1,0 +1,656 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "web",
+   "type": "scene",
+   "title": "Three pages",
+   "alt": "Three web pages. A links to B and to C. B links to C. C links to A.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "d": "M118 58L221 58M211.3 52.7L221 58L211.3 63.3",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "ac",
+     "shape": "path",
+     "d": "M104 83L151 154M150.1 143L151 154L141.3 148.9",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "bc",
+     "shape": "path",
+     "d": "M236 84L191 152M200.7 146.9L191 152L191.9 141",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "ca",
+     "shape": "path",
+     "d": "M143 188Q50 170 78 90M69 96L78.5 88L84 100",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "A",
+     "shape": "ball",
+     "x": 90,
+     "y": 58,
+     "r": 27,
+     "color": "mint",
+     "text": "A",
+     "size": 20
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "x": 250,
+     "y": 58,
+     "r": 27,
+     "color": "sky",
+     "text": "B",
+     "size": 20
+    },
+    {
+     "id": "C",
+     "shape": "ball",
+     "x": 170,
+     "y": 178,
+     "r": 27,
+     "color": "sand",
+     "text": "C",
+     "size": 20
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Three web pages. A links to B and C. B links to C. C links back to A."
+    },
+    {
+     "md": "Thousands of pages match your search. Which one goes on top? The founders of Google had an idea: let the **links** vote.",
+     "set": {
+      "r": {
+       "text": "which page matters most?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "surf",
+   "type": "scene",
+   "title": "A crowd of clickers",
+   "alt": "120 people start with 40 on each page. After each click the numbers change: 40, 20, 60, then 60, 20, 40, and they settle at 48, 24, 48.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "d": "M118 58L221 58M211.3 52.7L221 58L211.3 63.3",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "ac",
+     "shape": "path",
+     "d": "M104 83L151 154M150.1 143L151 154L141.3 148.9",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "bc",
+     "shape": "path",
+     "d": "M236 84L191 152M200.7 146.9L191 152L191.9 141",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "ca",
+     "shape": "path",
+     "d": "M143 188Q50 170 78 90M69 96L78.5 88L84 100",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "A",
+     "shape": "ball",
+     "x": 90,
+     "y": 58,
+     "r": 27,
+     "color": "mint",
+     "text": "40",
+     "size": 20
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "x": 250,
+     "y": 58,
+     "r": 27,
+     "color": "sky",
+     "text": "40",
+     "size": 20
+    },
+    {
+     "id": "C",
+     "shape": "ball",
+     "x": 170,
+     "y": 178,
+     "r": 27,
+     "color": "sand",
+     "text": "40",
+     "size": 20
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 90,
+     "y": 22,
+     "text": "A",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 250,
+     "y": 22,
+     "text": "B",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "lc",
+     "shape": "text",
+     "x": 214,
+     "y": 192,
+     "text": "C",
+     "size": 15,
+     "color": "sand",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "start: 40 each",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Imagine 120 people, 40 on each page. Every minute, each clicks a random link on their page."
+    },
+    {
+     "md": "A's 40 split: 20 go to B and 20 to C. All of B's 40 go to C, and all of C's go to A. Now it's 40, 20, 60.",
+     "set": {
+      "A": {
+       "text": "40"
+      },
+      "B": {
+       "text": "20"
+      },
+      "C": {
+       "text": "60"
+      },
+      "r": {
+       "text": "after 1 click"
+      }
+     }
+    },
+    {
+     "md": "Again: C's 60 go to A. A's 40 split. B's 20 go to C, making 20 + 20 = 40.",
+     "set": {
+      "A": {
+       "text": "60"
+      },
+      "B": {
+       "text": "20"
+      },
+      "C": {
+       "text": "40"
+      },
+      "r": {
+       "text": "after 2 clicks"
+      }
+     }
+    },
+    {
+     "md": "Keep going, and it wobbles less and less. It settles at **48, 24, 48**. People still click, but the numbers stop changing.",
+     "set": {
+      "A": {
+       "text": "48"
+      },
+      "B": {
+       "text": "24"
+      },
+      "C": {
+       "text": "48"
+      },
+      "r": {
+       "text": "after many clicks"
+      }
+     }
+    },
+    {
+     "md": "That's a **steady state**, and it's the ranking. A gets only one link, but it comes from C, a page that matters."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "type": "input",
+   "prompt": "Check it: 48, 24, 48. After one more click, how many are on C? (Half of A, plus all of B.)",
+   "answer": 48,
+   "explain": "24 + 24 = 48. Nothing changes, though everybody moved.",
+   "mistakes": [
+    {
+     "answer": 72,
+     "feedback": "Only half of A's people go to C."
+    }
+   ]
+  },
+  {
+   "id": "vans",
+   "type": "input",
+   "prompt": "Rental vans: each week half of the city's vans end up at the airport, and all of the airport's go back to the city. In the steady state the airport has half as many as the city. Of 90 vans, how many are in the city?",
+   "answer": 60,
+   "explain": "60 and 30. Check: half of 60 leaves and 30 come back.",
+   "mistakes": [
+    {
+     "answer": 45,
+     "feedback": "The city should have twice as many as the airport."
+    }
+   ]
+  },
+  {
+   "id": "eig",
+   "type": "scene",
+   "title": "The list the matrix can't move",
+   "alt": "Working: the matrix with rows 2, 1 and 1, 2 sends (1, 0) to (2, 1), which has turned, but sends (1, 1) to (3, 3), three times as long in the same direction.",
+   "items": [
+    {
+     "id": "hd0",
+     "shape": "text",
+     "x": 19.5,
+     "y": 40,
+     "text": "stretch: columns (2, 1) and (1, 2)",
+     "size": 21,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "l0l0",
+     "shape": "text",
+     "x": 69.5,
+     "y": 88,
+     "text": "(1, 0)",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l0r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 88,
+     "text": "→ (2, 1)  turned",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "l1l0",
+     "shape": "text",
+     "x": 72.3,
+     "y": 130,
+     "text": "(1, 1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l1r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 130,
+     "text": "→ (3, 3) = 3 × (1, 1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2l0",
+     "shape": "text",
+     "x": 61.6,
+     "y": 172,
+     "text": "(1, −1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2r0",
+     "shape": "text",
+     "x": 117.8,
+     "y": 172,
+     "text": "→ (1, −1) = 1 × (1, −1)",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A matrix usually **turns** an arrow. With these columns, (1, 0) lands on (2, 1): a new direction."
+    },
+    {
+     "md": "But a few arrows keep their direction. (1, 1) lands on (3, 3), just 3 times as long.",
+     "set": {
+      "l1l0": {
+       "o": 1
+      },
+      "l1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Such an arrow is an **eigenvector**, and its stretch, 3, is its **eigenvalue**. *Eigen* is German for “own”.",
+     "set": {
+      "l2l0": {
+       "o": 1
+      },
+      "l2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "One click is a matrix too. The ranking 48, 24, 48 is its eigenvector with eigenvalue **1**: it comes out unchanged."
+    }
+   ]
+  },
+  {
+   "id": "eig-q",
+   "type": "choice",
+   "prompt": "$\\begin{bmatrix}3&1\\\\0&2\\end{bmatrix}$ sends (1, −1) to (2, −2). So (1, −1) is…",
+   "options": [
+    "an eigenvector with eigenvalue 2",
+    "an eigenvector with eigenvalue 3",
+    "not an eigenvector"
+   ],
+   "answer": 0,
+   "explain": "Same direction, twice as long.",
+   "feedback": [
+    null,
+    "3 is where (1, 0) goes: it's a different eigenvector's stretch.",
+    "It kept its direction, so it is one."
+   ]
+  },
+  {
+   "id": "eig-g",
+   "type": "graph",
+   "md": "The sky arrow goes into the matrix with columns (2, 1) and (1, 2). The mint one comes out. **Turn the first until both point the same way.**",
+   "x": [
+    -0.6,
+    3.6
+   ],
+   "y": [
+    -0.5,
+    3.1
+   ],
+   "gridX": 1,
+   "gridY": 1,
+   "params": [
+    {
+     "name": "t",
+     "label": "angle",
+     "min": 2,
+     "max": 85,
+     "value": 10,
+     "step": 1,
+     "digits": 0
+    }
+   ],
+   "plots": [
+    {
+     "expr": "x*(cos(t*pi/180)+2*sin(t*pi/180))/(2*cos(t*pi/180)+sin(t*pi/180))",
+     "color": "#9FE9DC",
+     "domain": [
+      "0",
+      "2*cos(t*pi/180)+sin(t*pi/180)"
+     ],
+     "width": 4
+    },
+    {
+     "expr": "x*tan(t*pi/180)",
+     "color": "#A9D8F5",
+     "domain": [
+      "0",
+      "cos(t*pi/180)"
+     ],
+     "width": 4
+    }
+   ],
+   "points": [
+    {
+     "x": "2*cos(t*pi/180)+sin(t*pi/180)",
+     "y": "cos(t*pi/180)+2*sin(t*pi/180)",
+     "color": "#9FE9DC",
+     "label": "out"
+    },
+    {
+     "x": "cos(t*pi/180)",
+     "y": "sin(t*pi/180)",
+     "color": "#A9D8F5",
+     "label": "in"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "in",
+     "expr": "t",
+     "digits": 0,
+     "unit": "°"
+    },
+    {
+     "label": "out",
+     "expr": "atan2(cos(t*pi/180)+2*sin(t*pi/180),2*cos(t*pi/180)+sin(t*pi/180))*180/pi",
+     "digits": 0,
+     "unit": "°"
+    }
+   ],
+   "goal": {
+    "expr": "t",
+    "equals": 45,
+    "tolerance": 0.5,
+    "text": "Same direction"
+   },
+   "explain": "45° is the direction of (1, 1), the eigenvector. It comes out 3 times as long."
+  },
+  {
+   "id": "power",
+   "type": "choice",
+   "prompt": "You put a random arrow through that same matrix again and again. Which direction does it drift toward?",
+   "options": [
+    "(1, 1), the one that is stretched most",
+    "(1, −1), the one that is stretched least",
+    "It never settles"
+   ],
+   "answer": 0,
+   "explain": "The part along (1, 1) triples every time and drowns out the rest. That's why the clicks settled, too.",
+   "feedback": [
+    null,
+    "That part stays the same size while the other triples.",
+    "The biggest stretch wins in the end."
+   ]
+  },
+  {
+   "id": "spam",
+   "type": "choice",
+   "prompt": "A cheat makes 1,000 junk pages that all link to his shop. Why doesn't that work well?",
+   "options": [
+    "Nobody links to the junk pages, so their votes weigh almost nothing",
+    "Links from new pages are banned",
+    "1,000 is too few"
+   ],
+   "answer": 0,
+   "explain": "A vote counts for as much as the page that casts it. (Real search engines now use many other signals as well.)",
+   "feedback": [
+    null,
+    "No ban is needed: unvisited pages have few people to send on.",
+    "Even a million empty pages carry little weight."
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Repeat the same step and many systems settle into a {{steady}} state. An arrow that a matrix only stretches is an {{eigenvector}}, and the stretch is its {{eigenvalue}}.",
+   "distractors": [
+    "random",
+    "determinant"
+   ],
+   "explain": "Moving, yet unchanged.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "In the steady state A and C tie at 48, though C gets two links and A only one. Why?",
+   "options": [
+    "A's one link brings everyone from a busy page",
+    "A has the most links going out",
+    "It's a coincidence of starting with 40 each"
+   ],
+   "answer": 0,
+   "explain": "All of C's visitors go on to A.",
+   "feedback": [
+    null,
+    "Links out don't raise your own score.",
+    "Any start settles to the same shares."
+   ],
+   "review": false,
+   "label": "Back to the search"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A matrix sends (2, 1) to (10, 5). What is the eigenvalue?",
+   "answer": 5,
+   "explain": "5 times as long, same direction.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which arrow is an eigenvector of $\\begin{bmatrix}4&0\\\\0&7\\end{bmatrix}$?",
+   "options": [
+    "(1, 0)",
+    "(1, 1)",
+    "(2, 3)"
+   ],
+   "answer": 0,
+   "explain": "It lands on (4, 0): same direction.",
+   "feedback": [
+    null,
+    "It lands on (4, 7): turned.",
+    "It lands on (8, 21): turned."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "Each year 1 in 10 renters buys a home, and 1 in 20 owners goes back to renting. When 100 renters buy each year and 100 owners sell, how many owners are there?",
+   "answer": 2000,
+   "explain": "100 is 1 in 20 of 2,000. The flows match, so nothing changes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "In a steady state, nobody moves.",
+   "answer": false,
+   "explain": "People move, but as many arrive as leave.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A quarter turn has no eigenvectors among ordinary arrows. Why?",
+   "options": [
+    "It turns every arrow",
+    "It makes every arrow longer",
+    "Its determinant is 0"
+   ],
+   "answer": 0,
+   "explain": "None keeps its direction.",
+   "feedback": [
+    null,
+    "Lengths stay the same.",
+    "Its determinant is 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "An animal's population is multiplied by the same matrix each year. Its biggest eigenvalue is 0.9. In the long run it…",
+   "options": [
+    "shrinks 10% a year",
+    "grows 90% a year",
+    "stays steady"
+   ],
+   "answer": 0,
+   "explain": "The biggest stretch takes over, and this one is less than 1.",
+   "feedback": [
+    null,
+    "Multiplying by 0.9 makes it smaller.",
+    "That needs an eigenvalue of 1."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "Page D gets a single link, from the most visited page on the web, which has only that one link. D ranks…",
+   "options": [
+    "very high",
+    "very low",
+    "exactly average"
+   ],
+   "answer": 0,
+   "explain": "It gets all of that page's visitors.",
+   "feedback": [
+    null,
+    "One link can be worth a million others.",
+    "Its rank depends on who links to it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

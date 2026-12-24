@@ -1,0 +1,748 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "fall",
+   "type": "scene",
+   "title": "Faster and faster?",
+   "alt": "A skydiver falling with arms and legs spread.",
+   "items": [
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 170,
+     "y": 98,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M159 110L181 110L177 142L163 142Z",
+     "color": "mint"
+    },
+    {
+     "id": "lm",
+     "shape": "path",
+     "d": "M160 114L138 96M180 114L202 96M165 140L150 160M175 140L190 160",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "wd",
+     "shape": "path",
+     "d": "M80 200V120M110 226V166M232 226V166M262 200V120",
+     "color": "slate",
+     "line": 2.5
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You jump from a plane. Gravity never lets up, so you should go faster and faster all the way down."
+    },
+    {
+     "md": "You don't. After about 12 seconds your speed settles near **120 mph** and stays there. Who holds it?",
+     "set": {
+      "r": {
+       "text": "stuck at 120 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "force",
+   "type": "scene",
+   "title": "Two forces meet",
+   "alt": "A skydiver with an arrow down for weight, 180 pounds, and an arrow up for air drag that grows: 45 pounds at 60 mph, 180 at 120.",
+   "items": [
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 90,
+     "y": 94,
+     "r": 11,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M79 106L101 106L97 138L83 138Z",
+     "color": "mint"
+    },
+    {
+     "id": "lm",
+     "shape": "path",
+     "d": "M80 110L58 92M100 110L122 92M85 136L70 156M95 136L110 156",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 90,
+     "y": 164,
+     "to": [
+      0,
+      66
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "wt",
+     "shape": "text",
+     "x": 104,
+     "y": 214,
+     "text": "weight 180",
+     "size": 15,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "d1",
+     "shape": "arrow",
+     "x": 90,
+     "y": 74,
+     "to": [
+      0,
+      -17
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "arrow",
+     "x": 90,
+     "y": 74,
+     "to": [
+      0,
+      -66
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 104,
+     "y": 44,
+     "text": "",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 190,
+     "y": 88,
+     "text": "0 mph: speeding up",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 190,
+     "y": 118,
+     "text": "60 mph: still gaining",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 190,
+     "y": 148,
+     "text": "120 mph: balanced",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Say you weigh 180 pounds with gear. At first nothing holds you, so you speed up."
+    },
+    {
+     "md": "Air pushes back, and its push grows with speed **squared**. At 60 mph it's 45 pounds.",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "dt": {
+       "text": "air 45"
+      }
+     }
+    },
+    {
+     "md": "Double the speed, four times the push: at 120 mph it's **180**. The forces cancel, and your speed stops changing.",
+     "set": {
+      "d1": {
+       "o": 0
+      },
+      "d2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "dt": {
+       "text": "air 180"
+      }
+     }
+    },
+    {
+     "md": "A state where the pushes cancel and nothing changes is an **equilibrium**. For a falling thing it's called **terminal speed**."
+    }
+   ]
+  },
+  {
+   "id": "drag",
+   "type": "input",
+   "prompt": "A cyclist fights 5 pounds of air drag at 10 mph. How many pounds at 20 mph?",
+   "answer": 20,
+   "explain": "Twice the speed, four times the drag.",
+   "unit": "pounds",
+   "mistakes": [
+    {
+     "answer": 10,
+     "feedback": "Drag goes with the square of the speed."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "type": "scene",
+   "title": "Push it and see",
+   "alt": "On a line of speeds, arrows on both sides of 120 point toward 120: slower divers speed up, faster ones slow down.",
+   "items": [
+    {
+     "id": "nax",
+     "shape": "path",
+     "d": "M16 120H324",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ntk",
+     "shape": "path",
+     "d": "M26 113V127M74 113V127M122 113V127M170 113V127M218 113V127M266 113V127M314 113V127",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "nl0",
+     "shape": "text",
+     "x": 26,
+     "y": 149,
+     "text": "60",
+     "size": 13
+    },
+    {
+     "id": "nl1",
+     "shape": "text",
+     "x": 74,
+     "y": 149,
+     "text": "80",
+     "size": 13
+    },
+    {
+     "id": "nl2",
+     "shape": "text",
+     "x": 122,
+     "y": 149,
+     "text": "100",
+     "size": 13
+    },
+    {
+     "id": "nl3",
+     "shape": "text",
+     "x": 170,
+     "y": 149,
+     "text": "120",
+     "size": 13
+    },
+    {
+     "id": "nl4",
+     "shape": "text",
+     "x": 218,
+     "y": 149,
+     "text": "140",
+     "size": 13
+    },
+    {
+     "id": "nl5",
+     "shape": "text",
+     "x": 266,
+     "y": 149,
+     "text": "160",
+     "size": 13
+    },
+    {
+     "id": "nl6",
+     "shape": "text",
+     "x": 314,
+     "y": 149,
+     "text": "180",
+     "size": 13
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 54.8,
+     "y": 88,
+     "to": [
+      60,
+      0
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 285.2,
+     "y": 88,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 81.2,
+     "y": 70,
+     "text": "speeds up",
+     "size": 14,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 258.8,
+     "y": 70,
+     "text": "slows down",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Is that balance solid? Nudge it. Tuck in and fall at 100: the air pushes less than your weight, so you **speed up**.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Dive to 150: the air pushes more than your weight, so you **slow down**.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Both arrows point home. An equilibrium that pulls you back is **stable**.",
+     "set": {
+      "r": {
+       "text": "stable: it pulls you back"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bowl",
+   "type": "scene",
+   "title": "Bowl or hilltop",
+   "alt": "One marble at the bottom of a bowl, another on top of a hill. A nudge brings the first one back and sends the second one away.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M24 70Q86 236 148 70",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "m1",
+     "shape": "ball",
+     "x": 86,
+     "y": 142,
+     "r": 10,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "path",
+     "d": "M192 176Q254 10 316 176",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "m2",
+     "shape": "ball",
+     "x": 254,
+     "y": 83,
+     "r": 10,
+     "color": "coral"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 86,
+     "y": 206,
+     "text": "stable",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 254,
+     "y": 206,
+     "text": "unstable",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Both marbles are balanced. But nudge them. The left one rolls back. The right one never does."
+    },
+    {
+     "md": "That one's equilibrium is **unstable**. In theory it could sit there forever. In practice it won't.",
+     "set": {
+      "m2": {
+       "x": 296,
+       "y": 116
+      }
+     }
+    },
+    {
+     "md": "Unstable points are often **tipping points**: a little to one side ends one way, and a little to the other ends another.",
+     "set": {
+      "r": {
+       "text": "a tipping point"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stable",
+   "type": "choice",
+   "prompt": "Which equilibrium is stable?",
+   "options": [
+    "A thermostat holding a room at 70°",
+    "A pencil balanced on its tip",
+    "A ball resting on top of a roof ridge"
+   ],
+   "answer": 0,
+   "explain": "Too cold: heat comes on. Too warm: it goes off. It pulls back.",
+   "feedback": [
+    null,
+    "The slightest nudge and it falls.",
+    "It rolls off one side or the other."
+   ]
+  },
+  {
+   "id": "debt",
+   "type": "choice",
+   "prompt": "Your savings earn \\$40 a month in interest when they're at \\$8,000, and you withdraw exactly \\$40 a month. If one month you take a bit too much, then…",
+   "options": [
+    "interest shrinks and the savings slowly drain",
+    "the savings climb back to \\$8,000",
+    "nothing changes"
+   ],
+   "answer": 0,
+   "explain": "Less money, less interest, same withdrawals. An unstable balance.",
+   "feedback": [
+    null,
+    "Nothing pulls them back: they now earn less than you take.",
+    "They now earn less than \\$40."
+   ]
+  },
+  {
+   "id": "drag-g",
+   "type": "graph",
+   "md": "The curve is the air's push at each speed. The flat line is your weight, 180. **Slide your speed to the equilibrium.**",
+   "x": [
+    -10,
+    172
+   ],
+   "y": [
+    -24,
+    330
+   ],
+   "gridX": 20,
+   "gridY": 60,
+   "xLabel": "mph",
+   "yLabel": "pounds",
+   "params": [
+    {
+     "name": "v",
+     "label": "speed",
+     "min": 0,
+     "max": 160,
+     "value": 40
+    }
+   ],
+   "plots": [
+    {
+     "expr": "x^2/80",
+     "color": "#A9D8F5",
+     "domain": [
+      "0",
+      "172"
+     ]
+    },
+    {
+     "expr": "180",
+     "color": "#F2A69B",
+     "domain": [
+      "0",
+      "172"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "x": "v",
+     "y": "v^2/80",
+     "color": "#FFD98F",
+     "drag": "v"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "air",
+     "expr": "v^2/80",
+     "digits": 0,
+     "unit": "lb"
+    },
+    {
+     "label": "left over, down",
+     "expr": "180-v^2/80",
+     "digits": 0,
+     "unit": "lb"
+    }
+   ],
+   "goal": {
+    "expr": "v",
+    "equals": 120,
+    "tolerance": 1,
+    "text": "Forces cancel"
+   },
+   "explain": "Where the lines cross, nothing is left over. Left of the crossing you speed up, right of it you slow down."
+  },
+  {
+   "id": "chute",
+   "type": "choice",
+   "prompt": "An open parachute lands you at 12 mph instead of 120. At any given speed, how many times more drag must it have than your body?",
+   "options": [
+    "100 times",
+    "10 times",
+    "20 times"
+   ],
+   "answer": 0,
+   "explain": "At a tenth of the speed, the squared part is 100 times smaller. The parachute has to make up for all of it.",
+   "feedback": [
+    null,
+    "The speed is 10 times smaller, but drag goes with its square.",
+    "Square the 10."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "At an {{equilibrium}} nothing changes. If a nudge fades away, it's {{stable}}. If a nudge grows, it's {{unstable}}: a tipping point.",
+   "distractors": [
+    "average",
+    "equal"
+   ],
+   "explain": "Nudge it, and watch the arrows.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What holds a skydiver at 120 mph?",
+   "options": [
+    "The air's push has grown to match the weight",
+    "Gravity weakens on the way down",
+    "The body can't move any faster"
+   ],
+   "answer": 0,
+   "explain": "Faster means more push, slower means less, so 120 is stable.",
+   "feedback": [
+    null,
+    "It's practically the same all the way down.",
+    "Tuck in or dive head first, and you'll go faster."
+   ],
+   "review": false,
+   "label": "Back to the jump"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "At terminal speed, a falling raindrop is…",
+   "options": [
+    "moving at a constant speed",
+    "standing still",
+    "speeding up slowly"
+   ],
+   "answer": 0,
+   "explain": "The forces cancel, so the speed doesn't **change**.",
+   "feedback": [
+    null,
+    "Balanced forces keep a speed, whatever it is.",
+    "Not any more."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A car has 100 pounds of air drag at 40 mph. How many pounds at 80 mph?",
+   "answer": 400,
+   "explain": "4 times.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Water flows into a sink at a steady rate and drains faster the deeper it is. The level…",
+   "options": [
+    "settles where in and out are equal",
+    "rises forever",
+    "drops to zero"
+   ],
+   "answer": 0,
+   "explain": "Deeper: it drains more. Shallower: it fills. Stable.",
+   "feedback": [
+    null,
+    "The deeper it gets, the faster it drains.",
+    "Water keeps coming in."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Lying flat instead of diving head first makes your terminal speed…",
+   "options": [
+    "lower",
+    "higher",
+    "the same"
+   ],
+   "answer": 0,
+   "explain": "More drag at every speed, so balance comes sooner.",
+   "feedback": [
+    null,
+    "More air hits you, not less.",
+    "The drag changes, so the balance does."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Every equilibrium pulls you back if you're nudged away.",
+   "answer": false,
+   "explain": "Only stable ones do.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A crowd starts clapping only if enough others clap. That threshold is…",
+   "options": [
+    "a tipping point",
+    "a stable equilibrium",
+    "a terminal speed"
+   ],
+   "answer": 0,
+   "explain": "Just over it, everyone claps. Just under, it dies out.",
+   "feedback": [
+    null,
+    "Things move away from it, not toward it.",
+    "Nothing is falling."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "input",
+   "prompt": "Rust eats 5 tons of a bridge's paint each year however much there is, and crews add 5 tons a year. By how many tons does the total change each year?",
+   "answer": 0,
+   "explain": "In equals out: an equilibrium.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

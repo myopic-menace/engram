@@ -677,6 +677,148 @@
      "src": "lessons/74-chance-mix.json"
     }
    ]
+  },
+  {
+   "id": "dimensions",
+   "title": "Many numbers at once",
+   "description": "Arrows, grids of numbers, and problems with several unknowns.",
+   "lessons": [
+    {
+     "id": "crosswind",
+     "title": "Where does a crosswind take you?",
+     "minutes": 9,
+     "icon": "🛩️",
+     "description": "After this you can add arrows by their parts and find how long the result is.",
+     "src": "lessons/75-crosswind.json"
+    },
+    {
+     "id": "taste",
+     "title": "How does an app know what you'll like?",
+     "minutes": 9,
+     "icon": "🍿",
+     "description": "After this you can score how well two lists match with the dot product.",
+     "src": "lessons/76-taste.json"
+    },
+    {
+     "id": "picture",
+     "title": "How does a phone rotate a photo?",
+     "minutes": 10,
+     "icon": "🖼️",
+     "description": "After this you can read a matrix by its columns, move points with it, and find how much it grows an area.",
+     "src": "lessons/77-picture.json"
+    },
+    {
+     "id": "twomoves",
+     "title": "Does it matter which move comes first?",
+     "minutes": 10,
+     "icon": "🔀",
+     "description": "After this you can combine two moves into one matrix, and undo them in the right order.",
+     "src": "lessons/78-twomoves.json"
+    },
+    {
+     "id": "tickets",
+     "title": "How many adults bought a ticket?",
+     "minutes": 9,
+     "icon": "🎟️",
+     "description": "After this you can solve two facts with two unknowns, and tell when they don't have one answer.",
+     "src": "lessons/79-tickets.json"
+    },
+    {
+     "id": "ranking",
+     "title": "How does a search engine rank pages?",
+     "minutes": 10,
+     "icon": "🔎",
+     "description": "After this you can find where a repeated step settles, and say what an eigenvector is.",
+     "src": "lessons/80-ranking.json"
+    },
+    {
+     "id": "hill",
+     "title": "Which way is up, in the fog?",
+     "minutes": 10,
+     "icon": "⛰️",
+     "description": "After this you can find a gradient, and say how a computer rolls downhill to learn.",
+     "src": "lessons/81-hill.json"
+    },
+    {
+     "id": "dimensions-mix",
+     "title": "The drone depot",
+     "minutes": 7,
+     "icon": "📦",
+     "description": "A mixed review. After this you can pick the right tool for problems with many numbers.",
+     "src": "lessons/82-dimensions-mix.json"
+    }
+   ]
+  },
+  {
+   "id": "motion",
+   "title": "Things that feed back",
+   "description": "Change that depends on itself: cooling, spreading, swinging and chasing.",
+   "lessons": [
+    {
+     "id": "coffee",
+     "title": "Should you add the milk now or later?",
+     "minutes": 9,
+     "icon": "☕",
+     "description": "After this you can read an equation that ties a thing to its own rate of change.",
+     "src": "lessons/83-coffee.json"
+    },
+    {
+     "id": "rumor",
+     "title": "Why does a rumor stop spreading?",
+     "minutes": 9,
+     "icon": "🗣️",
+     "description": "After this you can recognize growth that has a ceiling, and say when it's fastest.",
+     "src": "lessons/84-rumor.json"
+    },
+    {
+     "id": "skydiver",
+     "title": "Why don't skydivers fall faster and faster?",
+     "minutes": 9,
+     "icon": "🪂",
+     "description": "After this you can find an equilibrium and tell whether a nudge fades or grows.",
+     "src": "lessons/85-skydiver.json"
+    },
+    {
+     "id": "forecast",
+     "title": "How does a computer predict tomorrow?",
+     "minutes": 10,
+     "icon": "🌦️",
+     "description": "After this you can step any rule forward by hand, and say why long forecasts fail.",
+     "src": "lessons/86-forecast.json"
+    },
+    {
+     "id": "spring",
+     "title": "Why does a spring overshoot?",
+     "minutes": 10,
+     "icon": "🎢",
+     "description": "After this you can say why things swing, and that the slope of sine is cosine.",
+     "src": "lessons/87-spring.json"
+    },
+    {
+     "id": "outbreak",
+     "title": "How many vaccinations are enough?",
+     "minutes": 9,
+     "icon": "🦠",
+     "description": "After this you can work out when an outbreak grows and how much immunity stops it.",
+     "src": "lessons/88-outbreak.json"
+    },
+    {
+     "id": "rabbits",
+     "title": "Why do rabbits and foxes take turns?",
+     "minutes": 10,
+     "icon": "🦊",
+     "description": "After this you can follow two things that drive each other, and see why a push can backfire.",
+     "src": "lessons/89-rabbits.json"
+    },
+    {
+     "id": "motion-mix",
+     "title": "A summer at the lake",
+     "minutes": 7,
+     "icon": "🛶",
+     "description": "A mixed review. After this you can tell which kind of feedback you're looking at.",
+     "src": "lessons/90-motion-mix.json"
+    }
+   ]
   }
  ],
  "cards": [
@@ -1447,6 +1589,174 @@
    "lesson": "icecream",
    "front": "Two things rise together. Name two explanations besides “A causes B”.",
    "back": "**B causes A**, or a hidden **third thing** causes both, the way hot weather sells ice cream and fills beaches."
+  },
+  {
+   "id": "vector-add",
+   "lesson": "crosswind",
+   "front": "How do you add two vectors?",
+   "back": "**Add the matching parts.** (0, 120) + (50, 0) = (50, 120). As arrows: put them tip to tail."
+  },
+  {
+   "id": "vector-length",
+   "lesson": "crosswind",
+   "front": "How long is the vector (a, b)?",
+   "back": "**√(a² + b²).** The parts are the short sides of a right triangle."
+  },
+  {
+   "id": "dot-product",
+   "lesson": "taste",
+   "front": "What is the dot product of (4, 1) and (5, 2)?",
+   "back": "**22.** Multiply the matching parts and add: 4 × 5 + 1 × 2."
+  },
+  {
+   "id": "dot-sign",
+   "lesson": "taste",
+   "front": "What does the sign of a dot product tell you?",
+   "back": "**Positive**: the arrows point alike. **0**: a right angle. **Negative**: they point apart."
+  },
+  {
+   "id": "matrix-columns",
+   "lesson": "picture",
+   "front": "What do the two columns of a 2 × 2 matrix tell you?",
+   "back": "Where **(1, 0)** lands and where **(0, 1)** lands. Every other point follows from those."
+  },
+  {
+   "id": "determinant",
+   "lesson": "picture",
+   "front": "What does the determinant ad − bc tell you?",
+   "back": "How many times bigger **areas** get. **0** means squashed flat. **Negative** means flipped."
+  },
+  {
+   "id": "matrix-product",
+   "lesson": "twomoves",
+   "front": "How do you find an entry of a matrix product AB?",
+   "back": "**Row of A dotted with column of B.** It means: do B first, then A."
+  },
+  {
+   "id": "inverse-order",
+   "lesson": "twomoves",
+   "front": "You do move A and then move B. How do you undo both?",
+   "back": "Undo **B first**, then A. Shoes come off before socks."
+  },
+  {
+   "id": "elimination",
+   "lesson": "tickets",
+   "front": "How do you solve a + k = 10 and 8a + 5k = 62?",
+   "back": "**Make one letter vanish.** Five times the first is 5a + 5k = 50. Subtract: 3a = 12, so a = 4 and k = 6."
+  },
+  {
+   "id": "no-one-answer",
+   "lesson": "tickets",
+   "front": "When do two equations with two unknowns *not* have exactly one answer?",
+   "back": "When the lines are **parallel**: the same fact twice (endless answers) or two that clash (none). The determinant is 0."
+  },
+  {
+   "id": "eigenvector",
+   "lesson": "ranking",
+   "front": "What is an eigenvector?",
+   "back": "An arrow that a matrix **stretches without turning**. The stretch is its eigenvalue."
+  },
+  {
+   "id": "steady-state",
+   "lesson": "ranking",
+   "front": "What is a steady state?",
+   "back": "Things keep moving, but the totals **stop changing**, because as much comes in as goes out."
+  },
+  {
+   "id": "gradient",
+   "lesson": "hill",
+   "front": "What is a gradient?",
+   "back": "The list of **partial derivatives**, read as an arrow. It points the steepest way **up**, and its length is how steep."
+  },
+  {
+   "id": "gradient-descent",
+   "lesson": "hill",
+   "front": "How does gradient descent work?",
+   "back": "Measure the slope, take a step **downhill**, repeat. It's how AI models shrink their error."
+  },
+  {
+   "id": "cooling-law",
+   "lesson": "coffee",
+   "front": "How fast does a hot drink cool?",
+   "back": "In proportion to the **gap** between it and the room. Half the gap, half the speed."
+  },
+  {
+   "id": "diff-eq",
+   "lesson": "coffee",
+   "front": "What is a differential equation?",
+   "back": "One that ties a quantity to its **own rate of change**. Its solution is a curve, not a number."
+  },
+  {
+   "id": "logistic",
+   "lesson": "rumor",
+   "front": "What does growth with a ceiling look like?",
+   "back": "An **S-curve**: like doubling at first, fastest at **half** the ceiling, then flat."
+  },
+  {
+   "id": "sustainable-catch",
+   "lesson": "rumor",
+   "front": "At what size does a fish population add the most new fish?",
+   "back": "About **half** of what the water can hold. Full ponds don't grow, and near-empty ones have too few parents."
+  },
+  {
+   "id": "equilibrium",
+   "lesson": "skydiver",
+   "front": "What is an equilibrium?",
+   "back": "A state where the pushes **cancel** and nothing changes, like a skydiver's steady 120 mph."
+  },
+  {
+   "id": "stable-unstable",
+   "lesson": "skydiver",
+   "front": "How do you tell a stable equilibrium from an unstable one?",
+   "back": "**Nudge it.** Stable: it comes back, like a marble in a bowl. Unstable: it runs away, like a marble on a hilltop."
+  },
+  {
+   "id": "euler",
+   "lesson": "forecast",
+   "front": "What is one step of Euler's method?",
+   "back": "**new = old + rate × step.** Then work out the new rate and step again."
+  },
+  {
+   "id": "chaos",
+   "lesson": "forecast",
+   "front": "Why can't anyone forecast the weather a month ahead?",
+   "back": "Weather is **chaotic**: small errors in the starting measurements keep doubling until they swamp the forecast."
+  },
+  {
+   "id": "slope-of-sine",
+   "lesson": "spring",
+   "front": "What are the slopes of sin and cos?",
+   "back": "The slope of **sin** is **cos**. The slope of **cos** is **−sin**."
+  },
+  {
+   "id": "oscillation",
+   "lesson": "spring",
+   "front": "What makes something swing back and forth?",
+   "back": "A pull toward the middle that grows with **distance**. It arrives with speed, overshoots and is pulled back."
+  },
+  {
+   "id": "r-number",
+   "lesson": "outbreak",
+   "front": "What does R mean, and what is special about 1?",
+   "back": "How many people one case **infects** when nobody is immune. Once each case makes **less than 1**, the outbreak shrinks."
+  },
+  {
+   "id": "herd-immunity",
+   "lesson": "outbreak",
+   "front": "What share must be immune to stop an illness with R = 5?",
+   "back": "**1 − 1/R = 80%.** Then each case makes at most one more."
+  },
+  {
+   "id": "predator-prey",
+   "lesson": "rabbits",
+   "front": "Why do predator and prey numbers go around in cycles?",
+   "back": "Prey feed predators, and predators cut prey, **with a delay**. So each overshoots and they chase each other around a balance point."
+  },
+  {
+   "id": "phase-plane",
+   "lesson": "rabbits",
+   "front": "What is a phase plane?",
+   "back": "A map with one quantity across and the other up, so one **dot** is the whole system. A repeating cycle is a **closed loop**."
   }
  ]
 }

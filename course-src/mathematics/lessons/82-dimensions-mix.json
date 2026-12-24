@@ -1,0 +1,271 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "depot",
+   "type": "scene",
+   "title": "The delivery drones",
+   "alt": "A drone carrying a parcel over a grid of streets.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M66 224V16M86.8 224V16M107.6 224V16M128.4 224V16M149.2 224V16M170 224V16M190.8 224V16M211.6 224V16M232.4 224V16M253.2 224V16M274 224V16M66 224H274M66 203.2H274M66 182.4H274M66 161.6H274M66 140.8H274M66 120H274M66 99.2H274M66 78.4H274M66 57.6H274M66 36.8H274M66 16H274",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M60 120H280M170 10V230",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "d": "M154 62H186Q194 62 194 70V74Q194 82 186 82H154Q146 82 146 74V70Q146 62 154 62Z",
+     "color": "slate"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M128 58H152M188 58H212",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M170 82V96",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "pk",
+     "shape": "path",
+     "d": "M158 96H182Q186 96 186 100V118Q186 122 182 122H158Q154 122 154 118V100Q154 96 158 96Z",
+     "color": "sand"
+    },
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 232.4,
+     "y": 182.4,
+     "r": 9,
+     "color": "mint"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "a day at the drone depot",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A day at the drone depot. Wind, orders, camera pictures and a fleet that has to be in the right place."
+    },
+    {
+     "md": "Every question uses this unit: arrows, dot products, matrices, two facts at once, steady states and gradients."
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "type": "choice",
+   "prompt": "The drone's own speed is (−10, 30). The wind is (10, 10). How does it move over the ground?",
+   "options": [
+    "(0, 40)",
+    "(20, 40)",
+    "(−20, 20)"
+   ],
+   "answer": 0,
+   "explain": "Add the parts.",
+   "feedback": [
+    null,
+    "−10 + 10 is 0.",
+    "Add the wind, don't subtract it."
+   ]
+  },
+  {
+   "id": "dist",
+   "type": "input",
+   "prompt": "A house is 9 blocks east and 12 blocks north. How many blocks is it as the drone flies?",
+   "answer": 15,
+   "explain": "√(81 + 144) = √225.",
+   "unit": "blocks"
+  },
+  {
+   "id": "weigh",
+   "type": "input",
+   "prompt": "The parcels weigh (2, 5, 1) pounds, and you carry (3, 1, 4) of each. What's the load, in pounds?",
+   "answer": 15,
+   "explain": "6 + 5 + 4: a dot product.",
+   "unit": "pounds"
+  },
+  {
+   "id": "camera",
+   "type": "choice",
+   "prompt": "The camera is mounted upside down. Which matrix turns its pictures by half a turn?",
+   "options": [
+    "$\\begin{bmatrix}-1&0\\\\0&-1\\end{bmatrix}$",
+    "$\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$",
+    "$\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$"
+   ],
+   "answer": 0,
+   "explain": "Right goes to left, and up goes to down.",
+   "feedback": [
+    null,
+    "That's a quarter turn.",
+    "That only flips up and down, like a mirror. Left and right stay."
+   ]
+  },
+  {
+   "id": "zoom",
+   "type": "input",
+   "prompt": "Zooming uses $\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$. A roof covers 5 square inches of the picture before. How many after?",
+   "answer": 30,
+   "explain": "The determinant is 6, and 5 × 6 = 30."
+  },
+  {
+   "id": "fleet",
+   "type": "input",
+   "prompt": "Big and small drones: 8 in all. Big ones carry 5 parcels, small ones 2. Together they carry 25. How many are big?",
+   "answer": 3,
+   "explain": "All small would carry 16. The 9 extra come 3 at a time.",
+   "mistakes": [
+    {
+     "answer": 5,
+     "feedback": "That's the small ones."
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "type": "input",
+   "prompt": "Every night a fifth of the North depot's drones end up South, and 12 of South's end up North. When nothing changes any more, how many are North?",
+   "answer": 60,
+   "explain": "A fifth must equal 12.",
+   "review": false
+  },
+  {
+   "id": "signal",
+   "type": "choice",
+   "prompt": "The radio signal grows by 4 per block east and drops by 3 per block north. Which direction gains signal fastest?",
+   "options": [
+    "(4, −3)",
+    "(4, 3)",
+    "(3, 4)"
+   ],
+   "answer": 0,
+   "explain": "That's the gradient. It gains 5 per block that way.",
+   "feedback": [
+    null,
+    "North loses signal, so go south.",
+    "That one is flat: 12 − 12 = 0."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "How long is (8, 15)? (64 + 225 = 289 = 17²)",
+   "answer": 17,
+   "explain": "√289.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Two arrows have a dot product of 0. They are…",
+   "options": [
+    "at a right angle",
+    "pointing the same way",
+    "both zero long"
+   ],
+   "answer": 0,
+   "explain": "Nothing in common.",
+   "feedback": [
+    null,
+    "Then it would be as large as possible.",
+    "They can be any length."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The first column of a matrix tells you…",
+   "options": [
+    "where (1, 0) lands",
+    "where (0, 1) lands",
+    "the area"
+   ],
+   "answer": 0,
+   "explain": "And the second column does the same for (0, 1).",
+   "feedback": [
+    null,
+    "That's the second column.",
+    "That's the determinant."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "x + y = 20 and x − y = 6. What is x?",
+   "answer": 13,
+   "explain": "2x = 26.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "For matrices, AB always equals BA.",
+   "answer": false,
+   "explain": "Order usually matters.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A matrix sends (1, 2) to (4, 8). What's the eigenvalue?",
+   "answer": 4,
+   "explain": "4 times as long, same direction.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p7",
+   "type": "choice",
+   "prompt": "To make an error smaller, a computer steps…",
+   "options": [
+    "against the gradient",
+    "along the gradient",
+    "at a right angle to it"
+   ],
+   "answer": 0,
+   "explain": "The gradient points up.",
+   "feedback": [
+    null,
+    "That makes the error grow.",
+    "That keeps the error the same."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
