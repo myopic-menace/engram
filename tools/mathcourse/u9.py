@@ -75,7 +75,7 @@ def rain(C):
     q1 = inp("lower", "Water flows at t² gallons an hour. Estimate the total from hour 0 to hour 4 with 1-hour slices, using the rate at the **start** of each hour.", 14, "0 + 1 + 4 + 9 = 14.", unit="gallons", mistakes=[{"answer": 30, "feedback": "That uses the end of each hour: 1 + 4 + 9 + 16."}])
     q2 = choice("thin", "Why do thinner slices give a better answer?", ["The rate barely changes within a thin slice", "Thin slices have less area", "There's less adding up to do"], "So pretending it's constant costs almost nothing.", ["Each has less, but there are more of them.", "There's more adding, not less."])
     n = Scene("sign", "The sign for it", "The integral of t squared from 0 to 3 is 9. The stretched S stands for sum, t squared is the height of a slice, and dt its width.")
-    n.text("S", 92, 128, "∫", 84, "mint"); n.text("t", 116, 66, "3", 16); n.text("b", 116, 160, "0", 16); n.rich("h", 128, 118, "t^2", 34, "sky", anchor="start"); n.text("w", 178, 118, "dt", 34, "sand", anchor="start"); n.text("e", 228, 118, "= 9", 34, anchor="start")
+    n.text("S", 86, 128, "∫", 84, "mint"); n.text("t", 119, 66, "3", 16); n.text("b", 116, 160, "0", 16); n.rich("h", 128, 118, "t^2", 34, "sky", anchor="start"); n.text("w", 178, 118, "dt", 34, "sand", anchor="start"); n.text("e", 228, 118, "= 9", 34, anchor="start")
     n.text("r", 170, 210, "", 16, "amber")
     n.frame("The answer the slices close in on is called the **integral**. It has its own sign, read “the integral from 0 to 3 of t² dt”.")
     n.frame("The ∫ is a stretched **S**, for sum. It says: add up every slice from 0 to 3.", {"r": {"text": "∫ : add up all the slices"}})

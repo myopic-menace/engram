@@ -58,7 +58,7 @@ const look = async cid => {
   let bad = 0;
   try {
     const url = 'http://localhost:' + PORT + '/'; for (let i = 0; i < 100; i++) { try { await fetch(url); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
-    const b = await chromium.launch();
+    const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
     await Promise.all(names.map(async c => {
       const id = JSON.parse(fs.readFileSync(ROOT + '/course-src/' + c + '/course.json')).id, p = await b.newPage({ viewport: { width: 393, height: 852 } });
       await p.goto(url); await p.waitForFunction('window.Engram && Engram.state && Engram.state()');

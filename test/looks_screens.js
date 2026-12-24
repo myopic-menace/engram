@@ -123,7 +123,7 @@ async function walk(b, sz, url, found) {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   try {
     for (let i = 0; i < 100; i++) { try { await fetch(url); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
-    const b = await chromium.launch(), n = await Promise.all(names.map(s => walk(b, s, url, found).catch(e => { found['the walk stopped: ' + e.message.split('\n')[0]] = { [s]: ['?'] }; return 0; })));
+    const b = await chromium.launch({ args: ['--font-render-hinting=none'] }), n = await Promise.all(names.map(s => walk(b, s, url, found).catch(e => { found['the walk stopped: ' + e.message.split('\n')[0]] = { [s]: ['?'] }; return 0; })));
     await b.close(); console.log('looked at', names.map((s, i) => s + ' ' + n[i]).join(', '), 'places');
   } finally { srv.kill(); }
   const ks = Object.keys(found).sort(); ks.forEach(k => console.log(k + '\n      ' + Object.keys(found[k]).map(s => s + ': ' + [...new Set(found[k][s])].slice(0, 2).join('; ') + (found[k][s].length > 2 ? ' +' + (found[k][s].length - 2) : '')).join(' | ')));
