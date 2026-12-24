@@ -1,0 +1,1051 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "room",
+   "type": "scene",
+   "title": "Is it safe yet?",
+   "alt": "A sealed room with a warning sign and a count of radioactivity: 800.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M76 50H264Q270 50 270 56V204Q270 210 264 210H76Q70 210 70 204V56Q70 50 76 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M134 90H206Q210 90 210 94V206Q210 210 206 210H134Q130 210 130 206V94Q130 90 134 90Z",
+     "color": "sand"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M146 130a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z",
+     "color": "amber"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M170 130L160 112.7A20 20 0 0 1 180 112.7ZM170 130L190 130A20 20 0 0 1 180 147.3ZM170 130L160 147.3A20 20 0 0 1 150 130Z",
+     "color": "ink"
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 170,
+     "y": 130,
+     "r": 5,
+     "color": "amber"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 212H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "800 clicks a second",
+     "size": 17,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Some radioactive iodine spilled in a hospital lab. A counter in the room ticks 800 times a second. The lab may open again at 100."
+    },
+    {
+     "md": "You can't wash the ticking away, cool it, or switch it off. All you can do is **wait**. For how long?"
+    }
+   ]
+  },
+  {
+   "id": "dec",
+   "type": "scene",
+   "title": "Popcorn atoms",
+   "alt": "A grid of 56 unstable atoms; each period half of the remaining ones change.",
+   "items": [
+    {
+     "id": "old",
+     "shape": "dots",
+     "at": [
+      [
+       126,
+       120
+      ],
+      [
+       96,
+       72
+      ],
+      [
+       126,
+       96
+      ],
+      [
+       126,
+       144
+      ],
+      [
+       246,
+       48
+      ],
+      [
+       126,
+       192
+      ],
+      [
+       186,
+       48
+      ],
+      [
+       156,
+       72
+      ],
+      [
+       186,
+       96
+      ],
+      [
+       276,
+       48
+      ],
+      [
+       126,
+       168
+      ],
+      [
+       246,
+       120
+      ],
+      [
+       96,
+       144
+      ],
+      [
+       246,
+       144
+      ],
+      [
+       126,
+       72
+      ],
+      [
+       156,
+       96
+      ],
+      [
+       96,
+       96
+      ],
+      [
+       246,
+       192
+      ],
+      [
+       96,
+       192
+      ],
+      [
+       186,
+       120
+      ],
+      [
+       156,
+       120
+      ],
+      [
+       216,
+       96
+      ],
+      [
+       156,
+       48
+      ],
+      [
+       156,
+       144
+      ],
+      [
+       246,
+       168
+      ],
+      [
+       186,
+       168
+      ],
+      [
+       66,
+       96
+      ],
+      [
+       276,
+       168
+      ],
+      [
+       246,
+       96
+      ],
+      [
+       66,
+       48
+      ],
+      [
+       216,
+       144
+      ],
+      [
+       276,
+       192
+      ],
+      [
+       186,
+       144
+      ],
+      [
+       66,
+       192
+      ],
+      [
+       156,
+       168
+      ],
+      [
+       156,
+       192
+      ],
+      [
+       276,
+       144
+      ],
+      [
+       216,
+       192
+      ],
+      [
+       66,
+       168
+      ],
+      [
+       276,
+       120
+      ],
+      [
+       216,
+       120
+      ],
+      [
+       96,
+       48
+      ],
+      [
+       96,
+       168
+      ],
+      [
+       96,
+       120
+      ],
+      [
+       216,
+       72
+      ],
+      [
+       66,
+       144
+      ],
+      [
+       276,
+       72
+      ],
+      [
+       186,
+       192
+      ],
+      [
+       216,
+       48
+      ],
+      [
+       126,
+       48
+      ],
+      [
+       216,
+       168
+      ],
+      [
+       186,
+       72
+      ],
+      [
+       66,
+       72
+      ],
+      [
+       66,
+       120
+      ],
+      [
+       276,
+       96
+      ],
+      [
+       246,
+       72
+      ]
+     ],
+     "n": 56,
+     "r": 8,
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "at": [
+      [
+       126,
+       120
+      ],
+      [
+       96,
+       72
+      ],
+      [
+       126,
+       96
+      ],
+      [
+       126,
+       144
+      ],
+      [
+       246,
+       48
+      ],
+      [
+       126,
+       192
+      ],
+      [
+       186,
+       48
+      ],
+      [
+       156,
+       72
+      ],
+      [
+       186,
+       96
+      ],
+      [
+       276,
+       48
+      ],
+      [
+       126,
+       168
+      ],
+      [
+       246,
+       120
+      ],
+      [
+       96,
+       144
+      ],
+      [
+       246,
+       144
+      ],
+      [
+       126,
+       72
+      ],
+      [
+       156,
+       96
+      ],
+      [
+       96,
+       96
+      ],
+      [
+       246,
+       192
+      ],
+      [
+       96,
+       192
+      ],
+      [
+       186,
+       120
+      ],
+      [
+       156,
+       120
+      ],
+      [
+       216,
+       96
+      ],
+      [
+       156,
+       48
+      ],
+      [
+       156,
+       144
+      ],
+      [
+       246,
+       168
+      ],
+      [
+       186,
+       168
+      ],
+      [
+       66,
+       96
+      ],
+      [
+       276,
+       168
+      ],
+      [
+       246,
+       96
+      ],
+      [
+       66,
+       48
+      ],
+      [
+       216,
+       144
+      ],
+      [
+       276,
+       192
+      ],
+      [
+       186,
+       144
+      ],
+      [
+       66,
+       192
+      ],
+      [
+       156,
+       168
+      ],
+      [
+       156,
+       192
+      ],
+      [
+       276,
+       144
+      ],
+      [
+       216,
+       192
+      ],
+      [
+       66,
+       168
+      ],
+      [
+       276,
+       120
+      ],
+      [
+       216,
+       120
+      ],
+      [
+       96,
+       48
+      ],
+      [
+       96,
+       168
+      ],
+      [
+       96,
+       120
+      ],
+      [
+       216,
+       72
+      ],
+      [
+       66,
+       144
+      ],
+      [
+       276,
+       72
+      ],
+      [
+       186,
+       192
+      ],
+      [
+       216,
+       48
+      ],
+      [
+       126,
+       48
+      ],
+      [
+       216,
+       168
+      ],
+      [
+       186,
+       72
+      ],
+      [
+       66,
+       72
+      ],
+      [
+       66,
+       120
+      ],
+      [
+       276,
+       96
+      ],
+      [
+       246,
+       72
+      ]
+     ],
+     "n": 56,
+     "r": 8.5,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "at the start: all of them",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "An unstable atom will one day spit out a bit of itself and change into something calmer. That's **radioactive decay**."
+    },
+    {
+     "md": "Nobody can say when a given atom will go. But in a crowd, it's as regular as clockwork: in 8 days, **half** of the iodine is gone.",
+     "set": {
+      "n": {
+       "n": 28
+      },
+      "t": {
+       "text": "8 days: half left"
+      }
+     }
+    },
+    {
+     "md": "In the next 8 days, half of **what's left**. Not the rest. This time is the **half-life**.",
+     "set": {
+      "n": {
+       "n": 14
+      },
+      "t": {
+       "text": "16 days: a quarter left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "type": "input",
+   "prompt": "A sample reads **{=c} clicks** a second. Its half-life is 8 days. What does it read after **{=8*n} days**?",
+   "answer": "=c/2^n",
+   "explain": "{=8*n} days is {=n} half-lives. Halve {=c} that many times.",
+   "vars": {
+    "c": [
+     800,
+     1600,
+     400
+    ],
+    "n": [
+     2,
+     3
+    ]
+   },
+   "unit": "clicks"
+  },
+  {
+   "id": "room1",
+   "type": "input",
+   "prompt": "The lab reads 800, and it must fall to 100. The half-life is 8 days. How many days must you wait?",
+   "answer": 24,
+   "explain": "800 → 400 → 200 → 100: three half-lives, 3 × 8.",
+   "unit": "days",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "That's the number of half-lives. Each is 8 days."
+    },
+    {
+     "answer": 56,
+     "feedback": "It isn't a steady drop. Each 8 days halves it."
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "type": "scene",
+   "title": "Short and fierce, long and faint",
+   "alt": "Half-lives: iodine 8 days, cesium 30 years, plutonium 24,000 years, uranium 4.5 billion years.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 20,
+     "y": 62,
+     "text": "iodine-131",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 140,
+     "y": 62,
+     "text": "8 days",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "u0",
+     "shape": "text",
+     "x": 320,
+     "y": 62,
+     "text": "fierce",
+     "size": 15,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 20,
+     "y": 106,
+     "text": "cesium-137",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 140,
+     "y": 106,
+     "text": "30 years",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "u1",
+     "shape": "text",
+     "x": 320,
+     "y": 106,
+     "text": "strong",
+     "size": 15,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 20,
+     "y": 150,
+     "text": "plutonium-239",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 140,
+     "y": 150,
+     "text": "24,000 years",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "u2",
+     "shape": "text",
+     "x": 320,
+     "y": 150,
+     "text": "weaker",
+     "size": 15,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 20,
+     "y": 194,
+     "text": "uranium-238",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 140,
+     "y": 194,
+     "text": "4.5 billion years",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "u3",
+     "shape": "text",
+     "x": 320,
+     "y": 194,
+     "text": "faint",
+     "size": 15,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "for the same number of atoms",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **long** half-life sounds scary, but it means the atoms go off **slowly**. Atom for atom, the short-lived ones are the fierce ones, and they're soon gone."
+    },
+    {
+     "md": "The awkward ones are in between, like cesium: strong enough to harm and around for a lifetime. After ten half-lives, about a **thousandth** is left."
+    }
+   ]
+  },
+  {
+   "id": "ray",
+   "type": "scene",
+   "title": "Three kinds, three shields",
+   "alt": "Alpha rays are stopped by paper, beta by metal foil, gamma only by thick lead or concrete.",
+   "items": [
+    {
+     "id": "w130",
+     "shape": "path",
+     "d": "M132 40H133Q135 40 135 42V188Q135 190 133 190H132Q130 190 130 188V42Q130 40 132 40Z",
+     "color": "white"
+    },
+    {
+     "id": "n130",
+     "shape": "text",
+     "x": 132.5,
+     "y": 210,
+     "text": "paper",
+     "size": 14
+    },
+    {
+     "id": "w200",
+     "shape": "path",
+     "d": "M202 40H207Q209 40 209 42V188Q209 190 207 190H202Q200 190 200 188V42Q200 40 202 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "n200",
+     "shape": "text",
+     "x": 204.5,
+     "y": 210,
+     "text": "foil",
+     "size": 14
+    },
+    {
+     "id": "w270",
+     "shape": "path",
+     "d": "M272 40H298Q300 40 300 42V188Q300 190 298 190H272Q270 190 270 188V42Q270 40 272 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "n270",
+     "shape": "text",
+     "x": 285,
+     "y": 210,
+     "text": "lead",
+     "size": 14
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 20,
+     "y": 70,
+     "text": "alpha",
+     "size": 15,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "r0",
+     "shape": "arrow",
+     "x": 74,
+     "y": 65,
+     "to": [
+      50,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 20,
+     "y": 116,
+     "text": "beta",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "r1",
+     "shape": "arrow",
+     "x": 74,
+     "y": 111,
+     "to": [
+      120,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 20,
+     "y": 162,
+     "text": "gamma",
+     "size": 15,
+     "color": "lav",
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "arrow",
+     "x": 74,
+     "y": 157,
+     "to": [
+      212,
+      0
+     ],
+     "color": "lav"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "What comes out differs. **Alpha** is a heavy lump, stopped by paper or your skin. **Beta** is a fast electron, stopped by foil. **Gamma** is light, stopped only by thick lead or concrete."
+    },
+    {
+     "md": "So to stay safe, use **time, distance and shielding**: be quick, stand back, put something heavy between. Twice as far is a quarter of the dose.",
+     "set": {
+      "t": {
+       "text": "twice as far: a quarter"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "type": "input",
+   "prompt": "At 1 meter you'd get **{=d} units** of radiation an hour. How much at **{=k} meters**?",
+   "answer": "=d/(k*k)",
+   "explain": "{=k} times as far spreads it over {=k} × {=k} = {=k*k} times the area.",
+   "vars": {
+    "d": [
+     3600
+    ],
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "units",
+   "mistakes": [
+    {
+     "answer": "=d/k",
+     "feedback": "It spreads in two directions, so divide by {=k} twice."
+    }
+   ]
+  },
+  {
+   "id": "swallow",
+   "type": "choice",
+   "prompt": "Why is an alpha source harmless on your palm but deadly if swallowed?",
+   "options": [
+    "Your dead outer skin stops it, your insides can't",
+    "Your stomach acid makes it far more radioactive",
+    "Your body heat makes it shoot out a lot faster"
+   ],
+   "answer": 0,
+   "explain": "Alpha dumps all its energy in a hair's width of living tissue. That's why radon gas in basements matters.",
+   "feedback": [
+    null,
+    "Chemistry can't change a nucleus.",
+    "Warmth does nothing to a nucleus."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In each {{half-life}}, half of what's {{left}} decays. Safety is time, {{distance}} and shielding.",
+   "distractors": [
+    "week",
+    "gone",
+    "washing"
+   ],
+   "explain": "Ten half-lives leave about a thousandth.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does radioactive waste need so long, when iodine is gone in months?",
+   "options": [
+    "Some of it has half-lives of many centuries",
+    "Some of it grows stronger as the years pass",
+    "Some of it can turn back into fresh uranium"
+   ],
+   "answer": 0,
+   "explain": "Fuel rods hold a whole mix, from days to tens of thousands of years.",
+   "feedback": [
+    null,
+    "It only ever fades.",
+    "It doesn't go back."
+   ],
+   "review": false,
+   "label": "Back to the sealed door"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Half-life 2 hours. You start with 80 units. How many after 6 hours?",
+   "answer": 10,
+   "explain": "80, 40, 20, 10.",
+   "unit": "units",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "After two half-lives, all of it is gone.",
+   "answer": false,
+   "explain": "A quarter is left.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Can you make something less radioactive by heating it?",
+   "options": [
+    "No, nothing chemical reaches the nucleus",
+    "Yes, if you get it hot enough to melt it",
+    "Yes, but only if it is under high pressure"
+   ],
+   "answer": 0,
+   "explain": "Only time, or another nuclear reaction.",
+   "feedback": [
+    null,
+    "The atoms melt together, still unstable.",
+    "Pressure doesn't reach it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Nurses step behind a wall during an X-ray, though patients don't. Why?",
+   "options": [
+    "They would get it many times each day",
+    "They are much more sensitive to X-rays",
+    "They would blur the picture by moving"
+   ],
+   "answer": 0,
+   "explain": "One chest X-ray is about as much as a couple of long flights. Thousands add up.",
+   "feedback": [
+    null,
+    "Same bodies.",
+    "They're out of the picture."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "The best material to stop gamma rays is…",
+   "options": [
+    "thick lead",
+    "thin foil",
+    "heavy paper"
+   ],
+   "answer": 0,
+   "explain": "Lots of heavy atoms in the way.",
+   "feedback": [
+    null,
+    "Stops beta.",
+    "Stops alpha."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A sample drops from 1,000 to 125 in 30 days. How long is its half-life, in days?",
+   "answer": 10,
+   "explain": "Three halvings in 30 days.",
+   "unit": "days",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

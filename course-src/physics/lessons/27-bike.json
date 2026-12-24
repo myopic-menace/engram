@@ -1,0 +1,732 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hill",
+   "type": "scene",
+   "title": "Which gear?",
+   "alt": "A cyclist at the bottom of a steep hill.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M14 214L326 214L326 90L180 200Z",
+     "color": "slate"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 60,
+     "y": 192,
+     "d": "M-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "w1s",
+     "shape": "path",
+     "x": 60,
+     "y": 192,
+     "d": "M0 0L17 0M0 0L5.3 16.2M0 0L-13.8 10M0 0L-13.8 -10M0 0L5.3 -16.2",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 120,
+     "y": 192,
+     "d": "M-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "w2s",
+     "shape": "path",
+     "x": 120,
+     "y": 192,
+     "d": "M0 0L17 0M0 0L5.3 16.2M0 0L-13.8 10M0 0L-13.8 -10M0 0L5.3 -16.2",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "fr",
+     "shape": "path",
+     "d": "M60 192L84 158H110L120 192M84 158L96 192H60M96 192L110 158",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "d": "M89 118a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM91 128H97Q106 128 106 137V149Q106 158 97 158H91Q82 158 82 149V137Q82 128 91 128Z",
+     "color": "sand"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "low gear or high gear?",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A steep hill ahead. You click the shifter until pedaling feels easy, almost too easy."
+    },
+    {
+     "md": "Why does a different gear make the same hill feel lighter?"
+    }
+   ]
+  },
+  {
+   "id": "mesh",
+   "type": "scene",
+   "title": "Teeth have to match",
+   "alt": "A small gear with 10 teeth turning a big one with 20. The small one turns twice for each turn of the big one.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 130,
+     "d": "M35.4 -6.3L42.8 -4.3L42.8 4.3L35.4 6.3L32.4 15.7L37.1 21.7L32.1 28.6L25 25.9L16.9 31.8L17.3 39.4L9.1 42L5 35.7L-5 35.7L-9.1 42L-17.3 39.4L-16.9 31.8L-25 25.9L-32.1 28.6L-37.1 21.7L-32.4 15.7L-35.4 6.3L-42.8 4.3L-42.8 -4.3L-35.4 -6.3L-32.4 -15.7L-37.1 -21.7L-32.1 -28.6L-25 -25.9L-16.9 -31.8L-17.3 -39.4L-9.1 -42L-5 -35.7L5 -35.7L9.1 -42L17.3 -39.4L16.9 -31.8L25 -25.9L32.1 -28.6L37.1 -21.7L32.4 -15.7Z",
+     "color": "mint"
+    },
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 100,
+     "y": 130,
+     "r": 5.8,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 216,
+     "y": 130,
+     "d": "M75.7 -6.7L82.9 -4.2L82.9 4.2L75.7 6.7L74.1 17L80.1 21.6L77.5 29.6L69.9 29.7L65.2 39.1L69.5 45.4L64.6 52.1L57.3 49.9L49.9 57.3L52.1 64.6L45.4 69.5L39.1 65.2L29.7 69.9L29.6 77.5L21.6 80.1L17 74.1L6.7 75.7L4.2 82.9L-4.2 82.9L-6.7 75.7L-17 74.1L-21.6 80.1L-29.6 77.5L-29.7 69.9L-39.1 65.2L-45.4 69.5L-52.1 64.6L-49.9 57.3L-57.3 49.9L-64.6 52.1L-69.5 45.4L-65.2 39.1L-69.9 29.7L-77.5 29.6L-80.1 21.6L-74.1 17L-75.7 6.7L-82.9 4.2L-82.9 -4.2L-75.7 -6.7L-74.1 -17L-80.1 -21.6L-77.5 -29.6L-69.9 -29.7L-65.2 -39.1L-69.5 -45.4L-64.6 -52.1L-57.3 -49.9L-49.9 -57.3L-52.1 -64.6L-45.4 -69.5L-39.1 -65.2L-29.7 -69.9L-29.6 -77.5L-21.6 -80.1L-17 -74.1L-6.7 -75.7L-4.2 -82.9L4.2 -82.9L6.7 -75.7L17 -74.1L21.6 -80.1L29.6 -77.5L29.7 -69.9L39.1 -65.2L45.4 -69.5L52.1 -64.6L49.9 -57.3L57.3 -49.9L64.6 -52.1L69.5 -45.4L65.2 -39.1L69.9 -29.7L77.5 -29.6L80.1 -21.6L74.1 -17Z",
+     "color": "sky",
+     "rot": 9
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 216,
+     "y": 130,
+     "r": 12.2,
+     "color": "ink"
+    },
+    {
+     "id": "ma",
+     "shape": "path",
+     "x": 100,
+     "y": 130,
+     "d": "M0 -22V-32",
+     "color": "ink",
+     "line": 4
+    },
+    {
+     "id": "mb",
+     "shape": "path",
+     "x": 216,
+     "y": 130,
+     "d": "M0 -52V-70",
+     "color": "ink",
+     "line": 4
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "10 teeth",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 216,
+     "y": 244,
+     "text": "20 teeth",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 92,
+     "y": 36,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two gears whose teeth fit together. For every tooth that passes on one, one passes on the other."
+    },
+    {
+     "md": "Turn the small one once: 10 teeth go by. The big one has 20, so it turns just **half** a turn.",
+     "set": {
+      "a": {
+       "rot": 360
+      },
+      "ma": {
+       "rot": 360
+      },
+      "b": {
+       "rot": -171
+      },
+      "mb": {
+       "rot": -180
+      },
+      "t": {
+       "text": "1 turn → ½ turn"
+      }
+     }
+    },
+    {
+     "md": "Slower, but not weaker. The big gear's teeth are pushed at a **longer arm**, so its torque is **double**.",
+     "set": {
+      "t": {
+       "text": "half speed, 2× torque"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "turns",
+   "type": "input",
+   "prompt": "A gear with **{=t} teeth** drives one with **{=t*k} teeth**. The first turns **{=k*n} times**. How many times does the second turn?",
+   "answer": "=n",
+   "explain": "It has {=k} times the teeth, so it turns 1/{=k} as often: {=k*n} ÷ {=k} = {=n}.",
+   "vars": {
+    "t": [
+     10,
+     12,
+     20
+    ],
+    "k": [
+     2,
+     3,
+     4
+    ],
+    "n": [
+     2,
+     5,
+     10
+    ]
+   },
+   "unit": "turns",
+   "mistakes": [
+    {
+     "answer": "=k*k*n",
+     "feedback": "The bigger gear turns slower, not faster."
+    }
+   ]
+  },
+  {
+   "id": "tq",
+   "type": "input",
+   "prompt": "The small gear carries **{=q} N·m** and drives a gear with **3 times** the teeth. What torque does the big one deliver?",
+   "answer": "=3*q",
+   "explain": "A third of the speed, 3 times the torque: {=3*q}.",
+   "vars": {
+    "q": [
+     10,
+     20,
+     50
+    ]
+   },
+   "unit": "N·m"
+  },
+  {
+   "id": "chain",
+   "type": "scene",
+   "title": "On a bike",
+   "alt": "A chain joins the front ring to a rear sprocket. With a small rear sprocket each pedal turn moves the wheel 4 turns; with a big one, 1 turn.",
+   "items": [
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 96,
+     "y": 130,
+     "d": "M39.9 -2.9L47 -2L47 2L39.9 2.9L39.3 7.5L45.9 10.3L44.8 14.1L37.8 13.2L36 17.4L41.7 21.8L39.7 25.2L33.1 22.5L30.3 26.1L34.6 31.8L31.8 34.6L26.1 30.3L22.5 33.1L25.2 39.7L21.8 41.7L17.4 36L13.2 37.8L14.1 44.8L10.3 45.9L7.5 39.3L2.9 39.9L2 47L-2 47L-2.9 39.9L-7.5 39.3L-10.3 45.9L-14.1 44.8L-13.2 37.8L-17.4 36L-21.8 41.7L-25.2 39.7L-22.5 33.1L-26.1 30.3L-31.8 34.6L-34.6 31.8L-30.3 26.1L-33.1 22.5L-39.7 25.2L-41.7 21.8L-36 17.4L-37.8 13.2L-44.8 14.1L-45.9 10.3L-39.3 7.5L-39.9 2.9L-47 2L-47 -2L-39.9 -2.9L-39.3 -7.5L-45.9 -10.3L-44.8 -14.1L-37.8 -13.2L-36 -17.4L-41.7 -21.8L-39.7 -25.2L-33.1 -22.5L-30.3 -26.1L-34.6 -31.8L-31.8 -34.6L-26.1 -30.3L-22.5 -33.1L-25.2 -39.7L-21.8 -41.7L-17.4 -36L-13.2 -37.8L-14.1 -44.8L-10.3 -45.9L-7.5 -39.3L-2.9 -39.9L-2 -47L2 -47L2.9 -39.9L7.5 -39.3L10.3 -45.9L14.1 -44.8L13.2 -37.8L17.4 -36L21.8 -41.7L25.2 -39.7L22.5 -33.1L26.1 -30.3L31.8 -34.6L34.6 -31.8L30.3 -26.1L33.1 -22.5L39.7 -25.2L41.7 -21.8L36 -17.4L37.8 -13.2L44.8 -14.1L45.9 -10.3L39.3 -7.5Z",
+     "color": "mint",
+     "s": 1
+    },
+    {
+     "id": "fh",
+     "shape": "ball",
+     "x": 96,
+     "y": 130,
+     "r": 6.4,
+     "color": "ink"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 250,
+     "y": 130,
+     "d": "M7.8 -1.7L14.9 -1.9L14.9 1.9L7.8 1.7L6.8 4.3L11.9 9.2L9.2 11.9L4.3 6.8L1.7 7.8L1.9 14.9L-1.9 14.9L-1.7 7.8L-4.3 6.8L-9.2 11.9L-11.9 9.2L-6.8 4.3L-7.8 1.7L-14.9 1.9L-14.9 -1.9L-7.8 -1.7L-6.8 -4.3L-11.9 -9.2L-9.2 -11.9L-4.3 -6.8L-1.7 -7.8L-1.9 -14.9L1.9 -14.9L1.7 -7.8L4.3 -6.8L9.2 -11.9L11.9 -9.2L6.8 -4.3Z",
+     "color": "sky"
+    },
+    {
+     "id": "sh",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 3,
+     "color": "ink"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 250,
+     "y": 130,
+     "d": "M39.9 -2.9L47 -2L47 2L39.9 2.9L39.3 7.5L45.9 10.3L44.8 14.1L37.8 13.2L36 17.4L41.7 21.8L39.7 25.2L33.1 22.5L30.3 26.1L34.6 31.8L31.8 34.6L26.1 30.3L22.5 33.1L25.2 39.7L21.8 41.7L17.4 36L13.2 37.8L14.1 44.8L10.3 45.9L7.5 39.3L2.9 39.9L2 47L-2 47L-2.9 39.9L-7.5 39.3L-10.3 45.9L-14.1 44.8L-13.2 37.8L-17.4 36L-21.8 41.7L-25.2 39.7L-22.5 33.1L-26.1 30.3L-31.8 34.6L-34.6 31.8L-30.3 26.1L-33.1 22.5L-39.7 25.2L-41.7 21.8L-36 17.4L-37.8 13.2L-44.8 14.1L-45.9 10.3L-39.3 7.5L-39.9 2.9L-47 2L-47 -2L-39.9 -2.9L-39.3 -7.5L-45.9 -10.3L-44.8 -14.1L-37.8 -13.2L-36 -17.4L-41.7 -21.8L-39.7 -25.2L-33.1 -22.5L-30.3 -26.1L-34.6 -31.8L-31.8 -34.6L-26.1 -30.3L-22.5 -33.1L-25.2 -39.7L-21.8 -41.7L-17.4 -36L-13.2 -37.8L-14.1 -44.8L-10.3 -45.9L-7.5 -39.3L-2.9 -39.9L-2 -47L2 -47L2.9 -39.9L7.5 -39.3L10.3 -45.9L14.1 -44.8L13.2 -37.8L17.4 -36L21.8 -41.7L25.2 -39.7L22.5 -33.1L26.1 -30.3L31.8 -34.6L34.6 -31.8L30.3 -26.1L33.1 -22.5L39.7 -25.2L41.7 -21.8L36 -17.4L37.8 -13.2L44.8 -14.1L45.9 -10.3L39.3 -7.5Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "lh",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 6.4,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M96 85L250 116M96 175L250 144",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M96 85L250 82M96 175L250 178",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ft",
+     "shape": "text",
+     "x": 96,
+     "y": 206,
+     "text": "pedals",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 250,
+     "y": 206,
+     "text": "back wheel",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "high gear: 1 turn → 4 turns",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On a bike a chain joins the gears. **High gear**: a small sprocket at the back. One turn of the pedals spins the wheel about 4 times. Fast, but hard to push."
+    },
+    {
+     "md": "**Low gear**: a big sprocket at the back. One turn of the pedals, one turn of the wheel. Four times the torque at the wheel.",
+     "set": {
+      "s": {
+       "o": 0
+      },
+      "sh": {
+       "o": 0
+      },
+      "c1": {
+       "o": 0
+      },
+      "l": {
+       "o": 1
+      },
+      "lh": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "t": {
+       "text": "low gear: 1 turn → 1 turn"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "type": "choice",
+   "prompt": "Your car is stopped at a light. Why does it start in first gear?",
+   "options": [
+    "Low gear gives the wheels the most torque",
+    "Low gear spins the wheels the fastest",
+    "Low gear burns the least amount of gas"
+   ],
+   "answer": 0,
+   "explain": "Getting going needs push. Speed comes later, in the higher gears.",
+   "feedback": [
+    null,
+    "It spins them slowest.",
+    "It uses plenty. It's about push."
+   ]
+  },
+  {
+   "id": "trade2",
+   "type": "choice",
+   "prompt": "In low gear you climb the hill with less force on the pedals. What do you pay?",
+   "options": [
+    "More turns of the pedals",
+    "More energy per meter up",
+    "More weight on the wheels"
+   ],
+   "answer": 0,
+   "explain": "Same work, spread over more pedaling.",
+   "feedback": [
+    null,
+    "The climb takes the same energy.",
+    "Your weight hasn't changed."
+   ]
+  },
+  {
+   "id": "train",
+   "type": "scene",
+   "title": "Gears in a row",
+   "alt": "Three pairs of gears, each one to ten, turn a fast weak motor into a slow strong one: a thousand to one.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 40,
+     "y": 130,
+     "d": "M9.8 -2.2L16.9 -2.1L16.9 2.1L9.8 2.2L8.4 5.4L13.4 10.4L10.4 13.4L5.4 8.4L2.2 9.8L2.1 16.9L-2.1 16.9L-2.2 9.8L-5.4 8.4L-10.4 13.4L-13.4 10.4L-8.4 5.4L-9.8 2.2L-16.9 2.1L-16.9 -2.1L-9.8 -2.2L-8.4 -5.4L-13.4 -10.4L-10.4 -13.4L-5.4 -8.4L-2.2 -9.8L-2.1 -16.9L2.1 -16.9L2.2 -9.8L5.4 -8.4L10.4 -13.4L13.4 -10.4L8.4 -5.4Z",
+     "color": "mint"
+    },
+    {
+     "id": "s0h",
+     "shape": "ball",
+     "x": 40,
+     "y": 130,
+     "r": 3,
+     "color": "ink"
+    },
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 82,
+     "y": 130,
+     "d": "M26.9 -2.6L33.9 -1.9L33.9 1.9L26.9 2.6L26.2 6.7L32.5 9.8L31.3 13.4L24.3 11.7L22.3 15.3L27.2 20.4L24.8 23.3L18.9 19.3L15.7 22L18.6 28.4L15.3 30.3L11.2 24.6L7.3 26L7.8 33.1L4 33.8L2.1 26.9L-2.1 26.9L-4 33.8L-7.8 33.1L-7.3 26L-11.2 24.6L-15.3 30.3L-18.6 28.4L-15.7 22L-18.9 19.3L-24.8 23.3L-27.2 20.4L-22.3 15.3L-24.3 11.7L-31.3 13.4L-32.5 9.8L-26.2 6.7L-26.9 2.6L-33.9 1.9L-33.9 -1.9L-26.9 -2.6L-26.2 -6.7L-32.5 -9.8L-31.3 -13.4L-24.3 -11.7L-22.3 -15.3L-27.2 -20.4L-24.8 -23.3L-18.9 -19.3L-15.7 -22L-18.6 -28.4L-15.3 -30.3L-11.2 -24.6L-7.3 -26L-7.8 -33.1L-4 -33.8L-2.1 -26.9L2.1 -26.9L4 -33.8L7.8 -33.1L7.3 -26L11.2 -24.6L15.3 -30.3L18.6 -28.4L15.7 -22L18.9 -19.3L24.8 -23.3L27.2 -20.4L22.3 -15.3L24.3 -11.7L31.3 -13.4L32.5 -9.8L26.2 -6.7Z",
+     "color": "sky"
+    },
+    {
+     "id": "l0h",
+     "shape": "ball",
+     "x": 82,
+     "y": 130,
+     "r": 4.3,
+     "color": "ink"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 62,
+     "y": 196,
+     "text": "÷ 10",
+     "size": 15
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 136,
+     "y": 130,
+     "d": "M9.8 -2.2L16.9 -2.1L16.9 2.1L9.8 2.2L8.4 5.4L13.4 10.4L10.4 13.4L5.4 8.4L2.2 9.8L2.1 16.9L-2.1 16.9L-2.2 9.8L-5.4 8.4L-10.4 13.4L-13.4 10.4L-8.4 5.4L-9.8 2.2L-16.9 2.1L-16.9 -2.1L-9.8 -2.2L-8.4 -5.4L-13.4 -10.4L-10.4 -13.4L-5.4 -8.4L-2.2 -9.8L-2.1 -16.9L2.1 -16.9L2.2 -9.8L5.4 -8.4L10.4 -13.4L13.4 -10.4L8.4 -5.4Z",
+     "color": "mint"
+    },
+    {
+     "id": "s1h",
+     "shape": "ball",
+     "x": 136,
+     "y": 130,
+     "r": 3,
+     "color": "ink"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 178,
+     "y": 130,
+     "d": "M26.9 -2.6L33.9 -1.9L33.9 1.9L26.9 2.6L26.2 6.7L32.5 9.8L31.3 13.4L24.3 11.7L22.3 15.3L27.2 20.4L24.8 23.3L18.9 19.3L15.7 22L18.6 28.4L15.3 30.3L11.2 24.6L7.3 26L7.8 33.1L4 33.8L2.1 26.9L-2.1 26.9L-4 33.8L-7.8 33.1L-7.3 26L-11.2 24.6L-15.3 30.3L-18.6 28.4L-15.7 22L-18.9 19.3L-24.8 23.3L-27.2 20.4L-22.3 15.3L-24.3 11.7L-31.3 13.4L-32.5 9.8L-26.2 6.7L-26.9 2.6L-33.9 1.9L-33.9 -1.9L-26.9 -2.6L-26.2 -6.7L-32.5 -9.8L-31.3 -13.4L-24.3 -11.7L-22.3 -15.3L-27.2 -20.4L-24.8 -23.3L-18.9 -19.3L-15.7 -22L-18.6 -28.4L-15.3 -30.3L-11.2 -24.6L-7.3 -26L-7.8 -33.1L-4 -33.8L-2.1 -26.9L2.1 -26.9L4 -33.8L7.8 -33.1L7.3 -26L11.2 -24.6L15.3 -30.3L18.6 -28.4L15.7 -22L18.9 -19.3L24.8 -23.3L27.2 -20.4L22.3 -15.3L24.3 -11.7L31.3 -13.4L32.5 -9.8L26.2 -6.7Z",
+     "color": "sky"
+    },
+    {
+     "id": "l1h",
+     "shape": "ball",
+     "x": 178,
+     "y": 130,
+     "r": 4.3,
+     "color": "ink"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 158,
+     "y": 196,
+     "text": "÷ 10",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 232,
+     "y": 130,
+     "d": "M9.8 -2.2L16.9 -2.1L16.9 2.1L9.8 2.2L8.4 5.4L13.4 10.4L10.4 13.4L5.4 8.4L2.2 9.8L2.1 16.9L-2.1 16.9L-2.2 9.8L-5.4 8.4L-10.4 13.4L-13.4 10.4L-8.4 5.4L-9.8 2.2L-16.9 2.1L-16.9 -2.1L-9.8 -2.2L-8.4 -5.4L-13.4 -10.4L-10.4 -13.4L-5.4 -8.4L-2.2 -9.8L-2.1 -16.9L2.1 -16.9L2.2 -9.8L5.4 -8.4L10.4 -13.4L13.4 -10.4L8.4 -5.4Z",
+     "color": "mint"
+    },
+    {
+     "id": "s2h",
+     "shape": "ball",
+     "x": 232,
+     "y": 130,
+     "r": 3,
+     "color": "ink"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 274,
+     "y": 130,
+     "d": "M26.9 -2.6L33.9 -1.9L33.9 1.9L26.9 2.6L26.2 6.7L32.5 9.8L31.3 13.4L24.3 11.7L22.3 15.3L27.2 20.4L24.8 23.3L18.9 19.3L15.7 22L18.6 28.4L15.3 30.3L11.2 24.6L7.3 26L7.8 33.1L4 33.8L2.1 26.9L-2.1 26.9L-4 33.8L-7.8 33.1L-7.3 26L-11.2 24.6L-15.3 30.3L-18.6 28.4L-15.7 22L-18.9 19.3L-24.8 23.3L-27.2 20.4L-22.3 15.3L-24.3 11.7L-31.3 13.4L-32.5 9.8L-26.2 6.7L-26.9 2.6L-33.9 1.9L-33.9 -1.9L-26.9 -2.6L-26.2 -6.7L-32.5 -9.8L-31.3 -13.4L-24.3 -11.7L-22.3 -15.3L-27.2 -20.4L-24.8 -23.3L-18.9 -19.3L-15.7 -22L-18.6 -28.4L-15.3 -30.3L-11.2 -24.6L-7.3 -26L-7.8 -33.1L-4 -33.8L-2.1 -26.9L2.1 -26.9L4 -33.8L7.8 -33.1L7.3 -26L11.2 -24.6L15.3 -30.3L18.6 -28.4L15.7 -22L18.9 -19.3L24.8 -23.3L27.2 -20.4L22.3 -15.3L24.3 -11.7L31.3 -13.4L32.5 -9.8L26.2 -6.7Z",
+     "color": "sky"
+    },
+    {
+     "id": "l2h",
+     "shape": "ball",
+     "x": 274,
+     "y": 130,
+     "r": 4.3,
+     "color": "ink"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 254,
+     "y": 196,
+     "text": "÷ 10",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "motor: 3,000 turns a minute",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A small electric motor spins fast but weakly. One pair of gears can slow it 10 times, for 10 times the torque.",
+     "set": {
+      "u": {
+       "text": "300 a minute, 10 × the torque"
+      }
+     }
+    },
+    {
+     "md": "Put three pairs in a row and they multiply: 10 × 10 × 10 = **1,000**. A toy-sized motor can now lift a garage door.",
+     "set": {
+      "x1": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "u": {
+       "text": "3 a minute, 1,000 × the torque"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "train-q",
+   "type": "input",
+   "prompt": "Two gear pairs in a row slow things down **{=a} times** and **{=b} times**. How many times slower is the last gear than the first?",
+   "answer": "=a*b",
+   "explain": "Ratios multiply: {=a} × {=b} = {=a*b}.",
+   "vars": {
+    "a": [
+     3,
+     4,
+     5
+    ],
+    "b": [
+     2,
+     10
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=a+b",
+     "feedback": "Each pair slows what the one before gives it, so multiply."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A gear with twice the teeth turns {{half}} as fast with {{twice}} the torque. Pairs in a row {{multiply}}.",
+   "distractors": [
+    "add",
+    "equal"
+   ],
+   "explain": "Speed traded for torque. The power stays the same, less friction.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does low gear make the hill feel lighter?",
+   "options": [
+    "Each pedal turn carries you a shorter way",
+    "The bike weighs less in a low gear",
+    "The gears add some energy of their own"
+   ],
+   "answer": 0,
+   "explain": "Less distance per turn, so less force per push.",
+   "feedback": [
+    null,
+    "Nothing about its weight changes.",
+    "All the energy comes from your legs."
+   ],
+   "review": false,
+   "label": "Back to the hill"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 12-tooth gear drives a 48-tooth gear. How many turns of the small one give one turn of the big one?",
+   "answer": 4,
+   "explain": "48 ÷ 12 = 4.",
+   "unit": "turns",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "An electric screwdriver turns slowly but powerfully. Inside there's…",
+   "options": [
+    "a fast motor and gears to slow it",
+    "a slow motor and a heavy battery",
+    "a fast motor and a strong spring"
+   ],
+   "answer": 0,
+   "explain": "Small motors like to spin fast. Gears swap that for torque.",
+   "feedback": [
+    null,
+    "A slow, strong motor would be big and heavy.",
+    "A spring would soon run down."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Gears can give you more torque and more speed at the same time.",
+   "answer": false,
+   "explain": "That would be more power from nowhere.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "On a flat road with a tailwind, you want…",
+   "options": [
+    "a high gear",
+    "a low gear",
+    "no gear at all"
+   ],
+   "answer": 0,
+   "explain": "Little push is needed, so trade it for speed.",
+   "feedback": [
+    null,
+    "Your legs would spin wildly.",
+    "Without gears you'd still have one: whatever it's fixed at."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A clock's second hand turns 60 times as fast as the minute hand. Two gear pairs do it. One is 6 to 1. What's the other?",
+   "answer": 10,
+   "explain": "6 × 10 = 60.",
+   "unit": "to 1",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Two gears touch. One turns clockwise. The other turns…",
+   "options": [
+    "counterclockwise",
+    "clockwise too",
+    "whichever way it likes"
+   ],
+   "answer": 0,
+   "explain": "Where they meet, the teeth move the same way, so the wheels turn opposite ways.",
+   "feedback": [
+    null,
+    "Three in a row would bring it back to clockwise.",
+    "The teeth force it."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

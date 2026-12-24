@@ -1,0 +1,258 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "probe",
+   "type": "scene",
+   "title": "A robot beyond Jupiter",
+   "alt": "A space probe with a dish, far from a small sun.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 40,
+     "y": 50,
+     "r": 9,
+     "color": "amber"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M98.4 40a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM158.4 90a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM278.4 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM308.4 160a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM58.4 180a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM128.4 220a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM248.4 214a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM208.4 36a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z",
+     "color": "white"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M150 110Q190 60 230 110Z",
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M173 110H207Q212 110 212 115V149Q212 154 207 154H173Q168 154 168 149V115Q168 110 173 110Z",
+     "color": "sand"
+    },
+    {
+     "id": "bm",
+     "shape": "path",
+     "d": "M212 132H280",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M276 120H302Q306 120 306 124V140Q306 144 302 144H276Q272 144 272 140V124Q272 120 276 120Z",
+     "color": "coral"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "1.8 billion km from home",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're designing a probe to go far beyond Jupiter. Sunlight there is a hundred times weaker, and nobody can come to fix it."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "At Earth a panel makes 500 watts. Ten times as far from the sun, light is spread over 10 × 10 times the area. How many watts does the panel make there?",
+   "answer": 5,
+   "explain": "500 ÷ 100. So solar is out.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 50,
+     "feedback": "It spreads in two directions: divide by 10 twice."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "You power it with warm plutonium instead. Where does its heat come from?",
+   "options": [
+    "Its atoms decaying one by one",
+    "Its atoms burning very slowly",
+    "Its atoms joining into heavier ones"
+   ],
+   "answer": 0,
+   "explain": "Radioactive decay. No chain reaction, nothing to switch on, no moving parts.",
+   "feedback": [
+    null,
+    "There's no oxygen out there.",
+    "That's fusion."
+   ],
+   "pic": {
+    "scene": "probe",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "The plutonium's half-life is 88 years. The probe starts with 400 watts of heat. How many watts are left after 88 years?",
+   "answer": 200,
+   "explain": "Half.",
+   "unit": "watts"
+  },
+  {
+   "id": "m4",
+   "type": "choice",
+   "prompt": "Its rays are alpha. How much shielding do the electronics need against them?",
+   "options": [
+    "Hardly any, a thin casing stops them",
+    "A thick wall of lead on every side",
+    "A tank of water all around the core"
+   ],
+   "answer": 0,
+   "explain": "Alpha is stopped by paper. That's why this kind of plutonium was chosen.",
+   "feedback": [
+    null,
+    "Far too heavy, and it's for gamma.",
+    "Not for alpha."
+   ]
+  },
+  {
+   "id": "m5",
+   "type": "input",
+   "prompt": "At 1.8 billion km, a radio command takes 6,000 seconds to arrive. How many minutes is that?",
+   "answer": 100,
+   "explain": "6,000 ÷ 60. By the time it hears you, it's long past the rock.",
+   "unit": "minutes"
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "So how must it dodge trouble?",
+   "options": [
+    "Its own sensors and feedback loops",
+    "A pilot steering live from Earth",
+    "A faster kind of radio signal"
+   ],
+   "answer": 0,
+   "explain": "Measure, compare, correct, all on board.",
+   "feedback": [
+    null,
+    "A 200-minute round trip.",
+    "Nothing beats light."
+   ]
+  },
+  {
+   "id": "m7",
+   "type": "choice",
+   "prompt": "The probe's clock is compared with Earth's after a fast trip. Its clock shows…",
+   "options": [
+    "very slightly different time",
+    "exactly the same time, always",
+    "time running backward"
+   ],
+   "answer": 0,
+   "explain": "Speed and gravity both nudge it. Navigators correct for that.",
+   "feedback": [
+    null,
+    "Not once it has moved at high speed.",
+    "Never that."
+   ],
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "160 clicks a second, half-life 3 days. How many after 9 days?",
+   "answer": 20,
+   "explain": "160, 80, 40, 20.",
+   "unit": "clicks",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "What is lost when nuclei split or join?",
+   "options": [
+    "A little mass",
+    "A little charge",
+    "A little time"
+   ],
+   "answer": 0,
+   "explain": "It becomes energy: $E = mc^2$.",
+   "feedback": [
+    null,
+    "Charge is always kept.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A photon of which color can knock out an electron that green light just barely can't?",
+   "options": [
+    "Blue",
+    "Red",
+    "Infrared"
+   ],
+   "answer": 0,
+   "explain": "More energy per packet.",
+   "feedback": [
+    null,
+    "Less than green.",
+    "Less still."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "Fusion plants would need a chain reaction like fission plants do.",
+   "answer": false,
+   "explain": "They need heat and tight holding. Lose either, and it stops.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Three times as far from a source, the dose of 90 units becomes how many?",
+   "answer": 10,
+   "explain": "90 ÷ 9.",
+   "unit": "units",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Which scan would you pick for a sprained ankle with a possible break?",
+   "options": [
+    "X-ray",
+    "MRI",
+    "Ultrasound"
+   ],
+   "answer": 0,
+   "explain": "Quick, cheap, and bone is what matters.",
+   "feedback": [
+    null,
+    "Later, if the ligaments are in doubt.",
+    "It can't see into bone."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

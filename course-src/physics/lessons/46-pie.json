@@ -1,0 +1,679 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "pie",
+   "type": "scene",
+   "title": "Same oven, same temperature",
+   "alt": "An apple pie from the oven: the crust is fine to bite, the filling burns.",
+   "items": [
+    {
+     "id": "cr",
+     "shape": "path",
+     "d": "M60 150Q170 70 280 150L262 176H78Z",
+     "color": "sand"
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M78 176H262L248 206H92Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 136,
+     "text": "crust",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 197,
+     "text": "filling",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "both at 180 °F",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A pie comes out of the oven and cools for a while. Crust and filling are now at the same temperature. You take a bite."
+    },
+    {
+     "md": "The crust is pleasant. The filling **burns** your tongue. How can two things at the same temperature be so different?",
+     "set": {
+      "u": {
+       "text": "ouch"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "jig",
+   "type": "scene",
+   "title": "What temperature is",
+   "alt": "Atoms jiggle a little in something cold, and a lot in something hot.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       90
+      ],
+      [
+       90,
+       90
+      ],
+      [
+       120,
+       90
+      ],
+      [
+       60,
+       120
+      ],
+      [
+       90,
+       120
+      ],
+      [
+       120,
+       120
+      ],
+      [
+       60,
+       150
+      ],
+      [
+       90,
+       150
+      ],
+      [
+       120,
+       150
+      ],
+      [
+       60,
+       180
+      ],
+      [
+       90,
+       180
+      ],
+      [
+       120,
+       180
+      ]
+     ],
+     "n": 12,
+     "r": 8,
+     "color": "sky"
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "at": [
+      [
+       225.2,
+       82.9
+      ],
+      [
+       258.1,
+       83.8
+      ],
+      [
+       282.2,
+       88.2
+      ],
+      [
+       237.5,
+       125.4
+      ],
+      [
+       264.8,
+       115
+      ],
+      [
+       290.7,
+       116
+      ],
+      [
+       224.1,
+       142.9
+      ],
+      [
+       254.9,
+       157.7
+      ],
+      [
+       295.9,
+       155.5
+      ],
+      [
+       235.4,
+       174.5
+      ],
+      [
+       256.6,
+       182.3
+      ],
+      [
+       294.2,
+       186.4
+      ]
+     ],
+     "n": 12,
+     "r": 8,
+     "color": "coral"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M71 90l5 0M49 90l-5 0M101 90l5 0M79 90l-5 0M131 90l5 0M109 90l-5 0M71 120l5 0M49 120l-5 0M101 120l5 0M79 120l-5 0M131 120l5 0M109 120l-5 0M71 150l5 0M49 150l-5 0M101 150l5 0M79 150l-5 0M131 150l5 0M109 150l-5 0M71 180l5 0M49 180l-5 0M101 180l5 0M79 180l-5 0M131 180l5 0M109 180l-5 0",
+     "color": "sky",
+     "line": 2,
+     "o": 0.7
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M234.2 76.9l9 -5M216.2 88.9l-9 5M267.1 77.8l9 -5M249.10000000000002 89.8l-9 5M291.2 82.2l9 -5M273.2 94.2l-9 5M246.5 119.4l9 -5M228.5 131.4l-9 5M273.8 109l9 -5M255.8 121l-9 5M299.7 110l9 -5M281.7 122l-9 5M233.1 136.9l9 -5M215.1 148.9l-9 5M263.9 151.7l9 -5M245.9 163.7l-9 5M304.9 149.5l9 -5M286.9 161.5l-9 5M244.4 168.5l9 -5M226.4 180.5l-9 5M265.6 176.3l9 -5M247.60000000000002 188.3l-9 5M303.2 180.4l9 -5M285.2 192.4l-9 5",
+     "color": "coral",
+     "line": 2.5,
+     "o": 0.9
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 50,
+     "text": "cold: slow jiggle",
+     "size": 15,
+     "color": "sky"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 260,
+     "y": 50,
+     "text": "hot: wild jiggle",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The atoms in everything are always jiggling. **Temperature** says how hard each one jiggles, on average."
+    },
+    {
+     "md": "**Heat** is energy on the move from hot to cold. How much energy a thing holds depends on its temperature **and** on how much stuff there is, and what kind.",
+     "set": {
+      "u": {
+       "text": "temperature is not the same as energy"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spark",
+   "type": "choice",
+   "prompt": "A sparkler's sparks are at 2,000 °F, yet they don't burn your hand. Why not?",
+   "options": [
+    "Each is tiny, so it holds little energy",
+    "Each is cooler than the skin it lands on",
+    "Each one bounces off before it touches"
+   ],
+   "answer": 0,
+   "explain": "Very hot, but hardly any stuff. A cup of tea is far cooler and far more dangerous.",
+   "feedback": [
+    null,
+    "They really are glowing hot.",
+    "They do touch you."
+   ]
+  },
+  {
+   "id": "spec",
+   "type": "scene",
+   "title": "Water is greedy",
+   "alt": "Energy to warm one kilogram by one degree Celsius: water 4,200 joules, wood 1,700, stone 800, iron 450.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 70,
+     "y": 76,
+     "text": "water",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M87 60H253.4Q258.4 60 258.4 65V77Q258.4 82 253.4 82H87Q82 82 82 77V65Q82 60 87 60Z",
+     "color": "sky"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 266.4,
+     "y": 76,
+     "text": "4,200 J",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 70,
+     "y": 116,
+     "text": "wood",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M87 100H148.4Q153.4 100 153.4 105V117Q153.4 122 148.4 122H87Q82 122 82 117V105Q82 100 87 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 161.4,
+     "y": 116,
+     "text": "1,700 J",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 70,
+     "y": 156,
+     "text": "stone",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M87 140H110.6Q115.6 140 115.6 145V157Q115.6 162 110.6 162H87Q82 162 82 157V145Q82 140 87 140Z",
+     "color": "slate"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 123.6,
+     "y": 156,
+     "text": "800 J",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 70,
+     "y": 196,
+     "text": "iron",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M87 180H95.9Q100.9 180 100.9 185V197Q100.9 202 95.9 202H87Q82 202 82 197V185Q82 180 87 180Z",
+     "color": "slate"
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 108.9,
+     "y": 196,
+     "text": "450 J",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "to warm 1 kg by 1 °C",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "How much energy does it take to warm a kilogram of something by one degree? For water, about **4,200 joules**."
+    },
+    {
+     "md": "Iron needs only a ninth of that. This number is called **specific heat**. Water's is higher than almost anything's: slow to warm, slow to cool, and full of energy when hot."
+    },
+    {
+     "md": "Pie filling is mostly water. Crust is mostly dry flour and air. Same temperature, but the filling has far more energy to hand to your tongue."
+    }
+   ]
+  },
+  {
+   "id": "kettle",
+   "type": "input",
+   "prompt": "Warming 1 kg of water by 1 °C takes about 4 kJ. How many kJ to warm **{=m} kg** by **{=t} °C**?",
+   "answer": "=4*m*t",
+   "explain": "4 × {=m} × {=t} = {=4*m*t}.",
+   "vars": {
+    "m": [
+     2,
+     3,
+     5
+    ],
+    "t": [
+     10,
+     20,
+     50
+    ]
+   },
+   "unit": "kJ",
+   "mistakes": [
+    {
+     "answer": "=4*t",
+     "feedback": "That's for one kilogram."
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "type": "choice",
+   "prompt": "Why are winters milder on the coast than far inland?",
+   "options": [
+    "The sea holds a lot of heat and gives it back",
+    "The sea makes its own heat from its waves",
+    "The sea is closer to the sun than the land"
+   ],
+   "answer": 0,
+   "explain": "All summer it soaks up energy, all winter it lets it out.",
+   "feedback": [
+    null,
+    "Waves add next to nothing.",
+    "The sun is 93 million miles off either way."
+   ]
+  },
+  {
+   "id": "mix",
+   "type": "scene",
+   "title": "Hot meets cold",
+   "alt": "One liter at 80 degrees mixed with one liter at 20 gives two liters at 50.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M48 90H92Q100 90 100 98V162Q100 170 92 170H48Q40 170 40 162V98Q40 90 48 90Z",
+     "color": "coral"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 74,
+     "text": "80°",
+     "size": 17,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M138 90H182Q190 90 190 98V162Q190 170 182 170H138Q130 170 130 162V98Q130 90 138 90Z",
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 160,
+     "y": 74,
+     "text": "20°",
+     "size": 17,
+     "color": "sky"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M244 60H304Q312 60 312 68V162Q312 170 304 170H244Q236 170 236 162V68Q236 60 244 60Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "tc",
+     "shape": "text",
+     "x": 274,
+     "y": 46,
+     "text": "50°",
+     "size": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 115,
+     "y": 136,
+     "text": "+",
+     "size": 20
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 213,
+     "y": 136,
+     "text": "=",
+     "size": 20
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "1 liter and 1 liter of water",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Mix hot and cold water. Heat flows one way only, from hot to cold, until both are the same."
+    },
+    {
+     "md": "Equal amounts meet in the middle: **50 degrees**. What the hot one loses, the cold one gains.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "tc": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixq",
+   "type": "input",
+   "prompt": "You mix 1 liter of water at **{=h} °C** with 1 liter at **{=c} °C**. What temperature do you get?",
+   "answer": "=(h+c)/2",
+   "explain": "Equal amounts meet halfway.",
+   "vars": {
+    "h": [
+     60,
+     80,
+     90
+    ],
+    "c": [
+     10,
+     20
+    ]
+   },
+   "unit": "°C",
+   "mistakes": [
+    {
+     "answer": "=h+c",
+     "feedback": "Mixing can't make it hotter than the hot one."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "{{Temperature}} is how hard the atoms jiggle. Heat is {{energy}} moving from hot to cold. Water takes a {{lot}} of it to warm up.",
+   "distractors": [
+    "Weight",
+    "matter",
+    "little"
+   ],
+   "explain": "Energy = mass × specific heat × degrees.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does the filling burn you and the crust doesn't?",
+   "options": [
+    "It holds far more energy per bite",
+    "It is at a higher temperature",
+    "It is stickier, so it feels hotter"
+   ],
+   "answer": 0,
+   "explain": "Stickiness doesn't help either: it stays in place and keeps delivering.",
+   "feedback": [
+    null,
+    "Both are at 180.",
+    "It clings, but that's the smaller part."
+   ],
+   "review": false,
+   "label": "Back to the pie"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which holds more heat energy?",
+   "options": [
+    "A warm bathtub",
+    "A boiling cup of tea",
+    "They hold the same"
+   ],
+   "answer": 0,
+   "explain": "Less hot, but hundreds of times as much water.",
+   "feedback": [
+    null,
+    "Hotter, but tiny.",
+    "The amounts are very different."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A metal railing at 40 °F is colder than the wooden bench beside it all day long.",
+   "answer": false,
+   "explain": "Same air, same temperature. The metal just takes heat from your hand faster.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why is water used to cool car engines?",
+   "options": [
+    "It carries off a lot of heat per liter",
+    "It never gets warmer than your hand",
+    "It is lighter than any other liquid"
+   ],
+   "answer": 0,
+   "explain": "High specific heat makes it a great heat truck.",
+   "feedback": [
+    null,
+    "It runs near boiling.",
+    "Oil and gasoline are lighter."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A 50 kg iron stove and 50 kg of water warm by the same amount. The water takes 9 kWh. About how many does the iron take?",
+   "answer": 1,
+   "explain": "Iron needs a ninth as much per kilogram.",
+   "unit": "kWh",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "2 kg of water warms by 5 °C. At 4 kJ per kg per degree, how many kJ is that?",
+   "answer": 40,
+   "explain": "4 × 2 × 5.",
+   "unit": "kJ",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Heat always flows on its own from…",
+   "options": [
+    "hotter to colder",
+    "bigger to smaller",
+    "heavier to lighter"
+   ],
+   "answer": 0,
+   "explain": "Whatever the size or weight.",
+   "feedback": [
+    null,
+    "A tiny hot nail warms a big cold bucket.",
+    "Weight has no say."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

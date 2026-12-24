@@ -1,0 +1,619 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "flash",
+   "type": "scene",
+   "title": "A blink of lightning",
+   "alt": "A small camera with a bright flash.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M102 110H238Q250 110 250 122V194Q250 206 238 206H102Q90 206 90 194V122Q90 110 102 110Z",
+     "color": "slate"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M138 160a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "d": "M150 160a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z",
+     "color": "deep"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M204 90H236Q240 90 240 94V110Q240 114 236 114H204Q200 114 200 110V94Q200 90 204 90Z",
+     "color": "white"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M220 78V40M196 82L176 52M246 84L272 58M190 98L156 90M252 100H290",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "one AA battery inside",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A camera flash lights a whole room. For an instant it uses about **5,000 watts**.",
+     "set": {
+      "r": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It runs on one small battery that can barely give 3 watts. Where do the other 4,997 come from?",
+     "set": {
+      "t": {
+       "text": "battery: 3 watts at most"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "plates",
+   "type": "scene",
+   "title": "A place to park charge",
+   "alt": "Two metal plates facing each other. A battery piles electrons on one and takes them from the other.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M102 60H112Q114 60 114 62V178Q114 180 112 180H102Q100 180 100 178V62Q100 60 102 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M228 60H238Q240 60 240 62V178Q240 180 238 180H228Q226 180 226 178V62Q226 60 228 60Z",
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "dots",
+     "at": [
+      [
+       88,
+       72
+      ],
+      [
+       88,
+       88
+      ],
+      [
+       88,
+       104
+      ],
+      [
+       88,
+       120
+      ],
+      [
+       88,
+       136
+      ],
+      [
+       88,
+       152
+      ],
+      [
+       88,
+       168
+      ]
+     ],
+     "n": 0,
+     "r": 6,
+     "color": "sky"
+    },
+    {
+     "id": "p",
+     "shape": "dots",
+     "at": [
+      [
+       252,
+       72
+      ],
+      [
+       252,
+       88
+      ],
+      [
+       252,
+       104
+      ],
+      [
+       252,
+       120
+      ],
+      [
+       252,
+       136
+      ],
+      [
+       252,
+       152
+      ],
+      [
+       252,
+       168
+      ]
+     ],
+     "n": 0,
+     "r": 6,
+     "color": "coral"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M124 90H216M124 120H216M124 150H216",
+     "color": "lav",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 44,
+     "text": "a thin gap",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "two plates, not touching",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Meet the **capacitor**: two sheets of metal with a thin gap between them."
+    },
+    {
+     "md": "Connect a battery. Electrons pile up on one plate and leave the other. They can't cross the gap, but they pull on each other across it.",
+     "set": {
+      "n": {
+       "n": 7
+      },
+      "p": {
+       "n": 7
+      },
+      "f": {
+       "o": 1
+      },
+      "t": {
+       "text": "charged"
+      }
+     }
+    },
+    {
+     "md": "Take the battery away, and the charge **stays**, pressed up against the gap. Join the plates with a wire, and it all rushes back at once.",
+     "set": {
+      "m": {
+       "text": ""
+      },
+      "t": {
+       "text": "energy, waiting"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "type": "choice",
+   "prompt": "How does a capacitor differ from a battery?",
+   "options": [
+    "It holds less but can release it far faster",
+    "It holds more but lets it out quite slowly",
+    "It makes its own charge from chemicals"
+   ],
+   "answer": 0,
+   "explain": "No chemistry to wait for, just charge that wants to go home.",
+   "feedback": [
+    null,
+    "A battery of the same size holds hundreds of times more.",
+    "That's the battery."
+   ]
+  },
+  {
+   "id": "time",
+   "type": "scene",
+   "title": "Slow in, fast out",
+   "alt": "Fifteen joules gathered over 5 seconds at 3 watts, then released in 3 thousandths of a second at 5,000 watts.",
+   "items": [
+    {
+     "id": "ggd",
+     "shape": "path",
+     "d": "M145.3 170V50M230.7 170V50M316 170V50M60 50H316",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "gax",
+     "shape": "path",
+     "d": "M60 44V170H322",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "gyn",
+     "shape": "text",
+     "x": 13,
+     "y": 110,
+     "text": "watts",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M60 166L274 166L274 170L60 170Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M277 50H280Q281 50 281 51V169Q281 170 280 170H277Q276 170 276 169V51Q276 50 277 50Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 164,
+     "y": 156,
+     "text": "3 watts for 5 seconds",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 266,
+     "y": 66,
+     "text": "5,000 watts for 0.003 s",
+     "size": 14,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Power is energy per second.** The battery trickles 3 watts into the capacitor for 5 seconds. That's the whine you hear. It adds up to 15 joules."
+    },
+    {
+     "md": "Then the capacitor lets all 15 go in 3 **thousandths** of a second. Same energy, 5,000 watts.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "u": {
+       "text": "3 × 5 = 5,000 × 0.003 = 15 joules"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fill",
+   "type": "input",
+   "prompt": "A battery feeds a capacitor at **{=p} watts** for **{=t} seconds**. How many joules does it hold?",
+   "answer": "=p*t",
+   "explain": "{=p} × {=t} = {=p*t}.",
+   "vars": {
+    "p": [
+     2,
+     3,
+     5
+    ],
+    "t": [
+     4,
+     6,
+     10
+    ]
+   },
+   "unit": "joules"
+  },
+  {
+   "id": "defib",
+   "type": "input",
+   "prompt": "A defibrillator releases **{=e} joules** in a hundredth of a second. How many watts is that?",
+   "answer": "=e*100",
+   "explain": "A hundred such bursts would fit in a second: {=e} × 100 = {=e*100}.",
+   "vars": {
+    "e": [
+     150,
+     200,
+     300
+    ]
+   },
+   "unit": "watts"
+  },
+  {
+   "id": "curve",
+   "type": "scene",
+   "title": "Fast at first",
+   "alt": "A capacitor's voltage rises quickly, then more and more slowly toward full.",
+   "items": [
+    {
+     "id": "ggd",
+     "shape": "path",
+     "d": "M108 196V36M160 196V36M212 196V36M264 196V36M316 196V36M56 116H316M56 36H316",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "gax",
+     "shape": "path",
+     "d": "M56 30V196H322",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "gxn",
+     "shape": "text",
+     "x": 186,
+     "y": 230,
+     "text": "time",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "gyn",
+     "shape": "text",
+     "x": 13,
+     "y": 116,
+     "text": "charge",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M56 196L61.4 180.2L66.8 165.9L72.2 153.1L77.7 141.5L83.1 131L88.5 121.6L93.9 113.2L99.3 105.5L104.8 98.7L110.2 92.5L115.6 86.9L121 81.8L126.4 77.3L131.8 73.2L137.2 69.5L142.7 66.2L148.1 63.2L153.5 60.5L158.9 58.1L164.3 55.9L169.8 54L175.2 52.2L180.6 50.6L186 49.1L191.4 47.8L196.8 46.7L202.2 45.6L207.7 44.7L213.1 43.8L218.5 43L223.9 42.3L229.3 41.7L234.8 41.1L240.2 40.6L245.6 40.2L251 39.8L256.4 39.4L261.8 39.1L267.2 38.8L272.7 38.5L278.1 38.2L283.5 38L288.9 37.8L294.3 37.6L299.8 37.5L305.2 37.3L310.6 37.2L316 37.1",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 190,
+     "y": 130,
+     "text": "slower and slower",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Filling starts fast. But the charge already on board pushes back at newcomers, so it slows, and slows, on the way to full."
+    },
+    {
+     "md": "A resistor in the line sets how long it takes. Together they make a simple **timer**: the pause of your car's wipers, the blink of a light."
+    }
+   ]
+  },
+  {
+   "id": "smooth",
+   "type": "choice",
+   "prompt": "A phone charger's current comes in pulses, but the phone needs a steady flow. How does a capacitor help?",
+   "options": [
+    "It fills on each pulse and empties between",
+    "It blocks every pulse from getting through",
+    "It turns each of the pulses into warmth"
+   ],
+   "answer": 0,
+   "explain": "Like a water tank fed by a hand pump: jerky in, smooth out.",
+   "feedback": [
+    null,
+    "Then nothing would charge.",
+    "That would waste them."
+   ]
+  },
+  {
+   "id": "warn",
+   "type": "scene",
+   "title": "It bites after dark",
+   "alt": "A capacitor inside an unplugged appliance can stay charged for minutes or days.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M90 70H250Q260 70 260 80V180Q260 190 250 190H90Q80 190 80 180V80Q80 70 90 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M98 84H196Q202 84 202 90V170Q202 176 196 176H98Q92 176 92 170V90Q92 84 98 84Z",
+     "color": "ink"
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "d": "M236 90L220 126H232L224 160L250 116H238L246 90Z",
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "unplugged, and still 2,000 volts inside",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Pulling the plug doesn't empty a capacitor. The one in a microwave can hold a **deadly** charge long after. That's why the back says not to open it."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A capacitor stores {{charge}} on two plates. It holds {{less}} than a battery but lets go much {{faster}}.",
+   "distractors": [
+    "light",
+    "more",
+    "slower"
+   ],
+   "explain": "Power is energy ÷ time, so a short burst can be huge.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Where does the flash get its 5,000 watts?",
+   "options": [
+    "From energy saved up over several seconds",
+    "From a second battery that is hidden inside",
+    "From the light that bounces off your face"
+   ],
+   "answer": 0,
+   "explain": "That's why you wait between flashes.",
+   "feedback": [
+    null,
+    "One battery is enough, if you wait.",
+    "That comes after."
+   ],
+   "review": false,
+   "label": "Back to the camera"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "20 joules are released in a tenth of a second. How many watts?",
+   "answer": 200,
+   "explain": "Ten such bursts fit in a second: 20 × 10.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Best for running a radio all day:",
+   "options": [
+    "A battery",
+    "A capacitor",
+    "Either one"
+   ],
+   "answer": 0,
+   "explain": "Lots of energy, let out slowly.",
+   "feedback": [
+    null,
+    "It would be empty in moments.",
+    "Quite different jobs."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Electrons jump across the gap inside a capacitor as it charges.",
+   "answer": false,
+   "explain": "They pile up on one side and leave the other. If they do jump, it has broken.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A city bus stores energy in big capacitors at each stop. What's the main plus?",
+   "options": [
+    "It can charge in under a minute",
+    "It can drive all day on one charge",
+    "It can carry a lot more people"
+   ],
+   "answer": 0,
+   "explain": "Fast in, fast out. But they hold little, so it must stop often.",
+   "feedback": [
+    null,
+    "That needs a battery.",
+    "Seats aren't the point."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A touchscreen knows where your finger is because…",
+   "options": [
+    "your finger changes the charge stored there",
+    "your finger warms the glass a little there",
+    "your finger pushes a tiny button down there"
+   ],
+   "answer": 0,
+   "explain": "Your finger and the screen make a small capacitor. That's why ordinary gloves don't work.",
+   "feedback": [
+    null,
+    "A warm sausage works, but so does a cold one.",
+    "The glass doesn't bend."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "To make a capacitor hold more, make its plates…",
+   "options": [
+    "bigger and closer together",
+    "smaller and farther apart",
+    "thicker and much heavier"
+   ],
+   "answer": 0,
+   "explain": "More room, and a stronger pull across the gap.",
+   "feedback": [
+    null,
+    "Both make it hold less.",
+    "Only the facing surface counts."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

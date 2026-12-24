@@ -1,0 +1,545 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cable",
+   "type": "scene",
+   "title": "The internet is a glass thread",
+   "alt": "A cable across the ocean floor carrying light.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M17 60H323Q326 60 326 63V217Q326 220 323 220H17Q14 220 14 217V63Q14 60 17 60Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M14 220V150Q60 150 90 190Q170 214 250 190Q290 150 326 150V220Z",
+     "color": "sand"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M14 148Q60 148 90 188Q170 212 250 188Q290 148 326 148",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 48,
+     "y": 130,
+     "text": "New York",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 296,
+     "y": 130,
+     "text": "London",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "4,000 miles of glass",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your video call to London travels as flashes of light, inside glass threads as thin as hair on the ocean floor."
+    },
+    {
+     "md": "Light goes in straight lines, and the cable bends. Glass is clear. Why doesn't the light just **leak out** the side?"
+    }
+   ]
+  },
+  {
+   "id": "bend",
+   "type": "scene",
+   "title": "Light changes speed",
+   "alt": "A beam bends as it goes from air into water, because it moves slower there.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M17 130H323Q326 130 326 133V227Q326 230 323 230H17Q14 230 14 227V133Q14 130 17 130Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "d": "M170 40V220",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.5
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "d": "M60 40L170 130",
+     "color": "amber",
+     "line": 5
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M170 130L226 220",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M170 130L280 220",
+     "color": "amber",
+     "line": 2,
+     "o": 0.3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 40,
+     "y": 118,
+     "text": "air: fast",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 40,
+     "y": 160,
+     "text": "water: slower",
+     "size": 15,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Light is quickest in empty space. In water it goes about ¾ as fast, and in glass about ⅔."
+    },
+    {
+     "md": "When a beam enters at a slant, one side slows first, and the beam **turns**, like a cart with one wheel in the mud. That's **refraction**.",
+     "set": {
+      "r": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It's why a straw looks broken in a glass, and why a fish is deeper than it seems."
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "type": "choice",
+   "prompt": "A shopping cart rolls at a slant from smooth floor onto thick carpet. What does it do?",
+   "options": [
+    "Turns, since one wheel slows first",
+    "Keeps going straight, only slower",
+    "Turns, since the carpet is softer"
+   ],
+   "answer": 0,
+   "explain": "Light does the same at the surface of water.",
+   "feedback": [
+    null,
+    "Only if it hits the edge square on.",
+    "It's the uneven slowing that turns it."
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "input",
+   "prompt": "Light covers 300,000 km a second in space. In glass it goes ⅔ as fast. How many **thousand** km a second is that?",
+   "answer": 200,
+   "explain": "300 ÷ 3 × 2.",
+   "unit": "thousand"
+  },
+  {
+   "id": "tir",
+   "type": "scene",
+   "title": "Too shallow to escape",
+   "alt": "Beams inside water hitting the surface: a steep one gets out, a shallow one is reflected back completely.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M17 90H323Q326 90 326 93V227Q326 230 323 230H17Q14 230 14 227V93Q14 90 17 90Z",
+     "color": "deep",
+     "o": 0.8
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M110 220L150 90L180 30",
+     "color": "sky",
+     "line": 4
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M60 220L170 90L326 84",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M30 180L190 90L326 168",
+     "color": "coral",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "steep: it gets out",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now send light the other way, from water up into air. Steep beams get out, bending **away** as they speed up."
+    },
+    {
+     "md": "Tilt the beam lower, and it bends more, until it only skims along the surface.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "t": {
+       "text": "lower: it skims the surface"
+      }
+     }
+    },
+    {
+     "md": "Lower still, and there's no way out at all. **All** of it bounces back, better than from any mirror. That's **total internal reflection**.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "a": {
+       "o": 0.3
+      },
+      "b": {
+       "o": 0.3
+      },
+      "t": {
+       "text": "lower still: all of it stays in"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "type": "choice",
+   "prompt": "When does light get trapped inside glass?",
+   "options": [
+    "When it hits the edge at a low, grazing angle",
+    "When it hits the edge straight on, at speed",
+    "When the glass is colder than the air outside"
+   ],
+   "answer": 0,
+   "explain": "Diamonds are cut so that light keeps meeting these angles. That's the sparkle.",
+   "feedback": [
+    null,
+    "Straight on, it goes right out.",
+    "Temperature has little to do with it."
+   ]
+  },
+  {
+   "id": "fib",
+   "type": "scene",
+   "title": "Down the thread",
+   "alt": "Light zigzags along a glass fiber, bouncing off its edges even around a bend.",
+   "items": [
+    {
+     "id": "g",
+     "shape": "path",
+     "d": "M14 90H180Q280 90 300 190",
+     "color": "deep",
+     "line": 44
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "d": "M14 90L60 74L110 106L160 74L206 100L236 92L258 124L286 136L280 168L312 200",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 120,
+     "y": 160,
+     "text": "glass, thinner than a hair",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 120,
+     "y": 196,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a thin fiber, the light can only ever hit the sides at a grazing angle. So it bounces, and bounces, around every gentle bend."
+    },
+    {
+     "md": "The glass is so pure that if the sea were made of it, you'd see the bottom. After **50 miles**, a tenth of the light is still there. Then it gets a boost.",
+     "set": {
+      "u": {
+       "text": "50 miles between boosts"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lag",
+   "type": "input",
+   "prompt": "Light covers 200,000 km a second in fiber. How many thousandths of a second does it need for **{=k*200} km**?",
+   "answer": "=k",
+   "explain": "200 km for each thousandth of a second: {=k*200} ÷ 200 = {=k}.",
+   "vars": {
+    "k": [
+     5,
+     10,
+     28
+    ]
+   },
+   "unit": "ms"
+  },
+  {
+   "id": "send",
+   "type": "scene",
+   "title": "Writing with light",
+   "alt": "Light on for 1 and off for 0; several colors at once in one fiber.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M54 60H76Q80 60 80 64V80Q80 84 76 84H54Q50 84 50 80V64Q50 60 54 60ZM126 60H148Q152 60 152 64V80Q152 84 148 84H126Q122 84 122 80V64Q122 60 126 60ZM162 60H184Q188 60 188 64V80Q188 84 184 84H162Q158 84 158 80V64Q158 60 162 60ZM270 60H292Q296 60 296 64V80Q296 84 292 84H270Q266 84 266 80V64Q266 60 270 60Z",
+     "color": "coral"
+    },
+    {
+     "id": "e0",
+     "shape": "path",
+     "d": "M90 60H112Q116 60 116 64V80Q116 84 112 84H90Q86 84 86 80V64Q86 60 90 60ZM198 60H220Q224 60 224 64V80Q224 84 220 84H198Q194 84 194 80V64Q194 60 198 60ZM234 60H256Q260 60 260 64V80Q260 84 256 84H234Q230 84 230 80V64Q230 60 234 60Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M54 102H76Q80 102 80 106V122Q80 126 76 126H54Q50 126 50 122V106Q50 102 54 102ZM90 102H112Q116 102 116 106V122Q116 126 112 126H90Q86 126 86 122V106Q86 102 90 102ZM162 102H184Q188 102 188 106V122Q188 126 184 126H162Q158 126 158 122V106Q158 102 162 102ZM234 102H256Q260 102 260 106V122Q260 126 256 126H234Q230 126 230 122V106Q230 102 234 102ZM270 102H292Q296 102 296 106V122Q296 126 292 126H270Q266 126 266 122V106Q266 102 270 102Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "path",
+     "d": "M126 102H148Q152 102 152 106V122Q152 126 148 126H126Q122 126 122 122V106Q122 102 126 102ZM198 102H220Q224 102 224 106V122Q224 126 220 126H198Q194 126 194 122V106Q194 102 198 102Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M90 144H112Q116 144 116 148V164Q116 168 112 168H90Q86 168 86 164V148Q86 144 90 144ZM126 144H148Q152 144 152 148V164Q152 168 148 168H126Q122 168 122 164V148Q122 144 126 144ZM198 144H220Q224 144 224 148V164Q224 168 220 168H198Q194 168 194 164V148Q194 144 198 144ZM234 144H256Q260 144 260 148V164Q260 168 256 168H234Q230 168 230 164V148Q230 144 234 144Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "path",
+     "d": "M54 144H76Q80 144 80 148V164Q80 168 76 168H54Q50 168 50 164V148Q50 144 54 144ZM162 144H184Q188 144 188 148V164Q188 168 184 168H162Q158 168 158 164V148Q158 144 162 144ZM270 144H292Q296 144 296 148V164Q296 168 292 168H270Q266 168 266 164V148Q266 144 270 144Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "on = 1, off = 0",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "The message is just light on, light off, tens of billions of times a second."
+    },
+    {
+     "md": "And one thread carries dozens of **colors** at once, each with its own message. One fiber can hold millions of phone calls.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "r2": {
+       "o": 1
+      },
+      "e1": {
+       "o": 0.35
+      },
+      "e2": {
+       "o": 0.35
+      },
+      "t": {
+       "text": "many colors, one thread"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Light {{bends}} where its speed changes. Hitting the edge of glass at a {{grazing}} angle, it all {{reflects}} back in.",
+   "distractors": [
+    "stops",
+    "square",
+    "leaks"
+   ],
+   "explain": "That traps it in the thread.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why doesn't light leak out of a bent fiber?",
+   "options": [
+    "It meets the wall at too shallow an angle",
+    "It is held in by a silver coat on the glass",
+    "It moves too fast to notice the wall at all"
+   ],
+   "answer": 0,
+   "explain": "Bend it too sharply, though, and light does escape. That's why the cables have a minimum bend.",
+   "feedback": [
+    null,
+    "No metal needed. A silver mirror would lose far more.",
+    "Speed isn't it."
+   ],
+   "review": false,
+   "label": "Back to the ocean floor"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A coin on the bottom of a pool looks…",
+   "options": [
+    "closer than it is",
+    "farther than it is",
+    "exactly where it is"
+   ],
+   "answer": 0,
+   "explain": "Light bends away as it leaves the water, so your eye is fooled.",
+   "feedback": [
+    null,
+    "The other way.",
+    "Try to grab it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Light bends when it enters glass straight on, square to the surface.",
+   "answer": false,
+   "explain": "It slows down but doesn't turn. Both sides slow together.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "You're under water in a pool, looking up at a shallow angle. The surface looks like…",
+   "options": [
+    "a mirror",
+    "a window",
+    "a lens"
+   ],
+   "answer": 0,
+   "explain": "Beyond a certain angle no light gets through.",
+   "feedback": [
+    null,
+    "Only when you look steeply up.",
+    "It's flat."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Why do satellites give slower video calls than undersea fiber?",
+   "options": [
+    "The trip up and down is far longer",
+    "The light up there moves more slowly",
+    "The clouds absorb most of the light"
+   ],
+   "answer": 0,
+   "explain": "Up to 36,000 km up, and back down. Low satellites do better.",
+   "feedback": [
+    null,
+    "It's faster in space than in glass.",
+    "Radio passes through."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A prism splits white light because…",
+   "options": [
+    "each color bends by a different amount",
+    "each color is added by the glass itself",
+    "each color weighs a different amount"
+   ],
+   "answer": 0,
+   "explain": "Violet slows the most, red the least.",
+   "feedback": [
+    null,
+    "They were all in there.",
+    "Light has no weight."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "In water, light is ¾ as fast as in space, 300,000 km/s. How many thousand km/s?",
+   "answer": 225,
+   "explain": "300 × 3 ÷ 4.",
+   "unit": "thousand",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hall",
+   "type": "scene",
+   "title": "A hall for music",
+   "alt": "A concert hall in cross section with a stage, sloped seats and a ceiling.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M20 210V70L170 40L320 90V210Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 212H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "d": "M29 180H103Q106 180 106 183V207Q106 210 103 210H29Q26 210 26 207V183Q26 180 29 180Z",
+     "color": "sand"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 66,
+     "y": 158,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "coral"
+    },
+    {
+     "id": "se",
+     "shape": "path",
+     "d": "M130 210L310 150V210Z",
+     "color": "sand"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M70 140L170 172",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M70 134L150 46L210 162",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "stage on the left, seats on the right",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're designing a small concert hall. Every seat should hear well, and nothing should rattle."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "The back row is 34 meters from the stage. Sound goes 340 m/s. How many **thousandths** of a second does it take?",
+   "answer": 100,
+   "explain": "34 ÷ 340 is a tenth of a second.",
+   "review": false,
+   "unit": "ms"
+  },
+  {
+   "id": "m2",
+   "type": "choice",
+   "prompt": "Sound also bounces off the ceiling. If it arrives much later than the direct sound, people hear…",
+   "options": [
+    "an echo",
+    "a higher note",
+    "a louder bass"
+   ],
+   "answer": 0,
+   "explain": "Within about 50 thousandths of a second it just sounds fuller. Later, it's a separate echo.",
+   "feedback": [
+    null,
+    "The pitch stays.",
+    "Not especially."
+   ],
+   "pic": {
+    "scene": "hall",
+    "frame": 0,
+    "set": {
+     "r2": {
+      "o": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "m3",
+   "type": "choice",
+   "prompt": "In a few seats, one organ note almost vanishes. What's the likely reason?",
+   "options": [
+    "Reflections cancel it there",
+    "Those seats are far too soft",
+    "The organ leaks air on that note"
+   ],
+   "answer": 0,
+   "explain": "Interference. Bumpy walls scatter the sound and break up the dead spots.",
+   "feedback": [
+    null,
+    "Seats soak up all notes a bit.",
+    "Then it would be weak everywhere."
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "input",
+   "prompt": "A chandelier swings once every 2 seconds. A fan pushes on it 30 times a minute. How many pushes come per swing?",
+   "answer": 1,
+   "explain": "30 a minute is one every 2 seconds: exactly in time. Resonance! Move the fan.",
+   "review": false,
+   "unit": "push"
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "The balcony bounces when the crowd claps in time. What's the best cure?",
+   "options": [
+    "Add dampers to soak up the bounce",
+    "Add more seats to make it heavier",
+    "Add a loud drum to cover the noise"
+   ],
+   "answer": 0,
+   "explain": "Dampers turn the bouncing into heat.",
+   "feedback": [
+    null,
+    "It may land right on another beat.",
+    "The balcony would still bounce."
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "choice",
+   "prompt": "Wireless microphones cut out behind the steel stage tower. Why?",
+   "options": [
+    "Metal blocks radio waves",
+    "Music drowns the radio",
+    "Steel is too cold for them"
+   ],
+   "answer": 0,
+   "explain": "Radio passes brick and wood, but not metal.",
+   "feedback": [
+    null,
+    "Radio isn't sound.",
+    "Temperature doesn't matter."
+   ]
+  },
+  {
+   "id": "m7",
+   "type": "input",
+   "prompt": "A flute's lowest note is 262 hertz. What's the note two octaves up, in hertz?",
+   "answer": 1048,
+   "explain": "Double, and double again.",
+   "unit": "hertz",
+   "mistakes": [
+    {
+     "answer": 524,
+     "feedback": "That's one octave."
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Thunder follows the flash by 15 seconds. How many miles?",
+   "answer": 3,
+   "explain": "15 ÷ 5.",
+   "unit": "miles",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "A car horn sounds lower than it should. The car is…",
+   "options": [
+    "driving away",
+    "coming closer",
+    "parked beside you"
+   ],
+   "answer": 0,
+   "explain": "Stretched waves.",
+   "feedback": [
+    null,
+    "Then it would be higher.",
+    "Then it'd be normal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Light enters water at a slant and…",
+   "options": [
+    "slows and turns",
+    "speeds up and turns",
+    "keeps straight on"
+   ],
+   "answer": 0,
+   "explain": "One side slows first.",
+   "feedback": [
+    null,
+    "That's on the way out.",
+    "Only if it's square to the surface."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "X-rays are a kind of light.",
+   "answer": true,
+   "explain": "With waves the size of an atom.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A guitar string of 200 hertz is pressed at the middle. What does it play, in hertz?",
+   "answer": 400,
+   "explain": "Half the length, twice the frequency.",
+   "unit": "hertz",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A rounder lens brings light together…",
+   "options": [
+    "closer to the lens",
+    "farther from the lens",
+    "nowhere at all"
+   ],
+   "answer": 0,
+   "explain": "A short focal length.",
+   "feedback": [
+    null,
+    "That's for a flatter one.",
+    "It bends light more strongly."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

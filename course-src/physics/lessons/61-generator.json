@@ -1,0 +1,721 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dam",
+   "type": "scene",
+   "title": "Falling water, bright lights",
+   "alt": "Water falls through a dam and spins a wheel. Lights go on in a town.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M16 60H102Q104 60 104 62V212Q104 214 102 214H16Q14 214 14 212V62Q14 60 16 60Z",
+     "color": "deep"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M104 46L122 46L170 214L104 214Z",
+     "color": "slate"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "d": "M100 150Q150 150 186 196",
+     "color": "sky",
+     "line": 6
+    },
+    {
+     "id": "wh",
+     "shape": "path",
+     "x": 206,
+     "y": 186,
+     "d": "M-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "whs",
+     "shape": "path",
+     "x": 206,
+     "y": 186,
+     "d": "M0 0L19 0M0 0L9.5 16.5M0 0L-9.5 16.5M0 0L-19 0M0 0L-9.5 -16.5M0 0L9.5 -16.5",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 216H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M230 186Q262 120 290 120",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 296,
+     "y": 214,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 0.7
+    },
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 296,
+     "y": 196,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 190,
+     "y": 40,
+     "text": "no fuel, no flame",
+     "size": 16,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water falls through a dam and spins a wheel. A hundred miles away, your lights come on."
+    },
+    {
+     "md": "No fire, no battery. How does **spinning** become electricity?"
+    }
+   ]
+  },
+  {
+   "id": "ind",
+   "type": "scene",
+   "title": "Run the motor backward",
+   "alt": "A magnet moves into a coil and a meter's needle swings; when the magnet rests, the needle rests.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M230 96A34 34 0 1 1 229.7 96M239 96A34 34 0 1 1 238.7 96M248 96A34 34 0 1 1 247.7 96M257 96A34 34 0 1 1 256.7 96M266 96A34 34 0 1 1 265.7 96M275 96A34 34 0 1 1 274.7 96",
+     "color": "amber",
+     "line": 3
+    },
+    {
+     "id": "mn",
+     "shape": "path",
+     "x": 80,
+     "y": 130,
+     "d": "M-40 -15H-1Q4 -15 4 -10V10Q4 15 -1 15H-40Q-45 15 -45 10V-10Q-45 -15 -40 -15Z",
+     "color": "coral"
+    },
+    {
+     "id": "ms",
+     "shape": "path",
+     "x": 80,
+     "y": 130,
+     "d": "M5 -15H40Q45 -15 45 -10V10Q45 15 40 15H5Q0 15 0 10V-10Q0 -15 5 -15Z",
+     "color": "sky"
+    },
+    {
+     "id": "mnt",
+     "shape": "text",
+     "x": 57.5,
+     "y": 135,
+     "text": "N",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "mst",
+     "shape": "text",
+     "x": 102.5,
+     "y": 135,
+     "text": "S",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "me",
+     "shape": "path",
+     "d": "M218.1 218.4A34 34 0 0 1 281.9 218.4",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ne",
+     "shape": "path",
+     "x": 250,
+     "y": 232,
+     "d": "M0 0V-26",
+     "color": "coral",
+     "line": 3
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 90,
+     "y": 214,
+     "text": "magnet at rest: nothing",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hold a magnet beside a coil of wire. Nothing happens, for as long as you like."
+    },
+    {
+     "md": "**Move** it in, and a current runs through the coil.",
+     "set": {
+      "mn": {
+       "x": 190
+      },
+      "ms": {
+       "x": 190
+      },
+      "mnt": {
+       "x": 167.5
+      },
+      "mst": {
+       "x": 212.5
+      },
+      "ne": {
+       "rot": 50
+      },
+      "t": {
+       "text": "moving in: current!"
+      }
+     }
+    },
+    {
+     "md": "Pull it out, and the current runs the **other** way. It's the change that counts. This is **induction**, and Michael Faraday found it in 1831.",
+     "set": {
+      "mn": {
+       "x": 110
+      },
+      "ms": {
+       "x": 110
+      },
+      "mnt": {
+       "x": 87.5
+      },
+      "mst": {
+       "x": 132.5
+      },
+      "ne": {
+       "rot": -50
+      },
+      "t": {
+       "text": "moving out: reversed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "type": "choice",
+   "prompt": "A strong magnet sits still inside a coil. How much voltage does the coil give?",
+   "options": [
+    "None",
+    "A steady trickle",
+    "The most it can"
+   ],
+   "answer": 0,
+   "explain": "Only a **changing** magnetism makes a voltage.",
+   "feedback": [
+    null,
+    "It would be free energy forever.",
+    "Strength alone does nothing. It has to change."
+   ]
+  },
+  {
+   "id": "fast",
+   "type": "input",
+   "prompt": "A generator gives **{=v} volts** at 100 turns a minute. The voltage grows in step with the speed. How many volts at **{=100*k} turns**?",
+   "answer": "=v*k",
+   "explain": "{=k} times as fast, {=k} times the voltage.",
+   "vars": {
+    "v": [
+     6,
+     12,
+     20
+    ],
+    "k": [
+     2,
+     3,
+     5
+    ]
+   },
+   "unit": "volts"
+  },
+  {
+   "id": "ac",
+   "type": "scene",
+   "title": "Round and round makes back and forth",
+   "alt": "A turning coil gives a voltage that swings up and down like a wave: alternating current.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "d": "M30 130H316",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M30 130L33 122.5L36 115L39 107.9L42 101.2L45.1 95L48.1 89.4L51.1 84.6L54.1 80.6L57.1 77.5L60.1 75.3L63.1 74.2L66.1 74.1L69.1 75L72.2 76.9L75.2 79.7L78.2 83.5L81.2 88.1L84.2 93.5L87.2 99.6L90.2 106.2L93.2 113.2L96.2 120.6L99.2 128.1L102.3 135.7L105.3 143.1L108.3 150.3L111.3 157.2L114.3 163.5L117.3 169.3L120.3 174.3L123.3 178.5L126.3 181.8L129.4 184.2L132.4 185.6L135.4 186L138.4 185.4L141.4 183.7L144.4 181.1L147.4 177.5L150.4 173.1L153.4 167.9L156.5 162L159.5 155.5L162.5 148.6L165.5 141.3L168.5 133.8L171.5 126.2L174.5 118.7L177.5 111.4L180.5 104.5L183.5 98L186.6 92.1L189.6 86.9L192.6 82.5L195.6 78.9L198.6 76.3L201.6 74.6L204.6 74L207.6 74.4L210.6 75.8L213.7 78.2L216.7 81.5L219.7 85.7L222.7 90.7L225.7 96.5L228.7 102.8L231.7 109.7L234.7 116.9L237.7 124.3L240.8 131.9L243.8 139.4L246.8 146.8L249.8 153.8L252.8 160.4L255.8 166.5L258.8 171.9L261.8 176.5L264.8 180.3L267.8 183.1L270.9 185L273.9 185.9L276.9 185.8L279.9 184.7L282.9 182.5L285.9 179.4L288.9 175.4L291.9 170.6L294.9 165L298 158.8L301 152.1L304 145L307 137.5L310 130",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 60,
+     "y": 62,
+     "text": "+170 V",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 130,
+     "y": 208,
+     "text": "−170 V",
+     "size": 14
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "one turn = one wave",
+     "size": 15
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 226,
+     "y": 40,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Spin a magnet inside a coil. North sweeps past, then south, so the push goes one way, then the other. That's **alternating current**, AC."
+    },
+    {
+     "md": "In America the grid swings back and forth **60 times** a second. In most of the world, 50. A battery's steady flow is direct current, DC.",
+     "set": {
+      "u": {
+       "text": "60 hertz"
+      },
+      "t": {
+       "text": "60 waves each second"
+      }
+     },
+     "more": "The push keeps swinging between 0 and 170. It heats a toaster just as much as a steady 120 volts would, so that is the number on the label.",
+     "ask": "Why 170 volts, not 120?"
+    }
+   ]
+  },
+  {
+   "id": "crank",
+   "type": "scene",
+   "title": "Nothing for free",
+   "alt": "Turning a crank is easy with the lamp off and hard with it on.",
+   "items": [
+    {
+     "id": "wh",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M-40 0a40 40 0 1 0 80 0a40 40 0 1 0 -80 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "whs",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M0 0L37 0M0 0L0 37M0 0L-37 0M0 0L0 -37",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M90 130L118 158",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M130 130L200 130L200 96",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 200,
+     "y": 80,
+     "r": 30,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 200,
+     "y": 80,
+     "r": 18,
+     "color": "slate"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 200,
+     "y": 80,
+     "r": 18,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M39.8 101A58 58 0 0 1 140.2 101M140.9 92L140.2 101L132.1 97.1",
+     "color": "mint",
+     "line": 4
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "lamp off: easy",
+     "size": 17,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Turn a hand generator with nothing connected, and it spins freely."
+    },
+    {
+     "md": "Switch the lamp on, and the crank suddenly gets **heavy**. The current makes its own magnetism, which always pushes back on what's moving it.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "g": {
+       "o": 0.3
+      },
+      "t": {
+       "text": "lamp on: hard work"
+      }
+     }
+    },
+    {
+     "md": "So your arm pays for the light, joule for joule. When a city turns on its lamps, the dam's wheels need **more water**.",
+     "set": {
+      "t": {
+       "text": "more light, more push"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "type": "choice",
+   "prompt": "Why does a bike with a wheel-powered lamp get harder to pedal when the lamp is on?",
+   "options": [
+    "The current pushes back on the magnet",
+    "The lamp's light pushes back on the bike",
+    "The lamp adds more weight to the wheel"
+   ],
+   "answer": 0,
+   "explain": "Energy isn't free. You pay in pedaling.",
+   "feedback": [
+    null,
+    "Light pushes, but immeasurably little.",
+    "It weighs the same on or off."
+   ]
+  },
+  {
+   "id": "src",
+   "type": "scene",
+   "title": "One trick, many wheels",
+   "alt": "Coal, gas, nuclear, wind and falling water all spin a generator; solar panels do not.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 24,
+     "y": 64,
+     "text": "gas, coal, nuclear",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 180,
+     "y": 64,
+     "text": "steam, hot gas",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "d": "M294 59h20m0 0l-7 -5m7 5l-7 5",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 24,
+     "y": 106,
+     "text": "wind",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 180,
+     "y": 106,
+     "text": "moving air",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M294 101h20m0 0l-7 -5m7 5l-7 5",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 24,
+     "y": 148,
+     "text": "dam",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 180,
+     "y": 148,
+     "text": "falling water",
+     "size": 15,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M294 143h20m0 0l-7 -5m7 5l-7 5",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 206,
+     "text": "all of them spin the same machine",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 234,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nearly every power plant is just a different way to turn the same machine. A nuclear plant boils water to spin a wheel."
+    },
+    {
+     "md": "The big exception is **solar panels**. Nothing moves in them at all. We'll get to those later.",
+     "set": {
+      "u": {
+       "text": "solar: no wheel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "type": "choice",
+   "prompt": "An electric car slows by using its motor as a generator. What does the car get?",
+   "options": [
+    "Braking and some charge back",
+    "Braking, but at a cost in charge",
+    "More speed and more charge"
+   ],
+   "answer": 0,
+   "explain": "The push-back slows the car, and the current refills the battery. It's called regenerative braking.",
+   "feedback": [
+    null,
+    "It gains charge.",
+    "You can't have both."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A {{changing}} magnetism makes a voltage in a coil. That's {{induction}}. A generator is a {{motor}} run backward.",
+   "distractors": [
+    "steady",
+    "friction",
+    "battery"
+   ],
+   "explain": "Faster change, more volts.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How does the dam make electricity?",
+   "options": [
+    "The water spins magnets past coils",
+    "The water rubs charge off the pipes",
+    "The water carries charge to the town"
+   ],
+   "answer": 0,
+   "explain": "The falling water does the pushing, and the current pushes back.",
+   "feedback": [
+    null,
+    "Rubbing makes sparks, not power for a city.",
+    "The water runs on down the river."
+   ],
+   "review": false,
+   "label": "Back to the dam"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A shake-up flashlight has a magnet sliding through a coil. It lights because the magnet…",
+   "options": [
+    "keeps moving past the coil",
+    "is very strong and stays put",
+    "warms the coil by rubbing it"
+   ],
+   "answer": 0,
+   "explain": "Change makes voltage.",
+   "feedback": [
+    null,
+    "Staying put gives nothing.",
+    "The heat is tiny and doesn't light it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Spinning a generator with nothing connected takes a lot of effort.",
+   "answer": false,
+   "explain": "With no current there's nothing to push back, apart from a little friction.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "The current from a wall outlet…",
+   "options": [
+    "switches direction many times a second",
+    "always flows the same steady way around",
+    "flows only when it's dark outside"
+   ],
+   "answer": 0,
+   "explain": "120 flips a second in America: 60 there and 60 back.",
+   "feedback": [
+    null,
+    "That's a battery.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A generator is turned with 500 watts and wastes 50 as heat. How many watts of electricity come out?",
+   "answer": 450,
+   "explain": "What goes in must come out.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Which plant doesn't spin a generator?",
+   "options": [
+    "Solar panels",
+    "Wind farm",
+    "Coal plant"
+   ],
+   "answer": 0,
+   "explain": "Light does the job directly.",
+   "feedback": [
+    null,
+    "The wind spins it.",
+    "Steam spins it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A guitar's steel string vibrates over a magnet with a coil around it. The coil gives…",
+   "options": [
+    "a small voltage that follows the string",
+    "a steady voltage whatever the string does",
+    "no voltage unless the guitar is moved"
+   ],
+   "answer": 0,
+   "explain": "That signal goes to the amplifier. Nylon strings wouldn't work.",
+   "feedback": [
+    null,
+    "Only change makes voltage.",
+    "The string's motion is enough."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,636 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "drop",
+   "type": "scene",
+   "title": "A stone in a well",
+   "alt": "A deep well with a stone at the top.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "d": "M120 60V230M220 60V230",
+     "color": "slate",
+     "line": 8
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M128 214H212Q216 214 216 218V226Q216 230 212 230H128Q124 230 124 226V218Q124 214 128 214Z",
+     "color": "sky"
+    },
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 170,
+     "y": 48,
+     "r": 10,
+     "color": "sand"
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 262,
+     "y": 146,
+     "text": "? meters",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 60,
+     "y": 146,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You find an old well and can't see the bottom. You drop a stone and count."
+    },
+    {
+     "md": "Splash, after **2 seconds**. How deep is it?",
+     "set": {
+      "s": {
+       "y": 206
+      },
+      "t": {
+       "text": "2 seconds"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "type": "scene",
+   "title": "Gravity's steady push",
+   "alt": "A falling stone with its speed at each second: 0, 10, 20, 30 meters per second.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "ball",
+     "x": 120,
+     "y": 40,
+     "r": 10,
+     "color": "sand"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 176,
+     "y": 45,
+     "text": "0 m/s",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 90,
+     "y": 45,
+     "text": "0 s",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "b1",
+     "shape": "ball",
+     "x": 120,
+     "y": 67,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 176,
+     "y": 72,
+     "text": "10 m/s",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 90,
+     "y": 72,
+     "text": "1 s",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "ball",
+     "x": 120,
+     "y": 118,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 176,
+     "y": 123,
+     "text": "20 m/s",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 90,
+     "y": 123,
+     "text": "2 s",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "ball",
+     "x": 120,
+     "y": 203,
+     "r": 10,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 176,
+     "y": 208,
+     "text": "30 m/s",
+     "size": 16,
+     "color": "amber",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 90,
+     "y": 208,
+     "text": "3 s",
+     "size": 14,
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Let go, and gravity speeds the stone up. At first it isn't moving: 0 m/s."
+    },
+    {
+     "md": "Every second of falling adds about **10 m/s**. After 1 second: 10. After 2: 20. After 3: 30, which is highway speed.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "b3": {
+       "o": 1
+      },
+      "v3": {
+       "o": 1
+      },
+      "t3": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That steady gain has its own letter: **g**, about 10 m/s². The gaps between the stones grow because it keeps getting faster.",
+     "more": "Closer to 9.8 on Earth. Rounding to 10 keeps the sums in your head and is only 2% off.",
+     "ask": "Exactly 10?"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "input",
+   "prompt": "Drop something off a roof. How fast is it falling after **{=t} seconds**, ignoring the air?",
+   "answer": "=10*t",
+   "explain": "10 m/s gained every second: 10 × {=t} = {=10*t}.",
+   "vars": {
+    "t": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "m/s"
+  },
+  {
+   "id": "heavy",
+   "type": "scene",
+   "title": "Does a heavier stone fall faster?",
+   "alt": "A bowling ball and a marble dropped side by side land together.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 110,
+     "y": 50,
+     "r": 26,
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 230,
+     "y": 66,
+     "r": 9,
+     "color": "sand"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 110,
+     "y": 238,
+     "text": "bowling ball",
+     "size": 14
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 230,
+     "y": 238,
+     "text": "marble",
+     "size": 14
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 120,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drop a bowling ball and a marble together. It's natural to expect the heavy one to win."
+    },
+    {
+     "md": "They land **together**. Gravity pulls harder on the heavy ball, but there's also more of it to get moving. The two cancel out exactly.",
+     "set": {
+      "a": {
+       "y": 186
+      },
+      "b": {
+       "y": 203
+      },
+      "n": {
+       "text": "same time"
+      }
+     },
+     "more": "Air holds it up. In 1971 an Apollo 15 astronaut dropped a hammer and a feather on the Moon, where there's no air. They landed together.",
+     "ask": "What about a feather?"
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "A 2-pound hammer and a 1-pound hammer fall off a scaffold together. Which lands first?",
+   "options": [
+    "They land together",
+    "The 2-pound one, in half the time",
+    "The 1-pound one, by a little"
+   ],
+   "answer": 0,
+   "explain": "Every dropped thing gains the same 10 m/s each second, until air gets in the way.",
+   "feedback": [
+    null,
+    "It's pulled twice as hard, but it's also twice as much to move.",
+    "Being light doesn't help it fall."
+   ],
+   "pic": {
+    "scene": "heavy",
+    "frame": 0,
+    "set": {
+     "al": {
+      "o": 0
+     },
+     "bl": {
+      "o": 0
+     },
+     "a": {
+      "r": 18,
+      "y": 58
+     },
+     "b": {
+      "r": 13,
+      "y": 63
+     }
+    }
+   },
+   "after": {
+    "a": {
+     "y": 194
+    },
+    "b": {
+     "y": 199
+    }
+   }
+  },
+  {
+   "id": "far",
+   "type": "scene",
+   "title": "How far it falls",
+   "alt": "Working: after 2 seconds the speed is 20, the average is 10, and 10 times 2 is 20 meters. The rule is 5 times t squared.",
+   "items": [
+    {
+     "id": "e0l0",
+     "shape": "text",
+     "x": 37.8,
+     "y": 50,
+     "text": "speed after 2 s",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "e0r0",
+     "shape": "text",
+     "x": 155.4,
+     "y": 50,
+     "text": "= 10 × 2 = 20 m/s",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "e1l0",
+     "shape": "text",
+     "x": 39.5,
+     "y": 86,
+     "text": "average speed",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "e1r0",
+     "shape": "text",
+     "x": 155.4,
+     "y": 86,
+     "text": "= 10 m/s",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "e2l0",
+     "shape": "text",
+     "x": 88.4,
+     "y": 122,
+     "text": "distance",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "e2r0",
+     "shape": "text",
+     "x": 155.4,
+     "y": 122,
+     "text": "= 10 × 2 = 20 m",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "",
+     "size": 22,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 170,
+     "y": 216,
+     "text": "",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Same trick as the on-ramp. After 2 seconds the stone is doing 20 m/s."
+    },
+    {
+     "md": "It started at 0, so its average was **10 m/s**.",
+     "set": {
+      "e1l0": {
+       "o": 1
+      },
+      "e1r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "10 m/s for 2 seconds: **20 meters**. That's the well.",
+     "set": {
+      "e2l0": {
+       "o": 1
+      },
+      "e2r0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The shortcut: distance fallen is **5 × time × time**, in meters. For 2 seconds: 5 × 2 × 2 = 20.",
+     "set": {
+      "r": {
+       "text": "d = 5 × t × t"
+      },
+      "r2": {
+       "text": "1 s: 5 m · 2 s: 20 m · 3 s: 45 m"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "depth",
+   "type": "input",
+   "prompt": "A stone falls for **{=t} seconds**. How many meters?",
+   "answer": "=5*t*t",
+   "explain": "5 × {=t} × {=t} = {=5*t*t}.",
+   "vars": {
+    "t": [
+     1,
+     3,
+     4
+    ]
+   },
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": "=10*t",
+     "feedback": "That's its speed at the end. For distance, use 5 × t × t."
+    },
+    {
+     "answer": "=5*t",
+     "feedback": "Multiply by the time twice."
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "Well A takes 1 second to splash, well B takes 2. How much deeper is B?",
+   "options": [
+    "4 times as deep",
+    "2 times as deep",
+    "10 times as deep"
+   ],
+   "answer": 0,
+   "explain": "5 meters against 20. Twice the time, and going faster all along.",
+   "feedback": [
+    null,
+    "It falls for twice as long **and** goes twice as fast on average.",
+    "5 × 1 × 1 = 5, and 5 × 2 × 2 = 20."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A falling object gains about {{10}} m/s every second, whatever its {{weight}}. The distance grows with the time {{squared}}.",
+   "distractors": [
+    "doubled",
+    "20"
+   ],
+   "explain": "Speed: 10 × t. Distance: 5 × t × t.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "input",
+   "prompt": "Your next well takes **3 seconds**. How deep is it?",
+   "answer": 45,
+   "explain": "5 × 3 × 3 = 45 meters, about 150 feet. (Sound takes a moment to come back up, so the true depth is slightly less.)",
+   "review": false,
+   "label": "Back to the well",
+   "unit": "meters"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "You drop your phone from a bridge. It hits the water after 1 second. How high was the bridge, in meters?",
+   "answer": 5,
+   "explain": "5 × 1 × 1 = 5.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "How fast is a hailstone falling after 2 seconds, ignoring the air?",
+   "answer": 20,
+   "explain": "10 × 2 = 20.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A full water bottle and an empty one are dropped from shoulder height. They land…",
+   "options": [
+    "almost together",
+    "full one in half the time",
+    "empty one far behind"
+   ],
+   "answer": 0,
+   "explain": "Over such a short drop, air barely matters.",
+   "feedback": [
+    null,
+    "Twice the weight doesn't mean twice the fall.",
+    "Air slows it a little, but not that much in under a second."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A ball thrown straight up stops for an instant at the top, and gravity switches off there.",
+   "answer": false,
+   "explain": "It does stop for an instant, but gravity keeps taking 10 m/s off every second. That's why it comes back.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "You throw a ball straight up at 20 m/s. Gravity takes away 10 m/s each second. How many seconds until it stops rising?",
+   "answer": 2,
+   "explain": "20, 10, 0: two seconds.",
+   "unit": "seconds",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A hard hat protects from a bolt that falls 5 meters. What if it falls 20 meters instead?",
+   "options": [
+    "It hits at twice the speed",
+    "It hits at four times the speed",
+    "It hits at the same speed"
+   ],
+   "answer": 0,
+   "explain": "20 meters takes 2 seconds instead of 1, so 20 m/s instead of 10.",
+   "feedback": [
+    null,
+    "Four times the height is twice the time, and speed goes with time.",
+    "More time falling means more speed."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

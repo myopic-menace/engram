@@ -1,0 +1,670 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "thumb",
+   "type": "scene",
+   "title": "Thumb over the hose",
+   "alt": "Water dribbles from an open hose. With a thumb over the end, it sprays far.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M18 120H110Q114 120 114 124V140Q114 144 110 144H18Q14 144 14 140V124Q14 120 18 120Z",
+     "color": "leaf"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M114 126Q160 128 180 210M114 140Q148 142 162 210",
+     "color": "sky",
+     "line": 5
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M114 124Q230 60 316 200",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "th",
+     "shape": "path",
+     "d": "M115 128H117Q122 128 122 133V147Q122 152 117 152H115Q110 152 110 147V133Q110 128 115 128Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "open end: a dribble",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An open garden hose dribbles at your feet."
+    },
+    {
+     "md": "Put your thumb over most of the end, and it reaches across the yard. You made the opening **smaller**. Why is the water faster?",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "th": {
+       "o": 1
+      },
+      "t": {
+       "text": "thumb on: a jet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "type": "scene",
+   "title": "It has to go somewhere",
+   "alt": "Water moves through a wide pipe into a narrow one. Dots are far apart and faster in the narrow part.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M14 80H150L190 112H326V148H190L150 180H14Z",
+     "color": "deep"
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       34,
+       98
+      ],
+      [
+       34,
+       119
+      ],
+      [
+       34,
+       140
+      ],
+      [
+       34,
+       161
+      ],
+      [
+       60,
+       98
+      ],
+      [
+       60,
+       119
+      ],
+      [
+       60,
+       140
+      ],
+      [
+       60,
+       161
+      ],
+      [
+       86,
+       98
+      ],
+      [
+       86,
+       119
+      ],
+      [
+       86,
+       140
+      ],
+      [
+       86,
+       161
+      ],
+      [
+       112,
+       98
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       112,
+       140
+      ],
+      [
+       112,
+       161
+      ],
+      [
+       138,
+       98
+      ],
+      [
+       138,
+       119
+      ],
+      [
+       138,
+       140
+      ],
+      [
+       138,
+       161
+      ]
+     ],
+     "n": 20,
+     "r": 5,
+     "color": "sky"
+    },
+    {
+     "id": "v1",
+     "shape": "arrow",
+     "x": 40,
+     "y": 206,
+     "to": [
+      30,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 55,
+     "y": 232,
+     "text": "1 m/s",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "v2",
+     "shape": "arrow",
+     "x": 200,
+     "y": 176,
+     "to": [
+      100,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 250,
+     "y": 202,
+     "text": "4 m/s",
+     "size": 15,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 80,
+     "y": 66,
+     "text": "4 cm²",
+     "size": 15
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 260,
+     "y": 98,
+     "text": "1 cm²",
+     "size": 15
+    },
+    {
+     "id": "e",
+     "shape": "dots",
+     "at": [
+      [
+       206,
+       130
+      ],
+      [
+       244,
+       130
+      ],
+      [
+       282,
+       130
+      ],
+      [
+       320,
+       130
+      ]
+     ],
+     "n": 4,
+     "r": 5,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water runs through a pipe that gets narrower. You can't squash water, so whatever goes in one end must come out the other."
+    },
+    {
+     "md": "The narrow part has a quarter of the area. To let the same water through each second, it must run **4 times** as fast.",
+     "set": {
+      "v2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Area × speed stays the same** all along a pipe. Wide and slow, or narrow and fast. A river does it too: slow in the pools, fast in the narrows."
+    }
+   ]
+  },
+  {
+   "id": "cont",
+   "type": "input",
+   "prompt": "Water moves at **{=v} m/s** in a pipe. The pipe narrows to **one {=k}th** of the area. How fast does it go there, in m/s?",
+   "answer": "=v*k",
+   "explain": "{=k} times less room, so {=k} times as fast: {=v*k} m/s.",
+   "vars": {
+    "v": [
+     2,
+     3
+    ],
+    "k": [
+     4,
+     5,
+     10
+    ]
+   },
+   "unit": "m/s"
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "A pipe narrows to half its **width**. The water in it goes…",
+   "options": [
+    "4 times as fast",
+    "2 times as fast",
+    "at half the speed"
+   ],
+   "answer": 0,
+   "explain": "Half as wide is a quarter of the area: ½ × ½.",
+   "feedback": [
+    null,
+    "Half the width in both directions leaves a quarter of the area.",
+    "Less room means faster."
+   ]
+  },
+  {
+   "id": "bern",
+   "type": "scene",
+   "title": "Fast means low pressure",
+   "alt": "Tubes standing on a pipe show the pressure: high above the wide part, low above the narrow part.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M14 130H110L140 156H200L230 130H326V206H230L200 180H140L110 206H14Z",
+     "color": "deep"
+    },
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M51 130V34M69 130V34",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "d": "M54 50H66Q67 50 67 51V133Q67 134 66 134H54Q53 134 53 133V51Q53 50 54 50Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M161 156V34M179 156V34",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M164 130H176Q177 130 177 131V159Q177 160 176 160H164Q163 160 163 159V131Q163 130 164 130Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "d": "M271 130V34M289 130V34",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M274 60H286Q287 60 287 61V133Q287 134 286 134H274Q273 134 273 133V61Q273 60 274 60Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "arrow",
+     "x": 30,
+     "y": 168,
+     "to": [
+      26,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "v2",
+     "shape": "arrow",
+     "x": 134,
+     "y": 168,
+     "to": [
+      72,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now a surprise. The water speeds up as it enters the narrow part. Something must push it. So the pressure **behind** it must be higher than the pressure ahead."
+    },
+    {
+     "md": "Stand little tubes on the pipe and you can see it. Where the water runs fast, the pressure is **low**. This is **Bernoulli's principle**.",
+     "set": {
+      "g0": {
+       "o": 1
+      },
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "t0": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      },
+      "t": {
+       "text": "fast here, low pressure here"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shower",
+   "type": "choice",
+   "prompt": "The shower curtain drifts in and sticks to your leg. One reason: the moving air and water beside it…",
+   "options": [
+    "press less than the still air outside",
+    "press more than the still air outside",
+    "pull on the curtain like a magnet"
+   ],
+   "answer": 0,
+   "explain": "The still air outside pushes it in. Warm air rising in the shower helps too.",
+   "feedback": [
+    null,
+    "Then it would blow outward.",
+    "Air can't pull. It can only push less."
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "But an open hose and a thumbed hose hang on the same tap. Why does your thumb raise the speed at the end?",
+   "options": [
+    "Less pressure is lost in the hose",
+    "More water comes out of the tap",
+    "The thumb adds its own pressure"
+   ],
+   "answer": 0,
+   "explain": "Less water flows in total, so there's less rubbing along the hose, and nearly all the tap's pressure is left to shoot the water out.",
+   "feedback": [
+    null,
+    "Less comes out. Fill a bucket both ways and see.",
+    "The thumb only blocks. All the pressure comes from the tap."
+   ]
+  },
+  {
+   "id": "friction",
+   "type": "scene",
+   "title": "Long thin pipes are hard work",
+   "alt": "Pressure falls along a pipe. In a pipe half as wide, it falls 16 times as fast.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M35 60H305Q310 60 310 65V95Q310 100 305 100H35Q30 100 30 95V65Q30 60 35 60Z",
+     "color": "deep"
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 170,
+     "y": 48,
+     "text": "wide pipe",
+     "size": 14
+    },
+    {
+     "id": "ra",
+     "shape": "text",
+     "x": 170,
+     "y": 122,
+     "text": "pressure lost: 1",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M35 160H305Q310 160 310 165V175Q310 180 305 180H35Q30 180 30 175V165Q30 160 35 160Z",
+     "color": "deep",
+     "o": 0
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 170,
+     "y": 148,
+     "text": "half as wide",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "rb",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "pressure lost: 16",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water rubs on the pipe's walls, and on itself. So pressure is used up along the way, more in a long pipe and far more in a thin one."
+    },
+    {
+     "md": "Halve the width, and pushing the same slow flow takes **16 times** the pressure. A slightly clogged artery works the heart much harder for the same reason.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      },
+      "rb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "In a pipe, {{area}} times speed stays the same, so narrow means {{fast}}. Where a flow speeds up, its pressure {{drops}}.",
+   "distractors": [
+    "length",
+    "slow",
+    "rises"
+   ],
+   "explain": "Same water in, same water out.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does your thumb make the water shoot farther?",
+   "options": [
+    "It leaves a smaller, faster stream",
+    "It lets more water leave the hose",
+    "It makes the water a bit lighter"
+   ],
+   "answer": 0,
+   "explain": "A nozzle on a fire hose is the same trick, done in brass.",
+   "feedback": [
+    null,
+    "Less leaves in total.",
+    "Water is water."
+   ],
+   "review": false,
+   "label": "Back to the yard"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A river fills an area of 30 m² and flows at 1 m/s. It squeezes through a gorge of 10 m². How fast there, in m/s?",
+   "answer": 3,
+   "explain": "A third of the area, three times the speed.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Where is a smooth river slowest?",
+   "options": [
+    "Where it's widest and deepest",
+    "Where it's narrow and shallow",
+    "The same speed everywhere along it"
+   ],
+   "answer": 0,
+   "explain": "Most area, least speed.",
+   "feedback": [
+    null,
+    "That's the rapids.",
+    "The same water per second, but not the same speed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Where water speeds up in a level pipe, its pressure goes up as well.",
+   "answer": false,
+   "explain": "It goes down. The drop in pressure is what sped it up.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Two trains pass close by at speed, and they're pushed toward each other. Why?",
+   "options": [
+    "Fast air between them presses less",
+    "Fast air between them presses more",
+    "Their wheels pull in the same rails"
+   ],
+   "answer": 0,
+   "explain": "The still air on the outer sides wins.",
+   "feedback": [
+    null,
+    "Then they'd be pushed apart.",
+    "The rails only guide them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A pipe carries 6 liters a second. It splits into 3 equal pipes. How many liters a second in each?",
+   "answer": 2,
+   "explain": "What goes in must come out: 6 ÷ 3.",
+   "unit": "liters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "To get more water to a far garden, the best upgrade is a…",
+   "options": [
+    "wider hose",
+    "longer hose",
+    "harder hose"
+   ],
+   "answer": 0,
+   "explain": "Wider pipes lose far less pressure.",
+   "feedback": [
+    null,
+    "Longer loses more.",
+    "That hardly matters."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

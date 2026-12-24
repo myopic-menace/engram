@@ -1,0 +1,672 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "line",
+   "type": "scene",
+   "title": "Not a feather out of place",
+   "alt": "A bird sits on a high-voltage power line between two poles.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "d": "M32 60H38Q40 60 40 62V218Q40 220 38 220H32Q30 220 30 218V62Q30 60 32 60ZM302 60H308Q310 60 310 62V218Q310 220 308 220H302Q300 220 300 218V62Q300 60 302 60ZM18 70H52Q54 70 54 72V76Q54 78 52 78H18Q16 78 16 76V72Q16 70 18 70ZM288 70H322Q324 70 324 72V76Q324 78 322 78H288Q286 78 286 76V72Q286 70 288 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 220H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M35 78Q170 116 305 78",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 170,
+     "y": 94,
+     "d": "M-16 0Q-14 -18 4 -18Q8 -28 16 -26L26 -22L17 -18Q16 0 0 2L-26 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "lg",
+     "shape": "path",
+     "d": "M168 94v6M174 94v6",
+     "color": "amber",
+     "line": 2.5
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 156,
+     "text": "13,000 volts",
+     "size": 18,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "This wire carries 13,000 volts. Touch it from a ladder and you'd be dead. The bird is preening itself."
+    },
+    {
+     "md": "It's not wearing boots, and birds aren't immune. What's the difference between you and the bird?"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "type": "scene",
+   "title": "Pressure and flow",
+   "alt": "Two joined tanks: with a height difference water flows; when level it stops.",
+   "items": [
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M46 50H114Q120 50 120 56V194Q120 200 114 200H46Q40 200 40 194V56Q40 50 46 50Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M226 50H294Q300 50 300 56V194Q300 200 294 200H226Q220 200 220 194V56Q220 50 226 50Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M48 80H112Q116 80 116 84V192Q116 196 112 196H48Q44 196 44 192V84Q44 80 48 80Z",
+     "color": "sky"
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M228 150H292Q296 150 296 154V192Q296 196 292 196H228Q224 196 224 192V154Q224 150 228 150Z",
+     "color": "sky"
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "d": "M48 114H112Q116 114 116 118V192Q116 196 112 196H48Q44 196 44 192V118Q44 114 48 114Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "w4",
+     "shape": "path",
+     "d": "M228 114H292Q296 114 296 118V192Q296 196 292 196H228Q224 196 224 192V118Q224 114 228 114Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "d": "M116 176H226Q226 176 226 176V192Q226 192 226 192H116Q116 192 116 192V176Q116 176 116 176Z",
+     "color": "sky"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 140,
+     "y": 160,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "flow",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "higher here → water flows",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Electricity is easier to picture as water. Join two tanks, and water flows from the high side to the low one."
+    },
+    {
+     "md": "When both are level, nothing flows, however **high** they are. Only the **difference** matters.",
+     "set": {
+      "w1": {
+       "o": 0
+      },
+      "w2": {
+       "o": 0
+      },
+      "a": {
+       "o": 0
+      },
+      "n": {
+       "o": 0
+      },
+      "w3": {
+       "o": 1
+      },
+      "w4": {
+       "o": 1
+      },
+      "t": {
+       "text": "no difference, no flow"
+      }
+     }
+    },
+    {
+     "md": "In a wire, the flow of charge is **current**, in amps. The difference that drives it is **voltage**, in volts. No difference between two points, no current."
+    }
+   ]
+  },
+  {
+   "id": "legs",
+   "type": "choice",
+   "prompt": "Both the bird's feet are on the same wire. How big is the voltage between its left foot and its right foot?",
+   "options": [
+    "Almost zero",
+    "13,000 volts",
+    "Half of 13,000"
+   ],
+   "answer": 0,
+   "explain": "Both feet are at the same level, like two spots on a calm lake.",
+   "feedback": [
+    null,
+    "That's between the wire and the ground.",
+    "There's no halfway here: both feet share one wire."
+   ]
+  },
+  {
+   "id": "circ",
+   "type": "scene",
+   "title": "It needs a loop",
+   "alt": "A battery, a bulb and a switch in a loop. With the switch open the bulb is dark.",
+   "items": [
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M60 110L60 60L150 60",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "sw",
+     "shape": "path",
+     "d": "M150 60L190 34",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "sc",
+     "shape": "path",
+     "d": "M150 60H194",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M194 60L280 60L280 106",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "w3",
+     "shape": "path",
+     "d": "M280 150L280 200L60 200L60 160",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M52 116H68Q73 116 73 121V154Q73 159 68 159H52Q47 159 47 154V121Q47 116 52 116ZM57 110H63Q65 110 65 112V115Q65 117 63 117H57Q55 117 55 115V112Q55 110 57 110Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bp",
+     "shape": "text",
+     "x": 60,
+     "y": 131,
+     "text": "+",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "bm",
+     "shape": "text",
+     "x": 60,
+     "y": 153,
+     "text": "−",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "g",
+     "shape": "ball",
+     "x": 280,
+     "y": 128,
+     "r": 26,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l0",
+     "shape": "ball",
+     "x": 280,
+     "y": 128,
+     "r": 16,
+     "color": "slate"
+    },
+    {
+     "id": "l1",
+     "shape": "ball",
+     "x": 280,
+     "y": 128,
+     "r": 16,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 90,
+     "text": "open",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "at": [
+      [
+       60,
+       80
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       230,
+       60
+      ],
+      [
+       280,
+       80
+      ],
+      [
+       280,
+       180
+      ],
+      [
+       230,
+       200
+      ],
+      [
+       170,
+       200
+      ],
+      [
+       110,
+       200
+      ],
+      [
+       60,
+       185
+      ]
+     ],
+     "n": 9,
+     "r": 5,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "a gap: no current",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Current also needs a complete loop, a **circuit**. The wire is full of electrons already, but with a gap nothing can move, anywhere."
+    },
+    {
+     "md": "Close the switch and the whole ring of electrons starts to move at once, like a bicycle chain. The bulb lights **instantly**.",
+     "set": {
+      "sw": {
+       "o": 0
+      },
+      "sc": {
+       "o": 1
+      },
+      "g": {
+       "o": 0.3
+      },
+      "l1": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "s": {
+       "text": "closed"
+      },
+      "t": {
+       "text": "the whole ring moves"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "The electrons themselves drift slower than a snail. Why does the light come on at once?",
+   "options": [
+    "They all start moving together",
+    "The first ones race to the bulb",
+    "The bulb stores a little light"
+   ],
+   "answer": 0,
+   "explain": "Push one end of a bike chain and the far end moves too.",
+   "feedback": [
+    null,
+    "None of them race.",
+    "It has no store."
+   ]
+  },
+  {
+   "id": "you",
+   "type": "scene",
+   "title": "You on the ladder",
+   "alt": "A person touching the wire while grounded: current flows through the body to the ground.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 214H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M14 50H326",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "d": "M150 214V90M180 214V90M150 104H180M150 120H180M150 136H180M150 152H180M150 168H180M150 184H180M150 200H180",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 165,
+     "y": 100,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "d": "M170 82L182 52",
+     "color": "sand",
+     "line": 6
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "d": "M182 52L170 90V122L165 212",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 240,
+     "y": 40,
+     "text": "13,000 V",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 250,
+     "y": 206,
+     "text": "ground: 0 V",
+     "size": 15
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now you, on a metal ladder. Your hand is at 13,000 volts and your feet are on the ground, at **zero**."
+    },
+    {
+     "md": "There's a huge difference **across you**, so current runs through your body. That's what kills: a tenth of an amp through the heart is enough.",
+     "set": {
+      "z": {
+       "o": 1
+      },
+      "t": {
+       "text": "current flows through you"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bird2",
+   "type": "choice",
+   "prompt": "What would put the bird in danger?",
+   "options": [
+    "Touching the wire and the pole at once",
+    "Hopping along to another spot on the wire",
+    "Staying on the same wire the whole day"
+   ],
+   "answer": 0,
+   "explain": "Now there's a difference across it. Large birds do get killed this way, wingtip to wire.",
+   "feedback": [
+    null,
+    "Same wire, same level.",
+    "Time changes nothing without a difference."
+   ]
+  },
+  {
+   "id": "amps",
+   "type": "input",
+   "prompt": "A current is charge per second: 1 amp is 1 coulomb each second. A wire carries **{=a} amps** for **{=t} seconds**. How many coulombs pass?",
+   "answer": "=a*t",
+   "explain": "{=a} × {=t} = {=a*t}.",
+   "review": false,
+   "vars": {
+    "a": [
+     2,
+     5,
+     10
+    ],
+    "t": [
+     6,
+     20,
+     60
+    ]
+   },
+   "unit": "coulombs"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "{{Voltage}} is the push, a difference between two points. {{Current}} is the flow, in amps. It flows only in a complete {{loop}}.",
+   "distractors": [
+    "Weight",
+    "Heat",
+    "line"
+   ],
+   "explain": "Volts across, amps through.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why is the bird fine?",
+   "options": [
+    "There's no voltage difference across it",
+    "There's rubbery skin on both of its feet",
+    "There's too little power in that wire"
+   ],
+   "answer": 0,
+   "explain": "Hang by both hands from one wire, touching nothing else, and you'd be fine too. Please don't.",
+   "feedback": [
+    null,
+    "Its feet are ordinary skin.",
+    "Plenty for a neighborhood."
+   ],
+   "review": false,
+   "label": "Back to the bird"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Which is the flow of charge?",
+   "options": [
+    "Current",
+    "Voltage",
+    "Battery"
+   ],
+   "answer": 0,
+   "explain": "Measured in amps.",
+   "feedback": [
+    null,
+    "That's the push.",
+    "That provides the push."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "A battery with nothing connected to it still has a voltage.",
+   "answer": true,
+   "explain": "Like a full tank with the tap closed: a push, but no flow.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A power line falls on your car. Why stay inside?",
+   "options": [
+    "Nothing connects you to the ground",
+    "The rubber seats soak up the voltage",
+    "The car's battery cancels the current"
+   ],
+   "answer": 0,
+   "explain": "Stepping out, with a foot on the ground and a hand on the car, puts the difference across you.",
+   "feedback": [
+    null,
+    "It isn't the seats.",
+    "It can't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A bulb has one wire to a battery and nothing else. It…",
+   "options": [
+    "stays dark",
+    "glows dimly",
+    "glows fully"
+   ],
+   "answer": 0,
+   "explain": "No loop, no current.",
+   "feedback": [
+    null,
+    "Not even a little.",
+    "It needs a way back."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "One string of lights is dark, and you find a cut in the wire near the end. Why are even the first bulbs out?",
+   "options": [
+    "The loop is broken for all of them",
+    "The electrons run out before the cut",
+    "The bulbs near the cut take it all"
+   ],
+   "answer": 0,
+   "explain": "One gap stops the whole ring.",
+   "feedback": [
+    null,
+    "They don't run out. They don't move at all.",
+    "Nothing takes anything."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Volts are to electricity as what is to water?",
+   "options": [
+    "Height or pressure",
+    "Liters per second",
+    "Width of the pipe"
+   ],
+   "answer": 0,
+   "explain": "The push.",
+   "feedback": [
+    null,
+    "That's current.",
+    "That's resistance, roughly."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

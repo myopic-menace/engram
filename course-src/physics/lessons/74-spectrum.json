@@ -1,0 +1,655 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "wall",
+   "type": "scene",
+   "title": "Through the wall",
+   "alt": "A Wi-Fi router's signal passes a wall that stops the light from a lamp.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M162 40H180Q182 40 182 42V208Q182 210 180 210H162Q160 210 160 208V42Q160 40 162 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 212H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "lg",
+     "shape": "ball",
+     "x": 70,
+     "y": 80,
+     "r": 23,
+     "color": "amber",
+     "o": 0.3
+    },
+    {
+     "id": "l",
+     "shape": "ball",
+     "x": 70,
+     "y": 80,
+     "r": 14,
+     "color": "amber"
+    },
+    {
+     "id": "lf",
+     "shape": "path",
+     "d": "M61.6 71.6L78.4 88.4M61.6 88.4L78.4 71.6",
+     "color": "ink",
+     "line": 2.5
+    },
+    {
+     "id": "lr",
+     "shape": "path",
+     "d": "M98 70H156M98 86H156",
+     "color": "amber",
+     "line": 4
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M48 170H90Q94 170 94 174V182Q94 186 90 186H48Q44 186 44 182V174Q44 170 48 170Z",
+     "color": "slate"
+    },
+    {
+     "id": "an",
+     "shape": "path",
+     "d": "M52 170V146M86 170V146",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "wv",
+     "shape": "path",
+     "d": "M104 172L106.2 167.5L108.3 164.2L110.5 163L112.7 164.2L114.8 167.5L117 172L119.2 176.5L121.3 179.8L123.5 181L125.7 179.8L127.8 176.5L130 172L132.2 167.5L134.3 164.2L136.5 163L138.7 164.2L140.8 167.5L143 172L145.2 176.5L147.3 179.8L149.5 181L151.7 179.8L153.8 176.5L156 172",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "wv2",
+     "shape": "path",
+     "d": "M186 172L189 167.4L192 165.1L195 166.2L198 170.3L201 175.3L204 178.5L207 178.5L210 175.3L213 170.3L216 166.2L219 165.1L222 167.4L225 172L228 176.6L231 178.9L234 177.8L237 173.7L240 168.7L243 165.5L246 165.5L249 168.7L252 173.7L255 177.8L258 178.9L261 176.6L264 172L267 167.4L270 165.1",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "ph",
+     "shape": "path",
+     "d": "M287 150H303Q308 150 308 155V191Q308 196 303 196H287Q282 196 282 191V155Q282 150 287 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 250,
+     "y": 90,
+     "text": "dark here",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A lamp in the next room doesn't light yours. The wall stops it cold."
+    },
+    {
+     "md": "The Wi-Fi from that room comes right through. Yet Wi-Fi and lamplight are **the same stuff**. How can that be?",
+     "set": {
+      "wv2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "type": "scene",
+   "title": "One family",
+   "alt": "The electromagnetic spectrum from long radio waves to tiny gamma rays, with visible light a thin slice in the middle.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M25 40H125Q130 40 130 45V61Q130 66 125 66H25Q20 66 20 61V45Q20 40 25 40Z",
+     "color": "slate"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 75,
+     "y": 58,
+     "text": "radio",
+     "size": 14
+    },
+    {
+     "id": "z0",
+     "shape": "text",
+     "x": 146,
+     "y": 58,
+     "text": "as long as a football field",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M25 72H125Q130 72 130 77V93Q130 98 125 98H25Q20 98 20 93V77Q20 72 25 72Z",
+     "color": "deep"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 75,
+     "y": 90,
+     "text": "microwave",
+     "size": 14
+    },
+    {
+     "id": "z1",
+     "shape": "text",
+     "x": 146,
+     "y": 90,
+     "text": "as long as a finger",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M25 104H125Q130 104 130 109V125Q130 130 125 130H25Q20 130 20 125V109Q20 104 25 104Z",
+     "color": "coral"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 75,
+     "y": 122,
+     "text": "infrared",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "z2",
+     "shape": "text",
+     "x": 146,
+     "y": 122,
+     "text": "as long as a cell",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M25 136H125Q130 136 130 141V157Q130 162 125 162H25Q20 162 20 157V141Q20 136 25 136Z",
+     "color": "amber"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 75,
+     "y": 154,
+     "text": "visible",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "z3",
+     "shape": "text",
+     "x": 146,
+     "y": 154,
+     "text": "as long as a germ",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "d": "M25 168H125Q130 168 130 173V189Q130 194 125 194H25Q20 194 20 189V173Q20 168 25 168Z",
+     "color": "lav"
+    },
+    {
+     "id": "n4",
+     "shape": "text",
+     "x": 75,
+     "y": 186,
+     "text": "ultraviolet",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "z4",
+     "shape": "text",
+     "x": 146,
+     "y": 186,
+     "text": "as long as a virus",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b5",
+     "shape": "path",
+     "d": "M25 200H125Q130 200 130 205V221Q130 226 125 226H25Q20 226 20 221V205Q20 200 25 200Z",
+     "color": "sky"
+    },
+    {
+     "id": "n5",
+     "shape": "text",
+     "x": 75,
+     "y": 218,
+     "text": "X-ray",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "z5",
+     "shape": "text",
+     "x": 146,
+     "y": 218,
+     "text": "as long as an atom",
+     "size": 14,
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Light is a wave of electric and magnetic pushes. It needs nothing to travel in, and always goes 300,000 km a second in space."
+    },
+    {
+     "md": "The only difference is **wavelength**. Your eyes catch a sliver of it, waves half a thousandth of a millimeter long. All the rest is the same thing, unseen."
+    },
+    {
+     "md": "Shorter waves shake faster, and each packet of them carries **more energy**. That's why X-rays and ultraviolet can damage your cells, and radio can't."
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put these in order, from the longest wave to the shortest.",
+   "items": [
+    "Radio",
+    "Infrared",
+    "Visible light",
+    "X-ray"
+   ],
+   "explain": "And from the least energy per packet to the most."
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "Why the wall is choosy",
+   "alt": "Matter absorbs the wavelengths that match its own rhythms and lets others pass.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M23 40H31Q34 40 34 43V71Q34 74 31 74H23Q20 74 20 71V43Q20 40 23 40Z",
+     "color": "sand"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 46,
+     "y": 54,
+     "text": "a brick wall",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 46,
+     "y": 73,
+     "text": "stops light, passes Wi-Fi",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M23 88H31Q34 88 34 91V119Q34 122 31 122H23Q20 122 20 119V91Q20 88 23 88Z",
+     "color": "sky"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 46,
+     "y": 102,
+     "text": "window glass",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 46,
+     "y": 121,
+     "text": "passes light, stops heat rays",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M23 136H31Q34 136 34 139V167Q34 170 31 170H23Q20 170 20 167V139Q20 136 23 136Z",
+     "color": "coral"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 46,
+     "y": 150,
+     "text": "your body",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 46,
+     "y": 169,
+     "text": "stops light, passes X-rays",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M23 184H31Q34 184 34 187V215Q34 218 31 218H23Q20 218 20 215V187Q20 184 23 184Z",
+     "color": "slate"
+    },
+    {
+     "id": "a3",
+     "shape": "text",
+     "x": 46,
+     "y": 198,
+     "text": "metal",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "b3",
+     "shape": "text",
+     "x": 46,
+     "y": 217,
+     "text": "stops nearly all of it",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Whether a wave gets through depends on whether it can shake something in the material. Match, and it's soaked up. No match, and it passes."
+    },
+    {
+     "md": "Light can shake the electrons in brick, so brick stops it. Wi-Fi's slow wiggle finds little to grab, so most slips by. Resonance again."
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "type": "choice",
+   "prompt": "Your phone shows no bars in an elevator. Why?",
+   "options": [
+    "Metal walls stop radio waves",
+    "Concrete walls stop all sound",
+    "Moving fast breaks up the waves"
+   ],
+   "answer": 0,
+   "explain": "Loose electrons in metal move with the wave and throw it back. A box of metal is called a Faraday cage.",
+   "feedback": [
+    null,
+    "It isn't sound.",
+    "You can call from a train."
+   ]
+  },
+  {
+   "id": "wlen",
+   "type": "input",
+   "prompt": "Radio goes 300 million meters a second. An FM station sends **{=f} million** waves a second. How many meters long is each one?",
+   "answer": "=300/f",
+   "explain": "300 ÷ {=f} = {=300/f}. An antenna works best at a half or a quarter of that.",
+   "vars": {
+    "f": [
+     100,
+     75,
+     150
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "micro",
+   "type": "scene",
+   "title": "Cooking with radio",
+   "alt": "A microwave oven's waves twist water molecules in the food back and forth.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M50 50H290Q300 50 300 60V190Q300 200 290 200H50Q40 200 40 190V60Q40 50 50 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "d": "M60 64H228Q234 64 234 70V180Q234 186 228 186H60Q54 186 54 180V70Q54 64 60 64Z",
+     "color": "ink"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M62 90L65 85.8L68.1 82.2L71.1 79.5L74.1 78.1L77.2 78.2L80.2 79.8L83.3 82.6L86.3 86.3L89.3 90.5L92.4 94.6L95.4 98.1L98.4 100.7L101.5 101.9L104.5 101.7L107.6 100L110.6 97.1L113.6 93.3L116.7 89.1L119.7 85L122.7 81.5L125.8 79.1L128.8 78L131.9 78.4L134.9 80.3L137.9 83.3L141 87.2L144 91.4L147 95.4L150.1 98.8L153.1 101.1L156.1 102L159.2 101.4L162.2 99.4L165.3 96.3L168.3 92.4L171.3 88.1L174.4 84.2L177.4 80.9L180.4 78.8L183.5 78L186.5 78.7L189.6 80.9L192.6 84.1L195.6 88.1L198.7 92.3L201.7 96.2L204.7 99.4L207.8 101.4L210.8 102L213.9 101.1L216.9 98.8L219.9 95.5L223 91.4L226 87.2",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "d": "M100 146H190Q186 178 145 178Q104 178 100 146Z",
+     "color": "sand"
+    },
+    {
+     "id": "wt",
+     "shape": "dots",
+     "at": [
+      [
+       120,
+       158
+      ],
+      [
+       145,
+       164
+      ],
+      [
+       168,
+       157
+      ]
+     ],
+     "n": 3,
+     "r": 5,
+     "color": "sky"
+    },
+    {
+     "id": "ho",
+     "shape": "path",
+     "d": "M243 90a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM243 104a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM243 118a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM243 132a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM243 146a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM257 90a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM257 104a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM257 118a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM257 132a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM257 146a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM271 90a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM271 104a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM271 118a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM271 132a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM271 146a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "holes too small for a 12 cm wave",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A microwave oven is a radio in a metal box. Its waves are 12 cm long and flip 2.4 billion times a second. Water molecules twist along, and jostle themselves hot."
+    },
+    {
+     "md": "The door's metal net has holes a few millimeters wide. Light gets out, so you can watch. The long waves **can't fit** through."
+    }
+   ]
+  },
+  {
+   "id": "harm",
+   "type": "choice",
+   "prompt": "Which of these can damage your DNA?",
+   "options": [
+    "Ultraviolet from the sun",
+    "Radio from a phone tower",
+    "Infrared from a warm stove"
+   ],
+   "answer": 0,
+   "explain": "Each packet of UV has enough energy to break a chemical bond. Packets of radio have a millionth of that, however many there are.",
+   "feedback": [
+    null,
+    "Far too weak per packet. It can only warm you, a tiny bit.",
+    "It can burn you by heating, but doesn't snap bonds."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Radio, light and X-rays are the same kind of wave with a different {{wavelength}}. Shorter waves carry {{more}} energy in each packet. {{Metal}} stops nearly all of them.",
+   "distractors": [
+    "speed",
+    "less",
+    "Glass"
+   ],
+   "explain": "All of them travel at the speed of light.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does Wi-Fi pass a wall that stops light?",
+   "options": [
+    "Its longer waves find little to shake",
+    "Its waves are much stronger than light",
+    "Its waves go through cracks in the wall"
+   ],
+   "answer": 0,
+   "explain": "Some is lost, which is why it's weaker two rooms away.",
+   "feedback": [
+    null,
+    "A router sends out less power than a night light.",
+    "Light would too."
+   ],
+   "review": false,
+   "label": "Back to the wall"
+  },
+  {
+   "id": "p1",
+   "type": "truefalse",
+   "prompt": "Radio waves travel at the same speed as light.",
+   "answer": true,
+   "explain": "They are light, only longer.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which has the shortest waves?",
+   "options": [
+    "X-rays",
+    "Microwaves",
+    "Red light"
+   ],
+   "answer": 0,
+   "explain": "About the size of an atom.",
+   "feedback": [
+    null,
+    "Centimeters.",
+    "Much longer than X-rays."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Why do you wrap a car key fob in foil to stop thieves copying its signal?",
+   "options": [
+    "Metal blocks its radio waves",
+    "Metal cools down its battery",
+    "Metal makes its signal louder"
+   ],
+   "answer": 0,
+   "explain": "A pocket-size Faraday cage.",
+   "feedback": [
+    null,
+    "No need.",
+    "Quite the reverse."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Sunglasses should block UV because it…",
+   "options": [
+    "can harm your eyes unseen",
+    "makes everything look blue",
+    "heats up the frame of the glasses"
+   ],
+   "answer": 0,
+   "explain": "Dark glasses without UV protection are worse than none, since your pupils open up.",
+   "feedback": [
+    null,
+    "You can't see it.",
+    "Not noticeably."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "A thermal camera sees you in the dark because you glow in…",
+   "options": [
+    "infrared",
+    "ultraviolet",
+    "microwaves only"
+   ],
+   "answer": 0,
+   "explain": "Anything at body temperature does.",
+   "feedback": [
+    null,
+    "You'd need to be thousands of degrees.",
+    "A bit there too, but mostly infrared."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A walkie-talkie uses 150 million waves a second. How many meters long is each? Light covers 300 million meters a second.",
+   "answer": 2,
+   "explain": "300 ÷ 150.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

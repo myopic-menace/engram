@@ -1,0 +1,500 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shaft",
+   "type": "scene",
+   "title": "Forty floors",
+   "alt": "An elevator car and a counterweight on a rope over a wheel.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M90 30V230M250 30V230",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 170,
+     "y": 50,
+     "d": "M-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "ws",
+     "shape": "path",
+     "x": 170,
+     "y": 50,
+     "d": "M0 0L23 0M0 0L7.1 21.9M0 0L-18.6 13.5M0 0L-18.6 -13.5M0 0L7.1 -21.9",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M144 50V130",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "d": "M196 50V170",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 132,
+     "y": 156,
+     "d": "M-21 -28H21Q27 -28 27 -22V22Q27 28 21 28H-21Q-27 28 -27 22V-22Q-27 -28 -21 -28Z",
+     "color": "sky"
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 206,
+     "y": 196,
+     "d": "M-11 -27H11Q17 -27 17 -21V21Q17 27 11 27H-11Q-17 27 -17 21V-21Q-17 -27 -11 -27Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 160,
+     "text": "car",
+     "size": 15,
+     "color": "sky",
+     "anchor": "end"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 262,
+     "y": 196,
+     "text": "",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "d": "M196 170V200",
+     "color": "white",
+     "line": 3,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A 40-story building. The car weighs 10,000 newtons, and it may carry 8,000 newtons of people. It should climb at **5 meters a second**."
+    }
+   ]
+  },
+  {
+   "id": "bare",
+   "type": "input",
+   "prompt": "A motor hauls a full car, 18,000 newtons, straight up at 5 m/s. How many watts is that?",
+   "answer": 90000,
+   "explain": "Power is force × speed: 18,000 × 5. That's a whole car engine for one elevator.",
+   "review": false,
+   "unit": "watts"
+  },
+  {
+   "id": "counter",
+   "type": "scene",
+   "title": "Hang something on the other side",
+   "alt": "Car 10,000 plus people 8,000 on one side; a counterweight of 14,000 on the other.",
+   "items": [
+    {
+     "id": "scst",
+     "shape": "path",
+     "d": "M144 184L196 184L175 66L165 66Z",
+     "color": "slate"
+    },
+    {
+     "id": "scbm",
+     "shape": "path",
+     "x": 170,
+     "y": 66,
+     "d": "M-100 0H100",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "scLh",
+     "shape": "path",
+     "x": 70,
+     "y": 66,
+     "d": "M0 0L-31.0 72M0 0L31.0 72",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scLp",
+     "shape": "path",
+     "x": 70,
+     "y": 66,
+     "d": "M-33.5 72H33.5Q37 72 37 75.5V75.5Q37 79 33.5 79H-33.5Q-37 79 -37 75.5V75.5Q-37 72 -33.5 72Z",
+     "color": "slate"
+    },
+    {
+     "id": "scRh",
+     "shape": "path",
+     "x": 270,
+     "y": 66,
+     "d": "M0 0L-31.0 72M0 0L31.0 72",
+     "color": "white",
+     "line": 1.5,
+     "o": 0.7
+    },
+    {
+     "id": "scRp",
+     "shape": "path",
+     "x": 270,
+     "y": 66,
+     "d": "M-33.5 72H33.5Q37 72 37 75.5V75.5Q37 79 33.5 79H-33.5Q-37 79 -37 75.5V75.5Q-37 72 -33.5 72Z",
+     "color": "slate"
+    },
+    {
+     "id": "scpv",
+     "shape": "ball",
+     "x": 170,
+     "y": 66,
+     "r": 6,
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M-23 -22H23Q29 -22 29 -16V16Q29 22 23 22H-23Q-29 22 -29 16V-16Q-29 -22 -23 -22Z",
+     "color": "sky",
+     "x": 70,
+     "y": 116
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M-19 -24H19Q25 -24 25 -18V18Q25 24 19 24H-19Q-25 24 -25 18V-18Q-25 -24 -19 -24Z",
+     "color": "slate",
+     "x": 270,
+     "y": 114
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 70,
+     "y": 172,
+     "text": "18,000 N",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 270,
+     "y": 172,
+     "text": "14,000 N",
+     "size": 16
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 16,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now hang a **counterweight** on the other end of the rope: the car's weight plus half a full load. That's 14,000 newtons."
+    },
+    {
+     "md": "The motor only has to make up the **difference**.",
+     "set": {
+      "t": {
+       "text": "18,000 − 14,000 = 4,000 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "type": "input",
+   "prompt": "Full car 18,000 N, counterweight 14,000 N, speed 5 m/s. How many watts now?",
+   "answer": 20000,
+   "explain": "The difference, 4,000 × 5 = 20,000. Less than a quarter.",
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": 90000,
+     "feedback": "The counterweight carries most of it. Use the difference."
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "type": "choice",
+   "prompt": "At midnight the empty car, 10,000 N, goes **up**, with 14,000 N on the other side. What does the motor do?",
+   "options": [
+    "It holds back, and makes current",
+    "It works as hard as with a full car",
+    "It switches off and lets things fall"
+   ],
+   "answer": 0,
+   "explain": "The counterweight is heavier and pulls the car up. The motor becomes a generator and brakes it.",
+   "feedback": [
+    null,
+    "The heavy side is going down this time.",
+    "It would run away."
+   ]
+  },
+  {
+   "id": "amps",
+   "type": "input",
+   "prompt": "The motor uses 20,000 watts at 400 volts. How many amps does its cable carry?",
+   "answer": 50,
+   "explain": "20,000 ÷ 400.",
+   "unit": "amps"
+  },
+  {
+   "id": "rope",
+   "type": "input",
+   "prompt": "8 steel ropes share the full car's 18,000 newtons, plus 2,000 for the ropes' own weight. How many newtons does each hold?",
+   "answer": 2500,
+   "explain": "20,000 ÷ 8.",
+   "review": false,
+   "unit": "newtons"
+  },
+  {
+   "id": "sf",
+   "type": "input",
+   "prompt": "Each rope carries 2,500 newtons, and the law asks for a safety factor of 10. What must each rope hold before it breaks, in newtons?",
+   "answer": 25000,
+   "explain": "10 × 2,500. Any one of the ropes could hold the whole car alone.",
+   "unit": "newtons"
+  },
+  {
+   "id": "ride",
+   "type": "scene",
+   "title": "Gently, please",
+   "alt": "Speed of the elevator over time: a smooth rise, a steady stretch, a smooth stop.",
+   "items": [
+    {
+     "id": "ggd",
+     "shape": "path",
+     "d": "M121 180V40M186 180V40M251 180V40M316 180V40M56 63.3H316",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "gax",
+     "shape": "path",
+     "d": "M56 34V180H322",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "gy1",
+     "shape": "text",
+     "x": 49,
+     "y": 67.5,
+     "text": "5",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "gxn",
+     "shape": "text",
+     "x": 186,
+     "y": 214,
+     "text": "time",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "gyn",
+     "shape": "text",
+     "x": 13,
+     "y": 110,
+     "text": "speed",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M56 180L59.6 179.4L63.2 177.7L66.8 175L70.4 171.4L74.1 166.9L77.7 161.8L81.3 156L84.9 149.8L88.5 143.1L92.1 136.1L95.7 128.9L99.3 121.7L102.9 114.4L106.6 107.2L110.2 100.2L113.8 93.6L117.4 87.3L121 81.6L124.6 76.4L128.2 72L131.8 68.3L135.4 65.6L139.1 63.9L142.7 63.3L146.3 63.3L149.9 63.3L153.5 63.3L157.1 63.3L160.7 63.3L164.3 63.3L167.9 63.3L171.6 63.3L175.2 63.3L178.8 63.3L182.4 63.3L186 63.3L189.6 63.3L193.2 63.3L196.8 63.3L200.4 63.3L204.1 63.3L207.7 63.3L211.3 63.3L214.9 63.3L218.5 63.3L222.1 63.3L225.7 63.3L229.3 63.3L232.9 63.9L236.6 65.6L240.2 68.3L243.8 72L247.4 76.4L251 81.6L254.6 87.3L258.2 93.6L261.8 100.2L265.4 107.2L269.1 114.4L272.7 121.7L276.3 128.9L279.9 136.1L283.5 143.1L287.1 149.8L290.7 156L294.3 161.8L297.9 166.9L301.6 171.4L305.2 175L308.8 177.7L312.4 179.4L316 180",
+     "color": "mint",
+     "line": 5
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Speed itself feels like nothing. Riders feel the **change** in speed. So the controller builds up to 5 m/s slowly, and eases off early."
+    },
+    {
+     "md": "At the floor it measures the gap in millimeters and corrects, over and over, as people step in and the ropes **stretch**. A feedback loop.",
+     "set": {
+      "t": {
+       "text": "measure, compare, correct"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "type": "input",
+   "prompt": "Going up, the car gains 1 m/s each second. You have 60 kg of mass, so you weigh 600 N. What does a scale under you read, in newtons?",
+   "answer": 660,
+   "explain": "Your weight plus 60 × 1 to speed you up.",
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": 540,
+     "feedback": "That's when it slows down going up."
+    },
+    {
+     "answer": 601,
+     "feedback": "It's 60 × 1, not 1."
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "type": "choice",
+   "prompt": "What if every rope snapped? On a real elevator, since the 1850s…",
+   "options": [
+    "Clamps grab the rails if it goes too fast",
+    "The counterweight falls and stops the car",
+    "The air under the car makes a soft landing"
+   ],
+   "answer": 0,
+   "explain": "Elisha Otis had his rope cut in front of a crowd to prove it. That's what made skyscrapers possible.",
+   "feedback": [
+    null,
+    "It would drop too.",
+    "A little, but not nearly enough."
+   ]
+  },
+  {
+   "id": "tall",
+   "type": "choice",
+   "prompt": "Why do elevators over about 500 meters need two shafts or special rope?",
+   "options": [
+    "Steel rope can barely hold its own weight",
+    "Steel rope is not made in longer pieces",
+    "Air is too thin up there for the motor"
+   ],
+   "answer": 0,
+   "explain": "Twice the length is twice the weight on the same steel. Light carbon rope goes twice as far.",
+   "feedback": [
+    null,
+    "It can be.",
+    "It's hardly thinner."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Force 3,000 N at 2 m/s. How many watts?",
+   "answer": 6000,
+   "explain": "3,000 × 2.",
+   "unit": "watts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Which ride costs the motor the most?",
+   "options": [
+    "Full car going up",
+    "Half-full car going up",
+    "Empty car going up"
+   ],
+   "answer": 0,
+   "explain": "Heaviest against the counterweight.",
+   "feedback": [
+    null,
+    "Balanced: almost nothing.",
+    "The counterweight does it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "You feel light in an elevator when it…",
+   "options": [
+    "starts to go down",
+    "starts to go up",
+    "moves at a steady speed"
+   ],
+   "answer": 0,
+   "explain": "The floor gives way a little.",
+   "feedback": [
+    null,
+    "Heavier.",
+    "Normal."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "10 people wait. The car takes 5 at a time. How many trips up?",
+   "answer": 2,
+   "explain": "10 ÷ 5.",
+   "unit": "trips",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Moving at a steady 5 m/s, you press on the floor harder than when standing still.",
+   "answer": false,
+   "explain": "Steady speed means balanced forces.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A rope that breaks at 40,000 N carries 5,000. What's its safety factor?",
+   "answer": 8,
+   "explain": "40,000 ÷ 5,000.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

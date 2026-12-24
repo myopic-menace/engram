@@ -1,0 +1,705 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "jump",
+   "type": "scene",
+   "title": "Out of the plane",
+   "alt": "A skydiver falling, with their speed after 1, 3 and 12 seconds.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 60,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 256,
+     "y": 120,
+     "text": "0 mph",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 256,
+     "y": 146,
+     "text": "just jumped",
+     "size": 14
+    },
+    {
+     "id": "wd",
+     "shape": "path",
+     "d": "M60 200V150M110 230V170M220 230V190M280 220V180",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A skydiver jumps. Gravity adds 22 miles per hour every second. After 12 seconds that would be over 260."
+    },
+    {
+     "md": "But the meter stops at about **120 miles per hour** and stays there, all the way down. What's holding them back?",
+     "set": {
+      "m": {
+       "y": 130
+      },
+      "wd": {
+       "o": 1
+      },
+      "v": {
+       "text": "120 mph"
+      },
+      "t": {
+       "text": "and holding"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "drag",
+   "type": "scene",
+   "title": "Air pushes back",
+   "alt": "A skydiver with weight 800 newtons down, and a drag arrow up that grows with speed: 200, then 800.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 150,
+     "y": 130,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.2
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 150,
+     "y": 150,
+     "to": [
+      0,
+      70
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 164,
+     "y": 212,
+     "text": "800 N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 88,
+     "to": [
+      0,
+      -22
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 164,
+     "y": 74,
+     "text": "200 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 150,
+     "y": 88,
+     "to": [
+      0,
+      -70
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 164,
+     "y": 50,
+     "text": "800 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 270,
+     "y": 110,
+     "text": "0 mph",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 270,
+     "y": 150,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "At first there's only weight: 800 newtons down. They speed up like any falling stone."
+    },
+    {
+     "md": "The faster they go, the harder the air pushes back. That push is **drag**. At 60 miles per hour it's about 200 newtons.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "al": {
+       "o": 1
+      },
+      "v": {
+       "text": "60 mph"
+      },
+      "n": {
+       "text": "still gaining"
+      }
+     }
+    },
+    {
+     "md": "At 120, drag has grown to 800: as big as the weight. Net force 0. No more speeding up. That's **terminal velocity**.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "al": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "v": {
+       "text": "120 mph"
+      },
+      "n": {
+       "text": "steady"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "type": "choice",
+   "prompt": "At terminal velocity, what's the net force on a skydiver?",
+   "options": [
+    "Zero, so the speed is steady",
+    "Downward, since they're falling",
+    "Upward, since drag has won"
+   ],
+   "answer": 0,
+   "explain": "Falling isn't the same as speeding up. Drag equals weight.",
+   "feedback": [
+    null,
+    "They're moving down, but not gaining speed.",
+    "Then they'd slow down."
+   ],
+   "pic": {
+    "scene": "drag",
+    "frame": 2,
+    "set": {}
+   }
+  },
+  {
+   "id": "sq",
+   "type": "scene",
+   "title": "Drag grows with the square",
+   "alt": "Bars: at 30 mph drag is 1, at 60 it's 4, at 120 it's 16.",
+   "items": [
+    {
+     "id": "d0",
+     "shape": "dots",
+     "at": [
+      [
+       84.0,
+       180
+      ]
+     ],
+     "n": 1,
+     "r": 7,
+     "color": "sky"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 84,
+     "y": 212,
+     "text": "30 mph",
+     "size": 15
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 84,
+     "y": 236,
+     "text": "× 1",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "d1",
+     "shape": "dots",
+     "at": [
+      [
+       160.0,
+       180
+      ],
+      [
+       176.0,
+       180
+      ],
+      [
+       192.0,
+       180
+      ],
+      [
+       208.0,
+       180
+      ]
+     ],
+     "n": 4,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 184,
+     "y": 212,
+     "text": "60 mph",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 184,
+     "y": 236,
+     "text": "× 4",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d2",
+     "shape": "dots",
+     "at": [
+      [
+       260.0,
+       180
+      ],
+      [
+       276.0,
+       180
+      ],
+      [
+       292.0,
+       180
+      ],
+      [
+       308.0,
+       180
+      ],
+      [
+       260.0,
+       164
+      ],
+      [
+       276.0,
+       164
+      ],
+      [
+       292.0,
+       164
+      ],
+      [
+       308.0,
+       164
+      ],
+      [
+       260.0,
+       148
+      ],
+      [
+       276.0,
+       148
+      ],
+      [
+       292.0,
+       148
+      ],
+      [
+       308.0,
+       148
+      ],
+      [
+       260.0,
+       132
+      ],
+      [
+       276.0,
+       132
+      ],
+      [
+       292.0,
+       132
+      ],
+      [
+       308.0,
+       132
+      ]
+     ],
+     "n": 16,
+     "r": 7,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 284,
+     "y": 212,
+     "text": "120 mph",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 284,
+     "y": 236,
+     "text": "× 16",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drag doesn't grow evenly. Call the push at 30 miles per hour one unit."
+    },
+    {
+     "md": "Double the speed, and drag is **4 times** as big. You hit twice as much air each second, and you hit it twice as hard.",
+     "set": {
+      "d1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Double it again: 16 times. Drag goes with the speed **squared**.",
+     "set": {
+      "d2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "type": "input",
+   "prompt": "At 20 mph the wind pushes on a sign with **{=f} N**. How hard does it push at **{=20*k} mph**?",
+   "answer": "=f*k*k",
+   "explain": "{=k} times the speed, {=k} × {=k} = {=k*k} times the push: {=f*k*k} N.",
+   "vars": {
+    "f": [
+     10,
+     20
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=f*k",
+     "feedback": "Drag goes with the speed squared. Multiply by {=k} twice."
+    }
+   ]
+  },
+  {
+   "id": "chute",
+   "type": "scene",
+   "title": "Opening the parachute",
+   "alt": "The parachute opens: drag leaps far above the weight, and the diver slows to about 12 miles per hour.",
+   "items": [
+    {
+     "id": "ch",
+     "shape": "path",
+     "x": 170,
+     "y": 80,
+     "d": "M-60 0A60 46 0 0 1 60 0Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ln",
+     "shape": "path",
+     "d": "M112 80L166 150M228 80L174 150",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 170,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "text",
+     "x": 56,
+     "y": 130,
+     "text": "120 mph",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 56,
+     "y": 156,
+     "text": "steady",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now they pull the cord."
+    },
+    {
+     "md": "A parachute catches vastly more air. Drag is suddenly much bigger than weight, so the net force is **up**. They slow down fast.",
+     "set": {
+      "ch": {
+       "o": 1
+      },
+      "ln": {
+       "o": 1
+      },
+      "v": {
+       "text": "60 mph"
+      },
+      "n": {
+       "text": "slowing"
+      }
+     }
+    },
+    {
+     "md": "As they slow, drag shrinks, until it matches the weight again, at a gentle **12 miles per hour**. A new terminal velocity.",
+     "set": {
+      "v": {
+       "text": "12 mph"
+      },
+      "n": {
+       "text": "steady again"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "type": "choice",
+   "prompt": "Under the open parachute, floating down at a steady 12 mph, how big is the drag on an 800 N skydiver?",
+   "options": [
+    "800 N",
+    "Much more than 800 N",
+    "Much less than 800 N"
+   ],
+   "answer": 0,
+   "explain": "Steady speed again, so drag equals weight again. The big canopy just gets there at a lower speed.",
+   "feedback": [
+    null,
+    "Only while slowing down.",
+    "Then they'd be speeding up."
+   ]
+  },
+  {
+   "id": "mouse",
+   "type": "choice",
+   "prompt": "A mouse can fall from a great height and walk away. Why?",
+   "options": [
+    "It's light for its size, so drag soon matches it",
+    "Gravity pulls less on small animals' bodies",
+    "It lands on its feet every single time"
+   ],
+   "answer": 0,
+   "explain": "Little weight for a lot of surface: its terminal velocity is low.",
+   "feedback": [
+    null,
+    "Per kilogram, gravity pulls on it just as hard.",
+    "That helps cats, but it isn't the main reason."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Drag grows with the speed {{squared}}. When it equals the {{weight}}, a falling thing stops speeding up: its {{terminal}} velocity.",
+   "distractors": [
+    "halved",
+    "starting"
+   ],
+   "explain": "Net force 0, steady speed.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why do skydivers stop speeding up at about 120 miles per hour?",
+   "options": [
+    "Drag has grown to match their weight",
+    "Gravity has run out by that speed",
+    "The air has slowed them to a stop"
+   ],
+   "answer": 0,
+   "explain": "The two cancel, and the speed holds.",
+   "feedback": [
+    null,
+    "Gravity pulls just as hard the whole way down.",
+    "They're still doing 120."
+   ],
+   "review": false,
+   "label": "Back to the jump"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Skydivers go faster when they dive headfirst. Why?",
+   "options": [
+    "They catch less air, so drag matches later",
+    "They weigh more when they point down",
+    "Gravity pulls harder on the head end"
+   ],
+   "answer": 0,
+   "explain": "Less surface, less drag at each speed, so a higher terminal velocity.",
+   "feedback": [
+    null,
+    "Their weight is the same any way up.",
+    "Gravity pulls on every part alike."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A truck feels 500 N of drag at 30 mph. How much at 60?",
+   "answer": 2000,
+   "explain": "Twice the speed, 4 times the drag.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "Raindrops would be dangerous if there were no air.",
+   "answer": true,
+   "explain": "From a mile up they'd hit at hundreds of miles per hour. Drag holds them to about 20.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Two identical boxes fall from a plane, one full and one empty. Which has the higher terminal velocity?",
+   "options": [
+    "The full one",
+    "The empty one",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "It needs more drag to match its bigger weight, and that takes more speed.",
+   "feedback": [
+    null,
+    "Its small weight is matched at a low speed.",
+    "They'd fall alike with no air. With air, weight matters."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Cyclists ride close behind each other in a race to…",
+   "options": [
+    "ride in air that's already moving",
+    "press their tires down harder",
+    "keep each other's bikes steady"
+   ],
+   "answer": 0,
+   "explain": "The rider in front pushes the air along. The one behind meets less wind.",
+   "feedback": [
+    null,
+    "Their weight on the road doesn't change.",
+    "That close, it's actually riskier."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A 600 N parachutist drifts down at a steady speed. How big is the drag?",
+   "answer": 600,
+   "explain": "Steady speed: drag equals weight.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "plank",
+   "type": "scene",
+   "title": "Flat or on edge?",
+   "alt": "The same plank across a gap: lying flat it sags, standing on edge it stays straight.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M60 116L46 150L74 150ZM280 116L266 150L294 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M40 104Q170 150 300 104V114Q170 162 40 114Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M44 66H296Q300 66 300 70V110Q300 114 296 114H44Q40 114 40 110V70Q40 66 44 66Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "lying flat",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lay a plank across a gap and stand on it. It sags like a hammock."
+    },
+    {
+     "md": "Turn the **same plank** on its edge and it barely moves. Not a splinter was added. What changed?",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "t": {
+       "text": "on its edge"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lever",
+   "type": "scene",
+   "title": "Depth is what counts",
+   "alt": "Cross sections of beams of the same width: twice the depth is 8 times as stiff.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M67 142H95Q98 142 98 145V171Q98 174 95 174H67Q64 174 64 171V145Q64 142 67 142Z",
+     "color": "sand"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 81,
+     "y": 200,
+     "text": "1 deep",
+     "size": 14
+    },
+    {
+     "id": "s0",
+     "shape": "text",
+     "x": 81,
+     "y": 226,
+     "text": "stiffness 1",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M167 142H195Q198 142 198 145V171Q198 174 195 174H167Q164 174 164 171V145Q164 142 167 142ZM167 108H195Q198 108 198 111V137Q198 140 195 140H167Q164 140 164 137V111Q164 108 167 108Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 181,
+     "y": 200,
+     "text": "2 deep",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "text",
+     "x": 181,
+     "y": 226,
+     "text": "8",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M267 142H295Q298 142 298 145V171Q298 174 295 174H267Q264 174 264 171V145Q264 142 267 142ZM267 108H295Q298 108 298 111V137Q298 140 295 140H267Q264 140 264 137V111Q264 108 267 108ZM267 74H295Q298 74 298 77V103Q298 106 295 106H267Q264 106 264 103V77Q264 74 267 74Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 281,
+     "y": 200,
+     "text": "3 deep",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "text",
+     "x": 281,
+     "y": 226,
+     "text": "27",
+     "size": 16,
+     "color": "mint",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Look at the end of a beam. The top is squeezed, the bottom pulled. The farther apart they are, the longer the **arm** they have to resist bending."
+    },
+    {
+     "md": "Make a beam twice as deep and it's **8 times** as stiff: 2 × 2 × 2.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Three times as deep: 27 times. Stiffness goes with the depth **cubed**. Making it wider only adds in step: twice as wide, twice as stiff.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "n2": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     },
+     "more": "Three effects multiply. A deeper beam has more material, that material sits farther from the middle so it stretches more, and it pulls with a longer arm.",
+     "ask": "Why cubed?"
+    }
+   ]
+  },
+  {
+   "id": "cube",
+   "type": "input",
+   "prompt": "You replace a floor beam with one **{=k} times** as deep. How many times stiffer is the floor?",
+   "answer": "=k*k*k",
+   "explain": "{=k} × {=k} × {=k} = {=k*k*k}.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     4
+    ]
+   },
+   "unit": "times",
+   "mistakes": [
+    {
+     "answer": "=k",
+     "feedback": "Depth counts three times over."
+    },
+    {
+     "answer": "=k*k",
+     "feedback": "That's squared. For stiffness, multiply by {=k} once more."
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "A shelf sags too much. Same wood, twice as much of it. What helps most?",
+   "options": [
+    "Make it twice as thick",
+    "Make it twice as wide",
+    "Add a second one on top, loose"
+   ],
+   "answer": 0,
+   "explain": "Twice as thick is 8 times as stiff. Twice as wide is only 2.",
+   "feedback": [
+    null,
+    "That only doubles it.",
+    "Loose boards slide past each other, so each bends on its own: only 2 times as stiff."
+   ]
+  },
+  {
+   "id": "ibeam",
+   "type": "scene",
+   "title": "Take out the lazy middle",
+   "alt": "A solid block, then an I-shaped beam with wide top and bottom and a thin middle.",
+   "items": [
+    {
+     "id": "so",
+     "shape": "path",
+     "d": "M64 60H136Q140 60 140 64V186Q140 190 136 190H64Q60 190 60 186V64Q60 60 64 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "ib",
+     "shape": "path",
+     "d": "M203 60H287Q290 60 290 63V81Q290 84 287 84H203Q200 84 200 81V63Q200 60 203 60ZM203 166H287Q290 166 290 169V187Q290 190 287 190H203Q200 190 200 187V169Q200 166 203 166ZM239 82H251Q252 82 252 83V167Q252 168 251 168H239Q238 168 238 167V83Q238 82 239 82Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 218,
+     "text": "solid",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 245,
+     "y": 218,
+     "text": "I-beam",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M56 125H144",
+     "color": "coral",
+     "line": 2,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a solid beam, the middle hardly helps. It's neither squeezed nor pulled. It's just along for the ride.",
+     "set": {
+      "m": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So take most of it out. Keep thick plates at top and bottom, where the work is, and a thin web to hold them apart. That's an **I-beam**.",
+     "set": {
+      "ib": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "It's nearly as stiff as the solid block, at about a **third of the weight**. Skyscrapers are full of them.",
+     "set": {
+      "t1": {
+       "text": "a third of the steel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tube",
+   "type": "choice",
+   "prompt": "Why are bike frames made of hollow tubes?",
+   "options": [
+    "Metal far from the middle does the most",
+    "Hollow metal is a stronger kind of metal",
+    "Air inside the tubes holds the frame up"
+   ],
+   "answer": 0,
+   "explain": "A wide thin tube resists bending in every direction, for little weight. Bones and bamboo use the same trick.",
+   "feedback": [
+    null,
+    "It's the same metal.",
+    "The air does nothing."
+   ]
+  },
+  {
+   "id": "span",
+   "type": "scene",
+   "title": "Longer is much worse",
+   "alt": "A short span sags 1 millimeter. A span twice as long sags 8.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M40 80Q90 90 140 80",
+     "color": "sand",
+     "line": 8
+    },
+    {
+     "id": "t0",
+     "shape": "path",
+     "d": "M40 86L32 104L48 104ZM140 86L132 104L148 104Z",
+     "color": "slate"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 180,
+     "y": 86,
+     "text": "1 m long: sags 1 mm",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M40 170Q145 238 250 170",
+     "color": "sand",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M40 176L32 194L48 194ZM250 176L242 194L258 194Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 40,
+     "y": 152,
+     "text": "2 m long: sags 8 mm",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The other half of the story is the **span**, the gap being crossed. This shelf sags 1 millimeter under a load."
+    },
+    {
+     "md": "Twice the gap, same board, same load: **8 times** the sag. Span is cubed too.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "That's why one extra support in the middle works wonders. Halve the span, and the sag drops to an eighth."
+    }
+   ]
+  },
+  {
+   "id": "sag",
+   "type": "input",
+   "prompt": "A shelf sags **{=8*m} mm** between two brackets. You add a third bracket in the middle, halving the span. About how much does it sag now, in mm?",
+   "answer": "=m",
+   "explain": "Half the span, 2 × 2 × 2 = 8 times less.",
+   "vars": {
+    "m": [
+     1,
+     2,
+     3
+    ]
+   },
+   "unit": "mm",
+   "mistakes": [
+    {
+     "answer": "=4*m",
+     "feedback": "Halving the span divides the sag by 8, not by 2."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A beam's stiffness goes with its {{depth}} cubed. Twice as deep is {{8}} times as stiff. The top and {{bottom}} do most of the work.",
+   "distractors": [
+    "width",
+    "4",
+    "middle"
+   ],
+   "explain": "So stand planks on edge, and shape steel like an I.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does the plank stop sagging when you turn it on edge?",
+   "options": [
+    "It's now much deeper",
+    "It now weighs less",
+    "It now rests on less wood"
+   ],
+   "answer": 0,
+   "explain": "A plank 6 times as wide as it is thick is 36 times as stiff on edge as lying flat.",
+   "feedback": [
+    null,
+    "Same plank, same weight.",
+    "The supports aren't what holds it straight."
+   ],
+   "review": false,
+   "label": "Back to the plank"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why is cardboard made with a wavy layer in the middle?",
+   "options": [
+    "To hold the flat sheets far apart",
+    "To soak up any water that gets in",
+    "To make the box weigh a bit more"
+   ],
+   "answer": 0,
+   "explain": "Two thin skins held apart: an I-beam made of paper.",
+   "feedback": [
+    null,
+    "Water ruins it.",
+    "It keeps it light."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "One floor joist is 10 inches deep, another only 5, same width. How many times stiffer is the deep one?",
+   "answer": 8,
+   "explain": "Twice the depth: 2 × 2 × 2.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "A steel pipe is stiffer than a solid steel rod of the same weight.",
+   "answer": true,
+   "explain": "The pipe's metal sits farther from the middle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Folding a sheet of paper into a zigzag lets it carry a glass across a gap because…",
+   "options": [
+    "the folds make it deeper",
+    "the folds make it thicker",
+    "the folds make it stickier"
+   ],
+   "answer": 0,
+   "explain": "Same paper, but now it stands tall.",
+   "feedback": [
+    null,
+    "The paper itself is as thin as ever.",
+    "It isn't about grip."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Your bookshelf sags. What's the cheapest strong fix?",
+   "options": [
+    "Add a support in the middle",
+    "Turn all the books sideways",
+    "Paint the shelf a second time"
+   ],
+   "answer": 0,
+   "explain": "Half the span, an eighth of the sag.",
+   "feedback": [
+    null,
+    "Same weight, same sag.",
+    "Paint adds no stiffness to speak of."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A plank 3 times as wide is how many times as stiff?",
+   "answer": 3,
+   "explain": "Width only counts once.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

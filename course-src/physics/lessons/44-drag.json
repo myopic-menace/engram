@@ -1,0 +1,707 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gas",
+   "type": "scene",
+   "title": "The last 10 mph",
+   "alt": "A car on the highway, with fuel used at 60 and at 80 miles per hour.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 120H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 90,
+     "y": 102,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 1.3
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 90,
+     "y": 102,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 1.3
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M170 70H210M180 88H226M170 106H204",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 40,
+     "y": 170,
+     "text": "60 mph",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "ba",
+     "shape": "path",
+     "d": "M125 154H205Q210 154 210 159V171Q210 176 205 176H125Q120 176 120 171V159Q120 154 125 154Z",
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 40,
+     "y": 212,
+     "text": "80 mph",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "d": "M125 196H241Q246 196 246 201V213Q246 218 241 218H125Q120 218 120 213V201Q120 196 125 196Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "fuel used for the same trip",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "You drive to the next city at 60 miles per hour."
+    },
+    {
+     "md": "Next time you drive at 80. You get there a quarter sooner, and burn about **40% more fuel**. Where does it go?",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bb": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why2",
+   "type": "scene",
+   "title": "Twice the speed",
+   "alt": "At speed 1 the car hits 1 block of air each second. At speed 2 it hits 2 blocks, each thrown twice as fast.",
+   "items": [
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 60,
+     "y": 74,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 60,
+     "y": 74,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 60,
+     "y": 174,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "dw",
+     "shape": "path",
+     "x": 60,
+     "y": 174,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "arrow",
+     "x": 100,
+     "y": 74,
+     "to": [
+      30,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "v2",
+     "shape": "arrow",
+     "x": 100,
+     "y": 174,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M185 54H215Q220 54 220 59V89Q220 94 215 94H185Q180 94 180 89V59Q180 54 185 54Z",
+     "color": "sky"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M185 154H215Q220 154 220 159V189Q220 194 215 194H185Q180 194 180 189V159Q180 154 185 154ZM229 154H259Q264 154 264 159V189Q264 194 259 194H229Q224 194 224 189V159Q224 154 229 154Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 60,
+     "y": 114,
+     "text": "speed 1",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 60,
+     "y": 214,
+     "text": "speed 2",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "d1",
+     "shape": "text",
+     "x": 316,
+     "y": 80,
+     "text": "drag 1",
+     "size": 15,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "d2",
+     "shape": "text",
+     "x": 316,
+     "y": 224,
+     "text": "2 × 2 = 4",
+     "size": 17,
+     "color": "coral",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A car has to shove the air out of its way. That's **drag**."
+    },
+    {
+     "md": "Go twice as fast and you meet **twice** as much air each second, and throw each bit aside **twice** as hard.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "dw": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Two times two: **4 times** the drag. Like lift, drag goes with the speed **squared**.",
+     "set": {
+      "d2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "drag",
+   "type": "input",
+   "prompt": "At 30 mph the air pushes back on a car with **{=d} N**. At **{=30*k} mph**, how many newtons?",
+   "answer": "=d*k*k",
+   "explain": "{=k} times the speed: {=k} × {=k} = {=k*k} times the drag.",
+   "vars": {
+    "d": [
+     50,
+     100
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=d*k",
+     "feedback": "Squared: twice from more air, twice from faster air."
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "type": "scene",
+   "title": "Shape matters",
+   "alt": "Four shapes of the same width: a flat plate drags most, then a ball, a car, and a teardrop least.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 62,
+     "y": 50,
+     "d": "M-2 -20H2Q4 -20 4 -18V18Q4 20 2 20H-2Q-4 20 -4 18V-18Q-4 -20 -2 -20Z",
+     "color": "slate"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 116,
+     "y": 55,
+     "text": "flat plate",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M213 42H286.2Q289.2 42 289.2 45V55Q289.2 58 286.2 58H213Q210 58 210 55V45Q210 42 213 42Z",
+     "color": "coral"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 297.2,
+     "y": 55,
+     "text": "1.2",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 62,
+     "y": 100,
+     "d": "M-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z",
+     "color": "sky"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 116,
+     "y": 105,
+     "text": "ball",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M213 92H240Q243 92 243 95V105Q243 108 240 108H213Q210 108 210 105V95Q210 92 213 92Z",
+     "color": "coral"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 251,
+     "y": 105,
+     "text": "0.5",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 62,
+     "y": 150,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 116,
+     "y": 155,
+     "text": "modern car",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M213 142H223.5Q226.5 142 226.5 145V155Q226.5 158 223.5 158H213Q210 158 210 155V145Q210 142 213 142Z",
+     "color": "coral"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 234.5,
+     "y": 155,
+     "text": "0.25",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 62,
+     "y": 200,
+     "d": "M24 0Q22 -20 0 -18Q-24 -14 -44 0Q-24 14 0 18Q22 20 24 0Z",
+     "color": "mint"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 116,
+     "y": 205,
+     "text": "teardrop",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M212 192H212Q214 192 214 194V206Q214 208 212 208H212Q210 208 210 206V194Q210 192 212 192Z",
+     "color": "coral"
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 222,
+     "y": 205,
+     "text": "0.05",
+     "size": 13,
+     "anchor": "start"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "drag, for the same frontal size",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Air also cares about shape. The trouble isn't so much the front as the **back**: a blunt tail leaves a swirling low-pressure hole that sucks the car backward."
+    },
+    {
+     "md": "A long tapered tail lets the air close up gently. Fish, planes and fast trains all end up with the same shape."
+    }
+   ]
+  },
+  {
+   "id": "truck",
+   "type": "choice",
+   "prompt": "Which part of a boxy truck wastes the most fuel at speed?",
+   "options": [
+    "Its flat back end",
+    "Its smooth sides",
+    "Its underside alone"
+   ],
+   "answer": 0,
+   "explain": "A big low-pressure wake trails behind it. Fold-out tail flaps cut fuel use by several percent.",
+   "feedback": [
+    null,
+    "They mostly just let air slip by.",
+    "It adds some, but not the most."
+   ]
+  },
+  {
+   "id": "cube",
+   "type": "scene",
+   "title": "Power is worse",
+   "alt": "Drag times speed is power. At twice the speed: 4 times the force, 8 times the power.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 60,
+     "y": 80,
+     "text": "speed",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 280,
+     "y": 80,
+     "text": "× 2",
+     "size": 22,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 60,
+     "y": 134,
+     "text": "drag force",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 280,
+     "y": 134,
+     "text": "× 4",
+     "size": 22,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 60,
+     "y": 188,
+     "text": "power needed",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 280,
+     "y": 188,
+     "text": "× 8",
+     "size": 22,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Now the engine. **Power is force × speed.** At twice the speed you push 4 times as hard, and do it twice as fast."
+    },
+    {
+     "md": "4 × 2 = **8 times the power**. That's why a 100-horsepower car does 110 mph, and going 220 takes about 800.",
+     "set": {
+      "n2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "t": {
+       "text": "100 hp → 110 mph, 800 hp → 220 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pow",
+   "type": "input",
+   "prompt": "Pushing a moped through the air at 30 km/h takes **{=p} watts**. At **{=30*k} km/h**, how many watts?",
+   "answer": "=p*k*k*k",
+   "explain": "{=k} × {=k} × {=k} = {=k*k*k} times as much.",
+   "vars": {
+    "p": [
+     500,
+     1000
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "watts",
+   "mistakes": [
+    {
+     "answer": "=p*k*k",
+     "feedback": "That's the force. Power also multiplies by the speed."
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "type": "choice",
+   "prompt": "Why do racing cyclists ride in a tight line?",
+   "options": [
+    "The leader breaks up the air for them",
+    "The leader pulls them on with the wind",
+    "The group weighs less per wheel that way"
+   ],
+   "answer": 0,
+   "explain": "Riders behind can save a third of their effort. They take turns in front.",
+   "feedback": [
+    null,
+    "Nothing pulls forward. There's just less air to push.",
+    "Weight has nothing to do with it."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Drag goes with speed {{squared}}. The power to beat it goes with speed {{cubed}}. A long {{tapered}} tail cuts it.",
+   "distractors": [
+    "doubled",
+    "halved",
+    "flat"
+   ],
+   "explain": "At city speeds, tires and braking cost more. On the highway, air wins.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does driving at 80 burn so much more than at 60?",
+   "options": [
+    "The air pushes back much harder",
+    "The engine turns over less often",
+    "The tires get stickier when warm"
+   ],
+   "answer": 0,
+   "explain": "80 ÷ 60 is 1.33. Squared, that's 1.8 times the drag, on every mile.",
+   "feedback": [
+    null,
+    "If anything it turns more.",
+    "They get a little easier to roll."
+   ],
+   "review": false,
+   "label": "Back to the highway"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "Drag on a cyclist is 5 N at 10 km/h. How many newtons at 40 km/h?",
+   "answer": 80,
+   "explain": "4 times the speed, 16 times the drag.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "Slowing from 80 to 40 mph cuts air drag to…",
+   "options": [
+    "a quarter",
+    "a half",
+    "an eighth"
+   ],
+   "answer": 0,
+   "explain": "Half squared is a quarter.",
+   "feedback": [
+    null,
+    "Squared, so more than that.",
+    "That's the power."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "To go twice as fast, a boat or car just needs twice the engine power.",
+   "answer": false,
+   "explain": "More like 8 times, once drag is what holds it back.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Golf balls have dimples because…",
+   "options": [
+    "they shrink the wake behind the ball",
+    "they make the ball weigh a bit less",
+    "they grip the club head for longer"
+   ],
+   "answer": 0,
+   "explain": "The rough surface helps air cling around the back. A smooth ball flies about half as far.",
+   "feedback": [
+    null,
+    "The change is tiny.",
+    "The hit lasts half a thousandth of a second."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Where does streamlining matter least?",
+   "options": [
+    "In a delivery van in town",
+    "In a train at top speed",
+    "In a plane at cruise"
+   ],
+   "answer": 0,
+   "explain": "At low speeds drag is small. Stopping and starting costs more.",
+   "feedback": [
+    null,
+    "Air is most of its work.",
+    "Air is all of its work."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "In which stuff would you feel the most drag at the same speed?",
+   "options": [
+    "Water",
+    "Air at sea level",
+    "Air on a mountain"
+   ],
+   "answer": 0,
+   "explain": "It's 800 times as dense as air.",
+   "feedback": [
+    null,
+    "Much thinner than water.",
+    "The thinnest of the three."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

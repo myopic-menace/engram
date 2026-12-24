@@ -1,0 +1,575 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "The blue dot",
+   "alt": "A phone receives signals from four satellites.",
+   "items": [
+    {
+     "id": "e",
+     "shape": "path",
+     "d": "M14 230Q170 170 326 230V250H14Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ph",
+     "shape": "path",
+     "d": "M162 170H178Q182 170 182 174V204Q182 208 178 208H162Q158 208 158 204V174Q158 170 162 170Z",
+     "color": "slate"
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M45 53H55Q57 53 57 55V65Q57 67 55 67H45Q43 67 43 65V55Q43 53 45 53ZM23 56H39Q40 56 40 57V63Q40 64 39 64H23Q22 64 22 63V57Q22 56 23 56ZM61 56H77Q78 56 78 57V63Q78 64 77 64H61Q60 64 60 63V57Q60 56 61 56Z",
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M125 27H135Q137 27 137 29V39Q137 41 135 41H125Q123 41 123 39V29Q123 27 125 27ZM103 30H119Q120 30 120 31V37Q120 38 119 38H103Q102 38 102 37V31Q102 30 103 30ZM141 30H157Q158 30 158 31V37Q158 38 157 38H141Q140 38 140 37V31Q140 30 141 30Z",
+     "color": "sand"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M215 33H225Q227 33 227 35V45Q227 47 225 47H215Q213 47 213 45V35Q213 33 215 33ZM193 36H209Q210 36 210 37V43Q210 44 209 44H193Q192 44 192 43V37Q192 36 193 36ZM231 36H247Q248 36 248 37V43Q248 44 247 44H231Q230 44 230 43V37Q230 36 231 36Z",
+     "color": "sand"
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "d": "M291 65H301Q303 65 303 67V77Q303 79 301 79H291Q289 79 289 77V67Q289 65 291 65ZM269 68H285Q286 68 286 69V75Q286 76 285 76H269Q268 76 268 75V69Q268 68 269 68ZM307 68H323Q324 68 324 69V75Q324 76 323 76H307Q306 76 306 75V69Q306 68 307 68Z",
+     "color": "sand"
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M50 72L164 168M130 46L168 166M220 52L174 166M296 84L178 168",
+     "color": "sky",
+     "line": 2,
+     "o": 0.8
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your phone knows where you are to within a few steps. It never sends anything to the satellites. It only **listens** to four of them."
+    },
+    {
+     "md": "They orbit 12,500 miles up. And to get it right, engineers had to correct for something Einstein worked out in 1915: up there, **time itself** runs faster."
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "type": "scene",
+   "title": "Distance from a clock",
+   "alt": "A satellite sends its time; the delay times the speed of light gives the distance; circles from several satellites cross at one point.",
+   "items": [
+    {
+     "id": "c1",
+     "shape": "path",
+     "d": "M20 90a70 70 0 1 0 140 0a70 70 0 1 0 -140 0Z",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "d": "M142 80a88 88 0 1 0 176 0a88 88 0 1 0 -176 0Z",
+     "color": "mint",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "d": "M88.5 210a81.5 81.5 0 1 0 163 0a81.5 81.5 0 1 0 -163 0Z",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 90,
+     "y": 90,
+     "r": 6,
+     "color": "sky"
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 230,
+     "y": 80,
+     "r": 6,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 170,
+     "y": 210,
+     "r": 6,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "x",
+     "shape": "ball",
+     "x": 146.6,
+     "y": 131.6,
+     "r": 8,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 120,
+     "y": 134,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Each satellite sends out: *it is now exactly this time*. Your phone sees how late the message is. Light goes 300,000 km a second, so the delay gives the **distance**."
+    },
+    {
+     "md": "One distance puts you somewhere on a circle. A second and a third leave **one point** where they all cross. (The fourth fixes your phone's own cheap clock.)",
+     "set": {
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "x": {
+       "o": 1
+      },
+      "t": {
+       "text": "you"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "type": "input",
+   "prompt": "Light covers 300 km in a thousandth of a second. A signal arrives **{=t} thousandths** late. How many km away is the satellite?",
+   "answer": "=300*t",
+   "explain": "{=t} × 300 = {=300*t}.",
+   "vars": {
+    "t": [
+     70,
+     80
+    ]
+   },
+   "unit": "km"
+  },
+  {
+   "id": "err",
+   "type": "input",
+   "prompt": "Light goes 300 meters in a **millionth** of a second. If a satellite's clock is off by **{=e} millionths**, how many meters is your distance off?",
+   "answer": "=300*e",
+   "explain": "{=e} × 300 = {=300*e}. So the clocks must be right to billionths.",
+   "vars": {
+    "e": [
+     2,
+     5,
+     10
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "speed",
+   "type": "scene",
+   "title": "Nothing can catch light",
+   "alt": "Two clocks: the moving one ticks slower as seen from the ground.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M46 120a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "ah",
+     "shape": "path",
+     "x": 90,
+     "y": 120,
+     "d": "M0 0V-36",
+     "color": "mint",
+     "line": 4,
+     "rot": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M206 120a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z",
+     "color": "white",
+     "line": 4
+    },
+    {
+     "id": "bh",
+     "shape": "path",
+     "x": 250,
+     "y": 120,
+     "d": "M0 0V-36",
+     "color": "coral",
+     "line": 4,
+     "rot": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 190,
+     "text": "yours",
+     "size": 16,
+     "color": "mint"
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 190,
+     "text": "moving fast",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 216,
+     "y": 52,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Light has a strange habit: everyone measures the **same** speed for it, even while chasing it. For that to work, something else must give. It's time."
+    },
+    {
+     "md": "A **moving** clock ticks slower than yours. On a plane it's billionths of a second. Near the speed of light, years can shrink to days. This is **special relativity**.",
+     "set": {
+      "ah": {
+       "rot": 90
+      },
+      "bh": {
+       "rot": 60
+      },
+      "t": {
+       "text": "moving clocks run slow"
+      }
+     }
+    },
+    {
+     "md": "And a clock deep in **gravity** runs slower than one high up. That's **general relativity**. Your head ages a hair faster than your feet.",
+     "set": {
+      "tb": {
+       "text": "closer to Earth"
+      },
+      "t": {
+       "text": "lower clocks run slow"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "twin",
+   "type": "choice",
+   "prompt": "One twin flies off at nearly light speed and comes back years later. Who's older?",
+   "options": [
+    "The twin who stayed at home",
+    "The twin who flew the rocket",
+    "They're still the same age"
+   ],
+   "answer": 0,
+   "explain": "Less time passed for the traveler. It's been checked with atomic clocks on planes.",
+   "feedback": [
+    null,
+    "The moving clock ran slow.",
+    "That's common sense, but nature disagrees."
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "scene",
+   "title": "The two effects in orbit",
+   "alt": "Orbital speed slows the clock by 7 millionths a day; weaker gravity speeds it up by 45; the sum is 38 fast.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 30,
+     "y": 70,
+     "text": "moving fast",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 300,
+     "y": 70,
+     "text": "− 7",
+     "size": 20,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 30,
+     "y": 118,
+     "text": "less gravity up there",
+     "size": 17,
+     "anchor": "start"
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 300,
+     "y": 118,
+     "text": "+ 45",
+     "size": 20,
+     "color": "sky",
+     "anchor": "end"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 30,
+     "y": 166,
+     "text": "in total",
+     "size": 17,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 300,
+     "y": 166,
+     "text": "+ 38",
+     "size": 20,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M230 136H304",
+     "color": "white",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 220,
+     "text": "millionths of a second, each day",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A GPS clock moves at 8,700 mph, which slows it a little. But it's far from Earth's pull, which speeds it up more."
+    },
+    {
+     "md": "Together it gains **38 millionths** of a second a day. At 300 meters each, that's over **11 kilometers** of error. Every day. So the clocks are built to tick a touch slow.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "t": {
+       "text": "38 × 300 m = 11,400 m a day"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "noein",
+   "type": "choice",
+   "prompt": "What if nobody had corrected for relativity?",
+   "options": [
+    "GPS would drift by miles within a day",
+    "GPS would be off by an inch or two",
+    "GPS would work just fine at walking speed"
+   ],
+   "answer": 0,
+   "explain": "In 1977 the first test satellite flew with the correction switched off, to see. Einstein was right.",
+   "feedback": [
+    null,
+    "It adds up fast.",
+    "It's the satellite's time that goes wrong, not yours."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "GPS turns a time {{delay}} into a distance. A fast clock runs {{slow}}, and a clock far from gravity runs {{fast}}.",
+   "distractors": [
+    "speed",
+    "backward",
+    "still"
+   ],
+   "explain": "Without the correction: 11 km off per day.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How does your phone find you?",
+   "options": [
+    "By how late the satellites' time signals are",
+    "By asking the satellites to look for your phone",
+    "By measuring how strong Earth's magnetism is"
+   ],
+   "answer": 0,
+   "explain": "Four signals, four distances, one spot.",
+   "feedback": [
+    null,
+    "They don't know you exist.",
+    "That's only its compass."
+   ],
+   "review": false,
+   "label": "Back to the blue dot"
+  },
+  {
+   "id": "p1",
+   "type": "truefalse",
+   "prompt": "Your phone sends a signal up to the GPS satellites.",
+   "answer": false,
+   "explain": "It only listens. That's why billions of phones can use it at once.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "choice",
+   "prompt": "You need several satellites because one distance only tells you…",
+   "options": [
+    "a whole circle of places you might be",
+    "exactly which street you're standing on",
+    "which country's satellite it came from"
+   ],
+   "answer": 0,
+   "explain": "Three narrow it to a point.",
+   "feedback": [
+    null,
+    "Not nearly.",
+    "Not useful."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which clock runs slowest, seen from the ground?",
+   "options": [
+    "One flying past very fast",
+    "One standing next to you",
+    "One on top of a mountain"
+   ],
+   "answer": 0,
+   "explain": "Moving clocks run slow.",
+   "feedback": [
+    null,
+    "Same as yours.",
+    "A hair fast."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Why does GPS struggle between tall buildings?",
+   "options": [
+    "Signals bounce, so they come late",
+    "Signals get stuck in the traffic",
+    "Signals fall faster near concrete"
+   ],
+   "answer": 0,
+   "explain": "A longer path looks like a longer distance.",
+   "feedback": [
+    null,
+    "Cars aren't the trouble.",
+    "Light doesn't fall like that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "Light goes 30 cm in a billionth of a second. A clock error of 10 billionths puts you how many cm off?",
+   "answer": 300,
+   "explain": "10 × 30: three meters.",
+   "unit": "cm",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "You drive with your headlights on at 100 km/h. A person ahead measures the light's speed. It's…",
+   "options": [
+    "the usual speed of light",
+    "100 km/h more than usual",
+    "100 km/h less than usual"
+   ],
+   "answer": 0,
+   "explain": "Always the same, for everyone. That's the odd fact everything else follows from.",
+   "feedback": [
+    null,
+    "It works for thrown balls, not for light.",
+    "No."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

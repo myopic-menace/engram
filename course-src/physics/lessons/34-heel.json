@@ -1,0 +1,690 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "floor",
+   "type": "scene",
+   "title": "Ruined by a shoe",
+   "alt": "An elephant's foot and a stiletto heel on a wooden floor. The heel leaves a dent.",
+   "items": [
+    {
+     "id": "fl",
+     "shape": "path",
+     "d": "M17 180H323Q326 180 326 183V203Q326 206 323 206H17Q14 206 14 203V183Q14 180 17 180Z",
+     "color": "sand"
+    },
+    {
+     "id": "el",
+     "shape": "path",
+     "d": "M64 70H106Q120 70 120 84V166Q120 180 106 180H64Q50 180 50 166V84Q50 70 64 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "hl",
+     "shape": "path",
+     "d": "M200 90Q236 96 250 130L262 180H254L238 146Q220 120 196 116Z",
+     "color": "coral"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 85,
+     "y": 56,
+     "text": "elephant",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 236,
+     "y": 72,
+     "text": "high heel",
+     "size": 15
+    },
+    {
+     "id": "dt",
+     "shape": "path",
+     "d": "M250 180Q258 192 266 180Z",
+     "color": "ink",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Museums let in elephants before they let in stiletto heels. Well, almost."
+    },
+    {
+     "md": "The heel really does dent a wood floor, and an elephant wouldn't. How can a person beat 5 tons?",
+     "set": {
+      "dt": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "type": "scene",
+   "title": "Force spread over an area",
+   "alt": "The same 600 newton block on its wide side and on its narrow side.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 200H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 176,
+     "d": "M-44 -22H44Q50 -22 50 -16V16Q50 22 44 22H-44Q-50 22 -50 16V-16Q-50 -22 -44 -22Z",
+     "color": "sky"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 90,
+     "y": 180.9,
+     "text": "600 N",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 250,
+     "y": 148,
+     "d": "M-18 -50H18Q24 -50 24 -44V44Q24 50 18 50H-18Q-24 50 -24 44V-44Q-24 -50 -18 -50Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 250,
+     "y": 152.6,
+     "text": "600 N",
+     "size": 13,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 90,
+     "y": 226,
+     "text": "600 N over 6 = 100",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 250,
+     "y": 226,
+     "text": "600 N over 2 = 300",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "",
+     "size": 18,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A block weighing 600 newtons lies on its long side. It touches the floor over 6 square centimeters, so each one carries 100 newtons."
+    },
+    {
+     "md": "Stand it on its narrow end, and only 2 square centimeters share the load: 300 each. Same weight, **three times** the strain on the floor.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "tb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Force ÷ area is called **pressure**. Inside a solid it's called **stress**. It's what decides whether something dents, cuts or breaks.",
+     "set": {
+      "f": {
+       "text": "stress = force ÷ area"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "type": "input",
+   "prompt": "A **{=f} N** load rests on **{=a} square centimeters**. How many newtons does each square centimeter carry?",
+   "answer": "=f/a",
+   "explain": "{=f} ÷ {=a} = {=f/a}.",
+   "vars": {
+    "f": [
+     600,
+     1200,
+     2400
+    ],
+    "a": [
+     2,
+     4,
+     6
+    ]
+   },
+   "unit": "N/cm²"
+  },
+  {
+   "id": "elep",
+   "type": "scene",
+   "title": "The numbers",
+   "alt": "Elephant: 12,500 newtons on each foot of 1,000 square centimeters: 12.5. Heel: 500 newtons on 1 square centimeter: 500.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 24,
+     "y": 70,
+     "text": "elephant's foot",
+     "size": 16,
+     "anchor": "start"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 24,
+     "y": 98,
+     "text": "12,500 N ÷ 1,000 cm²",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b0",
+     "shape": "text",
+     "x": 316,
+     "y": 98,
+     "text": "= 12.5",
+     "size": 20,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 24,
+     "y": 160,
+     "text": "stiletto heel",
+     "size": 16,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 24,
+     "y": 188,
+     "text": "500 N ÷ 1 cm²",
+     "size": 16,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "text",
+     "x": 316,
+     "y": 188,
+     "text": "= 500",
+     "size": 20,
+     "color": "amber",
+     "anchor": "end",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "An elephant weighs about 50,000 newtons, spread over four feet as wide as dinner plates.",
+     "set": {
+      "a0": {
+       "o": 1
+      },
+      "b0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A heel tip is about 1 square centimeter. When you step, it can carry most of your weight: 500 newtons on that one spot. **40 times** the elephant.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "knife",
+   "type": "choice",
+   "prompt": "Why does a sharp knife cut better than a dull one?",
+   "options": [
+    "The same push lands on a smaller area",
+    "The sharp blade weighs more in the hand",
+    "The sharp blade makes your push stronger"
+   ],
+   "answer": 0,
+   "explain": "Tiny area, huge stress.",
+   "feedback": [
+    null,
+    "Weight has little to do with it.",
+    "Your push is the same."
+   ]
+  },
+  {
+   "id": "snow",
+   "type": "choice",
+   "prompt": "Snowshoes keep you from sinking because they…",
+   "options": [
+    "spread your weight over more snow",
+    "make you weigh less on the snow",
+    "melt the snow into a hard crust"
+   ],
+   "answer": 0,
+   "explain": "Same weight, much more area.",
+   "feedback": [
+    null,
+    "They add a little weight.",
+    "They stay cold."
+   ]
+  },
+  {
+   "id": "strong",
+   "type": "scene",
+   "title": "How much can it take?",
+   "alt": "Breaking stress, in newtons per square millimeter: steel 400, wood 40, concrete squeezed 30, concrete pulled 3.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 168,
+     "y": 78,
+     "text": "steel",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M182 62H282Q286 62 286 66V80Q286 84 282 84H182Q178 84 178 80V66Q178 62 182 62Z",
+     "color": "sky"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 294,
+     "y": 78,
+     "text": "400",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 168,
+     "y": 116,
+     "text": "wood, along the grain",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M182 100H184.8Q188.8 100 188.8 104V118Q188.8 122 184.8 122H182Q178 122 178 118V104Q178 100 182 100Z",
+     "color": "sand"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 196.8,
+     "y": 116,
+     "text": "40",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 168,
+     "y": 154,
+     "text": "concrete, squeezed",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M182 138H182.1Q186.1 138 186.1 142V156Q186.1 160 182.1 160H182Q178 160 178 156V142Q178 138 182 138Z",
+     "color": "slate"
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 194.1,
+     "y": 154,
+     "text": "30",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n3",
+     "shape": "text",
+     "x": 168,
+     "y": 192,
+     "text": "concrete, pulled",
+     "size": 14,
+     "anchor": "end"
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "d": "M180 176H180Q182 176 182 178V196Q182 198 180 198H180Q178 198 178 196V178Q178 176 180 176Z",
+     "color": "slate"
+    },
+    {
+     "id": "v3",
+     "shape": "text",
+     "x": 190,
+     "y": 192,
+     "text": "3",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 170,
+     "y": 36,
+     "text": "breaks at about, in N per mm²",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every material has a stress it can't survive: its **strength**. Steel wire as thin as a pencil lead can hold a grown man."
+    },
+    {
+     "md": "To size a part, turn it around: **area = force ÷ allowed stress**. 40,000 newtons on steel at 400 needs 100 square millimeters.",
+     "set": {
+      "t": {
+       "text": "40,000 N ÷ 400 = 100 mm²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "type": "input",
+   "prompt": "A steel rod must hold **{=f},000 N**. You allow **100 N** on each square millimeter. What area does it need?",
+   "answer": "=f*10",
+   "explain": "{=f},000 ÷ 100 = {=f*10} square millimeters.",
+   "vars": {
+    "f": [
+     5,
+     20,
+     30
+    ]
+   },
+   "unit": "mm²"
+  },
+  {
+   "id": "sf",
+   "type": "scene",
+   "title": "Never cut it close",
+   "alt": "A gauge: working load 100, breaking load 500: a safety factor of 5.",
+   "items": [
+    {
+     "id": "k",
+     "shape": "path",
+     "d": "M48 100H292Q300 100 300 108V118Q300 126 292 126H48Q40 126 40 118V108Q40 100 48 100Z",
+     "color": "slate",
+     "o": 0.6
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M48 100H84Q92 100 92 108V118Q92 126 84 126H48Q40 126 40 118V108Q40 100 48 100Z",
+     "color": "mint"
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "d": "M300 90V136",
+     "color": "coral",
+     "line": 4
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 66,
+     "y": 84,
+     "text": "used",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 292,
+     "y": 84,
+     "text": "breaks",
+     "size": 14,
+     "color": "coral",
+     "anchor": "end"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 210,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Real parts have flaws, rust, and people who overload them. So engineers never use all of a material's strength."
+    },
+    {
+     "md": "Breaking load ÷ working load is the **safety factor**. Climbing gear uses about 10, elevator cables 10 or more, buildings about 2, and airplanes 1.5.",
+     "set": {
+      "t": {
+       "text": "500 ÷ 100 = safety factor 5"
+      },
+      "u": {
+       "text": "planes stay light by being checked constantly"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sf-q",
+   "type": "input",
+   "prompt": "A rope breaks at **{=w*k} N**. You want a safety factor of **{=k}**. What's the most you should hang on it?",
+   "answer": "=w",
+   "explain": "{=w*k} ÷ {=k} = {=w} N.",
+   "vars": {
+    "w": [
+     500,
+     1000,
+     2000
+    ],
+    "k": [
+     5,
+     10
+    ]
+   },
+   "unit": "newtons"
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Stress is force divided by {{area}}. A part is safe when its stress stays well below the material's {{strength}}, by a safety {{factor}}.",
+   "distractors": [
+    "height",
+    "color",
+    "belt"
+   ],
+   "explain": "The same force on a tenth of the area is 10 times the stress.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How can a heel beat an elephant?",
+   "options": [
+    "Its force lands on a tiny area",
+    "Its force is larger in total",
+    "Its material is much heavier"
+   ],
+   "answer": 0,
+   "explain": "500 newtons on a fingertip's worth of floor.",
+   "feedback": [
+    null,
+    "The elephant's weight is about 80 times yours.",
+    "It's plastic and wood."
+   ],
+   "review": false,
+   "label": "Back to the floor"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "A thumbtack goes into wall board but not into your thumb because…",
+   "options": [
+    "its head is wide and its tip is tiny",
+    "wall board is colder than your thumb",
+    "your thumb pushes harder than the wall"
+   ],
+   "answer": 0,
+   "explain": "Same force at both ends, very different areas.",
+   "feedback": [
+    null,
+    "Temperature doesn't matter here.",
+    "Both ends feel the same force."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 900 N person stands on two feet, 300 cm² in all. How many newtons on each cm²?",
+   "answer": 3,
+   "explain": "900 ÷ 300.",
+   "unit": "N/cm²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A cable holds 2,000 N safely. You need to hold 8,000 N. What do you change?",
+   "options": [
+    "4 times the cross-section",
+    "4 times the length",
+    "4 times the speed"
+   ],
+   "answer": 0,
+   "explain": "Strength goes with the area.",
+   "feedback": [
+    null,
+    "A longer cable is no stronger.",
+    "Speed has nothing to do with it."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A rope twice as thick across can hold about 4 times as much.",
+   "answer": true,
+   "explain": "Twice the width is 2 × 2 = 4 times the area.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A hook breaks at 6,000 N and is rated for 1,000 N. What's its safety factor?",
+   "answer": 6,
+   "explain": "6,000 ÷ 1,000.",
+   "unit": "times",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Tractors have wide tires so that they…",
+   "options": [
+    "press less on each bit of soil",
+    "weigh less than a car would",
+    "roll faster across the field"
+   ],
+   "answer": 0,
+   "explain": "Otherwise they'd sink in and pack the soil hard.",
+   "feedback": [
+    null,
+    "They're far heavier.",
+    "They're slow."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

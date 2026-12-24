@@ -1,0 +1,365 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "day",
+   "type": "scene",
+   "title": "Airport run",
+   "alt": "A route: home, highway, airport, plane.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M40 190C90 190 90 120 150 120S230 70 300 60",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 44,
+     "y": 184,
+     "d": "M-40 0V-34L0 -64L40 -34V0Z",
+     "color": "sand",
+     "s": 0.6
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 150,
+     "y": 108,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "mint",
+     "s": 0.7
+    },
+    {
+     "id": "cw",
+     "shape": "path",
+     "x": 150,
+     "y": 108,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 280,
+     "y": 44,
+     "d": "M-44 0Q-44 -7 -30 -7H26Q44 -7 44 1Q44 7 26 7H-28Q-44 7 -44 0ZM-44 -4L-52 -24H-42L-30 -5ZM-8 2L-24 24H-14L14 2Z",
+     "color": "white",
+     "s": 0.6
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 200,
+     "y": 200,
+     "text": "30 miles to go",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "You have a plane to catch, 30 miles away. Everything from this unit turns up on the way."
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "type": "input",
+   "prompt": "The 30 miles take you 40 minutes, but on an open road at 60 mph it's 1 mile a minute. How many minutes did traffic cost you?",
+   "answer": 10,
+   "explain": "30 minutes at 60 mph. 40 − 30 = 10.",
+   "unit": "minutes",
+   "review": false
+  },
+  {
+   "id": "sp",
+   "type": "scene",
+   "title": "Your speed this morning",
+   "alt": "A speed graph: up from 0 to 30 meters per second in 10 seconds, steady for 10 seconds, then down to 0 in 5 seconds.",
+   "items": [
+    {
+     "id": "agd",
+     "shape": "path",
+     "d": "M105.2 220V16M160.4 220V16M215.6 220V16M270.8 220V16M326 220V16M50 152H326M50 84H326M50 16H326",
+     "color": "slate",
+     "line": 1,
+     "o": 0.5
+    },
+    {
+     "id": "aax",
+     "shape": "path",
+     "d": "M50 10V220H332",
+     "color": "white",
+     "line": 2
+    },
+    {
+     "id": "ax0",
+     "shape": "text",
+     "x": 50,
+     "y": 236,
+     "text": "0",
+     "size": 12
+    },
+    {
+     "id": "ax1",
+     "shape": "text",
+     "x": 105.2,
+     "y": 236,
+     "text": "5",
+     "size": 12
+    },
+    {
+     "id": "ax2",
+     "shape": "text",
+     "x": 160.4,
+     "y": 236,
+     "text": "10",
+     "size": 12
+    },
+    {
+     "id": "ax3",
+     "shape": "text",
+     "x": 215.6,
+     "y": 236,
+     "text": "15",
+     "size": 12
+    },
+    {
+     "id": "ax4",
+     "shape": "text",
+     "x": 270.8,
+     "y": 236,
+     "text": "20",
+     "size": 12
+    },
+    {
+     "id": "ax5",
+     "shape": "text",
+     "x": 326,
+     "y": 236,
+     "text": "25",
+     "size": 12
+    },
+    {
+     "id": "ay1",
+     "shape": "text",
+     "x": 43,
+     "y": 156.2,
+     "text": "10",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay2",
+     "shape": "text",
+     "x": 43,
+     "y": 88.2,
+     "text": "20",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "ay3",
+     "shape": "text",
+     "x": 43,
+     "y": 20.2,
+     "text": "30",
+     "size": 12,
+     "anchor": "end"
+    },
+    {
+     "id": "axn",
+     "shape": "text",
+     "x": 188,
+     "y": 254,
+     "text": "seconds",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "ayn",
+     "shape": "text",
+     "x": 13,
+     "y": 118,
+     "text": "speed in m/s",
+     "size": 13,
+     "color": "mint",
+     "rot": -90
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "d": "M50 220L160.4 16L270.8 16L326 220",
+     "color": "mint",
+     "line": 4
+    }
+   ],
+   "frames": [
+    {
+     "md": "A short stretch of the drive: onto the highway, along it, then braking hard for a queue."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "type": "input",
+   "prompt": "What was your acceleration in the first 10 seconds?",
+   "answer": 3,
+   "explain": "30 ÷ 10 = 3.",
+   "pic": {
+    "scene": "sp",
+    "frame": 0,
+    "set": {}
+   },
+   "unit": "m/s²"
+  },
+  {
+   "id": "m3",
+   "type": "input",
+   "prompt": "How many meters did you cover between 10 and 20 seconds?",
+   "answer": 300,
+   "explain": "30 m/s for 10 seconds: the rectangle, 300.",
+   "pic": {
+    "scene": "sp",
+    "frame": 0,
+    "set": {}
+   },
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That's the speed. Multiply by the 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "type": "input",
+   "prompt": "How many meters did the braking take, from 20 to 25 seconds?",
+   "answer": 75,
+   "explain": "A triangle: half of 30 × 5 = 75.",
+   "pic": {
+    "scene": "sp",
+    "frame": 0,
+    "set": {}
+   },
+   "unit": "meters",
+   "mistakes": [
+    {
+     "answer": 150,
+     "feedback": "That's the full rectangle. The speed falls to 0, so take half."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "type": "choice",
+   "prompt": "A suitcase drops off the back of a moving baggage cart. Seen from the side, how does it fall?",
+   "options": [
+    "In a curve, still moving forward",
+    "Straight down from the cart",
+    "Backward, away from the cart"
+   ],
+   "answer": 0,
+   "explain": "It keeps the cart's forward speed while it falls.",
+   "feedback": [
+    null,
+    "It was already moving forward, and nothing takes that away.",
+    "Compared with the ground, it's still moving forward."
+   ]
+  },
+  {
+   "id": "m6",
+   "type": "input",
+   "prompt": "Your plane flies at 500 mph through the air with an 80 mph tailwind. What's its speed over the ground?",
+   "answer": 580,
+   "explain": "A tailwind pushes from behind: 500 + 80.",
+   "unit": "mph",
+   "review": false
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A phone falls from a balcony and lands after 2 seconds. How many meters is that?",
+   "answer": 20,
+   "explain": "5 × 2 × 2 = 20.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A scooter goes from 0 to 8 m/s in 4 seconds. What's its acceleration?",
+   "answer": 2,
+   "explain": "8 ÷ 4 = 2.",
+   "unit": "m/s²",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "On a speed graph, which one covers the most distance?",
+   "options": [
+    "The one with the most area under it",
+    "The one that reaches the highest point",
+    "The one with the steepest line"
+   ],
+   "answer": 0,
+   "explain": "Area is distance.",
+   "feedback": [
+    null,
+    "A short burst to a high speed may cover little.",
+    "Steepness is acceleration."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "input",
+   "prompt": "A ferry does 6 m/s in still water, against a current of 2 m/s. How fast does it pass the shore?",
+   "answer": 4,
+   "explain": "6 − 2 = 4.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "On a clear road, which change saves the most time over 10 miles?",
+   "options": [
+    "From 20 to 30 mph",
+    "From 50 to 60 mph",
+    "From 70 to 80 mph"
+   ],
+   "answer": 0,
+   "explain": "Slow miles hold the most minutes: 30 minutes becomes 20.",
+   "feedback": [
+    null,
+    "12 minutes becomes 10.",
+    "About 8 and a half minutes becomes 7 and a half."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A ball rolls off a 5-meter wall at 4 m/s. The fall takes 1 second. How many meters out does it land?",
+   "answer": 4,
+   "explain": "4 × 1 = 4.",
+   "unit": "meters",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

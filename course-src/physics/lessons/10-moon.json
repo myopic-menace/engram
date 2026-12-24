@@ -1,0 +1,624 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "scale",
+   "type": "scene",
+   "title": "On the Moon",
+   "alt": "A person on a scale on Earth reading 180 pounds, and on the Moon reading 30.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "d": "M-50 420a220 220 0 1 0 440 0a220 220 0 1 0 -440 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 166,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand",
+     "s": 1.2
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "d": "M144 194H196Q200 194 200 198V204Q200 208 196 208H144Q140 208 140 204V198Q140 194 144 194Z",
+     "color": "white"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 100,
+     "text": "180 pounds",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "w",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Earth",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bathroom scale on Earth says you weigh 180 pounds."
+    },
+    {
+     "md": "Take it to the Moon, and it says **30**. You haven't lost an ounce of anything. What changed?",
+     "set": {
+      "r": {
+       "text": "30 pounds"
+      },
+      "w": {
+       "text": "The Moon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "type": "scene",
+   "title": "Mass and weight",
+   "alt": "A 1 kilogram bag of sugar pulled down by 10 newtons on Earth and by less on the Moon.",
+   "items": [
+    {
+     "id": "dv",
+     "shape": "path",
+     "d": "M170 40V230",
+     "color": "slate",
+     "line": 2
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 86,
+     "y": 40,
+     "text": "Earth",
+     "size": 16
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 86,
+     "y": 90,
+     "d": "M-19 -28H19Q25 -28 25 -22V22Q25 28 19 28H-19Q-25 28 -25 22V-22Q-25 -28 -19 -28Z",
+     "color": "white"
+    },
+    {
+     "id": "b0t",
+     "shape": "text",
+     "x": 86,
+     "y": 94.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 254,
+     "y": 40,
+     "text": "Moon",
+     "size": 16,
+     "o": 0
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 254,
+     "y": 90,
+     "d": "M-19 -28H19Q25 -28 25 -22V22Q25 28 19 28H-19Q-25 28 -25 22V-22Q-25 -28 -19 -28Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "b1t",
+     "shape": "text",
+     "x": 254,
+     "y": 94.9,
+     "text": "1 kg",
+     "size": 14,
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "f0",
+     "shape": "arrow",
+     "x": 86,
+     "y": 124,
+     "to": [
+      0,
+      80
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "f0l",
+     "shape": "text",
+     "x": 96,
+     "y": 169,
+     "text": "10 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "f1",
+     "shape": "arrow",
+     "x": 254,
+     "y": 124,
+     "to": [
+      0,
+      24
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "f1l",
+     "shape": "text",
+     "x": 264,
+     "y": 141,
+     "text": "1.6 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Mass** is how much stuff you're made of, in kilograms. **Weight** is a force: how hard gravity pulls on it, in newtons."
+    },
+    {
+     "md": "On Earth, gravity pulls with about **10 newtons on every kilogram**. So weight = mass × 10."
+    },
+    {
+     "md": "The Moon pulls much more weakly, about 1.6 newtons per kilogram: a **sixth** of Earth. Same bag, same mass, less weight.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "b1": {
+       "o": 1
+      },
+      "b1t": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "f1l": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "weigh",
+   "type": "input",
+   "prompt": "What does a **{=m} kg** person weigh on Earth, in newtons?",
+   "answer": "=10*m",
+   "explain": "10 newtons for each kilogram: {=m} × 10 = {=10*m} N.",
+   "vars": {
+    "m": [
+     60,
+     80,
+     90
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=m",
+     "feedback": "That's the mass in kilograms. Weight is the pull on it."
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "You fly to the Moon. What happens to your mass?",
+   "options": [
+    "It stays the same",
+    "It drops to a sixth",
+    "It drops to zero"
+   ],
+   "answer": 0,
+   "explain": "You're made of just as much stuff. Only the pull on it is weaker.",
+   "feedback": [
+    null,
+    "That's your weight.",
+    "Even far from everything, you'd still have all your mass."
+   ]
+  },
+  {
+   "id": "shove",
+   "type": "scene",
+   "title": "Mass still matters up there",
+   "alt": "An astronaut pushing a floating 500 kilogram satellite. It moves slowly.",
+   "items": [
+    {
+     "id": "st",
+     "shape": "dots",
+     "at": [
+      [
+       30,
+       40
+      ],
+      [
+       300,
+       60
+      ],
+      [
+       80,
+       220
+      ],
+      [
+       250,
+       226
+      ],
+      [
+       160,
+       30
+      ],
+      [
+       310,
+       180
+      ]
+     ],
+     "n": 6,
+     "r": 2,
+     "color": "white"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 200,
+     "y": 130,
+     "d": "M-37 -35H37Q43 -35 43 -29V29Q43 35 37 35H-37Q-43 35 -43 29V-29Q-43 -35 -37 -35Z",
+     "color": "slate"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 200,
+     "y": 134.9,
+     "text": "500 kg",
+     "size": 14
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 96,
+     "y": 130,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 112,
+     "y": 126,
+     "to": [
+      40,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fl",
+     "shape": "text",
+     "x": 128,
+     "y": 104,
+     "text": "50 N",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 252,
+     "y": 130,
+     "to": [
+      26,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "Weight here: none",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Out in space a 500 kg satellite floats. It weighs nothing on a scale. Is it easy to shove around?"
+    },
+    {
+     "md": "No. Push with 50 newtons and it gains only 50 ÷ 500 = **0.1 m/s** each second. The mass still resists.",
+     "set": {
+      "b": {
+       "x": 218
+      },
+      "bt": {
+       "x": 218
+      },
+      "v": {
+       "o": 1,
+       "x": 270
+      },
+      "t": {
+       "text": "50 ÷ 500 = 0.1 m/s²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "choice",
+   "prompt": "A floating 500 kg satellite drifts toward an astronaut's hand, pinned against the station wall. Is that dangerous?",
+   "options": [
+    "Yes, it takes a big force to stop",
+    "No, it weighs nothing up there",
+    "No, it can't move without gravity"
+   ],
+   "answer": 0,
+   "explain": "Weightless isn't massless. Stopping 500 kg still takes force.",
+   "feedback": [
+    null,
+    "Weight and mass aren't the same. It would still crush the hand.",
+    "Things drift just fine without gravity."
+   ]
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "Why everything falls alike",
+   "alt": "A 1 kilogram ball pulled by 10 newtons and a 5 kilogram ball pulled by 50. Both gain 10 meters per second each second.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 100,
+     "y": 80,
+     "r": 14,
+     "color": "sand",
+     "text": "1"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 240,
+     "y": 80,
+     "r": 28,
+     "color": "sand",
+     "text": "5",
+     "size": 18
+    },
+    {
+     "id": "fa",
+     "shape": "arrow",
+     "x": 100,
+     "y": 98,
+     "to": [
+      0,
+      30
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fal",
+     "shape": "text",
+     "x": 110,
+     "y": 118,
+     "text": "10 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "fb",
+     "shape": "arrow",
+     "x": 240,
+     "y": 112,
+     "to": [
+      0,
+      70
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "fbl",
+     "shape": "text",
+     "x": 250,
+     "y": 152,
+     "text": "50 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "ra",
+     "shape": "text",
+     "x": 100,
+     "y": 226,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    },
+    {
+     "id": "rb",
+     "shape": "text",
+     "x": 240,
+     "y": 226,
+     "text": "",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Remember the bowling ball and the marble? Here's why. 5 kilograms get pulled **5 times** as hard as 1."
+    },
+    {
+     "md": "But they're also 5 times harder to speed up. 10 ÷ 1 = 10, and 50 ÷ 5 = 10. Same acceleration: **g**.",
+     "set": {
+      "ra": {
+       "text": "10 ÷ 1 = 10 m/s²"
+      },
+      "rb": {
+       "text": "50 ÷ 5 = 10 m/s²"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mars",
+   "type": "input",
+   "prompt": "Mars pulls with about 4 newtons on each kilogram. What does a **{=m} kg** rover weigh there?",
+   "answer": "=4*m",
+   "explain": "{=m} × 4 = {=4*m} N.",
+   "vars": {
+    "m": [
+     50,
+     100,
+     200
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=10*m",
+     "feedback": "That's its weight on Earth. Mars pulls with only 4 N per kg."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "{{Mass}} is how much stuff there is. {{Weight}} is how hard gravity pulls on it: about {{10}} newtons per kilogram on Earth.",
+   "distractors": [
+    "Speed",
+    "100"
+   ],
+   "explain": "Weight changes from place to place. Mass doesn't.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why does the scale read 30 pounds on the Moon?",
+   "options": [
+    "The Moon pulls a sixth as hard",
+    "You have a sixth of the mass",
+    "There's no air pressing on you"
+   ],
+   "answer": 0,
+   "explain": "A scale measures the pull on you, not how much of you there is.",
+   "feedback": [
+    null,
+    "Every atom came along.",
+    "Air presses from all sides at once. It isn't what gives you weight."
+   ],
+   "review": false,
+   "label": "Back to the Moon"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A shelf has to hold 20 kg of books. How much force is that, in newtons?",
+   "answer": 200,
+   "explain": "20 × 10 = 200.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A suitcase weighs 230 N on Earth. What's its mass?",
+   "answer": 23,
+   "explain": "230 ÷ 10 = 23.",
+   "unit": "kg",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Which would read the same on Earth and on the Moon?",
+   "options": [
+    "A balance comparing two bags of rice",
+    "A bathroom scale under your feet",
+    "A spring that stretches with the load"
+   ],
+   "answer": 0,
+   "explain": "Both sides of the balance get lighter together, so it still balances.",
+   "feedback": [
+    null,
+    "It measures the pull, which is weaker there.",
+    "The spring stretches less there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "In orbit, a heavy toolbox is as easy to swing around as a light one.",
+   "answer": false,
+   "explain": "It has just as much mass as on the ground, so it's just as hard to start and stop.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "An engine lifts a 2,000 kg load at steady speed. How many newtons must the cable carry?",
+   "answer": 20000,
+   "explain": "2,000 × 10 = 20,000.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Someone wants to lose fat. Would moving to a planet with weaker gravity help?",
+   "options": [
+    "No, only the scale would change",
+    "Yes, gravity makes the body store fat",
+    "Yes, less weight means less mass"
+   ],
+   "answer": 0,
+   "explain": "The fat is mass, and the mass goes with you.",
+   "feedback": [
+    null,
+    "Gravity doesn't make fat.",
+    "Less weight there just means a weaker pull."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

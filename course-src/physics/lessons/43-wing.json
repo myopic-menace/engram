@@ -1,0 +1,792 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "jet",
+   "type": "scene",
+   "title": "Held up by air",
+   "alt": "An airliner in flight with its weight pulling down.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 120,
+     "d": "M-44 0Q-44 -7 -30 -7H26Q44 -7 44 1Q44 7 26 7H-28Q-44 7 -44 0ZM-44 -4L-52 -24H-42L-30 -5ZM-8 2L-24 24H-14L14 2Z",
+     "color": "white",
+     "s": 1.8
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 170,
+     "y": 150,
+     "to": [
+      0,
+      62
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 180,
+     "y": 186,
+     "text": "4 million N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "start"
+    },
+    {
+     "id": "l",
+     "shape": "arrow",
+     "x": 170,
+     "y": 96,
+     "to": [
+      0,
+      -62
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 180,
+     "y": 70,
+     "text": "?",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A loaded jumbo jet weighs about 4 million newtons: 400 tons."
+    },
+    {
+     "md": "It flies on **air**, stuff you can't even feel until it moves. What is pushing it up?",
+     "set": {
+      "l": {
+       "o": 1
+      },
+      "ll": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hand",
+   "type": "scene",
+   "title": "Your hand out the window",
+   "alt": "A flat plate tilted into the wind pushes the air down, and the air pushes it up.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M20 80H110Q150 80 200 92L320 130",
+     "color": "sky",
+     "line": 3,
+     "o": 0.9
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M20 110H110Q150 110 200 124L320 162",
+     "color": "sky",
+     "line": 3,
+     "o": 0.9
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M20 140H110Q150 140 200 156L320 194",
+     "color": "sky",
+     "line": 3,
+     "o": 0.9
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "d": "M20 170H110Q150 170 200 188L320 226",
+     "color": "sky",
+     "line": 3,
+     "o": 0.9
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "d": "M110 118L214 140L212 150L108 128Z",
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 24,
+     "y": 50,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "vt",
+     "shape": "text",
+     "x": 96,
+     "y": 55,
+     "text": "wind",
+     "size": 15,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "d",
+     "shape": "arrow",
+     "x": 270,
+     "y": 60,
+     "to": [
+      0,
+      44
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 270,
+     "y": 48,
+     "text": "air pushed down",
+     "size": 14,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 160,
+     "y": 116,
+     "to": [
+      0,
+      -60
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ut",
+     "shape": "text",
+     "x": 172,
+     "y": 76,
+     "text": "",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hold your flat hand out of a car window and tilt the front edge up. It gets shoved **upward**."
+    },
+    {
+     "md": "Your hand turns the air **downward**. Newton again: you push the air down, so the air pushes you up. That push is **lift**.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      },
+      "u": {
+       "o": 1
+      },
+      "ut": {
+       "text": "lift"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heli",
+   "type": "choice",
+   "prompt": "A helicopter hovers over a lawn. What does the grass show?",
+   "options": [
+    "A strong wind blowing down",
+    "A strong wind sucking up",
+    "No wind at all below it"
+   ],
+   "answer": 0,
+   "explain": "To hold itself up, it must keep throwing air down. A plane does the same, only spread along its path.",
+   "feedback": [
+    null,
+    "Then it would be pushed down.",
+    "Nothing pushes up for free."
+   ]
+  },
+  {
+   "id": "wing",
+   "type": "scene",
+   "title": "What a wing does",
+   "alt": "Air flowing around a wing: faster over the top, where pressure is low, and slower below, where it is high. Behind the wing, the air heads down.",
+   "items": [
+    {
+     "id": "t1",
+     "shape": "path",
+     "d": "M14 70H70Q140 50 200 74T326 124",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "t2",
+     "shape": "path",
+     "d": "M14 96H76Q130 64 196 92T326 146",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M14 150H80Q160 152 220 160T326 184",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M14 178H90Q170 180 230 186T326 206",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "wg",
+     "shape": "path",
+     "d": "M84 124Q92 98 140 100Q200 106 250 146Q170 136 100 136Q82 134 84 124Z",
+     "color": "white"
+    },
+    {
+     "id": "lo",
+     "shape": "text",
+     "x": 150,
+     "y": 44,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "hi",
+     "shape": "text",
+     "x": 150,
+     "y": 212,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "u",
+     "shape": "arrow",
+     "x": 150,
+     "y": 96,
+     "to": [
+      0,
+      -40
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A wing does it more smoothly. Its curved, tilted shape bends the whole stream of air downward, above **and** below."
+    },
+    {
+     "md": "Air hurries over the top, where the pressure is **low**. Underneath it's slower, and the pressure is **higher**. The difference pushes the wing up.",
+     "set": {
+      "u": {
+       "o": 1
+      },
+      "lo": {
+       "text": "fast: low pressure"
+      },
+      "hi": {
+       "text": "slower: higher pressure"
+      }
+     }
+    },
+    {
+     "md": "These aren't two rival answers. Bending the air down and the pressure difference are the same event, measured two ways.",
+     "set": {
+      "t": {
+       "text": "air pushed down = wing pushed up"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "upside",
+   "type": "choice",
+   "prompt": "Stunt planes can fly upside down. What does that tell you?",
+   "options": [
+    "The tilt of the wing matters most",
+    "The curve of the wing does it all",
+    "The engine alone holds the plane up"
+   ],
+   "answer": 0,
+   "explain": "Tilt any wing enough and it turns air down, even a flat plank. The curve makes it efficient.",
+   "feedback": [
+    null,
+    "Then it would fall when flipped.",
+    "The engine pushes it forward, and the wing does the lifting."
+   ]
+  },
+  {
+   "id": "myth",
+   "type": "choice",
+   "prompt": "A common story says the air on top must hurry to meet the air it split from. Is that true?",
+   "options": [
+    "No, the top air gets there first",
+    "Yes, that is what makes lift",
+    "Yes, but only in bigger jets"
+   ],
+   "answer": 0,
+   "explain": "Nothing makes them meet up. The top stream actually arrives well ahead.",
+   "feedback": [
+    null,
+    "It's in many old books, but tests with smoke show otherwise.",
+    "Size doesn't change it."
+   ]
+  },
+  {
+   "id": "speed",
+   "type": "scene",
+   "title": "Speed squared",
+   "alt": "Lift at one speed is 1; at twice the speed it is 4.",
+   "items": [
+    {
+     "id": "be0",
+     "shape": "path",
+     "d": "M96 60H134Q140 60 140 66V194Q140 200 134 200H96Q90 200 90 194V66Q90 60 96 60Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "bb0",
+     "shape": "dots",
+     "at": [
+      [
+       115,
+       193
+      ],
+      [
+       115,
+       179
+      ],
+      [
+       115,
+       165
+      ],
+      [
+       115,
+       151
+      ],
+      [
+       115,
+       137
+      ],
+      [
+       115,
+       123
+      ],
+      [
+       115,
+       109
+      ],
+      [
+       115,
+       95
+      ],
+      [
+       115,
+       81
+      ],
+      [
+       115,
+       67
+      ]
+     ],
+     "n": 2,
+     "r": 5.9,
+     "color": "sky"
+    },
+    {
+     "id": "bn0",
+     "shape": "text",
+     "x": 115,
+     "y": 219,
+     "text": "speed 1",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "be1",
+     "shape": "path",
+     "d": "M206 60H244Q250 60 250 66V194Q250 200 244 200H206Q200 200 200 194V66Q200 60 206 60Z",
+     "color": "slate",
+     "o": 0.3
+    },
+    {
+     "id": "bb1",
+     "shape": "dots",
+     "at": [
+      [
+       225,
+       193
+      ],
+      [
+       225,
+       179
+      ],
+      [
+       225,
+       165
+      ],
+      [
+       225,
+       151
+      ],
+      [
+       225,
+       137
+      ],
+      [
+       225,
+       123
+      ],
+      [
+       225,
+       109
+      ],
+      [
+       225,
+       95
+      ],
+      [
+       225,
+       81
+      ],
+      [
+       225,
+       67
+      ]
+     ],
+     "n": 8,
+     "r": 5.9,
+     "color": "mint"
+    },
+    {
+     "id": "bn1",
+     "shape": "text",
+     "x": 225,
+     "y": 219,
+     "text": "speed 2",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 115,
+     "y": 50,
+     "text": "lift 1",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 225,
+     "y": 50,
+     "text": "lift 4",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Fly twice as fast and the wing meets twice the air, and throws it down twice as hard: **4 times** the lift."
+    },
+    {
+     "md": "So a slow plane needs help. For takeoff and landing, flaps slide out to make the wing **bigger** and more curved.",
+     "set": {
+      "t": {
+       "text": "slow = needs more wing"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "type": "input",
+   "prompt": "At 50 m/s a wing makes **{=a} tons** of lift. At **{=50*k} m/s**, same tilt, how many tons?",
+   "answer": "=a*k*k",
+   "explain": "{=k} times the speed, {=k} × {=k} = {=k*k} times the lift.",
+   "vars": {
+    "a": [
+     5,
+     10,
+     20
+    ],
+    "k": [
+     2,
+     3
+    ]
+   },
+   "unit": "tons",
+   "mistakes": [
+    {
+     "answer": "=a*k",
+     "feedback": "Lift goes with the speed **squared**."
+    }
+   ]
+  },
+  {
+   "id": "stall",
+   "type": "scene",
+   "title": "Too much of a good thing",
+   "alt": "A steeply tilted wing: the air over the top breaks away in swirls and lift collapses.",
+   "items": [
+    {
+     "id": "wg",
+     "shape": "path",
+     "d": "M84 124Q92 98 140 100Q200 106 250 146Q170 136 100 136Q82 134 84 124Z",
+     "color": "white"
+    },
+    {
+     "id": "wg2",
+     "shape": "path",
+     "d": "M96 90L110 84L220 176L210 182Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "d": "M14 80H70Q150 50 220 96T326 146",
+     "color": "sky",
+     "line": 3
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M14 100H60Q90 60 130 70Q160 74 176 60",
+     "color": "sky",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "d": "M200 66A14 14 0 1 1 186.8 75.2M179.5 80.5L186.8 75.2L189.1 83.9M244 100A16 16 0 1 1 229 110.5M221.6 115.8L229 110.5L231.2 119.2M276 150A14 14 0 1 1 262.8 159.2M255.5 164.5L262.8 159.2L265.1 167.9",
+     "color": "coral",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "smooth flow",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Tilt the wing more, and lift grows. Up to a point."
+    },
+    {
+     "md": "Past about 15 degrees the air can't follow the top. It breaks off in swirls, and lift **collapses**. That's a **stall**. The cure: nose down, regain speed.",
+     "set": {
+      "wg": {
+       "o": 0
+      },
+      "a": {
+       "o": 0
+      },
+      "wg2": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "t": {
+       "text": "stall: too steep"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A wing pushes air {{down}}, so the air pushes it {{up}}. Twice the speed gives {{four}} times the lift.",
+   "distractors": [
+    "back",
+    "forward",
+    "two"
+   ],
+   "explain": "The pressure is lower above the wing than below it.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what holds up 400 tons of jet?",
+   "options": [
+    "Tons of air thrown downward each second",
+    "Hot air from the engines blowing below",
+    "The thin air high up, which weighs less"
+   ],
+   "answer": 0,
+   "explain": "And in return, that air holds the plane.",
+   "feedback": [
+    null,
+    "The engines point backward.",
+    "Thin air gives less lift, so jets must fly faster up there."
+   ],
+   "review": false,
+   "label": "Back to the jet"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Why do planes need long runways?",
+   "options": [
+    "They must gain enough speed for lift",
+    "They must let the engines warm up first",
+    "They must wait for the wheels to lift"
+   ],
+   "answer": 0,
+   "explain": "Lift grows with speed squared, so there's a speed where it beats the weight.",
+   "feedback": [
+    null,
+    "That's done before.",
+    "The wheels don't push it up."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "truefalse",
+   "prompt": "Ceiling fans, propellers and wings all work by pushing air.",
+   "answer": true,
+   "explain": "And the air pushes back.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "A race car has an upside-down wing. What for?",
+   "options": [
+    "To press its tires onto the track",
+    "To lift its weight off its wheels",
+    "To cool its engine in the corners"
+   ],
+   "answer": 0,
+   "explain": "Pushing down adds grip without adding mass.",
+   "feedback": [
+    null,
+    "That's a normal wing.",
+    "Other openings do that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A plane flies too slowly with its nose high, and suddenly drops. What happened?",
+   "options": [
+    "Its wing stalled",
+    "Its engine quit",
+    "Its tail froze up"
+   ],
+   "answer": 0,
+   "explain": "The air let go of the top of the wing.",
+   "feedback": [
+    null,
+    "A stall can happen with the engine at full power.",
+    "Nothing froze."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A gull glides at 10 m/s with 8 N of lift. At 5 m/s, same tilt, how many newtons?",
+   "answer": 2,
+   "explain": "Half the speed, a quarter of the lift.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Why do planes take off into the wind?",
+   "options": [
+    "The wing feels extra airspeed",
+    "The wind pushes them upward",
+    "The wind cools the engines"
+   ],
+   "answer": 0,
+   "explain": "Lift depends on speed through the **air**, not over the ground.",
+   "feedback": [
+    null,
+    "Wind blows sideways, not up.",
+    "That's not the reason."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

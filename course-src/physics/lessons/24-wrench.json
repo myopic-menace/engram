@@ -1,0 +1,543 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bolt",
+   "type": "scene",
+   "title": "It won't turn",
+   "alt": "A stuck bolt with a short wrench, then with a long pipe slipped over it.",
+   "items": [
+    {
+     "id": "nut",
+     "shape": "path",
+     "d": "M94 150L82 170.8L58 170.8L46 150L58 129.2L82 129.2Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 70,
+     "y": 150,
+     "d": "M-8 -9H86Q94 -9 94 -1V1Q94 9 86 9H-8Q-16 9 -16 1V-1Q-16 -9 -8 -9Z",
+     "color": "sky"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 70,
+     "y": 150,
+     "d": "M-8 -9H226Q234 -9 234 -1V1Q234 9 226 9H-8Q-16 9 -16 1V-1Q-16 -9 -8 -9Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "ball",
+     "x": 70,
+     "y": 150,
+     "r": 11,
+     "color": "white"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 150,
+     "y": 96,
+     "to": [
+      0,
+      40
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "stuck",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "A wheel nut won't budge. You put your whole weight on the wrench: nothing."
+    },
+    {
+     "md": "Slip a long pipe over the handle, push no harder than before, and it turns with ease. Where did the extra strength come from?",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "f": {
+       "x": 288
+      },
+      "a": {
+       "o": 0
+      },
+      "t": {
+       "text": "loose!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "type": "scene",
+   "title": "Where you push matters",
+   "alt": "A door seen from above, hinged on the left. Pushing near the hinge barely moves it. At the handle it swings.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "ball",
+     "x": 50,
+     "y": 150,
+     "r": 9,
+     "color": "white"
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 50,
+     "y": 150,
+     "d": "M6 -7H234Q240 -7 240 -1V1Q240 7 234 7H6Q0 7 0 1V-1Q0 -7 6 -7Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "arrow",
+     "x": 90,
+     "y": 200,
+     "to": [
+      0,
+      -36
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    },
+    {
+     "id": "hh",
+     "shape": "text",
+     "x": 50,
+     "y": 184,
+     "text": "hinge",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Try it on a door. Push right beside the hinge, and it hardly moves.",
+     "set": {
+      "t": {
+       "text": "hard work"
+      }
+     }
+    },
+    {
+     "md": "Push at the handle, far from the hinge, and one finger is enough.",
+     "set": {
+      "f": {
+       "x": 270,
+       "y": 144
+      },
+      "dr": {
+       "rot": -14
+      },
+      "t": {
+       "text": "easy"
+      }
+     }
+    },
+    {
+     "md": "Turning power is called **torque**. It's the force times its distance from the turning point: **torque = force × arm**.",
+     "set": {
+      "t": {
+       "text": "torque = force × arm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "torque",
+   "type": "input",
+   "prompt": "You push with **{=f} N** at the end of a **{=l} meter** wrench. What's the torque?",
+   "answer": "=f*l",
+   "explain": "{=f} × {=l} = {=f*l} newton-meters.",
+   "vars": {
+    "f": [
+     100,
+     200,
+     300
+    ],
+    "l": [
+     0.2,
+     0.5,
+     1
+    ]
+   },
+   "unit": "N·m"
+  },
+  {
+   "id": "knob",
+   "type": "choice",
+   "prompt": "Why are doorknobs on the side away from the hinges?",
+   "options": [
+    "A longer arm needs less force",
+    "A shorter arm needs less force",
+    "The door weighs less on that side"
+   ],
+   "answer": 0,
+   "explain": "Force × arm. Make the arm long and the force can be small.",
+   "feedback": [
+    null,
+    "Put it by the hinge and you'd have to shove.",
+    "What counts is the distance from the hinge."
+   ],
+   "pic": {
+    "scene": "door",
+    "frame": 1,
+    "set": {
+     "t": {
+      "text": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "scene",
+   "title": "The angle counts too",
+   "alt": "A wrench with a push at a right angle, and one pushed along its length.",
+   "items": [
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M62 71H216Q224 71 224 79V81Q224 89 216 89H62Q54 89 54 81V79Q54 71 62 71Z",
+     "color": "sky"
+    },
+    {
+     "id": "n0",
+     "shape": "ball",
+     "x": 70,
+     "y": 80,
+     "r": 11,
+     "color": "white"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M62 171H216Q224 171 224 179V181Q224 189 216 189H62Q54 189 54 181V179Q54 171 62 171Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "ball",
+     "x": 70,
+     "y": 180,
+     "r": 11,
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "f0",
+     "shape": "arrow",
+     "x": 210,
+     "y": 24,
+     "to": [
+      0,
+      42
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "f1",
+     "shape": "arrow",
+     "x": 296,
+     "y": 180,
+     "to": [
+      -60,
+      0
+     ],
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 280,
+     "y": 86,
+     "text": "full torque",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "no torque at all",
+     "size": 15,
+     "color": "coral",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Push **at a right angle** to the handle and all of your force turns the bolt."
+    },
+    {
+     "md": "Push along the handle, straight at the bolt, and it doesn't turn at all. Only the sideways part of a push makes torque.",
+     "set": {
+      "w1": {
+       "o": 1
+      },
+      "n1": {
+       "o": 1
+      },
+      "f1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pedal",
+   "type": "choice",
+   "prompt": "On a bike, when does your foot turn the pedals best?",
+   "options": [
+    "With the pedal straight out in front",
+    "With the pedal at the very top",
+    "With the pedal at the very bottom"
+   ],
+   "answer": 0,
+   "explain": "Then your downward push is at a right angle to the crank. At the top and bottom you push straight through the axle.",
+   "feedback": [
+    null,
+    "Pushing down there only presses on the axle.",
+    "That's the dead spot."
+   ]
+  },
+  {
+   "id": "spec",
+   "type": "scene",
+   "title": "Reading a torque spec",
+   "alt": "A wheel nut label: 120 newton-meters. With a 0.4 meter wrench that's 300 newtons; with 0.6, 200.",
+   "items": [
+    {
+     "id": "lb",
+     "shape": "path",
+     "x": 170,
+     "y": 56,
+     "d": "M-69 -23H69Q75 -23 75 -17V17Q75 23 69 23H-69Q-75 23 -75 17V-17Q-75 -23 -69 -23Z",
+     "color": "amber"
+    },
+    {
+     "id": "lbt",
+     "shape": "text",
+     "x": 170,
+     "y": 63,
+     "text": "120 N·m",
+     "size": 20,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 122,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 156,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Car manuals give a torque for wheel nuts: often about **120 N·m**. Too loose and they work free. Too tight and the bolt snaps."
+    },
+    {
+     "md": "With a 0.4-meter wrench that's 120 ÷ 0.4 = **300 newtons**, a good lean. With 0.6 meters it's only 200.",
+     "set": {
+      "a": {
+       "text": "0.4 m: 300 N"
+      },
+      "b": {
+       "text": "0.6 m: 200 N"
+      },
+      "c": {
+       "text": "force = torque ÷ arm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec-q",
+   "type": "input",
+   "prompt": "A bolt needs **{=t} N·m**. Your wrench is **0.5 meters** long. How hard must you push?",
+   "answer": "=t*2",
+   "explain": "{=t} ÷ 0.5 = {=t*2} N.",
+   "vars": {
+    "t": [
+     50,
+     80,
+     100
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=t/2",
+     "feedback": "Dividing by a half doubles it. A short arm needs more force, not less."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Torque is force times the {{distance}} from the turning point. A longer arm needs {{less}} force.",
+   "distractors": [
+    "speed",
+    "more"
+   ],
+   "explain": "Double the arm, half the force.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Where did the pipe's extra strength come from?",
+   "options": [
+    "From the longer arm, with the same force",
+    "From the pipe's extra weight on the nut",
+    "From making the nut a little smoother"
+   ],
+   "answer": 0,
+   "explain": "Same push, three times the distance, three times the torque. (You also push through three times the path, so the work is the same.)",
+   "feedback": [
+    null,
+    "A few pounds hardly matter.",
+    "The pipe never touches the threads."
+   ],
+   "review": false,
+   "label": "Back to the wheel"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "You can't open a paint can with a coin, but a long screwdriver pops it. Why?",
+   "options": [
+    "A longer arm multiplies your push more",
+    "Steel is a harder metal than a coin is",
+    "A screwdriver is sharper at the tip"
+   ],
+   "answer": 0,
+   "explain": "The rim is the turning point. Long arm on your side, tiny arm on the lid's.",
+   "feedback": [
+    null,
+    "Neither one bends here.",
+    "It doesn't cut. It levers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 50 N push at 2 meters from a gate's hinge gives what torque?",
+   "answer": 100,
+   "explain": "50 × 2 = 100.",
+   "unit": "N·m",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "The same gate, pushed at 1 meter. How hard must you push for 100 N·m?",
+   "answer": 100,
+   "explain": "100 ÷ 1.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Holding a gallon of milk at arm's length is tiring because…",
+   "options": [
+    "the arm from your shoulder is long",
+    "the milk weighs more out there",
+    "your hand grips less tightly"
+   ],
+   "answer": 0,
+   "explain": "Same weight, longer arm, more torque for your shoulder to fight.",
+   "feedback": [
+    null,
+    "Its weight is the same.",
+    "Grip isn't what gets tired first."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Pushing straight toward a door's hinge will open it if you push hard enough.",
+   "answer": false,
+   "explain": "There's no torque that way, however hard you push.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A screwdriver with a fat handle turns tight screws more easily. Why?",
+   "options": [
+    "Your fingers push farther from the middle",
+    "It weighs more, so it presses down harder",
+    "It turns the screw through a bigger angle"
+   ],
+   "answer": 0,
+   "explain": "The handle's radius is the arm.",
+   "feedback": [
+    null,
+    "Weight presses down. It doesn't turn.",
+    "One turn is one turn."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

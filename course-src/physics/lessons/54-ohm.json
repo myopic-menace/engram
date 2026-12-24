@@ -1,0 +1,620 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cord",
+   "type": "scene",
+   "title": "One wall, two very different things",
+   "alt": "A phone charger and a kettle plugged into the same outlet.",
+   "items": [
+    {
+     "id": "o",
+     "shape": "path",
+     "d": "M138 40H202Q210 40 210 48V92Q210 100 202 100H138Q130 100 130 92V48Q130 40 138 40Z",
+     "color": "white"
+    },
+    {
+     "id": "oh",
+     "shape": "path",
+     "d": "M154 56H156Q158 56 158 58V72Q158 74 156 74H154Q152 74 152 72V58Q152 56 154 56ZM184 56H186Q188 56 188 58V72Q188 74 186 74H184Q182 74 182 72V58Q182 56 184 56Z",
+     "color": "ink"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M150 100L150 130L80 130L80 150",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M190 100L190 130L260 130L260 150",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "ph",
+     "shape": "path",
+     "d": "M67 150H93Q100 150 100 157V203Q100 210 93 210H67Q60 210 60 203V157Q60 150 67 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "d": "M232 210L238 160Q260 142 282 160L288 210ZM286 170Q306 176 292 200",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 80,
+     "y": 234,
+     "text": "phone",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 260,
+     "y": 234,
+     "text": "kettle",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 28,
+     "text": "120 volts",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 124,
+     "y": 184,
+     "text": "",
+     "size": 14,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 216,
+     "y": 184,
+     "text": "",
+     "size": 14,
+     "color": "coral",
+     "anchor": "end"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A phone charger and a kettle hang on the same outlet, with the same 120 volts."
+    },
+    {
+     "md": "The kettle draws **100 times** the current. How does the wall know how much to give each one?",
+     "set": {
+      "e": {
+       "text": "0.1 A"
+      },
+      "f": {
+       "text": "12 A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "narrow",
+   "type": "scene",
+   "title": "How hard is it to get through?",
+   "alt": "With the same voltage, a low resistance lets a big current through and a high resistance a small one.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M42 60H58Q63 60 63 65V98Q63 103 58 103H42Q37 103 37 98V65Q37 60 42 60ZM47 54H53Q55 54 55 56V59Q55 61 53 61H47Q45 61 45 59V56Q45 54 47 54Z",
+     "color": "leaf"
+    },
+    {
+     "id": "bp",
+     "shape": "text",
+     "x": 50,
+     "y": 75,
+     "text": "+",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "bm",
+     "shape": "text",
+     "x": 50,
+     "y": 97,
+     "text": "−",
+     "size": 16,
+     "color": "ink"
+    },
+    {
+     "id": "bv",
+     "shape": "text",
+     "x": 72,
+     "y": 86,
+     "text": "12 V",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M50 54L50 34L290 34L290 128L50 128L50 104",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "d": "M136 25H204Q210 25 210 31V37Q210 43 204 43H136Q130 43 130 37V31Q130 25 136 25Z",
+     "color": "sand"
+    },
+    {
+     "id": "rt",
+     "shape": "text",
+     "x": 170,
+     "y": 39,
+     "text": "2 ohms",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 120,
+     "y": 110,
+     "to": [
+      100,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "i",
+     "shape": "text",
+     "x": 170,
+     "y": 98,
+     "text": "6 amps",
+     "size": 18,
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 180,
+     "text": "12 ÷ 2 = 6",
+     "size": 20,
+     "color": "mint"
+    },
+    {
+     "id": "u",
+     "shape": "text",
+     "x": 170,
+     "y": 214,
+     "text": "current = voltage ÷ resistance",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The wall doesn't decide. The kettle does. Everything resists current a bit; how much is its **resistance**, in ohms."
+    },
+    {
+     "md": "Same push, less resistance: more flow. 12 volts across 2 ohms drives 6 amps. Across **6 ohms**, only 2.",
+     "set": {
+      "rt": {
+       "text": "6 ohms"
+      },
+      "i": {
+       "text": "2 amps"
+      },
+      "t": {
+       "text": "12 ÷ 6 = 2"
+      },
+      "a": {
+       "s": 0.5
+      }
+     }
+    },
+    {
+     "md": "This is **Ohm's law**. It runs both ways: to push a given current, **voltage = current × resistance**.",
+     "set": {
+      "t": {
+       "text": "V = I × R"
+      },
+      "u": {
+       "text": "I is current, R is resistance"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ohm1",
+   "type": "input",
+   "prompt": "**{=r*i} volts** across **{=r} ohms**. How many amps flow?",
+   "answer": "=i",
+   "explain": "{=r*i} ÷ {=r} = {=i}.",
+   "vars": {
+    "r": [
+     4,
+     6,
+     10
+    ],
+    "i": [
+     2,
+     3,
+     12
+    ]
+   },
+   "unit": "amps",
+   "mistakes": [
+    {
+     "answer": "=r*i*r",
+     "feedback": "Divide the volts by the ohms."
+    }
+   ]
+  },
+  {
+   "id": "ohm2",
+   "type": "input",
+   "prompt": "A heater draws **{=i} amps** from **120 volts**. What is its resistance, in ohms?",
+   "answer": "=120/i",
+   "explain": "Resistance = voltage ÷ current: 120 ÷ {=i} = {=120/i}.",
+   "vars": {
+    "i": [
+     4,
+     6,
+     10,
+     12
+    ]
+   },
+   "unit": "ohms"
+  },
+  {
+   "id": "wire",
+   "type": "scene",
+   "title": "What sets it",
+   "alt": "Wire: long and thin resists more; short and thick resists less.",
+   "items": [
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M53 63H167Q170 63 170 66V74Q170 77 167 77H53Q50 77 50 74V66Q50 63 53 63Z",
+     "color": "amber"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 50,
+     "y": 54,
+     "text": "short, thick: 1 ohm",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M53 123H287Q290 123 290 126V134Q290 137 287 137H53Q50 137 50 134V126Q50 123 53 123Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 50,
+     "y": 114,
+     "text": "twice as long: 2 ohms",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "d": "M53 186.5H167Q170 186.5 170 189.5V190.5Q170 193.5 167 193.5H53Q50 193.5 50 190.5V189.5Q50 186.5 53 186.5Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 50,
+     "y": 174,
+     "text": "half the thickness: 4 ohms",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a wire, electrons bump along between the atoms. A wire of copper resists only a little."
+    },
+    {
+     "md": "Twice as **long**, twice the bumping: double the resistance.",
+     "set": {
+      "w1": {
+       "o": 1
+      },
+      "t1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Half as **thick** is a quarter of the area: 4 times the resistance. It's a pipe, really.",
+     "set": {
+      "w2": {
+       "o": 1
+      },
+      "t2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ext",
+   "type": "choice",
+   "prompt": "A long thin extension cord makes a power tool run weakly. Why?",
+   "options": [
+    "The cord uses up part of the voltage",
+    "The cord stores part of the current",
+    "The cord slows the tool's own motor"
+   ],
+   "answer": 0,
+   "explain": "The cord's resistance takes its share of the push. A thicker cord fixes it.",
+   "feedback": [
+    null,
+    "What goes in comes out.",
+    "Only by starving it of voltage."
+   ]
+  },
+  {
+   "id": "body",
+   "type": "scene",
+   "title": "Why wet hands matter",
+   "alt": "Dry skin resists 100,000 ohms; wet skin about 1,000. At 120 volts that's 1 milliamp or 120.",
+   "items": [
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 40,
+     "y": 70,
+     "text": "dry hands",
+     "size": 18,
+     "anchor": "start"
+    },
+    {
+     "id": "o0",
+     "shape": "text",
+     "x": 300,
+     "y": 70,
+     "text": "100,000 ohms",
+     "size": 15,
+     "anchor": "end"
+    },
+    {
+     "id": "a0",
+     "shape": "text",
+     "x": 40,
+     "y": 98,
+     "text": "about 1 mA: a tingle",
+     "size": 17,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 40,
+     "y": 154,
+     "text": "wet hands",
+     "size": 18,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "o1",
+     "shape": "text",
+     "x": 300,
+     "y": 154,
+     "text": "1,000 ohms",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "a1",
+     "shape": "text",
+     "x": 40,
+     "y": 182,
+     "text": "120 mA: deadly",
+     "size": 17,
+     "color": "coral",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "at 120 volts",
+     "size": 15,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You have resistance too, mostly in dry skin: around 100,000 ohms. At 120 volts that lets through about a milliamp, a thousandth of an amp."
+    },
+    {
+     "md": "Wet skin drops to about 1,000. Now it's 120 milliamps, enough to stop a heart. Same outlet, **100 times** the current.",
+     "set": {
+      "n1": {
+       "o": 1
+      },
+      "o1": {
+       "o": 1
+      },
+      "a1": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "type": "choice",
+   "prompt": "A metal fork bridges the two sides of an outlet: nearly zero resistance. What happens to the current?",
+   "options": [
+    "It becomes enormous",
+    "It drops to nothing",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "explain": "120 divided by almost nothing. That's a **short circuit**: sparks, melted metal, and a tripped breaker.",
+   "feedback": [
+    null,
+    "That's for a huge resistance.",
+    "Ohm's law says it depends on resistance."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Current = voltage {{divided by}} resistance. Long, {{thin}} wires resist more. More resistance means {{less}} current.",
+   "distractors": [
+    "times",
+    "thick",
+    "more"
+   ],
+   "explain": "V = I × R.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What decides how much current a device draws?",
+   "options": [
+    "Its own resistance",
+    "The size of the outlet",
+    "The length of its cord"
+   ],
+   "answer": 0,
+   "explain": "The wall offers 120 volts. The device's resistance decides the rest.",
+   "feedback": [
+    null,
+    "The outlet only sets a safe limit.",
+    "A little, but not mainly."
+   ],
+   "review": false,
+   "label": "Back to the outlet"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "A 9 V battery feeds a 3 ohm lamp. How many amps?",
+   "answer": 3,
+   "explain": "9 ÷ 3.",
+   "unit": "amps",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "2 amps flow through 5 ohms. How many volts are across it?",
+   "answer": 10,
+   "explain": "2 × 5.",
+   "unit": "volts",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Double the voltage across the same resistor, and the current…",
+   "options": [
+    "doubles",
+    "halves",
+    "stays the same"
+   ],
+   "answer": 0,
+   "explain": "Twice the push, twice the flow.",
+   "feedback": [
+    null,
+    "That's for doubling the resistance.",
+    "It follows the push."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "truefalse",
+   "prompt": "A thicker wire has more resistance.",
+   "answer": false,
+   "explain": "More room for the electrons, so less.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "choice",
+   "prompt": "Why are thick cables used to jump-start a car?",
+   "options": [
+    "They carry a large current with little loss",
+    "They raise the voltage of a tired battery",
+    "They keep the cold air away from the wires"
+   ],
+   "answer": 0,
+   "explain": "Hundreds of amps need very low resistance.",
+   "feedback": [
+    null,
+    "A cable can't raise it.",
+    "Not that."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A dimmer that adds resistance in series makes a lamp dimmer because…",
+   "options": [
+    "less current flows",
+    "more current flows",
+    "the volts turn to light"
+   ],
+   "answer": 0,
+   "explain": "More ohms, fewer amps.",
+   "feedback": [
+    null,
+    "The other way.",
+    "Not in the dimmer."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

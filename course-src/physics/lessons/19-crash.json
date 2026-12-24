@@ -1,0 +1,700 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "wall",
+   "type": "scene",
+   "title": "Two crashes",
+   "alt": "A car hitting a wall at 30 miles per hour and another at 60.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M14 103H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w0",
+     "shape": "path",
+     "d": "M300 50H310Q314 50 314 54V98Q314 102 310 102H300Q296 102 296 98V54Q296 50 300 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 40,
+     "y": 54,
+     "text": "30 mph",
+     "size": 15
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M14 203H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "d": "M300 150H310Q314 150 314 154V198Q314 202 310 202H300Q296 202 296 198V154Q296 150 300 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 40,
+     "y": 154,
+     "text": "60 mph",
+     "size": 15
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 56,
+     "y": 84,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky"
+    },
+    {
+     "id": "aw",
+     "shape": "path",
+     "x": 56,
+     "y": 84,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 56,
+     "y": 184,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 56,
+     "y": 184,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Two identical cars hit a wall, one at 30 miles per hour, the other at 60."
+    },
+    {
+     "md": "The faster car's crash is **far** more than twice as bad. How much worse is it?",
+     "set": {
+      "a": {
+       "x": 264
+      },
+      "aw": {
+       "x": 264
+      },
+      "b": {
+       "x": 264
+      },
+      "bw": {
+       "x": 264
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ke",
+   "type": "scene",
+   "title": "The energy of moving",
+   "alt": "Blocks of energy: a car at 10 meters per second has 50 kilojoules, at 20 it has 200, at 30 it has 450.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "d": "M62 152H78Q82 152 82 156V172Q82 176 78 176H62Q58 176 58 172V156Q58 152 62 152Z",
+     "color": "amber"
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 70,
+     "y": 200,
+     "text": "10 m/s",
+     "size": 15
+    },
+    {
+     "id": "e0",
+     "shape": "text",
+     "x": 70,
+     "y": 224,
+     "text": "50 kJ",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "d": "M154 128H168.5Q172.5 128 172.5 132V146.5Q172.5 150.5 168.5 150.5H154Q150 150.5 150 146.5V132Q150 128 154 128ZM179.5 128H194Q198 128 198 132V146.5Q198 150.5 194 150.5H179.5Q175.5 150.5 175.5 146.5V132Q175.5 128 179.5 128ZM154 153.5H168.5Q172.5 153.5 172.5 157.5V172Q172.5 176 168.5 176H154Q150 176 150 172V157.5Q150 153.5 154 153.5ZM179.5 153.5H194Q198 153.5 198 157.5V172Q198 176 194 176H179.5Q175.5 176 175.5 172V157.5Q175.5 153.5 179.5 153.5Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 174,
+     "y": 200,
+     "text": "20 m/s",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "e1",
+     "shape": "text",
+     "x": 174,
+     "y": 224,
+     "text": "200 kJ",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "d": "M246 104H260Q264 104 264 108V122Q264 126 260 126H246Q242 126 242 122V108Q242 104 246 104ZM271 104H285Q289 104 289 108V122Q289 126 285 126H271Q267 126 267 122V108Q267 104 271 104ZM296 104H310Q314 104 314 108V122Q314 126 310 126H296Q292 126 292 122V108Q292 104 296 104ZM246 129H260Q264 129 264 133V147Q264 151 260 151H246Q242 151 242 147V133Q242 129 246 129ZM271 129H285Q289 129 289 133V147Q289 151 285 151H271Q267 151 267 147V133Q267 129 271 129ZM296 129H310Q314 129 314 133V147Q314 151 310 151H296Q292 151 292 147V133Q292 129 296 129ZM246 154H260Q264 154 264 158V172Q264 176 260 176H246Q242 176 242 172V158Q242 154 246 154ZM271 154H285Q289 154 289 158V172Q289 176 285 176H271Q267 176 267 172V158Q267 154 271 154ZM296 154H310Q314 154 314 158V172Q314 176 310 176H296Q292 176 292 172V158Q292 154 296 154Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "v2",
+     "shape": "text",
+     "x": 278,
+     "y": 200,
+     "text": "30 m/s",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "e2",
+     "shape": "text",
+     "x": 278,
+     "y": 224,
+     "text": "450 kJ",
+     "size": 15,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "f",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "",
+     "size": 19
+    }
+   ],
+   "frames": [
+    {
+     "md": "A 1,000 kg car at 10 m/s carries 50,000 joules of motion: 50 kilojoules (kJ)."
+    },
+    {
+     "md": "At **twice** the speed it carries **4 times** as much. At three times the speed, 9 times. It goes with the speed squared.",
+     "set": {
+      "b1": {
+       "o": 1
+      },
+      "v1": {
+       "o": 1
+      },
+      "e1": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "v2": {
+       "o": 1
+      },
+      "e2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The rule: **kinetic energy = half × mass × speed²**. For 10 m/s: half of 1,000 × 100 = 50,000 J.",
+     "set": {
+      "f": {
+       "text": "energy = ½ × m × v²"
+      }
+     },
+     "more": "Getting from 10 to 20 m/s takes the same push for the same time as getting from 0 to 10. But you cover far more road while pushing, and work is force × distance.",
+     "ask": "Why squared?"
+    }
+   ]
+  },
+  {
+   "id": "ke2",
+   "type": "input",
+   "prompt": "A **{=m} kg** ball flies at **{=v} m/s**. What's its kinetic energy? (½ × m × v²)",
+   "answer": "=m*v*v/2",
+   "explain": "{=v} × {=v} = {=v*v}. Times {=m} is {=m*v*v}, and half of that is {=m*v*v/2} J.",
+   "vars": {
+    "m": [
+     2,
+     4,
+     10
+    ],
+    "v": [
+     3,
+     5,
+     10
+    ]
+   },
+   "unit": "joules",
+   "mistakes": [
+    {
+     "answer": "=m*v*v",
+     "feedback": "Don't forget the half."
+    },
+    {
+     "answer": "=m*v/2",
+     "feedback": "Square the speed first."
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "type": "choice",
+   "prompt": "A truck speeds up from 20 to 60 mph. Its kinetic energy becomes…",
+   "options": [
+    "9 times as big",
+    "3 times as big",
+    "6 times as big"
+   ],
+   "answer": 0,
+   "explain": "3 times the speed, and 3 × 3 = 9.",
+   "feedback": [
+    null,
+    "Energy goes with the speed **squared**.",
+    "It's 3 × 3, not 3 + 3."
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "scene",
+   "title": "Why stopping takes so much road",
+   "alt": "Brakes push with 5,000 newtons. 50 kilojoules take 10 meters, 200 kilojoules take 40.",
+   "items": [
+    {
+     "id": "g0",
+     "shape": "path",
+     "d": "M20 104H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "r0",
+     "shape": "path",
+     "d": "M94 94H136Q140 94 140 98V102Q140 106 136 106H94Q90 106 90 102V98Q90 94 94 94Z",
+     "color": "coral"
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 50,
+     "y": 85,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sky",
+     "s": 0.8
+    },
+    {
+     "id": "c0w",
+     "shape": "path",
+     "x": 50,
+     "y": 85,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.8
+    },
+    {
+     "id": "v0",
+     "shape": "text",
+     "x": 50,
+     "y": 58,
+     "text": "10 m/s",
+     "size": 14
+    },
+    {
+     "id": "d0",
+     "shape": "text",
+     "x": 146,
+     "y": 84,
+     "text": "10 m",
+     "size": 15,
+     "color": "mint",
+     "anchor": "start"
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "d": "M20 194H320",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "d": "M94 184H286Q290 184 290 188V192Q290 196 286 196H94Q90 196 90 192V188Q90 184 94 184Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 50,
+     "y": 175,
+     "d": "M-32 6Q-33 -4 -21 -5L-13 -16Q-11 -18 -7 -18H9Q13 -18 15 -16L23 -5Q33 -4 33 5V8Q33 11 29 11H-28Q-32 11 -32 8Z",
+     "color": "sand",
+     "s": 0.8
+    },
+    {
+     "id": "c1w",
+     "shape": "path",
+     "x": 50,
+     "y": 175,
+     "d": "M-26 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM12 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+     "color": "slate",
+     "s": 0.8
+    },
+    {
+     "id": "v1",
+     "shape": "text",
+     "x": 50,
+     "y": 148,
+     "text": "20 m/s",
+     "size": 14
+    },
+    {
+     "id": "d1",
+     "shape": "text",
+     "x": 296,
+     "y": 174,
+     "text": "40 m",
+     "size": 15,
+     "color": "mint",
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Brakes take the energy out by pushing back over a distance. With 5,000 newtons, 50,000 joules need **10 meters**: 5,000 × 10."
+    },
+    {
+     "md": "At 20 m/s there are 200,000 joules to get rid of. Same brakes, so **40 meters**.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "d1": {
+       "o": 1
+      },
+      "t": {
+       "text": "double the speed, 4 times the road"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "brake",
+   "type": "input",
+   "prompt": "Brakes push with **5,000 N**. How many meters to get rid of **{=5*d},000 joules**?",
+   "answer": "=d",
+   "explain": "{=5*d},000 ÷ 5,000 = {=d} meters.",
+   "vars": {
+    "d": [
+     20,
+     30,
+     50,
+     80
+    ]
+   },
+   "unit": "meters"
+  },
+  {
+   "id": "crumple",
+   "type": "scene",
+   "title": "Crushing on purpose",
+   "alt": "A stiff car stops in 10 centimeters with a huge force. A car with a crumple zone takes 1 meter and a tenth of the force.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "d": "M304 30H312Q316 30 316 34V216Q316 220 312 220H304Q300 220 300 216V34Q300 30 304 30Z",
+     "color": "slate"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 214,
+     "y": 74,
+     "d": "M-39 -22H39Q45 -22 45 -16V16Q45 22 39 22H-39Q-45 22 -45 16V-16Q-45 -22 -39 -22Z",
+     "color": "slate"
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 214,
+     "y": 78.9,
+     "text": "stiff",
+     "size": 14
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "x": 260,
+     "y": 176,
+     "d": "M-16 -20H16Q22 -20 22 -14V14Q22 20 16 20H-16Q-22 20 -22 14V-14Q-22 -20 -16 -20Z",
+     "color": "amber"
+    },
+    {
+     "id": "zt",
+     "shape": "text",
+     "x": 260,
+     "y": 180.9,
+     "text": "soft",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 190,
+     "y": 176,
+     "d": "M-39 -22H39Q45 -22 45 -16V16Q45 22 39 22H-39Q-45 22 -45 16V-16Q-45 -22 -39 -22Z",
+     "color": "sand"
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 190,
+     "y": 180.9,
+     "text": "you",
+     "size": 14,
+     "color": "ink"
+    },
+    {
+     "id": "fa",
+     "shape": "text",
+     "x": 90,
+     "y": 80,
+     "text": "",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "fb",
+     "shape": "text",
+     "x": 80,
+     "y": 182,
+     "text": "",
+     "size": 15,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In a crash, the same energy has to go somewhere. A stiff car stops in almost no distance.",
+     "set": {
+      "a": {
+       "x": 254
+      },
+      "at": {
+       "x": 254
+      }
+     }
+    },
+    {
+     "md": "Energy = force × distance. Stop in **a tenth of a meter**, and 100,000 joules need a million newtons. That crushes people.",
+     "set": {
+      "fa": {
+       "text": "1,000,000 N"
+      }
+     }
+    },
+    {
+     "md": "Let the front fold up over **1 meter**, and the force drops to a tenth. That's what **crumple zones** do.",
+     "set": {
+      "z": {
+       "x": 284
+      },
+      "zt": {
+       "o": 0
+      },
+      "b": {
+       "x": 222
+      },
+      "bt": {
+       "x": 222
+      },
+      "fb": {
+       "text": "100,000 N"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crumple-q",
+   "type": "choice",
+   "prompt": "Why do modern cars fold up so easily at the front?",
+   "options": [
+    "A longer stop means less force on you",
+    "A folded car weighs less in the crash",
+    "Soft metal makes the car stop sooner"
+   ],
+   "answer": 0,
+   "explain": "The energy is the same either way. More distance, less force.",
+   "feedback": [
+    null,
+    "Its mass doesn't change.",
+    "Stopping sooner is what hurts."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "Kinetic energy is half the mass times the speed {{squared}}. To soak it up gently, spread it over more {{distance}}.",
+   "distractors": [
+    "doubled",
+    "weight"
+   ],
+   "explain": "½ × m × v². And force = energy ÷ distance.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "How much more energy does the 60 mph crash have than the 30 mph one?",
+   "options": [
+    "4 times as much",
+    "2 times as much",
+    "30 times as much"
+   ],
+   "answer": 0,
+   "explain": "Same car, twice the speed: 2 × 2.",
+   "feedback": [
+    null,
+    "Speed counts squared.",
+    "It's the ratio of the speeds that counts, squared."
+   ],
+   "review": false,
+   "pic": {
+    "scene": "wall",
+    "frame": 1,
+    "set": {}
+   },
+   "label": "Back to the wall"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "Bending your knees when you land from a jump helps because…",
+   "options": [
+    "you stop over a longer distance",
+    "you hit the ground more slowly",
+    "your legs weigh less when bent"
+   ],
+   "answer": 0,
+   "explain": "Same energy, more distance, less force.",
+   "feedback": [
+    null,
+    "Your speed at touchdown is the same.",
+    "Nothing about your weight changes."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "A 1,000 kg car at 20 m/s has 200 kJ. How many kJ at 40 m/s?",
+   "answer": 800,
+   "explain": "Twice the speed, 4 times the energy.",
+   "unit": "kJ",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "input",
+   "prompt": "A 2 kg hammer head moves at 10 m/s. What's its kinetic energy?",
+   "answer": 100,
+   "explain": "½ × 2 × 100 = 100.",
+   "unit": "joules",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "Which has more kinetic energy?",
+   "options": [
+    "1,000 kg at 20 m/s",
+    "2,000 kg at 10 m/s",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "200 kJ against 100. Doubling the speed beats doubling the mass.",
+   "feedback": [
+    null,
+    "Half of 2,000 × 100 = 100,000.",
+    "Speed counts squared, mass doesn't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "A bike helmet works by being too hard to break.",
+   "answer": false,
+   "explain": "Its foam crushes. That stretches out the stop and cuts the force on your skull.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "Wind at twice the speed carries how much more energy in each pound of air?",
+   "options": [
+    "4 times",
+    "2 times",
+    "The same"
+   ],
+   "answer": 0,
+   "explain": "Speed squared. It's why a 100 mph storm does so much more damage than a 50 mph one.",
+   "feedback": [
+    null,
+    "Speed counts squared.",
+    "Faster air has more energy."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

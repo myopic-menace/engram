@@ -1,0 +1,698 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "map",
+   "type": "scene",
+   "title": "There and back",
+   "alt": "Los Angeles to New York takes about 5 hours. The way back takes about 6.",
+   "items": [
+    {
+     "id": "la",
+     "shape": "ball",
+     "x": 50,
+     "y": 150,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "ny",
+     "shape": "ball",
+     "x": 290,
+     "y": 130,
+     "r": 8,
+     "color": "mint"
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 50,
+     "y": 178,
+     "text": "Los Angeles",
+     "size": 14
+    },
+    {
+     "id": "nt",
+     "shape": "text",
+     "x": 284,
+     "y": 158,
+     "text": "New York",
+     "size": 14
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 70,
+     "d": "M-44 0Q-44 -7 -30 -7H26Q44 -7 44 1Q44 7 26 7H-28Q-44 7 -44 0ZM-44 -4L-52 -24H-42L-30 -5ZM-8 2L-24 24H-14L14 2Z",
+     "color": "white",
+     "s": 0.7
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 70,
+     "d": "M44 0Q44 -7 30 -7H-26Q-44 -7 -44 1Q-44 7 -26 7H28Q44 7 44 0ZM44 -4L52 -24H42L30 -5ZM8 2L24 24H14L-14 2Z",
+     "color": "white",
+     "o": 0,
+     "s": 0.7
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Los Angeles to New York: about **5 hours**. Same plane, same engines.",
+     "set": {
+      "a": {
+       "x": 240
+      },
+      "t": {
+       "text": "5 hours"
+      }
+     }
+    },
+    {
+     "md": "New York to Los Angeles: about **6 hours**. Why is going west so much slower?",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 1,
+       "x": 100
+      },
+      "t": {
+       "text": "6 hours"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "type": "scene",
+   "title": "A moving walkway",
+   "alt": "A person walking on a moving walkway. With it, 1 plus 2 is 3 meters per second. Against it, 2 minus 1 is 1.",
+   "items": [
+    {
+     "id": "belt",
+     "shape": "path",
+     "d": "M28 150H312Q320 150 320 158V158Q320 166 312 166H28Q20 166 20 158V158Q20 150 28 150Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 90,
+     "y": 128,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "w",
+     "shape": "arrow",
+     "x": 90,
+     "y": 184,
+     "to": [
+      40,
+      0
+     ],
+     "color": "sky"
+    },
+    {
+     "id": "wl",
+     "shape": "text",
+     "x": 140,
+     "y": 190,
+     "text": "belt 1 m/s",
+     "size": 14,
+     "color": "sky",
+     "anchor": "start"
+    },
+    {
+     "id": "y",
+     "shape": "arrow",
+     "x": 112,
+     "y": 110,
+     "to": [
+      70,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "yl",
+     "shape": "text",
+     "x": 190,
+     "y": 115,
+     "text": "you 2 m/s",
+     "size": 14,
+     "color": "amber",
+     "anchor": "start"
+    },
+    {
+     "id": "r",
+     "shape": "text",
+     "x": 170,
+     "y": 50,
+     "text": "",
+     "size": 20,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On an airport walkway, you stroll at 2 m/s and the belt carries you at 1 m/s."
+    },
+    {
+     "md": "Go **with** it and the two add: you pass the shops at 3 m/s.",
+     "set": {
+      "r": {
+       "text": "2 + 1 = 3 m/s"
+      }
+     }
+    },
+    {
+     "md": "Walk **against** it and they subtract: only 1 m/s, for the same effort.",
+     "set": {
+      "m": {
+       "x": 250
+      },
+      "y": {
+       "x": 228,
+       "rot": 180
+      },
+      "yl": {
+       "x": 60
+      },
+      "r": {
+       "text": "2 − 1 = 1 m/s"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "boat",
+   "type": "input",
+   "prompt": "A boat does **{=b} m/s** in still water. The river flows at **{=r} m/s**. How fast does the boat pass the trees going **upstream**?",
+   "answer": "=b-r",
+   "explain": "Against the flow, subtract: {=b} − {=r} = {=b-r}.",
+   "vars": {
+    "b": [
+     5,
+     6,
+     8
+    ],
+    "r": [
+     1,
+     2,
+     3
+    ]
+   },
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": "=b+r",
+     "feedback": "That's downstream, with the flow. Upstream, the river works against it."
+    }
+   ]
+  },
+  {
+   "id": "vec",
+   "type": "scene",
+   "title": "Speed with a direction",
+   "alt": "The plane flies through the air at 500 miles per hour. A 100 mile per hour wind blows east.",
+   "items": [
+    {
+     "id": "p0",
+     "shape": "arrow",
+     "x": 40,
+     "y": 70,
+     "to": [
+      200,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "w0",
+     "shape": "arrow",
+     "x": 240,
+     "y": 70,
+     "to": [
+      40,
+      0
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 170,
+     "y": 56,
+     "text": "plane 500",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r0",
+     "shape": "text",
+     "x": 170,
+     "y": 102,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "p1",
+     "shape": "arrow",
+     "x": 280,
+     "y": 160,
+     "to": [
+      -200,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "w1",
+     "shape": "arrow",
+     "x": 80,
+     "y": 160,
+     "to": [
+      40,
+      0
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 170,
+     "y": 146,
+     "text": "plane 500",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 170,
+     "y": 192,
+     "text": "",
+     "size": 17,
+     "color": "mint"
+    },
+    {
+     "id": "e",
+     "shape": "text",
+     "x": 306,
+     "y": 76,
+     "text": "east",
+     "size": 15
+    },
+    {
+     "id": "ww",
+     "shape": "text",
+     "x": 28,
+     "y": 166,
+     "text": "west",
+     "size": 15
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "",
+     "size": 15,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A speed together with its direction is a **velocity**. Draw it as an arrow: longer means faster."
+    },
+    {
+     "md": "High up, a river of air called the **jet stream** blows from west to east. Say 100 miles per hour.",
+     "set": {
+      "w0": {
+       "o": 1
+      },
+      "w1": {
+       "o": 1
+      },
+      "k": {
+       "text": "jet stream 100, blowing east"
+      }
+     }
+    },
+    {
+     "md": "Flying east, the arrows add: 600 over the ground. Flying west, they fight: only 400.",
+     "set": {
+      "r0": {
+       "text": "500 + 100 = 600 mph"
+      },
+      "r1": {
+       "text": "500 − 100 = 400 mph"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ground",
+   "type": "input",
+   "prompt": "A plane flies 500 mph through the air into a **{=w} mph** headwind. What's its speed over the ground?",
+   "answer": "=500-w",
+   "explain": "A headwind blows against you: 500 − {=w} = {=500-w}.",
+   "vars": {
+    "w": [
+     50,
+     100,
+     150
+    ]
+   },
+   "unit": "mph",
+   "mistakes": [
+    {
+     "answer": "=500+w",
+     "feedback": "That would be a tailwind, from behind."
+    }
+   ]
+  },
+  {
+   "id": "vel",
+   "type": "choice",
+   "prompt": "Two cars both do 50 mph, one north and one south. What's true?",
+   "options": [
+    "Same speed, different velocities",
+    "Same speed, same velocity",
+    "Different speeds and velocities"
+   ],
+   "answer": 0,
+   "explain": "Velocity includes the direction.",
+   "feedback": [
+    null,
+    "Their arrows point opposite ways.",
+    "Both speedometers read 50."
+   ]
+  },
+  {
+   "id": "cross",
+   "type": "scene",
+   "title": "Wind from the side",
+   "alt": "A boat aims straight across a river at 4 meters per second while the river pushes it 3 sideways. It moves along the slanted side, 5.",
+   "items": [
+    {
+     "id": "rv",
+     "shape": "path",
+     "d": "M22 30H318Q326 30 326 38V218Q326 226 318 226H22Q14 226 14 218V38Q14 30 22 30Z",
+     "color": "deep",
+     "o": 0.5
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 90,
+     "y": 200,
+     "to": [
+      0,
+      -128
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "al",
+     "shape": "text",
+     "x": 78,
+     "y": 140,
+     "text": "4",
+     "size": 18,
+     "color": "amber",
+     "anchor": "end"
+    },
+    {
+     "id": "b",
+     "shape": "arrow",
+     "x": 90,
+     "y": 72,
+     "to": [
+      96,
+      0
+     ],
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "text",
+     "x": 138,
+     "y": 60,
+     "text": "3",
+     "size": 18,
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "arrow",
+     "x": 90,
+     "y": 200,
+     "to": [
+      96,
+      -128
+     ],
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "rl",
+     "shape": "text",
+     "x": 158,
+     "y": 148,
+     "text": "5",
+     "size": 20,
+     "color": "mint",
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "ball",
+     "x": 90,
+     "y": 200,
+     "r": 9,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 256,
+     "y": 200,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "What if the push comes from the side? A boat aims straight across at 4 m/s."
+    },
+    {
+     "md": "Meanwhile the river carries it sideways at 3 m/s. Put the second arrow at the tip of the first.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The boat really moves along the **slanted arrow**, from start to finish. That's 5 m/s: longer than either, but less than 3 + 4.",
+     "set": {
+      "r": {
+       "o": 1
+      },
+      "rl": {
+       "o": 1
+      },
+      "bt": {
+       "x": 186,
+       "y": 72
+      }
+     },
+     "more": "It's a triangle with a square corner. 3 × 3 + 4 × 4 = 9 + 16 = 25, and 5 × 5 = 25. That's Pythagoras.",
+     "ask": "Why 5?"
+    }
+   ]
+  },
+  {
+   "id": "aim",
+   "type": "choice",
+   "prompt": "You swim straight at the far bank of a river. Where do you land?",
+   "options": [
+    "Downstream of where you aimed",
+    "Exactly where you aimed",
+    "Upstream of where you aimed"
+   ],
+   "answer": 0,
+   "explain": "While you cross, the river carries you along.",
+   "feedback": [
+    null,
+    "Only in still water.",
+    "The river pushes you with its flow, not against it."
+   ],
+   "pic": {
+    "scene": "cross",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "pyth",
+   "type": "input",
+   "prompt": "A drone flies north at **{=3*k} m/s** while wind pushes it east at **{=4*k} m/s**. How fast does it move over the ground? (3-4-5 triangle)",
+   "answer": "=5*k",
+   "explain": "A 3-4-5 triangle, {=k} times as big: 5 × {=k} = {=5*k}.",
+   "hint": "3, 4 and 5 fit together. Scale all three by the same number.",
+   "vars": {
+    "k": [
+     2,
+     3,
+     10
+    ]
+   },
+   "unit": "m/s",
+   "mistakes": [
+    {
+     "answer": "=7*k",
+     "feedback": "They're at right angles, so they don't simply add."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "A velocity is a speed with a {{direction}}. Velocities along the same line add or {{subtract}}. At right angles, they make a {{triangle}}.",
+   "distractors": [
+    "weight",
+    "circle"
+   ],
+   "explain": "Tip to tail, then draw the arrow from start to finish.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does the flight west take longer?",
+   "options": [
+    "It flies against the jet stream",
+    "The Earth turns away from it",
+    "Planes climb more going west"
+   ],
+   "answer": 0,
+   "explain": "Same speed through the air, less speed over the ground.",
+   "feedback": [
+    null,
+    "The air and the plane turn along with the Earth. What matters is wind relative to the ground.",
+    "Both trips climb and land the same."
+   ],
+   "review": false,
+   "label": "Back to the flight"
+  },
+  {
+   "id": "p1",
+   "type": "input",
+   "prompt": "You walk at 1 m/s up an escalator that moves at 2 m/s. How fast do you go up?",
+   "answer": 3,
+   "explain": "Same direction: 1 + 2 = 3.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "You drive 60 mph and the car ahead does 55. How fast are you closing in on it?",
+   "answer": 5,
+   "explain": "Compared with it, you move at 60 − 55 = 5.",
+   "unit": "mph",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "choice",
+   "prompt": "Two cars meet head-on, each doing 40 mph. How fast do they approach each other?",
+   "options": [
+    "80 mph",
+    "40 mph",
+    "0 mph"
+   ],
+   "answer": 0,
+   "explain": "Opposite directions: every hour, 40 miles from each side closes the gap.",
+   "feedback": [
+    null,
+    "That's one car against a parked one.",
+    "That's two cars driving side by side."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "A pilot wants to go due north, but the wind blows east. Where should the nose point?",
+   "options": [
+    "A little west of north",
+    "Exactly north",
+    "A little east of north"
+   ],
+   "answer": 0,
+   "explain": "Aim a little into the wind so the two arrows add up to north.",
+   "feedback": [
+    null,
+    "Then the wind carries the plane off to the east.",
+    "That adds to the drift."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "truefalse",
+   "prompt": "Rain falls straight down, but it hits your car's windshield because you are moving toward it.",
+   "answer": true,
+   "explain": "Seen from the car, the rain also moves at you with your own speed.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "input",
+   "prompt": "A swimmer goes 2 m/s with the current and 1 m/s against it, always with the same effort. Halfway between is their own speed. What is it, in m/s?",
+   "answer": 1.5,
+   "explain": "1.5 + 0.5 = 2, and 1.5 − 0.5 = 1. The current is 0.5.",
+   "unit": "m/s",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

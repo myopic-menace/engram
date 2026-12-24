@@ -1,0 +1,627 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bus",
+   "type": "scene",
+   "title": "The bus brakes",
+   "alt": "A person standing in a bus. The bus brakes and the person keeps going forward.",
+   "items": [
+    {
+     "id": "b",
+     "shape": "path",
+     "d": "M38 50H302Q320 50 320 68V172Q320 190 302 190H38Q20 190 20 172V68Q20 50 38 50Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "wh",
+     "shape": "path",
+     "d": "M64 196a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM244 196a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 120,
+     "y": 162,
+     "d": "M-8 -31a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-2 -21H2Q9 -21 9 -14V-3Q9 4 2 4H-2Q-9 4 -9 -3V-14Q-9 -21 -2 -21ZM-5 -2H-4Q-1 -2 -1 1V19Q-1 22 -4 22H-5Q-8 22 -8 19V1Q-8 -2 -5 -2ZM4 -2H5Q8 -2 8 1V19Q8 22 5 22H4Q1 22 1 19V1Q1 -2 4 -2Z",
+     "color": "sand"
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 150,
+     "y": 86,
+     "to": [
+      90,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "Steady speed",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "You're standing on a bus rolling along smoothly. It feels just like standing still."
+    },
+    {
+     "md": "The driver brakes, and you lurch **forward**. Nothing pushed you. So what happened?",
+     "set": {
+      "m": {
+       "rot": 14,
+       "x": 230
+      },
+      "v": {
+       "o": 0
+      },
+      "t": {
+       "text": "Brakes!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "scene",
+   "title": "Left alone, things keep going",
+   "alt": "A hockey puck sliding over floor, ice and an air table, going farther each time.",
+   "items": [
+    {
+     "id": "s0",
+     "shape": "path",
+     "d": "M50 76H326",
+     "color": "sand",
+     "line": 4
+    },
+    {
+     "id": "p0",
+     "shape": "path",
+     "x": 60,
+     "y": 64,
+     "d": "M-11 -8H11Q17 -8 17 -2V2Q17 8 11 8H-11Q-17 8 -17 2V-2Q-17 -8 -11 -8Z",
+     "color": "mint"
+    },
+    {
+     "id": "n0",
+     "shape": "text",
+     "x": 60,
+     "y": 98,
+     "text": "carpet",
+     "size": 14,
+     "anchor": "start"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "d": "M50 146H326",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 60,
+     "y": 134,
+     "d": "M-11 -8H11Q17 -8 17 -2V2Q17 8 11 8H-11Q-17 8 -17 2V-2Q-17 -8 -11 -8Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n1",
+     "shape": "text",
+     "x": 60,
+     "y": 168,
+     "text": "ice",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "d": "M50 216H326",
+     "color": "white",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 60,
+     "y": 204,
+     "d": "M-11 -8H11Q17 -8 17 -2V2Q17 8 11 8H-11Q-17 8 -17 2V-2Q-17 -8 -11 -8Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "n2",
+     "shape": "text",
+     "x": 60,
+     "y": 238,
+     "text": "no rubbing at all",
+     "size": 14,
+     "anchor": "start",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Slide a puck over carpet and it stops quickly. Easy to think that stopping is just what things do.",
+     "set": {
+      "p0": {
+       "x": 110
+      }
+     }
+    },
+    {
+     "md": "On ice it goes much farther. The puck hasn't changed. There's just less rubbing against it.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "p1": {
+       "o": 1,
+       "x": 220
+      },
+      "n1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Take away **all** the rubbing and it would never stop. Things don't need a push to keep moving. They need a push to change.",
+     "set": {
+      "s2": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1,
+       "x": 300
+      },
+      "n2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "type": "choice",
+   "prompt": "Far out in space, an astronaut lets go of a wrench that was drifting at 2 m/s. What does it do?",
+   "options": [
+    "Drifts on at 2 m/s",
+    "Slows and stops",
+    "Speeds up slowly"
+   ],
+   "answer": 0,
+   "explain": "Nothing touches it out there, so nothing changes its motion.",
+   "feedback": [
+    null,
+    "Something would have to rub or push against it.",
+    "That would need a steady push."
+   ],
+   "pic": {
+    "scene": "ice",
+    "frame": 2,
+    "set": {
+     "s0": {
+      "o": 0
+     },
+     "p0": {
+      "o": 0
+     },
+     "n0": {
+      "o": 0
+     },
+     "s1": {
+      "o": 0
+     },
+     "p1": {
+      "o": 0
+     },
+     "n1": {
+      "o": 0
+     },
+     "p2": {
+      "x": 60
+     }
+    }
+   },
+   "after": {
+    "p2": {
+     "x": 300
+    }
+   }
+  },
+  {
+   "id": "net",
+   "type": "scene",
+   "title": "Forces that cancel",
+   "alt": "A crate pulled left with 50 newtons and right with 50. Then the right pull grows to 80.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "d": "M14 190H326",
+     "color": "slate",
+     "line": 4
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 156,
+     "d": "M-26 -32H26Q32 -32 32 -26V26Q32 32 26 32H-26Q-32 32 -32 26V-26Q-32 -32 -26 -32Z",
+     "color": "sand"
+    },
+    {
+     "id": "l",
+     "shape": "arrow",
+     "x": 134,
+     "y": 156,
+     "to": [
+      -70,
+      0
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 99,
+     "y": 144,
+     "text": "50 N",
+     "size": 14,
+     "color": "coral",
+     "anchor": "middle"
+    },
+    {
+     "id": "r",
+     "shape": "arrow",
+     "x": 206,
+     "y": 156,
+     "to": [
+      70,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "rl",
+     "shape": "text",
+     "x": 241,
+     "y": 144,
+     "text": "50 N",
+     "size": 14,
+     "color": "mint",
+     "anchor": "middle"
+    },
+    {
+     "id": "s",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 20,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 170,
+     "y": 224,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A push or a pull is a **force**. It's measured in **newtons**, written N. One newton is about the weight of a small apple."
+    },
+    {
+     "md": "Two forces of 50 newtons pull opposite ways. They cancel: the total, or **net force**, is 0. Nothing changes.",
+     "set": {
+      "s": {
+       "text": "net force: 0"
+      }
+     }
+    },
+    {
+     "md": "Pull 80 one way and 50 the other, and 30 is left over. Only that leftover changes the motion.",
+     "set": {
+      "r": {
+       "s": 1.25
+      },
+      "rl": {
+       "text": "80 N",
+       "x": 250
+      },
+      "s": {
+       "text": "net force: 30 N →"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "netf",
+   "type": "input",
+   "prompt": "You push a sofa with **{=a} N**. Friction pushes back with **{=b} N**. What is the net force?",
+   "answer": "=a-b",
+   "explain": "They point opposite ways: {=a} − {=b} = {=a-b}.",
+   "vars": {
+    "a": [
+     200,
+     250,
+     300
+    ],
+    "b": [
+     150,
+     120,
+     180
+    ]
+   },
+   "unit": "newtons",
+   "mistakes": [
+    {
+     "answer": "=a+b",
+     "feedback": "They point opposite ways, so subtract."
+    }
+   ]
+  },
+  {
+   "id": "steady",
+   "type": "choice",
+   "prompt": "A car cruises in a straight line at a steady 60 mph. What's the net force on it?",
+   "options": [
+    "Zero",
+    "Forward, a large one",
+    "Forward, a small one"
+   ],
+   "answer": 0,
+   "explain": "The engine's push is exactly cancelled by air and tires. If anything were left over, the speed would change.",
+   "feedback": [
+    null,
+    "Then it would be gaining speed.",
+    "Even a small leftover would keep speeding it up."
+   ]
+  },
+  {
+   "id": "belt",
+   "type": "scene",
+   "title": "What the belt does",
+   "alt": "Inside a car: the car stops, the person keeps moving until the belt holds them.",
+   "items": [
+    {
+     "id": "car",
+     "shape": "path",
+     "d": "M64 40H276Q300 40 300 64V166Q300 190 276 190H64Q40 190 40 166V64Q40 40 64 40Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "dash",
+     "shape": "path",
+     "d": "M274 100H288Q294 100 294 106V174Q294 180 288 180H274Q268 180 268 174V106Q268 100 274 100Z",
+     "color": "slate"
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 130,
+     "y": 146,
+     "d": "M-12 -26a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM-5 -16H-3Q4 -16 4 -9V1Q4 8 -3 8H-5Q-12 8 -12 1V-9Q-12 -16 -5 -16ZM-6 0H13Q17 0 17 4V4Q17 8 13 8H-6Q-10 8 -10 4V4Q-10 0 -6 0ZM13 0H14Q17 0 17 3V14Q17 17 14 17H13Q10 17 10 14V3Q10 0 13 0Z",
+     "color": "sand",
+     "s": 1.5
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "d": "M114 125L142 152",
+     "color": "amber",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "v",
+     "shape": "arrow",
+     "x": 170,
+     "y": 74,
+     "to": [
+      60,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 230,
+     "text": "Car and you: 30 mph",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "You and the car are both doing 30 miles per hour. Then the car hits something and stops."
+    },
+    {
+     "md": "Nothing has stopped **you** yet. You carry on at 30 until something does: the wheel, or the windshield.",
+     "set": {
+      "m": {
+       "x": 222
+      },
+      "v": {
+       "o": 0
+      },
+      "t": {
+       "text": "Car: 0. You: still 30 mph"
+      }
+     }
+    },
+    {
+     "md": "The belt is there to be that something, early and across your strongest bones.",
+     "set": {
+      "m": {
+       "x": 130
+      },
+      "bt": {
+       "o": 1
+      },
+      "t": {
+       "text": "The belt's push stops you"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "type": "choice",
+   "prompt": "You put a coffee on the roof and drive off. It falls behind the car. Why?",
+   "options": [
+    "It stays put as the car leaves",
+    "The air pushes it backward",
+    "It's thrown back by the car"
+   ],
+   "answer": 0,
+   "explain": "It was at rest and stays at rest. The car slides out from under it.",
+   "feedback": [
+    null,
+    "Hardly any wind yet at that speed.",
+    "Nothing pushes it backward. Seen from the sidewalk, it barely moves."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "text": "An object keeps its speed and direction unless a {{net}} force acts on it. That's called {{inertia}}.",
+   "distractors": [
+    "large",
+    "gravity"
+   ],
+   "explain": "At rest, it stays at rest. Moving, it keeps moving. This is Newton's first law.",
+   "label": "The rule"
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why do you lurch forward when the bus brakes?",
+   "options": [
+    "The bus slows, and you keep your speed",
+    "The brakes push you toward the front",
+    "Gravity tips you over as you slow"
+   ],
+   "answer": 0,
+   "explain": "Your feet slow down with the floor. The rest of you carries on.",
+   "feedback": [
+    null,
+    "The brakes push on the bus, backward.",
+    "Gravity only pulls down. It just finishes the job."
+   ],
+   "review": false,
+   "label": "Back to the bus"
+  },
+  {
+   "id": "p1",
+   "type": "choice",
+   "prompt": "You bang a loose hammer handle down on the bench, and the head tightens. Why?",
+   "options": [
+    "The head keeps moving when the handle stops",
+    "The bang makes the wood swell up tighter",
+    "The head is pulled down by the bench"
+   ],
+   "answer": 0,
+   "explain": "The handle stops, the heavy head carries on, and it jams down tight.",
+   "feedback": [
+    null,
+    "Wood doesn't swell from a knock.",
+    "The bench never touches the head."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p2",
+   "type": "input",
+   "prompt": "Two people push a stalled car with 300 N and 200 N, the same way. What's the total push?",
+   "answer": 500,
+   "explain": "Same direction, so they add.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p3",
+   "type": "truefalse",
+   "prompt": "If something is moving, there must be a force pushing it along.",
+   "answer": false,
+   "explain": "Moving needs no force. Changing the motion does.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p4",
+   "type": "choice",
+   "prompt": "The tablecloth trick works because…",
+   "options": [
+    "the plates barely have time to be dragged",
+    "the plates are held down by the air",
+    "the cloth lifts the plates off the table"
+   ],
+   "answer": 0,
+   "explain": "Pull fast enough, and rubbing hasn't time to get the plates moving.",
+   "feedback": [
+    null,
+    "Air presses on every side. It isn't what holds them.",
+    "It slides out from under them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p5",
+   "type": "input",
+   "prompt": "A 700 N person hangs still on a rope. How hard does the rope pull up?",
+   "answer": 700,
+   "explain": "Not moving, so the forces cancel: 700 up, 700 down.",
+   "unit": "newtons",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "p6",
+   "type": "choice",
+   "prompt": "A dog shakes itself dry. What gets the water off?",
+   "options": [
+    "The fur reverses and the drops keep going",
+    "The fast shaking heats the water up",
+    "The shaking squeezes the water out"
+   ],
+   "answer": 0,
+   "explain": "The skin jerks back. The drops carry on in a straight line.",
+   "feedback": [
+    null,
+    "Not in a few seconds.",
+    "Nothing is squeezed. The drops are left behind by the fur."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}
