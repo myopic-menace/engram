@@ -1,0 +1,635 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "tv",
+   "type": "scene",
+   "title": "Will it hold the TV?",
+   "alt": "A wall seen from the side, with a heavy screen hanging from a bracket.",
+   "items": [
+    {
+     "id": "dw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M62 10H74Q76 10 76 12V228Q76 230 74 230H62Q60 230 60 228V12Q60 10 62 10Z",
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 68,
+     "y": 252,
+     "text": "Wall",
+     "size": 14
+    },
+    {
+     "id": "br",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M79 88H103Q106 88 106 91V97Q106 100 103 100H79Q76 100 76 97V91Q76 88 79 88Z",
+     "color": "slate"
+    },
+    {
+     "id": "tv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M111 40H117Q122 40 122 45V151Q122 156 117 156H111Q106 156 106 151V45Q106 40 111 40Z",
+     "color": "deep"
+    },
+    {
+     "id": "g",
+     "shape": "arrow",
+     "x": 114,
+     "y": 164,
+     "to": [
+      0,
+      44
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "gl",
+     "shape": "text",
+     "x": 134,
+     "y": 196,
+     "text": "40 pounds",
+     "size": 15,
+     "anchor": "start",
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The TV weighs 40 pounds. The package of wall anchors says 50 pounds each. Is that enough?"
+    },
+    {
+     "md": "That number is for a load hanging **flat against the wall**. A TV on an arm does something else.",
+     "set": {
+      "br": {
+       "x": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pry",
+   "type": "scene",
+   "title": "A bracket is a pry bar",
+   "alt": "A shelf bracket. The weight pushes down at the front and the top screw is pulled out of the wall.",
+   "items": [
+    {
+     "id": "dw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M62 10H74Q76 10 76 12V228Q76 230 74 230H62Q60 230 60 228V12Q60 10 62 10Z",
+     "color": "white"
+    },
+    {
+     "id": "dl",
+     "shape": "text",
+     "x": 68,
+     "y": 252,
+     "text": "Wall",
+     "size": 14
+    },
+    {
+     "id": "up",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M79 70H85Q88 70 88 73V139Q88 142 85 142H79Q76 142 76 139V73Q76 70 79 70Z",
+     "color": "slate"
+    },
+    {
+     "id": "arm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M79 66H223Q226 66 226 69V73Q226 76 223 76H79Q76 76 76 73V69Q76 66 79 66Z",
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "arrow",
+     "x": 214,
+     "y": 80,
+     "to": [
+      0,
+      54
+     ],
+     "color": "coral"
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 214,
+     "y": 158,
+     "text": "20 lb",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "pl",
+     "shape": "arrow",
+     "x": 92,
+     "y": 48,
+     "to": [
+      52,
+      0
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "pt",
+     "shape": "text",
+     "x": 154,
+     "y": 53,
+     "text": "Pull on the top screw",
+     "size": 14,
+     "anchor": "start",
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 186H214M82 180V192M214 180V192",
+     "color": "mint",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "m1t",
+     "shape": "text",
+     "x": 148,
+     "y": 210,
+     "text": "12 in out",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M44 72V138M38 72H50M38 138H50",
+     "color": "mint",
+     "line": 2,
+     "o": 0
+    },
+    {
+     "id": "m2t",
+     "shape": "text",
+     "x": 24,
+     "y": 110,
+     "text": "6 in",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Push down on the front of a shelf and the bracket turns around its bottom edge. The **top screw is pulled straight out** of the wall.",
+     "set": {
+      "pl": {
+       "o": 1
+      },
+      "pt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "How hard? Compare two distances. The weight sits 12 inches out. The bracket is 6 inches tall.",
+     "set": {
+      "m1": {
+       "o": 1
+      },
+      "m1t": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "m2t": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "12 is twice 6, so the pull is twice the weight: 20 × 12 ÷ 6 = **40 pounds**. Farther out is worse. A taller bracket is better.",
+     "ask": "Where does that rule come from?",
+     "more": "It's a seesaw. Weight times its distance has to balance pull times its distance. The pivot is the bottom of the bracket.",
+     "set": {
+      "pt": {
+       "text": "40 lb of pull"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "type": "input",
+   "prompt": "A shelf holds **{=w} pounds**, 12 inches out from the wall. Its bracket is 4 inches tall. How hard is the top screw pulled?",
+   "answer": "=3*w",
+   "explain": "12 is 3 times 4, so the pull is 3 × {=w} = {=3*w} pounds.",
+   "unit": "pounds",
+   "vars": {
+    "w": [
+     10,
+     20,
+     30
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=w",
+     "feedback": "That's the weight. The bracket multiplies it, because the load sits farther out than the bracket is tall."
+    }
+   ],
+   "pic": {
+    "scene": "pry",
+    "frame": 0,
+    "set": {
+     "dt": {
+      "o": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "better",
+   "type": "choice",
+   "prompt": "Which change makes the pull on the top screw smaller?",
+   "options": [
+    "A taller bracket",
+    "A deeper shelf",
+    "A thicker shelf board"
+   ],
+   "answer": 0,
+   "explain": "A taller bracket gives the screw more leverage against the load.",
+   "feedback": [
+    null,
+    "That puts the weight farther out, which makes it worse.",
+    "That only adds weight."
+   ]
+  },
+  {
+   "id": "anchors",
+   "type": "scene",
+   "title": "What's holding on in there",
+   "alt": "Three fixings in a wall seen from the side: a plastic plug, a toggle spread open behind the drywall, and a screw deep in a stud.",
+   "items": [
+    {
+     "id": "dw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M82 6H104Q106 6 106 8V244Q106 246 104 246H82Q80 246 80 244V8Q80 6 82 6Z",
+     "color": "white"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 122,
+     "y": 46,
+     "d": "M-7 -11Q0 -11 0 -5L4 -4H38L50 0L38 4H4L0 5Q0 11 -7 11ZM12 -7L16 7L19 7L15 -7ZM21 -7L25 7L28 7L24 -7ZM30 -7L34 7L37 7L33 -7Z",
+     "color": "slate",
+     "rot": 180
+    },
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 90,
+     "y": 46,
+     "d": "M-9 -8H9Q15 -8 15 -2V2Q15 8 9 8H-9Q-15 8 -15 2V-2Q-15 -8 -9 -8Z",
+     "color": "lav"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 122,
+     "y": 126,
+     "d": "M-7 -11Q0 -11 0 -5L4 -4H66L78 0L66 4H4L0 5Q0 11 -7 11ZM12 -7L16 7L19 7L15 -7ZM21 -7L25 7L28 7L24 -7ZM30 -7L34 7L37 7L33 -7ZM39 -7L43 7L46 7L42 -7ZM48 -7L52 7L55 7L51 -7ZM57 -7L61 7L64 7L60 -7Z",
+     "color": "slate",
+     "rot": 180,
+     "o": 0
+    },
+    {
+     "id": "tg",
+     "shape": "path",
+     "x": 68,
+     "y": 126,
+     "d": "M-2 -29H2Q6 -29 6 -25V25Q6 29 2 29H-2Q-6 29 -6 25V-25Q-6 -29 -2 -29Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M9 186H77Q80 186 80 189V233Q80 236 77 236H9Q6 236 6 233V189Q6 186 9 186Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 122,
+     "y": 210,
+     "d": "M-7 -11Q0 -11 0 -5L4 -4H80L92 0L80 4H4L0 5Q0 11 -7 11ZM12 -7L16 7L19 7L15 -7ZM21 -7L25 7L28 7L24 -7ZM30 -7L34 7L37 7L33 -7ZM39 -7L43 7L46 7L42 -7ZM48 -7L52 7L55 7L51 -7ZM57 -7L61 7L64 7L60 -7ZM66 -7L70 7L73 7L69 -7ZM75 -7L79 7L82 7L78 -7Z",
+     "color": "slate",
+     "rot": 180,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 146,
+     "y": 42,
+     "text": "Plastic anchor",
+     "size": 15,
+     "anchor": "start"
+    },
+    {
+     "id": "l1b",
+     "shape": "text",
+     "x": 146,
+     "y": 60,
+     "text": "Pictures, towel hooks",
+     "size": 13,
+     "anchor": "start",
+     "color": "slate"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 146,
+     "y": 122,
+     "text": "Toggle bolt",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l2b",
+     "shape": "text",
+     "x": 146,
+     "y": 140,
+     "text": "Shelves, curtain rods",
+     "size": 13,
+     "anchor": "start",
+     "o": 0,
+     "color": "slate"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 146,
+     "y": 206,
+     "text": "Screw in a stud",
+     "size": 15,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "l3b",
+     "shape": "text",
+     "x": 146,
+     "y": 224,
+     "text": "TVs, cabinets, grab bars",
+     "size": 13,
+     "anchor": "start",
+     "o": 0,
+     "color": "slate"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A plastic anchor swells and squeezes the chalky drywall around it. Fine for light things that hang flat."
+    },
+    {
+     "md": "A **toggle** opens behind the wall. To pull out, it would have to tear a wide piece of drywall with it.",
+     "set": {
+      "s2": {
+       "o": 1
+      },
+      "tg": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "l2b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A screw in a stud bites into solid wood. For anything heavy, anything on an arm, and anything a person might grab, **use the studs**.",
+     "set": {
+      "st": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "l3b": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "match",
+   "prompt": "Match the job to the fixing.",
+   "pairs": [
+    [
+     "Small picture",
+     "Plastic anchor"
+    ],
+    [
+     "Loaded bookshelf with no stud",
+     "Toggle bolts"
+    ],
+    [
+     "TV on a swinging arm",
+     "Studs"
+    ]
+   ],
+   "explain": "Light and flat, medium, heavy or on an arm."
+  },
+  {
+   "id": "toggle",
+   "type": "choice",
+   "prompt": "Why does a toggle hold more than a plastic plug?",
+   "options": [
+    "It spreads the pull over a wide area",
+    "It's made of a much harder material",
+    "It reaches through into the stud"
+   ],
+   "answer": 0,
+   "explain": "Drywall crumbles under a small point. Spread the pull and it holds.",
+   "feedback": [
+    null,
+    "The drywall fails first, not the anchor.",
+    "It works in the empty space between studs."
+   ],
+   "pic": {
+    "scene": "anchors",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "s2": {
+     "o": 1
+    },
+    "tg": {
+     "o": 1
+    },
+    "l2": {
+     "o": 1
+    },
+    "l2b": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A load far from the wall {{multiplies}} the pull on the top screw. Heavy things and anything a person might grab go into {{studs}}.",
+   "distractors": [
+    "cancels",
+    "drywall"
+   ],
+   "explain": "The number on the package is for a load hanging flat."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The anchors are rated for 50 pounds, the TV weighs 40. Do you use them?",
+   "options": [
+    "No, mount it on studs",
+    "Yes, 50 is more than 40",
+    "Yes, with twice as many anchors"
+   ],
+   "answer": 0,
+   "explain": "The arm multiplies the pull, and pushing or turning the TV adds more. Studs settle it.",
+   "feedback": [
+    null,
+    "The rating is for a load flat on the wall, not on an arm.",
+    "The top anchors still take nearly all the pull."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "grab-bar",
+   "type": "choice",
+   "prompt": "Where does a shower grab bar have to be fastened?",
+   "options": [
+    "Into studs or solid blocking",
+    "Into tile with plastic anchors",
+    "Anywhere, with strong glue"
+   ],
+   "answer": 0,
+   "explain": "It has to catch a falling adult. Blocking is a piece of wood added between studs for exactly this.",
+   "feedback": [
+    null,
+    "Anchors in drywall behind tile tear out.",
+    "Glue on a tile only holds as well as the tile does."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "door",
+   "type": "choice",
+   "prompt": "Why is a door easier to push at the handle than near the hinge?",
+   "options": [
+    "More distance from the pivot",
+    "The handle side is lighter",
+    "The hinge side is stiffer"
+   ],
+   "answer": 0,
+   "explain": "The same lever that helps you there works against a bracket.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "book",
+   "type": "input",
+   "prompt": "A 10-pound load sits 12 inches out on a bracket 12 inches tall. What's the pull on the top screw?",
+   "answer": 10,
+   "explain": "12 ÷ 12 is 1, so the pull equals the weight. That's why tall brackets are worth it.",
+   "unit": "pounds",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "Divide by the bracket's height too: 10 × 12 ÷ 12."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tipping",
+   "type": "choice",
+   "prompt": "Why should a tall dresser be strapped to a stud?",
+   "options": [
+    "A child climbing the drawers can tip it",
+    "It keeps the wall behind it straight",
+    "It stops the drawers from sticking shut"
+   ],
+   "answer": 0,
+   "explain": "Open drawers and a climbing child move the weight out front. The strap takes the pull.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "loose",
+   "type": "choice",
+   "prompt": "A plastic anchor spins and won't tighten. What now?",
+   "options": [
+    "Use a toggle, which works in the bigger hole",
+    "Pack toothpicks into the hole and hope",
+    "Keep turning it until it bites again"
+   ],
+   "answer": 0,
+   "explain": "The drywall around it has crumbled. A toggle doesn't rely on it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "two-studs",
+   "type": "truefalse",
+   "prompt": "A long shelf is stronger with its brackets on two studs than on one stud and one plastic anchor.",
+   "answer": true,
+   "explain": "The weakest fixing gives first, so make both strong.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

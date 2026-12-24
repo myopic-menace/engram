@@ -1,0 +1,548 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "flood",
+   "type": "scene",
+   "title": "A pipe breaks. Water is pouring onto the floor.",
+   "alt": "Water spraying from a broken pipe and rising on a floor.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 70H150M186 70H340",
+     "color": "slate",
+     "line": 16
+    },
+    {
+     "id": "a",
+     "shape": "flow",
+     "x": 160,
+     "y": 78,
+     "to": [
+      -6,
+      110
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "b",
+     "shape": "flow",
+     "x": 176,
+     "y": 78,
+     "to": [
+      8,
+      110
+     ],
+     "color": "mint",
+     "size": 6
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V258Q340 262 336 262H4Q0 262 0 258V226Q0 222 4 222Z",
+     "color": "mint",
+     "o": 0.6
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "About 8 gallons a minute",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "An open half-inch pipe can let out many gallons a minute. In ten minutes that's a flooded room."
+    },
+    {
+     "md": "You can't fix it with your hands. The only thing that helps is **turning the water off**. Where?",
+     "set": {
+      "w": {
+       "y": -26
+      },
+      "l": {
+       "text": "Where do you turn it off?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "type": "scene",
+   "title": "One pipe feeds the whole house",
+   "alt": "A pipe enters the house, passes a meter and the main valve, then branches to a heater, a sink and a toilet.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M95 236L95 86L85 86L210 36L335 86L325 86L325 236Z",
+     "color": "deep",
+     "o": 0.5
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 214H120V150H300M210 150V190M300 150V190M150 150V116",
+     "color": "mint",
+     "line": 9
+    },
+    {
+     "id": "m",
+     "shape": "ball",
+     "x": 62,
+     "y": 214,
+     "r": 15,
+     "color": "slate",
+     "text": ""
+    },
+    {
+     "id": "v",
+     "shape": "path",
+     "x": 120,
+     "y": 184,
+     "d": "M-16 -4.5H16Q20 -4.5 20 -0.5V0.5Q20 4.5 16 4.5H-16Q-20 4.5 -20 0.5V-0.5Q-20 -4.5 -16 -4.5Z",
+     "color": "amber",
+     "rot": 90
+    },
+    {
+     "id": "wh",
+     "shape": "path",
+     "x": 150,
+     "y": 98,
+     "d": "M-7 -22H7Q17 -22 17 -12V12Q17 22 7 22H-7Q-17 22 -17 12V-12Q-17 -22 -7 -22Z",
+     "color": "slate"
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 210,
+     "y": 198,
+     "d": "M-18 -9H18Q24 -9 24 -3V3Q24 9 18 9H-18Q-24 9 -24 3V-3Q-24 -9 -18 -9Z",
+     "color": "white"
+    },
+    {
+     "id": "to",
+     "shape": "path",
+     "x": 300,
+     "y": 198,
+     "d": "M-9 -12H9Q17 -12 17 -4V4Q17 12 9 12H-9Q-17 12 -17 4V-4Q-17 -12 -9 -12Z",
+     "color": "white"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 210,
+     "y": 172,
+     "d": "M-9 0A9 9 0 1 0 9 0A9 9 0 1 0 -9 0Z",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 300,
+     "y": 172,
+     "d": "M-9 0A9 9 0 1 0 9 0A9 9 0 1 0 -9 0Z",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "tm",
+     "shape": "text",
+     "x": 62,
+     "y": 250,
+     "text": "Meter",
+     "size": 14
+    },
+    {
+     "id": "tv",
+     "shape": "text",
+     "x": 88,
+     "y": 170,
+     "text": "Main",
+     "size": 14,
+     "anchor": "end",
+     "color": "amber"
+    },
+    {
+     "id": "tv2",
+     "shape": "text",
+     "x": 88,
+     "y": 187,
+     "text": "valve",
+     "size": 14,
+     "anchor": "end",
+     "color": "amber"
+    },
+    {
+     "id": "th",
+     "shape": "text",
+     "x": 196,
+     "y": 94,
+     "text": "Heater",
+     "size": 14
+    },
+    {
+     "id": "ts",
+     "shape": "text",
+     "x": 210,
+     "y": 226,
+     "text": "Sink",
+     "size": 13
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 300,
+     "y": 230,
+     "text": "Toilet",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "All your water comes in through one pipe. Near where it enters is the **main shutoff valve**. Close it and the whole house is off."
+    },
+    {
+     "md": "Look near the meter, in the basement or crawl space, in the garage, or in a box by the street.",
+     "ask": "What if I live in an apartment?",
+     "more": "There may be one valve for your unit, often under the kitchen sink, by the water heater or in a closet. Ask the building manager before you need it."
+    },
+    {
+     "md": "Most sinks and toilets also have their own small **stop valve** on the wall or floor. If only one thing is leaking, close just that one.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which-valve",
+   "type": "choice",
+   "prompt": "The toilet's supply hose has split. What's the quickest fix?",
+   "options": [
+    "Close the toilet's stop valve",
+    "Close the main valve in the basement",
+    "Flush to empty the tank"
+   ],
+   "answer": 0,
+   "explain": "The stop valve is right there. If it's stuck, go to the main.",
+   "feedback": [
+    null,
+    "That works too, but it's farther away while water runs.",
+    "The tank would only refill."
+   ],
+   "pic": {
+    "scene": "route",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "s2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "no-stop",
+   "type": "choice",
+   "prompt": "A pipe inside the wall has burst. Which valve?",
+   "options": [
+    "The main valve",
+    "The nearest sink's stop valve",
+    "The heater's valve"
+   ],
+   "answer": 0,
+   "explain": "The break is before any stop valve, so only the main helps.",
+   "feedback": [
+    null,
+    "That only shuts off that sink.",
+    "That only shuts off the hot side, after water has already come in."
+   ],
+   "pic": {
+    "scene": "route",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "kinds",
+   "type": "scene",
+   "title": "Two kinds of valve",
+   "alt": "A lever valve, open along the pipe and closed across it, and a round wheel valve.",
+   "items": [
+    {
+     "id": "p1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 80H320",
+     "color": "mint",
+     "line": 14
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 80,
+     "d": "M-12 -16H12Q20 -16 20 -8V8Q20 16 12 16H-12Q-20 16 -20 8V-8Q-20 -16 -12 -16Z",
+     "color": "slate"
+    },
+    {
+     "id": "lv",
+     "shape": "path",
+     "x": 192,
+     "y": 80,
+     "d": "M-33 -5.5H33Q38 -5.5 38 -0.5V0.5Q38 5.5 33 5.5H-33Q-38 5.5 -38 0.5V-0.5Q-38 -5.5 -33 -5.5Z",
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 170,
+     "y": 34,
+     "text": "Handle along the pipe: open",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "p2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 180H320",
+     "color": "mint",
+     "line": 14
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 180,
+     "d": "M-12 -16H12Q20 -16 20 -8V8Q20 16 12 16H-12Q-20 16 -20 8V-8Q-20 -16 -12 -16Z",
+     "color": "slate"
+    },
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 170,
+     "y": 148,
+     "d": "M-20 0A20 20 0 1 0 20 0A20 20 0 1 0 -20 0Z",
+     "color": "amber",
+     "line": 7
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 170,
+     "y": 228,
+     "text": "Wheel: turn it clockwise to close",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A **lever** valve closes with a quarter turn. Along the pipe means open."
+    },
+    {
+     "md": "**Across the pipe means closed.**",
+     "set": {
+      "lv": {
+       "rot": 90,
+       "x": 170,
+       "y": 66
+      },
+      "l1": {
+       "text": "Handle across the pipe: closed",
+       "y": 22
+      },
+      "p1": {
+       "o": 0.5
+      }
+     }
+    },
+    {
+     "md": "A **wheel** valve needs several full turns clockwise. Old ones can stick or leak, so try yours gently once a year, before you need it.",
+     "ask": "What if it won't turn?",
+     "more": "Don't force it, because an old stem can snap. Know where the street valve is and who to call, and have the old valve replaced on a calm day."
+    }
+   ]
+  },
+  {
+   "id": "lever",
+   "type": "choice",
+   "prompt": "The lever stands straight **across** the pipe. Is the water on?",
+   "options": [
+    "No, it's closed",
+    "Yes, it's fully open",
+    "It's half open"
+   ],
+   "answer": 0,
+   "explain": "Picture the handle as a gate. Across the pipe, it's in the way.",
+   "feedback": [
+    null,
+    "Open is when the lever lies along the pipe.",
+    "Halfway would be at an angle."
+   ]
+  },
+  {
+   "id": "after",
+   "type": "order",
+   "prompt": "A pipe has burst. Put the steps in order.",
+   "items": [
+    "Close the main valve",
+    "Turn off power near the water, if you can reach the panel on dry floor",
+    "Open the lowest and highest taps to drain the pipes",
+    "Mop up and dry things out",
+    "Repair the pipe"
+   ],
+   "explain": "Open taps let the leftover water run into a sink instead of onto your floor. Never stand in water to reach a breaker panel."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "One {{main}} valve shuts off the house, a {{stop}} valve shuts off one fixture, and a lever {{across}} the pipe means closed.",
+   "distractors": [
+    "along",
+    "drain"
+   ],
+   "explain": "Find both kinds today, while everything is dry."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Water is pouring out. What decides how bad it gets?",
+   "options": [
+    "How fast you reach the right valve",
+    "How good your mop and bucket are",
+    "How soon a plumber can come over"
+   ],
+   "answer": 0,
+   "explain": "A plumber may take an hour. Knowing your valve takes seconds.",
+   "feedback": [
+    null,
+    "A mop can't keep up with gallons a minute.",
+    "At 8 gallons a minute, an hour is almost 500 gallons."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "minutes",
+   "type": "input",
+   "prompt": "A broken pipe lets out 8 gallons a minute. How many gallons in **{=m} minutes**?",
+   "answer": "=8*m",
+   "explain": "8 × {=m} = {=8*m} gallons.",
+   "unit": "gallons",
+   "vars": {
+    "m": [
+     5,
+     10,
+     20
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=8+m",
+     "feedback": "Multiply. Every minute adds 8 more."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "washer",
+   "type": "choice",
+   "prompt": "Water is spreading from the washing machine. Where's its valve?",
+   "options": [
+    "On the wall behind it",
+    "Under the drum",
+    "At the drain"
+   ],
+   "answer": 0,
+   "explain": "A hot and a cold tap feed its two hoses. Close both.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vacation",
+   "type": "choice",
+   "prompt": "You're leaving for two weeks. What's a cheap way to avoid a flood?",
+   "options": [
+    "Close the main valve",
+    "Leave one tap open a little",
+    "Unplug the washing machine"
+   ],
+   "answer": 0,
+   "explain": "No supply, no flood. In freezing weather keep the heat on too.",
+   "feedback": [
+    null,
+    "That wastes water and stops nothing.",
+    "That doesn't touch the water."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "wheel",
+   "type": "choice",
+   "prompt": "Which way do you turn a wheel valve to close it?",
+   "options": [
+    "Clockwise",
+    "Counterclockwise",
+    "A quarter turn"
+   ],
+   "answer": 0,
+   "explain": "Righty-tighty. Keep going until it stops, without forcing it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heater-leak",
+   "type": "choice",
+   "prompt": "The water heater itself is leaking. What do you close?",
+   "options": [
+    "The cold valve on top of it",
+    "The kitchen stop valve",
+    "The toilet's valve"
+   ],
+   "answer": 0,
+   "explain": "That stops new water going in. Then turn off its power or set its gas to off.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tag",
+   "type": "truefalse",
+   "prompt": "It helps to hang a tag on the main valve and show everyone in the house.",
+   "answer": true,
+   "explain": "You may not be the one at home when it happens.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

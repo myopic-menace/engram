@@ -1,0 +1,506 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "peel",
+   "type": "scene",
+   "title": "The bathtub's white line has turned black",
+   "alt": "A gap between a tub and tiled wall with a dark, peeling seal.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M204 10H326Q330 10 330 14V156Q330 160 326 160H204Q200 160 200 156V14Q200 10 204 10Z",
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 160H214V178H60Q50 236 10 240Z",
+     "color": "white"
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M176 160L200 134V160Z",
+     "color": "slate"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 264,
+     "y": 90,
+     "text": "Tile",
+     "size": 15,
+     "color": "ink"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 110,
+     "y": 172,
+     "text": "Tub",
+     "size": 13,
+     "color": "ink"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 120,
+     "y": 96,
+     "text": "Peeling and moldy",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The soft line between tub and wall is **caulk**. It keeps shower water out of the wall."
+    },
+    {
+     "md": "Yours has peeled. You run a new line right over the old one. In two months it's peeling again. Why?",
+     "set": {
+      "n": {
+       "text": "New over old?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sticks",
+   "type": "scene",
+   "title": "It sticks to clean and dry, and to nothing else",
+   "alt": "New caulk over old caulk leaves a path for water. On clean tile and tub it seals.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M204 10H326Q330 10 330 14V156Q330 160 326 160H204Q200 160 200 156V14Q200 10 204 10Z",
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 160H214V178H60Q50 236 10 240Z",
+     "color": "white"
+    },
+    {
+     "id": "ol",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 160L200 138V160Z",
+     "color": "slate"
+    },
+    {
+     "id": "nw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M166 160L200 122V138L180 160Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 160L200 128V160Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "w",
+     "shape": "flow",
+     "x": 196,
+     "y": 60,
+     "to": [
+      -2,
+      66
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 100,
+     "y": 96,
+     "text": "Old caulk",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Bathroom caulk is **silicone**, a rubber that nothing sticks to well. Not even more silicone."
+    },
+    {
+     "md": "So a new line over an old one is only lying on top. Water gets behind it, and mold follows.",
+     "set": {
+      "nw": {
+       "o": 1
+      },
+      "w": {
+       "o": 1
+      },
+      "n": {
+       "text": "Water gets behind"
+      }
+     }
+    },
+    {
+     "md": "Cut out **all** the old caulk with a plastic scraper. Wipe with rubbing alcohol. Let it dry for a day.",
+     "set": {
+      "ol": {
+       "o": 0
+      },
+      "nw": {
+       "o": 0
+      },
+      "w": {
+       "o": 0
+      },
+      "n": {
+       "text": "Clean and dry"
+      }
+     }
+    },
+    {
+     "md": "Now the new caulk grips both sides and stretches when they move.",
+     "set": {
+      "cl": {
+       "o": 1
+      },
+      "n": {
+       "text": "Sealed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "over",
+   "type": "choice",
+   "prompt": "Why does new caulk over old caulk peel?",
+   "options": [
+    "Hardly anything sticks to silicone",
+    "The old line is much too thick",
+    "The two colors don't quite match"
+   ],
+   "answer": 0,
+   "explain": "It has to touch bare tile and bare tub.",
+   "feedback": [
+    null,
+    "Even a thin old layer does it.",
+    "They could match perfectly and still peel."
+   ],
+   "pic": {
+    "scene": "sticks",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "nw": {
+     "o": 1
+    },
+    "w": {
+     "o": 1
+    },
+    "n": {
+     "text": "Water gets behind"
+    }
+   }
+  },
+  {
+   "id": "alcohol",
+   "type": "choice",
+   "prompt": "Why wipe the gap with rubbing alcohol?",
+   "options": [
+    "To remove soap and grease",
+    "To get rid of the moldy smell",
+    "To soften the tile a little"
+   ],
+   "answer": 0,
+   "explain": "A film of soap is as bad as old caulk.",
+   "feedback": [
+    null,
+    "The smell isn't what stops it from sticking.",
+    "Nothing softens tile, luckily."
+   ]
+  },
+  {
+   "id": "filltub",
+   "type": "scene",
+   "title": "Fill the tub first",
+   "alt": "A tub full of water sinks slightly and opens the gap to the wall. Caulk goes in while it's open.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M266 10H318Q322 10 322 14V236Q322 240 318 240H266Q262 240 262 236V14Q262 10 266 10Z",
+     "color": "sky"
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 130H256V146H240Q236 214 206 214H90Q60 214 56 146H40Z",
+     "color": "white"
+    },
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 150H230Q226 204 204 204H92Q70 204 66 150Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 150,
+     "y": 96,
+     "to": [
+      0,
+      26
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 128L262 112V136H240Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 140,
+     "y": 60,
+     "text": "Empty",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A tub sinks a tiny bit when it's full. Water and a person can weigh 500 pounds, and the gap to the wall **opens**."
+    },
+    {
+     "md": "Caulk an empty tub, and the first bath rips the line. So fill it first, and caulk with the gap at its widest.",
+     "set": {
+      "wa": {
+       "o": 1,
+       "y": 5
+      },
+      "a": {
+       "o": 1
+      },
+      "ck": {
+       "o": 1
+      },
+      "n": {
+       "text": "Full, gap open"
+      },
+      "tb": {
+       "y": 5
+      }
+     }
+    },
+    {
+     "md": "Tape both sides, pull the caulk along in one go, smooth it with a wet finger, and peel off the tape while it's wet. Leave the water in until the caulk has set, usually a day.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "n": {
+       "text": "Tape, fill, smooth, peel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "choice",
+   "prompt": "Why caulk while the tub is full?",
+   "options": [
+    "The gap is at its widest",
+    "Water softens the caulk",
+    "It keeps the tub clean"
+   ],
+   "answer": 0,
+   "explain": "After that, the caulk only ever gets squeezed, never torn.",
+   "feedback": [
+    null,
+    "Water never touches the wet caulk.",
+    "It does nothing for that."
+   ],
+   "pic": {
+    "scene": "filltub",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "wa": {
+     "o": 1,
+     "y": 5
+    },
+    "ck": {
+     "o": 1
+    },
+    "n": {
+     "text": "Full, gap open"
+    },
+    "tb": {
+     "y": 5
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put the job in order.",
+   "items": [
+    "Cut out all the old caulk",
+    "Clean with alcohol and let it dry",
+    "Fill the tub",
+    "Tape both edges",
+    "Run the line and smooth it",
+    "Peel the tape while it's wet"
+   ],
+   "explain": "Tape comes off wet, or it tears the edge."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Take out {{all}} the old caulk, let the gap {{dry}}, and {{fill}} the tub before you seal it.",
+   "distractors": [
+    "half of",
+    "empty"
+   ],
+   "explain": "Clean, dry, full."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "New line, peeling after two months. What went wrong?",
+   "options": [
+    "The old caulk was still there",
+    "Too little water in the tub",
+    "The caulk was white"
+   ],
+   "answer": 0,
+   "explain": "An hour of scraping saves doing it again every spring.",
+   "feedback": [
+    null,
+    "That tears it, but peeling means it never stuck.",
+    "Any color sticks to clean tile."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "which",
+   "type": "choice",
+   "prompt": "You're sealing around a window frame that you want to paint. Which caulk?",
+   "options": [
+    "Paintable latex caulk",
+    "Clear pure silicone caulk",
+    "Waterproof wood glue"
+   ],
+   "answer": 0,
+   "explain": "Paint beads up on silicone. Read “paintable” on the tube.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "grout",
+   "type": "choice",
+   "prompt": "Between two tiles there's hard grout. Why is it caulk in the corner?",
+   "options": [
+    "Corners move, and caulk stretches",
+    "Caulk is a lot cheaper than grout",
+    "Grout isn't made in white"
+   ],
+   "answer": 0,
+   "explain": "Where two walls meet, hard grout cracks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tip",
+   "type": "choice",
+   "prompt": "How wide do you cut the tube's tip?",
+   "options": [
+    "About as wide as the gap",
+    "As wide as it goes",
+    "As small as a pin"
+   ],
+   "answer": 0,
+   "explain": "Too wide, and you spend an hour wiping.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "shower-when",
+   "type": "choice",
+   "prompt": "The tube says 24 hours to cure. When can you shower?",
+   "options": [
+    "Tomorrow",
+    "In an hour",
+    "When it feels dry on top"
+   ],
+   "answer": 0,
+   "explain": "The skin sets first. Water under it ruins the bond.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soft-wall",
+   "type": "choice",
+   "prompt": "Pulling off the old caulk, you find the wall behind it soft and crumbly. What now?",
+   "options": [
+    "Find out how far the damage goes",
+    "Caulk over it before it gets worse",
+    "Paint the wall with two coats"
+   ],
+   "answer": 0,
+   "explain": "Water has been getting in for a while. Sealing it now would lock the damp in.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bottom",
+   "type": "truefalse",
+   "prompt": "Leaving a bit of old caulk in the corner makes no difference.",
+   "answer": false,
+   "explain": "That's the spot where water gets in.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

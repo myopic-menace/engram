@@ -1,0 +1,311 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "room",
+   "type": "scene",
+   "title": "The last tenant's living room",
+   "alt": "A wall with a nail hole, a hole the size of a fist, a stain and a shelf hanging crooked.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M16 16H324Q330 16 330 22V210Q330 216 324 216H16Q10 216 10 210V22Q10 16 16 16Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "path",
+     "x": 60,
+     "y": 60,
+     "d": "M-900 -900h.01M-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M100 150C104.8 146.7 120 142.2 126 144C132 145.8 139.4 156 140 162C140.6 168 135.1 181 130 184C124.9 187 111.4 184.7 106 182C100.6 179.3 94.9 170.8 94 166C93.1 161.2 95.2 153.3 100 150Z",
+     "color": "ink"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 22C235.4 18.4 257.5 19.4 268 20C278.5 20.6 296.4 21.2 300 26C303.6 30.8 298.6 47.5 292 52C285.4 56.5 265 57.2 256 56C247 54.8 235.9 49.1 232 44C228.1 38.9 224.6 25.6 230 22Z",
+     "color": "sand"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "x": 250,
+     "y": 130,
+     "d": "M-51 -5H51Q55 -5 55 -1V1Q55 5 51 5H-51Q-55 5 -55 1V-1Q-55 -5 -51 -5Z",
+     "color": "slate",
+     "rot": 8
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212 126H216Q218 126 218 128V154Q218 156 216 156H212Q210 156 210 154V128Q210 126 212 126Z",
+     "color": "slate"
+    },
+    {
+     "id": "bk2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M286 136H290Q292 136 292 138V164Q292 166 290 166H286Q284 166 284 164V138Q284 136 286 136Z",
+     "color": "slate"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 60,
+     "y": 90,
+     "text": "1",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 118,
+     "y": 212,
+     "text": "2",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 266,
+     "y": 78,
+     "text": "3",
+     "size": 18,
+     "color": "ink"
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 250,
+     "y": 188,
+     "text": "4",
+     "size": 18,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You've just moved in. One wall, four problems: a nail hole, a fist-sized hole, a brown stain, and a shelf that's tearing out."
+    },
+    {
+     "md": "You have a free weekend. Work out what each one needs, and what can't wait."
+    }
+   ]
+  },
+  {
+   "id": "urgent",
+   "type": "choice",
+   "prompt": "Which one do you look into first?",
+   "options": [
+    "The brown stain",
+    "The nail hole",
+    "The fist-sized hole"
+   ],
+   "answer": 0,
+   "explain": "Holes wait patiently. A stain may mean water is still coming in.",
+   "feedback": [
+    null,
+    "It'll look the same next year.",
+    "Ugly, but it isn't getting worse."
+   ],
+   "pic": {
+    "scene": "room",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "shelf",
+   "type": "choice",
+   "prompt": "The shelf is on plastic anchors, 12 inches deep, with short brackets. Why did it tear out?",
+   "options": [
+    "The load pulled on the top anchors",
+    "The anchors rusted through inside",
+    "The wall had too much paint on it"
+   ],
+   "answer": 0,
+   "explain": "A deep shelf on short brackets multiplies the pull, and drywall crumbles.",
+   "feedback": [
+    null,
+    "Plastic doesn't rust, and rust takes years.",
+    "Paint doesn't change what the wall holds."
+   ],
+   "pic": {
+    "scene": "room",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "A deep shelf on short brackets and plastic anchors tears out of the wall. Why?"
+    }
+   ]
+  },
+  {
+   "id": "studs",
+   "type": "input",
+   "prompt": "You found a stud 10 inches from the corner. Studs are 16 inches apart. How far from the corner is the next one?",
+   "answer": 26,
+   "explain": "10 + 16 = 26.",
+   "unit": "inches",
+   "mistakes": [
+    {
+     "answer": 32,
+     "feedback": "Count from the stud you found: 10 + 16."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "fist",
+   "type": "choice",
+   "prompt": "The fist hole is 4 inches across. Which repair?",
+   "options": [
+    "Mesh patch and compound",
+    "Spackle",
+    "New drywall and wood strips"
+   ],
+   "answer": 0,
+   "explain": "Between half an inch and 6 inches, mesh does it.",
+   "feedback": [
+    null,
+    "It would fall through the hole.",
+    "It would work, but it's more than you need."
+   ],
+   "review": false
+  },
+  {
+   "id": "whole",
+   "type": "order",
+   "prompt": "Put the weekend in order.",
+   "items": [
+    "Make sure the leak is fixed",
+    "Patch the holes",
+    "Coat, dry, coat again wider",
+    "Sand",
+    "Prime the patches and the stain",
+    "Paint the wall"
+   ],
+   "explain": "Water first, shape second, seal third, color last."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Work from the water to the {{shape}} to the {{seal}} to the {{color}}.",
+   "distractors": [
+    "floor",
+    "door"
+   ],
+   "explain": "Each step hides nothing from the one before."
+  },
+  {
+   "id": "dull",
+   "type": "choice",
+   "prompt": "After painting, one patch looks dull. What did you skip there?",
+   "options": [
+    "Primer",
+    "Tape",
+    "The third coat of mud"
+   ],
+   "answer": 0,
+   "explain": "Unsealed mud drinks the paint.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "crack",
+   "type": "choice",
+   "prompt": "After a year there's a straight crack beside the patch. What was skipped?",
+   "options": [
+    "Tape",
+    "Primer",
+    "Sanding"
+   ],
+   "answer": 0,
+   "explain": "Tape bridges the seam. Mud alone cracks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "above",
+   "type": "choice",
+   "prompt": "The best stud for the new shelf is in line with an outlet. What do you do?",
+   "options": [
+    "Move over one stud",
+    "Use a longer screw",
+    "Drill at an angle"
+   ],
+   "answer": 0,
+   "explain": "The cable probably climbs along that stud.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "sixties",
+   "type": "choice",
+   "prompt": "The house is from 1960. What changes?",
+   "options": [
+    "Test for lead and asbestos before sanding",
+    "Use thicker mud and wider tape",
+    "Skip the primer, old walls don't need it"
+   ],
+   "answer": 0,
+   "explain": "The dust from old paint and old compound can do real harm.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "thick",
+   "type": "choice",
+   "prompt": "You're in a hurry and put on one thick coat. What do you find in the morning?",
+   "options": [
+    "Cracks",
+    "A perfect wall",
+    "Stains"
+   ],
+   "answer": 0,
+   "explain": "The skin shrank over a wet middle.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lever",
+   "type": "input",
+   "prompt": "A 15-pound load sits 12 inches out on a bracket 6 inches tall. How hard is the top screw pulled?",
+   "answer": 30,
+   "explain": "12 is twice 6, so 2 × 15 = 30.",
+   "unit": "pounds",
+   "mistakes": [
+    {
+     "answer": 15,
+     "feedback": "That's the weight. The load sits twice as far out as the bracket is tall."
+    }
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

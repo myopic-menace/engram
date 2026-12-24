@@ -1,0 +1,480 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "strip",
+   "type": "scene",
+   "title": "The screw won't go in, and now its head is ruined",
+   "alt": "A screw stuck halfway into a board, its head chewed round.",
+   "items": [
+    {
+     "id": "wd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M126 60H324Q330 60 330 66V194Q330 200 324 200H126Q120 200 120 194V66Q120 60 126 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 84,
+     "y": 130,
+     "d": "M-7 -11Q0 -11 0 -5L4 -4H118L130 0L118 4H4L0 5Q0 11 -7 11ZM12 -7L16 7L19 7L15 -7ZM21 -7L25 7L28 7L24 -7ZM30 -7L34 7L37 7L33 -7ZM39 -7L43 7L46 7L42 -7ZM48 -7L52 7L55 7L51 -7ZM57 -7L61 7L64 7L60 -7ZM66 -7L70 7L73 7L69 -7ZM75 -7L79 7L82 7L78 -7ZM84 -7L88 7L91 7L87 -7ZM93 -7L97 7L100 7L96 -7ZM102 -7L106 7L109 7L105 -7ZM111 -7L115 7L118 7L114 -7Z",
+     "color": "slate"
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 76,
+     "y": 130,
+     "d": "M-18 0A18 18 0 1 0 18 0A18 18 0 1 0 -18 0Z",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 236,
+     "text": "Stuck halfway",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You lean on the drill. The screw stops halfway and the bit starts to rattle and slip."
+    },
+    {
+     "md": "Now the cross in its head is a round hole, and it won't go in or out. Two small things would have prevented it.",
+     "set": {
+      "r": {
+       "o": 1
+      },
+      "n": {
+       "text": "Stripped"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pilot",
+   "type": "scene",
+   "title": "Make room first",
+   "alt": "A screw forced into wood splits it. With a pilot hole the threads bite and the wood stays whole.",
+   "items": [
+    {
+     "id": "wd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M136 60H324Q330 60 330 66V194Q330 200 324 200H136Q130 200 130 194V66Q130 60 136 60Z",
+     "color": "sand"
+    },
+    {
+     "id": "ck",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 130L250 122L276 132L328 124",
+     "color": "ink",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "ph",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M133 126H227Q230 126 230 129V131Q230 134 227 134H133Q130 134 130 131V129Q130 126 133 126Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 34,
+     "y": 130,
+     "d": "M-7 -11Q0 -11 0 -5L4 -4H84L96 0L84 4H4L0 5Q0 11 -7 11ZM12 -7L16 7L19 7L15 -7ZM21 -7L25 7L28 7L24 -7ZM30 -7L34 7L37 7L33 -7ZM39 -7L43 7L46 7L42 -7ZM48 -7L52 7L55 7L51 -7ZM57 -7L61 7L64 7L60 -7ZM66 -7L70 7L73 7L69 -7ZM75 -7L79 7L82 7L78 -7Z",
+     "color": "slate"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 230,
+     "y": 230,
+     "text": "No hole",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A screw is a wedge with a thread around it. Driven into solid wood, it has to push the wood aside."
+    },
+    {
+     "md": "Near the end of a board there's nowhere to push, so the wood **splits**. Deeper in, the screw jams.",
+     "set": {
+      "ck": {
+       "o": 1
+      },
+      "s": {
+       "x": 138
+      },
+      "n": {
+       "text": "Split"
+      }
+     }
+    },
+    {
+     "md": "So drill a **pilot hole** first, a thin hole for the core of the screw. The threads still bite into the sides.",
+     "set": {
+      "ck": {
+       "o": 0
+      },
+      "ph": {
+       "o": 1
+      },
+      "s": {
+       "x": 34
+      },
+      "n": {
+       "text": "Pilot hole"
+      }
+     }
+    },
+    {
+     "md": "How thick a bit? Hold it in front of the screw. The core should hide behind the bit, and the threads should show on both sides.",
+     "set": {
+      "ph": {
+       "o": 0
+      },
+      "s": {
+       "x": 138
+      },
+      "n": {
+       "text": "In, and not split"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-split",
+   "type": "choice",
+   "prompt": "Why does wood split near the end of a board?",
+   "options": [
+    "The screw pushes it apart and the end can't hold",
+    "The wood is always much drier near the end",
+    "The screw is too short to hold the wood"
+   ],
+   "answer": 0,
+   "explain": "In the middle, wood all around holds it together.",
+   "feedback": [
+    null,
+    "Dry wood does split more easily, but the push of the screw is the cause.",
+    "Length isn't it. Thickness is."
+   ],
+   "pic": {
+    "scene": "pilot",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "ck": {
+     "o": 1
+    },
+    "s": {
+     "x": 138
+    },
+    "n": {
+     "text": "Split"
+    }
+   }
+  },
+  {
+   "id": "size",
+   "type": "choice",
+   "prompt": "How thick should a pilot hole be?",
+   "options": [
+    "Like the core of the screw, without the threads",
+    "Like the whole screw, with its threads",
+    "About half as thick as the screw's head"
+   ],
+   "answer": 0,
+   "explain": "Core fits, threads bite.",
+   "feedback": [
+    null,
+    "Then the threads have nothing to grip.",
+    "The head has nothing to do with it."
+   ]
+  },
+  {
+   "id": "bit",
+   "type": "scene",
+   "title": "The bit has to fit",
+   "alt": "A driver bit too small for the screw head rattles; the right one fills the cross.",
+   "items": [
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 96,
+     "y": 110,
+     "r": 52,
+     "color": "slate"
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "x": 96,
+     "y": 110,
+     "d": "M-900 -900h.01M-29 -8H29Q32 -8 32 -5V5Q32 8 29 8H-29Q-32 8 -32 5V-5Q-32 -8 -29 -8ZM-5 -32H5Q8 -32 8 -29V29Q8 32 5 32H-5Q-8 32 -8 29V-29Q-8 -32 -5 -32Z",
+     "color": "ink"
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 96,
+     "y": 110,
+     "d": "M-15 -4.5H15Q17 -4.5 17 -2.5V2.5Q17 4.5 15 4.5H-15Q-17 4.5 -17 2.5V-2.5Q-17 -4.5 -15 -4.5ZM-2.5 -17H2.5Q4.5 -17 4.5 -15V15Q4.5 17 2.5 17H-2.5Q-4.5 17 -4.5 15V-15Q-4.5 -17 -2.5 -17Z",
+     "color": "amber"
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 244,
+     "y": 110,
+     "r": 52,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "x": 244,
+     "y": 110,
+     "d": "M-900 -900h.01M-29 -8H29Q32 -8 32 -5V5Q32 8 29 8H-29Q-32 8 -32 5V-5Q-32 -8 -29 -8ZM-5 -32H5Q8 -32 8 -29V29Q8 32 5 32H-5Q-8 32 -8 29V-29Q-8 -32 -5 -32Z",
+     "color": "ink",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 244,
+     "y": 110,
+     "d": "M-28 -7H28Q30 -7 30 -5V5Q30 7 28 7H-28Q-30 7 -30 5V-5Q-30 -7 -28 -7ZM-5 -30H5Q7 -30 7 -28V28Q7 30 5 30H-5Q-7 30 -7 28V-28Q-7 -30 -5 -30Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 96,
+     "y": 190,
+     "text": "Too small",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 244,
+     "y": 190,
+     "text": "Fits",
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "A bit that's too small touches only a few points. It slips, and grinds the cross round."
+    },
+    {
+     "md": "The right bit fills the head and doesn't wobble. Most common screws take a **number 2** Phillips.",
+     "set": {
+      "h2": {
+       "o": 1
+      },
+      "x2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Push hard, turn slowly. If your drill has a ring with numbers, start low. That's the **clutch**. It clicks and lets go before the screw is ruined.",
+     "ask": "It's already stripped. How do I get it out?",
+     "more": "Put a wide rubber band flat between the bit and the head, push hard and turn slowly. If the head sticks out, grab it with locking pliers. Or use a screw extractor, a bit that bites in backward."
+    }
+   ]
+  },
+  {
+   "id": "rattle",
+   "type": "choice",
+   "prompt": "The bit rattles in the screw's head. What do you do?",
+   "options": [
+    "Stop and get a bit that fits",
+    "Go faster so that it can't slip",
+    "Push at it from the side"
+   ],
+   "answer": 0,
+   "explain": "Every slip rounds the head a little more.",
+   "feedback": [
+    null,
+    "Speed grinds it out in a second.",
+    "Tilting makes the bit climb out."
+   ],
+   "pic": {
+    "scene": "bit",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "h2": {
+     "o": 1
+    },
+    "x2": {
+     "o": 1
+    },
+    "b2": {
+     "o": 1
+    },
+    "l2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put it in order.",
+   "items": [
+    "Mark the spot",
+    "Drill the pilot hole",
+    "Pick the bit that fits",
+    "Set the clutch low",
+    "Push hard and turn slowly"
+   ],
+   "explain": "Two extra minutes, and no ruined screws."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Drill a {{pilot}} hole as thick as the screw's {{core}}, use a bit that {{fits}}, push hard and go slow.",
+   "distractors": [
+    "head",
+    "spins"
+   ],
+   "explain": "Make room, then hold on."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "What were the two small things?",
+   "options": [
+    "A pilot hole and a bit that fits",
+    "Glue and a longer screw",
+    "Speed and a stronger drill"
+   ],
+   "answer": 0,
+   "explain": "Less resistance, better grip.",
+   "feedback": [
+    null,
+    "Glue holds things, but it doesn't help the screw go in.",
+    "More power ruins the head faster."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "nail-screw",
+   "type": "choice",
+   "prompt": "What holds better against being pulled straight out?",
+   "options": [
+    "A screw",
+    "A nail",
+    "They're the same"
+   ],
+   "answer": 0,
+   "explain": "The threads grip the wood. Nails are good when the load goes across them, as in house framing.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "loose-hole",
+   "type": "choice",
+   "prompt": "A hinge screw just turns in its hole. What's the quick fix?",
+   "options": [
+    "Glue wooden toothpicks into the hole",
+    "Use a shorter screw in the same hole",
+    "Put a drop of oil on the screw"
+   ],
+   "answer": 0,
+   "explain": "The threads get fresh wood to bite. Let the glue dry first.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soap",
+   "type": "choice",
+   "prompt": "A long screw squeaks and gets hard to turn, even with a pilot hole. What helps?",
+   "options": [
+    "Rub wax on the threads",
+    "Make the wood wet first",
+    "Hammer it in the rest of the way"
+   ],
+   "answer": 0,
+   "explain": "Wax or a bit of candle cuts the friction.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "outside",
+   "type": "choice",
+   "prompt": "Which screws do you use outdoors?",
+   "options": [
+    "Coated or stainless steel",
+    "Black drywall screws",
+    "Any kind, if you paint them"
+   ],
+   "answer": 0,
+   "explain": "Plain steel rusts and stains the wood.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tv",
+   "type": "choice",
+   "prompt": "Drywall screws are thin and brittle. What should you not use them for?",
+   "options": [
+    "Hanging heavy things",
+    "Fixing drywall to studs",
+    "Holding up a patch"
+   ],
+   "answer": 0,
+   "explain": "Under a sideways load, they snap.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "left",
+   "type": "truefalse",
+   "prompt": "To loosen an ordinary screw, turn it to the left.",
+   "answer": true,
+   "explain": "Righty-tighty, lefty-loosey.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

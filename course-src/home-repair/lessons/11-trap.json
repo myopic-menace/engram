@@ -1,0 +1,485 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "smell",
+   "type": "scene",
+   "title": "The guest bathroom smells like a sewer",
+   "alt": "A sink with a bent pipe under it.",
+   "items": [
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M68 10H152Q160 10 160 18V24Q160 32 152 32H68Q60 32 60 24V18Q60 10 68 10Z",
+     "color": "white"
+    },
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 20V150Q110 196 150 196Q190 196 190 150V120H330",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 122V150Q110 196 150 196Q190 196 190 150V122",
+     "color": "mint",
+     "line": 20,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 262,
+     "y": 176,
+     "text": "Guest bathroom",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nobody has used it for months. It's clean. Still, it smells."
+    },
+    {
+     "md": "The answer is in the strange bend under the sink. Every sink, tub, shower and floor drain has one.",
+     "set": {
+      "l": {
+       "text": "Why the bend?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seal",
+   "type": "scene",
+   "title": "A plug made of water",
+   "alt": "A bent pipe holding water. Sewer gas from the right is stopped by the water. When the water dries up, the gas passes.",
+   "items": [
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 20V150Q110 196 150 196Q190 196 190 150V120H330",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 122V150Q110 196 150 196Q190 196 190 150V122",
+     "color": "mint",
+     "line": 20
+    },
+    {
+     "id": "g",
+     "shape": "flow",
+     "x": 320,
+     "y": 120,
+     "to": [
+      -112,
+      0
+     ],
+     "color": "leaf",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "g2",
+     "shape": "flow",
+     "x": 110,
+     "y": 150,
+     "to": [
+      0,
+      -120
+     ],
+     "color": "leaf",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 286,
+     "y": 92,
+     "text": "Sewer gas",
+     "size": 14,
+     "color": "leaf"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 58,
+     "y": 160,
+     "text": "Water",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "lt",
+     "shape": "text",
+     "x": 150,
+     "y": 240,
+     "text": "The trap",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "After every use, some water stays in the bend. This is the **trap**, and the water is a plug."
+    },
+    {
+     "md": "The pipe behind it leads to the sewer. Sewer gas can come this far and no farther."
+    },
+    {
+     "md": "Months without use, and the water **dries up**. Now nothing holds the gas back.",
+     "set": {
+      "wt": {
+       "o": 0
+      },
+      "l2": {
+       "o": 0
+      },
+      "g2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The fix: run the tap for a minute, and the trap is full again.",
+     "ask": "Is sewer gas dangerous?",
+     "more": "The smell is mostly hydrogen sulfide, and there can be methane, which burns. At household levels it's mostly a nuisance and a warning. If the smell stays after you refill the traps, have a plumber look.",
+     "set": {
+      "wt": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "g2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "type": "choice",
+   "prompt": "What does the water in the trap do?",
+   "options": [
+    "Blocks sewer gas",
+    "Catches rings",
+    "Slows the water down"
+   ],
+   "answer": 0,
+   "explain": "Catching rings is a lucky side effect. The plug of water is the point.",
+   "feedback": [
+    null,
+    "It does that too, but nobody would plumb a house for it.",
+    "It hardly slows it. It's there for the gas."
+   ],
+   "pic": {
+    "scene": "seal",
+    "frame": 0,
+    "set": {
+     "g": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "g": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "floor-drain",
+   "type": "choice",
+   "prompt": "The basement floor drain smells. What do you try first?",
+   "options": [
+    "Pour a bucket of water in it",
+    "Tape it shut with plastic wrap",
+    "Pour in a bottle of drain cleaner"
+   ],
+   "answer": 0,
+   "explain": "Floor drains dry out because nobody uses them.",
+   "feedback": [
+    null,
+    "Then it can't drain when the basement floods.",
+    "There's no clog, only a dry trap."
+   ]
+  },
+  {
+   "id": "clean",
+   "type": "scene",
+   "title": "Opening the trap",
+   "alt": "A trap held by two ring nuts, with a bucket under it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 10V96",
+     "color": "slate",
+     "line": 30
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M210 104H330",
+     "color": "slate",
+     "line": 30
+    },
+    {
+     "id": "u",
+     "shape": "path",
+     "x": 120,
+     "y": 120,
+     "d": "M0 -26V24Q0 66 40 66Q84 66 84 24V6",
+     "color": "white",
+     "line": 30
+    },
+    {
+     "id": "n1",
+     "shape": "path",
+     "x": 120,
+     "y": 92,
+     "d": "M-18 -10H18Q23 -10 23 -5V5Q23 10 18 10H-18Q-23 10 -23 5V-5Q-23 -10 -18 -10Z",
+     "color": "amber"
+    },
+    {
+     "id": "n2",
+     "shape": "path",
+     "x": 206,
+     "y": 104,
+     "d": "M-5 -23H5Q10 -23 10 -18V18Q10 23 5 23H-5Q-10 23 -10 18V-18Q-10 -23 -5 -23Z",
+     "color": "amber"
+    },
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 214H216Q224 214 224 222V250Q224 258 216 258H104Q96 258 96 250V222Q96 214 104 214Z",
+     "color": "sky"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 72,
+     "y": 97,
+     "text": "Nut",
+     "size": 14,
+     "anchor": "end",
+     "color": "amber"
+    },
+    {
+     "id": "rg",
+     "shape": "ball",
+     "x": 162,
+     "y": 236,
+     "r": 7,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 284,
+     "y": 240,
+     "text": "Your ring",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Hair and rings end up here too. Stop using the sink and put a **bucket** underneath."
+    },
+    {
+     "md": "Turn the two large nuts counterclockwise by hand, or gently with pliers. The bend comes off, and the water drops into the bucket.",
+     "set": {
+      "rg": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "u": {
+       "y": 138,
+       "o": 0.85
+      },
+      "n1": {
+       "y": 78
+      }
+     }
+    },
+    {
+     "md": "Clean it, put the washers back the way they were, and tighten the nuts **by hand**. Then run water and feel for drips.",
+     "set": {
+      "rg": {
+       "o": 0
+      },
+      "l2": {
+       "o": 0
+      },
+      "u": {
+       "y": 120,
+       "o": 1
+      },
+      "n1": {
+       "y": 92
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Your ring went down the sink. Put the steps in order.",
+   "items": [
+    "Turn off the tap",
+    "Put a bucket under the trap",
+    "Loosen the two nuts",
+    "Empty the bend into the bucket",
+    "Put it back and check for drips"
+   ],
+   "explain": "Water off first. More water could wash the ring past the trap."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A bend called a {{trap}} holds {{water}} that keeps {{sewer gas}} out. If it smells, run the tap.",
+   "distractors": [
+    "vent",
+    "air"
+   ],
+   "explain": "Dry trap, open door for the smell."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did the unused bathroom smell?",
+   "options": [
+    "The water in its trap dried up",
+    "The pipes were clogged with hair",
+    "Mold grew in the dry sink"
+   ],
+   "answer": 0,
+   "explain": "Months without use. A minute of running water fixes it.",
+   "feedback": [
+    null,
+    "A clog keeps water in, so it wouldn't dry out.",
+    "Mold smells musty, not like a sewer."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "oil",
+   "type": "choice",
+   "prompt": "A house will stand empty all summer. How do you slow the drying in a drain?",
+   "options": [
+    "Pour a little cooking oil on top of the water",
+    "Leave the lights off and the door closed",
+    "Stuff a wet towel down into the drain"
+   ],
+   "answer": 0,
+   "explain": "Oil floats and barely evaporates, so it works like a lid.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gurgle",
+   "type": "choice",
+   "prompt": "A sink gurgles when the toilet is flushed. What's pulling at its trap?",
+   "options": [
+    "Suction in the drain pipe",
+    "Pressure from the tap",
+    "Heat from the pipe"
+   ],
+   "answer": 0,
+   "explain": "Drains need air from a vent pipe on the roof. If it's blocked, the rushing water sucks at the traps.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "no-sink",
+   "type": "choice",
+   "prompt": "Someone wants to put in a sink with a straight pipe to the drain. What goes wrong?",
+   "options": [
+    "Sewer gas comes into the room",
+    "The water runs off too slowly",
+    "The tap loses its pressure"
+   ],
+   "answer": 0,
+   "explain": "No bend, no water plug.",
+   "feedback": [
+    null,
+    "A straight pipe runs faster, if anything.",
+    "The tap is on the supply side."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tighten",
+   "type": "choice",
+   "prompt": "Why tighten the trap's nuts by hand?",
+   "options": [
+    "Too much force cracks plastic",
+    "Tools make them leak at once",
+    "So it's easy to remove"
+   ],
+   "answer": 0,
+   "explain": "Hand-tight, then test. A small extra turn if it drips.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "toilet-trap",
+   "type": "truefalse",
+   "prompt": "The water standing in a toilet bowl does the same job.",
+   "answer": true,
+   "explain": "A toilet has its trap built in. The water you see is the plug.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flush-smell",
+   "type": "choice",
+   "prompt": "A smell comes only from the shower you never use. What's the plan?",
+   "options": [
+    "Run it for a minute each month",
+    "Replace the old shower head",
+    "Seal the window and the door"
+   ],
+   "answer": 0,
+   "explain": "It keeps the trap full.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

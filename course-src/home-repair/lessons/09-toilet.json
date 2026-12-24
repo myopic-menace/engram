@@ -1,0 +1,567 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hiss",
+   "type": "scene",
+   "title": "Every few minutes the toilet hisses by itself",
+   "alt": "A toilet tank cut open, with water, a float, an overflow tube and a flapper.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 40V200Q60 212 72 212H268Q280 212 280 200V40",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M72 84H268Q276 84 276 92V200Q276 208 268 208H72Q64 208 64 200V92Q64 84 72 84Z",
+     "color": "mint",
+     "o": 0.45
+    },
+    {
+     "id": "ov",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 208V72",
+     "color": "slate",
+     "line": 14
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 206,
+     "y": 206,
+     "d": "M-19 -4.5H19Q23 -4.5 23 -0.5V0.5Q23 4.5 19 4.5H-19Q-23 4.5 -23 0.5V-0.5Q-23 -4.5 -19 -4.5Z",
+     "color": "coral"
+    },
+    {
+     "id": "fv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 210V62",
+     "color": "slate",
+     "line": 9
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "x": 100,
+     "y": 88,
+     "d": "M-9 -11H9Q17 -11 17 -3V3Q17 11 9 11H-9Q-17 11 -17 3V-3Q-17 -11 -9 -11Z",
+     "color": "amber"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "Inside the tank",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Nobody flushed, but the tank refills. Somewhere, water is slipping away, day and night."
+    },
+    {
+     "md": "A worn part here can waste thousands of gallons a year. The good news: it's usually a cheap rubber part, and you can swap it yourself.",
+     "set": {
+      "l": {
+       "text": "Lift the lid and look"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "type": "scene",
+   "title": "Three parts do all the work",
+   "alt": "The same tank with its flapper, float and overflow tube named.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 40V200Q60 212 72 212H268Q280 212 280 200V40",
+     "color": "white",
+     "line": 6
+    },
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M72 84H268Q276 84 276 92V200Q276 208 268 208H72Q64 208 64 200V92Q64 84 72 84Z",
+     "color": "mint",
+     "o": 0.45
+    },
+    {
+     "id": "ov",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 208V72",
+     "color": "slate",
+     "line": 14
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 206,
+     "y": 206,
+     "d": "M-19 -4.5H19Q23 -4.5 23 -0.5V0.5Q23 4.5 19 4.5H-19Q-23 4.5 -23 0.5V-0.5Q-23 -4.5 -19 -4.5Z",
+     "color": "coral"
+    },
+    {
+     "id": "fv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 210V62",
+     "color": "slate",
+     "line": 9
+    },
+    {
+     "id": "ft",
+     "shape": "path",
+     "x": 100,
+     "y": 88,
+     "d": "M-9 -11H9Q17 -11 17 -3V3Q17 11 9 11H-9Q-17 11 -17 3V-3Q-17 -11 -9 -11Z",
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 206,
+     "y": 190,
+     "text": "Flapper",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 126,
+     "y": 78,
+     "text": "Float",
+     "size": 15,
+     "anchor": "start",
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 182,
+     "y": 66,
+     "text": "Overflow tube",
+     "size": 13,
+     "anchor": "start",
+     "o": 0
+    },
+    {
+     "id": "dn",
+     "shape": "flow",
+     "x": 206,
+     "y": 214,
+     "to": [
+      0,
+      36
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "up",
+     "shape": "flow",
+     "x": 82,
+     "y": 70,
+     "to": [
+      -2,
+      60
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "The **flapper** is a rubber lid over the drain hole. Flushing lifts it, and the water rushes into the bowl.",
+     "set": {
+      "a": {
+       "o": 1,
+       "y": 158
+      },
+      "dn": {
+       "o": 1
+      },
+      "fl": {
+       "rot": -40,
+       "x": 214,
+       "y": 192
+      },
+      "wa": {
+       "s": 1,
+       "o": 0.3
+      }
+     }
+    },
+    {
+     "md": "It drops shut again. The tank fills, and the **float** rises with the water until it turns the water off.",
+     "set": {
+      "dn": {
+       "o": 0
+      },
+      "b": {
+       "o": 1
+      },
+      "up": {
+       "o": 1
+      },
+      "fl": {
+       "rot": 0,
+       "x": 206,
+       "y": 206
+      },
+      "a": {
+       "y": 190
+      },
+      "wa": {
+       "o": 0.45
+      }
+     }
+    },
+    {
+     "md": "If the float is set too high, extra water runs down the **overflow tube** into the bowl. That's better than your floor.",
+     "ask": "How high should the water be?",
+     "more": "Usually about an inch below the top of the overflow tube. Many tanks have a line marked inside.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "up": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "type": "match",
+   "prompt": "Match the part to its job.",
+   "pairs": [
+    [
+     "Flapper",
+     "Lets water into the bowl"
+    ],
+    [
+     "Float",
+     "Shuts the water off when full"
+    ],
+    [
+     "Overflow tube",
+     "Keeps the tank from spilling"
+    ]
+   ],
+   "explain": "Three parts, three jobs."
+  },
+  {
+   "id": "dye",
+   "type": "scene",
+   "title": "Which part is it? Ask the water.",
+   "alt": "Colored water in the tank and a toilet bowl below it.",
+   "items": [
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 24V108Q90 118 100 118H240Q250 118 250 108V24",
+     "color": "white",
+     "line": 5
+    },
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 52H240Q246 52 246 58V108Q246 114 240 114H100Q94 114 94 108V58Q94 52 100 52Z",
+     "color": "amber",
+     "o": 0.7
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 170,
+     "y": 116,
+     "d": "M-16 -4H16Q20 -4 20 0V0Q20 4 16 4H-16Q-20 4 -20 0V0Q-20 -4 -16 -4Z",
+     "color": "coral"
+    },
+    {
+     "id": "bo",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 146H244Q240 214 190 222H150Q100 214 96 146Z",
+     "color": "white"
+    },
+    {
+     "id": "bw",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 160H228Q222 200 184 208H156Q118 200 112 160Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "bc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M112 160H228Q222 200 184 208H156Q118 200 112 160Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lk",
+     "shape": "flow",
+     "x": 170,
+     "y": 122,
+     "to": [
+      0,
+      40
+     ],
+     "color": "amber",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 290,
+     "y": 80,
+     "text": "Tank",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 290,
+     "y": 190,
+     "text": "Bowl",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Put a few drops of food coloring in the **tank**. Don't flush. Wait 10 minutes."
+    },
+    {
+     "md": "Color in the bowl? Then water is leaking past the **flapper**.",
+     "set": {
+      "lk": {
+       "o": 1
+      },
+      "bc": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "No color, but the tank is spilling into the overflow tube? Then the water is set too high, or the fill valve doesn't shut off.",
+     "set": {
+      "lk": {
+       "o": 0
+      },
+      "bc": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "color",
+   "type": "choice",
+   "prompt": "After 10 minutes there's color in the bowl. Which part do you replace?",
+   "options": [
+    "The flapper",
+    "The float",
+    "The whole toilet"
+   ],
+   "answer": 0,
+   "explain": "The color could only get there past the flapper. Rubber stiffens with age and stops sealing.",
+   "feedback": [
+    null,
+    "A float set too high sends water down the overflow tube instead, and you'd see it spilling there.",
+    "It's a rubber part that costs a few dollars."
+   ],
+   "pic": {
+    "scene": "dye",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "lk": {
+     "o": 1
+    },
+    "bc": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "swap",
+   "type": "order",
+   "prompt": "Put a flapper swap in order.",
+   "items": [
+    "Close the stop valve",
+    "Flush to empty the tank",
+    "Unhook the old flapper and its chain",
+    "Hook on the new one",
+    "Open the valve and test with dye"
+   ],
+   "explain": "Leave a little slack in the chain. Too tight and the flapper can't close. Too loose and it gets caught underneath."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Color in the bowl means the {{flapper}} leaks. Water spilling into the {{overflow tube}} means the {{float}} is set too high.",
+   "distractors": [
+    "handle",
+    "seat"
+   ],
+   "explain": "Two leaks, two different fixes."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Why does a leaking toilet hiss only every few minutes?",
+   "options": [
+    "The tank has to drop before the float reacts",
+    "The valve needs a few minutes to warm up again",
+    "The bowl keeps filling and emptying by itself"
+   ],
+   "answer": 0,
+   "explain": "It leaks slowly all the time. The float only notices once enough has gone.",
+   "feedback": [
+    null,
+    "Temperature has nothing to do with it.",
+    "The bowl stays at the same level."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "jiggle",
+   "type": "choice",
+   "prompt": "You have to jiggle the handle to stop it running. What's the likely cause?",
+   "options": [
+    "The chain is caught under the flapper",
+    "The house's water pressure is too low",
+    "The bowl is slightly clogged"
+   ],
+   "answer": 0,
+   "explain": "Shorten or straighten the chain so that it can't slip under the rubber.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "lowfloat",
+   "type": "choice",
+   "prompt": "The dye test is clear, but water trickles into the overflow tube. What do you try first?",
+   "options": [
+    "Lower the float",
+    "Replace the flapper",
+    "Tighten the tank bolts"
+   ],
+   "answer": 0,
+   "explain": "A small screw or clip sets its height.",
+   "feedback": [
+    null,
+    "The dye test just cleared the flapper.",
+    "Those keep the tank on the bowl."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "waste",
+   "type": "input",
+   "prompt": "A toilet leaks half a gallon a minute. How many gallons is that in an hour?",
+   "answer": 30,
+   "explain": "60 minutes × ½ gallon = 30 gallons.",
+   "unit": "gallons",
+   "mistakes": [
+    {
+     "answer": 120,
+     "feedback": "Half of 60, not double."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "floor-water",
+   "type": "choice",
+   "prompt": "Water sits on the floor around the base after every flush. Is it the flapper?",
+   "options": [
+    "No, the seal under the toilet",
+    "Yes, replace it with a new one",
+    "No, the float is set too low"
+   ],
+   "answer": 0,
+   "explain": "The wax ring between toilet and floor has failed. The toilet has to come up to change it.",
+   "feedback": [
+    null,
+    "The flapper leaks into the bowl, never onto the floor.",
+    "A low float only gives a weak flush."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tablets",
+   "type": "choice",
+   "prompt": "Why do bleach tablets in the tank cause leaks?",
+   "options": [
+    "They harden the rubber flapper",
+    "They raise the water level",
+    "They clog the overflow tube"
+   ],
+   "answer": 0,
+   "explain": "The rubber sits in strong bleach all day and goes stiff.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tank-clean",
+   "type": "truefalse",
+   "prompt": "The water in the tank is clean, so it's fine to put your hand in.",
+   "answer": true,
+   "explain": "It's the same water that comes out of your tap. Only the bowl is dirty.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

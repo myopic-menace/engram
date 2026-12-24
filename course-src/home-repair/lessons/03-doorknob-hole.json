@@ -1,0 +1,579 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "knob",
+   "type": "scene",
+   "title": "The doorknob went through the wall",
+   "alt": "A wall with a round hole the size of a doorknob.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 16H314Q320 16 320 22V210Q320 216 314 216H26Q20 216 20 210V22Q20 16 26 16Z",
+     "color": "white"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M150 92C154.2 86.9 165.1 83.4 172 84C178.9 84.6 191.8 90.6 196 96C200.2 101.4 201.8 113.4 200 120C198.2 126.6 190 137.3 184 140C178 142.7 166 141.3 160 138C154 134.7 145.5 124.9 144 118C142.5 111.1 145.8 97.1 150 92Z",
+     "color": "ink"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "3 inches across",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Spackle alone won't do it. It would fall through into the empty space behind."
+    },
+    {
+     "md": "A hole needs something to hold the filler. What you use depends on the **size**.",
+     "set": {
+      "l": {
+       "text": "What can hold the filler?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "type": "scene",
+   "title": "Three sizes, three repairs",
+   "alt": "Three holes: a small one filled, a middle one covered with mesh, a big one cut square with a new piece.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M12 40H328Q334 40 334 46V154Q334 160 328 160H12Q6 160 6 154V46Q6 40 12 40Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 50,
+     "y": 100,
+     "d": "M-900 -900h.01M-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M136 78C141.1 72.6 158.5 69.9 166 72C173.5 74.1 183.9 84.2 186 92C188.1 99.8 185.1 118.3 180 124C174.9 129.7 159.2 132.4 152 130C144.8 127.6 134.4 115.8 132 108C129.6 100.2 130.9 83.4 136 78Z",
+     "color": "ink"
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M230 62H314Q318 62 318 66V134Q318 138 314 138H230Q226 138 226 134V66Q226 62 230 62Z",
+     "color": "ink"
+    },
+    {
+     "id": "af",
+     "shape": "path",
+     "x": 50,
+     "y": 100,
+     "d": "M0 -9H0Q9 -9 9 0V0Q9 9 0 9H0Q-9 9 -9 0V0Q-9 -9 0 -9Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "bm",
+     "shape": "path",
+     "x": 160,
+     "y": 101,
+     "d": "M-36 -40H36Q40 -40 40 -36V36Q40 40 36 40H-36Q-40 40 -40 36V-36Q-40 -40 -36 -40Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 63V139M122 71H198M141 63V139M122 82H198M152 63V139M122 93H198M163 63V139M122 104H198M174 63V139M122 115H198M185 63V139M122 126H198M196 63V139M122 137H198",
+     "color": "white",
+     "line": 1.5,
+     "o": 0
+    },
+    {
+     "id": "cp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M232 65H312Q315 65 315 68V132Q315 135 312 135H232Q229 135 229 132V68Q229 65 232 65Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 50,
+     "y": 188,
+     "text": "Under",
+     "size": 14
+    },
+    {
+     "id": "l1b",
+     "shape": "text",
+     "x": 50,
+     "y": 206,
+     "text": "half an inch",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 160,
+     "y": 188,
+     "text": "Up to about",
+     "size": 14
+    },
+    {
+     "id": "l2b",
+     "shape": "text",
+     "x": 160,
+     "y": 206,
+     "text": "6 inches",
+     "size": 14
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 272,
+     "y": 188,
+     "text": "Bigger",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Under about half an inch: spackle, as you know.",
+     "set": {
+      "af": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "From there up to about 6 inches: a **self-adhesive mesh patch**. It sticks over the hole and holds the filler like a net.",
+     "set": {
+      "bm": {
+       "o": 1
+      },
+      "bg": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Bigger than that, the mesh would flex and crack. You cut the hole square and screw in a **new piece of drywall**.",
+     "set": {
+      "cp": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "which",
+   "type": "match",
+   "prompt": "Match the hole to the repair.",
+   "pairs": [
+    [
+     "Nail hole",
+     "Spackle"
+    ],
+    [
+     "Doorknob hole, 3 inches",
+     "Mesh patch"
+    ],
+    [
+     "Shoulder-sized hole",
+     "New piece of drywall"
+    ]
+   ],
+   "explain": "The bigger the hole, the more support the filler needs."
+  },
+  {
+   "id": "why-not-mesh",
+   "type": "choice",
+   "prompt": "Why not use mesh on a 12-inch hole?",
+   "options": [
+    "It would flex and crack",
+    "It won't stick to paint",
+    "It's too expensive"
+   ],
+   "answer": 0,
+   "explain": "Mesh is a net, not a wall. Lean on it and the middle gives.",
+   "feedback": [
+    null,
+    "It sticks to clean paint just fine.",
+    "It's cheap. The trouble is strength."
+   ],
+   "pic": {
+    "scene": "sizes",
+    "frame": 0,
+    "set": {
+     "af": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "cp": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "piece",
+   "type": "scene",
+   "title": "Putting in a new piece",
+   "alt": "Seen from the front: a square hole, two wood strips behind it, and a new piece screwed on.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M16 16H324Q330 16 330 22V206Q330 212 324 212H16Q10 212 10 206V22Q10 16 16 16Z",
+     "color": "white"
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-900 -900h.01M113 54H227Q230 54 230 57V161Q230 164 227 164H113Q110 164 110 161V57Q110 54 113 54Z",
+     "color": "ink"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M119 40H135Q138 40 138 43V175Q138 178 135 178H119Q116 178 116 175V43Q116 40 119 40Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M205 40H221Q224 40 224 43V175Q224 178 221 178H205Q202 178 202 175V43Q202 40 205 40Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "np",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M115 57H225Q227 57 227 59V159Q227 161 225 161H115Q113 161 113 159V59Q113 57 115 57Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "sc",
+     "shape": "dots",
+     "color": "slate",
+     "r": 4,
+     "n": 0,
+     "max": 8,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "at": [
+      [
+       127,
+       47
+      ],
+      [
+       213,
+       47
+      ],
+      [
+       127,
+       171
+      ],
+      [
+       213,
+       171
+      ],
+      [
+       127,
+       70
+      ],
+      [
+       213,
+       70
+      ],
+      [
+       127,
+       148
+      ],
+      [
+       213,
+       148
+      ]
+     ]
+    },
+    {
+     "id": "tp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 54H230V164H110Z",
+     "color": "lav",
+     "line": 13,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "Cut it square",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Look inside first with a flashlight, for cables and pipes. Then cut the ragged hole into a neat square with a drywall saw, in short strokes."
+    },
+    {
+     "md": "Slip two strips of wood inside, a little longer than the hole. Hold each one and screw through the wall into it.",
+     "set": {
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "sc": {
+       "n": 4
+      },
+      "l": {
+       "text": "Wood strips behind"
+      }
+     }
+    },
+    {
+     "md": "Cut a new piece slightly smaller than the hole and screw it to the strips.",
+     "set": {
+      "np": {
+       "o": 1
+      },
+      "sc": {
+       "n": 8
+      },
+      "l": {
+       "text": "New piece"
+      }
+     }
+    },
+    {
+     "md": "Cover the seams with **joint tape** and joint compound. Without tape, a crack opens along the seam.",
+     "ask": "Why does it crack?",
+     "more": "The wall moves a little with heat, damp and slamming doors. Compound is brittle. The tape bridges the seam and takes the pull.",
+     "set": {
+      "tp": {
+       "o": 1
+      },
+      "l": {
+       "text": "Tape on every seam"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "strips",
+   "type": "choice",
+   "prompt": "What do the wood strips do?",
+   "options": [
+    "Give the new piece something to screw into",
+    "Keep sound from passing through the wall",
+    "Stop damp from getting behind the patch"
+   ],
+   "answer": 0,
+   "explain": "There may be no stud behind the hole, so you make your own support.",
+   "feedback": [
+    null,
+    "They're too small for that.",
+    "Damp isn't the problem here."
+   ],
+   "pic": {
+    "scene": "piece",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "s1": {
+     "o": 1
+    },
+    "s2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put a big repair in order.",
+   "items": [
+    "Check inside for cables and pipes",
+    "Cut the hole square",
+    "Screw in wood strips",
+    "Screw on the new piece",
+    "Tape the seams",
+    "Coat, sand, prime, paint"
+   ],
+   "explain": "Checking comes first. The saw can't tell a cable from drywall."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Small holes get spackle, middle ones a {{mesh patch}}, and big ones a new piece of {{drywall}}. Seams always get {{tape}}.",
+   "distractors": [
+    "glue",
+    "wallpaper"
+   ],
+   "explain": "Tape is what keeps a repaired seam from cracking."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the 3-inch doorknob hole need?",
+   "options": [
+    "A mesh patch and joint compound",
+    "Spackle, packed in deep and smoothed",
+    "A whole new sheet of drywall"
+   ],
+   "answer": 0,
+   "explain": "Three inches is in the middle range. Then put a door stop on the wall, or it happens again.",
+   "feedback": [
+    null,
+    "There's nothing behind the hole to hold it.",
+    "That works, but it's far more work than a hole this size needs."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "crack",
+   "type": "choice",
+   "prompt": "A year later a straight crack appears along the edge of a patch. What was probably left out?",
+   "options": [
+    "Tape",
+    "Primer",
+    "A second coat of paint"
+   ],
+   "answer": 0,
+   "explain": "Straight cracks along a seam mean the seam wasn't bridged.",
+   "feedback": [
+    null,
+    "Without primer you'd see a dull spot, not a crack.",
+    "Paint is too thin to hold a seam together."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "first-look",
+   "type": "choice",
+   "prompt": "Before sawing into a wall, what do you do first?",
+   "options": [
+    "Look inside with a flashlight",
+    "Wet the drywall",
+    "Turn on the lights in the room"
+   ],
+   "answer": 0,
+   "explain": "The hole is already there, so use it to look for cables and pipes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bathroom",
+   "type": "choice",
+   "prompt": "A towel bar tore out and left two 1-inch holes. Which repair?",
+   "options": [
+    "Mesh patch",
+    "New piece of drywall",
+    "Paint alone"
+   ],
+   "answer": 0,
+   "explain": "Over half an inch, under 6 inches. Then mount the bar somewhere solid.",
+   "feedback": [
+    null,
+    "Far more work than two 1-inch holes need.",
+    "Paint can't fill a hole."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bigger",
+   "type": "truefalse",
+   "prompt": "Cutting a ragged hole into a larger square makes the repair easier.",
+   "answer": true,
+   "explain": "A square is easy to match with a new piece, and straight edges tape well.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "trailer",
+   "type": "choice",
+   "prompt": "Why is the strip of wood longer than the hole?",
+   "options": [
+    "It needs to grip the wall on both sides",
+    "It has to reach down to the floor",
+    "It keeps the hole square while you work"
+   ],
+   "answer": 0,
+   "explain": "The ends are screwed to solid drywall above and below the hole.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "door-stop",
+   "type": "choice",
+   "prompt": "What stops the doorknob from doing it again?",
+   "options": [
+    "A door stop",
+    "A thicker patch",
+    "Glossier paint"
+   ],
+   "answer": 0,
+   "explain": "Stop the door before the knob reaches the wall.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

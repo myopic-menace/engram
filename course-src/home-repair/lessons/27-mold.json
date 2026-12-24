@@ -1,0 +1,688 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "mold",
+   "type": "scene",
+   "title": "Black spots on the bathroom ceiling. Again.",
+   "alt": "A bathroom ceiling corner with dark spots and steam rising from a tub.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 20H338Q340 20 340 22V32Q340 34 338 34H2Q0 34 0 32V22Q0 20 2 20Z",
+     "color": "white"
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 9,
+     "max": 20,
+     "box": [
+      220,
+      36,
+      104,
+      26
+     ]
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 176H220Q216 226 186 226H74Q44 226 40 176Z",
+     "color": "white"
+    },
+    {
+     "id": "s1",
+     "shape": "flow",
+     "x": 100,
+     "y": 166,
+     "to": [
+      0,
+      -110
+     ],
+     "color": "sky",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "s2",
+     "shape": "flow",
+     "x": 160,
+     "y": 166,
+     "to": [
+      0,
+      -110
+     ],
+     "color": "sky",
+     "size": 6,
+     "dot": true
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 272,
+     "y": 92,
+     "text": "Mold",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You scrub the spots off with cleaner. In three weeks they're back."
+    },
+    {
+     "md": "Mold spores float in every house, all the time. You can't get rid of them. So what can you change?",
+     "set": {
+      "m": {
+       "n": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dew",
+   "type": "scene",
+   "title": "Warm air carries water. Cold walls catch it.",
+   "alt": "Water in warm air touches a cold corner and turns to drops.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M276 20H304Q310 20 310 26V224Q310 230 304 230H276Q270 230 270 224V26Q270 20 276 20Z",
+     "color": "sky"
+    },
+    {
+     "id": "v",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 22,
+     "max": 22,
+     "box": [
+      30,
+      50,
+      210,
+      150
+     ]
+    },
+    {
+     "id": "d",
+     "shape": "dots",
+     "color": "mint",
+     "r": 6,
+     "n": 0,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "at": [
+      [
+       262,
+       60
+      ],
+      [
+       262,
+       90
+      ],
+      [
+       262,
+       120
+      ],
+      [
+       262,
+       150
+      ],
+      [
+       262,
+       180
+      ],
+      [
+       262,
+       75
+      ],
+      [
+       262,
+       135
+      ]
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "arrow",
+     "x": 180,
+     "y": 126,
+     "to": [
+      64,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 130,
+     "y": 232,
+     "text": "Warm, damp air",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 290,
+     "y": 248,
+     "text": "Cold wall",
+     "size": 14,
+     "color": "sky"
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 0,
+     "max": 14,
+     "box": [
+      254,
+      50,
+      14,
+      140
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "md": "A hot shower fills the air with invisible water. Warm air can hold a lot of it."
+    },
+    {
+     "md": "Where the air touches something cold, it can't hold it anymore. Drops form, just like on a cold glass in summer.",
+     "set": {
+      "v": {
+       "n": 8
+      },
+      "d": {
+       "n": 7
+      }
+     }
+    },
+    {
+     "md": "Spores, a bit of dust to eat, and **water that stays**: that's all mold needs. Take away the water, and it stops.",
+     "ask": "Which corners get it first?",
+     "more": "Outside corners, behind furniture on outside walls, and around windows. They're the coldest spots, with the least moving air.",
+     "set": {
+      "m": {
+       "n": 14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "needs",
+   "type": "choice",
+   "prompt": "Which of mold's needs can you take away?",
+   "options": [
+    "Water",
+    "Spores",
+    "Dust"
+   ],
+   "answer": 0,
+   "explain": "Spores and dust are everywhere. Water is the one you control.",
+   "feedback": [
+    null,
+    "They're in every breath of air, indoors and out.",
+    "There's always a little. Even paint and soap film will do."
+   ],
+   "pic": {
+    "scene": "dew",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "d": {
+     "n": 7
+    },
+    "v": {
+     "n": 8
+    }
+   }
+  },
+  {
+   "id": "glass",
+   "type": "choice",
+   "prompt": "Your cold drink is wet on the outside. Where did that water come from?",
+   "options": [
+    "The air around the glass",
+    "Through the glass",
+    "From the ice"
+   ],
+   "answer": 0,
+   "explain": "The cold glass cools the air next to it, and the air drops its water.",
+   "feedback": [
+    null,
+    "Glass doesn't leak.",
+    "The ice stays inside."
+   ]
+  },
+  {
+   "id": "dry",
+   "type": "scene",
+   "title": "Get the wet air out",
+   "alt": "A fan in the ceiling pulls the damp air outside.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 40H338Q340 40 340 42V52Q340 54 338 54H2Q0 54 0 52V42Q0 40 2 40Z",
+     "color": "white"
+    },
+    {
+     "id": "fn",
+     "shape": "path",
+     "x": 170,
+     "y": 48,
+     "d": "M-27 -12H27Q35 -12 35 -4V4Q35 12 27 12H-27Q-35 12 -35 4V-4Q-35 -12 -27 -12Z",
+     "color": "slate"
+    },
+    {
+     "id": "v",
+     "shape": "dots",
+     "color": "mint",
+     "r": 4,
+     "n": 22,
+     "max": 22,
+     "box": [
+      30,
+      80,
+      280,
+      130
+     ]
+    },
+    {
+     "id": "u",
+     "shape": "flow",
+     "x": 170,
+     "y": 150,
+     "to": [
+      0,
+      -90
+     ],
+     "color": "mint",
+     "size": 6,
+     "dot": true,
+     "o": 0
+    },
+    {
+     "id": "du",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 34V4",
+     "color": "slate",
+     "line": 26
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "Damp air",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "dl",
+     "shape": "path",
+     "x": 296,
+     "y": 92,
+     "d": "M-21 -18H21Q29 -18 29 -10V10Q29 18 21 18H-21Q-29 18 -29 10V-10Q-29 -18 -21 -18Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 296,
+     "y": 98,
+     "text": "45%",
+     "size": 16,
+     "o": 0,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Run the fan during the shower **and for about 20 minutes after**. Or open a window. Leave the door ajar.",
+     "set": {
+      "u": {
+       "o": 1
+      },
+      "v": {
+       "n": 6
+      },
+      "n": {
+       "text": "Fan on, 20 minutes after"
+      }
+     }
+    },
+    {
+     "md": "A humidity meter costs around ten dollars. Aim for **30 to 50%**, and keep it under 60.",
+     "set": {
+      "dl": {
+       "o": 1
+      },
+      "dt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Does the fan work? Hold up a sheet of toilet paper. It should stick to the grille. And it has to blow outdoors, not into the attic.",
+     "set": {
+      "n": {
+       "text": "Test it with toilet paper"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fan-time",
+   "type": "choice",
+   "prompt": "When do you turn off the bathroom fan?",
+   "options": [
+    "About 20 minutes after the shower",
+    "As soon as you've dried off",
+    "Right before you start the water"
+   ],
+   "answer": 0,
+   "explain": "Most of the water is still in the room when you step out.",
+   "feedback": [
+    null,
+    "Then the walls stay wet for hours.",
+    "Then all of it stays."
+   ],
+   "pic": {
+    "scene": "dry",
+    "frame": 0,
+    "set": {
+     "u": {
+      "o": 0
+     },
+     "v": {
+      "n": 22
+     },
+     "n": {
+      "text": "After the shower"
+     }
+    }
+   },
+   "after": {
+    "u": {
+     "o": 1
+    },
+    "v": {
+     "n": 6
+    }
+   }
+  },
+  {
+   "id": "clean",
+   "type": "scene",
+   "title": "Cleaning what's there",
+   "alt": "A hard tile and a soft ceiling panel, each with spots.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 100,
+     "d": "M-52 -55H52Q60 -55 60 -47V47Q60 55 52 55H-52Q-60 55 -60 47V-47Q-60 -55 -52 -55Z",
+     "color": "sky"
+    },
+    {
+     "id": "m1",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 10,
+     "max": 10,
+     "box": [
+      44,
+      60,
+      92,
+      80
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 250,
+     "y": 100,
+     "d": "M-52 -55H52Q60 -55 60 -47V47Q60 55 52 55H-52Q-60 55 -60 47V-47Q-60 -55 -52 -55Z",
+     "color": "sand"
+    },
+    {
+     "id": "m2",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 10,
+     "max": 10,
+     "box": [
+      204,
+      60,
+      92,
+      80
+     ]
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 90,
+     "y": 184,
+     "text": "Tile, glass, tub",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 250,
+     "y": 184,
+     "text": "Drywall, carpet",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "text",
+     "x": 90,
+     "y": 208,
+     "text": "Wash and dry it",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "r2",
+     "shape": "text",
+     "x": 250,
+     "y": 208,
+     "text": "Cut it out",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "On hard things, scrub with water and dish soap, then **dry it completely**.",
+     "set": {
+      "r1": {
+       "o": 1
+      },
+      "m1": {
+       "n": 0
+      }
+     }
+    },
+    {
+     "md": "In soft, crumbly things it grows *inside*. Mold deep in drywall, ceiling tiles or carpet usually means throwing that piece away.",
+     "ask": "Do I need bleach?",
+     "more": "Usually not. The US environmental agency doesn't recommend it as a routine step. If you do use it, open a window, and never mix it with ammonia or acids. For a patch bigger than about 10 square feet, or if anyone has asthma or a weak immune system, get professional help.",
+     "set": {
+      "r2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clean-or-cut",
+   "type": "match",
+   "prompt": "Match the thing to the fix.",
+   "pairs": [
+    [
+     "Moldy tile",
+     "Scrub and dry"
+    ],
+    [
+     "Crumbling moldy drywall",
+     "Cut out and replace"
+    ],
+    [
+     "Musty air at 70%",
+     "Fan or dehumidifier"
+    ]
+   ],
+   "explain": "Hard gets washed, soft gets replaced, damp gets dried.",
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Mold needs {{water}}. Run the fan for {{20 minutes}} after a shower, and dry anything wet within {{two days}}.",
+   "distractors": [
+    "light",
+    "two weeks"
+   ],
+   "explain": "Dry beats bleach."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The spots keep coming back. What's missing?",
+   "options": [
+    "Getting the damp air out",
+    "A stronger cleaner",
+    "A darker paint"
+   ],
+   "answer": 0,
+   "explain": "The cleaner removes the mold. The water invites the next one.",
+   "feedback": [
+    null,
+    "Even the strongest leaves the ceiling wet after the next shower.",
+    "It would only hide it for a while."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "wardrobe",
+   "type": "choice",
+   "prompt": "There's mold behind a wardrobe on an outside wall. What helps?",
+   "options": [
+    "Pull it a few inches off the wall",
+    "Push it closer so no air gets in",
+    "Put a thick rug in front of it"
+   ],
+   "answer": 0,
+   "explain": "Air can move, and the wall can dry.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "laundry",
+   "type": "choice",
+   "prompt": "You dry laundry indoors in winter. Where does the water go?",
+   "options": [
+    "Into the air, then onto cold windows",
+    "Down through the drain in the floor",
+    "Nowhere, it simply disappears"
+   ],
+   "answer": 0,
+   "explain": "A load holds several pints. Open a window or run a fan.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "flooded",
+   "type": "choice",
+   "prompt": "A carpet got soaked. How long do you have to dry it?",
+   "options": [
+    "A day or two",
+    "About a week",
+    "About a month"
+   ],
+   "answer": 0,
+   "explain": "After 24 to 48 hours, mold can start.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "window",
+   "type": "choice",
+   "prompt": "Your bedroom windows are wet every winter morning. What does it tell you?",
+   "options": [
+    "The air in the room is too damp",
+    "The glass has a small leak",
+    "Rain got in through the frame"
+   ],
+   "answer": 0,
+   "explain": "Two sleeping people breathe out about a pint of water. Let some air through.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "paint-over",
+   "type": "truefalse",
+   "prompt": "Painting over mold kills it.",
+   "answer": false,
+   "explain": "It grows on underneath, and the paint peels.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "big",
+   "type": "choice",
+   "prompt": "The moldy patch covers half a wall. Do you scrub it yourself?",
+   "options": [
+    "No, get professional help",
+    "Yes, with a dry brush",
+    "Yes, with the fan blowing on it"
+   ],
+   "answer": 0,
+   "explain": "Above about 10 square feet, the job throws too many spores around the house.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
