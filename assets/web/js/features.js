@@ -65,11 +65,10 @@
     (m.cards || []).forEach(function (c) { if (!c.lesson || c.lesson === lesson.id) introduceCard(cid, c); });
     E.Vocab.introduce(cid, lesson, introduceKey); // words: recognise and listen from tomorrow, produce the day after
   };
-  /** After a course update: unlock cards for lessons already finished, and drop a saved place that no longer matches. */
+  /** After a course update: unlock cards for lessons already finished. (A saved place is checked when its lesson opens.) */
   E.syncCards = function (cid) {
     var s = st(), m = C()[cid], p = s.progress[cid] || {};
     if (!m) return;
-    if (s.resume && s.resume.cid === cid && s.resume.ver !== (m.version || '')) s.resume = null;
     var anyDone = Object.keys(p).some(function (l) { return p[l].done; });
     (m.cards || []).forEach(function (c) { if (c.lesson ? (p[c.lesson] && p[c.lesson].done) : anyDone) introduceCard(cid, c); });
   };

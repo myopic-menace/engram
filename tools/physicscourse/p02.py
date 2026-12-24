@@ -94,7 +94,7 @@ def moon(C):
     g.frame("**Mass** is how much stuff you're made of, in kilograms. **Weight** is a force: how hard gravity pulls on it, in newtons.")
     g.frame("On Earth, gravity pulls with about **10 newtons on every kilogram**. So weight = mass × 10.")
     g.frame("The Moon pulls much more weakly, about 1.6 newtons per kilogram: a **sixth** of Earth. Same bag, same mass, less weight.", show("n1", "b1", "b1t", "f1", "f1l"))
-    q1 = N("weigh", "What does a **{=m} kg** person weigh on Earth, in newtons?", "=10*m", "newtons", "10 newtons for each kilogram: {=m} × 10 = {=10*m} N.", [("=m", "That's the mass in kilograms. Weight is the pull on it.")], vars={"m": [60, 80, 90]})
+    q1 = N("weigh", "What does a person of **{=m} kg** weigh on Earth, in newtons?", "=10*m", "newtons", "10 newtons for each kilogram: {=m} × 10 = {=10*m} N.", [("=m", "That's the mass in kilograms. Weight is the pull on it.")], vars={"m": [60, 80, 90]})
     q2 = Ch("same", "You fly to the Moon. What happens to your mass?", ["It stays the same", "It drops to a sixth", "It drops to zero"], "You're made of just as much stuff. Only the pull on it is weaker.", ["That's your weight.", "Even far from everything, you'd still have all your mass."])
     s = Sc("shove", "Mass still matters up there", "An astronaut pushing a floating 500 kilogram satellite. It moves slowly.")
     s.dots("st", [[30, 40], [300, 60], [80, 220], [250, 226], [160, 30], [310, 180]], 6, 2, "white"); S = s.crate("b", 200, 130, 86, 70, "slate", "500 kg"); s.man("m", 96, 130); s.force("f", 112, 126, 40, 0, "50 N", lx=128, ly=104); s.arrow("v", 252, 130, 26, 0, "amber", o=0); s.text("t", 170, 250, "Weight here: none", 15)

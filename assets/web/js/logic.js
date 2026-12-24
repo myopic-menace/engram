@@ -424,6 +424,21 @@
 
   /* ---------- Answer checking ---------- */
   function norm(s) { return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''); }
+  /* "12 miles", "$5", "about 20", "15%": the number in what was typed, without the words around it. Two numbers are left alone. */
+  function bareNum(s, unit) {
+    s = String(s).trim().replace(/−/g, '-').replace(/^(?:about|approx(?:imately)?\.?|roughly|[~≈=x])\s*(?:=\s*)?/i, '').replace(/^(-?)\s*[$€£]\s*/, '$1').replace(/^\+\s*/, '');
+    var mixed = /^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)(?=\s*[^\d]*$)/.exec(s); // 1 1/2
+    if (mixed && +mixed[4]) return (mixed[1] ? -1 : 1) * (+mixed[2] + mixed[3] / mixed[4]);
+    var big = /\d\s*(k|dozen|hundred|thousand|million|billion|trillion)\b/i.exec(s); // "1.2k" isn't 1.2
+    if (big && String(unit || '').toLowerCase().indexOf(big[1].toLowerCase()) < 0) return NaN;
+    var m = /^(-?(?:\d[\d,]*\.?\d*|\.\d+)(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*(?:%|°|[a-zµ][^\d]*(?:\/\s*[a-z][^\d]*)?[²³]?)?\.?$/i.exec(s);
+    return m ? parseNum(m[1]) : NaN;
+  }
+  /** Nothing in it can be read as a number, so it says nothing about what the learner knows. */
+  function unreadable(step, value) {
+    if (!isNaN(parseNum(value)) || !isNaN(bareNum(value, step.unit))) return false;
+    return ![step.answer].concat(step.accept || []).some(function (a) { return typeof a === 'string' && norm(a) === norm(value); });
+  }
   function parseNum(s) {
     s = String(s).trim().replace(/,/g, '').replace(/−/g, '-');
     var f = /^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/.exec(s);
@@ -506,8 +521,9 @@
       var a = answers[i];
       if (step.math) { if (typeof a === 'number' ? Math.abs(parseNum(value) - a) <= (step.tolerance || 1e-9) || mathEqual(String(a), value) : mathEqual(String(a), value, { positive: step.positive })) return true; continue; }
       if (typeof a === 'number' || step.numeric) {
-        var v = parseNum(value), t = step.tolerance != null ? step.tolerance : 1e-9;
-        if (!isNaN(v) && (Math.abs(v - Number(a)) <= t || roundedOk(value, v, Number(a)))) return true;
+        var v = parseNum(value); if (isNaN(v)) v = bareNum(value, step.unit);
+        var t = step.tolerance != null ? step.tolerance : 1e-9;
+        if (!isNaN(v) && (Math.abs(v - Number(a)) <= t || roundedOk(String(value).replace(/[^\d.]+$/, ''), v, Number(a)))) return true;
       } else if (step.caseSensitive ? String(value).trim() === String(a).trim() : norm(value) === norm(a)) return true;
     }
     return false;
@@ -517,7 +533,7 @@
     var ms = step.mistakes || [];
     for (var i = 0; i < ms.length; i++) {
       var m = ms[i];
-      if (m && checkInput({ answer: m.answer, accept: m.accept, tolerance: step.tolerance, numeric: step.numeric, math: step.math, positive: step.positive, caseSensitive: step.caseSensitive }, value)) return m.feedback || null;
+      if (m && checkInput({ answer: m.answer, accept: m.accept, tolerance: step.tolerance, numeric: step.numeric, unit: step.unit, math: step.math, positive: step.positive, caseSensitive: step.caseSensitive }, value)) return m.feedback || null;
     }
     return null;
   }
@@ -595,7 +611,7 @@
     fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
     migrateItem: migrateItem, isDue: isDue, dueKeys: dueKeys, shuffle: shuffle, seeded: seeded,
     variantCount: variantCount, resolveStep: resolveStep, fill: fill, fmtNum: fmtNum,
-    mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum
+    mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, unreadable: unreadable, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum
   };
   root.EngramLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

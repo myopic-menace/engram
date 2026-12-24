@@ -117,6 +117,10 @@ t('checkInput', () => {
   assert.ok(L.checkInput({ answer: 2 }, ' 2.0 ')); assert.ok(L.checkInput({ answer: 0.5 }, '1/2')); assert.ok(!L.checkInput({ answer: 2 }, '2.1'));
   assert.ok(L.checkInput({ answer: 2, tolerance: 0.05 }, '2.04')); assert.ok(L.checkInput({ answer: 'Mitochondria', accept: ['mitochondrion'] }, 'mitochondrion'));
   assert.ok(L.checkInput({ answer: 'Paris' }, ' paris. ')); assert.ok(!L.checkInput({ answer: 'Paris', caseSensitive: true }, 'paris'));
+  // the unit, a dollar sign or "about" may come along, but a thousand or a million may not be dropped
+  [[12, '12 miles', 'miles'], [20, '20%', '%'], [5, '$5', 'dollars'], [1.5, '1 1/2'], [30, 'about 30'], [7, 'x = 7'], [2, '2 million', 'million']].forEach(x => {
+    assert.ok(L.checkInput({ answer: x[0], unit: x[2] }, x[1]), x[1]); assert.ok(!L.checkInput({ answer: x[0] + 1, unit: x[2] }, x[1]), x[1]); });
+  assert.ok(!L.checkInput({ answer: 1.2 }, '1.2k')); assert.ok(L.unreadable({ answer: 12 }, 'twelve')); assert.ok(L.unreadable({ answer: 12 }, '12-14')); assert.ok(!L.unreadable({ answer: 12 }, '13'));
   assert.ok(L.checkInput({ answer: 1200 }, '1,200')); assert.ok(L.checkInput({ answer: -3 }, '−3'));
   assert.equal(L.matchMistake({ answer: 4, mistakes: [{ answer: 1, feedback: 'F' }] }, '1'), 'F'); assert.equal(L.matchMistake({ answer: 4, mistakes: [{ answer: 1, feedback: 'F' }] }, '2'), null);
 });

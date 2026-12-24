@@ -423,7 +423,7 @@ def percents_mix(C):
         inp("lemonade", "For a party you mix lemonade **1 part concentrate to 4 parts water**. You want **20 cups**. How many cups of concentrate?", 4,
             "5 parts in all. 20 ÷ 5 = 4 cups a part.", unit="cups", mistakes=[{"answer": 5, "feedback": "There are 5 parts in all: 1 + 4. Divide 20 by 5."}]),
         inp("tip", "Lunch is **\\$30** and you leave **20%**. How much is the tip?", 6, "10% is \\$3. Double it.", unit="dollars", review=False),
-        inp("rise", "Those boots were **\\$100** last year and **\\$120** now. By what percent did the price rise?", 20, "The change is \\$20. 20 out of 100 is 20%.", unit="%"),
+        inp("rise", "A pair of boots was **\\$100** last year and is **\\$120** now. By what percent did the price rise?", 20, "The change is \\$20. 20 out of 100 is 20%.", unit="%"),
         inp("gas", "Your car gets **30 miles per gallon** and the store is **15 miles** away. How many gallons does the round trip use?", 1,
             "There and back is 30 miles. 30 ÷ 30 = 1 gallon.", unit="gallons", mistakes=[{"answer": 0.5, "feedback": "That's one way. A round trip is 30 miles."}], review=False),
     ]

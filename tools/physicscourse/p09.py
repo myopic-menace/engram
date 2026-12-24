@@ -100,7 +100,7 @@ def transformer(C):
     n.frame("Ten times the turns, **ten times the volts**: 120 in, 1,200 out. Fewer turns, fewer volts. That's how the grid steps up and down.", tx(vb="1,200 V"))
     n.frame("Free power? No. Ten times the volts comes with a **tenth** of the amps. Volts × amps stays the same. It's a lever for electricity.", tx(va="120 V, 10 A", vb="1,200 V, 1 A"))
     q2 = N("ratio", "A transformer has **{=n} turns** in and **{=n*k} turns** out. You feed it **{=v} volts**. How many volts come out?", "=v*k", "volts", "{=k} times the turns, {=k} times the volts.", vars={"n": [100, 200], "k": [2, 5, 10], "v": [12, 120]})
-    q3 = N("amps", "It turns **120 V at 1 A** into **{=120/k} V**. With nothing wasted, how many amps can it give?", "=k", "amps", "120 watts in, 120 watts out: 120 ÷ {=120/k} = {=k}.", [("=1/k", "Volts went down, so amps go up.")], vars={"k": [2, 5, 10, 24]})
+    q3 = N("amps", "A transformer turns **120 V at 1 A** into **{=120/k} V**. With nothing wasted, how many amps can it give?", "=k", "amps", "120 watts in, 120 watts out: 120 ÷ {=120/k} = {=k}.", [("=1/k", "Volts went down, so amps go up.")], vars={"k": [2, 5, 10, 24]})
     d = Sc("brick", "Inside a charger", "A phone charger: 120 volts AC goes in, is stepped down, straightened, and comes out as 5 volts DC.")
     names = [("120 V AC", "from the wall", "amber"), ("step down", "transformer", "slate"), ("one way", "diodes", "slate"), ("5 V DC", "to the phone", "mint")]
     for i, (a_, b_, c_) in enumerate(names): d.rect("r%d" % i, 40, 30 + 54 * i, 130, 36, c_, r=8); d.text("a%d" % i, 105, 53 + 54 * i, a_, 15, "ink" if c_ != "slate" else None); d.text("b%d" % i, 190, 53 + 54 * i, b_, 15, anchor="start")

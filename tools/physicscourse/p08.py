@@ -208,7 +208,7 @@ def battery(C):
     a.frame("**Amp-hours** are how much charge the battery holds. 50 Ah can give 1 amp for 50 hours.")
     a.frame("Or 5 amps for 10 hours, or 10 amps for 5. **Hours = amp-hours ÷ amps**.", show("l1", "l2"))
     a.frame("Multiply by the voltage, and you get energy: 12 × 50 = **600 watt-hours**. That's a 60-watt cooler for 10 hours.", tx(t="12 V × 50 Ah = 600 Wh"))
-    q1 = N("hours", "A **{=i*h} Ah** battery runs a load of **{=i} amps**. How many hours does it last?", "=h", "hours", "{=i*h} ÷ {=i} = {=h}.", vars={"i": [2, 4, 5], "h": [10, 20]})
+    q1 = N("hours", "A battery of **{=i*h} Ah** runs a load of **{=i} amps**. How many hours does it last?", "=h", "hours", "{=i*h} ÷ {=i} = {=h}.", vars={"i": [2, 4, 5], "h": [10, 20]})
     q2 = N("wh", "A battery is **{=v} V** and **{=c} Ah**. How many watt-hours does it hold?", "=v*c", "Wh", "{=v} × {=c} = {=v*c}.", vars={"v": [12, 24], "c": [10, 50, 100]})
     c = Sc("chem", "A pump, not a tank", "Inside a lithium battery: ions cross from one side to the other through the middle while electrons go around the outside.")
     c.rect("l", 40, 90, 90, 110, "slate", r=6); c.rect("r", 210, 90, 90, 110, "coral", r=6); c.rect("m", 130, 90, 80, 110, "deep", r=0, o=.5); c.dots("i", [[64 + 22 * k, 120 + 26 * j] for k in range(3) for j in range(3)], 9, 7, "mint"); c.dots("j", [[232 + 22 * k, 120 + 26 * j] for k in range(3) for j in range(3)], 0, 7, "mint"); c.wires("w", (85, 90), (85, 40), (255, 40), (255, 90)); c.bulb("b", 170, 40, lit=False); c.ball("bl", 170, 40, 15, "amber", o=0); c.arrow("a", 146, 146, 46, 0, "mint", o=0); c.text("t", 170, 232, "full", 16)

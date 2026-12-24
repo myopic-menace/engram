@@ -196,7 +196,7 @@ def kite(C):
             ask="Why exactly half?", more="Flip the triangle over its bottom side and join the two copies. You get a triangle with three 60° corners, so all its sides are equal. The height is half of one side.")
     s.frame("Let the string be 60 feet instead. Same angles, so a similar triangle: the height is still half, 30 feet.", mg(show("al", "bl", "bh", "b1", "b2", "b3"), {"r": {"text": "50 ÷ 100 = 0.5"}, "r2": {"text": "30 ÷ 60 = 0.5"}}))
     s.frame("So the ratio depends only on the **angle**. It has a name: the **sine** of 30°, written sin 30° = 0.5.", {"r": {"text": "sine = height ÷ slanted side"}, "r2": {"text": "sin 30° = 0.5"}})
-    q1 = inp("s80", "Your string is {=L} feet, still at 30°. How high is the kite? (sin 30° = 0.5)", "=L/2", "Height = string × sine = {=L} × 0.5 = {=L/2}.", vars={"L": [40, 80, 120, 200]}, unit="feet")
+    q1 = inp("s80", "A kite string is {=L} feet long, at an angle of 30°. How high is the kite? (sin 30° = 0.5)", "=L/2", "Height = string × sine = {=L} × 0.5 = {=L/2}.", vars={"L": [40, 80, 120, 200]}, unit="feet")
 
     t = Scene("table", "One number for every angle", "A table. Sine: 0 at 0 degrees, 0.5 at 30, 0.71 at 45, 0.87 at 60 and 1 at 90. Cosine runs the same numbers backward.")
     xs = [52, 112, 164, 216, 266, 312]

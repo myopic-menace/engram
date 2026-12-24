@@ -251,7 +251,7 @@ def fence(C):
     k.frame("The vertex is halfway between the roots: **w = 10**. Then the length is 10 too. The best rectangle is a **square**: 100 square feet.", mg(hide("rt"), show("md", "vx", "v1", "v2")))
     k.frame("Finding the top of a curve is how you find the **most** of something: the biggest area, the best price, the longest throw. Calculus is built on that idea.")
 
-    q2 = inp("sixty", "Now you have 60 feet of fence, so width + length = 30 and A = w(30 − w). Which width gives the biggest area?", 15,
+    q2 = inp("sixty", "You have 60 feet of fence for all four sides, so width + length = 30 and A = w(30 − w). Which width gives the biggest area?", 15,
              "The roots are w = 0 and w = 30. The vertex is halfway: w = 15.", unit="feet", mistakes=[{"answer": 30, "feedback": "At w = 30 the length is 0, and so is the area. Go halfway."}])
     q3 = inp("sixty-area", "With 60 feet of fence the best garden is 15 feet by 15 feet. What is its area?", 225, "15 × 15 = 225.", unit="square feet", review=False)
     wall = graph("wall", "Build against the house and the wall is a free side: three sides of fence, so the area is w(40 − 2w). **Slide the width to get the biggest garden you can.**",

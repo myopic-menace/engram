@@ -81,11 +81,17 @@
   };
 
   /* ---------- Toast cards ---------- */
-  var q = [], showing = false;
+  var q = [], showing = false, hideNow = null, wait = 0;
+  /** A lesson or review starts: the card on screen leaves, and the ones behind it wait until the questions are over. */
+  M.hush = function () { if (hideNow) hideNow(); };
+  function busy() { var c = E.Player && E.Player._cur(); return !!c && !c.finished; }
   M.toast = function (x) { q.push(x); if (!showing) next(); };
   function next() {
-    var x = q.shift(); if (!x) { showing = false; return; }
+    clearTimeout(wait);
+    if (!q.length) { showing = false; return; }
     showing = true;
+    if (busy()) { wait = setTimeout(next, 700); return; }
+    var x = q.shift();
     var el = document.createElement('div');
     el.className = 'mstoast glass';
     el.setAttribute('role', 'status');
@@ -94,8 +100,8 @@
     E.haptic('success');
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
     var gone = false;
-    function hide() { if (gone) return; gone = true; el.classList.remove('on'); setTimeout(function () { el.remove(); next(); }, 320); }
-    el.onclick = hide;
+    function hide() { if (gone) return; gone = true; hideNow = null; el.classList.remove('on'); setTimeout(function () { el.remove(); next(); }, 320); }
+    hideNow = el.onclick = hide;
     setTimeout(hide, 5200);
   }
 
