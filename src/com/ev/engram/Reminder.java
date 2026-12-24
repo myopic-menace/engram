@@ -23,7 +23,9 @@ public class Reminder extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         String a = i.getAction();
+        if (WidgetProvider.NEW_DAY.equals(a)) { WidgetProvider.updateAll(c); return; }
         if (ACTION.equals(a)) notifyIfNeeded(c);
+        else WidgetProvider.updateAll(c); // after boot or an update, and in another time zone, where it can be another day
         schedule(c); // after boot, after an update, and after each reminder: line up the next one
     }
 

@@ -33,7 +33,7 @@
   }
   /** With a test date, cards that would come back too late are moved up to the last days before it. */
   D.plan = function (only) {
-    (only ? [only] : D.list()).filter(begun).forEach(function (cid) {
+    (only ? [only] : Object.keys(C()).filter(D.is)).filter(begun).forEach(function (cid) {
       ready(cid).forEach(function (c) { var k = key(cid, c.id); if (!S().srs[k]) S().srs[k] = L.newItem(E.today()); });
       var t = C()[cid].test, its = {}; if (!t || t <= E.today()) return;
       ready(cid).forEach(function (c) { var it = S().srs[key(cid, c.id)]; if (it) its[key(cid, c.id)] = it; });

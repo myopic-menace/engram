@@ -137,5 +137,14 @@
       return /swiftshader|llvmpipe|softpipe|software|^none$/i.test(name);
     } catch (e) { return false; }
   };
-  setTimeout(function () { document.documentElement.classList.toggle('lite', E.lite()); }, 300);
+  /** Asking starts the graphics chip, so "it has one" is remembered for a week, or until the browser part is updated. */
+  function liteNow() {
+    var k = 'engram.gpu', v = navigator.userAgent, old = null, week = 7 * 864e5;
+    try { old = JSON.parse(localStorage.getItem(k)); } catch (e) { }
+    if (old && old.v === v && Math.abs(Date.now() - old.at) < week) return false;
+    var lite = E.lite();
+    try { if (lite) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify({ v: v, at: Date.now() })); } catch (e) { }
+    return lite;
+  }
+  setTimeout(function () { document.documentElement.classList.toggle('lite', liteNow()); }, 300);
 })();
