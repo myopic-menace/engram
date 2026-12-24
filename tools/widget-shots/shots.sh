@@ -11,7 +11,7 @@
 # Needs Java 21, Maven, git, and the aapt2 and android.jar that tools/toolchain.sh puts in $TC. The first run
 # downloads about 600 MB into ~/.m2. Only github.com and Maven Central are used: androidx.test:monitor, which
 # Robolectric needs and Google's Maven alone publishes, is compiled here from its source.
-# Not part of build.sh or CI. Nothing here goes into the APK.
+# Part of test/before-release.sh, not of build.sh. Nothing here goes into the APK.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "${1:-$HERE/../..}" && pwd)

@@ -344,7 +344,8 @@
     cards.forEach(function (c) { var k = String(c.front || '').toLowerCase(); if (!k || seen[k]) return; seen[k] = 1; var w = words(c.front + ' ' + c.back); Object.keys(w).forEach(function (x) { many[x] = (many[x] || 0) + 1; }); list.push({ n: c.front, w: w, r: rnd() }); });
     list.forEach(function (x) { x.s = 0; Object.keys(x.w).forEach(function (w) { if (mine[w]) x.s += 1 / many[w] + 0.2; }); });
     list.sort(function (a, b) { return b.s - a.s || a.r - b.r; });
-    var near = shuffle(list.slice(0, 4), rnd).slice(0, 2), rest = shuffle(list.filter(function (x) { return near.indexOf(x) < 0; }), rnd);
+    var top = list.slice(0, 4).filter(function (x) { return x.s >= list[0].s / 2; }); if (top.length < 2) top = list.slice(0, 2);
+    var near = shuffle(top, rnd).slice(0, 2), rest = shuffle(list.filter(function (x) { return near.indexOf(x) < 0; }), rnd);
     return near.concat(rest).slice(0, 3).map(function (x) { return x.n; });
   }
   /** Before a test every card gets one more look in the last five days, the shakiest closest to the test.
@@ -430,14 +431,14 @@
     return v;
   }
   /** The concrete step to show: variant `vi` of `step`, with any random numbers filled in (asWritten: left as {=…}). */
-  function resolveStep(step, vi, rnd, asWritten) {
+  function resolveStep(step, vi, rnd, asWritten, kept) { // kept: the numbers this question had before, when its place was saved
     var n = variantCount(step);
     vi = (((vi || 0) % n) + n) % n;
     var base = Object.assign({}, step);
     if (vi > 0) Object.assign(base, step.variants[vi - 1]);
     delete base.variants;
     if (base.vars && !asWritten) {
-      var vals = drawVars(base, rnd || Math.random);
+      var vals = kept && Object.keys(base.vars).every(function (k) { return typeof kept[k] === 'number'; }) ? kept : drawVars(base, rnd || Math.random);
       base = deep(base, vals);
       base._vals = vals;
       delete base.vars; delete base.require;

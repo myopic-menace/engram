@@ -19,11 +19,11 @@ def footbridge(C):
     b = Sc("bounce", "Opening day", "The finished bridge bobs under walkers' steps at two bobs per second.")
     b.path("a", "M30 120Q170 96 310 120", "sand", line=9, o=.4); b.path("b", "M30 120Q170 150 310 120", "sand", line=9); [b.man("m%d" % k, 90 + 54 * k, [108, 114, 114, 108][k], "sky") for k in range(4)]; b.text("t", 170, 200, "bobs 2 times a second", 17, "amber"); b.text("u", 170, 230, "people take 2 steps a second", 15)
     b.frame("On opening day it holds easily. But it **bobs**, twice a second, and people start to walk in time with it. Each step makes it worse.")
-    m7 = Ch("wobble", "A new footbridge bobs in time with people's steps, more and more. What's the fix?", ["Add dampers under the deck", "Add thicker paint on the deck", "Ask people to walk in step"], "Resonance. London's Millennium Bridge closed two days after opening in 2000 and got 91 dampers.", ["No effect.", "That's exactly what makes it worse."], pic=pic("bounce", 0))
+    m7 = Ch("wobble", "A new footbridge bobs in time with people's steps, more and more. What's the fix?", ["Add dampers under the deck", "Add thicker paint on the deck", "Ask people to walk in step"], "Resonance. London's Millennium Bridge closed two days after opening in 2000 and got 89 dampers.", ["No effect.", "That's exactly what makes it worse."], pic=pic("bounce", 0))
     m8 = N("factor", "Each bolt breaks at 90,000 newtons. The most it will ever carry is 30,000. What's the safety factor?", 3, "times", "90,000 ÷ 30,000.")
     L(C, "footbridge", "Can you design a footbridge?", 10, "🌁", "take a bridge from the crowd on its deck down to the soil under its feet.",
       [p, m1, m2, s, m3, m4, m5, m6, b, m7, m8],
-      [Ch("p1", "Which side of a sagging beam needs the best steel in tension?", ["The bottom", "The top", "The middle"], "It's stretched.", ["Squeezed.", "Neither."]),
+      [Ch("p1", "Which side of a sagging beam is being stretched, and needs the steel?", ["The bottom", "The top", "The middle"], "It gets longer, and concrete there would crack.", ["Squeezed.", "Neither."]),
        N("p2", "You halve the span of a beam that sags 24 mm. How many mm now?", 3, "mm", "8 times less."),
        Ch("p3", "The railing posts wobble sideways. The cheapest cure is…", ["a diagonal brace", "a heavier rail", "a second coat"], "Triangles again.", ["Still a rectangle.", "Looks nicer, wobbles the same."]),
        TF("p4", "Doubling the bridge's length with the same beams doubles the sag.", False, "8 times, for the same load."),
@@ -234,7 +234,7 @@ def island_case(C):
        Ch("p2", "The generator slows when the hospital switches on an X-ray machine because…", ["more current pushes back harder", "the machine sends its rays back", "the water knows it is needed less"], "More load, more push-back. Open the water gate wider.", ["They don't reach it.", "It needs more."]),
        N("p3", "A transformer 10 to 1 is fed 2,400 volts. How many volts come out?", 240, "volts", "A tenth."),
        Ch("p4", "You need to lift a fallen tree with your own strength. Best tool:", ["A long beam as a lever", "A thick rope, pulled straight up", "A heavy hammer and patience"], "A longer arm, a bigger force.", ["No gain at all.", "Not that way."]),
-       TF("p5", "If the water wheel gave 24,000 watts all day, it could never charge a battery at night.", False, "At night people use less, so there's power to spare for it."),
+       TF("p5", "A water wheel that runs all day and night can charge a battery at night.", True, "At night people use less, so there's power to spare for it."),
        N("p6", "12 lamps of 10 watts and a 1,380-watt pump. How many watts?", 1500, "watts", "120 + 1,380.")],
       ("engineer", "Facing any machine or problem, what two things do you follow first?", "Where the energy goes, and which forces act on each part."))
 

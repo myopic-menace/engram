@@ -8,7 +8,7 @@
   [hidden] { display: none !important; }
   .q { font-size: 20px; line-height: 1.35; min-height: 82px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
   .chips .e-chip { justify-content: center; padding: 8px 0; }
   .sure { transition: opacity .3s; }
   .off { opacity: .3; pointer-events: none; }
@@ -44,7 +44,7 @@
   ], i = 0, pick = null, got = [], $ = function (x) { return document.getElementById(x); }, B = document.querySelectorAll('[data-v]');
   function show() { $('n').textContent = (i + 1) + ' of ' + Q.length; $('q').textContent = Q[i][0]; pick = null; $('sure').classList.add('off'); B.forEach(function (b) { b.classList.remove('on'); }); }
   B.forEach(function (b) { b.onclick = function () { pick = +b.dataset.v; B.forEach(function (c) { c.classList.toggle('on', c === b); }); $('sure').classList.remove('off'); Engram.haptic('tap'); }; });
-  [50, 60, 70, 80, 90, 100].filter(function (p) { return p !== 80; }).forEach(function (p) {
+  [50, 60, 70, 80, 90, 100].forEach(function (p) {
     var c = document.createElement('button'); c.className = 'e-chip'; c.style.color = 'inherit'; c.style.font = 'inherit'; c.textContent = p + '%';
     c.onclick = function () { if (pick == null) return; got.push([pick === Q[i][1], p, i]); Engram.haptic('tick'); if (++i < Q.length) show(); else done(); }; $('chips').appendChild(c);
   });

@@ -21,13 +21,13 @@ def resonance(C):
     w.frame("But push **once every swing**, in time, and each push adds to the last. Soon they're flying, though you never pushed hard.", mg(hide("r", "k"), show("r2", "k2"), tx(t="…every time, in time")))
     w.frame("Matching something's natural frequency is called **resonance**. The soldiers' steps happened to match the bridge's.")
     q2 = Ch("out", "You push a swing at random moments, just as hard. What happens?", ["It never builds up much", "It builds up just the same", "It builds up even faster"], "Half your pushes work against it.", ["Only pushes in time add up.", "It's the timing that does it."])
-    d = Sc("damp", "A 700-ton pendulum", "A skyscraper with a huge hanging ball near the top that swings against the building's sway.")
+    d = Sc("damp", "A 660-ton pendulum", "A skyscraper with a huge hanging ball near the top that swings against the building's sway.")
     d.ground(224); d.path("b", rr(-40, -190, 80, 190, 5), "slate", x=170, y=222); d.path("c", "M0 0V36", "white", line=3, x=170, y=44); d.ball("m", 170, 94, 18, "amber"); d.arrow("w", 40, 90, 70, 0, "sky"); d.text("wt", 72, 76, "wind", 15, "sky"); d.text("t", 278, 100, "", 15, "amber")
     d.frame("Tall towers sway in the wind, and gusts can come in time with the sway.")
     d.frame("So Taipei 101 hangs a steel ball of **660 tons** near its top. When the tower leans one way, the ball lags behind and pulls it back.", mg({"b": {"rot": 4}, "c": {"x": 184, "rot": 14}, "m": {"x": 176}}, tx(t="pulls back")))
     d.frame("That takes the energy out and turns it to heat: **damping**. Your car's shock absorbers do it to the springs. Without them you'd bounce for a block after each bump.")
     q3 = Ch("shock", "A car keeps bouncing long after a bump. What's worn out?", ["The shock absorbers", "The springs themselves", "The rubber on its tires"], "Springs bounce. Shocks are what stops the bounce.", ["If they were gone, the car would sag.", "They only smooth small bumps."])
-    q4 = N("freq", "A footbridge bobs once every **half second**. How many times a second is that? People walk at about 2 steps a second, so engineers avoid this number.", 2, "per second", "Two half seconds in a second: 2 hertz.")
+    q4 = N("freq", "A footbridge bobs once every **half second**. How many times a second is that?", 2, "per second", "Two half seconds in a second: 2 hertz. People take about 2 steps a second, so engineers avoid this number.")
     rule = Z("rule", "Everything has a {{natural}} frequency. Small pushes {{in time}} build up a big swing: {{resonance}}. Damping drains it away.", ["maximum", "at random", "friction"], "It isn't how hard you push. It's when.")
     back = Ch("answer", "Why did the bridge fall under such light loads?", ["The steps kept time with its own bounce", "The steps were heavier than any wagon", "The steps wore through the wooden deck"], "Each step added a little more energy than the last bounce lost.", ["It had held much heavier things.", "It took minutes, not years."], label="Back to the bridge", review=False)
     L(C, "resonance", "How can marching knock down a bridge?", 9, "🪖", "say what resonance is, and how engineers calm things that shake.",
@@ -84,9 +84,9 @@ def thunder(C):
 
 
 def strings(C):
-    p = Sc("gtr", "Six strings, hundreds of notes", "A guitar neck with a finger pressing a string.")
+    p = Sc("gtr", "Six strings, four dozen notes", "A guitar neck with a finger pressing a string.")
     p.rect("n", 20, 90, 300, 80, "sand", r=6); p.path("f", "".join("M{} 90V170".format(x) for x in (60, 104, 144, 180, 212, 242, 268, 292)), "slate", line=3); p.path("s", "".join("M20 {0}H320".format(100 + 12 * k) for k in range(6)), "white", line=2); p.ball("fg", 162, 124, 10, "coral", o=0); p.text("t", 170, 210, "a guitar's neck", 16)
-    p.frame("A guitar has six strings, but it can play four dozen notes.")
+    p.frame("A guitar has only six strings, and nobody retunes it in the middle of a song.")
     p.frame("The player presses a string against the neck, and the note jumps **up**. What did the finger change?", mg(show("fg"), tx(t="press here: a higher note")))
     s = Sc("half", "Half the string", "A full string vibrating slowly and a half-length string vibrating twice as fast.")
     s.path("a", "M30 80Q170 30 310 80M30 80Q170 130 310 80", "sky", line=4); s.path("b", "M30 180Q100 145 170 180M30 180Q100 215 170 180", "mint", line=4, o=0); s.path("e", "M30 62V98M310 62V98M30 162V198", "white", line=4); s.path("e2", "M170 162V198", "coral", line=4, o=0); s.text("ta", 170, 34, "whole string: 110 a second", 15, "sky"); s.text("tb", 190, 186, "half: 220 a second", 15, "mint", anchor="start", o=0); s.text("t", 170, 236, "", 15, "amber")
@@ -186,7 +186,7 @@ def fiber(C):
     f = Sc("fib", "Down the thread", "Light zigzags along a glass fiber, bouncing off its edges even around a bend.")
     f.path("g", "M14 90H180Q280 90 300 190", "deep", line=44); f.path("z", "M14 90L60 74L110 106L160 74L206 100L236 92L258 124L286 136L280 168L312 200", "amber", line=4); f.text("t", 120, 160, "glass, thinner than a hair", 15); f.text("u", 120, 196, "", 15, "mint")
     f.frame("In a thin fiber, the light can only ever hit the sides at a grazing angle. So it bounces, and bounces, around every gentle bend.")
-    f.frame("The glass is so pure that if the sea were made of it, you'd see the bottom. After **50 miles**, a tenth of the light is still there. Then it gets a boost.", tx(u="50 miles between boosts"))
+    f.frame("The glass is so pure that if the sea were made of it, you'd see the bottom. After **30 miles**, a tenth of the light is still there. Every 50 miles or so it gets a boost.", tx(u="50 miles between boosts"))
     q4 = N("lag", "Light covers 200,000 km a second in fiber. How many thousandths of a second does it need for **{=k*200} km**?", "=k", "ms", "200 km for each thousandth of a second: {=k*200} ÷ 200 = {=k}.", vars={"k": [5, 10, 28]})
     s = Sc("send", "Writing with light", "Light on for 1 and off for 0; several colors at once in one fiber.")
     for i, (c, bits) in enumerate([("coral", "1011001"), ("mint", "1101011"), ("sky", "0110110")]): s.path("r%d" % i, "".join(rr(50 + 36 * k, 60 + 42 * i, 30, 24, 4) for k, v in enumerate(bits) if v == "1"), c, o=0 if i else None); s.path("e%d" % i, "".join(rr(50 + 36 * k, 60 + 42 * i, 30, 24, 4) for k, v in enumerate(bits) if v == "0"), "slate", o=0 if i else .35)

@@ -1197,7 +1197,14 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
 .sctag { position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 99px; font-size: 13.5px; font-weight: 500; color: var(--sk-ink); background: var(--sk-ok); } .sctag.mine { background: var(--sk-low, #FFB0C8); } .sctag[hidden] { display: none; }
 .sch { font-size: calc(22px * var(--ts, 1)); font-weight: 400; line-height: 1.25; margin: 0 0 14px; }
 .scdots { display: flex; justify-content: center; gap: 7px; margin: 2px 0 12px; } .scdots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(var(--sk-fg), .2); transition: background .3s; } .scdots i.on { background: var(--sk-a1); }
-.scw { min-height: 118px; } .scw .md { font-size: calc(18px * var(--ts, 1)); line-height: 1.5; } .scf { animation: dfFade .3s linear both; }
+.scw { min-height: 118px; }
+/* A phone on its side: the words sit beside the picture. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .step:has(.scn) { max-width: 980px; }
+  .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; }
+  .scn .scp { grid-row: 1 / 4; } .scn .scene svg { max-height: calc(100vh - 170px); } .scn .sch, .scn .scdots, .scn .scw { grid-column: 2; min-width: 0; }
+  .scn .sch { margin-bottom: 8px; } .scn .scdots { justify-content: flex-start; margin-bottom: 8px; } .scn .scw { min-height: 0; }
+} .scw .md { font-size: calc(18px * var(--ts, 1)); line-height: 1.5; } .scf { animation: dfFade .3s linear both; }
 .why { margin-top: 10px; } .why summary { color: var(--sk-a1); min-height: 40px; display: flex; align-items: center; cursor: pointer; list-style: none; font-weight: 500; } .why summary::-webkit-details-marker { display: none; } .why .md { font-size: calc(16px * var(--ts, 1)); color: var(--sk-soft); }
 .inrow { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; color: var(--sk-soft); font-size: 14.5px; } .inrow span { margin-right: 6px; } .inrow i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--sk-muted); } .inrow i.on { background: var(--sk-ok); border-color: var(--sk-ok); }
 .fbx[hidden] { display: none; }
@@ -1206,7 +1213,8 @@ html.lite #tabs, html.lite .frost { background: #141C30; } html.lite #scrim { ba
 .statgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sheet > h3, .sheet > p { margin-left: auto !important; margin-right: auto !important; } /* in line with what is under them in a wide window */
 #toast { width: max-content; max-width: calc(100vw - 40px); }
-#player.on:not(.out) ~ #toast, #player.on:not(.out) ~ #atoast { top: calc(var(--st) + 66px); bottom: auto; }
+#player.on:not(.out) ~ #atoast { top: calc(var(--st) + 66px); bottom: auto; }
+#player.on:not(.out) ~ #toast { top: calc(var(--st) + 8px); bottom: auto; } /* over the progress bar for a moment, never over the question */
 .dres .grow { min-width: 0; overflow-wrap: anywhere; } .dres .btn { flex: none; }
 .dres:has([data-knew]) { flex-wrap: wrap; } .dres:has([data-knew]) .grow { flex: 1 1 130px; }
 .dpair .opt { hyphens: auto; }

@@ -227,7 +227,7 @@
     function tog(key) { return '<button class="toggle' + (s[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!s[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     function act(name, icon, title, sub) { return '<button class="set" style="width:100%;text-align:left" data-act="' + name + '">' + ic(icon, 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>' + title + '</div><div>' + sub + '</div></div></button>'; }
     var diag = E.Bridge.call('diag') || {}, rest = upcomingRest();
-    var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
+    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Settings</h1></div>';
     // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
     html += '<div class="kicker">Look</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Open to</div></div>' + seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; }) + '</div>' +
@@ -293,7 +293,7 @@
   var nbQuery = '', nbFor = null; // what was searched for, and in which course
   VIEWS.notebook = function (cid) {
     var m = C()[cid];
-    if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Not found</h1></div>';
     if (nbFor !== cid) { nbFor = cid; nbQuery = ''; }
     return '<div' + h.accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"><h1 style="font-size:24px">Notebook</h1><div class="sub ellipsis">' + esc(m.title) + '</div></div></div>' +
       '<div class="search glass">' + ic('search', 20) + '<input type="search" placeholder="Search this course" value="' + esc(nbQuery) + '" autocomplete="off" autocapitalize="off"></div><div id="nb"><div class="muted center" style="padding:30px">Loading…</div></div></div>';

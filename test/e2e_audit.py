@@ -76,7 +76,7 @@ def undo_delete_after_refresh(pg):
 def unfinished_or_missing_cards_are_not_due(pg):
     d = deck(pg, [{'front': 'Fern', 'back': 'A plant'}, {'front': 'Moss', 'back': 'Small plant'}])
     assert pg.evaluate('d => Engram.dueCount(d)', d) == 2
-    pg.evaluate("d => { const c = Engram.courses()[d].cards; c[0].back = ''; Engram.state().srs[d + '|card|gone'] = { due: Engram.today(), new: 1 }; Engram.state().srs[d + '|card|gone2'] = { due: Engram.today(), new: 1, suspended: true }; Engram.go('review'); }", d)
+    pg.evaluate("d => { const c = Engram.courses()[d].cards; c[0].back = ''; for (const x of c) Object.assign(Engram.state().srs[d + '|card|' + x.id], { new: 0, s: 5, d: 5, last: '2026-01-02' }); Engram.state().srs[d + '|card|gone'] = { due: Engram.today(), new: 1 }; Engram.state().srs[d + '|card|gone2'] = { due: Engram.today(), new: 1, suspended: true }; Engram.go('review'); }", d)
     pg.wait_for_timeout(1200)  # numbers count up
     assert pg.evaluate('d => Engram.dueCount(d)', d) == 1
     assert pg.inner_text('#view .ring .val') == '1'
@@ -85,7 +85,7 @@ def unfinished_or_missing_cards_are_not_due(pg):
 
 @check
 def by_course_leaves_out_archived_and_removed(pg):
-    pg.evaluate('''([a, b]) => { const S = Engram.state(), t = Engram.today(); const add = (k, o) => S.srs[k] = Object.assign({ due: t, new: 1 }, o);
+    pg.evaluate('''([a, b]) => { const S = Engram.state(), t = Engram.today(); const add = (k, o) => S.srs[k] = Object.assign({ due: t, s: 5, d: 5, last: '2026-01-02' }, o);
       const L = Engram.courses(), ids = c => L[c].units[0].lessons[0].id;
       add(a + '|' + ids(a) + '|x1'); add(a + '|' + ids(a) + '|x2', { suspended: true, removed: t }); add(b + '|' + ids(b) + '|y1'); S.meta[b].archived = true; Engram.go('review'); }''', [BIO, CALC])
     pg.wait_for_timeout(300)

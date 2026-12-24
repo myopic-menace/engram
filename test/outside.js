@@ -35,9 +35,24 @@ check('a save with any one part missing or empty still opens every screen', asyn
   assert.deepEqual(bad, []);
 });
 check('leaving in the middle of a question and being closed keeps the place', async p => {
-  await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.maxIndex = 2; Engram.Player.rerender(); }); await p.waitForTimeout(300);
-  const at = await p.evaluate(() => { const c = Engram.Player._cur(), at = [c.lid, c.index]; Engram.leaving(); return at; }); await p.reload(); await p.waitForFunction('Engram.state && Engram.state()'); await go(p, 'today');
+  await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.maxIndex = 2; c.done = 2; Engram.Player.rerender(); }); await p.waitForTimeout(300);
+  const at = await p.evaluate(() => { const c = Engram.Player._cur(), at = [c.lesson.id, c.index]; Engram.leaving(); return at; }); await p.reload(); await p.waitForFunction('Engram.state && Engram.state()'); await go(p, 'today');
   const r = await p.evaluate(() => Engram.state().resume); assert(r && r.lid === at[0], 'the lesson is forgotten'); assert(/Resume/.test(await p.innerText('.view:not(.leave)')), 'Today does not offer to resume');
+});
+check('a half-done question keeps its numbers and what was typed, and the page behind is out of reach', async p => {
+  await p.evaluate(async () => { const C = Engram.courses(), c = 'ev.mathematics2'; for (const u of C[c].units) for (const l of u.lessons) { const x = await Engram.loadLesson(c, l.id), i = x.steps.findIndex(s => s.type === 'input' && s.vars && !s.pool && !s.math); if (i < 1) continue; await Engram.Player.startLesson(c, l.id, { fresh: true }); const q = Engram.Player._cur(); q.index = q.maxIndex = q.done = i; Engram.Player.rerender(); window._l = l.id; return; } });
+  const at = () => p.evaluate(() => { const c = Engram.Player._cur(); return [JSON.stringify(c.queue[c.index].step._vals), document.querySelector('#player input').value]; }); await p.fill('#player input', '12'); const a = await at(), l = await p.evaluate(() => { Engram.leaving(); return window._l; });
+  for (let i = 0; i < 3; i++) { await p.reload(); await p.waitForFunction('Engram.state && Engram.state()'); await p.evaluate(l => Engram.Player.startLesson('ev.mathematics2', l), l); await p.waitForSelector('#player input'); assert.deepEqual(await at(), a); await p.evaluate(() => Engram.leaving()); }
+  assert(await p.evaluate(() => document.querySelector('#app').hasAttribute('inert')), 'Tab reaches the page behind'); await p.click('#player [data-x]'); await p.waitForTimeout(400); assert(!await p.evaluate(() => document.querySelector('#app').hasAttribute('inert')), 'the page stays out of reach');
+});
+check('on its side and on a small phone with large text, the words of every picture are in sight', async p => {
+  const ls = await p.evaluate(() => Engram.courses()['ev.biology2'].units.flatMap(u => u.lessons.map(l => l.id))), bad = [];
+  for (const [w, h, ts] of [[852, 393, 1], [360, 640, 1.3]]) {
+    await p.setViewportSize({ width: w, height: h }); await p.evaluate(ts => { Engram.state().settings.textScale = ts; document.documentElement.style.setProperty('--ts', ts); }, ts);
+    for (const l of ls.filter((_, i) => i % 6 === 0)) { await p.waitForTimeout(1010); await p.evaluate(l => Engram.Player.startLesson('ev.biology2', l, { fresh: true }), l); await p.waitForTimeout(450);
+      for (let k = 0; k < 6; k++) { const r = await p.evaluate(() => { const e = document.querySelector('#player .scw'); return e && e.lastElementChild.getBoundingClientRect().bottom > document.querySelector('#player .pfoot').getBoundingClientRect().top + 8; }); if (r === null) break; if (r) bad.push(w + 'x' + h + ' ' + l + ' screen ' + (k + 1)); await p.click('#player .pfoot .btn'); await p.waitForTimeout(330); } }
+  }
+  assert.deepEqual(bad, []);
 });
 check('midnight passes while the app is open', async p => {
   await go(p, 'today'); const a = await p.textContent('.view:not(.leave) .sub'); await p.clock.setSystemTime(new Date(Date.now() + 864e5)); await p.evaluate(() => Engram.clock()); await p.waitForTimeout(300);
@@ -76,7 +91,18 @@ check('setting: new day starts', async p => { const d = () => p.evaluate(() => E
 check('setting: target recall', async p => { const due = async v => { await set(p, 'retention', v); return p.evaluate(() => EngramLogic.fsrs.interval(20, Engram.state().settings.retention)); }; const a = await due(.8), b = await due(.9), c = await due(.95); assert(a > b && b > c, [a, b, c]); await go(p, 'review'); assert(/95% recall/.test(await p.innerText('.view:not(.leave)'))); });
 check('setting: new items a day', async p => { for (const [v, first] of [[10, 10], [0, 45]]) { await set(p, 'newPerDay', v); const n = await p.evaluate(() => { const S = Engram.state(), t = Engram.today(); S.srs = {}; S.intro = {}; const id = Engram.Decks.create('n' + Math.random()); const m = Engram.courses()[id]; for (let i = 0; i < 45; i++) m.cards.push({ id: 'k' + i, front: 'f' + i, back: 'b' + i }); const l = Engram.courses()['ev.biology2'].units[0].lessons; return [id, t]; }); await p.evaluate(async ([id]) => { Engram.syncCards(id); }, n); const got = await p.evaluate(([id, t]) => Object.keys(Engram.state().srs).filter(k => k.startsWith(id) && Engram.state().srs[k].due <= t).length, n); if (v) assert(got <= first, 'a day gets ' + got + ' with a limit of ' + v); } });
 check('setting: reviews per session', async p => { await seed(p); for (const v of [10, 30]) { await set(p, 'reviewBatch', v); const n = await p.evaluate(async () => { const S = Engram.state(), t = Engram.today(); Object.values(S.srs).forEach(i => { i.due = t; }); await Engram.Player.startReview(null); await new Promise(r => setTimeout(r, 400)); const n = Engram.Player._cur().queue.length; while (Engram.back()) { } return n; }); assert.equal(n, v); } });
-check('setting: checkpoints', async p => { await set(p, 'checkpointEvery', 3); await lesson(p); const n = await p.evaluate(async () => { for (let i = 0; i < 40; i++) { if (document.querySelector('.cpwrap')) return i; const c = Engram.Player._cur(); if (!c) return -1; Engram.Player._advance ? Engram.Player._advance() : document.querySelector('#player .pfoot .btn').click(); await new Promise(r => setTimeout(r, 60)); const o = document.querySelector('#player .opt:not(.on)'); if (o && !document.querySelector('.fb.on')) { o.click(); } } return -2; }); assert(n > 0 || n === -2 && await p.evaluate(() => Engram.Player._cur().lesson.steps.some(s => s.checkpoint)), 'no checkpoint: ' + n); });
+check('setting: checkpoints', async p => {
+  const stopsAt = every => p.evaluate(async ([c, every]) => {
+    Engram.state().settings.checkpointEvery = every; let id;
+    for (const u of Engram.courses()[c].units) for (const l of u.lessons) if (!id) { const x = await Engram.loadLesson(c, l.id); if (!x.steps.some(s => s.checkpoint) && x.steps.length > 6) id = l.id; }
+    if (!id) return 'every lesson has its own';
+    await Engram.Player.startLesson(c, id, { fresh: true }); const q = Engram.Player._cur(), wait = ms => new Promise(r => setTimeout(r, ms));
+    const words = { id: 'w', type: 'text', md: 'Words.' }; q.queue.splice(0, 99, ...Array.from({ length: 8 }, (_, i) => Object.assign({}, q.queue[0], { src: words, step: words, key: 'w' + i }))); q.index = 0; Engram.Player.rerender();
+    for (let i = 0; i < 7; i++) { await wait(420); if (document.querySelector('.cpwrap')) return i; const b = document.querySelector('#player .pfoot .btn'); if (b) b.click(); }
+    return 0;
+  }, ['ev.mathematics2', every]);
+  assert.equal(await stopsAt(3), 3); assert.equal(await stopsAt(0), 0);
+});
 check('setting: daily reminder and its time', async p => { await press(p, '[data-act=remind]'); assert.deepEqual(await p.evaluate(() => [phone.reminder.on, phone.reminder.hour, phone.reminder.minute]), [true, 19, 0]); await p.evaluate(() => { const i = document.querySelector('.view:not(.leave) [data-remat]'); i.value = '07:45'; i.dispatchEvent(new Event('change', { bubbles: true })); }); await said(p, /7:45 am/); assert.deepEqual(await p.evaluate(() => [phone.reminder.hour, phone.reminder.minute]), [7, 45]); await press(p, '[data-act=remind]'); assert.equal(await p.evaluate(() => phone.reminder.on), false); });
 check('setting: automatic backup', async p => { const n = () => p.evaluate(async () => { const S = Engram.state(); S.progress['ev.biology2'] = {}; S.autoAt = S.autoMark = null; phone.calls.length = 0; await Engram.autoBackup(); return phone.asked('autoBackup').length; }); assert.equal(await n(), 1); await press(p, '[data-act=autobackup]'); assert.equal(await n(), 0); });
 

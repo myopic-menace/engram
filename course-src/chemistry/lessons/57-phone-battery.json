@@ -684,7 +684,7 @@
    "prompt": "A battery loses **20%** in **500** charges. At that pace, how many percent does it lose in **{=250*n}**?",
    "answer": "=10*n",
    "unit": "%",
-   "explain": "{=250*n} is {=n} halves of 500, 10% each.",
+   "explain": "Every 250 charges is half of 500, so it costs 10%. {=250*n} ÷ 250 × 10 = {=10*n}.",
    "vars": {
     "n": [
      1,

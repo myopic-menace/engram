@@ -220,9 +220,11 @@
      Back, Escape, a tap on the dimmed background, or a downward drag on the handle close it. */
   function sheetInert() {
     var top = sheetStack[sheetStack.length - 1];
-    ['#app', '#tabs', '#player', '#toast', '#atoast'].forEach(function (s) { var n = $(s); if (n) { if (top) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
+    var inLesson = $('#player.on:not(.out)'); // a lesson covers the page behind it as well
+    ['#app', '#tabs', '#player', '#toast', '#atoast'].forEach(function (s, i) { var n = $(s); if (n) { if (top || (inLesson && i < 2)) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
     sheetStack.forEach(function (s) { if (s === top) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
   }
+  ui.inert = sheetInert;
   function focusables(el) { return Array.prototype.filter.call(el.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'), function (n) { return !n.disabled && n.offsetParent !== null; }); }
   ui.sheet = function (html, onMount, opts) {
     var el = document.createElement('div'), center = !!(opts && opts.center);
@@ -509,11 +511,11 @@
     function section(fid, name, open) {
       var list = (byFolder[fid] || []).sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); });
       var h = '<div class="folder' + (open ? '' : ' closed') + '" data-folder="' + esc(fid) + '"><div class="folder-h"><button class="row grow" data-toggle="' + esc(fid) + '" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">' + esc(name) + '</span><span class="count">' + list.length + '</span></button>' +
-        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
+        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '" aria-label="Folder options">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
       if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty — move a course here from its ⋯ menu.</div>';
       list.forEach(function (id) {
         var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
-        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '">' + IC.more + '</button></div>';
+        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '" aria-label="Course options">' + IC.more + '</button></div>';
       });
       return h + '</div></div>';
     }
@@ -687,9 +689,9 @@
 
   VIEWS.course = function (cid) {
     var m = COURSES[cid];
-    if (!m) return '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Not found</h1></div>';
+    if (!m) return '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Not found</h1></div>';
     var pr = courseProgress(cid), nx = nextLesson(cid), p = S.progress[cid] || {}, due = dueCount(cid);
-    var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '">' + IC.more + '</button></div>';
+    var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '" aria-label="Course options">' + IC.more + '</button></div>';
     html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
       '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<p>' + MD.inline(m.description, m._base) + '</p>' : '') +
       '<div class="btnrow">' + (nx ? '<button class="btn primary" data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '">' + IC.play + (pr.done ? 'Continue' : 'Start') + '</button>' : '<button class="btn primary" disabled>' + IC.check + 'Complete</button>') +
@@ -809,7 +811,7 @@
     function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" aria-pressed="' + (st[key] === v) + '" class="' + (st[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
     function tog(key) { return '<button class="toggle' + (st[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!st[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
     var diag = Bridge.call('diag') || {};
-    var html = '<div class="hdr"><button class="iconbtn" data-back>' + IC.back + '</button><h1>Settings</h1></div>';
+    var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Settings</h1></div>';
     // Duskfall has one palette, so the accent picker is gone; the saved accent is kept untouched in settings.
     html += '<div class="kicker">Look</div><div class="glass card">' +
       '<div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div></div>';
