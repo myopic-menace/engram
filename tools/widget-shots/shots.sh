@@ -60,7 +60,14 @@ printf 'android_merged_manifest=%s\nandroid_resource_apk=%s\nandroid_custom_pack
 
 rm -f "$OUT"/*.png "$OUT/tree.txt"
 LOG=$WORK/maven.log
-if ! (cd "$HERE" && mvn -B -Dstage="$S" -Dshots.out="$OUT" test) > "$LOG" 2>&1; then
+draw() { (cd "$HERE" && mvn -B -Dstage="$S" -Dshots.out="$OUT" test) > "$LOG" 2>&1; }
+# Maven Central refusing a download says nothing about the widgets: wait and ask again, twice. Any other failure counts at once.
+ok=; for pause in 60 180 0; do
+  if draw; then ok=1; break; fi
+  grep -q 'Could not transfer artifact' "$LOG" && [ $pause -gt 0 ] || break
+  echo "Maven Central turned a download away, trying again in $pause s"; sleep $pause
+done
+if [ -z "$ok" ]; then
   grep -vE 'JAVA_TOOL|_JAVA_OPTIONS' "$LOG" | grep -E 'ERROR|Exception|Caused by' | head -30 >&2
   echo "✗ widget pictures failed, full log: $LOG" >&2; exit 1
 fi

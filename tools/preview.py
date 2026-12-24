@@ -179,6 +179,7 @@ def main():
         except Exception as e:
             print('✗', a, '—', e)
     socketserver.ThreadingTCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.request_queue_size = 128  # five is the default, and a page opening several files at once can be turned away
     with socketserver.ThreadingTCPServer(('127.0.0.1', port), H) as srv:
         url = 'http://localhost:%d' % port
         print('Engram preview running at', url, '(Ctrl+C to stop)')
