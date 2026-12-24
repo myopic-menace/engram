@@ -564,7 +564,7 @@
   }
   /* ---------- Typed math: "2x + 3" vs "3 + 2*x" ---------- */
   function splitEq(str) {
-    var t = String(str).replace(/\s+/g, ' ').trim();
+    var t = String(str).replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/\s+/g, ' ').trim();
     var m = /^(.*?)(<=|>=|=|<|>)(.*)$/.exec(t);
     if (!m) return null;
     return { l: m[1], op: m[2], r: m[3] };
@@ -573,6 +573,7 @@
   function mathEqual(a, b, opts) {
     opts = opts || {};
     a = String(a); b = String(b);
+    if (a === a.toLowerCase()) b = b.toLowerCase(); // a keyboard's capital X is the same x
     // an expression compared with "y = …" / "f(x) = …": compare the right-hand sides
     var ea = splitEq(a), eb = splitEq(b);
     if (ea && !eb && /^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*$/i.test(ea.l)) { a = ea.r; ea = null; }
@@ -611,6 +612,11 @@
     } catch (e) { return false; }
     function diff(eq) { var l = X.compileMath(eq.l), r = X.compileMath(eq.r); return function (env) { return l(env) - r(env); }; }
   }
+  /** False while a typed formula can't be read at all (a bracket left open), which says nothing about what the learner knows. */
+  function mathReadable(src) {
+    var e = splitEq(src);
+    try { (e ? [e.l, e.r] : [src]).forEach(function (side) { X.compileMath(side); }); return true; } catch (err) { return false; }
+  }
   /** Rough TeX for a typed expression, for the live preview. */
   function mathToTex(src) {
     var s = String(src).replace(/\*\*/g, '^').replace(/\s+/g, ' ').trim();
@@ -618,7 +624,8 @@
     s = s.replace(/sqrt\s*\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√\s*\(([^()]*)\)/g, '\\sqrt{$1}');
     s = s.replace(/\^\s*\(([^()]*)\)/g, '^{$1}').replace(/\^\s*(-?[0-9.]+|[a-zA-Z])/g, '^{$1}');
     s = s.replace(/\(([^()]*)\)\s*\/\s*\(([^()]*)\)/g, '\\frac{$1}{$2}');
-    s = s.replace(/([0-9a-zA-Z.]+|\\sqrt\{[^}]*\})\s*\/\s*([0-9a-zA-Z.]+)/g, '\\frac{$1}{$2}');
+    // only what is really divided goes under the line: 1/2x is counted as (1/2)·x, and must look it
+    s = s.replace(/([0-9a-zA-Z.]+|\\sqrt\{[^}]*\})\s*\/\s*(\d*\.?\d+(?![\d.])|pi\b|[a-zA-Z](?![a-zA-Z]))(?!\s*\^)/g, '\\frac{$1}{$2}');
     s = s.replace(/\*/g, ' \\cdot ').replace(/<=/g, '\\le ').replace(/>=/g, '\\ge ').replace(/\bpi\b/g, '\\pi ');
     s = s.replace(/\b(sin|cos|tan|ln|log|exp)\b/g, '\\$1 ');
     return s;
@@ -636,7 +643,7 @@
     fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, lookalikes: lookalikes, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
     migrateItem: migrateItem, isDue: isDue, dueKeys: dueKeys, shuffle: shuffle, seeded: seeded,
     variantCount: variantCount, resolveStep: resolveStep, fill: fill, fmtNum: fmtNum,
-    mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, unreadable: unreadable, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum
+    mathEqual: mathEqual, mathReadable: mathReadable, mathToTex: mathToTex, checkInput: checkInput, unreadable: unreadable, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum
   };
   root.EngramLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

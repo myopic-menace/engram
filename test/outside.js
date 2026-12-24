@@ -55,7 +55,7 @@ check('on its side and on a small phone with large text, the words of every pict
   assert.deepEqual(bad, []);
 });
 check('a quick second tap never skips a pause, an answer or the end of a lesson', async p => {
-  const twice = async sel => { const b = await p.locator(sel).last().boundingBox(); for (let i = 0; i < 2; i++) { await p.mouse.click(b.x + b.width / 2, b.y + b.height - 8); await p.waitForTimeout(40); } await p.waitForTimeout(200); };
+  const twice = async sel => { const b = await p.locator(sel).last().boundingBox(); await p.evaluate(([x, y]) => new Promise(f => { const tap = () => { const e = document.elementFromPoint(x, y); if (e) e.click(); }; tap(); setTimeout(() => { tap(); f(); }, 40); }), [b.x + b.width / 2, b.y + b.height - 8]); await p.waitForTimeout(200); };
   await p.evaluate(() => { Engram.state().settings.checkpointEvery = 3; }); await lesson(p); await p.waitForTimeout(350);
   await p.evaluate(() => { const c = Engram.Player._cur(), mk = k => ({ src: { type: 'text', md: 'Words ' + k, _key: 'w' + k }, step: { type: 'text', md: 'Words ' + k }, base: c.queue[0].base, cid: c.cid, lid: c.lesson.id }); c.lesson.steps.forEach(s => { delete s.checkpoint; }); c.queue = [1, 2, 3, 4, 5, 6].map(mk); c.index = c.maxIndex = 0; c.pool = null; c.sinceCp = 2; Engram.Player.rerender(); });
   await p.waitForTimeout(350); await twice('#player .pfoot .btn'); assert(await p.locator('#player .cpwrap').count(), 'the second tap pressed a button on the pause');
@@ -66,6 +66,20 @@ check('a quick second tap never skips a pause, an answer or the end of a lesson'
 check('an answer being written in your own words is kept on leaving', async p => {
   await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(), st = { type: 'explain', prompt: 'Why?', model: 'So.', _key: c.lesson.steps[2]._key }; c.queue[2] = Object.assign({}, c.queue[2], { src: st, step: st }); c.index = c.maxIndex = c.done = 2; Engram.Player.rerender(); });
   await p.fill('#player textarea', 'Because it does'); assert.equal(await p.evaluate(() => { Engram.leaving(); return Engram.state().resume.typed; }), 'Because it does');
+});
+check('a formula that can\'t be read yet is asked again, not graded', async p => {
+  await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(), st = { type: 'input', math: true, prompt: 'Double it', answer: '2x + 2', _key: c.lesson.steps[2]._key }; c.queue[2] = Object.assign({}, c.queue[2], { src: st, step: st }); c.index = c.maxIndex = c.done = 2; Engram.Player.rerender(); });
+  await p.fill('#player .mathin', '2(x+1'); await p.waitForTimeout(400); await p.click('#player .pfoot .btn'); await p.waitForTimeout(200); assert(!await p.evaluate(() => Engram.Player._cur().checking), 'graded a half-typed formula');
+  await p.fill('#player .mathin', '2(X+1)'); await p.click('#player .pfoot .btn'); await p.waitForTimeout(300); assert(!await p.locator('#player .fb .correct').count() && await p.locator('#player .fb .fbh').count(), 'the same formula was marked wrong');
+});
+check('after some reviews the rest are one tap away, then the lesson of the day', async p => {
+  await seed(p); const run = async () => { await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.queue.length - 1; const S = Engram.state(), k = [...new Set(c.queue.map(e => e.srsKey))]; k.forEach(x => { S.srs[x].due = EngramLogic.addDays(Engram.today(), 3); }); Engram.Player.buryCurrent(); }); };
+  await p.evaluate(() => { const S = Engram.state(), ks = Engram.dueKeys(); S.settings.reviewBatch = 10; ks.slice(14).forEach(k => { S.srs[k].due = EngramLogic.addDays(Engram.today(), 5); }); S.days[Engram.today()] = { lessons: 0, answered: 1, correct: 1, steps: 1, reviews: 0, ms: 0 }; return Engram.Player.startReview(null); }); await p.waitForFunction('Engram.Player._cur()');
+  assert.equal(await p.evaluate(() => Engram.Player._cur().queue.length), 10); await run();
+  const next = () => p.evaluate(() => { const c = Engram.Player._cur(); c.shownAt = 0; const b = document.querySelector('#player .pfoot .btn'); return b.textContent; });
+  if (!await p.locator('#player .done-wrap').count()) throw new Error('the review does not end');
+  assert.equal(await next(), 'Review 4 more'); await p.waitForTimeout(1000); await p.click('#player .pfoot .btn'); await p.waitForFunction('Engram.Player._cur() && Engram.Player._cur().queue.length === 4'); await run();
+  assert(/^(Next|Resume): /.test(await next()), 'no lesson offered: ' + await next());
 });
 check('midnight passes while the app is open', async p => {
   await go(p, 'today'); const a = await p.textContent('.view:not(.leave) .sub'); await p.clock.setSystemTime(new Date(Date.now() + 864e5)); await p.evaluate(() => Engram.clock()); await p.waitForTimeout(300);
@@ -101,7 +115,7 @@ check('setting: sounds and volume', async p => {
 });
 check('setting: daily lessons and focus minutes', async p => { await set(p, 'dailyLessons', 5); await set(p, 'focusMinutes', 30); await go(p, 'today'); assert(/0 of 5 lessons today/.test(await p.innerText('.view:not(.leave)'))); await go(p, 'stats'); assert(/goal 5 lessons and 30 focused min/.test(await p.innerText('.view:not(.leave)'))); });
 check('setting: new day starts', async p => { const d = () => p.evaluate(() => Engram.today()); const a = await d(); await set(p, 'dayStart', 4); assert.notEqual(await d(), a); await set(p, 'dayStart', 0); assert.equal(await d(), a); }, { clock: '2026-12-25T01:30:00' });
-check('setting: target recall', async p => { const due = async v => { await set(p, 'retention', v); return p.evaluate(() => EngramLogic.fsrs.interval(20, Engram.state().settings.retention)); }; const a = await due(.8), b = await due(.9), c = await due(.95); assert(a > b && b > c, [a, b, c]); await go(p, 'review'); assert(/95% recall/.test(await p.innerText('.view:not(.leave)'))); });
+check('setting: target recall', async p => { const due = async v => { await set(p, 'retention', v); return p.evaluate(() => EngramLogic.fsrs.interval(20, Engram.state().settings.retention)); }; const a = await due(.8), b = await due(.9), c = await due(.95); assert(a > b && b > c, [a, b, c]); await go(p, 'review'); assert(/remember 95%/.test(await p.innerText('.view:not(.leave)'))); });
 check('setting: new items a day', async p => { for (const [v, first] of [[10, 10], [0, 45]]) { await set(p, 'newPerDay', v); const n = await p.evaluate(() => { const S = Engram.state(), t = Engram.today(); S.srs = {}; S.intro = {}; const id = Engram.Decks.create('n' + Math.random()); const m = Engram.courses()[id]; for (let i = 0; i < 45; i++) m.cards.push({ id: 'k' + i, front: 'f' + i, back: 'b' + i }); const l = Engram.courses()['ev.biology2'].units[0].lessons; return [id, t]; }); await p.evaluate(async ([id]) => { Engram.syncCards(id); }, n); const got = await p.evaluate(([id, t]) => Object.keys(Engram.state().srs).filter(k => k.startsWith(id) && Engram.state().srs[k].due <= t).length, n); if (v) assert(got <= first, 'a day gets ' + got + ' with a limit of ' + v); } });
 check('setting: reviews per session', async p => { await seed(p); for (const v of [10, 30]) { await set(p, 'reviewBatch', v); const n = await p.evaluate(async () => { const S = Engram.state(), t = Engram.today(); Object.values(S.srs).forEach(i => { i.due = t; }); await Engram.Player.startReview(null); await new Promise(r => setTimeout(r, 400)); const n = Engram.Player._cur().queue.length; while (Engram.back()) { } return n; }); assert.equal(n, v); } });
 check('setting: checkpoints', async p => {

@@ -149,8 +149,11 @@ t('personal scheduler: fitting recovers a different learner', () => {
 });
 t('math answers', () => {
   const T = [['2x+3','3+2*x',1],['2x+3','2x+4',0],['x^2-1','(x-1)(x+1)',1],['3x^2+2','3x²+2',1],['x(x+1)','x^2+x',1],['2xy','2*x*y',1],['sin(x)^2+cos(x)^2','1',1],
-    ['y=2x+3','2x+3',1],['2y=4x+6','y=2x+3',1],['y=2x+3','y=2x+4',0],['e^x','exp(x)',1],['sqrt(x)','x^(1/2)',1],['2x','2y',0],['x+1','x+1+z',0],['2pi r','2*pi*r',1],['x<3','3>x',1],['x<3','x>3',0],['4/(2x)','2/x',1]];
+    ['y=2x+3','2x+3',1],['2y=4x+6','y=2x+3',1],['y=2x+3','y=2x+4',0],['e^x','exp(x)',1],['sqrt(x)','x^(1/2)',1],['2x','2y',0],['x+1','x+1+z',0],['2pi r','2*pi*r',1],['x<3','3>x',1],['x<3','x>3',0],['4/(2x)','2/x',1],['x^4+x/2','x⁴+½x',1],['x^10','x¹⁰',1],['x<=3','x ≤ 3',1],['x+1','X + 1',1]];
   T.forEach(([a, b, e]) => assert.equal(+L.mathEqual(a, b), e, a + ' vs ' + b));
+  assert.ok(L.mathReadable('3x^2 + 2')); assert.ok(L.mathReadable('y = 2x')); assert.ok(!L.mathReadable('2(x+1')); assert.ok(!L.mathReadable('3x +'));
+  // the preview shows what is counted
+  assert.equal(L.mathToTex('1/2x'), '\\frac{1}{2}x'); assert.equal(L.mathToTex('x/12'), '\\frac{x}{12}'); assert.equal(L.mathToTex('1/2^3'), '1/2^{3}'); assert.equal(L.mathToTex('(x+1)/(2x)'), '\\frac{x+1}{2x}');
   assert.ok(L.checkInput({ math: true, answer: '3x^2+2' }, '2 + 3x^2')); assert.ok(!L.checkInput({ math: true, answer: '3x^2+2' }, '3x^2'));
   assert.ok(L.checkInput({ math: true, answer: 12 }, '12')); assert.ok(!L.checkInput({ math: true, answer: '2x' }, 'garbage(('));
   assert.equal(L.matchMistake({ math: true, answer: '3x^2', mistakes: [{ answer: 'x^3', feedback: 'F' }] }, 'x³'), 'F');

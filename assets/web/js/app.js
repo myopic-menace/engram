@@ -264,7 +264,7 @@
   function fillAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('input[type=range]'), ui.fillRange); }
   document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
   document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
-  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function () { if (!fillQ) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
+  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function (ms) { if (!fillQ && ms.some(function (m) { return m.addedNodes.length && !m.target.ownerSVGElement; }) /* a moving picture redraws itself every frame */) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
   document.addEventListener('keydown', function (e) {
     var top = sheetStack[sheetStack.length - 1]; if (!top) return;
     if (e.key === 'Escape') { e.preventDefault(); ui.closeSheet(); return; }
@@ -360,7 +360,8 @@
     var at = document.activeElement, kept = !anim && at && old.contains(at) && at.matches(':focus-visible') ? focusables(old).indexOf(at) : -1, keptTag = at && at.tagName; // redrawn in place: the keyboard stays where it was
     var fn = VIEWS[route.name] || VIEWS.today;
     var html;
-    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; }
+    dueNow = {};
+    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; } finally { dueNow = null; }
     var v = document.createElement('div'); v.id = 'view';
     v.innerHTML = html;
     if (anim && !motionOff()) {
@@ -453,7 +454,13 @@
   E.inUse = inUse;
   /** What a review would really ask today. */
   E.dueKeys = function (cid) { return L.dueKeys(S.srs, E.today(), cid || null).filter(inUse()); };
-  function dueCount(cid) { return E.dueKeys(cid).length; }
+  /* A screen asks for the count of every course: while one is being drawn, all of them are counted once. */
+  var dueNow = null;
+  function dueCount(cid) {
+    if (!dueNow) return E.dueKeys(cid).length;
+    if (!dueNow.by) { dueNow.by = {}; dueNow.all = 0; E.dueKeys().forEach(function (k) { var c = k.split('|')[0]; dueNow.by[c] = (dueNow.by[c] || 0) + 1; dueNow.all++; }); }
+    return cid ? dueNow.by[cid] || 0 : dueNow.all;
+  }
   E.dueCount = dueCount;
 
   /* ================= Views ================= */

@@ -829,6 +829,7 @@
     draw();
     c.ready = function () { return inp.value.trim().length > 0; };
     c.check = function () {
+      if (!L.mathReadable(inp.value)) { E.ui.toast('That can\'t be read as a formula yet. Check for a missing bracket'); inp.focus(); return null; }
       inp.blur(); inp.disabled = true;
       var ok = L.checkInput(s, inp.value);
       inp.style.borderColor = ok ? 'var(--teal)' : 'var(--rose)';
@@ -1244,6 +1245,16 @@
   }
 
   /* ---------- Finish ---------- */
+  /** What comes after this, one tap away: the next lesson, the reviews still waiting, or the day's lesson. [label, go] or null. */
+  function goOn() {
+    var cid = cur.cid, mode = cur.mode, S = E.state(), t;
+    if (cur.kind === 'lesson') { t = E.nextLesson(cid); return t && ['Next: ' + t.lesson.title, function () { P.startLesson(cid, t.lesson.id); }]; }
+    if (cur.kind !== 'review' || cur.quick || !cur.queue.length) return null;
+    var more = E.dueCount(cid);
+    if (more) return ['Review ' + Math.min(more, S.settings.reviewBatch) + ' more', function () { P.startReview(cid, mode); }];
+    t = cid ? null : E.target();
+    return t && (E.day().lessons || 0) < S.settings.dailyLessons ? [(t.resume ? 'Resume: ' : 'Next: ') + t.lesson.title, function () { P.startLesson(t.cid, t.lesson.id); }] : null;
+  }
   function finish() {
     cur.finished = true;
     var S = E.state(), d = E.day(), acc = cur.answered ? cur.correct / cur.answered : 1;
@@ -1276,9 +1287,9 @@
     $('#player [data-lb]').style.visibility = 'hidden'; var fl0 = $('#player [data-flag]'); if (fl0) fl0.style.visibility = 'hidden';
     E.haptic('success');
     if (E.Fun) E.Fun.finished(cur, { prev: prevInfo, acc: acc });
-    var next = cur.kind === 'lesson' ? E.nextLesson(cur.cid) : null, cid = cur.cid;
+    var next = goOn();
     if (next) {
-      footer('Next: ' + next.lesson.title, true, function () { var c2 = cid, l2 = next.lesson.id; close(); P.startLesson(c2, l2); });
+      footer(next[0], true, function () { close(); next[1](); });
       var extra = document.createElement('button'); extra.className = 'btn ghost'; extra.textContent = 'Done for now';
       extra.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
       extra.onclick = function () { if (!tooSoon()) close(); };
