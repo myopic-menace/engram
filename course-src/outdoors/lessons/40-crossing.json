@@ -1,0 +1,433 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "river",
+   "type": "scene",
+   "title": "It was ankle deep this morning",
+   "alt": "A swollen stream with a hiker on the bank.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M6 180H84Q90 180 90 186V244Q90 250 84 250H6Q0 250 0 244V186Q0 180 6 180Z",
+     "color": "leaf"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M266 180H344Q350 180 350 186V244Q350 250 344 250H266Q260 250 260 244V186Q260 180 266 180Z",
+     "color": "leaf"
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M84 190Q130 176 176 190T266 188V260H84Z",
+     "color": "mint"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 46,
+     "y": 182,
+     "d": "M-1.1 -68.2H1.1Q16.5 -68.2 16.5 -52.8V-15.4Q16.5 0 1.1 0H-1.1Q-16.5 0 -16.5 -15.4V-52.8Q-16.5 -68.2 -1.1 -68.2Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 46,
+     "y": 96.2,
+     "r": 14.3,
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 110,
+     "y": 222,
+     "to": [
+      130,
+      0
+     ],
+     "color": "white",
+     "size": 6
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 176,
+     "y": 60,
+     "text": "4 PM, brown and loud",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You hopped across it on stones at eight. It has been a hot day, and the snow up high has melted all afternoon."
+    },
+    {
+     "md": "Now it's brown, loud, and over your knees. The car is on the other side. Dinner, too. What do you do?",
+     "set": {
+      "n": {
+       "text": "Cross or wait?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-high",
+   "type": "choice",
+   "prompt": "Why is the stream higher in the afternoon?",
+   "options": [
+    "The day's sun melted snow up high",
+    "Streams always rise in the evening",
+    "The wind pushed the water down"
+   ],
+   "answer": 0,
+   "explain": "By early morning it's often at its lowest.",
+   "feedback": [
+    null,
+    "Only when something feeds them.",
+    "Wind doesn't fill a stream."
+   ],
+   "pic": {
+    "scene": "river",
+    "frame": 0,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "A mountain stream was ankle deep at eight and is over the knee at four on a hot day. Why?"
+    }
+   ]
+  },
+  {
+   "id": "wait-q",
+   "type": "choice",
+   "prompt": "It's over your knees and fast. You have food and a jacket. What's the best plan?",
+   "options": [
+    "Camp here, cross at dawn",
+    "Cross now, before it gets dark",
+    "Tie a rope around your waist and go"
+   ],
+   "answer": 0,
+   "explain": "A cold night is uncomfortable. The river is deadly.",
+   "feedback": [
+    null,
+    "It's at its worst right now.",
+    "In fast water, a rope can hold you under."
+   ]
+  },
+  {
+   "id": "ford",
+   "type": "scene",
+   "title": "If you have to cross",
+   "alt": "Where and how to cross a stream: wide, shallow, facing upstream with a pole.",
+   "items": [
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 82Q50 86 90 108Q120 118 150 104Q200 74 260 74Q310 74 350 84V212Q310 218 260 214Q200 212 150 160Q120 142 90 150Q50 172 -10 176Z",
+     "color": "mint"
+    },
+    {
+     "id": "f",
+     "shape": "flow",
+     "x": 10,
+     "y": 128,
+     "to": [
+      66,
+      2
+     ],
+     "color": "white",
+     "size": 6
+    },
+    {
+     "id": "na",
+     "shape": "ball",
+     "x": 116,
+     "y": 130,
+     "r": 8,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 86,
+     "y": 206,
+     "text": "Narrow: deep, fast",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "wd",
+     "shape": "ball",
+     "x": 262,
+     "y": 146,
+     "r": 8,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 256,
+     "y": 238,
+     "text": "Wide: shallow",
+     "size": 14,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 236,
+     "y": 44,
+     "text": "Where is it slow?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "The narrow spot looks shortest, but all the water squeezes through there: **deep and fast**. Look for the **wide** place.",
+     "set": {
+      "na": {
+       "o": 1
+      },
+      "l1": {
+       "o": 1
+      },
+      "wd": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Water over your **knees** and moving fast can knock you down. Six inches of really fast water can do it. If in doubt, **don't**.",
+     "set": {
+      "n": {
+       "text": "Over the knee? No."
+      }
+     }
+    },
+    {
+     "md": "Going in: **unbuckle** your pack, shoes on, pole upstream. Face the current and shuffle sideways, one foot at a time.",
+     "set": {
+      "n": {
+       "text": "Unbuckle, face upstream"
+      }
+     }
+    },
+    {
+     "md": "If you fall: drop the pack, on your **back**, feet up and **downstream**, and work your way to the bank. Never stand up in fast water.",
+     "ask": "Why not stand up?",
+     "more": "A foot can wedge between rocks. The current then pushes you over and holds you under, even in water that's only waist deep.",
+     "set": {
+      "n": {
+       "text": "On your back, feet first"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spot",
+   "type": "choice",
+   "prompt": "Where do you cross?",
+   "options": [
+    "At a wide place with ripples",
+    "At the narrowest place",
+    "Just upstream of the waterfall"
+   ],
+   "answer": 0,
+   "explain": "Wide means shallow and slower.",
+   "feedback": [
+    null,
+    "Narrow means deep and fast.",
+    "If you slip there, there's no second chance."
+   ],
+   "pic": {
+    "scene": "ford",
+    "frame": 0,
+    "set": {
+     "l1": {
+      "o": 0
+     },
+     "l2": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "l1": {
+     "o": 1
+    },
+    "l2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "buckle",
+   "type": "choice",
+   "prompt": "Why unbuckle your pack?",
+   "options": [
+    "So you can get out of it if you fall",
+    "So that it floats and carries you across",
+    "So that it feels lighter on your hips"
+   ],
+   "answer": 0,
+   "explain": "A full pack can hold you face down.",
+   "feedback": [
+    null,
+    "Don't count on it.",
+    "It's heavier on the shoulders that way. That's worth it."
+   ]
+  },
+  {
+   "id": "cross",
+   "type": "order",
+   "prompt": "It's dawn and the water is at your shins. Put it in order.",
+   "items": [
+    "Find a wide, slow place",
+    "Look downstream for dangers",
+    "Unbuckle your pack, shoes on",
+    "Face upstream, pole in front",
+    "Move one foot at a time"
+   ],
+   "explain": "Then dry socks on the other side."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Over the {{knee}} and fast: don't. Cross where it's {{wide}}, pack {{unbuckled}}, facing {{upstream}}.",
+   "distractors": [
+    "narrow",
+    "tight"
+   ],
+   "explain": "And best of all in the morning."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Dinner is on the other side. Do you cross?",
+   "options": [
+    "No, not until it drops",
+    "Yes, dinner is waiting",
+    "Yes, but barefoot"
+   ],
+   "answer": 0,
+   "explain": "Tell the others by phone or whistle that you're fine.",
+   "feedback": [
+    null,
+    "It'll wait until breakfast.",
+    "Bare feet slip and get cut."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "fall",
+   "type": "choice",
+   "prompt": "You've been swept off your feet. How do you float?",
+   "options": [
+    "On your back, feet downstream",
+    "On your belly, head first",
+    "Standing, as soon as you touch the ground"
+   ],
+   "answer": 0,
+   "explain": "Your feet push you off the rocks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tree-water",
+   "type": "choice",
+   "prompt": "Ahead, a fallen tree lies across the river, water rushing through its branches. What's the danger?",
+   "options": [
+    "You get pinned against it under water",
+    "It might float away with you",
+    "Its bark is slippery"
+   ],
+   "answer": 0,
+   "explain": "They're called strainers. Swim hard away from them.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "after",
+   "type": "choice",
+   "prompt": "You're across, but wet to the hips. It's 45 degrees and windy. What's next?",
+   "options": [
+    "Dry clothes, and something sweet",
+    "Keep walking until you're dry",
+    "A rest on a cold rock in the wind"
+   ],
+   "answer": 0,
+   "explain": "You know where wet and windy leads.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "group",
+   "type": "choice",
+   "prompt": "Three of you have to cross. How is it safest?",
+   "options": [
+    "Together, holding on, strongest upstream",
+    "One after the other, as quickly as possible",
+    "All at once, side by side, and running"
+   ],
+   "answer": 0,
+   "explain": "Three people have six feet on the ground.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "night-camp",
+   "type": "choice",
+   "prompt": "You camp by the stream until morning. Where?",
+   "options": [
+    "Well above the water, up the bank",
+    "On the sandbar, because it's flat",
+    "Right at the edge, to watch the water"
+   ],
+   "answer": 0,
+   "explain": "It may rise more in the night.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tell",
+   "type": "choice",
+   "prompt": "You'll be twelve hours late. Someone at home has your plan. What will happen, and is it good?",
+   "options": [
+    "They call for help, and that's right",
+    "Nothing, since nobody would notice",
+    "They wait for a week to be quite sure"
+   ],
+   "answer": 0,
+   "explain": "Send a message if you can. That's what the plan is for.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

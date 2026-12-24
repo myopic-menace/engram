@@ -1,0 +1,549 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "goes",
+   "type": "scene",
+   "title": "It burns for a minute, then it dies",
+   "alt": "A small flame under a tightly packed pile of thick logs.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 170,
+     "y": 90,
+     "d": "M-76 -10H76Q85 -10 85 -1V1Q85 10 76 10H-76Q-85 10 -85 1V-1Q-85 -10 -76 -10Z",
+     "color": "sand"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 170,
+     "y": 112,
+     "d": "M-76 -10H76Q85 -10 85 -1V1Q85 10 76 10H-76Q-85 10 -85 1V-1Q-85 -10 -76 -10Z",
+     "color": "sand"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 170,
+     "y": 134,
+     "d": "M-76 -10H76Q85 -10 85 -1V1Q85 10 76 10H-76Q-85 10 -85 1V-1Q-85 -10 -76 -10Z",
+     "color": "sand"
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "x": 170,
+     "y": 156,
+     "d": "M-76 -10H76Q85 -10 85 -1V1Q85 10 76 10H-76Q-85 10 -85 1V-1Q-85 -10 -76 -10Z",
+     "color": "sand"
+    },
+    {
+     "id": "l4",
+     "shape": "path",
+     "x": 170,
+     "y": 178,
+     "d": "M-76 -10H76Q85 -10 85 -1V1Q85 10 76 10H-76Q-85 10 -85 1V-1Q-85 -10 -76 -10Z",
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 216,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 54,
+     "text": "Match number four",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Good wood, a fine lighter, and paper underneath. It flares up, and a minute later there's only smoke."
+    },
+    {
+     "md": "You add more wood. Now it doesn't even smoke. What is it missing?",
+     "set": {
+      "f": {
+       "o": 0
+      },
+      "n": {
+       "text": "Out again"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tri",
+   "type": "scene",
+   "title": "Heat, fuel, air",
+   "alt": "A triangle whose sides are heat, fuel and air, with a flame inside.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 206L170 44",
+     "color": "coral",
+     "line": 12
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 44L270 206",
+     "color": "sky",
+     "line": 12
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M270 206H70",
+     "color": "sand",
+     "line": 12
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 74,
+     "y": 116,
+     "text": "Heat",
+     "size": 16,
+     "color": "coral"
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 270,
+     "y": 116,
+     "text": "Air",
+     "size": 16,
+     "color": "sky"
+    },
+    {
+     "id": "ld",
+     "shape": "text",
+     "x": 170,
+     "y": 238,
+     "text": "Fuel",
+     "size": 16,
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 158,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 1.5
+    }
+   ],
+   "frames": [
+    {
+     "md": "A fire needs three things at once: **heat**, **fuel** and **air**. Take one away and it goes out."
+    },
+    {
+     "md": "Logs packed tight leave no room for **air**. That's your dead campfire.",
+     "set": {
+      "b": {
+       "o": 0.15
+      },
+      "lb": {
+       "o": 0.3
+      },
+      "f": {
+       "o": 0.12
+      }
+     }
+    },
+    {
+     "md": "Water takes away **heat**. A gap in the forest, cleared of leaves, takes away **fuel**.",
+     "set": {
+      "b": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "a": {
+       "o": 0.15
+      },
+      "la": {
+       "o": 0.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "choice",
+   "prompt": "Good dry wood, tightly stacked, and the fire suffocates. What's missing?",
+   "options": [
+    "Air",
+    "Heat",
+    "Fuel"
+   ],
+   "answer": 0,
+   "explain": "Lift the logs with a stick and watch it come back.",
+   "feedback": [
+    null,
+    "The flame was hot enough. It was choking.",
+    "There's plenty of it, too tightly packed."
+   ],
+   "pic": {
+    "scene": "tri",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "b": {
+     "o": 0.15
+    },
+    "lb": {
+     "o": 0.3
+    },
+    "f": {
+     "o": 0.12
+    }
+   }
+  },
+  {
+   "id": "log",
+   "type": "choice",
+   "prompt": "You hold a match to a log. Nothing happens. What's missing?",
+   "options": [
+    "Heat: a match can't warm a log",
+    "Fuel: a log is too little wood",
+    "Air: the log is in the way"
+   ],
+   "answer": 0,
+   "explain": "Climb from thin to thick.",
+   "feedback": [
+    null,
+    "There's more than enough.",
+    "It's surrounded by air."
+   ]
+  },
+  {
+   "id": "sizes",
+   "type": "scene",
+   "title": "Small to big",
+   "alt": "Tinder, kindling and logs side by side.",
+   "items": [
+    {
+     "id": "t",
+     "shape": "dots",
+     "color": "amber",
+     "r": 3,
+     "n": 26,
+     "max": 26,
+     "box": [
+      28,
+      110,
+      60,
+      50
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 58,
+     "y": 190,
+     "text": "Tinder",
+     "size": 15,
+     "color": "amber"
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 58,
+     "y": 210,
+     "text": "like hair",
+     "size": 13
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M134 96L142 166",
+     "color": "sand",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 96L158 166",
+     "color": "sand",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M166 96L174 166",
+     "color": "sand",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M182 96L190 166",
+     "color": "sand",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 164,
+     "y": 190,
+     "text": "Kindling",
+     "size": 15,
+     "o": 0,
+     "color": "sand"
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 164,
+     "y": 210,
+     "text": "pencil to thumb",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "g1",
+     "shape": "path",
+     "x": 276,
+     "y": 120,
+     "d": "M-37 -12H37Q48 -12 48 -1V1Q48 12 37 12H-37Q-48 12 -48 1V-1Q-48 -12 -37 -12Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 276,
+     "y": 150,
+     "d": "M-37 -12H37Q48 -12 48 -1V1Q48 12 37 12H-37Q-48 12 -48 1V-1Q-48 -12 -37 -12Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 276,
+     "y": 190,
+     "text": "Fuel wood",
+     "size": 15,
+     "o": 0,
+     "color": "sand"
+    },
+    {
+     "id": "d2",
+     "shape": "text",
+     "x": 276,
+     "y": 210,
+     "text": "like your wrist",
+     "size": 13,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A match can't heat a log. It can heat something as thin as **hair**: birch bark, dry grass, a cotton ball. That's **tinder**."
+    },
+    {
+     "md": "The tinder heats **kindling**, first like a pencil lead, then a pencil, then a thumb.",
+     "set": {
+      "k0": {
+       "o": 1
+      },
+      "k1": {
+       "o": 1
+      },
+      "k2": {
+       "o": 1
+      },
+      "k3": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Only that is hot enough for real **fuel wood**. Collect it all **before** you strike the match, twice as much as you think.",
+     "ask": "Why does thin wood light more easily?",
+     "more": "It has a lot of surface for very little inside. A thin stick heats through in seconds. In a log, the heat drains away into the middle, and the surface never gets hot enough.",
+     "set": {
+      "g1": {
+       "o": 1
+      },
+      "g2": {
+       "o": 1
+      },
+      "d": {
+       "o": 1
+      },
+      "d2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sizes-q",
+   "type": "order",
+   "prompt": "What burns first? Put them in order.",
+   "items": [
+    "Birch bark, fine as hair",
+    "Twigs like a pencil lead",
+    "Sticks like a thumb",
+    "Logs like a wrist"
+   ],
+   "explain": "Each step lights the next."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Fire needs heat, {{fuel}} and {{air}}. Go from {{tinder}} to kindling to logs.",
+   "distractors": [
+    "water",
+    "logs"
+   ],
+   "explain": "Three sides, three sizes."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Your fire smokes and dies. What do you do?",
+   "options": [
+    "Open up the stack and add thin wood",
+    "Add two of the biggest logs on top",
+    "Pour a little lighter fluid on it"
+   ],
+   "answer": 0,
+   "explain": "Air first, then easy fuel.",
+   "feedback": [
+    null,
+    "That takes the last air and the last heat.",
+    "Never. The flame jumps back to the bottle."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "blow",
+   "type": "choice",
+   "prompt": "Why does blowing gently at the base help?",
+   "options": [
+    "It brings air to the hot part",
+    "It cools down the smoke",
+    "It dries the matches"
+   ],
+   "answer": 0,
+   "explain": "Long and soft. Hard puffs cool it.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "lid",
+   "type": "choice",
+   "prompt": "A lid on a burning pan puts it out. Which side of the triangle is gone?",
+   "options": [
+    "Air",
+    "Fuel",
+    "Heat"
+   ],
+   "answer": 0,
+   "explain": "Same triangle, in the kitchen.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "You've collected a small armful of kindling. Enough?",
+   "options": [
+    "Collect twice that before you light it",
+    "Yes, you can always run and get more",
+    "Yes, if the logs are really large"
+   ],
+   "answer": 0,
+   "explain": "Fires die while people look for sticks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tinder",
+   "type": "choice",
+   "prompt": "Which one is the best tinder?",
+   "options": [
+    "A cotton ball with petroleum jelly",
+    "A thick green branch with all its leaves",
+    "A large flat piece of wet cardboard"
+   ],
+   "answer": 0,
+   "explain": "It burns for minutes, even in wind. A film can of them weighs nothing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dirt",
+   "type": "choice",
+   "prompt": "Why clear leaves from around the fire?",
+   "options": [
+    "To take away fuel it could spread to",
+    "To let more air in from every side",
+    "To make the camp look tidy and nice"
+   ],
+   "answer": 0,
+   "explain": "Ten feet across, down to bare soil.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "more-wood",
+   "type": "truefalse",
+   "prompt": "When a fire is dying, the best help is always a big log.",
+   "answer": false,
+   "explain": "It smothers what's left. Add thin, dry sticks and air.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

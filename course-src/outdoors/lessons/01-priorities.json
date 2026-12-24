@@ -1,0 +1,456 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hungry",
+   "type": "scene",
+   "title": "It's 4 PM. You're lost, and your stomach growls.",
+   "alt": "A person between trees with thoughts of food, water and shelter.",
+   "items": [
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 222H336Q340 222 340 226V248Q340 252 336 252H4Q0 252 0 248V226Q0 222 4 222Z",
+     "color": "leaf"
+    },
+    {
+     "id": "t1t",
+     "shape": "path",
+     "x": 46,
+     "y": 224,
+     "d": "M-3 -36H3Q6 -36 6 -33V-3Q6 0 3 0H-3Q-6 0 -6 -3V-33Q-6 -36 -3 -36Z",
+     "color": "sand"
+    },
+    {
+     "id": "t1l",
+     "shape": "path",
+     "x": 46,
+     "y": 224,
+     "d": "M0 -141.6L36 -84L21.6 -84L45.6 -31.2L-45.6 -31.2L-21.6 -84L-36 -84Z",
+     "color": "leaf"
+    },
+    {
+     "id": "t2t",
+     "shape": "path",
+     "x": 300,
+     "y": 224,
+     "d": "M-4 -42H4Q7 -42 7 -39V-3Q7 0 4 0H-4Q-7 0 -7 -3V-39Q-7 -42 -4 -42Z",
+     "color": "sand"
+    },
+    {
+     "id": "t2l",
+     "shape": "path",
+     "x": 300,
+     "y": 224,
+     "d": "M0 -165.2L42 -98L25.2 -98L53.2 -36.4L-53.2 -36.4L-25.2 -98L-42 -98Z",
+     "color": "leaf"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 170,
+     "y": 224,
+     "d": "M-1.1 -68.2H1.1Q16.5 -68.2 16.5 -52.8V-15.4Q16.5 0 1.1 0H-1.1Q-16.5 0 -16.5 -15.4V-52.8Q-16.5 -68.2 -1.1 -68.2Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 170,
+     "y": 138.2,
+     "r": 14.3,
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "Food? Water? Fire? Shelter?",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "You haven't eaten since breakfast. It's 45 degrees and drizzling. In two hours it'll be dark."
+    },
+    {
+     "md": "Berries, a stream, a pile of branches: you can only do one thing first. The loudest problem is hunger. Is it the most urgent?",
+     "set": {
+      "a": {
+       "text": "What comes first?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "threes",
+   "type": "scene",
+   "title": "The rule of threes",
+   "alt": "Four bars from short to long: air 3 minutes, shelter 3 hours, water 3 days, food 3 weeks.",
+   "items": [
+    {
+     "id": "ra",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 29H118Q126 29 126 37V51Q126 59 118 59H108Q100 59 100 51V37Q100 29 108 29Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "na",
+     "shape": "text",
+     "x": 88,
+     "y": 49,
+     "text": "Air",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "va",
+     "shape": "text",
+     "x": 134,
+     "y": 49,
+     "text": "3 minutes",
+     "size": 14,
+     "anchor": "start",
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "rb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 77H162Q170 77 170 85V99Q170 107 162 107H108Q100 107 100 99V85Q100 77 108 77Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "nb",
+     "shape": "text",
+     "x": 88,
+     "y": 97,
+     "text": "Shelter",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "vb",
+     "shape": "text",
+     "x": 178,
+     "y": 97,
+     "text": "3 hours",
+     "size": 14,
+     "anchor": "start",
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "rc",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 125H196Q204 125 204 133V147Q204 155 196 155H108Q100 155 100 147V133Q100 125 108 125Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "nc",
+     "shape": "text",
+     "x": 88,
+     "y": 145,
+     "text": "Water",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "vc",
+     "shape": "text",
+     "x": 212,
+     "y": 145,
+     "text": "3 days",
+     "size": 14,
+     "anchor": "start",
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "rd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M108 173H242Q250 173 250 181V195Q250 203 242 203H108Q100 203 100 195V181Q100 173 108 173Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "nd",
+     "shape": "text",
+     "x": 88,
+     "y": 193,
+     "text": "Food",
+     "size": 15,
+     "anchor": "end",
+     "o": 0
+    },
+    {
+     "id": "vd",
+     "shape": "text",
+     "x": 258,
+     "y": 193,
+     "text": "3 weeks",
+     "size": 14,
+     "anchor": "start",
+     "o": 0,
+     "color": "leaf"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Without **air** you have about 3 minutes. Choking, drowning and heavy bleeding come before everything else.",
+     "set": {
+      "ra": {
+       "o": 1
+      },
+      "na": {
+       "o": 1
+      },
+      "va": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Without **shelter** in bad weather, about 3 hours. Cold, rain and wind can kill you the same night.",
+     "set": {
+      "rb": {
+       "o": 1
+      },
+      "nb": {
+       "o": 1
+      },
+      "vb": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Without **water**, about 3 days, and less in the heat.",
+     "set": {
+      "rc": {
+       "o": 1
+      },
+      "nc": {
+       "o": 1
+      },
+      "vc": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Without **food**, about 3 weeks. Hunger is loud, but it can wait.",
+     "ask": "Are these exact?",
+     "more": "No. They're rough numbers to get the order right. In icy water, minutes count. In the desert, water moves up. The order is what you remember.",
+     "set": {
+      "rd": {
+       "o": 1
+      },
+      "nd": {
+       "o": 1
+      },
+      "vd": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "It's 45 degrees and raining. You're lost and hungry. What do you do first?",
+   "options": [
+    "Get out of the rain and wind",
+    "Look for berries while it's light",
+    "Look for a stream to drink from"
+   ],
+   "answer": 0,
+   "explain": "The cold can get you tonight. Hunger can't.",
+   "feedback": [
+    null,
+    "You have weeks for that, and wild berries can poison you.",
+    "You have about three days for water."
+   ],
+   "pic": {
+    "scene": "hungry",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put these in order of urgency.",
+   "items": [
+    "Heavy bleeding",
+    "Soaking wet in the wind",
+    "No water left",
+    "Nothing to eat"
+   ],
+   "explain": "Minutes, hours, days, weeks."
+  },
+  {
+   "id": "days",
+   "type": "input",
+   "prompt": "By the rule of threes, about how many days can you go without water?",
+   "answer": 3,
+   "explain": "About three, and fewer when it's hot.",
+   "unit": "days",
+   "mistakes": [
+    {
+     "answer": 21,
+     "feedback": "That's food: about three weeks."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "desert",
+   "type": "choice",
+   "prompt": "Same rule, but it's 105 degrees in the desert. What does “shelter” mean here?",
+   "options": [
+    "Shade",
+    "A fire",
+    "A windbreak"
+   ],
+   "answer": 0,
+   "explain": "Shelter is whatever keeps your body at the right temperature.",
+   "feedback": [
+    null,
+    "That's the last thing you need.",
+    "Wind isn't the problem in that heat."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "About 3 {{minutes}} without air, 3 {{hours}} without shelter, 3 {{days}} without water, 3 {{weeks}} without food.",
+   "distractors": [
+    "months"
+   ],
+   "explain": "Threes, in that order."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Two hours of light. How do you spend them?",
+   "options": [
+    "On a dry place for the night",
+    "On finding something to eat",
+    "On walking as far as you can"
+   ],
+   "answer": 0,
+   "explain": "Everything else waits until you're out of the weather.",
+   "feedback": [
+    null,
+    "An empty stomach is unpleasant, not dangerous.",
+    "That burns heat and gets you more lost."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "wet",
+   "type": "choice",
+   "prompt": "A friend falls into a cold creek and climbs out. What's urgent now?",
+   "options": [
+    "Getting them dry and out of the wind",
+    "Giving them a snack and letting them rest",
+    "Finding out how deep that creek really is"
+   ],
+   "answer": 0,
+   "explain": "Wet and windy is the fastest way to get cold.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "snack",
+   "type": "choice",
+   "prompt": "You have one granola bar and you're cold. Eat it or save it?",
+   "options": [
+    "Eat it, food is fuel for warmth",
+    "Save it for the third day",
+    "Bury it so bears can't smell it"
+   ],
+   "answer": 0,
+   "explain": "A cold body burns sugar to stay warm. You're not saving it from hunger.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "water-save",
+   "type": "choice",
+   "prompt": "It's hot and you have a quart of water. What's the best way to use it?",
+   "options": [
+    "Drink when thirsty and rest in the shade",
+    "Take one small sip an hour and keep walking",
+    "Save all of it until your mouth is really dry"
+   ],
+   "answer": 0,
+   "explain": "Water in the bottle doesn't cool you. Save your sweat instead.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "panic",
+   "type": "choice",
+   "prompt": "Which one of these uses up the first hour most often?",
+   "options": [
+    "Panic",
+    "Hunger",
+    "Animals"
+   ],
+   "answer": 0,
+   "explain": "People run, get soaked in sweat and end up farther away.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bleed",
+   "type": "choice",
+   "prompt": "Someone is bleeding hard, and it's starting to rain. Which first?",
+   "options": [
+    "Stop the bleeding",
+    "Put up the tarp",
+    "Boil some water"
+   ],
+   "answer": 0,
+   "explain": "That one is counted in minutes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "food-first",
+   "type": "truefalse",
+   "prompt": "On your first night lost, finding food is one of the top three jobs.",
+   "answer": false,
+   "explain": "Warm, dry and easy to find come first. Food can wait for weeks.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

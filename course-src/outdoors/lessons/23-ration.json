@@ -1,0 +1,563 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "half",
+   "type": "scene",
+   "title": "Half a bottle and a long way back",
+   "alt": "A half-full bottle and a trail through dry land.",
+   "items": [
+    {
+     "id": "sn",
+     "shape": "ball",
+     "x": 288,
+     "y": 46,
+     "r": 24,
+     "color": "amber"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 206H336Q340 206 340 210V252Q340 256 336 256H4Q0 256 0 252V210Q0 206 4 206Z",
+     "color": "sand"
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 90,
+     "y": 146,
+     "d": "M-11 -55H11Q25 -55 25 -41V41Q25 55 11 55H-11Q-25 55 -25 41V-41Q-25 -55 -11 -55Z",
+     "color": "slate",
+     "o": 0.5
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M78 150H102Q110 150 110 158V190Q110 198 102 198H78Q70 198 70 190V158Q70 150 78 150Z",
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 200,
+     "y": 120,
+     "text": "Half a quart, 5 miles",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's 90 degrees. You have half a quart left and five miles to go. Your mouth is dry."
+    },
+    {
+     "md": "Sip slowly and save the rest? Drink it now? People have been found dead with water still in their bottles.",
+     "set": {
+      "n": {
+       "text": "Sip or drink?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sweat",
+   "type": "scene",
+   "title": "Ration your sweat, not your water",
+   "alt": "Two paths: walking at noon loses a quart an hour, resting in shade loses much less.",
+   "items": [
+    {
+     "id": "ab",
+     "shape": "path",
+     "x": 90,
+     "y": 196,
+     "d": "M-1.2 -74.4H1.2Q18 -74.4 18 -57.6V-16.8Q18 0 1.2 0H-1.2Q-18 0 -18 -16.8V-57.6Q-18 -74.4 -1.2 -74.4Z",
+     "color": "coral"
+    },
+    {
+     "id": "ah",
+     "shape": "ball",
+     "x": 90,
+     "y": 102.4,
+     "r": 15.6,
+     "color": "sand"
+    },
+    {
+     "id": "s1",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5,
+     "n": 14,
+     "max": 14,
+     "box": [
+      56,
+      90,
+      70,
+      100
+     ]
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 90,
+     "y": 222,
+     "text": "Walking in the sun",
+     "size": 14
+    },
+    {
+     "id": "va",
+     "shape": "text",
+     "x": 90,
+     "y": 60,
+     "text": "A quart an hour",
+     "size": 15,
+     "color": "coral"
+    },
+    {
+     "id": "sh",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M202 74H300Q306 74 306 80V80Q306 86 300 86H202Q196 86 196 80V80Q196 74 202 74Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "bb",
+     "shape": "path",
+     "x": 250,
+     "y": 196,
+     "d": "M-1.2 -74.4H1.2Q18 -74.4 18 -57.6V-16.8Q18 0 1.2 0H-1.2Q-18 0 -18 -16.8V-57.6Q-18 -74.4 -1.2 -74.4Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "bh",
+     "shape": "ball",
+     "x": 250,
+     "y": 102.4,
+     "r": 15.6,
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "dots",
+     "color": "mint",
+     "r": 5,
+     "n": 0,
+     "max": 4,
+     "box": [
+      216,
+      100,
+      70,
+      90
+     ]
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 250,
+     "y": 222,
+     "text": "Resting in the shade",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "vb",
+     "shape": "text",
+     "x": 250,
+     "y": 60,
+     "text": "Far less",
+     "size": 15,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Walking in the heat you can sweat out a **quart an hour**. Sipping can't keep up with that."
+    },
+    {
+     "md": "Sit in the shade, and you lose only a fraction. Walk in the **evening** instead, and the same bottle takes you much farther.",
+     "set": {
+      "sh": {
+       "o": 1
+      },
+      "bh": {
+       "o": 1
+      },
+      "bb": {
+       "o": 1
+      },
+      "lb": {
+       "o": 1
+      },
+      "vb": {
+       "o": 1
+      },
+      "s2": {
+       "n": 3
+      }
+     }
+    },
+    {
+     "md": "So **drink when you're thirsty**. Water in your body keeps you thinking clearly. Water in the bottle doesn't."
+    },
+    {
+     "md": "Slow down, keep your shirt on, breathe through your nose, and don't eat dry, salty food: digesting it takes water.",
+     "ask": "What about cactus or urine?",
+     "more": "Neither helps. Most cactus juice makes you sick, and urine gives back the salt your body just got rid of. Seawater does the same, only worse."
+    }
+   ]
+  },
+  {
+   "id": "sip",
+   "type": "choice",
+   "prompt": "Your bottle is half full and you're very thirsty. What do you do?",
+   "options": [
+    "Drink, then rest in the shade",
+    "One tiny sip every hour",
+    "Wait until you feel dizzy"
+   ],
+   "answer": 0,
+   "explain": "Save sweat, not water.",
+   "feedback": [
+    null,
+    "You'd dry out with water on your back.",
+    "By then your judgment is gone."
+   ],
+   "pic": {
+    "scene": "sweat",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "sh": {
+     "o": 1
+    },
+    "bh": {
+     "o": 1
+    },
+    "bb": {
+     "o": 1
+    },
+    "lb": {
+     "o": 1
+    },
+    "vb": {
+     "o": 1
+    },
+    "s2": {
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "lose",
+   "type": "input",
+   "prompt": "You sweat **{=n} quarts** an hour and walk for {=h} hours. How many quarts do you lose?",
+   "answer": "=n*h",
+   "explain": "{=n} × {=h} = {=n*h}.",
+   "unit": "quarts",
+   "vars": {
+    "n": [
+     1,
+     1.5
+    ],
+    "h": [
+     2,
+     4
+    ]
+   },
+   "review": false
+  },
+  {
+   "id": "when",
+   "type": "choice",
+   "prompt": "It's noon. Five hot miles to go, and nobody is waiting. When do you walk?",
+   "options": [
+    "In the evening, when it's cooler",
+    "Now, to get it over with",
+    "Now, but at a run"
+   ],
+   "answer": 0,
+   "explain": "The same water takes you much farther.",
+   "feedback": [
+    null,
+    "You'd need several quarts for that.",
+    "Even more sweat, even less time."
+   ]
+  },
+  {
+   "id": "find",
+   "type": "scene",
+   "title": "Where water hides",
+   "alt": "A dry valley with green trees at its lowest bend.",
+   "items": [
+    {
+     "id": "hl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-20 260C-77 234.5 -32 114 -20 90C-8 66 37.5 86.5 60 100C82.5 113.5 110.5 165.6 130 180C149.5 194.4 172 197.5 190 196C208 194.5 224.5 187.4 250 170C275.5 152.6 343.5 66.5 360 80C376.5 93.5 417 233 360 260C303 287 37 285.5 -20 260Z",
+     "color": "sand"
+    },
+    {
+     "id": "at",
+     "shape": "path",
+     "x": 176,
+     "y": 194,
+     "d": "M-0.5 -21H0.5Q3.5 -21 3.5 -18V-3Q3.5 0 0.5 0H-0.5Q-3.5 0 -3.5 -3V-18Q-3.5 -21 -0.5 -21Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 176,
+     "y": 194,
+     "d": "M0 -82.6L21 -49L12.6 -49L26.6 -18.2L-26.6 -18.2L-12.6 -49L-21 -49Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "path",
+     "x": 204,
+     "y": 196,
+     "d": "M0 -18H0Q3 -18 3 -15V-3Q3 0 0 0H0Q-3 0 -3 -3V-15Q-3 -18 0 -18Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 204,
+     "y": 196,
+     "d": "M0 -70.8L18 -42L10.8 -42L22.8 -15.6L-22.8 -15.6L-10.8 -42L-18 -42Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M158 200Q186 212 214 200Q206 214 186 214T158 200Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "d",
+     "shape": "arrow",
+     "x": 84,
+     "y": 84,
+     "to": [
+      50,
+      60
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 200,
+     "y": 60,
+     "text": "Down",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Water goes **down**. Look at the bottoms of valleys and in the shade of rocks."
+    },
+    {
+     "md": "Bright **green** in dry land means roots have found it. So do buzzing insects, and birds flying low at dusk.",
+     "set": {
+      "al": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "bl": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "n": {
+       "text": "Green in the brown"
+      }
+     }
+    },
+    {
+     "md": "In a dry stream bed, dig on the **outside of a bend**, where the last water stood. Treat whatever you find.",
+     "set": {
+      "wt": {
+       "o": 1
+      },
+      "n": {
+       "text": "Dig at the bend"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "green",
+   "type": "choice",
+   "prompt": "You're looking at dry brown hills. Where do you search for water?",
+   "options": [
+    "At the green line in the valley",
+    "On the highest ridge",
+    "In the middle of the flat sand"
+   ],
+   "answer": 0,
+   "explain": "Plants with leaves have found it.",
+   "feedback": [
+    null,
+    "Water leaves the high places first.",
+    "It sinks away or dries there."
+   ],
+   "pic": {
+    "scene": "find",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "al": {
+     "o": 1
+    },
+    "at": {
+     "o": 1
+    },
+    "bl": {
+     "o": 1
+    },
+    "bt": {
+     "o": 1
+    },
+    "n": {
+     "text": "Green in the brown"
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Ration your {{sweat}}, not your water. {{Drink}} when you're thirsty, and walk when it's {{cool}}.",
+   "distractors": [
+    "food",
+    "hot"
+   ],
+   "explain": "Water works inside you."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "Half a quart, five miles, 90 degrees. The plan?",
+   "options": [
+    "Shade now, walk in the evening",
+    "Sip and walk through the noon heat",
+    "Leave the bottle for the way back"
+   ],
+   "answer": 0,
+   "explain": "And the next time: carry more, and turn around when half is gone.",
+   "feedback": [
+    null,
+    "That's the one that kills people.",
+    "You're on the way back."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "plan",
+   "type": "choice",
+   "prompt": "About how much water do you pack for a hot day hike?",
+   "options": [
+    "About a quart for every two hours or less",
+    "One small bottle, which lasts for the whole day",
+    "None at all, if there's a creek on the map"
+   ],
+   "answer": 0,
+   "explain": "Half a quart an hour is a usual start, more in heat. Creeks on maps can be dry.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "shirt",
+   "type": "choice",
+   "prompt": "Why keep your shirt on in the hot sun?",
+   "options": [
+    "It slows down how fast sweat is lost",
+    "It hides you from the biting insects",
+    "It makes you sweat a good deal more"
+   ],
+   "answer": 0,
+   "explain": "Loose and light. That's how desert peoples dress.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cactus",
+   "type": "choice",
+   "prompt": "In films they cut open a cactus and drink. Good idea?",
+   "options": [
+    "No, most make you vomit",
+    "Yes, they're full of clean water",
+    "Yes, if you boil it"
+   ],
+   "answer": 0,
+   "explain": "Vomiting costs you more water than you got.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dizzy",
+   "type": "choice",
+   "prompt": "Dark urine, headache, dizzy when you stand. What is it?",
+   "options": [
+    "You're short of water",
+    "You've had too much",
+    "You need more sun"
+   ],
+   "answer": 0,
+   "explain": "Rest in the shade and drink.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "turn-half",
+   "type": "choice",
+   "prompt": "On a hike without water on the way, when do you turn around?",
+   "options": [
+    "Before half your water is gone",
+    "When the bottle is empty",
+    "When you see the top"
+   ],
+   "answer": 0,
+   "explain": "The way back is as long and often hotter.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "urine",
+   "type": "truefalse",
+   "prompt": "Drinking your urine helps when there's nothing else.",
+   "answer": false,
+   "explain": "It puts the salt right back into you.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

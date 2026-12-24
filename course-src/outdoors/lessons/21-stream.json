@@ -1,0 +1,432 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "clear",
+   "type": "scene",
+   "title": "The clearest stream you've ever seen",
+   "alt": "A clear mountain stream with a cup beside it.",
+   "items": [
+    {
+     "id": "bk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-20 260C-77 246.5 -35 186.5 -20 170C-5 153.5 47 150 80 150C113 150 158 171.5 200 170C242 168.5 336 126.5 360 140C384 153.5 417 242 360 260C303 278 37 273.5 -20 260Z",
+     "color": "slate"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-10 196Q90 176 190 196T350 186V226Q250 240 170 224T-10 232Z",
+     "color": "mint"
+    },
+    {
+     "id": "cp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M246 118H290L282 160H254Z",
+     "color": "white"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 130,
+     "y": 80,
+     "text": "Cold, clear, no smell",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "It runs over clean stones, ice cold. You can see every pebble. Your bottle is empty."
+    },
+    {
+     "md": "Three days later, you can't get off the toilet. What was in it?",
+     "set": {
+      "n": {
+       "text": "What was in it?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "germs",
+   "type": "scene",
+   "title": "Too small to see",
+   "alt": "A magnified drop of clear water with parasites, bacteria and viruses.",
+   "items": [
+    {
+     "id": "dr",
+     "shape": "ball",
+     "x": 170,
+     "y": 128,
+     "r": 100,
+     "color": "sky",
+     "o": 0.28
+    },
+    {
+     "id": "p1",
+     "shape": "ball",
+     "x": 128,
+     "y": 96,
+     "r": 17,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "p2",
+     "shape": "ball",
+     "x": 214,
+     "y": 158,
+     "r": 17,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "dots",
+     "color": "coral",
+     "r": 6,
+     "n": 0,
+     "max": 12,
+     "box": [
+      104,
+      80,
+      130,
+      100
+     ]
+    },
+    {
+     "id": "v",
+     "shape": "dots",
+     "color": "lav",
+     "r": 2.5,
+     "n": 0,
+     "max": 22,
+     "box": [
+      100,
+      70,
+      140,
+      110
+     ]
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 248,
+     "text": "One clear drop",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Upstream, a deer or a hiker used the bathroom. What they left behind is far too small to see."
+    },
+    {
+     "md": "**Parasites** like Giardia are the biggest: a hundredth of a millimeter. They're common in clear mountain water.",
+     "set": {
+      "p1": {
+       "o": 1
+      },
+      "p2": {
+       "o": 1
+      },
+      "n": {
+       "text": "Parasites",
+       "x": 170
+      }
+     }
+    },
+    {
+     "md": "**Bacteria** are ten times smaller. **Viruses** are smaller still, and come mostly from people.",
+     "set": {
+      "b": {
+       "n": 12
+      },
+      "v": {
+       "n": 22
+      },
+      "n": {
+       "text": "Parasites, bacteria, viruses"
+      }
+     }
+    },
+    {
+     "md": "Clear, cold and running fast tells you **nothing** about any of them. So treat all of it.",
+     "ask": "Why didn't they get sick right away?",
+     "more": "Giardia takes one to two weeks to show up, so people often blame yesterday's dinner. Others act within hours or days."
+    }
+   ]
+  },
+  {
+   "id": "clear-q",
+   "type": "choice",
+   "prompt": "The water is crystal clear and moving fast. What does that tell you about germs?",
+   "options": [
+    "Nothing",
+    "There are only a few",
+    "The current washed them away"
+   ],
+   "answer": 0,
+   "explain": "You can't see them, smell them or taste them.",
+   "feedback": [
+    null,
+    "One sick beaver upstream is enough.",
+    "It brings new ones all the time."
+   ],
+   "pic": {
+    "scene": "germs",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "p1": {
+     "o": 1
+    },
+    "p2": {
+     "o": 1
+    },
+    "b": {
+     "n": 12
+    },
+    "v": {
+     "n": 22
+    }
+   }
+  },
+  {
+   "id": "boil",
+   "type": "scene",
+   "title": "Boil it",
+   "alt": "A pot with bubbles over a flame and a clock showing one minute.",
+   "items": [
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 96H240V176Q240 196 220 196H120Q100 196 100 176Z",
+     "color": "slate"
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M118 116H222Q232 116 232 126V178Q232 188 222 188H118Q108 188 108 178V126Q108 116 118 116Z",
+     "color": "mint"
+    },
+    {
+     "id": "bu",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 18,
+     "max": 18,
+     "box": [
+      116,
+      122,
+      108,
+      60
+     ]
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 170,
+     "y": 228,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "Rolling boil: 1 minute",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The surest way: bring it to a **rolling boil** for **1 minute**. That kills parasites, bacteria and viruses."
+    },
+    {
+     "md": "High in the mountains water boils at a lower temperature. Above 6,500 feet, boil it for **3 minutes**.",
+     "set": {
+      "n": {
+       "text": "Over 6,500 feet: 3 minutes"
+      }
+     }
+    },
+    {
+     "md": "Cloudy water? Let it settle and pour it through a cloth first. Then boil it."
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "type": "input",
+   "prompt": "You're at 3,000 feet. How many minutes of rolling boil?",
+   "answer": 1,
+   "explain": "One minute is enough up to 6,500 feet.",
+   "unit": "minute",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "That's for higher than 6,500 feet."
+    }
+   ]
+  },
+  {
+   "id": "high",
+   "type": "choice",
+   "prompt": "Why boil it longer high in the mountains?",
+   "options": [
+    "Water boils at a lower temperature there",
+    "There are more germs in the thin air up there",
+    "The flame up there has less air to burn with"
+   ],
+   "answer": 0,
+   "explain": "Boiling there is less hot, so it needs more time.",
+   "feedback": [
+    null,
+    "The air doesn't put germs in the water.",
+    "That slows the cooking, but boiling is boiling."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Muddy pond, one pot. What's the order?",
+   "items": [
+    "Let the mud settle",
+    "Pour it through a cloth",
+    "Bring it to a rolling boil",
+    "Keep it boiling for a minute",
+    "Let it cool with the lid on"
+   ],
+   "explain": "The cloth takes out mud, not germs."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Clear isn't {{clean}}. Boil for {{1}} minute, or {{3}} minutes over 6,500 feet.",
+   "distractors": [
+    "cold",
+    "10"
+   ],
+   "explain": "Treat all of it."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The clearest stream you've ever seen. Drink?",
+   "options": [
+    "Only after treating it",
+    "Yes, as long as it's ice cold",
+    "Yes, if it's from near the middle"
+   ],
+   "answer": 0,
+   "explain": "Two weeks of cramps aren't worth saving five minutes.",
+   "feedback": [
+    null,
+    "Cold keeps germs alive.",
+    "They're in the middle, too."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "cloth",
+   "type": "choice",
+   "prompt": "You pour stream water through a clean T-shirt. Safe to drink?",
+   "options": [
+    "No, germs go right through",
+    "Yes, if it comes out clear",
+    "Yes, after doing it twice"
+   ],
+   "answer": 0,
+   "explain": "Germs are far smaller than the gaps in cloth.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "snow",
+   "type": "choice",
+   "prompt": "Is fresh snow safe to drink once it's melted?",
+   "options": [
+    "Boil it if you can, and don't eat it cold",
+    "Yes, always, since fresh snow is perfectly pure",
+    "No, never, not even after you've boiled it"
+   ],
+   "answer": 0,
+   "explain": "Eating snow cools you from the inside. Melt it first.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "source",
+   "type": "choice",
+   "prompt": "You can choose. Where do you fill the bottle?",
+   "options": [
+    "Upstream of camps and animals",
+    "Right below the cow pasture",
+    "From a still, green pool"
+   ],
+   "answer": 0,
+   "explain": "And treat it anyway. You're just giving your filter less work.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dead",
+   "type": "choice",
+   "prompt": "There's a dead elk lying in the creek, just upstream. What do you do?",
+   "options": [
+    "Go upstream of it or find another source",
+    "Boil it a little longer than usual",
+    "Take water from the other bank"
+   ],
+   "answer": 0,
+   "explain": "Start with the best water you can find.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dishes",
+   "type": "choice",
+   "prompt": "You wash your cup in the stream and then drink boiled water from it. What did you do?",
+   "options": [
+    "Put germs back in",
+    "Cooled the water faster",
+    "Made the cup cleaner"
+   ],
+   "answer": 0,
+   "explain": "Use treated water for brushing your teeth, too.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fast",
+   "type": "truefalse",
+   "prompt": "Water that runs over stones for a hundred feet cleans itself.",
+   "answer": false,
+   "explain": "An old saying, and it's wrong.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

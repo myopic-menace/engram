@@ -1,0 +1,436 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "carrot",
+   "type": "scene",
+   "title": "It smells like a carrot. It looks like a carrot.",
+   "alt": "Two nearly identical white-flowered plants.",
+   "items": [
+    {
+     "id": "sa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M96 220V110M96 150L70 124M96 160L122 134",
+     "color": "leaf",
+     "line": 5
+    },
+    {
+     "id": "sb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M244 220V110M244 150L218 124M244 160L270 134",
+     "color": "leaf",
+     "line": 5
+    },
+    {
+     "id": "fa",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 18,
+     "max": 18,
+     "box": [
+      56,
+      74,
+      80,
+      44
+     ]
+    },
+    {
+     "id": "fb",
+     "shape": "dots",
+     "color": "white",
+     "r": 5,
+     "n": 18,
+     "max": 18,
+     "box": [
+      204,
+      74,
+      80,
+      44
+     ]
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 96,
+     "y": 244,
+     "text": "?",
+     "size": 15
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 244,
+     "y": 244,
+     "text": "?",
+     "size": 15
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 40,
+     "text": "Which one is dinner?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Lacy leaves, a flat white bunch of flowers. One is wild carrot. The other killed Socrates."
+    },
+    {
+     "md": "Poison **hemlock** and wild carrot can grow side by side. A few bites of the wrong one can stop your breathing.",
+     "set": {
+      "la": {
+       "text": "Wild carrot"
+      },
+      "lb": {
+       "text": "Hemlock"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "myths",
+   "type": "scene",
+   "title": "Four rules that kill",
+   "alt": "Four sayings about safe wild food, crossed out one by one.",
+   "items": [
+    {
+     "id": "r0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 45H290",
+     "color": "deep",
+     "line": 40
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 97H290",
+     "color": "deep",
+     "line": 40
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 149H290",
+     "color": "deep",
+     "line": 40
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 201H290",
+     "color": "deep",
+     "line": 40
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 156,
+     "y": 50,
+     "text": "“Animals eat it, so I can”",
+     "size": 14
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 156,
+     "y": 102,
+     "text": "“Poison tastes bitter”",
+     "size": 14
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 156,
+     "y": 154,
+     "text": "“Cooking makes it safe”",
+     "size": 14
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 156,
+     "y": 206,
+     "text": "“Try a little and wait”",
+     "size": 14
+    },
+    {
+     "id": "x0",
+     "shape": "path",
+     "x": 288,
+     "y": 45,
+     "d": "M-9 -9L9 9M-9 9L9 -9",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x1",
+     "shape": "path",
+     "x": 288,
+     "y": 97,
+     "d": "M-9 -9L9 9M-9 9L9 -9",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x2",
+     "shape": "path",
+     "x": 288,
+     "y": 149,
+     "d": "M-9 -9L9 9M-9 9L9 -9",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "x3",
+     "shape": "path",
+     "x": 288,
+     "y": 201,
+     "d": "M-9 -9L9 9M-9 9L9 -9",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Animals** eat things that would kill you. Squirrels eat mushrooms that kill people.",
+     "set": {
+      "x0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Taste** tells you nothing. People who survived death caps said that they were delicious.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Cooking** doesn't destroy those poisons.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Trying a little** isn't a test. Death caps make you ill after 6 to 12 hours, then you feel better, and then your liver fails.",
+     "ask": "What about the “universal edibility test”?",
+     "more": "It's an old army method: touch it, taste it, wait hours, eat a little more. Some plants and mushrooms are deadly in the amount it has you swallow, and it takes a whole day per plant. You can last weeks without food. Don't gamble.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "deer",
+   "type": "choice",
+   "prompt": "You watch a deer eat red berries. Can you eat them?",
+   "options": [
+    "No, animals can eat things you can't",
+    "Yes, deer are mammals like us",
+    "Yes, if the deer looks fine later"
+   ],
+   "answer": 0,
+   "explain": "Their gut handles poisons that ours can't.",
+   "feedback": [
+    null,
+    "Their stomachs work very differently.",
+    "It will be fine. You might not."
+   ],
+   "pic": {
+    "scene": "myths",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "x0": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "sure",
+   "type": "choice",
+   "prompt": "You're about 95% sure it's a wild onion. What do you do?",
+   "options": [
+    "Leave it",
+    "Eat only half of it",
+    "Cook it well, then eat it"
+   ],
+   "answer": 0,
+   "explain": "Death camas looks like a wild onion, too. 95% means one in twenty goes wrong.",
+   "feedback": [
+    null,
+    "Half can be enough.",
+    "Heat doesn't help against it."
+   ]
+  },
+  {
+   "id": "why-not",
+   "type": "choice",
+   "prompt": "You're lost, without food, for one or two days. Why not eat plants?",
+   "options": [
+    "Hunger can't kill you in that time, plants can",
+    "Plants never have any energy in them for a person",
+    "Rangers might fine you for picking plants there"
+   ],
+   "answer": 0,
+   "explain": "Food is weeks away on the list.",
+   "feedback": [
+    null,
+    "Some do. That's not worth the risk here.",
+    "That's the least of your worries."
+   ]
+  },
+  {
+   "id": "ate",
+   "type": "order",
+   "prompt": "Someone ate an unknown mushroom an hour ago and feels fine. What do you do, in order?",
+   "items": [
+    "Stop everyone from eating more",
+    "Call Poison Control, 1-800-222-1222",
+    "Keep a piece of it to show",
+    "Go to the hospital if they tell you to"
+   ],
+   "explain": "Don't wait for symptoms. With death caps they come too late."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Only eat what you can name with {{100}}% certainty. {{Taste}}, {{cooking}} and watching animals prove nothing.",
+   "distractors": [
+    "90",
+    "Books"
+   ],
+   "explain": "When in doubt, leave it out."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It smells like a carrot. Is that enough?",
+   "options": [
+    "No, not for anything you'd swallow",
+    "Yes, since hemlock has no smell at all",
+    "Yes, as long as the root is orange"
+   ],
+   "answer": 0,
+   "explain": "Smell is one clue of many. Learn it from someone local, in person.",
+   "feedback": [
+    null,
+    "It has one, and people have mistaken it.",
+    "Wild carrot's root is white."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "app",
+   "type": "choice",
+   "prompt": "A phone app says “edible, 92%”. Do you eat it?",
+   "options": [
+    "No, apps get it wrong too often",
+    "Yes, over 90% is about as good as it gets",
+    "Yes, if a second app says the same"
+   ],
+   "answer": 0,
+   "explain": "In one study, apps recognized poisonous plants far too rarely.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "learn",
+   "type": "choice",
+   "prompt": "How do people learn to forage safely?",
+   "options": [
+    "With an expert, a few plants at a time",
+    "By tasting many different ones",
+    "From one good photo online"
+   ],
+   "answer": 0,
+   "explain": "Start with one plant nobody can confuse where you live.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "better",
+   "type": "choice",
+   "prompt": "Someone was very sick from mushrooms last night and feels fine this morning. What now?",
+   "options": [
+    "Hospital, the worst may still be coming",
+    "Good, it's over, let them rest",
+    "Give them a big breakfast"
+   ],
+   "answer": 0,
+   "explain": "Feeling better on day two is typical of the deadliest ones.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "berry",
+   "type": "choice",
+   "prompt": "“White berries are bad, blue ones are good.” Would you trust it?",
+   "options": [
+    "No, there are exceptions to every such rule",
+    "Yes, colors are a warning from nature",
+    "Yes, but only for the blue ones"
+   ],
+   "answer": 0,
+   "explain": "Color rules help until the one time they don't.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fuel",
+   "type": "choice",
+   "prompt": "You have two candy bars and you're cold. What do you do?",
+   "options": [
+    "Eat one now, for heat",
+    "Trade them for berries",
+    "Save both for next week"
+   ],
+   "answer": 0,
+   "explain": "Known food, eaten early, keeps you warm.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cooked",
+   "type": "truefalse",
+   "prompt": "Boiling a poisonous mushroom makes it safe.",
+   "answer": false,
+   "explain": "The poison of the death cap survives cooking.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
