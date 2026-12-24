@@ -33,6 +33,7 @@
     var acc = (cs.getPropertyValue('--cacc') || '#C3D4FF').trim();
     footer('Write the character' + (chars.length > 1 ? 's' : ''), false);
     function start() {
+      if (!el.isConnected) return; // left this screen meanwhile
       var host = el.querySelector('.hzw'); host.innerHTML = '';
       writer = window.HanziWriter.create(host, chars[k], {
         width: size, height: size, padding: 14, showCharacter: false, showOutline: mode === 'trace',
@@ -52,7 +53,7 @@
       });
     }
     function done(skipped) {
-      var p = cur(); if (!p || p.checking) return;
+      var p = cur(); if (!p || p.checking || !el.isConnected) return;
       var ok = skipped || mistakes <= chars.length, grade = skipped ? 3 : mistakes === 0 ? 3 : ok ? 2 : 1;
       if (watched && mode === 'recall' && grade > 2) grade = 2; // watching the answer first counts like a hint
       p.checking = true;
@@ -63,7 +64,7 @@
       E.haptic('tap'); if (!writer) return;
       watched = true;
       writer.cancelQuiz(); writer.showCharacter();
-      writer.animateCharacter({ onComplete: function () { setTimeout(function () { if (!cur() || cur().checking) return; writer.hideCharacter(); start(); }, 500); } });
+      writer.animateCharacter({ onComplete: function () { setTimeout(function () { if (!cur() || cur().checking || !el.isConnected) return; writer.hideCharacter(); start(); }, 500); } });
     };
     setTimeout(start, 50);
     c.destroy = function () { try { if (writer) writer.cancelQuiz(); } catch (e) {} };
