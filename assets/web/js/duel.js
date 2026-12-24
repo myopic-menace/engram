@@ -100,7 +100,7 @@
     if (!root) { root = document.createElement('div'); root.id = 'duel'; document.body.appendChild(root); }
     root.innerHTML = half(0) + '<div class="dmid"><button class="iconbtn" data-pause aria-label="Pause">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>' + '</button><i></i><button class="btn small" data-skip hidden></button></div>' + half(1);
     document.documentElement.classList.add('dueling'); root.classList.add('on');
-    [0, 1].forEach(function (i) { say(i, '<div class="dready"><b>' + esc(g.names[i]) + '</b><button class="btn primary" data-ready="' + i + '">Tap when ready</button></div>'); });
+    [0, 1].forEach(function (i) { say(i, '<div class="dready"><b>' + esc(g.names[i]) + '</b><button class="btn primary" data-ready="' + i + '">Tap when ready</button>' + (E.atDesk() ? '<span>Keys ' + (i ? '7 8 9 0' : '1 2 3 4') + '</span>' : '') + '</div>'); });
     score();
   }
   function half(i) { return '<section class="dhalf h' + i + '" data-half="' + i + '"><header><span class="dwho"></span><span class="dpips" role="img"></span></header><div class="dbody"></div></section>'; }
