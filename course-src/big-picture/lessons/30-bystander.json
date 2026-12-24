@@ -1,0 +1,620 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "street",
+   "type": "scene",
+   "title": "A man is lying on the sidewalk",
+   "alt": "A figure lying down, and many people walking past.",
+   "items": [
+    {
+     "id": "lie",
+     "shape": "path",
+     "x": 170,
+     "y": 190,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "rot": 90,
+     "s": 1.1
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 40,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 92,
+     "y": 116,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 144,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 196,
+     "y": 116,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 248,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m5",
+     "shape": "path",
+     "x": 300,
+     "y": 116,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 240,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Noon, a busy street. A man slides down a wall and stays there. People walk past. Ten, twenty, fifty."
+    },
+    {
+     "md": "Is it a heart attack? Is he drunk? Asleep? They look at him, and then they look at **each other**."
+    },
+    {
+     "md": "Everyone else seems calm. So it must be fine… right?",
+     "set": {
+      "t": {
+       "text": "“Nobody else is worried.”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "type": "scene",
+   "title": "Smoke comes in under the door",
+   "alt": "A room filling with smoke. Alone, three in four report it. With two calm strangers, one in ten.",
+   "items": [
+    {
+     "id": "y",
+     "shape": "path",
+     "x": 80,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 150,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 210,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1,
+     "o": 0
+    },
+    {
+     "id": "s0",
+     "shape": "ball",
+     "x": 300,
+     "y": 100,
+     "r": 16,
+     "color": "white",
+     "o": 0.25
+    },
+    {
+     "id": "s1",
+     "shape": "ball",
+     "x": 280,
+     "y": 72,
+     "r": 12,
+     "color": "white",
+     "o": 0.25
+    },
+    {
+     "id": "s2",
+     "shape": "ball",
+     "x": 316,
+     "y": 60,
+     "r": 14,
+     "color": "white",
+     "o": 0.25
+    },
+    {
+     "id": "s3",
+     "shape": "ball",
+     "x": 262,
+     "y": 104,
+     "r": 10,
+     "color": "white",
+     "o": 0.25
+    },
+    {
+     "id": "x",
+     "shape": "path",
+     "x": 110,
+     "y": 222,
+     "d": "M-22.0 -75H22.0Q30.0 -75 30.0 -67V-8Q30.0 0 22.0 0H-22.0Q-30.0 0 -30.0 -8V-67Q-30.0 -75 -22.0 -75Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "z",
+     "shape": "path",
+     "x": 230,
+     "y": 222,
+     "d": "M-25.0 -10H25.0Q30.0 -10 30.0 -5.0V-5.0Q30.0 0 25.0 0H-25.0Q-30.0 0 -30.0 -5.0V-5.0Q-30.0 -10 -25.0 -10Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "xt",
+     "shape": "text",
+     "x": 110,
+     "y": 244,
+     "text": "Alone",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "zt",
+     "shape": "text",
+     "x": 230,
+     "y": 244,
+     "text": "With two calm others",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "xn",
+     "shape": "text",
+     "x": 110,
+     "y": 140,
+     "text": "75%",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "zn",
+     "shape": "text",
+     "x": 230,
+     "y": 205,
+     "text": "10%",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "An experiment in 1968. You're filling in a form. **Smoke** creeps into the room."
+    },
+    {
+     "md": "Sitting alone, **75%** went to report it, mostly within minutes.",
+     "set": {
+      "x": {
+       "o": 1
+      },
+      "xt": {
+       "o": 1
+      },
+      "xn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "With two actors who shrugged and kept writing, only **10%** did. The rest coughed, rubbed their eyes and went on with the form.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "z": {
+       "o": 1
+      },
+      "zt": {
+       "o": 1
+      },
+      "zn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Everybody was looking to see if others were worried. And everybody saw calm faces. That's **pluralistic ignorance**: a group fooling itself.",
+     "ask": "Is there a second reason?",
+     "more": "Yes. With many people around, each feels only a slice of the duty: “Surely someone has called.” That's called diffusion of responsibility."
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "type": "choice",
+   "prompt": "Why did the two actors stop people from reporting the smoke?",
+   "options": [
+    "Their calm made it look harmless",
+    "They told the people to sit still",
+    "They reported the smoke themselves"
+   ],
+   "answer": 0,
+   "explain": "“If it were dangerous, they'd get up.” They may be thinking the same about you.",
+   "feedback": [
+    null,
+    "They said nothing at all.",
+    "They only shrugged."
+   ],
+   "pic": {
+    "scene": "smoke",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "point",
+   "type": "scene",
+   "title": "“You, in the yellow jacket!”",
+   "alt": "One person in a crowd lights up and a line runs from the victim to them.",
+   "items": [
+    {
+     "id": "lie",
+     "shape": "path",
+     "x": 60,
+     "y": 200,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "rot": 90,
+     "s": 1
+    },
+    {
+     "id": "m0",
+     "shape": "path",
+     "x": 120,
+     "y": 70,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m1",
+     "shape": "path",
+     "x": 176,
+     "y": 70,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m2",
+     "shape": "path",
+     "x": 232,
+     "y": 70,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m3",
+     "shape": "path",
+     "x": 288,
+     "y": 70,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m4",
+     "shape": "path",
+     "x": 120,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m5",
+     "shape": "path",
+     "x": 176,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m6",
+     "shape": "path",
+     "x": 232,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "m7",
+     "shape": "path",
+     "x": 288,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 0.9
+    },
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 232,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 0.9,
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M84 186L210 144",
+     "color": "amber",
+     "line": 3,
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 190,
+     "y": 240,
+     "text": "",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "If **you** ever need help in a crowd, don't shout “Somebody help!” Somebody is nobody."
+    },
+    {
+     "md": "Point at **one** person: “You, in the yellow jacket! Call 911 and come back to me.”",
+     "set": {
+      "m6": {
+       "o": 0
+      },
+      "r": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "t": {
+       "text": "Now it's one person's job"
+      }
+     }
+    },
+    {
+     "md": "And if you're the one walking by: ask “Are you okay?” The first person to move breaks the spell. Others usually follow."
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "You collapse in a crowd, but can still speak. What do you do?",
+   "items": [
+    "Look at one person",
+    "Name something they wear",
+    "Say what's wrong",
+    "Tell them exactly what to do"
+   ],
+   "explain": "“You, blue cap. I'm having a heart attack. Call 911.”"
+  },
+  {
+   "id": "real",
+   "type": "choice",
+   "prompt": "Researchers watched 219 real street fights on security cameras. In how many did at least one bystander step in to help?",
+   "options": [
+    "About 9 in 10",
+    "About 5 in 10",
+    "About 1 in 10"
+   ],
+   "answer": 0,
+   "explain": "With **more** people around, help from someone was **more** likely. When danger is plain to see, people do act.",
+   "feedback": [
+    null,
+    "More.",
+    "That's what people expect after the famous stories. It's the reverse."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a crowd people look to each {{other}}, see calm {{faces}}, and wait. A clear {{request}} to one person breaks it.",
+   "distractors": [
+    "doctor",
+    "crowd"
+   ],
+   "explain": "The trouble is mostly doubt, not coldness."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So why did fifty people walk past?",
+   "options": [
+    "Each took the others' calm as an answer",
+    "People in cities don't care about others",
+    "They had all seen him lie there before"
+   ],
+   "answer": 0,
+   "explain": "When you know that, you can be the one who stops.",
+   "feedback": [
+    null,
+    "The cameras say otherwise.",
+    "Hardly any of them."
+   ],
+   "label": "Back to the street"
+  },
+  {
+   "id": "email",
+   "type": "choice",
+   "prompt": "You email ten colleagues: “Can someone check this file?” Nobody does. What works better?",
+   "options": [
+    "“Priya, can you check page 2 today?”",
+    "“PLEASE can someone check this file?!”",
+    "The same email to twenty people"
+   ],
+   "answer": 0,
+   "explain": "One name, one task, one time.",
+   "feedback": [
+    null,
+    "Louder, but still nobody's job.",
+    "Now each feels a twentieth of the duty."
+   ],
+   "variants": [
+    {
+     "prompt": "A street light has been out for weeks. Everyone on the block noticed. Why has nobody reported it?",
+     "options": [
+      "Each thinks someone else already has",
+      "Nobody there minds walking in the dark",
+      "Reporting a broken light is not allowed"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Ask them. They mind.",
+      "There's a number for it."
+     ],
+     "explain": "Assume that nobody has called. You're usually right."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "genovese",
+   "type": "choice",
+   "prompt": "In 1964 a newspaper wrote that 38 people watched Kitty Genovese's murder in New York and did nothing. What did later research find?",
+   "options": [
+    "Few saw it clearly, and some did act",
+    "The number was even larger than 38",
+    "It had happened in another country"
+   ],
+   "answer": 0,
+   "explain": "The story was badly exaggerated. But it started the research on bystanders.",
+   "feedback": [
+    null,
+    "It was much smaller.",
+    "It was in Queens, New York."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cpr",
+   "type": "choice",
+   "prompt": "A first-aid course teaches you to say: “**You**, call 911. **You**, find the defibrillator.” Why?",
+   "options": [
+    "So the jobs don't fall between people",
+    "So everyone knows who's in charge",
+    "So the crowd stays entertained"
+   ],
+   "answer": 0,
+   "explain": "Two people, two jobs, no doubt.",
+   "feedback": [
+    null,
+    "A side effect, not the point.",
+    "Hardly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "office",
+   "type": "choice",
+   "prompt": "A coworker is being mocked in a meeting. Everyone looks uncomfortable, nobody speaks. What's going on?",
+   "options": [
+    "Each thinks they're the only one bothered",
+    "Everyone else thinks that it's funny",
+    "Nobody noticed that it was happening"
+   ],
+   "answer": 0,
+   "explain": "One “Come on, that's not okay” often shows that the whole room agrees.",
+   "feedback": [
+    null,
+    "Their faces say otherwise.",
+    "They're uncomfortable because they noticed."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "trained",
+   "type": "choice",
+   "prompt": "Who is most likely to help in an emergency?",
+   "options": [
+    "Someone who knows what to do",
+    "Someone who thinks they're kind",
+    "Someone who is in the largest crowd"
+   ],
+   "answer": 0,
+   "explain": "Doubt is what stops people. A first-aid course removes half of it.",
+   "feedback": [
+    null,
+    "Nearly everyone thinks so.",
+    "A crowd adds doubt when the danger is unclear."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cold",
+   "type": "truefalse",
+   "prompt": "If nobody helps at once, it proves that people have become cold.",
+   "answer": false,
+   "explain": "Mostly they're unsure what's going on and what to do. Make it clear, and most people help.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

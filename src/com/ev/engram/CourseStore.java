@@ -488,10 +488,12 @@ public final class CourseStore {
             File old = new File(root, ".oldcourses-" + Long.toHexString(rnd.nextLong()));
             if (courses.exists() && !courses.renameTo(old)) throw new IOException("Could not replace courses.");
             if (!stage.renameTo(courses)) { old.renameTo(courses); throw new IOException("Could not restore courses."); }
+            try { writeState(state); } // courses and progress change together, or not at all
+            catch (IOException e) { if (courses.renameTo(stage)) old.renameTo(courses); throw e; }
             File[] had = old.listFiles(); // courses the backup doesn't have go to the bin, not away
-            if (had != null) for (File f : had) if (f.isDirectory() && ID_RE.matcher(f.getName()).matches() && !new File(courses, f.getName()).exists()) binDir(f, null);
+            if (had != null) for (File f : had) if (f.isDirectory() && ID_RE.matcher(f.getName()).matches() && !new File(courses, f.getName()).exists())
+                try { binDir(f, null); } catch (IOException ignored) { } // the restore itself is done
             deleteTree(old);
-            writeState(state);
             return state;
         } finally {
             if (stage.exists()) deleteTree(stage);

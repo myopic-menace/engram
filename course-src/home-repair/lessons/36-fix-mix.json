@@ -1,0 +1,319 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "list",
+   "type": "scene",
+   "title": "Saturday, one list, five jobs",
+   "alt": "A checklist with five lines.",
+   "items": [
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M68 16H272Q280 16 280 24V228Q280 236 272 236H68Q60 236 60 228V24Q60 16 68 16Z",
+     "color": "white"
+    },
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 100,
+     "y": 56,
+     "text": "Bathroom door",
+     "size": 16,
+     "anchor": "start",
+     "color": "ink"
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 100,
+     "y": 94,
+     "text": "Chair leg",
+     "size": 16,
+     "anchor": "start",
+     "color": "ink"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 100,
+     "y": 132,
+     "text": "Tub caulk",
+     "size": 16,
+     "anchor": "start",
+     "color": "ink"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 100,
+     "y": 170,
+     "text": "Shelf in the hall",
+     "size": 16,
+     "anchor": "start",
+     "color": "ink"
+    },
+    {
+     "id": "t4",
+     "shape": "text",
+     "x": 100,
+     "y": 208,
+     "text": "Gutter",
+     "size": 16,
+     "anchor": "start",
+     "color": "ink"
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M77 44H86Q89 44 89 47V56Q89 59 86 59H77Q74 59 74 56V47Q74 44 77 44Z",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M77 82H86Q89 82 89 85V94Q89 97 86 97H77Q74 97 74 94V85Q74 82 77 82Z",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M77 120H86Q89 120 89 123V132Q89 135 86 135H77Q74 135 74 132V123Q74 120 77 120Z",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M77 158H86Q89 158 89 161V170Q89 173 86 173H77Q74 173 74 170V161Q74 158 77 158Z",
+     "color": "ink",
+     "line": 2
+    },
+    {
+     "id": "b4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M77 196H86Q89 196 89 199V208Q89 211 86 211H77Q74 211 74 208V199Q74 196 77 196Z",
+     "color": "ink",
+     "line": 2
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's a dry Saturday. You have a drill, a level, glue, caulk and a ladder."
+    },
+    {
+     "md": "One of the jobs has to start first, because something needs time to dry. And one of them can really hurt you."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "Which jobs do you start early in the day?",
+   "options": [
+    "The ones with glue and caulk",
+    "The ones up on the wall, like the shelf",
+    "The ones with a screwdriver"
+   ],
+   "answer": 0,
+   "explain": "They dry while you do the rest.",
+   "feedback": [
+    null,
+    "They're done as soon as they hang.",
+    "Hinge screws don't need to dry."
+   ],
+   "pic": {
+    "scene": "list",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "door",
+   "type": "choice",
+   "prompt": "The bathroom door rubs at the top corner. What do you pick up first?",
+   "options": [
+    "A screwdriver",
+    "Sandpaper",
+    "Glue"
+   ],
+   "answer": 0,
+   "explain": "Tighten the top hinge. Then one 3-inch screw into the stud, if needed.",
+   "feedback": [
+    null,
+    "Sanding is the last thing to try.",
+    "Nothing is broken off."
+   ],
+   "variants": [
+    {
+     "prompt": "A door that worked for years now rubs at its top corner. Which tool do you pick up first?"
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "type": "choice",
+   "prompt": "The chair's joint is full of old glue. What does it need before the new glue?",
+   "options": [
+    "Scraping down to bare wood",
+    "A much thicker second coat",
+    "A little water to soften it"
+   ],
+   "answer": 0,
+   "explain": "Glue holds by soaking in.",
+   "feedback": [
+    null,
+    "Thick glue is weak glue.",
+    "Water fills the pores."
+   ],
+   "variants": [
+    {
+     "prompt": "A loose chair joint is full of old glue. What do you do before gluing it again?"
+    }
+   ]
+  },
+  {
+   "id": "ladder",
+   "type": "input",
+   "prompt": "The gutter is 16 feet up. How far out does the ladder's foot go?",
+   "answer": 4,
+   "explain": "16 ÷ 4 = 4.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 64,
+     "feedback": "Divide by 4."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "tub",
+   "type": "order",
+   "prompt": "Now the tub. Put the steps in order.",
+   "items": [
+    "Scrape out all the old caulk",
+    "Clean it and let it dry",
+    "Fill the tub with water",
+    "Run the new line",
+    "Wait a day before you shower"
+   ],
+   "explain": "Full tub, wide gap."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Things that dry come {{first}}. The {{ladder}} gets your full attention, never the last {{tired}} hour.",
+   "distractors": [
+    "last",
+    "sunny"
+   ],
+   "explain": "Order is half the work."
+  },
+  {
+   "id": "shelf",
+   "type": "choice",
+   "prompt": "The hall floor slopes. How do you get the shelf straight?",
+   "options": [
+    "Use the bubble, not the floor",
+    "Measure both ends from the floor",
+    "Follow the ceiling"
+   ],
+   "answer": 0,
+   "explain": "Floors and ceilings both lie.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "screw",
+   "type": "choice",
+   "prompt": "The shelf's screw jams halfway. What did you skip?",
+   "options": [
+    "The pilot hole",
+    "The glue",
+    "The paint"
+   ],
+   "answer": 0,
+   "explain": "Make room for the core first.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "brackets",
+   "type": "choice",
+   "prompt": "The shelf will hold books. What do the screws go into?",
+   "options": [
+    "Studs",
+    "Plastic anchors",
+    "Tape"
+   ],
+   "answer": 0,
+   "explain": "Books are heavy, and shelves pull.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cup",
+   "type": "choice",
+   "prompt": "A cup's handle broke off cleanly. Which glue?",
+   "options": [
+    "Superglue",
+    "Wood glue",
+    "Caulk"
+   ],
+   "answer": 0,
+   "explain": "Small, tight and stiff is what it's for. Use the cup for pencils.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wind",
+   "type": "choice",
+   "prompt": "At four o'clock the wind picks up. The gutter isn't done. What do you do?",
+   "options": [
+    "Leave it for tomorrow",
+    "Hurry",
+    "Tie yourself to the ladder"
+   ],
+   "answer": 0,
+   "explain": "Wind and ladders don't mix.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "square",
+   "type": "input",
+   "prompt": "You check a frame: 3 feet, 4 feet. What should it measure across?",
+   "answer": 5,
+   "explain": "3, 4, 5 makes a square corner.",
+   "unit": "feet",
+   "mistakes": [
+    {
+     "answer": 7,
+     "feedback": "That's 3 + 4."
+    }
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

@@ -102,10 +102,10 @@
   /* ================= Per-course stats card ================= */
   function courseStats(cid) {
     var S = st(), m = C()[cid], cs = (S.cstats || {})[cid] || { a: 0, c: 0, ms: 0, rv: 0 }, pr = h.courseProgress(cid), today = E.today(), wk = L.addDays(today, 7);
-    var items = 0, due7 = 0, rsum = 0, rn = 0;
+    var items = 0, due7 = 0, rsum = 0, rn = 0, used = E.inUse(), live = E.isLive(cid);
     Object.keys(S.srs).forEach(function (k) {
       if (k.split('|')[0] !== cid) return;
-      var it = S.srs[k]; if (it.suspended) return;
+      var it = S.srs[k]; if (it.suspended || (live && !used(k))) return;
       items++;
       if (it.due <= wk) due7++;
       if (!L.isNew(it)) { rsum += L.retrievability(it, today); rn++; }
@@ -127,7 +127,7 @@
   var courseView = VIEWS.course;
   VIEWS.course = function (cid) {
     ensureInit();
-    var html = courseView(cid), at = html.indexOf('<div class="glass unit">');
+    var html = courseView(cid), at = html.search(/<div class="glass unit( won)?">/);
     if (!C()[cid] || at < 0) return html;
     return html.slice(0, at) + voiceBanner(cid) + courseStats(cid) + '<div class="kicker">Lessons</div>' + html.slice(at);
   };
@@ -240,12 +240,12 @@
         if (a.dataset.a === 'x') { ui.closeSheet(); return; }
         S.flags = (S.flags || []).filter(function (f) { return f.k !== k; });
         var it = S.srs[en.srsKey || k];
-        if (a.dataset.a === 'del') { if (it && it.flagHeld) { delete it.suspended; delete it.flagHeld; } ui.closeSheet(); E.save(); setFlagBtn(false); ui.toast('Flag removed'); return; }
+        if (a.dataset.a === 'del') { letGo(it); ui.closeSheet(); E.save(); setFlagBtn(false); ui.toast('Flag removed'); return; }
         var m = C()[en.cid] || {}, hold = el.querySelector('.hold').checked, li = en.lid ? E.lessonInfo(en.cid, en.lid) : null;
         S.flags.push({ k: k, cid: en.cid, cv: m.version || '', ct: m.title || en.cid, lid: en.lid || '', lt: li ? li.lesson.title : '', sid: s.id || '', type: en.card ? 'card' : s.type, vi: s._vi || 0,
           prompt: plain(s.prompt || s.text || (en.card && en.card.front) || ''), reason: reason || 'other', note: el.querySelector('textarea').value.trim(), hold: hold, day: E.today(),
           where: session ? session.kind : '' });
-        if (it) { if (hold && !it.suspended) { it.suspended = true; it.flagHeld = true; } else if (!hold && it.flagHeld) { delete it.suspended; delete it.flagHeld; } }
+        if (it) { if (hold && !it.suspended) { it.suspended = true; it.flagHeld = true; } else if (!hold) letGo(it); }
         E.haptic('success'); ui.closeSheet(); E.save(); setFlagBtn(true); ui.toast('Flagged. Share the list from Settings when you\'re ready.');
       });
     });
@@ -285,11 +285,13 @@
       });
     });
   };
+  /** A flag stops holding a card. One that was also deleted stays out. */
+  function letGo(it) { if (it && it.flagHeld) { delete it.flagHeld; if (!it.removed) delete it.suspended; } }
   function unflag(test) {
     var S = st();
     S.flags = (S.flags || []).filter(function (f) {
       if (!test(f)) return true;
-      var it = S.srs[f.k]; if (it && it.flagHeld) { delete it.suspended; delete it.flagHeld; }
+      letGo(S.srs[f.k]);
       return false;
     });
     E.save();
@@ -309,6 +311,7 @@
       if (!E.Bridge.native) return ui.toast('Reminder set for ' + fmtClock(s.remindAt));
       // the permission prompt is asynchronous; look again once it has had time to answer
       setTimeout(function () {
+        if (!s.remind) return; // switched off again meanwhile
         var again = E.Bridge.call('reminder', {}) || {};
         ui.toast(again.allowed ? 'Reminder set for ' + fmtClock(s.remindAt) : 'Allow notifications for Engram in Android settings to get the reminder', 4000);
       }, r.allowed ? 0 : 5000);

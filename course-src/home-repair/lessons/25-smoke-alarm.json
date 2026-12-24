@@ -1,0 +1,501 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "chirp",
+   "type": "scene",
+   "title": "Chirp. Three in the morning.",
+   "alt": "A smoke alarm on a ceiling and a person in bed.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 30H338Q340 30 340 32V40Q340 42 338 42H2Q0 42 0 40V32Q0 30 2 30Z",
+     "color": "white"
+    },
+    {
+     "id": "al",
+     "shape": "path",
+     "x": 170,
+     "y": 52,
+     "d": "M-29 -11H29Q38 -11 38 -2V2Q38 11 29 11H-29Q-38 11 -38 2V-2Q-38 -11 -29 -11Z",
+     "color": "white"
+    },
+    {
+     "id": "led",
+     "shape": "ball",
+     "x": 188,
+     "y": 54,
+     "r": 4,
+     "color": "coral"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M68 190H272Q280 190 280 198V212Q280 220 272 220H68Q60 220 60 212V198Q60 190 68 190Z",
+     "color": "sand"
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 170,
+     "y": 182.1,
+     "d": "M-25.3 -14.3H34.1Q46.2 -14.3 46.2 -2.2V-2.2Q46.2 9.9 34.1 9.9H-25.3Q-37.4 9.9 -37.4 -2.2V-2.2Q-37.4 -14.3 -25.3 -14.3Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 117.2,
+     "y": 177.7,
+     "r": 13.2,
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 262,
+     "y": 84,
+     "text": "Chirp",
+     "size": 17,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "One short chirp every minute or so. Not a fire. It's the alarm asking for something."
+    },
+    {
+     "md": "People take it down, pull the battery and go back to sleep. Then it hangs there, dead, for years. What's the right fix?",
+     "set": {
+      "n": {
+       "text": "Battery out?"
+      },
+      "led": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "scene",
+   "title": "You have less time than you think",
+   "alt": "A clock ring that shrinks to about two minutes and a room filling with smoke from the top.",
+   "items": [
+    {
+     "id": "rm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 40H300Q310 40 310 50V210Q310 220 300 220H40Q30 220 30 210V50Q30 40 40 40Z",
+     "color": "deep",
+     "o": 0.4
+    },
+    {
+     "id": "sm",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 42H300Q308 42 308 50V104Q308 112 300 112H40Q32 112 32 104V50Q32 42 40 42Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "low",
+     "shape": "path",
+     "x": 118,
+     "y": 206,
+     "d": "M-24 -11H24Q35 -11 35 0V0Q35 11 24 11H-24Q-35 11 -35 0V0Q-35 -11 -24 -11Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "pb",
+     "shape": "path",
+     "x": 100,
+     "y": 218,
+     "d": "M-0.9 -55.8H0.9Q13.5 -55.8 13.5 -43.2V-12.6Q13.5 0 0.9 0H-0.9Q-13.5 0 -13.5 -12.6V-43.2Q-13.5 -55.8 -0.9 -55.8Z",
+     "color": "sky"
+    },
+    {
+     "id": "ph",
+     "shape": "ball",
+     "x": 100,
+     "y": 147.8,
+     "r": 11.7,
+     "color": "sand"
+    },
+    {
+     "id": "f",
+     "shape": "path",
+     "x": 250,
+     "y": 190,
+     "d": "M0 -34C6 -20 22 -12 20 8C19 22 10 28 0 28C-10 28 -19 22 -20 8C-21 -4 -12 -8 -10 -20C-4 -16 -1 -22 0 -34Z",
+     "color": "coral",
+     "s": 0.8
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "About 2 minutes to get out",
+     "size": 16,
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Modern furniture burns fast. From the moment the alarm sounds, you may have only **two minutes** to get out.",
+     "set": {
+      "n": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Smoke rises and fills a room from the top down. It can put you deeper to sleep instead of waking you. The alarm is your nose at night.",
+     "set": {
+      "sm": {
+       "o": 0.8,
+       "s": 1
+      }
+     }
+    },
+    {
+     "md": "If there's smoke, stay **low**. The air near the floor is clearer.",
+     "set": {
+      "pb": {
+       "o": 0
+      },
+      "ph": {
+       "x": 76,
+       "y": 200
+      },
+      "low": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "type": "choice",
+   "prompt": "The hall is full of smoke. How do you move?",
+   "options": [
+    "Low, on hands and knees",
+    "Fast and standing upright",
+    "Backward, along the wall"
+   ],
+   "answer": 0,
+   "explain": "The clearest air is near the floor.",
+   "feedback": [
+    null,
+    "The smoke is thickest at head height.",
+    "You need to see the way out."
+   ],
+   "pic": {
+    "scene": "why",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "pb": {
+     "o": 0
+    },
+    "ph": {
+     "x": 76,
+     "y": 200
+    },
+    "low": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "place",
+   "type": "scene",
+   "title": "Where they go",
+   "alt": "A house with alarms in each bedroom, in the hall and on the lower floor.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M45 234L45 74L35 74L170 34L305 74L295 74L295 234Z",
+     "color": "deep",
+     "o": 0.6
+    },
+    {
+     "id": "fl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M46 156H294M128 156V76M212 156V76",
+     "color": "white",
+     "line": 3
+    },
+    {
+     "id": "a1",
+     "shape": "ball",
+     "x": 86,
+     "y": 92,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "ball",
+     "x": 254,
+     "y": 92,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a3",
+     "shape": "ball",
+     "x": 170,
+     "y": 92,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "a4",
+     "shape": "ball",
+     "x": 170,
+     "y": 172,
+     "r": 8,
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 86,
+     "y": 130,
+     "text": "Bedroom",
+     "size": 13
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 254,
+     "y": 130,
+     "text": "Bedroom",
+     "size": 13
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 170,
+     "y": 130,
+     "text": "Hall",
+     "size": 13
+    },
+    {
+     "id": "l4",
+     "shape": "text",
+     "x": 170,
+     "y": 212,
+     "text": "Downstairs",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "One **in every bedroom**, one outside the sleeping area, and one on every level.",
+     "set": {
+      "a1": {
+       "o": 1
+      },
+      "a2": {
+       "o": 1
+      },
+      "a3": {
+       "o": 1
+      },
+      "a4": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Test them once a month with the button. Replace the battery when it chirps. If it still chirps, look at the date on the back."
+    },
+    {
+     "md": "After **10 years** the sensor is worn out. Replace the whole alarm.",
+     "ask": "It goes off when I cook. Can I move it?",
+     "more": "Yes. About 10 feet from the stove is a common rule. An alarm marked photoelectric is less touchy about cooking. Don't take it down, or you'll have none."
+    }
+   ]
+  },
+  {
+   "id": "new-batt",
+   "type": "choice",
+   "prompt": "You put in a new battery. It still chirps. What do you check next?",
+   "options": [
+    "The date on the back",
+    "The fuse box",
+    "The windows"
+   ],
+   "answer": 0,
+   "explain": "Over 10 years old? Replace the alarm.",
+   "feedback": [
+    null,
+    "Some alarms are wired to the house, but a chirp is about battery or age.",
+    "They have nothing to do with it."
+   ]
+  },
+  {
+   "id": "year",
+   "type": "input",
+   "prompt": "The back of an alarm says it was made in 2018. In which year should it be replaced?",
+   "answer": 2028,
+   "explain": "2018 + 10 = 2028.",
+   "mistakes": [
+    {
+     "answer": 2023,
+     "feedback": "That's 5 years. Smoke alarms last about 10."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "alarm-goes",
+   "type": "order",
+   "prompt": "The alarm goes off at night. Put the steps in order.",
+   "items": [
+    "Wake everyone",
+    "Feel the door before opening it",
+    "Go out, staying low",
+    "Meet at the agreed spot outside",
+    "Call 911 from there"
+   ],
+   "explain": "If the door is hot, use the other way out. Never go back in for things."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Put a smoke alarm in every {{bedroom}}, test it every {{month}}, and replace it after {{10}} years.",
+   "distractors": [
+    "closet",
+    "25"
+   ],
+   "explain": "Bedroom, month, ten."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "It's 3 AM and it chirps. What do you do?",
+   "options": [
+    "Put in a new battery now",
+    "Take the battery out until the weekend",
+    "Cover it with a towel"
+   ],
+   "answer": 0,
+   "explain": "Keep spare batteries where you can find them half asleep.",
+   "feedback": [
+    null,
+    "The weekend comes, and people forget.",
+    "That muffles it, and blocks the smoke."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "closed-door",
+   "type": "choice",
+   "prompt": "Why sleep with the bedroom door closed?",
+   "options": [
+    "It holds back fire and smoke",
+    "It keeps the room much warmer",
+    "It keeps the alarm from ringing"
+   ],
+   "answer": 0,
+   "explain": "A closed door can buy you many minutes.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "hot-door",
+   "type": "choice",
+   "prompt": "The bedroom door feels hot. What now?",
+   "options": [
+    "Go out another way, like the window",
+    "Open it quickly and run for the stairs",
+    "Open it a little to take a look"
+   ],
+   "answer": 0,
+   "explain": "There's fire right behind it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "plan",
+   "type": "choice",
+   "prompt": "What makes a good meeting spot?",
+   "options": [
+    "A tree across the street",
+    "The garage by the kitchen",
+    "The hall at the back door"
+   ],
+   "answer": 0,
+   "explain": "Outside, away from the house, and known to everyone. Then you can tell firefighters if someone is missing.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "yellow",
+   "type": "choice",
+   "prompt": "An alarm's white plastic has turned yellow. What does that suggest?",
+   "options": [
+    "It's old and may be past its date",
+    "It has detected a lot of smoke",
+    "It needs a new coat of paint"
+   ],
+   "answer": 0,
+   "explain": "Look at the date. Never paint an alarm.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "all-ring",
+   "type": "choice",
+   "prompt": "In some homes all the alarms sound together. Why is that good?",
+   "options": [
+    "You hear a fire at the other end of the house",
+    "It saves the batteries of all the others",
+    "It scares burglars away from the house"
+   ],
+   "answer": 0,
+   "explain": "Linked alarms gain you precious time.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smell-wake",
+   "type": "truefalse",
+   "prompt": "The smell of smoke will wake you up in time.",
+   "answer": false,
+   "explain": "Your sense of smell mostly sleeps when you do.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

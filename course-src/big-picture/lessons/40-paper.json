@@ -1,0 +1,739 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "shelf",
+   "type": "scene",
+   "title": "March 2020",
+   "alt": "Supermarket shelves, first full, then empty.",
+   "items": [
+    {
+     "id": "l0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 92H290",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 150H290",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 208H290",
+     "color": "slate",
+     "line": 6
+    },
+    {
+     "id": "r",
+     "shape": "dots",
+     "color": "white",
+     "r": 11,
+     "n": 27,
+     "max": 27,
+     "at": [
+      [
+       66,
+       76
+      ],
+      [
+       92,
+       76
+      ],
+      [
+       118,
+       76
+      ],
+      [
+       144,
+       76
+      ],
+      [
+       170,
+       76
+      ],
+      [
+       196,
+       76
+      ],
+      [
+       222,
+       76
+      ],
+      [
+       248,
+       76
+      ],
+      [
+       274,
+       76
+      ],
+      [
+       66,
+       134
+      ],
+      [
+       92,
+       134
+      ],
+      [
+       118,
+       134
+      ],
+      [
+       144,
+       134
+      ],
+      [
+       170,
+       134
+      ],
+      [
+       196,
+       134
+      ],
+      [
+       222,
+       134
+      ],
+      [
+       248,
+       134
+      ],
+      [
+       274,
+       134
+      ],
+      [
+       66,
+       192
+      ],
+      [
+       92,
+       192
+      ],
+      [
+       118,
+       192
+      ],
+      [
+       144,
+       192
+      ],
+      [
+       170,
+       192
+      ],
+      [
+       196,
+       192
+      ],
+      [
+       222,
+       192
+      ],
+      [
+       248,
+       192
+      ],
+      [
+       274,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "r2",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 27,
+     "max": 27,
+     "at": [
+      [
+       66,
+       76
+      ],
+      [
+       92,
+       76
+      ],
+      [
+       118,
+       76
+      ],
+      [
+       144,
+       76
+      ],
+      [
+       170,
+       76
+      ],
+      [
+       196,
+       76
+      ],
+      [
+       222,
+       76
+      ],
+      [
+       248,
+       76
+      ],
+      [
+       274,
+       76
+      ],
+      [
+       66,
+       134
+      ],
+      [
+       92,
+       134
+      ],
+      [
+       118,
+       134
+      ],
+      [
+       144,
+       134
+      ],
+      [
+       170,
+       134
+      ],
+      [
+       196,
+       134
+      ],
+      [
+       222,
+       134
+      ],
+      [
+       248,
+       134
+      ],
+      [
+       274,
+       134
+      ],
+      [
+       66,
+       192
+      ],
+      [
+       92,
+       192
+      ],
+      [
+       118,
+       192
+      ],
+      [
+       144,
+       192
+      ],
+      [
+       170,
+       192
+      ],
+      [
+       196,
+       192
+      ],
+      [
+       222,
+       192
+      ],
+      [
+       248,
+       192
+      ],
+      [
+       274,
+       192
+      ]
+     ]
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 242,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "March 2020. Within days, toilet paper is gone from shops around the world."
+    },
+    {
+     "md": "Did people suddenly go **more often**? Did the factories close? No and no.",
+     "set": {
+      "r": {
+       "n": 4
+      }
+     }
+    },
+    {
+     "md": "So where did it all go?",
+     "set": {
+      "r": {
+       "n": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "type": "choice",
+   "prompt": "A family that normally buys one pack buys two, just in case. If **everyone** does it, how much more is sold that week?",
+   "options": [
+    "Twice as much",
+    "A bit more",
+    "A tenth more"
+   ],
+   "answer": 0,
+   "explain": "Nobody hoards. Everybody buys one extra. Shelves planned for one are empty by Tuesday.",
+   "feedback": [
+    null,
+    "Two instead of one.",
+    "Two instead of one."
+   ],
+   "pic": {
+    "scene": "shelf",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "homes",
+   "type": "scene",
+   "title": "Two kinds of paper",
+   "alt": "Two rolls: a big office roll and a small home roll. When offices close, demand moves.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 100,
+     "y": 190,
+     "d": "M-27.0 -90H27.0Q35.0 -90 35.0 -82V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-82Q-35.0 -90 -27.0 -90Z",
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 240,
+     "y": 190,
+     "d": "M-27.0 -90H27.0Q35.0 -90 35.0 -82V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-82Q-35.0 -90 -27.0 -90Z",
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 100,
+     "y": 190,
+     "d": "M-27.0 -46H27.0Q35.0 -46 35.0 -38V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-38Q-35.0 -46 -27.0 -46Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 240,
+     "y": 190,
+     "d": "M-27.0 -126H27.0Q35.0 -126 35.0 -118V-8Q35.0 0 27.0 0H-27.0Q-35.0 0 -35.0 -8V-118Q-35.0 -126 -27.0 -126Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "ta",
+     "shape": "text",
+     "x": 100,
+     "y": 214,
+     "text": "For offices",
+     "size": 15
+    },
+    {
+     "id": "tb",
+     "shape": "text",
+     "x": 240,
+     "y": 214,
+     "text": "For homes",
+     "size": 15
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 240,
+     "y": 44,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "There was a real change, too. Paper for **offices** and schools comes in huge rolls, from other factories, sold to other customers."
+    },
+    {
+     "md": "Overnight people sat at **home** all day. Homes needed as much as 40% more, by one maker's guess. Offices needed almost none.",
+     "set": {
+      "a": {
+       "o": 0
+      },
+      "b": {
+       "o": 0
+      },
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      },
+      "x": {
+       "text": "up to +40%"
+      }
+     }
+    },
+    {
+     "md": "And a paper mill already runs **day and night**. There's no spare capacity, because demand hardly ever changes. Add a bit of fear, and shelves are empty."
+    }
+   ]
+  },
+  {
+   "id": "whip",
+   "type": "scene",
+   "title": "A small wiggle becomes a big swing",
+   "alt": "Four rows: shoppers, shop, warehouse, factory. The curve swings more in each row.",
+   "items": [
+    {
+     "id": "t0",
+     "shape": "text",
+     "x": 50,
+     "y": 40,
+     "text": "Shoppers",
+     "size": 13
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 50,
+     "y": 98,
+     "text": "Shop",
+     "size": 13
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 50,
+     "y": 156,
+     "text": "Warehouse",
+     "size": 13
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 50,
+     "y": 214,
+     "text": "Factory",
+     "size": 13
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 37.8C112.4 37.7 113.2 37.8 118 37.5C122.8 37.2 121.2 37.3 126 36.7C130.8 36.2 129.2 36.3 134 35.5C138.8 34.7 137.2 34.8 142 33.9C146.8 33.1 145.2 33.1 150 32.6C154.8 32 153.2 32 158 32C162.8 32 161.2 32 166 32.6C170.8 33.3 169.2 33.1 174 34.1C178.8 35.1 177.2 34.9 182 36C186.8 37.1 185.2 36.8 190 37.8C194.8 38.8 193.2 38.5 198 39.4C202.8 40.3 201.2 40.1 206 40.8C210.8 41.5 209.2 41.4 214 41.8C218.8 42.2 217.2 42.2 222 42.2C226.8 42.2 225.2 42.2 230 41.8C234.8 41.5 233.2 41.5 238 41C242.8 40.4 241.2 40.5 246 39.9C250.8 39.4 249.2 39.5 254 39.1C258.8 38.6 257.2 38.7 262 38.5C266.8 38.2 265.2 38.3 270 38.2C274.8 38.1 273.2 38.1 278 38.1C282.8 38 281.2 38 286 38C290.8 38 289.2 38 294 38C298.8 38 297.2 38 302 38C306.8 38 305.2 38 310 38C314.8 38 315.6 38 318 38",
+     "color": "mint",
+     "line": 4,
+     "o": 1
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 96C112.4 96 113.2 96 118 95.9C122.8 95.8 121.2 95.9 126 95.7C130.8 95.4 129.2 95.7 134 95.1C138.8 94.5 137.2 94.8 142 93.7C146.8 92.5 145.2 93 150 91.2C154.8 89.5 153.2 89.8 158 87.9C162.8 85.9 161.2 86.2 166 84.7C170.8 83.3 169.2 83.3 174 83.1C178.8 82.8 177.2 82.8 182 83.9C186.8 85 185.2 84.8 190 86.9C194.8 88.9 193.2 88.4 198 90.8C202.8 93.2 201.2 92.5 206 94.8C210.8 97.1 209.2 96.4 214 98.4C218.8 100.4 217.2 99.8 222 101.5C226.8 103.2 225.2 102.8 230 103.9C234.8 105 233.2 104.8 238 105C242.8 105.2 241.2 105.3 246 104.6C250.8 104 249.2 104.1 254 102.9C258.8 101.7 257.2 101.9 262 100.6C266.8 99.3 265.2 99.6 270 98.6C274.8 97.6 273.2 97.9 278 97.2C282.8 96.6 281.2 96.8 286 96.5C290.8 96.2 289.2 96.3 294 96.2C298.8 96 297.2 96.1 302 96C306.8 96 305.2 96 310 96C314.8 96 315.6 96 318 96",
+     "color": "sky",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 154C112.4 154 113.2 154 118 154C122.8 154 121.2 154 126 154C130.8 154 129.2 154 134 153.9C138.8 153.8 137.2 154 142 153.6C146.8 153.3 145.2 153.6 150 152.8C154.8 152 153.2 152.6 158 151C162.8 149.4 161.2 150 166 147.5C170.8 145 169.2 145.6 174 142.6C178.8 139.6 177.2 140 182 137.5C186.8 135 185.2 135.1 190 134.3C194.8 133.5 193.2 133.5 198 134.8C202.8 136.2 201.2 135.8 206 138.8C210.8 141.8 209.2 141.1 214 144.8C218.8 148.4 217.2 147.4 222 151C226.8 154.5 225.2 153.4 230 156.6C234.8 159.8 233.2 158.9 238 161.6C242.8 164.2 241.2 163.7 246 165.5C250.8 167.4 249.2 167.1 254 167.7C258.8 168.3 257.2 168.3 262 167.6C266.8 166.8 265.2 166.9 270 165.2C274.8 163.5 273.2 163.8 278 161.8C282.8 159.8 281.2 160.2 286 158.6C290.8 156.9 289.2 157.3 294 156.2C298.8 155.2 297.2 155.5 302 154.9C306.8 154.4 305.2 154.6 310 154.3C314.8 154.1 315.6 154.2 318 154.1",
+     "color": "amber",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M110 212C112.4 212 113.2 212 118 212C122.8 212 121.2 212 126 212C130.8 212 129.2 212 134 212C138.8 212 137.2 212 142 212C146.8 211.9 145.2 212 150 211.9C154.8 211.8 153.2 212 158 211.6C162.8 211.2 161.2 211.6 166 210.6C170.8 209.6 169.2 210.3 174 208.2C178.8 206.1 177.2 207 182 203.5C186.8 200 185.2 201 190 196.5C194.8 192 193.2 192.7 198 188.6C202.8 184.6 201.2 184.9 206 183.1C210.8 181.3 209.2 181.2 214 182.6C218.8 184 217.2 183.6 222 187.7C226.8 191.8 225.2 190.9 230 196.3C234.8 201.7 233.2 200.3 238 205.7C242.8 211.1 241.2 209.4 246 214.3C250.8 219.2 249.2 217.8 254 222C258.8 226.2 257.2 225.2 262 228.3C266.8 231.4 265.2 230.9 270 232.2C274.8 233.5 273.2 233.4 278 232.7C282.8 231.9 281.2 232.1 286 229.7C290.8 227.3 289.2 227.8 294 224.8C298.8 221.8 297.2 222.4 302 219.7C306.8 217.1 305.2 217.7 310 215.9C314.8 214.1 315.6 214.4 318 213.7",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Shoppers buy **10% more** for a week. A small wiggle."
+    },
+    {
+     "md": "The shop sees half-empty shelves. It orders 20% more, **to be safe**.",
+     "set": {
+      "c1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The warehouse sees the shop's order and adds its own bit, to be safe.",
+     "set": {
+      "c2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "The factory gets a flood of orders. By the time it delivers, everyone is full. Then orders drop to **nothing**. It's called the **bullwhip effect**.",
+     "set": {
+      "c3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "type": "choice",
+   "prompt": "Months later, the warehouses are full of toilet paper nobody wants. Why?",
+   "options": [
+    "Everyone ordered for the panic, and it had ended",
+    "People had started to use far less than before",
+    "The factories had made it all by some mistake"
+   ],
+   "answer": 0,
+   "explain": "Same as the shower: the hot water arrives after you've turned the handle.",
+   "feedback": [
+    null,
+    "They used the same as always.",
+    "They made what was ordered."
+   ],
+   "pic": {
+    "scene": "whip",
+    "frame": 3,
+    "set": {}
+   }
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "What tames the whip best?",
+   "options": [
+    "Let the factory see what shoppers really buy",
+    "Let every step order a little extra, to be safe",
+    "Let the shops order once a month, in bulk"
+   ],
+   "answer": 0,
+   "explain": "If the factory sees the checkout numbers, it sees the 10%, not the flood.",
+   "feedback": [
+    null,
+    "That's what makes it.",
+    "Lumpy orders make bigger waves."
+   ],
+   "pic": {
+    "scene": "whip",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Each step adds a bit “to be {{safe}},” so a small change at the shop becomes a {{big}} swing at the {{factory}}.",
+   "distractors": [
+    "quick",
+    "office"
+   ],
+   "explain": "No one in the chain did anything stupid."
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "The panic, from start to end.",
+   "items": [
+    "Offices close, homes need more",
+    "Shoppers buy one extra pack",
+    "Shops and warehouses order extra",
+    "Everyone is full, and orders stop"
+   ],
+   "explain": "Two weeks of panic, months of echo."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where did the toilet paper go?",
+   "options": [
+    "Into millions of closets, one pack each",
+    "To a few people with rooms full of it",
+    "Nowhere, since it was never made"
+   ],
+   "answer": 0,
+   "explain": "The famous hoarders with full garages made good photos. The extra pack did most of it.",
+   "feedback": [
+    null,
+    "They existed, but they weren't enough of them.",
+    "Mills ran the whole time."
+   ],
+   "label": "Back to the shelf"
+  },
+  {
+   "id": "chip",
+   "type": "choice",
+   "prompt": "In 2020 car makers canceled their computer chips, expecting few sales. Buyers came back within months. What followed?",
+   "options": [
+    "A long shortage, then too many chips",
+    "No problem, since chips are made in hours",
+    "Car makers built their cars without chips"
+   ],
+   "answer": 0,
+   "explain": "Chips take months to make, and others had taken their place in line. Everyone then ordered double.",
+   "feedback": [
+    null,
+    "It takes three months or more.",
+    "A new car has about a thousand."
+   ],
+   "variants": [
+    {
+     "prompt": "Why do shops often limit panic buying to two packs each?",
+     "options": [
+      "So the wave never starts",
+      "So the price can go up",
+      "So that people come more often"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Limits usually go with steady prices.",
+      "That's the last thing they want then."
+     ],
+     "explain": "It cuts the loop: if there'll be some tomorrow, there's no need to run."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "beer",
+   "type": "choice",
+   "prompt": "In a classic classroom game, teams run a beer supply chain. Buyers' demand rises **once**, a little, then stays flat. What happens?",
+   "options": [
+    "Wild swings that go on for weeks",
+    "A small, quick rise, then calm",
+    "Nothing that anyone could notice"
+   ],
+   "answer": 0,
+   "explain": "It happens to students and to managers. They blame the customers, who did nearly nothing.",
+   "feedback": [
+    null,
+    "If only.",
+    "The factory team is close to tears."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "lean",
+   "type": "choice",
+   "prompt": "Why do factories hold so little stock, although it makes them fragile?",
+   "options": [
+    "Stock costs money every single day",
+    "Stock is forbidden in most factories",
+    "Stock spoils in less than a week"
+   ],
+   "answer": 0,
+   "explain": "Efficient and fragile often come together. A buffer looks like waste until the day you need it.",
+   "feedback": [
+    null,
+    "No.",
+    "Paper doesn't."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "jam2",
+   "type": "choice",
+   "prompt": "A doctor's office is fully booked for weeks. Patients book “just in case” and cancel late. What is it like?",
+   "options": [
+    "Buying an extra pack",
+    "The water in a tub",
+    "Two sisters and an orange"
+   ],
+   "answer": 0,
+   "explain": "The long wait makes people book early, and booking early makes the wait longer.",
+   "feedback": [
+    null,
+    "There's one in it, but look at the “just in case.”",
+    "Nobody's bargaining."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "news3",
+   "type": "choice",
+   "prompt": "TV shows empty shelves every evening. What does it add?",
+   "options": [
+    "More fear, so emptier shelves",
+    "Calm, since people are informed",
+    "Nothing, as people don't watch"
+   ],
+   "answer": 0,
+   "explain": "True pictures can still feed the loop.",
+   "feedback": [
+    null,
+    "Did you feel calm?",
+    "They did."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "greedy",
+   "type": "truefalse",
+   "prompt": "Shortages like this happen because people are greedy.",
+   "answer": false,
+   "explain": "One extra pack is a sensible thing to do on your own. The shortage comes from everybody doing the sensible thing at once.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

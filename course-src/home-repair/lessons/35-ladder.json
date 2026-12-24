@@ -1,0 +1,527 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "lad",
+   "type": "scene",
+   "title": "It's only one gutter",
+   "alt": "A ladder against a house with a person near the top.",
+   "items": [
+    {
+     "id": "hs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M214 50H336Q340 50 340 54V236Q340 240 336 240H214Q210 240 210 236V54Q210 50 214 50Z",
+     "color": "slate"
+    },
+    {
+     "id": "gt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M198 44H336Q340 44 340 48V54Q340 58 336 58H198Q194 58 194 54V48Q194 44 198 44Z",
+     "color": "white"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M176 240L204 30",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 238H336Q340 238 340 242V254Q340 258 336 258H4Q0 258 0 254V242Q0 238 4 238Z",
+     "color": "leaf"
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 184,
+     "y": 92,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M178 106L170 144",
+     "color": "sky",
+     "line": 20
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 90,
+     "y": 120,
+     "text": "Too steep?",
+     "size": 16
+    }
+   ],
+   "frames": [
+    {
+     "md": "Leaves in the gutter, ladder against the wall, five minutes of work."
+    },
+    {
+     "md": "Falls from ladders send hundreds of thousands of Americans to the emergency room every year. Most of them were doing something small.",
+     "set": {
+      "n": {
+       "text": "Only five minutes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "angle",
+   "type": "scene",
+   "title": "Out one for every four up",
+   "alt": "A ladder touching a wall 12 feet up, with its foot 3 feet out.",
+   "items": [
+    {
+     "id": "wl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M230 20H326Q330 20 330 24V236Q330 240 326 240H230Q226 240 226 236V24Q226 20 230 20Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 238H336Q340 238 340 242V254Q340 258 336 258H4Q0 258 0 254V242Q0 238 4 238Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M212 238L224 60",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M180 238L224 60",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "l3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M80 238L224 60",
+     "color": "amber",
+     "line": 8,
+     "o": 0
+    },
+    {
+     "id": "hv",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 60V236M244 60H256M244 236H256",
+     "color": "mint",
+     "line": 2
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 288,
+     "y": 152,
+     "text": "12 feet",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 130,
+     "y": 222,
+     "text": "",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 100,
+     "y": 60,
+     "text": "Too steep: tips back",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Too **steep**, and it tips backward when you lean."
+    },
+    {
+     "md": "Too **flat**, and its feet slide out.",
+     "set": {
+      "ld": {
+       "o": 0
+      },
+      "l3": {
+       "o": 1
+      },
+      "n": {
+       "text": "Too flat: slides",
+       "x": 70
+      }
+     }
+    },
+    {
+     "md": "The rule is **4 to 1**. For every 4 feet up, put the foot 1 foot out. 12 feet up means 3 feet out.",
+     "set": {
+      "l3": {
+       "o": 0
+      },
+      "l2": {
+       "o": 1
+      },
+      "n": {
+       "text": "4 up, 1 out"
+      },
+      "b": {
+       "text": "3 feet out"
+      }
+     }
+    },
+    {
+     "md": "Quick test: stand with your toes at its feet and stretch out your arms. Your palms should just reach the rungs.",
+     "set": {
+      "n": {
+       "text": "Arms straight, palms on a rung",
+       "x": 108
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "type": "input",
+   "prompt": "The ladder touches the wall **{=4*n} feet** up. How far out should its foot be?",
+   "answer": "=n",
+   "explain": "{=4*n} ÷ 4 = {=n} feet.",
+   "unit": "feet",
+   "vars": {
+    "n": [
+     2,
+     4,
+     5
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=16*n",
+     "feedback": "Divide by 4. The foot is much closer than the top is high."
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "type": "choice",
+   "prompt": "The foot of a ladder is too far from the wall. What happens?",
+   "options": [
+    "Its feet slide away",
+    "It tips backward",
+    "It sinks into the wall"
+   ],
+   "answer": 0,
+   "explain": "The flatter it is, the harder it pushes outward.",
+   "feedback": [
+    null,
+    "That's a ladder that's too steep.",
+    "The wall isn't the weak point."
+   ],
+   "pic": {
+    "scene": "angle",
+    "frame": 2,
+    "set": {
+     "b": {
+      "o": 0
+     },
+     "n": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "l3": {
+     "o": 1
+    },
+    "n": {
+     "o": 1,
+     "text": "Too flat: slides"
+    },
+    "l2": {
+     "o": 0
+    }
+   }
+  },
+  {
+   "id": "rules",
+   "type": "scene",
+   "title": "On the way up",
+   "alt": "A ladder reaching past a roof edge, with a person holding on with both hands and one foot.",
+   "items": [
+    {
+     "id": "rf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M200 110L340 60L340 240L200 240Z",
+     "color": "slate"
+    },
+    {
+     "id": "gr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M4 238H336Q340 238 340 242V254Q340 258 336 258H4Q0 258 0 254V242Q0 238 4 238Z",
+     "color": "leaf"
+    },
+    {
+     "id": "ld",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 238L212 40",
+     "color": "amber",
+     "line": 8
+    },
+    {
+     "id": "hd",
+     "shape": "ball",
+     "x": 158,
+     "y": 122,
+     "r": 12,
+     "color": "sand"
+    },
+    {
+     "id": "bd",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M154 138L146 176",
+     "color": "sky",
+     "line": 20
+    },
+    {
+     "id": "am",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M158 142L178 146",
+     "color": "sky",
+     "line": 7
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 96,
+     "y": 60,
+     "text": "3 feet past the edge",
+     "size": 14,
+     "color": "mint"
+    },
+    {
+     "id": "ar",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M168 58L206 52",
+     "color": "mint",
+     "line": 2
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 72,
+     "y": 160,
+     "text": "3 points",
+     "size": 15
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 284,
+     "y": 36,
+     "text": "",
+     "size": 14,
+     "color": "coral"
+    }
+   ],
+   "frames": [
+    {
+     "md": "If you're stepping onto a roof, the ladder should reach **3 feet past** the edge, so that you have something to hold."
+    },
+    {
+     "md": "Keep **three points** on it: two feet and a hand, or two hands and a foot. Tools go in a belt or a bucket on a rope."
+    },
+    {
+     "md": "Keep your belt buckle between the rails. If you have to lean, climb down and move the ladder."
+    },
+    {
+     "md": "Look up before you raise it. A metal ladder that touches a **power line** kills. Stay at least 10 feet away.",
+     "set": {
+      "d": {
+       "text": "Power lines?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "type": "choice",
+   "prompt": "The last leaves are just out of reach. What do you do?",
+   "options": [
+    "Climb down and move the ladder",
+    "Lean out with one foot in the air",
+    "Hop the ladder sideways"
+   ],
+   "answer": 0,
+   "explain": "Most ladder falls begin with reaching.",
+   "feedback": [
+    null,
+    "Your weight leaves the rails, and the ladder goes with it.",
+    "People do this, and hospitals know them well."
+   ],
+   "pic": {
+    "scene": "rules",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put it in order.",
+   "items": [
+    "Look up for power lines",
+    "Set the feet on firm, level ground",
+    "Set the angle, 4 to 1",
+    "Check that the locks are closed",
+    "Climb facing the ladder, three points on"
+   ],
+   "explain": "The dangerous part is decided before you climb."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "For every {{4}} feet up, go 1 foot out. Keep {{three}} points on the ladder, and your belt between the {{rails}}.",
+   "distractors": [
+    "2",
+    "rungs"
+   ],
+   "explain": "Four to one, three points, no leaning."
+  },
+  {
+   "id": "top-step",
+   "type": "choice",
+   "prompt": "Can you stand on the very top of a stepladder?",
+   "options": [
+    "No, there's nothing left to hold",
+    "Yes, if someone strong holds it",
+    "Yes, but only for a moment"
+   ],
+   "answer": 0,
+   "explain": "It's marked on nearly every one. Get a taller ladder.",
+   "feedback": [
+    null,
+    "A helper can't stop a fall from the top.",
+    "Falling takes less than a moment."
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "closed",
+   "type": "choice",
+   "prompt": "Is it all right to lean a closed stepladder against a wall?",
+   "options": [
+    "No, its feet aren't made for it",
+    "Yes, it's steadier when it's closed",
+    "Yes, as long as it's on carpet"
+   ],
+   "answer": 0,
+   "explain": "It stands on edges and slides.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soft",
+   "type": "choice",
+   "prompt": "One foot of the ladder sinks into soft ground. What now?",
+   "options": [
+    "Put a wide board under both feet",
+    "Put a flat brick under that one foot",
+    "Climb quickly before it sinks more"
+   ],
+   "answer": 0,
+   "explain": "Both feet level, on something that can't tip.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "alone",
+   "type": "choice",
+   "prompt": "You're hurt after a fall, and it was only four feet. You hit your head and feel sleepy. What do you do?",
+   "options": [
+    "Get medical help now",
+    "Lie down and take a nap",
+    "Finish the gutter first"
+   ],
+   "answer": 0,
+   "explain": "Sleepiness, vomiting, confusion or a worsening headache after a blow are emergencies.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "door-ladder",
+   "type": "choice",
+   "prompt": "You have to set up a ladder in front of a door. What do you do?",
+   "options": [
+    "Lock or block the door",
+    "Work fast",
+    "Leave a note on the ladder"
+   ],
+   "answer": 0,
+   "explain": "Someone opening it knocks you down.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fiberglass",
+   "type": "truefalse",
+   "prompt": "Near electricity, a fiberglass ladder is safer than an aluminum one.",
+   "answer": true,
+   "explain": "Aluminum conducts. Even so, keep any ladder well away from power lines.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

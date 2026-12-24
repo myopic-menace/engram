@@ -389,6 +389,10 @@
   function subst(str, vals) {
     return str.replace(/\{=([^{}|]+)(?:\|(\d))?\}/g, function (_, e, dg) { return fmtNum(X.evaluate(e, vals), dg == null ? null : +dg); });
   }
+  /** The same for text the learner wrote: a slip in a {=…} shows as typed instead of losing the card. */
+  function fill(str, vals) {
+    return String(str).replace(/\{=[^{}]+\}/g, function (m) { try { return subst(m, vals); } catch (e) { return m; } });
+  }
   var KEEP = { id: 1, type: 1, ref: 1, src: 1, vars: 1, require: 1, variants: 1, _key: 1 };
   function deep(v, vals, key) {
     if (typeof v === 'string') {
@@ -401,14 +405,14 @@
     if (v && typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { o[k] = KEEP[k] ? v[k] : deep(v[k], vals, k); }); return o; }
     return v;
   }
-  /** The concrete step to show: variant `vi` of `step`, with any random numbers filled in. */
-  function resolveStep(step, vi, rnd) {
+  /** The concrete step to show: variant `vi` of `step`, with any random numbers filled in (asWritten: left as {=…}). */
+  function resolveStep(step, vi, rnd, asWritten) {
     var n = variantCount(step);
     vi = (((vi || 0) % n) + n) % n;
     var base = Object.assign({}, step);
     if (vi > 0) Object.assign(base, step.variants[vi - 1]);
     delete base.variants;
-    if (base.vars) {
+    if (base.vars && !asWritten) {
       var vals = drawVars(base, rnd || Math.random);
       base = deep(base, vals);
       base._vals = vals;
@@ -590,7 +594,7 @@
     longestStreak: longestStreak, aliveUntil: aliveUntil, score: score, tier: tier,
     fsrs: fsrs, newItem: newItem, cardReady: cardReady, parseCards: parseCards, typedName: typedName, hideName: hideName, testPlan: testPlan, personal: fsrsApi, isNew: isNew, plan: plan, review: review, graduate: graduate, retrievability: retrievability, credits: credits, labelHit: labelHit, labelPin: labelPin, roundedOk: roundedOk,
     migrateItem: migrateItem, isDue: isDue, dueKeys: dueKeys, shuffle: shuffle, seeded: seeded,
-    variantCount: variantCount, resolveStep: resolveStep, fmtNum: fmtNum,
+    variantCount: variantCount, resolveStep: resolveStep, fill: fill, fmtNum: fmtNum,
     mathEqual: mathEqual, mathToTex: mathToTex, checkInput: checkInput, matchMistake: matchMistake, sameArray: sameArray, norm: norm, parseNum: parseNum
   };
   root.EngramLogic = api;

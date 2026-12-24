@@ -1,0 +1,541 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "cutoff",
+   "type": "scene",
+   "title": "A car cuts you off",
+   "alt": "One car swerves in front of another. Two thought bubbles.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M10 190H330",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 90,
+     "y": 168,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 300,
+     "y": 168,
+     "d": "M-40 8Q-40 -4 -28 -5L-16 -20H14L28 -5Q42 -4 42 8V14H-40ZM-30 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM16 14a8 8 0 1 1 16 0a8 8 0 1 1 -16 0ZM-14 -16V-6H-2V-16ZM2 -16V-6H12V-16Z",
+     "color": "coral",
+     "s": 1
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 60,
+     "text": "",
+     "size": 17
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 170,
+     "y": 86,
+     "text": "",
+     "size": 17
+    }
+   ],
+   "frames": [
+    {
+     "md": "You brake hard. A car has squeezed in front of you without a signal.",
+     "set": {
+      "b": {
+       "x": 200
+      }
+     }
+    },
+    {
+     "md": "“What a **jerk**.” It takes you half a second to know his character.",
+     "set": {
+      "t": {
+       "text": "“What a jerk!”"
+      }
+     }
+    },
+    {
+     "md": "Last week **you** cut someone off. But that was different. You were late, the sun was low, and there was no sign.",
+     "set": {
+      "t": {
+       "text": "“I was late, the sun was low…”"
+      },
+      "b": {
+       "x": 260
+      },
+      "a": {
+       "x": 60
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inout",
+   "type": "scene",
+   "title": "Two places to look for a reason",
+   "alt": "A person in the middle. Arrows from inside: character. Arrows from outside: situation.",
+   "items": [
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 110,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1.7
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 66,
+     "y": 110,
+     "d": "M-46.0 -20.0H46.0Q56.0 -20.0 56.0 -10.0V10.0Q56.0 20.0 46.0 20.0H-46.0Q-56.0 20.0 -56.0 10.0V-10.0Q-56.0 -20.0 -46.0 -20.0Z",
+     "color": "coral",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 66,
+     "y": 115,
+     "text": "Who they are",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 274,
+     "y": 110,
+     "d": "M-48.0 -20.0H48.0Q58.0 -20.0 58.0 -10.0V10.0Q58.0 20.0 48.0 20.0H-48.0Q-58.0 20.0 -58.0 10.0V-10.0Q-58.0 -20.0 -48.0 -20.0Z",
+     "color": "mint",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 274,
+     "y": 115,
+     "text": "What's going on",
+     "size": 14
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 196,
+     "text": "Why did they do that?",
+     "size": 16
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 66,
+     "y": 152,
+     "text": "For others",
+     "size": 14,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "y",
+     "shape": "text",
+     "x": 274,
+     "y": 152,
+     "text": "For ourselves",
+     "size": 14,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Behind anything a person does lie two kinds of reasons: **who they are**, and **what's happening around them**."
+    },
+    {
+     "md": "For **other people**, we jump to the first: rude, lazy, careless.",
+     "set": {
+      "x": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "For **ourselves**, we see the second: tired, late, badly explained. We know our own situation from the inside.",
+     "set": {
+      "y": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Blaming character and forgetting the situation is called the **fundamental attribution error**."
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "type": "choice",
+   "prompt": "A cashier is short with you. Which explanation is about the **situation**?",
+   "options": [
+    "She's been standing for nine hours",
+    "She's just an unfriendly person",
+    "She doesn't like people like you"
+   ],
+   "answer": 0,
+   "explain": "You can't see the nine hours, so your mind doesn't offer them.",
+   "feedback": [
+    null,
+    "That's about her character.",
+    "That's about her character too."
+   ],
+   "pic": {
+    "scene": "inout",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "hurry",
+   "type": "scene",
+   "title": "Late for a talk about kindness",
+   "alt": "Two bars. With time to spare, 63 percent stopped to help; in a hurry, 10 percent.",
+   "items": [
+    {
+     "id": "lie",
+     "shape": "path",
+     "x": 60,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "coral",
+     "rot": 90,
+     "s": 0.9
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 150,
+     "y": 110,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 220,
+     "y": 206,
+     "d": "M-17.0 -82H17.0Q25.0 -82 25.0 -74V-8Q25.0 0 17.0 0H-17.0Q-25.0 0 -25.0 -8V-74Q-25.0 -82 -17.0 -82Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 290,
+     "y": 206,
+     "d": "M-18.5 -13H18.5Q25.0 -13 25.0 -6.5V-6.5Q25.0 0 18.5 0H-18.5Q-25.0 0 -25.0 -6.5V-6.5Q-25.0 -13 -18.5 -13Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 220,
+     "y": 230,
+     "text": "Early",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 290,
+     "y": 230,
+     "text": "In a hurry",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "an",
+     "shape": "text",
+     "x": 220,
+     "y": 114,
+     "text": "63%",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "bn",
+     "shape": "text",
+     "x": 290,
+     "y": 183,
+     "text": "10%",
+     "size": 15,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "In 1973, future priests had to cross a yard to give a talk. In a doorway sat a man, coughing and groaning."
+    },
+    {
+     "md": "Of those with **time to spare**, 63% stopped. Of those who were told they were **late**, 10%.",
+     "set": {
+      "a": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      },
+      "at": {
+       "o": 1
+      },
+      "bt": {
+       "o": 1
+      },
+      "an": {
+       "o": 1
+      },
+      "bn": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Some were about to speak on the **Good Samaritan**, the Bible's story about stopping to help. It made little difference. The **clock** did."
+    }
+   ]
+  },
+  {
+   "id": "priest",
+   "type": "choice",
+   "prompt": "What does the priest study tell you about the ones who walked past?",
+   "options": [
+    "Being rushed can beat good character",
+    "They weren't really religious people",
+    "They hadn't understood the Bible story"
+   ],
+   "answer": 0,
+   "explain": "Give the same people ten extra minutes, and most would have stopped.",
+   "feedback": [
+    null,
+    "The groups were split by chance, so they were alike.",
+    "They were about to give a talk on it."
+   ],
+   "pic": {
+    "scene": "hurry",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "swap",
+   "type": "match",
+   "prompt": "Match the quick judgment with a possible situation.",
+   "pairs": [
+    [
+     "“He's lazy”",
+     "He has two night jobs"
+    ],
+    [
+     "“She's ignoring me”",
+     "She can't hear on that side"
+    ],
+    [
+     "“They're stupid”",
+     "Nobody showed them how"
+    ],
+    [
+     "“He's cold”",
+     "His mother died last week"
+    ]
+   ],
+   "explain": "You don't have to believe the second one. Just remember that it's possible."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "We explain others by their {{character}} and ourselves by our {{situation}}. Before judging, ask: what could make {{me}} act like that?",
+   "distractors": [
+    "children",
+    "car"
+   ],
+   "explain": "It's a fairer question, and it usually has an answer."
+  },
+  {
+   "id": "fix",
+   "type": "choice",
+   "prompt": "In one hospital, nurses often mix up two medicines. Which fix works best?",
+   "options": [
+    "Make the two bottles look different",
+    "Tell the nurses to be more careful",
+    "Replace the nurses who mix them up"
+   ],
+   "answer": 0,
+   "explain": "If many good people make the same mistake, the problem is in the situation.",
+   "feedback": [
+    null,
+    "They're careful already.",
+    "The new ones will do it too."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So is the driver a jerk?",
+   "options": [
+    "Maybe, but you can't know from this",
+    "Yes, only jerks drive like that",
+    "No, nobody is ever really a jerk"
+   ],
+   "answer": 0,
+   "explain": "One act on one day says little. If he does it every morning, you know more.",
+   "feedback": [
+    null,
+    "You did it last week.",
+    "Some are. You'd need more evidence."
+   ],
+   "label": "Back to the road"
+  },
+  {
+   "id": "student",
+   "type": "choice",
+   "prompt": "A student hands in weak work for a month. What should a teacher ask first?",
+   "options": [
+    "Has something changed for you lately?",
+    "Why have you become so careless?",
+    "Do you think that you're smart enough?"
+   ],
+   "answer": 0,
+   "explain": "The first looks at the situation. It may not be the answer, but it's the cheapest thing to check.",
+   "feedback": [
+    null,
+    "That has already decided.",
+    "That has decided even worse."
+   ],
+   "variants": [
+    {
+     "prompt": "A new employee is quiet in every meeting. Which first guess is fairest?",
+     "options": [
+      "He doesn't know yet how things work here",
+      "He has no ideas and no interest in the job",
+      "He thinks that he's better than the others"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "That's character, on little evidence.",
+      "That's character, on little evidence."
+     ],
+     "explain": "New place, unknown rules. Ask him something you know he knows."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "actor",
+   "type": "choice",
+   "prompt": "People are often surprised that an actor who plays villains is kind. Why?",
+   "options": [
+    "We take the role for the person",
+    "Villains are always played by nice people",
+    "Actors aren't allowed to be unkind"
+   ],
+   "answer": 0,
+   "explain": "Even when we **know** the lines were written for him.",
+   "feedback": [
+    null,
+    "No rule like that.",
+    "Ask around."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "quiz",
+   "type": "choice",
+   "prompt": "In one study, some people were chosen by chance to **ask** quiz questions they had made up. Others had to answer. Watchers rated the askers as smarter. What did they forget?",
+   "options": [
+    "The askers chose the topics",
+    "The answerers were tired",
+    "The askers had better grades"
+   ],
+   "answer": 0,
+   "explain": "The situation made one side look clever.",
+   "feedback": [
+    null,
+    "Nothing suggests that.",
+    "The roles were given by chance."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "poor",
+   "type": "choice",
+   "prompt": "“People are poor because they don't work hard.” Which part of the picture is missing?",
+   "options": [
+    "The start, luck and chances they had",
+    "The number of hours in a working day",
+    "How hard other people like to work"
+   ],
+   "answer": 0,
+   "explain": "Effort matters. So does the situation, and that's the part we don't see.",
+   "feedback": [
+    null,
+    "It's the same 24 for all.",
+    "That's still about character."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "culture",
+   "type": "choice",
+   "prompt": "In many Asian countries, people mention the situation more often when they explain what someone did. What does that suggest?",
+   "options": [
+    "The habit is partly learned",
+    "The error is written in our genes",
+    "People there never blame anybody"
+   ],
+   "answer": 0,
+   "explain": "So it can be unlearned a little, too.",
+   "feedback": [
+    null,
+    "Then it would be the same everywhere.",
+    "They do, a bit less quickly."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "excuse",
+   "type": "truefalse",
+   "prompt": "Understanding someone's situation means that whatever they did was okay.",
+   "answer": false,
+   "explain": "Explaining isn't excusing. But you need the explanation if you want it not to happen again.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

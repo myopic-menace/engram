@@ -1,0 +1,449 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "hotel",
+   "type": "scene",
+   "title": "Freezing, boiling, freezing",
+   "alt": "A curve of water temperature that swings above and below the comfortable band.",
+   "items": [
+    {
+     "id": "bn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 112H318Q324 112 324 118V142Q324 148 318 148H26Q20 148 20 142V118Q20 112 26 112Z",
+     "color": "mint",
+     "o": 0.35
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 290,
+     "y": 102,
+     "text": "just right",
+     "size": 13
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M24 192C25.8 190.6 26.4 191.8 30 187.5C33.6 183.1 32.4 184.7 36 177.4C39.6 170.1 38.4 172.5 42 163.1C45.6 153.7 44.4 156.6 48 146.1C51.6 135.7 50.4 138.7 54 128.4C57.6 118 56.4 120.9 60 111.6C63.6 102.4 62.4 104.8 66 97.5C69.6 90.2 68.4 92 72 87.2C75.6 82.5 74.4 83.5 78 81.7C81.6 80 80.4 80.1 84 81.3C87.6 82.5 86.4 81.8 90 85.8C93.6 89.7 92.4 88.3 96 94.4C99.6 100.5 98.4 98.6 102 106.2C105.6 113.8 104.4 111.5 108 119.8C111.6 128.1 110.4 125.7 114 133.8C117.6 141.9 116.4 139.7 120 146.7C123.6 153.8 122.4 152 126 157.4C129.6 162.9 128.4 161.5 132 164.9C135.6 168.2 134.4 167.5 138 168.5C141.6 169.5 140.4 169.5 144 168.1C147.6 166.7 146.4 167.4 150 163.9C153.6 160.5 152.4 161.7 156 156.6C159.6 151.5 158.4 153.1 162 146.9C165.6 140.8 164.4 142.6 168 136C171.6 129.5 170.4 131.3 174 125C177.6 118.8 176.4 120.5 180 115.1C183.6 109.7 182.4 111.1 186 107.1C189.6 103 188.4 104 192 101.7C195.6 99.4 194.4 99.8 198 99.4C201.6 99 200.4 98.9 204 100.3C207.6 101.7 206.4 101.1 210 104.1C213.6 107.1 212.4 106.1 216 110.3C219.6 114.5 218.4 113.2 222 118.2C225.6 123.1 224.4 121.7 228 126.8C231.6 132 230.4 130.6 234 135.4C237.6 140.3 236.4 139 240 143.1C243.6 147.2 242.4 146.1 246 149.1C249.6 152 248.4 151.3 252 152.9C255.6 154.4 254.4 154.2 258 154.2C261.6 154.3 260.4 154.4 264 153.1C267.6 151.7 266.4 152.3 270 149.7C273.6 147.1 272.4 148 276 144.5C279.6 141.1 278.4 142.1 282 138.1C285.6 134.1 284.4 135.3 288 131.2C291.6 127.2 290.4 128.3 294 124.5C297.6 120.8 296.4 121.8 300 118.7C303.6 115.6 302.4 116.4 306 114.2C309.6 112.1 310.2 112.4 312 111.6",
+     "color": "coral",
+     "line": 4,
+     "o": 0
+    },
+    {
+     "id": "h",
+     "shape": "text",
+     "x": 54,
+     "y": 60,
+     "text": "too hot",
+     "size": 13,
+     "o": 0
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 60,
+     "y": 226,
+     "text": "too cold",
+     "size": 13
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 300,
+     "y": 246,
+     "text": "time",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "A hotel shower. **Cold**. You turn the handle to hot. Nothing. You turn it further."
+    },
+    {
+     "md": "Then it comes: **boiling**. You jump back and turn it far to cold. Still boiling. Further! Then ice.",
+     "set": {
+      "c": {
+       "o": 1
+      },
+      "h": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Between your hand and your skin there's a long pipe. You're reacting to the water you ordered **ten seconds ago**."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "You're still cold after turning the handle. What's the most likely reason?",
+   "options": [
+    "The warm water is on its way",
+    "You haven't turned it enough",
+    "The hotel has no hot water"
+   ],
+   "answer": 0,
+   "explain": "Maybe one of the others. But check first. It costs you ten seconds.",
+   "feedback": [
+    null,
+    "Everybody thinks so. That's how you get burned.",
+    "Possible, but waiting will tell."
+   ],
+   "pic": {
+    "scene": "hotel",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "loop",
+   "type": "scene",
+   "title": "A loop that steers toward a goal",
+   "alt": "Four boxes in a circle: temperature, gap to goal, turn the handle, wait.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 170,
+     "y": 44,
+     "d": "M-52.0 -16.0H52.0Q62.0 -16.0 62.0 -6.0V6.0Q62.0 16.0 52.0 16.0H-52.0Q-62.0 16.0 -62.0 6.0V-6.0Q-62.0 -16.0 -52.0 -16.0Z",
+     "color": "slate",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 170,
+     "y": 49,
+     "text": "Water you feel",
+     "size": 14
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 278,
+     "y": 130,
+     "d": "M-42.0 -16.0H42.0Q52.0 -16.0 52.0 -6.0V6.0Q52.0 16.0 42.0 16.0H-42.0Q-52.0 16.0 -52.0 6.0V-6.0Q-52.0 -16.0 -42.0 -16.0Z",
+     "color": "slate",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 278,
+     "y": 135,
+     "text": "Gap to goal",
+     "size": 14
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 170,
+     "y": 216,
+     "d": "M-46.0 -16.0H46.0Q56.0 -16.0 56.0 -6.0V6.0Q56.0 16.0 46.0 16.0H-46.0Q-56.0 16.0 -56.0 6.0V-6.0Q-56.0 -16.0 -46.0 -16.0Z",
+     "color": "slate",
+     "o": 0.55
+    },
+    {
+     "id": "ct",
+     "shape": "text",
+     "x": 170,
+     "y": 221,
+     "text": "Turn handle",
+     "size": 14
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 60,
+     "y": 130,
+     "d": "M-40.0 -16.0H40.0Q50.0 -16.0 50.0 -6.0V6.0Q50.0 16.0 40.0 16.0H-40.0Q-50.0 16.0 -50.0 6.0V-6.0Q-50.0 -16.0 -40.0 -16.0Z",
+     "color": "amber",
+     "o": 0.55
+    },
+    {
+     "id": "dt",
+     "shape": "text",
+     "x": 60,
+     "y": 135,
+     "text": "Long pipe",
+     "size": 14
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M216.9 59.4L221.7 61.5L226.3 63.9L230.8 66.5L235 69.2L239.1 72.2L243 75.3L246.6 78.6L250 82L253.2 85.6L256.1 89.3L258.8 93.1L261.2 97.1L263.3 101.1L265.1 105.3M267.1 94.5L265.1 105.3L255.7 99.5",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M264 157.4L262.2 160.9L260.3 164.4L258.2 167.7L255.8 171L253.3 174.2L250.6 177.3L247.7 180.3L244.6 183.2L241.4 186L238 188.6L234.5 191.2L230.8 193.5L226.9 195.8L223 197.8M233.9 199.1L223 197.8L228.1 188.1",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r3",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M117 197.8L113.1 195.8L109.2 193.5L105.5 191.2L102 188.6L98.6 186L95.4 183.2L92.3 180.3L89.4 177.3L86.7 174.2L84.2 171L81.8 167.7L79.7 164.4L77.8 160.9L76 157.4M74.4 168.2L76 157.4L85.6 162.8",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "r4",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M74.9 105.3L76.6 101.3L78.6 97.5L80.9 93.7L83.4 90L86.1 86.4L89.1 83L92.3 79.7L95.7 76.5L99.3 73.4L103.1 70.5L107.1 67.8L111.2 65.3L115.5 62.9L120 60.7M109.1 59.1L120 60.7L114.6 70.3",
+     "color": "mint",
+     "line": 3
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 170,
+     "y": 134,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "What you do changes the water. The water changes what you do. That's a **feedback loop**. This kind steers toward a goal, so it's called **balancing**."
+    },
+    {
+     "md": "With a **delay** in it, you correct too much, because you don't see what's already on the way.",
+     "set": {
+      "d": {
+       "o": 0.9
+      },
+      "m": {
+       "text": "delay"
+      }
+     }
+    },
+    {
+     "md": "Two cures: make the delay shorter, or **do less and wait** longer.",
+     "set": {
+      "m": {
+       "text": "Turn. Wait."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "type": "page",
+   "src": "pages/shower.html",
+   "review": false,
+   "mustComplete": true
+  },
+  {
+   "id": "house",
+   "type": "choice",
+   "prompt": "Prices of apartments soar, so hundreds of firms start to build. Building takes three years. What often happens then?",
+   "options": [
+    "Far too many are finished at the same time",
+    "Exactly as many are finished as needed",
+    "Prices go on rising forever after that"
+   ],
+   "answer": 0,
+   "explain": "Each firm saw the high price. Nobody saw what the others had already started. The pipe is three years long.",
+   "feedback": [
+    null,
+    "That would take a miracle, or a plan.",
+    "Until the new ones arrive, yes."
+   ],
+   "pic": {
+    "scene": "loop",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "pill",
+   "type": "choice",
+   "prompt": "A painkiller takes 45 minutes to work. After 20 minutes your head still hurts. What do you do?",
+   "options": [
+    "Wait",
+    "Take another",
+    "Take a different one"
+   ],
+   "answer": 0,
+   "explain": "The second one would arrive just when the first one kicks in. Overdoses happen that way.",
+   "feedback": [
+    null,
+    "Both arrive together.",
+    "They may add up, or clash."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In a loop with a {{delay}}, we correct too {{much}}. Make a {{small}} change, and wait to see it.",
+   "distractors": [
+    "profit",
+    "early"
+   ],
+   "explain": "How long to wait? At least as long as the pipe."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So how do you handle the hotel shower?",
+   "options": [
+    "A small turn, then count to ten",
+    "Quick turns until it feels right",
+    "All the way hot, then all the way cold"
+   ],
+   "answer": 0,
+   "explain": "Boring, and you get there first.",
+   "feedback": [
+    null,
+    "That makes the swings.",
+    "That makes the biggest swings of all."
+   ],
+   "label": "Back to the shower"
+  },
+  {
+   "id": "diet",
+   "type": "choice",
+   "prompt": "New diet, day three. The scale shows nothing. What does this lesson suggest?",
+   "options": [
+    "Give it a few weeks before judging",
+    "Eat half as much again from today",
+    "Try another diet on day number four"
+   ],
+   "answer": 0,
+   "explain": "Water, salt and meals swing the scale daily. The real change is slow to show.",
+   "feedback": [
+    null,
+    "You're turning the handle again.",
+    "And another on day seven?"
+   ],
+   "variants": [
+    {
+     "prompt": "A new manager changes the plan every two weeks because “results aren't there yet.” Results take three months. What will he get?",
+     "options": [
+      "Swings, and no idea what worked",
+      "Better results than if he'd waited",
+      "The same as if he had done nothing"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "He never gets to see any.",
+      "It's worse than that. People are worn out."
+     ],
+     "explain": "He's always looking at the effect of a plan he's already dropped."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "thermo",
+   "type": "choice",
+   "prompt": "Is a thermostat a balancing loop?",
+   "options": [
+    "Yes, it works against each change",
+    "No, since there's no person in it",
+    "No, it only makes the room hotter"
+   ],
+   "answer": 0,
+   "explain": "Too cold: heat on. Warm enough: heat off. Your body does the same with sweat and shivering.",
+   "feedback": [
+    null,
+    "Loops don't need people.",
+    "It also switches off."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "ghost",
+   "type": "choice",
+   "prompt": "Traffic slows to a stop on an open highway, with no accident. How can that be?",
+   "options": [
+    "Each driver brakes a bit late and too hard",
+    "A slow truck is hidden behind the next hill",
+    "The road is made for fewer cars than that"
+   ],
+   "answer": 0,
+   "explain": "Delay plus overcorrection. The jam wanders backward like a wave. It's been shown with cars on a circular track.",
+   "feedback": [
+    null,
+    "None needed.",
+    "That helps it start, but the wave is made by the drivers."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hire",
+   "type": "choice",
+   "prompt": "Work piles up, so a company hires 20 people. Training takes half a year. After four months there's still a pile. They hire 20 more. What do you expect?",
+   "options": [
+    "Later on, too many people",
+    "Too few people for years",
+    "Just the right number"
+   ],
+   "answer": 0,
+   "explain": "The first 20 were still in the pipe.",
+   "feedback": [
+    null,
+    "The pipe holds 40.",
+    "Only by luck."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "short",
+   "type": "choice",
+   "prompt": "Which change makes a system easier to steer?",
+   "options": [
+    "Showing results a day later instead of a month",
+    "Making every single correction much stronger",
+    "Letting five people steer it at the same time"
+   ],
+   "answer": 0,
+   "explain": "Shorten the pipe, and you see what you did.",
+   "feedback": [
+    null,
+    "Bigger swings.",
+    "Five hands on one handle."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "react",
+   "type": "truefalse",
+   "prompt": "The faster and harder you react, the sooner things settle.",
+   "answer": false,
+   "explain": "With a delay it's the reverse. Strong, quick corrections make the swings larger.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

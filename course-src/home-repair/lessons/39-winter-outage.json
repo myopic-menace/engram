@@ -1,0 +1,295 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "dark",
+   "type": "scene",
+   "title": "January. The power has been out for five hours.",
+   "alt": "A dark, snowy house with a thermometer going down.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 226L50 96L40 96L150 40L260 96L250 96L250 226Z",
+     "color": "deep"
+    },
+    {
+     "id": "sn",
+     "shape": "dots",
+     "color": "white",
+     "r": 3,
+     "n": 26,
+     "max": 26,
+     "box": [
+      10,
+      14,
+      320,
+      200
+     ]
+    },
+    {
+     "id": "tb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M306 60V170",
+     "color": "white",
+     "line": 18
+    },
+    {
+     "id": "tr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M306 168V120",
+     "color": "sky",
+     "line": 8
+    },
+    {
+     "id": "bb",
+     "shape": "ball",
+     "x": 306,
+     "y": 184,
+     "r": 15,
+     "color": "sky"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 256,
+     "y": 60,
+     "text": "54 °F",
+     "size": 16,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's 10 degrees outside and 54 inside, and falling. The power company says: maybe tomorrow, maybe Thursday."
+    },
+    {
+     "md": "Three things can go wrong now, and only one of them is the cold. People get hurt by the ways they try to **stay warm**.",
+     "set": {
+      "n": {
+       "text": "49 °F"
+      },
+      "tr": {
+       "y": 14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grill",
+   "type": "choice",
+   "prompt": "A neighbor suggests bringing the charcoal grill inside for heat. What do you say?",
+   "options": [
+    "No, the CO would kill us",
+    "Yes, near a window",
+    "Yes, once the flames are gone"
+   ],
+   "answer": 0,
+   "explain": "Glowing charcoal makes huge amounts of a gas nobody can smell.",
+   "feedback": [
+    null,
+    "A window isn't nearly enough.",
+    "It makes the most then."
+   ],
+   "variants": [
+    {
+     "prompt": "The heat is out. Someone wants to bring a charcoal grill indoors. What do you say?"
+    }
+   ]
+  },
+  {
+   "id": "oven",
+   "type": "choice",
+   "prompt": "What about the gas oven with its door open?",
+   "options": [
+    "No, it isn't made to heat rooms",
+    "Yes, it's just a big heater",
+    "Yes, but for an hour at most"
+   ],
+   "answer": 0,
+   "explain": "It uses up air and makes CO, and children get burned.",
+   "feedback": [
+    null,
+    "It's made to run closed, for cooking.",
+    "CO doesn't wait an hour."
+   ],
+   "review": false
+  },
+  {
+   "id": "generator",
+   "type": "choice",
+   "prompt": "Someone lends you a generator. Where does it go?",
+   "options": [
+    "Outside, 20 feet from the house, exhaust away",
+    "In the garage, with the big door wide open",
+    "In the basement, right next to an open window"
+   ],
+   "answer": 0,
+   "explain": "And plug things into it directly, with outdoor cords.",
+   "feedback": [
+    null,
+    "The gas drifts in from there.",
+    "That would fill the house in minutes."
+   ],
+   "variants": [
+    {
+     "prompt": "Where does a portable generator run during a power cut?"
+    }
+   ]
+  },
+  {
+   "id": "backfeed",
+   "type": "choice",
+   "prompt": "Could you plug the generator into a wall outlet to power the whole house?",
+   "options": [
+    "No, it can kill a worker on the power line",
+    "Yes, that's what generators are made for",
+    "Yes, as long as the breakers are all on"
+   ],
+   "answer": 0,
+   "explain": "Power runs backward out to the street. Only a transfer switch, put in by an electrician, makes it safe.",
+   "feedback": [
+    null,
+    "They're made for plugging things in directly.",
+    "That's exactly how the current gets out."
+   ],
+   "review": false
+  },
+  {
+   "id": "pipes",
+   "type": "order",
+   "prompt": "Now the pipes. Put the plan in order.",
+   "items": [
+    "Open the cabinets under the sinks",
+    "Let the taps on outside walls trickle",
+    "If it drops near freezing, close the main valve",
+    "Open the taps to drain the pipes"
+   ],
+   "explain": "An empty pipe can't burst."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Stay warm with {{layers}} in one small room. Nothing that {{burns}} fuel comes inside. Let the taps {{trickle}}.",
+   "distractors": [
+    "candles",
+    "freeze"
+   ],
+   "explain": "Warm the people, not the house."
+  },
+  {
+   "id": "room",
+   "type": "choice",
+   "prompt": "Where do you all sleep?",
+   "options": [
+    "Together in one small inside room",
+    "Each in their own room, with a blanket",
+    "In the garage, inside the car"
+   ],
+   "answer": 0,
+   "explain": "Fewer outside walls, and shared body heat.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "light",
+   "type": "choice",
+   "prompt": "What's the safest light?",
+   "options": [
+    "Flashlights",
+    "Candles by the bed",
+    "A camping stove"
+   ],
+   "answer": 0,
+   "explain": "Candles start fires, above all when people fall asleep.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "fridge",
+   "type": "choice",
+   "prompt": "The fridge has been off for five hours, with its door closed. Is the milk still fine?",
+   "options": [
+    "Probably not, past four hours be careful",
+    "Yes, for about three days if it's closed",
+    "Yes, as long as it still smells good"
+   ],
+   "answer": 0,
+   "explain": "A closed fridge keeps food safe for about 4 hours, a full freezer about 48. When in doubt, throw it out. In January, a box outside in the cold can help.",
+   "feedback": [
+    null,
+    "That's far too long above 40 °F.",
+    "Dangerous germs often don't smell."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "frozen-tap",
+   "type": "choice",
+   "prompt": "In the morning one tap gives nothing. The power is back. How do you thaw the pipe?",
+   "options": [
+    "Hair dryer, from the tap toward the ice",
+    "Blowtorch, from the middle of the pipe",
+    "Boiling water, poured over the tap"
+   ],
+   "answer": 0,
+   "explain": "Open the tap first.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heater",
+   "type": "choice",
+   "prompt": "The power returns. You plug in two space heaters on one power strip. What's wrong with that?",
+   "options": [
+    "The strip can overheat and burn",
+    "The air in the rooms gets too dry",
+    "Nothing, as long as you're awake"
+   ],
+   "answer": 0,
+   "explain": "One heater, one wall outlet, three feet of space around it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "headache",
+   "type": "choice",
+   "prompt": "In the night two people get headaches and feel sick. What do you do?",
+   "options": [
+    "Everyone out, call 911",
+    "Give them water and rest",
+    "Open a window"
+   ],
+   "answer": 0,
+   "explain": "Two people at once, in a house with a makeshift heat source: think CO.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "reset",
+   "type": "choice",
+   "prompt": "All your neighbors have light again, you don't. What do you check?",
+   "options": [
+    "Your main breaker",
+    "The light bulbs",
+    "The water valve"
+   ],
+   "answer": 0,
+   "explain": "A surge may have tripped it. If it won't stay on, call an electrician.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

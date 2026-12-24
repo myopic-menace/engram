@@ -1,0 +1,288 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "call",
+   "type": "scene",
+   "title": "A friend calls. There's water everywhere.",
+   "alt": "A house with water on the floor and three question marks.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M60 214L60 94L50 94L170 38L290 94L280 94L280 214Z",
+     "color": "deep"
+    },
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 196H274Q278 196 278 200V210Q278 214 274 214H66Q62 214 62 210V200Q62 196 66 196Z",
+     "color": "mint"
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 100,
+     "y": 170,
+     "d": "M-7 -25H7Q15 -25 15 -17V17Q15 25 7 25H-7Q-15 25 -15 17V-17Q-15 -25 -7 -25Z",
+     "color": "slate"
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 170,
+     "y": 160,
+     "d": "M-24 -8H24Q30 -8 30 -2V2Q30 8 24 8H-24Q-30 8 -30 2V-2Q-30 -8 -24 -8Z",
+     "color": "white"
+    },
+    {
+     "id": "to",
+     "shape": "path",
+     "x": 238,
+     "y": 170,
+     "d": "M-9 -15H9Q17 -15 17 -7V7Q17 15 9 15H-9Q-17 15 -17 7V-7Q-17 -15 -9 -15Z",
+     "color": "white"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 100,
+     "y": 132,
+     "text": "Heater",
+     "size": 13
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 142,
+     "text": "Sink",
+     "size": 13
+    },
+    {
+     "id": "d",
+     "shape": "text",
+     "x": 238,
+     "y": 142,
+     "text": "Toilet",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "They just moved in, and it's the coldest week of the year. There's water on the bathroom floor, and it's spreading."
+    },
+    {
+     "md": "You're on the phone, an hour away. You have to work it out with questions."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "choice",
+   "prompt": "What do you tell them to do first?",
+   "options": [
+    "Close the main water valve",
+    "Find where it's coming from",
+    "Start mopping"
+   ],
+   "answer": 0,
+   "explain": "Stop the water, then play detective.",
+   "feedback": [
+    null,
+    "Good question, but every minute adds gallons. Close it first.",
+    "It comes in faster than they can mop."
+   ],
+   "pic": {
+    "scene": "call",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "Water is spreading over a bathroom floor and nobody knows why. What comes first?"
+    }
+   ]
+  },
+  {
+   "id": "where-valve",
+   "type": "choice",
+   "prompt": "They ask where it is. Where do you send them?",
+   "options": [
+    "To where the pipe enters the house",
+    "To the drain under the kitchen sink",
+    "To the electrical panel in the hall"
+   ],
+   "answer": 0,
+   "explain": "By the meter, in the basement, crawl space or garage.",
+   "feedback": [
+    null,
+    "Drains take water out. The valve is on the way in.",
+    "That's for electricity."
+   ],
+   "review": false
+  },
+  {
+   "id": "lever",
+   "type": "choice",
+   "prompt": "“There's a lever. It's lying along the pipe.” Is it closed?",
+   "options": [
+    "No, turn it across the pipe",
+    "Yes, leave it",
+    "Yes, but turn it back a bit"
+   ],
+   "answer": 0,
+   "explain": "Along the pipe is open.",
+   "feedback": [
+    null,
+    "Along means the water is flowing.",
+    "It isn't closed at all yet."
+   ],
+   "review": false
+  },
+  {
+   "id": "cause",
+   "type": "choice",
+   "prompt": "The split is in the outside wall, where it's coldest. What happened?",
+   "options": [
+    "The pipe froze and pressure split it",
+    "The drain clogged and backed up",
+    "The washer in the faucet wore out"
+   ],
+   "answer": 0,
+   "explain": "Ice trapped water against a closed tap.",
+   "feedback": [
+    null,
+    "A clog backs up in a sink. It doesn't split a wall pipe.",
+    "A worn washer drips from the spout."
+   ],
+   "pic": {
+    "scene": "call",
+    "frame": 1,
+    "set": {}
+   },
+   "variants": [
+    {
+     "prompt": "On the coldest morning of the year, a pipe in an outside wall splits. What happened?"
+    }
+   ]
+  },
+  {
+   "id": "tonight",
+   "type": "order",
+   "prompt": "It'll freeze again tonight. Put the plan in order.",
+   "items": [
+    "Repair the split",
+    "Open the main valve slowly and check",
+    "Open the cabinet doors on outside walls",
+    "Leave a trickle running",
+    "Keep the heat steady all night"
+   ],
+   "explain": "Repair, test, then protect."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "First shut the {{water}} off, then find the {{cause}}, then keep it from happening {{again}}.",
+   "distractors": [
+    "heat",
+    "tap"
+   ],
+   "explain": "It works for any leak."
+  },
+  {
+   "id": "dye",
+   "type": "choice",
+   "prompt": "“And the toilet hisses at night.” What test do you suggest?",
+   "options": [
+    "Food coloring in the tank",
+    "Bleach in the bowl",
+    "A plunger"
+   ],
+   "answer": 0,
+   "explain": "Color in the bowl after 10 minutes means the flapper leaks.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "smell",
+   "type": "choice",
+   "prompt": "“The basement shower smells like a sewer.” Nobody uses it. What do you say?",
+   "options": [
+    "Run it for a minute",
+    "Pour in drain cleaner",
+    "Close the main"
+   ],
+   "answer": 0,
+   "explain": "Its trap is dry.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "slow",
+   "type": "choice",
+   "prompt": "“The tub drains slowly.” What do they need besides the plunger?",
+   "options": [
+    "A wet rag for the overflow",
+    "Bleach and hot water",
+    "A wrench for the trap"
+   ],
+   "answer": 0,
+   "explain": "Seal the second opening, or the push escapes.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dial",
+   "type": "choice",
+   "prompt": "“The shower is too cool, so I set the heater to 150.” What do you say?",
+   "options": [
+    "Turn it back to 120",
+    "Good idea in winter",
+    "Go to 160"
+   ],
+   "answer": 0,
+   "explain": "At 150 °F a deep burn takes two seconds.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "drip2",
+   "type": "choice",
+   "prompt": "“The faucet drips, but only hot water.” What's worn?",
+   "options": [
+    "The hot side's seal",
+    "The cold side's seal",
+    "The drain"
+   ],
+   "answer": 0,
+   "explain": "Close both stop valves, and replace that washer or the cartridge.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "hour",
+   "type": "input",
+   "prompt": "Their toilet leaks half a gallon a minute. How many gallons in two hours?",
+   "answer": 60,
+   "explain": "120 minutes × ½ = 60 gallons.",
+   "unit": "gallons",
+   "mistakes": [
+    {
+     "answer": 30,
+     "feedback": "That's one hour."
+    }
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

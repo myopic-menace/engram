@@ -1,0 +1,563 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "stain",
+   "type": "scene",
+   "title": "You painted the brown stain. A month later it's back.",
+   "alt": "A ceiling with a brown ring that shows through new paint.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M26 20H314Q320 20 320 26V194Q320 200 314 200H26Q20 200 20 194V26Q20 20 26 20Z",
+     "color": "white"
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M120 90C127.2 81.3 145.9 67.8 160 66C174.1 64.2 203.2 71.1 214 78C224.8 84.9 233.5 101.8 232 112C230.5 122.2 216.3 140.6 204 146C191.7 151.4 163.8 151.3 150 148C136.2 144.7 116.5 132.7 112 124C107.5 115.3 112.8 98.7 120 90Z",
+     "color": "sand"
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M138 98C142.8 92.9 156.4 84.9 166 84C175.6 83.1 195.1 87.8 202 92C208.9 96.2 213.5 106 212 112C210.5 118 200.4 129 192 132C183.6 135 164.7 134.1 156 132C147.3 129.9 136.7 123.1 134 118C131.3 112.9 133.2 103.1 138 98Z",
+     "color": "white",
+     "o": 0.7
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 232,
+     "text": "A ring on the ceiling",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "You cover it with two coats of white. It looks perfect."
+    },
+    {
+     "md": "A month later the ring is back in the same place. Two separate things can be wrong.",
+     "set": {
+      "l": {
+       "text": "Back again"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trail",
+   "type": "scene",
+   "title": "Water doesn't drip where it leaks",
+   "alt": "A cut through a roof and ceiling. Water runs along a sloping beam before it drips.",
+   "items": [
+    {
+     "id": "rf",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 96L300 6L330 6L330 26L0 122Z",
+     "color": "slate"
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 190H338Q340 190 340 192V206Q340 208 338 208H2Q0 208 0 206V192Q0 190 2 190Z",
+     "color": "white"
+    },
+    {
+     "id": "lk",
+     "shape": "ball",
+     "x": 262,
+     "y": 30,
+     "r": 6,
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "rn",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 32L92 86",
+     "color": "mint",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "dr",
+     "shape": "flow",
+     "x": 92,
+     "y": 92,
+     "to": [
+      0,
+      90
+     ],
+     "color": "mint",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M70 199C70 197.1 85.1 193 92 193C98.9 193 116 197.1 116 199C116 200.9 98.9 206 92 206C85.1 206 70 200.9 70 199Z",
+     "color": "sand"
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 262,
+     "y": 62,
+     "text": "Leak",
+     "size": 15,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 92,
+     "y": 234,
+     "text": "Stain",
+     "size": 15,
+     "color": "sand"
+    }
+   ],
+   "frames": [
+    {
+     "md": "First: the leak may still be there. Water gets in, runs along a beam or pipe, and drips where it can go no further.",
+     "set": {
+      "lk": {
+       "o": 1
+      },
+      "rn": {
+       "o": 1
+      },
+      "dr": {
+       "o": 1
+      },
+      "a": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So look **uphill** from the stain, sometimes many feet away. Check it on a rainy day, with a flashlight.",
+     "ask": "What if it's under a bathroom?",
+     "more": "Then suspect the plumbing. If it's wet all the time, think of a supply pipe. If it's wet only after someone showers or flushes, think of a drain, or the seal around the tub."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "type": "choice",
+   "prompt": "The stain is on the bedroom ceiling. Where is the leak?",
+   "options": [
+    "Often somewhere uphill of it",
+    "Always straight above it",
+    "In the bedroom wall"
+   ],
+   "answer": 0,
+   "explain": "Water follows beams and pipes downhill before it lets go.",
+   "feedback": [
+    null,
+    "Sometimes, but don't count on it. Water travels.",
+    "The water came down from above."
+   ],
+   "pic": {
+    "scene": "trail",
+    "frame": 0,
+    "set": {
+     "lk": {
+      "o": 0
+     },
+     "rn": {
+      "o": 0
+     },
+     "dr": {
+      "o": 0
+     },
+     "a": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "lk": {
+     "o": 1
+    },
+    "rn": {
+     "o": 1
+    },
+    "dr": {
+     "o": 1
+    },
+    "a": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "shower",
+   "type": "choice",
+   "prompt": "The stain gets wet only after someone showers upstairs. What do you suspect?",
+   "options": [
+    "A drain or the tub's seal",
+    "A supply pipe in the wall",
+    "The roof or a gutter"
+   ],
+   "answer": 0,
+   "explain": "Supply pipes are under pressure all day, so they'd leak all day. Drains carry water only when someone uses them.",
+   "feedback": [
+    null,
+    "That would drip all day long.",
+    "A roof leaks when it rains."
+   ]
+  },
+  {
+   "id": "bleed",
+   "type": "scene",
+   "title": "Why paint can't hide it",
+   "alt": "A stain under a layer of water-based paint seeps up. Under a stain-blocking primer it stays put.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-8 140H348Q350 140 350 142V198Q350 200 348 200H-8Q-10 200 -10 198V142Q-10 140 -8 140Z",
+     "color": "white"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M125 128H215Q220 128 220 133V136Q220 141 215 141H125Q120 141 120 136V133Q120 128 125 128Z",
+     "color": "sand"
+    },
+    {
+     "id": "pt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M-6 112H346Q350 112 350 116V123Q350 127 346 127H-6Q-10 127 -10 123V116Q-10 112 -6 112Z",
+     "color": "sky"
+    },
+    {
+     "id": "up",
+     "shape": "flow",
+     "x": 170,
+     "y": 132,
+     "to": [
+      0,
+      -36
+     ],
+     "color": "sand",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "bl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 118H236Q240 118 240 122V124Q240 128 236 128H104Q100 128 100 124V122Q100 118 104 118Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 88,
+     "text": "Wall paint",
+     "size": 15,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Second: the stain itself. Its brown color dissolves in water, and wall paint is mostly water."
+    },
+    {
+     "md": "So the color soaks up through every new coat.",
+     "set": {
+      "up": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "A **stain-blocking primer** seals it in. Then the paint stays white.",
+     "set": {
+      "up": {
+       "o": 0
+      },
+      "bl": {
+       "o": 1
+      },
+      "l": {
+       "text": "Primer, then paint"
+      },
+      "pt": {
+       "y": -8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-back",
+   "type": "choice",
+   "prompt": "Why did two coats of paint not hide it?",
+   "options": [
+    "The stain dissolved into the wet paint",
+    "The paint was too thin to cover it",
+    "White paint always turns yellow"
+   ],
+   "answer": 0,
+   "explain": "A third and fourth coat would go brown as well. It needs a primer that blocks stains.",
+   "feedback": [
+    null,
+    "More of the same paint soaks up the stain too.",
+    "Only this one ring turned brown."
+   ],
+   "pic": {
+    "scene": "bleed",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "up": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "bulge",
+   "type": "scene",
+   "title": "When the ceiling sags",
+   "alt": "A ceiling bulging downward, full of water, next to a light.",
+   "items": [
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 60H338Q340 60 340 62V72Q340 74 338 74H2Q0 74 0 72V62Q0 60 2 60Z",
+     "color": "white"
+    },
+    {
+     "id": "bg",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 70Q170 150 250 70Z",
+     "color": "white",
+     "o": 0
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M104 72Q170 134 236 72Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 170,
+     "y": 200,
+     "text": "Keep out from under it",
+     "size": 16,
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "bulb",
+     "shape": "ball",
+     "x": 300,
+     "y": 90,
+     "r": 13,
+     "color": "amber"
+    },
+    {
+     "id": "ll",
+     "shape": "text",
+     "x": 300,
+     "y": 124,
+     "text": "Light",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Wet drywall turns soft and heavy. A bulge means water is pooling on top of it, and it can come down all at once.",
+     "set": {
+      "bg": {
+       "o": 1
+      },
+      "wt": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Keep people out from under it. Shut off the water, and the power to that room, because **water and wiring meet up there**.",
+     "ask": "Then what?",
+     "more": "Once the water is stopped, get it dried within a day or two, before mold starts. Drywall that has gone soft or crumbly doesn't recover. Cut it out and patch it like any big hole.",
+     "set": {
+      "bulb": {
+       "o": 0.25
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "type": "order",
+   "prompt": "A ceiling is bulging with water. What comes first?",
+   "items": [
+    "Get people out from under it",
+    "Shut off the water and the power to the room",
+    "Find and fix the leak",
+    "Dry everything within a day or two",
+    "Replace the soft drywall"
+   ],
+   "explain": "People first, then stop the damage, then repair."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Fix the {{leak}} first, let it dry, then seal the stain with a stain-blocking {{primer}}.",
+   "distractors": [
+    "wallpaper",
+    "sandpaper"
+   ],
+   "explain": "Paint first and you only hide a leak that keeps going."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "The stain is back. What's the first thing to find out?",
+   "options": [
+    "Whether it's wet right now",
+    "Which white paint was used",
+    "How many coats went on"
+   ],
+   "answer": 0,
+   "explain": "A damp stain means an active leak. A dry one just needs the right primer.",
+   "feedback": [
+    null,
+    "The shade doesn't matter while water may be coming in.",
+    "No number of coats stops a leak or a stain."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "knot",
+   "type": "choice",
+   "prompt": "A knot in a pine board keeps showing yellow through white paint. Same fix?",
+   "options": [
+    "Yes, seal it with a stain-blocking primer",
+    "No, wood just needs more coats of paint",
+    "No, sand the knot out of the board"
+   ],
+   "answer": 0,
+   "explain": "Resin from the knot bleeds just like a water stain does.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "meter",
+   "type": "choice",
+   "prompt": "All taps are off, but the water meter keeps turning. What does that tell you?",
+   "options": [
+    "Water is leaking somewhere",
+    "The meter needs replacing",
+    "The water pressure is high"
+   ],
+   "answer": 0,
+   "explain": "It's the quickest check for a hidden supply leak. A toilet that runs is the usual one.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "soft",
+   "type": "choice",
+   "prompt": "You press on a dried-out ceiling and it crumbles. What now?",
+   "options": [
+    "Cut it out and put in new drywall",
+    "Prime it twice, then paint it white",
+    "Leave it alone, it's dry now"
+   ],
+   "answer": 0,
+   "explain": "Its strength is gone. No coating brings that back.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "rain",
+   "type": "choice",
+   "prompt": "The stain grows only when it rains with wind from the west. Where do you look?",
+   "options": [
+    "The west side of the roof or wall",
+    "The pipes in the bathroom above it",
+    "The water heater in the basement"
+   ],
+   "answer": 0,
+   "explain": "Match the leak to when it happens, and you've done half the detective work.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mold-time",
+   "type": "truefalse",
+   "prompt": "Things that stay wet for more than a day or two can start growing mold.",
+   "answer": true,
+   "explain": "The usual advice is to have it dry within 24 to 48 hours.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "circle",
+   "type": "choice",
+   "prompt": "You draw a pencil line around a stain and write the date. Why?",
+   "options": [
+    "To see whether it's growing",
+    "To mark where to cut later",
+    "To help the primer stick to it"
+   ],
+   "answer": 0,
+   "explain": "If the brown passes the line, the leak is still going.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

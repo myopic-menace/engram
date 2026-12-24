@@ -1,0 +1,530 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "gorilla",
+   "type": "scene",
+   "title": "Count the passes",
+   "alt": "Players in white and black pass a ball. A dark figure walks through the middle.",
+   "items": [
+    {
+     "id": "w0",
+     "shape": "path",
+     "x": 60,
+     "y": 90,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "white",
+     "s": 1
+    },
+    {
+     "id": "w1",
+     "shape": "path",
+     "x": 150,
+     "y": 60,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "white",
+     "s": 1
+    },
+    {
+     "id": "w2",
+     "shape": "path",
+     "x": 260,
+     "y": 96,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "white",
+     "s": 1
+    },
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 100,
+     "y": 170,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 200,
+     "y": 176,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 290,
+     "y": 170,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "slate",
+     "s": 1
+    },
+    {
+     "id": "o",
+     "shape": "ball",
+     "x": 92,
+     "y": 84,
+     "r": 8,
+     "color": "amber"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 170,
+     "y": 130,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "ink",
+     "s": 0.01,
+     "o": 0
+    },
+    {
+     "id": "g2",
+     "shape": "path",
+     "x": 360,
+     "y": 140,
+     "d": "M-26 40V4Q-34 -16 -14 -22Q-16 -44 0 -44Q16 -44 14 -22Q34 -16 26 4V40Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "How often does white pass the ball?",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "People watch a short video. Task: count how often the team in **white** passes the ball."
+    },
+    {
+     "md": "In the middle of it, a person in a **gorilla suit** walks in, thumps their chest and walks off. Nine seconds in all.",
+     "set": {
+      "g2": {
+       "o": 1,
+       "x": 170
+      },
+      "o": {
+       "x": 226,
+       "y": 70
+      }
+     }
+    },
+    {
+     "md": "“Did you see the gorilla?” About **half** said: “What gorilla?”",
+     "set": {
+      "t": {
+       "text": "Half of them never saw it"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "choice",
+   "prompt": "Why did so many people miss the gorilla?",
+   "options": [
+    "They were busy counting",
+    "The video was too dark",
+    "The gorilla was too quick"
+   ],
+   "answer": 0,
+   "explain": "People who just watched, without counting, nearly all saw it.",
+   "feedback": [
+    null,
+    "It was perfectly clear.",
+    "It stayed for nine seconds."
+   ],
+   "pic": {
+    "scene": "gorilla",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "spot",
+   "type": "scene",
+   "title": "Attention is a spotlight",
+   "alt": "A dark room with many objects. A bright circle shows only a few of them.",
+   "items": [
+    {
+     "id": "l",
+     "shape": "ball",
+     "x": 120,
+     "y": 130,
+     "r": 62,
+     "color": "amber",
+     "o": 0.25
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 60,
+     "y": 60,
+     "d": "M-28 0a28 28 0 1 1 56 0a28 28 0 1 1 -56 0ZM-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0ZM-2 -16H2V-1L12 8L9 11L-2 2Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "k",
+     "shape": "path",
+     "x": 120,
+     "y": 130,
+     "d": "M-32 0a14 14 0 1 1 28 0a14 14 0 1 1 -28 0ZM-24 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM-6 -4H34V12H26V4H20V10H12V4H-6Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 250,
+     "y": 70,
+     "d": "M-32 -6H14L18 -20L24 -26L28 -18L40 -14L38 -6H28L22 6V26H15V8H-18V26H-25V4L-32 0L-42 -18L-38 -20Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 280,
+     "y": 170,
+     "d": "M-24 18Q-16 10 -16 -6Q-16 -24 0 -26Q16 -24 16 -6Q16 10 24 18ZM-5 24a5 5 0 1 1 10 0a5 5 0 1 1 -10 0Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 70,
+     "y": 200,
+     "d": "M-20 -20H16V-14H26Q32 -14 32 -4Q32 10 14 10Q10 22 0 22H-6Q-20 22 -20 4ZM17 -8V2H26V-8Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 200,
+     "y": 200,
+     "d": "M-10 -34H10Q18 -34 18 -26V26Q18 34 10 34H-10Q-18 34 -18 26V-26Q-18 -34 -10 -34ZM-13 -26V20H13V-26ZM-3.5 27a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0Z",
+     "color": "white",
+     "s": 0.6,
+     "o": 0.18
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 246,
+     "text": "",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Your eyes take in the whole room. But you only **notice** what the spotlight of attention falls on.",
+     "set": {
+      "k": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Move it, and something else lights up. The first thing goes dark.",
+     "set": {
+      "l": {
+       "x": 250,
+       "y": 70
+      },
+      "d": {
+       "o": 1
+      },
+      "k": {
+       "o": 0.18
+      }
+     }
+    },
+    {
+     "md": "There's only **one** spotlight. And here's the trap: you don't notice what you don't notice.",
+     "ask": "Even trained people?",
+     "more": "Yes. Researchers hid a small gorilla picture in lung scans. 20 of 24 experts who were looking for tumors missed it.",
+     "set": {
+      "t": {
+       "text": "It feels as if you saw everything"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "type": "page",
+   "src": "pages/switch.html",
+   "review": false,
+   "mustComplete": true
+  },
+  {
+   "id": "multi",
+   "type": "choice",
+   "prompt": "“I'm good at multitasking.” What is really happening?",
+   "options": [
+    "The spotlight jumps back and forth",
+    "Two spotlights work at the same time",
+    "The brain works at double its speed"
+   ],
+   "answer": 0,
+   "explain": "Each jump costs time and drops things. People who multitask most tend to be **worse** at it.",
+   "feedback": [
+    null,
+    "For anything that needs thought, there's just one.",
+    "It slows down, as you just saw."
+   ],
+   "pic": {
+    "scene": "spot",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "drive",
+   "type": "scene",
+   "title": "A phone call takes the spotlight",
+   "alt": "A driver on a road. A child steps out from the side. The spotlight is on the phone.",
+   "items": [
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M100 250L150 40",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M240 250L190 40",
+     "color": "slate",
+     "line": 5
+    },
+    {
+     "id": "c",
+     "shape": "path",
+     "x": 268,
+     "y": 120,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 0.7
+    },
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 70,
+     "y": 170,
+     "d": "M-10 -34H10Q18 -34 18 -26V26Q18 34 10 34H-10Q-18 34 -18 26V-26Q-18 -34 -10 -34ZM-13 -26V20H13V-26ZM-3.5 27a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0Z",
+     "color": "mint",
+     "s": 0.9
+    },
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 170,
+     "y": 120,
+     "r": 50,
+     "color": "amber",
+     "o": 0.25
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "Eyes on the road",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "A driver looks straight ahead. Attention on the road."
+    },
+    {
+     "md": "Now a phone call, hands free. The eyes still look ahead, but the **spotlight** is on the talk. Drivers miss up to **half** of what's in front of them.",
+     "set": {
+      "s": {
+       "x": 70,
+       "y": 170
+      },
+      "t": {
+       "text": "Eyes on the road, mind on the call"
+      }
+     }
+    },
+    {
+     "md": "A passenger is different: they see the child too, and stop talking."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Attention is a single {{spotlight}}. Doing two thinking tasks means {{switching}} between them, and each switch costs time and {{mistakes}}.",
+   "distractors": [
+    "mirror",
+    "sleeping"
+   ],
+   "explain": "Walking and talking works, because walking runs by itself."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the gorilla teach a careful person?",
+   "options": [
+    "Assume that you're missing something",
+    "Concentrate harder, and see everything",
+    "Trust your eyes more than other people's"
+   ],
+   "answer": 0,
+   "explain": "Pilots and surgeons use checklists for this reason, not because they're careless.",
+   "feedback": [
+    null,
+    "The harder you count, the less you see.",
+    "They're honest eyes, with one spotlight."
+   ],
+   "label": "Back to the video"
+  },
+  {
+   "id": "cook",
+   "type": "choice",
+   "prompt": "Which pair can most people really do at the same time?",
+   "options": [
+    "Fold laundry and follow a story",
+    "Write an email and follow a story",
+    "Read a report and answer a question"
+   ],
+   "answer": 0,
+   "explain": "Folding runs by itself. The others both need words, so they fight over the same spotlight.",
+   "feedback": [
+    null,
+    "Both need words.",
+    "Both need words."
+   ],
+   "variants": [
+    {
+     "prompt": "A new driver can't talk while driving. After a year, she can. What changed?",
+     "options": [
+      "Driving became automatic",
+      "She got a second spotlight",
+      "She stopped paying attention"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Still just one. It's less busy.",
+      "She still does, when it counts."
+     ],
+     "explain": "Practice moves a skill out of the spotlight. In heavy rain she'll fall silent again."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "notify",
+   "type": "choice",
+   "prompt": "Your phone buzzes while you work. You don't look. What does it cost?",
+   "options": [
+    "Some attention, since you wonder what it is",
+    "Nothing at all, since you didn't look",
+    "As much time as answering it would take"
+   ],
+   "answer": 0,
+   "explain": "In studies, a buzz alone led to more mistakes. Put it in another room.",
+   "feedback": [
+    null,
+    "The spotlight jumped, even if your eyes didn't.",
+    "Less than that, but not nothing."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "bike",
+   "type": "choice",
+   "prompt": "A driver hits a cyclist in daylight and says: “I looked, but I didn't see him.” Can that be true?",
+   "options": [
+    "Yes, looking isn't the same as noticing",
+    "No, whatever you look at, you see",
+    "No, unless he has very bad eyes"
+   ],
+   "answer": 0,
+   "explain": "It's among the most common stories in such crashes. He was looking for **cars**.",
+   "feedback": [
+    null,
+    "Remember the gorilla.",
+    "The eyes work. The spotlight was elsewhere."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "cost",
+   "type": "input",
+   "prompt": "Work takes **{=60*n}** minutes. Each interruption costs **5** extra minutes to get back in. You're interrupted **{=4*n}** times. How long does it take?",
+   "answer": "=80*n",
+   "unit": "minutes",
+   "explain": "{=4*n} × 5 = {=20*n} extra. {=60*n} + {=20*n} = {=80*n}. A third longer.",
+   "vars": {
+    "n": [
+     1,
+     2
+    ]
+   },
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "nurse",
+   "type": "choice",
+   "prompt": "Some hospitals let nurses wear a “do not disturb” vest while they count out medicine. Why?",
+   "options": [
+    "Each interruption brings more mistakes",
+    "The vests keep the medicine clean",
+    "It makes the patients feel calmer"
+   ],
+   "answer": 0,
+   "explain": "A simple guard for the spotlight.",
+   "feedback": [
+    null,
+    "That's what the gloves are for.",
+    "That isn't its job."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "young",
+   "type": "truefalse",
+   "prompt": "People who grew up with phones can truly do two thinking tasks at once.",
+   "answer": false,
+   "explain": "They switch more often. Tests show the same cost.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

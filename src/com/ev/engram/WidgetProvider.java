@@ -1,5 +1,6 @@
 package com.ev.engram;
 
+import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -22,12 +23,29 @@ import android.widget.RemoteViews;
 import org.json.JSONObject;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /** Home-screen widget: streak, today's score, reviews due, next lesson. */
 public class WidgetProvider extends AppWidgetProvider {
+    static final String NEW_DAY = "com.ev.engram.NEW_DAY";
+
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) m.updateAppWidget(id, build(c, opts(m, id)));
+        nextDay(c);
+    }
+
+    /**
+     * The widget changes when Engram hands over new numbers, and when a new day starts. For the new day, this waits until
+     * the phone is awake anyway. A widget that refreshes itself every hour (updatePeriodMillis, until 2.27.1) wakes the
+     * phone each time, also at night.
+     */
+    static void nextDay(Context c) {
+        int start = 0;
+        try { start = new JSONObject(c.getSharedPreferences("widget", Context.MODE_PRIVATE).getString("data", "{}")).optInt("dayStart", 0); } catch (Exception ignored) { }
+        long at = ReminderTime.nextTrigger(LocalDateTime.now(), start, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+        PendingIntent pi = PendingIntent.getBroadcast(c, 9, new Intent(c, Reminder.class).setAction(NEW_DAY), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).setWindow(AlarmManager.RTC, at, 10 * 60000L, pi);
     }
 
     /** The launcher changed this widget's options (its size, or whether it draws the glass card): draw it again. */
@@ -59,6 +77,7 @@ public class WidgetProvider extends AppWidgetProvider {
         int[] ids = m.getAppWidgetIds(new ComponentName(c, WidgetProvider.class));
         if (ids == null || ids.length == 0) return;
         for (int id : ids) m.updateAppWidget(id, build(c, opts(m, id)));
+        nextDay(c);
     }
 
     static String dayKey(int startHour, int offsetDays) {

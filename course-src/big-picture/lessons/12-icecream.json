@@ -1,0 +1,603 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "ice",
+   "type": "scene",
+   "title": "When ice cream sells, more people drown",
+   "alt": "Two curves over a year, ice cream and drownings, rising and falling together.",
+   "items": [
+    {
+     "id": "ax",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M36 24V214H316",
+     "color": "slate",
+     "line": 3
+    },
+    {
+     "id": "i",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 190C60.2 184.6 63.6 190 84 172C104.4 154 97.6 156.4 118 130C138.4 103.6 131.6 105 152 84C172.4 63 165.6 58.8 186 60C206.4 61.2 199.6 64 220 88C240.4 112 233 111.2 254 140C275 168.8 279.2 170.8 290 184",
+     "color": "pink",
+     "line": 5
+    },
+    {
+     "id": "d",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 200C60.2 195.8 63.6 200.4 84 186C104.4 171.6 97.6 174.2 118 152C138.4 129.8 131.6 130 152 112C172.4 94 165.6 91.4 186 92C206.4 92.6 199.6 93.6 220 114C240.4 134.4 233 135.4 254 160C275 184.6 279.2 185.2 290 196",
+     "color": "sky",
+     "line": 5,
+     "o": 0
+    },
+    {
+     "id": "a",
+     "shape": "text",
+     "x": 186,
+     "y": 44,
+     "text": "Ice cream sold",
+     "size": 14,
+     "color": "pink"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 284,
+     "y": 92,
+     "text": "Drownings",
+     "size": 14,
+     "o": 0,
+     "color": "sky"
+    },
+    {
+     "id": "j",
+     "shape": "text",
+     "x": 60,
+     "y": 238,
+     "text": "January",
+     "size": 13
+    },
+    {
+     "id": "k",
+     "shape": "text",
+     "x": 280,
+     "y": 238,
+     "text": "December",
+     "size": 13
+    }
+   ],
+   "frames": [
+    {
+     "md": "Ice cream sales over a year. Up in summer, down in winter."
+    },
+    {
+     "md": "Drownings. The same shape. In months with more ice cream, **more people drown**.",
+     "set": {
+      "d": {
+       "o": 1
+      },
+      "b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "When two things rise and fall together, they're **correlated**. Should we ban ice cream?"
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "type": "scene",
+   "title": "Something behind both",
+   "alt": "A sun at the top with arrows to ice cream and to swimming. The direct link between them is crossed out.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "ball",
+     "x": 170,
+     "y": 50,
+     "r": 26,
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "st",
+     "shape": "text",
+     "x": 170,
+     "y": 98,
+     "text": "Hot weather",
+     "size": 15,
+     "o": 0,
+     "color": "amber"
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 78,
+     "y": 196,
+     "d": "M-50.0 -19.0H50.0Q60.0 -19.0 60.0 -9.0V9.0Q60.0 19.0 50.0 19.0H-50.0Q-60.0 19.0 -60.0 9.0V-9.0Q-60.0 -19.0 -50.0 -19.0Z",
+     "color": "pink",
+     "o": 0.55
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 78,
+     "y": 201,
+     "text": "Ice cream",
+     "size": 15
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 262,
+     "y": 196,
+     "d": "M-50.0 -19.0H50.0Q60.0 -19.0 60.0 -9.0V9.0Q60.0 19.0 50.0 19.0H-50.0Q-60.0 19.0 -60.0 9.0V-9.0Q-60.0 -19.0 -50.0 -19.0Z",
+     "color": "sky",
+     "o": 0.55
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 262,
+     "y": 201,
+     "text": "Drownings",
+     "size": 15
+    },
+    {
+     "id": "q",
+     "shape": "arrow",
+     "x": 142,
+     "y": 196,
+     "to": [
+      54,
+      0
+     ],
+     "color": "white"
+    },
+    {
+     "id": "x",
+     "shape": "text",
+     "x": 169,
+     "y": 184,
+     "text": "?",
+     "size": 20
+    },
+    {
+     "id": "l",
+     "shape": "arrow",
+     "x": 140,
+     "y": 108,
+     "to": [
+      -46,
+      58
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "r",
+     "shape": "arrow",
+     "x": 200,
+     "y": 108,
+     "to": [
+      46,
+      58
+     ],
+     "color": "amber",
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "Does ice cream **cause** drowning? That would need an arrow between them."
+    },
+    {
+     "md": "Look behind them. Hot days sell ice cream. Hot days also fill the lakes with swimmers. One hidden cause moves **both**.",
+     "set": {
+      "s": {
+       "o": 1
+      },
+      "st": {
+       "o": 1
+      },
+      "l": {
+       "o": 1
+      },
+      "r": {
+       "o": 1
+      },
+      "q": {
+       "o": 0
+      },
+      "x": {
+       "text": ""
+      }
+     }
+    },
+    {
+     "md": "A hidden cause behind two things is called a **confounder**. Take it away, comparing only hot days with hot days, and the link vanishes."
+    }
+   ]
+  },
+  {
+   "id": "hot",
+   "type": "choice",
+   "prompt": "How could you check whether ice cream itself matters?",
+   "options": [
+    "Compare days with the same weather",
+    "Count drownings on every single day",
+    "Ask swimmers whether they like ice cream"
+   ],
+   "answer": 0,
+   "explain": "If the heat is the same and drownings don't change with ice cream, the link was only the weather.",
+   "feedback": [
+    null,
+    "You'd just see the same two curves again.",
+    "Liking it isn't the same as eating it before a swim."
+   ],
+   "pic": {
+    "scene": "third",
+    "frame": 1,
+    "set": {}
+   }
+  },
+  {
+   "id": "ways",
+   "type": "scene",
+   "title": "Four ways A and B can go together",
+   "alt": "Four rows: A causes B, B causes A, something else causes both, or chance.",
+   "items": [
+    {
+     "id": "b0",
+     "shape": "path",
+     "x": 170,
+     "y": 42,
+     "d": "M-150 -22H150Q160 -22 160 -12V12Q160 22 150 22H-150Q-160 22 -160 12V-12Q-160 -22 -150 -22Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l0",
+     "shape": "text",
+     "x": 74,
+     "y": 47,
+     "text": "A → B",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "x0",
+     "shape": "text",
+     "x": 222,
+     "y": 47,
+     "text": "A causes B",
+     "size": 14,
+     "o": 1
+    },
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 170,
+     "y": 98,
+     "d": "M-150 -22H150Q160 -22 160 -12V12Q160 22 150 22H-150Q-160 22 -160 12V-12Q-160 -22 -150 -22Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 74,
+     "y": 103,
+     "text": "B → A",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "x1",
+     "shape": "text",
+     "x": 222,
+     "y": 103,
+     "text": "It's the other way around",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 154,
+     "d": "M-150 -22H150Q160 -22 160 -12V12Q160 22 150 22H-150Q-160 22 -160 12V-12Q-160 -22 -150 -22Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 74,
+     "y": 159,
+     "text": "C → A and B",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "x2",
+     "shape": "text",
+     "x": 222,
+     "y": 159,
+     "text": "Something else causes both",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 170,
+     "y": 210,
+     "d": "M-150 -22H150Q160 -22 160 -12V12Q160 22 150 22H-150Q-160 22 -160 12V-12Q-160 -22 -150 -22Z",
+     "color": "slate",
+     "o": 0.4
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 74,
+     "y": 215,
+     "text": "—",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "x3",
+     "shape": "text",
+     "x": 222,
+     "y": 215,
+     "text": "Pure chance",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "A and B rise together. First idea: A causes B. **Fire trucks** and big fires go together, so do trucks cause damage?"
+    },
+    {
+     "md": "Often the arrow points **the other way**. A big fire brings more trucks.",
+     "set": {
+      "x1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Or a **third thing** drives both. In children, shoe size goes with reading skill, because both grow with **age**.",
+     "set": {
+      "x2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Or it's **chance**. Compare thousands of things, and some will match by accident.",
+     "set": {
+      "x3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pairs",
+   "type": "match",
+   "prompt": "Match each link to what really explains it.",
+   "pairs": [
+    [
+     "More fire trucks, more damage",
+     "The arrow is reversed"
+    ],
+    [
+     "Bigger shoes, better reading",
+     "Age drives both"
+    ],
+    [
+     "Heat rises, lakes fill up",
+     "A real cause"
+    ],
+    [
+     "A superstar's wins and the price of eggs",
+     "Chance"
+    ]
+   ],
+   "explain": "Before believing a cause, try the other three."
+  },
+  {
+   "id": "coffee",
+   "type": "choice",
+   "prompt": "Coffee drinkers get more lung cancer. In older studies, many coffee drinkers also…",
+   "options": [
+    "Smoked",
+    "Drank tea",
+    "Slept badly"
+   ],
+   "answer": 0,
+   "explain": "Smoking was the confounder. Among people who never smoked, the link nearly disappears.",
+   "feedback": [
+    null,
+    "Tea doesn't cause lung cancer.",
+    "Annoying, but it doesn't cause this."
+   ],
+   "pic": {
+    "scene": "third",
+    "frame": 0,
+    "set": {
+     "at": {
+      "text": "Coffee"
+     },
+     "bt": {
+      "text": "Lung cancer"
+     }
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Two things that move together are {{correlated}}. A hidden cause behind both is a {{confounder}}. Correlation alone doesn't prove {{cause}}.",
+   "distractors": [
+    "connected",
+    "chance"
+   ],
+   "explain": "But it's a good hint to look closer. Smoking and lung cancer began as a correlation too."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So should we ban ice cream to prevent drownings?",
+   "options": [
+    "No, heat drives both",
+    "Yes, the curves match",
+    "Yes, just in the summer"
+   ],
+   "answer": 0,
+   "explain": "Better: more lifeguards on hot days.",
+   "feedback": [
+    null,
+    "They match because of the weather.",
+    "You'd save no one."
+   ],
+   "label": "Back to the lake"
+  },
+  {
+   "id": "breakfast",
+   "type": "choice",
+   "prompt": "Children who eat breakfast get better grades. A school wants to hand out breakfast to raise grades. What might be the confounder?",
+   "options": [
+    "Homes with more time and money",
+    "The kind of cereal they are eating",
+    "How hard the school's exams are"
+   ],
+   "answer": 0,
+   "explain": "Breakfast may help a bit too. But part of the link comes from the homes behind it.",
+   "feedback": [
+    null,
+    "That's part of breakfast, not something behind both.",
+    "The exams are the same for all."
+   ],
+   "variants": [
+    {
+     "prompt": "Towns with more police have more crime. What's the most likely arrow?",
+     "options": [
+      "Crime brings more police",
+      "Police cause the crime",
+      "Both happen by pure chance"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Which one would a town react to?",
+      "It's a steady pattern, with a simple reason."
+     ],
+     "explain": "The arrow is reversed. Towns with trouble hire more officers."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "tv",
+   "type": "choice",
+   "prompt": "People who watch lots of TV are less fit. Which story does **not** explain it?",
+   "options": [
+    "Fit people have larger TV sets",
+    "Watching TV takes time from moving",
+    "Being ill keeps some people on the couch"
+   ],
+   "answer": 0,
+   "explain": "A causes B, and B causes A, are both possible here. Often it's some of each.",
+   "feedback": [
+    null,
+    "That's a real possibility.",
+    "That's a real possibility too."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "vitamin",
+   "type": "choice",
+   "prompt": "People who take vitamins live longer. Studies that hand out vitamins **by lottery** mostly find no difference. Why?",
+   "options": [
+    "Vitamin buyers were healthier to begin with",
+    "The vitamins in the studies were too old",
+    "The lottery tickets made people nervous"
+   ],
+   "answer": 0,
+   "explain": "They smoke less, move more and see doctors. That's what helped. A lottery removes the confounder, as the next lesson shows.",
+   "feedback": [
+    null,
+    "Many studies, many brands, same result.",
+    "It's just a way of dividing people."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "spurious",
+   "type": "choice",
+   "prompt": "For ten years, the number of films an actor made matched pool drownings almost perfectly. What's going on?",
+   "options": [
+    "Chance, among thousands of comparisons",
+    "His films were making swimmers careless",
+    "The drownings inspired him to make films"
+   ],
+   "answer": 0,
+   "explain": "A real example that a student found by letting a computer compare everything with everything.",
+   "feedback": [
+    null,
+    "How would that work?",
+    "How would that work?"
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "strong",
+   "type": "choice",
+   "prompt": "Which finding makes “A causes B” **more** believable?",
+   "options": [
+    "Stopping A makes B go down",
+    "A and B are both going up",
+    "Many people think that A causes B"
+   ],
+   "answer": 0,
+   "explain": "Change one thing and watch the other. When smokers quit, their lung cancer risk falls year by year.",
+   "feedback": [
+    null,
+    "That's where we started.",
+    "Popular isn't proven."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "never",
+   "type": "truefalse",
+   "prompt": "Correlation never means there's a cause.",
+   "answer": false,
+   "explain": "Often there is one. Correlation just can't tell you which, or which way it points.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

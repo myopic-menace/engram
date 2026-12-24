@@ -1,0 +1,581 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "glue",
+   "type": "scene",
+   "title": "The chair leg came off. Again.",
+   "alt": "A chair with one leg lying beside it.",
+   "items": [
+    {
+     "id": "s",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M95 110H215Q220 110 220 115V121Q220 126 215 126H95Q90 126 90 121V115Q90 110 95 110Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M94 30H100Q104 30 104 34V110Q104 114 100 114H94Q90 114 90 110V34Q90 30 94 30Z",
+     "color": "sand"
+    },
+    {
+     "id": "l1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M102 124H108Q112 124 112 128V210Q112 214 108 214H102Q98 214 98 210V128Q98 124 102 124Z",
+     "color": "sand"
+    },
+    {
+     "id": "l2",
+     "shape": "path",
+     "x": 262,
+     "y": 200,
+     "d": "M-41 -7H41Q45 -7 45 -3V3Q45 7 41 7H-41Q-45 7 -45 3V-3Q-45 -7 -41 -7Z",
+     "color": "sand"
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 170,
+     "y": 244,
+     "text": "Glued twice already",
+     "size": 15
+    }
+   ],
+   "frames": [
+    {
+     "md": "Someone glued it with superglue. It held for a week. They glued it again, thicker. It held for a day."
+    },
+    {
+     "md": "Glue isn't just sticky stuff. Each kind holds in its own way. So what does a chair need?",
+     "set": {
+      "n": {
+       "text": "What does a chair need?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grip",
+   "type": "scene",
+   "title": "Wood glue grows into the wood",
+   "alt": "Two pieces of wood. Glue soaks into the pores of both and locks them together. A thick layer or old glue blocks it.",
+   "items": [
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 30H276Q280 30 280 34V96Q280 100 276 100H64Q60 100 60 96V34Q60 30 64 30Z",
+     "color": "sand"
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 150H276Q280 150 280 154V216Q280 220 276 220H64Q60 220 60 216V154Q60 150 64 150Z",
+     "color": "sand"
+    },
+    {
+     "id": "g",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 118H276Q280 118 280 122V126Q280 130 276 130H64Q60 130 60 126V122Q60 118 64 118Z",
+     "color": "lav"
+    },
+    {
+     "id": "p1",
+     "shape": "dots",
+     "color": "lav",
+     "r": 4,
+     "n": 0,
+     "max": 14,
+     "box": [
+      70,
+      62,
+      200,
+      34
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": "dots",
+     "color": "lav",
+     "r": 4,
+     "n": 0,
+     "max": 14,
+     "box": [
+      70,
+      148,
+      200,
+      34
+     ]
+    },
+    {
+     "id": "c1",
+     "shape": "arrow",
+     "x": 170,
+     "y": 6,
+     "to": [
+      0,
+      22
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c2",
+     "shape": "arrow",
+     "x": 170,
+     "y": 256,
+     "to": [
+      0,
+      -30
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "og",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M64 104H276Q280 104 280 108V112Q280 116 276 116H64Q60 116 60 112V108Q60 104 64 104Z",
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "n",
+     "shape": "text",
+     "x": 304,
+     "y": 128,
+     "text": "Glue",
+     "size": 14,
+     "color": "lav"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Wood is full of tiny tubes. **Wood glue** soaks into both sides and hardens there, like roots."
+    },
+    {
+     "md": "Pressed tight with a **clamp**, only a thin film is left between. That joint is stronger than the wood beside it.",
+     "set": {
+      "a": {
+       "y": 21
+      },
+      "b": {
+       "y": -21
+      },
+      "g": {
+       "y": 0,
+       "s": 1
+      },
+      "p1": {
+       "n": 14,
+       "y": 21
+      },
+      "p2": {
+       "n": 14,
+       "y": -21
+      },
+      "c1": {
+       "o": 1,
+       "y": 24
+      },
+      "c2": {
+       "o": 1,
+       "y": 232
+      }
+     }
+    },
+    {
+     "md": "Over **old glue**, the tubes are plugged. The new glue only sticks to the old. So scrape down to bare wood first.",
+     "set": {
+      "a": {
+       "y": 4
+      },
+      "b": {
+       "y": -20
+      },
+      "p1": {
+       "n": 0
+      },
+      "p2": {
+       "n": 14,
+       "y": -16
+      },
+      "og": {
+       "o": 1
+      },
+      "c1": {
+       "o": 0
+      },
+      "c2": {
+       "o": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "thick",
+   "type": "choice",
+   "prompt": "Is more glue between the pieces better?",
+   "options": [
+    "No, a thin film pressed tight is strongest",
+    "Yes, twice as thick is twice as strong",
+    "Yes, if you let it dry for much longer"
+   ],
+   "answer": 0,
+   "explain": "The strength is in the wood, where the glue has soaked in. Thick glue just cracks.",
+   "feedback": [
+    null,
+    "The layer in between is the weak part.",
+    "Time doesn't help a thick layer much."
+   ],
+   "pic": {
+    "scene": "grip",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "a": {
+     "y": 21
+    },
+    "b": {
+     "y": -21
+    },
+    "p1": {
+     "n": 14,
+     "y": 21
+    },
+    "p2": {
+     "n": 14,
+     "y": -21
+    }
+   }
+  },
+  {
+   "id": "why-fail",
+   "type": "choice",
+   "prompt": "Why did gluing it again fail even faster?",
+   "options": [
+    "The new glue sat on the old glue",
+    "The glue in the bottle was too fresh",
+    "The chair was too heavy for any glue"
+   ],
+   "answer": 0,
+   "explain": "The wood's pores were already plugged.",
+   "feedback": [
+    null,
+    "Fresh glue is better glue.",
+    "A good joint carries a grown adult easily."
+   ]
+  },
+  {
+   "id": "kinds",
+   "type": "scene",
+   "title": "Pick the glue for the job",
+   "alt": "Three glue bottles with what they're good for.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 60,
+     "y": 92,
+     "d": "M-17 -45H17Q29 -45 29 -33V33Q29 45 17 45H-17Q-29 45 -29 33V-33Q-29 -45 -17 -45Z",
+     "color": "sand"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 170,
+     "y": 92,
+     "d": "M-17 -45H17Q29 -45 29 -33V33Q29 45 17 45H-17Q-29 45 -29 33V-33Q-29 -45 -17 -45Z",
+     "color": "lav",
+     "o": 0
+    },
+    {
+     "id": "b3",
+     "shape": "path",
+     "x": 280,
+     "y": 92,
+     "d": "M-17 -45H17Q29 -45 29 -33V33Q29 45 17 45H-17Q-29 45 -29 33V-33Q-29 -45 -17 -45Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 60,
+     "y": 160,
+     "text": "Wood glue",
+     "size": 14
+    },
+    {
+     "id": "m1",
+     "shape": "text",
+     "x": 60,
+     "y": 182,
+     "text": "wood on wood",
+     "size": 13,
+     "color": "mint"
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 170,
+     "y": 160,
+     "text": "Epoxy",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "m2",
+     "shape": "text",
+     "x": 170,
+     "y": 182,
+     "text": "metal, stone,",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "m2b",
+     "shape": "text",
+     "x": 170,
+     "y": 198,
+     "text": "gaps",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "l3",
+     "shape": "text",
+     "x": 280,
+     "y": 160,
+     "text": "Superglue",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "m3",
+     "shape": "text",
+     "x": 280,
+     "y": 182,
+     "text": "small, tight,",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    },
+    {
+     "id": "m3b",
+     "shape": "text",
+     "x": 280,
+     "y": 198,
+     "text": "china",
+     "size": 13,
+     "o": 0,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Wood glue** for wood on wood, when you can clamp it."
+    },
+    {
+     "md": "**Epoxy** is two parts you mix. It hardens by a reaction, so it fills gaps and bonds metal and stone.",
+     "set": {
+      "b2": {
+       "o": 1
+      },
+      "l2": {
+       "o": 1
+      },
+      "m2": {
+       "o": 1
+      },
+      "m2b": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Superglue** is strong but brittle. It's good for a broken cup handle, and bad for anything that flexes, like a chair.",
+     "ask": "What about superglue on skin?",
+     "more": "It bonds skin in seconds. Don't pull. Soak in warm soapy water and roll the skin apart gently. If it gets in an eye or on the lips, get medical help.",
+     "set": {
+      "b3": {
+       "o": 1
+      },
+      "l3": {
+       "o": 1
+      },
+      "m3": {
+       "o": 1
+      },
+      "m3b": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "type": "match",
+   "prompt": "Match the job to the glue.",
+   "pairs": [
+    [
+     "Loose chair rung",
+     "Wood glue and a clamp"
+    ],
+    [
+     "Metal hook on a stone wall",
+     "Epoxy"
+    ],
+    [
+     "Broken cup handle",
+     "Superglue"
+    ]
+   ],
+   "explain": "Porous, gappy, small and tight."
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Repair the chair. Put the steps in order.",
+   "items": [
+    "Scrape off all the old glue",
+    "Fit it dry, without glue, to check",
+    "Spread a thin coat on both sides",
+    "Clamp it and wipe off the extra",
+    "Leave it alone for a day"
+   ],
+   "explain": "Most wood glue can come out of the clamp sooner, but it needs about 24 hours for full strength."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Bare wood, a {{thin}} coat, a {{clamp}}, and {{24}} hours.",
+   "distractors": [
+    "thick",
+    "2"
+   ],
+   "explain": "The clamp does as much as the glue."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So what does the chair need?",
+   "options": [
+    "Bare wood, wood glue and a clamp",
+    "Superglue again, but a lot more of it",
+    "Strong tape wrapped around the leg"
+   ],
+   "answer": 0,
+   "explain": "Done right, the wood will break before the joint does.",
+   "feedback": [
+    null,
+    "It's brittle, and a chair flexes every time you sit.",
+    "Tape stretches."
+   ],
+   "review": false,
+   "label": "Back to the question"
+  },
+  {
+   "id": "noclamp",
+   "type": "choice",
+   "prompt": "You have no clamp. What works?",
+   "options": [
+    "A strap or rope twisted tight around it",
+    "Holding it with your hands for a minute",
+    "Twice as much glue on both sides"
+   ],
+   "answer": 0,
+   "explain": "Anything that presses hard for hours. Heavy books do it for flat things.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "plastic",
+   "type": "choice",
+   "prompt": "Glue won't stick to a plastic food container. Why?",
+   "options": [
+    "Its surface is too smooth and slippery",
+    "The plastic is much too thin",
+    "It's kept in a cold place"
+   ],
+   "answer": 0,
+   "explain": "Some plastics repel nearly every glue. Replace it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dishwasher",
+   "type": "choice",
+   "prompt": "A mug's glued handle holds hot coffee. What's the risk?",
+   "options": [
+    "Heat weakens the glue and it lets go",
+    "The glue makes the coffee taste sour",
+    "The mug shrinks around the handle"
+   ],
+   "answer": 0,
+   "explain": "Keep it as a pencil holder.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "wet-wood",
+   "type": "choice",
+   "prompt": "Why let damp wood dry before gluing?",
+   "options": [
+    "Water fills the pores",
+    "Glue freezes",
+    "The wood gets heavier"
+   ],
+   "answer": 0,
+   "explain": "No room for the glue to soak in.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "endgrain",
+   "type": "choice",
+   "prompt": "What tells you a glue joint was good, once it's broken?",
+   "options": [
+    "Wood tore off on both sides",
+    "The glue came off clean and whole",
+    "It broke without any noise"
+   ],
+   "answer": 0,
+   "explain": "The wood gave up before the glue did.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "superglue-fast",
+   "type": "truefalse",
+   "prompt": "The glue that sets fastest is always the strongest choice.",
+   "answer": false,
+   "explain": "Fast is handy, but superglue is brittle. Strength depends on the job.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

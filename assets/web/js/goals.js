@@ -94,7 +94,7 @@
   VIEWS.today = function () {
     var html = todayView.apply(this, arguments);
     if (!Object.keys(C()).length) return html;
-    var top = '', gap = gapDays(), S = st(), learned = Object.keys(S.srs).some(function (k) { return !L.isNew(S.srs[k]); });
+    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).some(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); });
     if (gap >= 2) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
     if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + (dueNow() ? '5 quick reviews, most at risk first' : '5 quick questions from things you\'ve learned') + '</div></div>' + ic('play', 18) + '</button>';
     var at = html.indexOf('<div class="kicker">');

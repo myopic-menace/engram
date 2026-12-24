@@ -1,0 +1,619 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "movie",
+   "type": "scene",
+   "title": "It's terrible. There's an hour to go.",
+   "alt": "A movie ticket for 15 dollars and a clock. Two paths: stay or leave.",
+   "items": [
+    {
+     "id": "tv",
+     "shape": "path",
+     "x": 170,
+     "y": 72,
+     "d": "M-28 -26H28Q36 -26 36 -18V14Q36 22 28 22H-28Q-36 22 -36 14V-18Q-36 -26 -28 -26ZM-29 -19V15H29V-19ZM-14 26H14V31H-14Z",
+     "color": "slate",
+     "s": 1.7
+    },
+    {
+     "id": "z",
+     "shape": "text",
+     "x": 170,
+     "y": 72,
+     "text": "Zzz",
+     "size": 20
+    },
+    {
+     "id": "a",
+     "shape": "path",
+     "x": 92,
+     "y": 190,
+     "d": "M-50.0 -19.0H50.0Q60.0 -19.0 60.0 -9.0V9.0Q60.0 19.0 50.0 19.0H-50.0Q-60.0 19.0 -60.0 9.0V-9.0Q-60.0 -19.0 -50.0 -19.0Z",
+     "color": "coral",
+     "o": 0
+    },
+    {
+     "id": "at",
+     "shape": "text",
+     "x": 92,
+     "y": 195,
+     "text": "Stay",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "b",
+     "shape": "path",
+     "x": 248,
+     "y": 190,
+     "d": "M-50.0 -19.0H50.0Q60.0 -19.0 60.0 -9.0V9.0Q60.0 19.0 50.0 19.0H-50.0Q-60.0 19.0 -60.0 9.0V-9.0Q-60.0 -19.0 -50.0 -19.0Z",
+     "color": "mint",
+     "o": 0
+    },
+    {
+     "id": "bt",
+     "shape": "text",
+     "x": 248,
+     "y": 195,
+     "text": "Go home",
+     "size": 15,
+     "o": 0
+    },
+    {
+     "id": "a2",
+     "shape": "text",
+     "x": 92,
+     "y": 232,
+     "text": "$15 gone",
+     "size": 14,
+     "o": 0
+    },
+    {
+     "id": "b2",
+     "shape": "text",
+     "x": 248,
+     "y": 232,
+     "text": "$15 gone",
+     "size": 14,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "You paid \\$15. After an hour you know: this movie is awful, and it won't get better."
+    },
+    {
+     "md": "“I paid for it, so I should stay.” Almost everyone feels that. Is it a good reason?",
+     "set": {
+      "a": {
+       "o": 0.55
+      },
+      "at": {
+       "o": 1
+      },
+      "b": {
+       "o": 0.55
+      },
+      "bt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Stay, and the \\$15 is gone. Leave, and the \\$15 is gone. The money is the **same** on both paths. Only the evening differs.",
+     "set": {
+      "a2": {
+       "o": 1
+      },
+      "b2": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "type": "choice",
+   "prompt": "What does the \\$15 tell you about staying or leaving?",
+   "options": [
+    "Nothing, since it's gone either way",
+    "Stay, so that it isn't wasted",
+    "Leave, since it was wasted already"
+   ],
+   "answer": 0,
+   "explain": "It's the same on both sides, so it cancels. Decide by which evening you'd enjoy more.",
+   "feedback": [
+    null,
+    "Sitting through a bad movie doesn't bring back a cent.",
+    "The leaving part may be right, but the reason is the evening, not the money."
+   ],
+   "pic": {
+    "scene": "movie",
+    "frame": 1,
+    "set": {}
+   },
+   "after": {
+    "a2": {
+     "o": 1
+    },
+    "b2": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "scene",
+   "title": "Look forward from where you stand",
+   "alt": "A road. Behind the person, money already spent fades. Ahead are two forks with a cost and a gain.",
+   "items": [
+    {
+     "id": "r",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M20 150H170",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "r1",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 150Q230 150 300 90",
+     "color": "coral",
+     "line": 6
+    },
+    {
+     "id": "r2",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 150Q230 150 300 210",
+     "color": "mint",
+     "line": 6
+    },
+    {
+     "id": "m",
+     "shape": "path",
+     "x": 170,
+     "y": 124,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "sky",
+     "s": 1
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 50,
+     "y": 122,
+     "d": "M-17 0a17 17 0 1 1 34 0a17 17 0 1 1 -34 0ZM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-9 0a9 9 0 1 1 18 0a9 9 0 1 1 -18 0Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 90,
+     "y": 122,
+     "d": "M-17 0a17 17 0 1 1 34 0a17 17 0 1 1 -34 0ZM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-9 0a9 9 0 1 1 18 0a9 9 0 1 1 -18 0Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 130,
+     "y": 122,
+     "d": "M-17 0a17 17 0 1 1 34 0a17 17 0 1 1 -34 0ZM-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-9 0a9 9 0 1 1 18 0a9 9 0 1 1 -18 0Z",
+     "color": "amber",
+     "s": 0.8
+    },
+    {
+     "id": "t1",
+     "shape": "text",
+     "x": 84,
+     "y": 188,
+     "text": "Already spent",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 276,
+     "y": 70,
+     "text": "Keep going",
+     "size": 14,
+     "color": "coral"
+    },
+    {
+     "id": "t3",
+     "shape": "text",
+     "x": 276,
+     "y": 240,
+     "text": "Switch",
+     "size": 14,
+     "color": "mint"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Money, time or effort you can't get back is a **sunk cost**. It's the same behind you, whatever you do next."
+    },
+    {
+     "md": "So it can't tell the two roads apart. Only what's **ahead** can: what will each road cost **from now on**, and what will it give?",
+     "set": {
+      "c1": {
+       "o": 0.2
+      },
+      "c2": {
+       "o": 0.2
+      },
+      "c3": {
+       "o": 0.2
+      },
+      "t1": {
+       "o": 0.35
+      }
+     }
+    },
+    {
+     "md": "One question clears the fog: **if I were starting fresh today, would I choose this?**"
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "type": "input",
+   "prompt": "You put **\\$900** into an old car last year. Now it needs another **\\${=100*n}**. Afterward it would be worth **\\${=100*n-200}**. How many dollars would you **lose** by fixing it to sell it?",
+   "answer": 200,
+   "unit": "dollars",
+   "explain": "Pay {=100*n}, get {=100*n-200} back: 200 lost. The old 900 doesn't enter into it.",
+   "vars": {
+    "n": [
+     6,
+     8,
+     10
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": 1100,
+     "feedback": "You added the 900. It's gone whether you fix the car or not."
+    }
+   ]
+  },
+  {
+   "id": "concorde",
+   "type": "scene",
+   "title": "The plane nobody could stop",
+   "alt": "A fast jet, and money piling up over the years.",
+   "items": [
+    {
+     "id": "p",
+     "shape": "path",
+     "x": 96,
+     "y": 80,
+     "d": "M-50 -2L-54 -21H-46L-35 -8H-8L-26 -40H-14L16 -8H40Q58 -7 60 0Q58 7 40 8H16L-14 40H-26L-8 8H-35L-46 21H-54L-50 2Z",
+     "color": "white",
+     "s": 1.3
+    },
+    {
+     "id": "c0",
+     "shape": "path",
+     "x": 250,
+     "y": 210,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 250,
+     "y": 195,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 1
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 250,
+     "y": 180,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c3",
+     "shape": "path",
+     "x": 250,
+     "y": 165,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c4",
+     "shape": "path",
+     "x": 250,
+     "y": 150,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c5",
+     "shape": "path",
+     "x": 250,
+     "y": 135,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c6",
+     "shape": "path",
+     "x": 250,
+     "y": 120,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c7",
+     "shape": "path",
+     "x": 250,
+     "y": 105,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "c8",
+     "shape": "path",
+     "x": 250,
+     "y": 90,
+     "d": "M-14 -7H14Q20 -7 20 -1V0Q20 6 14 6H-14Q-20 6 -20 0V-1Q-20 -7 -14 -7Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "t",
+     "shape": "text",
+     "x": 96,
+     "y": 190,
+     "text": "1962: the plan",
+     "size": 15
+    },
+    {
+     "id": "t2",
+     "shape": "text",
+     "x": 250,
+     "y": 238,
+     "text": "Spent so far",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Britain and France set out to build **Concorde**, a passenger jet twice as fast as sound."
+    },
+    {
+     "md": "Costs shot up. Airlines lost interest. But both governments felt they had put in **too much to stop now**.",
+     "ask": "Were they right to go on?",
+     "more": "As a business, no: only 14 ever flew for airlines, and the building cost was never earned back. Treaties and national pride also played a part.",
+     "set": {
+      "c0": {
+       "o": 1
+      },
+      "c1": {
+       "o": 1
+      },
+      "c2": {
+       "o": 1
+      },
+      "c3": {
+       "o": 1
+      },
+      "c4": {
+       "o": 1
+      },
+      "c5": {
+       "o": 1
+      },
+      "c6": {
+       "o": 1
+      },
+      "c7": {
+       "o": 1
+      },
+      "c8": {
+       "o": 1
+      },
+      "t": {
+       "text": "“We can't quit now”"
+      }
+     }
+    },
+    {
+     "md": "The bigger the pile behind you, the harder it is to look away from it. That's how small mistakes grow into huge ones."
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "type": "choice",
+   "prompt": "A company has spent 9 million on an app. It needs 1 million more. A rival just released a better one, free. What should they ask?",
+   "options": [
+    "Will spending 1 million bring in more than that?",
+    "How do we make sure the 9 million isn't wasted?",
+    "Whose fault is it that this took so long?"
+   ],
+   "answer": 0,
+   "explain": "The 9 million is gone in both cases. Only the last million is still a choice.",
+   "feedback": [
+    null,
+    "Nothing can rescue it. That thought is the trap.",
+    "Worth asking someday, but it doesn't help you choose."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "A sunk cost can't be {{recovered}}. So it shouldn't change what you do {{next}}. Compare only what lies {{ahead}}.",
+   "distractors": [
+    "measured",
+    "behind"
+   ],
+   "explain": "Feeling the pull is normal. You don't have to obey it."
+  },
+  {
+   "id": "fresh",
+   "type": "choice",
+   "prompt": "Which question is the best guard?",
+   "options": [
+    "If I were starting today, would I pick this?",
+    "How much have I already put into this?",
+    "What will people say if I stop now?"
+   ],
+   "answer": 0,
+   "explain": "It wipes the past off the table and leaves only the road ahead.",
+   "feedback": [
+    null,
+    "That's the very number to ignore.",
+    "That can matter, but it's a separate thing from whether to go on."
+   ]
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So should you walk out?",
+   "options": [
+    "Yes, if the rest of the evening beats the movie",
+    "No, since you've already paid for the ticket",
+    "No, since you've already sat through half of it"
+   ],
+   "answer": 0,
+   "explain": "Time is the thing you can still save.",
+   "feedback": [
+    null,
+    "Paid either way.",
+    "That hour is sunk as well."
+   ],
+   "label": "Back to the movie"
+  },
+  {
+   "id": "degree",
+   "type": "choice",
+   "prompt": "Two years into a degree, you know you'd hate the work. Which is a **good** reason to finish anyway?",
+   "options": [
+    "The degree will open other doors you want",
+    "You've already spent two years on it",
+    "You'd feel silly stopping halfway"
+   ],
+   "answer": 0,
+   "explain": "That's about what's ahead. So finishing can be right, just not because of the past.",
+   "feedback": [
+    null,
+    "Those years are gone either way.",
+    "The feeling passes. The job wouldn't."
+   ],
+   "variants": [
+    {
+     "prompt": "You're 200 pages into a dull 600-page book. What's a good reason to go on?",
+     "options": [
+      "You've heard the end is worth it",
+      "You've read 200 pages already",
+      "You never leave books unfinished"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "Those hours are spent.",
+      "A rule like that wastes a lot of evenings."
+     ],
+     "explain": "Look forward: 400 pages of your time, for what?"
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "eat",
+   "type": "choice",
+   "prompt": "You're full, but half the restaurant meal is left. Eating it “so it isn't wasted” means…",
+   "options": [
+    "You pay twice: money and a stomachache",
+    "You get your money's worth after all",
+    "You save the cost of tomorrow's lunch"
+   ],
+   "answer": 0,
+   "explain": "The price is the same whether it ends up in you or not. Take it home.",
+   "feedback": [
+    null,
+    "The money left when you ordered.",
+    "Only if you take it home."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "war",
+   "type": "choice",
+   "prompt": "“We can't leave this war now, or our soldiers will have died for nothing.” What's the hidden mistake?",
+   "options": [
+    "Past losses can't be undone by new ones",
+    "Soldiers should never be mentioned",
+    "Every war should end right away"
+   ],
+   "answer": 0,
+   "explain": "Leaders must ask what the next year will cost and gain. This argument could keep any war going forever.",
+   "feedback": [
+    null,
+    "They matter deeply. That's why the next ones do too.",
+    "Not what follows from this. Going on may be right, for other reasons."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gamble",
+   "type": "choice",
+   "prompt": "Down \\$300, a man keeps betting “to win it back.” What would help him most?",
+   "options": [
+    "Treat the \\$300 as gone and start from zero",
+    "Bet a little more, since luck must turn",
+    "Remember exactly how much he has lost"
+   ],
+   "answer": 0,
+   "explain": "Then ask: would I sit down here and bet now, with no history? Usually not.",
+   "feedback": [
+    null,
+    "The cards don't know he's losing.",
+    "That's what is driving him."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "quit",
+   "type": "truefalse",
+   "prompt": "Ignoring sunk costs means you should quit whenever something gets hard.",
+   "answer": false,
+   "explain": "It means deciding by what's ahead. If what's ahead is worth it, keep going, even after a bad start.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

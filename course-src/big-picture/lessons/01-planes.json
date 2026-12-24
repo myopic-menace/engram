@@ -1,0 +1,905 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "bomber",
+   "type": "scene",
+   "title": "Where would you add the armor?",
+   "alt": "A plane seen from above with red bullet holes on the wings and body.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 170,
+     "y": 116,
+     "d": "M-50 -2L-54 -21H-46L-35 -8H-8L-26 -40H-14L16 -8H40Q58 -7 60 0Q58 7 40 8H16L-14 40H-26L-8 8H-35L-46 21H-54L-50 2Z",
+     "color": "sky",
+     "s": 1.85,
+     "rot": -90
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 0,
+     "max": 12,
+     "at": [
+      [
+       170.0,
+       186.3
+      ],
+      [
+       175.6,
+       164.1
+      ],
+      [
+       166.3,
+       42.0
+      ],
+      [
+       110.8,
+       141.9
+      ],
+      [
+       225.5,
+       143.8
+      ],
+      [
+       142.2,
+       104.9
+      ],
+      [
+       199.6,
+       101.2
+      ],
+      [
+       133.0,
+       153.0
+      ],
+      [
+       160.8,
+       201.1
+      ],
+      [
+       177.4,
+       23.5
+      ],
+      [
+       214.4,
+       156.7
+      ],
+      [
+       175.6,
+       71.6
+      ]
+     ]
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "World War II. Bombers come home full of holes. Armor is heavy, so only a **few** places can get it."
+    },
+    {
+     "md": "The army marks every hole from many planes on one drawing. Wings and tail are riddled. The engines have almost none.",
+     "set": {
+      "h": {
+       "n": 12
+      },
+      "tt": {
+       "text": "Holes on planes that came back"
+      }
+     }
+    },
+    {
+     "md": "The plan: put armor where the holes are. A mathematician, **Abraham Wald**, saw it the other way around."
+    }
+   ]
+  },
+  {
+   "id": "armor",
+   "type": "choice",
+   "prompt": "Before you go on: where are you **not** seeing any data?",
+   "options": [
+    "From planes that were shot down",
+    "From planes hit in the wings",
+    "From planes hit in the tail"
+   ],
+   "answer": 0,
+   "explain": "Every hole in the drawing came from a plane that landed. The lost planes are missing from the picture.",
+   "feedback": [
+    null,
+    "Those are in the drawing. They flew home.",
+    "Those are in the drawing too."
+   ],
+   "pic": {
+    "scene": "bomber",
+    "frame": 1,
+    "set": {}
+   },
+   "review": false
+  },
+  {
+   "id": "missing",
+   "type": "scene",
+   "title": "The planes that aren't in the drawing",
+   "alt": "The same plane. Holes appear at the engines and nose, labeled as planes that never came back.",
+   "items": [
+    {
+     "id": "pl",
+     "shape": "path",
+     "x": 170,
+     "y": 116,
+     "d": "M-50 -2L-54 -21H-46L-35 -8H-8L-26 -40H-14L16 -8H40Q58 -7 60 0Q58 7 40 8H16L-14 40H-26L-8 8H-35L-46 21H-54L-50 2Z",
+     "color": "sky",
+     "s": 1.85,
+     "rot": -90
+    },
+    {
+     "id": "h",
+     "shape": "dots",
+     "color": "coral",
+     "r": 5,
+     "n": 12,
+     "max": 12,
+     "at": [
+      [
+       170.0,
+       186.3
+      ],
+      [
+       175.6,
+       164.1
+      ],
+      [
+       166.3,
+       42.0
+      ],
+      [
+       110.8,
+       141.9
+      ],
+      [
+       225.5,
+       143.8
+      ],
+      [
+       142.2,
+       104.9
+      ],
+      [
+       199.6,
+       101.2
+      ],
+      [
+       133.0,
+       153.0
+      ],
+      [
+       160.8,
+       201.1
+      ],
+      [
+       177.4,
+       23.5
+      ],
+      [
+       214.4,
+       156.7
+      ],
+      [
+       175.6,
+       71.6
+      ]
+     ]
+    },
+    {
+     "id": "e",
+     "shape": "dots",
+     "color": "amber",
+     "r": 8,
+     "n": 0,
+     "max": 5,
+     "at": [
+      [
+       129.3,
+       93.8
+      ],
+      [
+       210.7,
+       93.8
+      ],
+      [
+       170.0,
+       30.9
+      ],
+      [
+       147.8,
+       90.1
+      ],
+      [
+       192.2,
+       90.1
+      ]
+     ]
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 250,
+     "text": "Holes on planes that came back",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "Every plane in the drawing **made it home**. So these are the places a plane can be hit and still fly."
+    },
+    {
+     "md": "Planes hit in the engines went down. Nobody counted their holes, because they never landed.",
+     "set": {
+      "e": {
+       "n": 5
+      },
+      "tt": {
+       "text": "Hit here, and it never came back"
+      }
+     }
+    },
+    {
+     "md": "So the empty spots are the deadly ones. Judging only by what survived is called **survivorship bias**.",
+     "ask": "Where else does this happen?",
+     "more": "Old buildings look better made than new ones, because the bad old ones were torn down. Old songs seem better, because nobody replays the dull ones.",
+     "set": {
+      "h": {
+       "o": 0.25
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-few",
+   "type": "choice",
+   "prompt": "Why did the planes that came back have so few holes in the engines?",
+   "options": [
+    "Planes hit there usually crashed",
+    "Engines are too small to be hit",
+    "Gunners aimed for the wings instead"
+   ],
+   "answer": 0,
+   "explain": "Enemy fire hits everywhere. Only the harmless hits come home to be counted.",
+   "feedback": [
+    null,
+    "They're a fair-sized target, and hits spread out over the whole plane.",
+    "At that range, nobody could pick out a wing."
+   ],
+   "pic": {
+    "scene": "missing",
+    "frame": 0,
+    "set": {}
+   },
+   "after": {
+    "e": {
+     "n": 5
+    },
+    "h": {
+     "o": 0.25
+    }
+   }
+  },
+  {
+   "id": "dropouts",
+   "type": "scene",
+   "title": "“They quit college and got rich”",
+   "alt": "Three bright figures at the top, then a large crowd of dim figures below.",
+   "items": [
+    {
+     "id": "a0",
+     "shape": "path",
+     "x": 110,
+     "y": 60,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 1
+    },
+    {
+     "id": "a1",
+     "shape": "path",
+     "x": 170,
+     "y": 60,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 1
+    },
+    {
+     "id": "a2",
+     "shape": "path",
+     "x": 230,
+     "y": 60,
+     "d": "M-17 22V10Q-17 -6 0 -6Q17 -6 17 10V22ZM-10 -18a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z",
+     "color": "amber",
+     "s": 1
+    },
+    {
+     "id": "m",
+     "shape": "dots",
+     "color": "slate",
+     "r": 5,
+     "n": 0,
+     "max": 85,
+     "at": [
+      [
+       38.0,
+       128.0
+      ],
+      [
+       54.5,
+       128.0
+      ],
+      [
+       71.0,
+       128.0
+      ],
+      [
+       87.5,
+       128.0
+      ],
+      [
+       104.0,
+       128.0
+      ],
+      [
+       120.5,
+       128.0
+      ],
+      [
+       137.0,
+       128.0
+      ],
+      [
+       153.5,
+       128.0
+      ],
+      [
+       170.0,
+       128.0
+      ],
+      [
+       186.5,
+       128.0
+      ],
+      [
+       203.0,
+       128.0
+      ],
+      [
+       219.5,
+       128.0
+      ],
+      [
+       236.0,
+       128.0
+      ],
+      [
+       252.5,
+       128.0
+      ],
+      [
+       269.0,
+       128.0
+      ],
+      [
+       285.5,
+       128.0
+      ],
+      [
+       302.0,
+       128.0
+      ],
+      [
+       38.0,
+       144.5
+      ],
+      [
+       54.5,
+       144.5
+      ],
+      [
+       71.0,
+       144.5
+      ],
+      [
+       87.5,
+       144.5
+      ],
+      [
+       104.0,
+       144.5
+      ],
+      [
+       120.5,
+       144.5
+      ],
+      [
+       137.0,
+       144.5
+      ],
+      [
+       153.5,
+       144.5
+      ],
+      [
+       170.0,
+       144.5
+      ],
+      [
+       186.5,
+       144.5
+      ],
+      [
+       203.0,
+       144.5
+      ],
+      [
+       219.5,
+       144.5
+      ],
+      [
+       236.0,
+       144.5
+      ],
+      [
+       252.5,
+       144.5
+      ],
+      [
+       269.0,
+       144.5
+      ],
+      [
+       285.5,
+       144.5
+      ],
+      [
+       302.0,
+       144.5
+      ],
+      [
+       38.0,
+       161.0
+      ],
+      [
+       54.5,
+       161.0
+      ],
+      [
+       71.0,
+       161.0
+      ],
+      [
+       87.5,
+       161.0
+      ],
+      [
+       104.0,
+       161.0
+      ],
+      [
+       120.5,
+       161.0
+      ],
+      [
+       137.0,
+       161.0
+      ],
+      [
+       153.5,
+       161.0
+      ],
+      [
+       170.0,
+       161.0
+      ],
+      [
+       186.5,
+       161.0
+      ],
+      [
+       203.0,
+       161.0
+      ],
+      [
+       219.5,
+       161.0
+      ],
+      [
+       236.0,
+       161.0
+      ],
+      [
+       252.5,
+       161.0
+      ],
+      [
+       269.0,
+       161.0
+      ],
+      [
+       285.5,
+       161.0
+      ],
+      [
+       302.0,
+       161.0
+      ],
+      [
+       38.0,
+       177.5
+      ],
+      [
+       54.5,
+       177.5
+      ],
+      [
+       71.0,
+       177.5
+      ],
+      [
+       87.5,
+       177.5
+      ],
+      [
+       104.0,
+       177.5
+      ],
+      [
+       120.5,
+       177.5
+      ],
+      [
+       137.0,
+       177.5
+      ],
+      [
+       153.5,
+       177.5
+      ],
+      [
+       170.0,
+       177.5
+      ],
+      [
+       186.5,
+       177.5
+      ],
+      [
+       203.0,
+       177.5
+      ],
+      [
+       219.5,
+       177.5
+      ],
+      [
+       236.0,
+       177.5
+      ],
+      [
+       252.5,
+       177.5
+      ],
+      [
+       269.0,
+       177.5
+      ],
+      [
+       285.5,
+       177.5
+      ],
+      [
+       302.0,
+       177.5
+      ],
+      [
+       38.0,
+       194.0
+      ],
+      [
+       54.5,
+       194.0
+      ],
+      [
+       71.0,
+       194.0
+      ],
+      [
+       87.5,
+       194.0
+      ],
+      [
+       104.0,
+       194.0
+      ],
+      [
+       120.5,
+       194.0
+      ],
+      [
+       137.0,
+       194.0
+      ],
+      [
+       153.5,
+       194.0
+      ],
+      [
+       170.0,
+       194.0
+      ],
+      [
+       186.5,
+       194.0
+      ],
+      [
+       203.0,
+       194.0
+      ],
+      [
+       219.5,
+       194.0
+      ],
+      [
+       236.0,
+       194.0
+      ],
+      [
+       252.5,
+       194.0
+      ],
+      [
+       269.0,
+       194.0
+      ],
+      [
+       285.5,
+       194.0
+      ],
+      [
+       302.0,
+       194.0
+      ]
+     ]
+    },
+    {
+     "id": "tt",
+     "shape": "text",
+     "x": 170,
+     "y": 104,
+     "text": "Famous dropouts",
+     "size": 14,
+     "color": "amber"
+    },
+    {
+     "id": "b",
+     "shape": "text",
+     "x": 170,
+     "y": 226,
+     "text": "",
+     "size": 14
+    }
+   ],
+   "frames": [
+    {
+     "md": "A few people left college and built giant companies. Everyone knows their names."
+    },
+    {
+     "md": "Millions of others left college too. Nobody writes articles about them, so you never see them.",
+     "set": {
+      "m": {
+       "n": 85
+      },
+      "b": {
+       "text": "Dropouts you never hear about"
+      }
+     }
+    },
+    {
+     "md": "On average, people who finish college **earn more**. To judge a path, count **everyone** who took it."
+    }
+   ]
+  },
+  {
+   "id": "dropq",
+   "type": "choice",
+   "prompt": "A video shows ten millionaires who all get up at 5 a.m. What do you need to know next?",
+   "options": [
+    "How many early risers aren't rich",
+    "What the ten of them eat for breakfast",
+    "Whether they also go to bed early"
+   ],
+   "answer": 0,
+   "explain": "If just as many ordinary people rise at 5, the habit explains nothing.",
+   "feedback": [
+    null,
+    "More detail about the winners can't tell you what sets them apart.",
+    "That's still only about the winners."
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Survivorship bias: judging from the cases that {{made it}}, and forgetting the ones that {{disappeared}}.",
+   "distractors": [
+    "were famous",
+    "were lucky"
+   ],
+   "explain": "The guard is one question: what am I not seeing, and why not?"
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "prompt": "Put Wald's thinking in order.",
+   "items": [
+    "All these planes came back",
+    "So a plane can survive holes here",
+    "Planes hit elsewhere are missing",
+    "Armor the places with no holes"
+   ],
+   "explain": "The missing data was the answer."
+  },
+  {
+   "id": "answer",
+   "type": "choice",
+   "prompt": "So where does the armor go?",
+   "options": [
+    "Where the returning planes have no holes",
+    "Where the returning planes have most holes",
+    "Evenly, over the whole plane"
+   ],
+   "answer": 0,
+   "explain": "Wald's advice was used in that war and for decades after.",
+   "feedback": [
+    null,
+    "Those are the hits a plane can live with.",
+    "Too heavy to fly. That was the whole problem."
+   ],
+   "label": "Back to the bombers"
+  },
+  {
+   "id": "cats",
+   "type": "choice",
+   "prompt": "Vets see that cats who fall from high floors often have milder injuries than cats who fall from lower ones. What might be missing?",
+   "options": [
+    "Cats that died are not brought to a vet",
+    "Cats that live on high floors are fitter",
+    "Cats that fall far have time to land well"
+   ],
+   "answer": 0,
+   "explain": "Dead cats don't get an appointment. Before looking for a clever cause, ask who isn't in the data.",
+   "feedback": [
+    null,
+    "Maybe, but first ask which cats never reach the vet.",
+    "That was one explanation, but it skips a simpler question: who never got to the vet?"
+   ],
+   "variants": [
+    {
+     "prompt": "A gym shows its members of ten years, all fit and happy. What's missing?",
+     "options": [
+      "Members who quit",
+      "Members who are new",
+      "People at other gyms"
+     ],
+     "answer": 0,
+     "feedback": [
+      null,
+      "New ones can't tell you about ten years.",
+      "Start with this gym: who used to be in it?"
+     ],
+     "explain": "The ones it didn't work for left long ago."
+    }
+   ],
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "funds",
+   "type": "choice",
+   "prompt": "A bank shows that all its investment funds beat the market. It quietly closed the bad ones. What did it do?",
+   "options": [
+    "Removed the losers from the data",
+    "Picked better stocks than others",
+    "Got lucky every single year"
+   ],
+   "answer": 0,
+   "explain": "This is common. Ask how many funds there were at the start.",
+   "feedback": [
+    null,
+    "You can't tell. The failures were deleted.",
+    "Some funds failed. You just can't see them."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "built",
+   "type": "choice",
+   "prompt": "“They don't build them like they used to. Look at this 200-year-old house!” What's the flaw?",
+   "options": [
+    "Badly built old houses are gone",
+    "New houses are always better",
+    "Old houses are rebuilt inside"
+   ],
+   "answer": 0,
+   "explain": "We compare all new houses with only the best old ones.",
+   "feedback": [
+    null,
+    "That's not what the example shows.",
+    "True sometimes, but it misses who isn't there."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "helmet",
+   "type": "choice",
+   "prompt": "In World War I, metal helmets came in, and **more** men with head wounds reached the hospital. Why is that good news?",
+   "options": [
+    "Men who would have died now got there",
+    "The helmets were heavy and hurt their heads",
+    "More careless men went into battle"
+   ],
+   "answer": 0,
+   "explain": "Without a helmet, many of them would have been counted among the dead instead.",
+   "feedback": [
+    null,
+    "The wounds came from shells, not from the helmets.",
+    "Think about who was missing from hospitals before."
+   ],
+   "hint": "Where did men with bad head wounds end up before?",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "review",
+   "type": "choice",
+   "prompt": "A restaurant asks for reviews only from guests who came back a second time. Its rating will be…",
+   "options": [
+    "Too high",
+    "Too low",
+    "About right"
+   ],
+   "answer": 0,
+   "explain": "Guests who hated it never came back, so they never vote.",
+   "feedback": [
+    null,
+    "Who is missing: happy guests or unhappy ones?",
+    "A whole group never gets asked."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "famous",
+   "type": "truefalse",
+   "prompt": "If every successful band practiced in a garage, practicing in a garage makes a band successful.",
+   "answer": false,
+   "explain": "Thousands of failed bands practiced in garages too.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

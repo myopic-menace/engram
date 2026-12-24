@@ -1,0 +1,634 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "clog",
+   "type": "scene",
+   "title": "The sink fills up and doesn't drain",
+   "alt": "A curved drain pipe with a plug of gunk in the bend.",
+   "items": [
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 60H130V190Q130 214 154 214H186Q210 214 210 190V120H330",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 60H130V190Q130 214 154 214H186Q210 214 210 190V120H316",
+     "color": "mint",
+     "line": 20,
+     "o": 0.8
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M150 204C154.5 201.3 169.1 199.7 176 200C182.9 200.3 193.9 202.7 196 206C198.1 209.3 194.8 219 190 222C185.2 225 170.6 226.6 164 226C157.4 225.4 148.1 221.3 146 218C143.9 214.7 145.5 206.7 150 204Z",
+     "color": "sand"
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 60,
+     "y": 30,
+     "text": "Sink",
+     "size": 14
+    },
+    {
+     "id": "cx",
+     "shape": "text",
+     "x": 262,
+     "y": 200,
+     "text": "Clog",
+     "size": 15,
+     "color": "sand"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Somewhere past the drain there's a plug of hair, soap or grease. You push the plunger down, hard. Nothing."
+    },
+    {
+     "md": "The pushing isn't the part that matters most. And if air can get in, neither push nor pull does anything.",
+     "set": {
+      "cl": {
+       "x": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "type": "scene",
+   "title": "Water won't squash",
+   "alt": "A plunger over a drain. Pushing and pulling rocks the clog back and forth until it breaks up.",
+   "items": [
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M40 60H130V190Q130 214 154 214H186Q210 214 210 190V120H330",
+     "color": "slate",
+     "line": 34
+    },
+    {
+     "id": "wt",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M56 60H130V190Q130 214 154 214H186Q210 214 210 190V120H316",
+     "color": "mint",
+     "line": 20,
+     "o": 0.8
+    },
+    {
+     "id": "cup",
+     "shape": "path",
+     "x": 52,
+     "y": 44,
+     "d": "M-34 14Q-34 -16 0 -18Q34 -16 34 14Z",
+     "color": "coral"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 52,
+     "y": 8,
+     "d": "M-1.5 -20H1.5Q4.5 -20 4.5 -17V17Q4.5 20 1.5 20H-1.5Q-4.5 20 -4.5 17V-17Q-4.5 -20 -1.5 -20Z",
+     "color": "sand"
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 172,
+     "y": 213,
+     "d": "M-26 -8C-21.8 -10.8 -7.5 -13.3 0 -13C7.5 -12.7 21 -9.3 24 -6C27 -2.7 24.5 6.2 20 9C15.5 11.8 1.2 13.4 -6 13C-13.2 12.6 -25 9.2 -28 6C-31 2.8 -30.2 -5.2 -26 -8Z",
+     "color": "sand"
+    },
+    {
+     "id": "bits",
+     "shape": "dots",
+     "color": "sand",
+     "r": 4,
+     "n": 0,
+     "max": 9,
+     "box": [
+      230,
+      110,
+      80,
+      20
+     ]
+    },
+    {
+     "id": "ps",
+     "shape": "arrow",
+     "x": 104,
+     "y": 24,
+     "to": [
+      0,
+      30
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "pu",
+     "shape": "arrow",
+     "x": 104,
+     "y": 54,
+     "to": [
+      0,
+      -30
+     ],
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 170,
+     "y": 30,
+     "text": "",
+     "size": 15,
+     "anchor": "start",
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Air is springy, water isn't. With water covering the cup, every push reaches the clog in full. So keep an inch or two of water in the sink.",
+     "set": {
+      "cup": {
+       "y": 50
+      },
+      "st": {
+       "y": 14
+      }
+     }
+    },
+    {
+     "md": "Push: the clog packs in a little.",
+     "set": {
+      "ps": {
+       "o": 1
+      },
+      "cup": {
+       "y": 58
+      },
+      "st": {
+       "y": 24
+      },
+      "cl": {
+       "x": 180
+      },
+      "lb": {
+       "text": "Push"
+      }
+     }
+    },
+    {
+     "md": "**Pull**: suction yanks it back the other way. Rocking it back and forth is what breaks it up.",
+     "set": {
+      "pu": {
+       "o": 1
+      },
+      "ps": {
+       "o": 0
+      },
+      "cup": {
+       "y": 44
+      },
+      "st": {
+       "y": 8
+      },
+      "cl": {
+       "x": 160
+      },
+      "lb": {
+       "text": "Pull"
+      }
+     }
+    },
+    {
+     "md": "After a dozen strokes, it lets go.",
+     "set": {
+      "pu": {
+       "o": 0
+      },
+      "cl": {
+       "o": 0
+      },
+      "bits": {
+       "n": 9
+      },
+      "lb": {
+       "text": "Clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "why-water",
+   "type": "choice",
+   "prompt": "Why should water cover the plunger's cup?",
+   "options": [
+    "Water passes on the push, air squashes",
+    "Water softens the rubber of the cup",
+    "Water slowly dissolves the clog"
+   ],
+   "answer": 0,
+   "explain": "Air in the cup acts like a spring and swallows your effort.",
+   "feedback": [
+    null,
+    "The rubber works fine dry. It's the air that's the problem.",
+    "If water dissolved it, it wouldn't be there."
+   ],
+   "pic": {
+    "scene": "pull",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "seal",
+   "type": "scene",
+   "title": "Block the other opening",
+   "alt": "A bathroom sink with an overflow hole that lets the push escape, then covered with a wet rag.",
+   "items": [
+    {
+     "id": "bs",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M50 70H290Q284 170 200 182H140Q56 170 50 70Z",
+     "color": "white"
+    },
+    {
+     "id": "wa",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M66 104H274Q262 160 198 168H142Q78 160 66 104Z",
+     "color": "mint",
+     "o": 0.8
+    },
+    {
+     "id": "dr",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M170 182V250",
+     "color": "slate",
+     "line": 26
+    },
+    {
+     "id": "of",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M262 92Q300 150 184 214",
+     "color": "slate",
+     "line": 10
+    },
+    {
+     "id": "oh",
+     "shape": "path",
+     "x": 252,
+     "y": 90,
+     "d": "M-900 -900h.01M-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0Z",
+     "color": "ink"
+    },
+    {
+     "id": "cup",
+     "shape": "path",
+     "x": 170,
+     "y": 158,
+     "d": "M-34 14Q-34 -16 0 -18Q34 -16 34 14Z",
+     "color": "coral"
+    },
+    {
+     "id": "st",
+     "shape": "path",
+     "x": 170,
+     "y": 100,
+     "d": "M-1.5 -42H1.5Q4.5 -42 4.5 -39V39Q4.5 42 1.5 42H-1.5Q-4.5 42 -4.5 39V-39Q-4.5 -42 -1.5 -42Z",
+     "color": "sand"
+    },
+    {
+     "id": "es",
+     "shape": "flow",
+     "x": 196,
+     "y": 206,
+     "to": [
+      70,
+      -104
+     ],
+     "color": "amber",
+     "size": 6,
+     "o": 0
+    },
+    {
+     "id": "rg",
+     "shape": "path",
+     "x": 252,
+     "y": 90,
+     "d": "M-10 -12H10Q18 -12 18 -4V4Q18 12 10 12H-10Q-18 12 -18 4V-4Q-18 -12 -10 -12Z",
+     "color": "sky",
+     "o": 0
+    },
+    {
+     "id": "l",
+     "shape": "text",
+     "x": 252,
+     "y": 58,
+     "text": "Overflow hole",
+     "size": 14,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Bathroom sinks and tubs have a second hole near the rim. Your push goes down the drain and straight back out there.",
+     "set": {
+      "es": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Hold a **wet rag** over it. Now all the force goes to the clog.",
+     "set": {
+      "es": {
+       "o": 0
+      },
+      "rg": {
+       "o": 1
+      },
+      "l": {
+       "text": "Wet rag"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "overflow",
+   "type": "choice",
+   "prompt": "You plunge a bathtub and nothing moves. Air hisses from the plate under the faucet. What now?",
+   "options": [
+    "Cover that opening with a wet rag",
+    "Push much harder on the plunger",
+    "Let more water run into the tub"
+   ],
+   "answer": 0,
+   "explain": "The hiss is your force escaping.",
+   "feedback": [
+    null,
+    "More force only means more hiss.",
+    "You need water over the cup."
+   ],
+   "pic": {
+    "scene": "seal",
+    "frame": 0,
+    "set": {}
+   }
+  },
+  {
+   "id": "chem",
+   "type": "scene",
+   "title": "Why not pour in drain cleaner?",
+   "alt": "Two bottles, drain cleaner and bleach, with a warning cloud between them.",
+   "items": [
+    {
+     "id": "b1",
+     "shape": "path",
+     "x": 80,
+     "y": 140,
+     "d": "M-18 -55H18Q30 -55 30 -43V43Q30 55 18 55H-18Q-30 55 -30 43V-43Q-30 -55 -18 -55Z",
+     "color": "coral"
+    },
+    {
+     "id": "c1",
+     "shape": "path",
+     "x": 80,
+     "y": 76,
+     "d": "M-9 -10H9Q13 -10 13 -6V6Q13 10 9 10H-9Q-13 10 -13 6V-6Q-13 -10 -9 -10Z",
+     "color": "white"
+    },
+    {
+     "id": "b2",
+     "shape": "path",
+     "x": 260,
+     "y": 140,
+     "d": "M-18 -55H18Q30 -55 30 -43V43Q30 55 18 55H-18Q-30 55 -30 43V-43Q-30 -55 -18 -55Z",
+     "color": "sky"
+    },
+    {
+     "id": "c2",
+     "shape": "path",
+     "x": 260,
+     "y": 76,
+     "d": "M-9 -10H9Q13 -10 13 -6V6Q13 10 9 10H-9Q-13 10 -13 6V-6Q-13 -10 -9 -10Z",
+     "color": "white"
+    },
+    {
+     "id": "l1",
+     "shape": "text",
+     "x": 80,
+     "y": 218,
+     "text": "Drain cleaner",
+     "size": 14
+    },
+    {
+     "id": "l2",
+     "shape": "text",
+     "x": 260,
+     "y": 218,
+     "text": "Bleach",
+     "size": 14
+    },
+    {
+     "id": "cl",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M130 110C130.9 99.2 150.1 83.3 160 80C169.9 76.7 187.9 82.3 196 88C204.1 93.7 214 108.7 214 118C214 127.3 205 144.9 196 150C187 155.1 163.9 158 154 152C144.1 146 129.1 120.8 130 110Z",
+     "color": "leaf",
+     "o": 0
+    },
+    {
+     "id": "tx",
+     "shape": "text",
+     "x": 170,
+     "y": 122,
+     "text": "Toxic gas",
+     "size": 14,
+     "o": 0,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "It's strong enough to burn skin and eyes. If it doesn't clear the clog, you now have a sink full of it. **Never plunge after using it**, because it splashes."
+    },
+    {
+     "md": "And **never mix cleaners**. Bleach with an acid or with ammonia makes a poisonous gas.",
+     "ask": "What if it already happened?",
+     "more": "Get out into fresh air and leave the door open behind you. In the US, Poison Control answers day and night at 1-800-222-1222. Call 911 if anyone has trouble breathing.",
+     "set": {
+      "cl": {
+       "o": 1
+      },
+      "tx": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-plunge",
+   "type": "choice",
+   "prompt": "Someone already poured drain cleaner in, and it didn't work. What do you do?",
+   "options": [
+    "Don't plunge, and tell the plumber",
+    "Plunge right away, before it dries",
+    "Add some bleach to help it along"
+   ],
+   "answer": 0,
+   "explain": "Plunging splashes it into your face. A plumber needs to know what's in the pipe.",
+   "feedback": [
+    null,
+    "It would splash onto skin and eyes.",
+    "Mixing cleaners can make a poisonous gas."
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "Put it in order for a bathroom sink.",
+   "items": [
+    "Take out the stopper and pull out any hair",
+    "Cover the overflow hole with a wet rag",
+    "Run water until it covers the cup",
+    "Plunge about a dozen times, ending on a pull",
+    "Run hot water to rinse"
+   ],
+   "explain": "Hair on the stopper is the clog more often than not."
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Cover the cup with {{water}}, seal the {{overflow}}, and remember that the {{pull}} does as much as the push.",
+   "distractors": [
+    "soap",
+    "grease"
+   ],
+   "explain": "Keep the air out and the pipe does the rest."
+  },
+  {
+   "id": "double",
+   "type": "choice",
+   "prompt": "A kitchen has two sinks side by side, on one drain. You plunge the left one. What about the right?",
+   "options": [
+    "Plug its drain",
+    "Fill it with soap",
+    "Leave it open"
+   ],
+   "answer": 0,
+   "explain": "Otherwise your push comes up on the other side.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "snake",
+   "type": "choice",
+   "prompt": "Plunging doesn't help. What's the next tool?",
+   "options": [
+    "A drain snake",
+    "A hammer",
+    "Drain cleaner"
+   ],
+   "answer": 0,
+   "explain": "It's a long, bendy wire that hooks the clog or breaks it.",
+   "feedback": [
+    null,
+    "You'd crack the pipe.",
+    "Then the next step, a snake or a plumber, gets dangerous."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "all-drains",
+   "type": "choice",
+   "prompt": "Every drain in the house backs up at the same time. Where's the clog?",
+   "options": [
+    "In the main sewer line",
+    "In each drain separately",
+    "In the water meter"
+   ],
+   "answer": 0,
+   "explain": "Stop using water and call a plumber. It can come up through the lowest drain.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "grease",
+   "type": "choice",
+   "prompt": "Why not pour hot bacon grease down the sink?",
+   "options": [
+    "It cools and hardens in the pipe",
+    "It makes the water in the pipe boil",
+    "It ruins the rubber of the plunger"
+   ],
+   "answer": 0,
+   "explain": "Let it cool in a can, and throw it in the trash.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "straw",
+   "type": "truefalse",
+   "prompt": "A drink through a straw rises because of the pull, just like a clog moves with the plunger.",
+   "answer": true,
+   "explain": "Lower the pressure on one side and the other side pushes it along.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "mix",
+   "type": "choice",
+   "prompt": "Which of these is safe with bleach?",
+   "options": [
+    "Water",
+    "Ammonia",
+    "Vinegar"
+   ],
+   "answer": 0,
+   "explain": "Ammonia and acids like vinegar both make poisonous gas with it.",
+   "feedback": [
+    null,
+    "Bleach and ammonia make a gas that damages your lungs.",
+    "Vinegar is an acid, and acid plus bleach releases chlorine gas."
+   ],
+   "pool": true,
+   "review": false
+  }
+ ]
+}

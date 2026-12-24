@@ -1,0 +1,442 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "keys",
+   "type": "scene",
+   "title": "You have the keys. The truck is outside.",
+   "alt": "An empty house with a valve, a panel, alarms and a filter waiting to be found.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M55 226L55 86L45 86L170 30L295 86L285 86L285 226Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 90,
+     "y": 130,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 90,
+     "y": 196,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 250,
+     "y": 196,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 90,
+     "y": 156,
+     "text": "Water valve",
+     "size": 13
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 250,
+     "y": 156,
+     "text": "Breakers",
+     "size": 13
+    },
+    {
+     "id": "ld",
+     "shape": "text",
+     "x": 90,
+     "y": 220,
+     "text": "Alarms",
+     "size": 13
+    },
+    {
+     "id": "le",
+     "shape": "text",
+     "x": 250,
+     "y": 220,
+     "text": "Filter",
+     "size": 13
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 90,
+     "text": "First hour",
+     "size": 16,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "The first weekend in a house built in 1962. Boxes everywhere, and everyone wants to paint."
+    },
+    {
+     "md": "One hour with a flashlight comes first. It's about the things you'd otherwise look for in the dark, with wet feet."
+    }
+   ]
+  },
+  {
+   "id": "tour",
+   "type": "scene",
+   "title": "One hour, four things",
+   "alt": "The same house with each thing found and marked.",
+   "items": [
+    {
+     "id": "h",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M55 226L55 86L45 86L170 30L295 86L285 86L285 226Z",
+     "color": "deep",
+     "o": 0.7
+    },
+    {
+     "id": "a",
+     "shape": "ball",
+     "x": 90,
+     "y": 130,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 250,
+     "y": 130,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "d",
+     "shape": "ball",
+     "x": 90,
+     "y": 196,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "e",
+     "shape": "ball",
+     "x": 250,
+     "y": 196,
+     "r": 11,
+     "color": "slate"
+    },
+    {
+     "id": "la",
+     "shape": "text",
+     "x": 90,
+     "y": 156,
+     "text": "Water valve",
+     "size": 13
+    },
+    {
+     "id": "lb",
+     "shape": "text",
+     "x": 250,
+     "y": 156,
+     "text": "Breakers",
+     "size": 13
+    },
+    {
+     "id": "ld",
+     "shape": "text",
+     "x": 90,
+     "y": 220,
+     "text": "Alarms",
+     "size": 13
+    },
+    {
+     "id": "le",
+     "shape": "text",
+     "x": 250,
+     "y": 220,
+     "text": "Filter",
+     "size": 13
+    },
+    {
+     "id": "k0",
+     "shape": "path",
+     "x": 90,
+     "y": 130,
+     "d": "M-13.2 0L-3.3 9.9L14.3 -11",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k1",
+     "shape": "path",
+     "x": 250,
+     "y": 130,
+     "d": "M-13.2 0L-3.3 9.9L14.3 -11",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k2",
+     "shape": "path",
+     "x": 90,
+     "y": 196,
+     "d": "M-13.2 0L-3.3 9.9L14.3 -11",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "k3",
+     "shape": "path",
+     "x": 250,
+     "y": 196,
+     "d": "M-13.2 0L-3.3 9.9L14.3 -11",
+     "color": "mint",
+     "line": 6,
+     "o": 0
+    }
+   ],
+   "frames": [
+    {
+     "md": "**Water:** find the main valve, close it once, open it again. Hang a tag on it.",
+     "set": {
+      "k0": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Breakers:** switch them off one by one and write down what goes dark. Press TEST on every GFCI.",
+     "set": {
+      "k1": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Alarms:** read the dates on the backs. Put CO alarms on every level.",
+     "set": {
+      "k2": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "**Filter:** write its size and today's date on the furnace with a marker.",
+     "ask": "And the house's age?",
+     "more": "1962 is before 1978, so there may be lead in the paint, and there may be asbestos in old flooring, pipe wrap or joint compound. Test before you sand, scrape or tear anything out.",
+     "set": {
+      "k3": {
+       "o": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "valve",
+   "type": "choice",
+   "prompt": "The main water valve is a round wheel, and it's stuck. What do you do?",
+   "options": [
+    "Have it replaced on a calm day",
+    "Force it open with a long pipe",
+    "Forget about it, since it's open"
+   ],
+   "answer": 0,
+   "explain": "Until then, find out how to shut off the water at the street.",
+   "feedback": [
+    null,
+    "An old stem can snap, and then you have the flood.",
+    "It has to close on the one night you need it."
+   ],
+   "variants": [
+    {
+     "prompt": "You try a house's main water valve once, and it won't turn. What's the plan?"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "type": "choice",
+   "prompt": "Why write down what each breaker controls?",
+   "options": [
+    "So you can cut the right one quickly",
+    "So the bill gets smaller",
+    "So the breakers last longer"
+   ],
+   "answer": 0,
+   "explain": "Even so, test a wire before you touch it.",
+   "feedback": [
+    null,
+    "It changes nothing on the bill.",
+    "They don't care."
+   ]
+  },
+  {
+   "id": "alarm-date",
+   "type": "choice",
+   "prompt": "The smoke alarms say 2012. They still beep when you press the button. What now?",
+   "options": [
+    "Replace them all",
+    "Leave them, they work",
+    "Change the batteries"
+   ],
+   "answer": 0,
+   "explain": "The button tests the horn, not the worn-out sensor.",
+   "feedback": [
+    null,
+    "They beep. That doesn't mean they smell.",
+    "The sensor is past its 10 years either way."
+   ],
+   "review": false
+  },
+  {
+   "id": "week",
+   "type": "order",
+   "prompt": "Put the first week in order.",
+   "items": [
+    "Find the shutoffs and check the alarms",
+    "Test the old paint",
+    "Patch the walls",
+    "Prime and paint",
+    "Hang the shelves on studs"
+   ],
+   "explain": "Safety, then dust, then looks."
+  },
+  {
+   "id": "filter-date",
+   "type": "input",
+   "prompt": "You change the filter in January and then every 3 months. In which month number is the next change? January is 1.",
+   "answer": 4,
+   "explain": "1 + 3 = 4, which is April.",
+   "mistakes": [
+    {
+     "answer": 3,
+     "feedback": "Count three months on from January: February, March, April."
+    }
+   ],
+   "review": false
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "In any new place, find the {{water}} valve, the {{breakers}} and the dates on the {{alarms}} before you unpack.",
+   "distractors": [
+    "paint",
+    "boxes"
+   ],
+   "explain": "One hour, once."
+  },
+  {
+   "id": "smell",
+   "type": "choice",
+   "prompt": "The guest bathroom smells of sewer. The house stood empty all summer. What's the fix?",
+   "options": [
+    "Run every tap for a minute",
+    "Call a plumber to replace the drain",
+    "Pour bleach into the toilet"
+   ],
+   "answer": 0,
+   "explain": "The traps dried out.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "silver",
+   "type": "choice",
+   "prompt": "Behind a switch you find dull silver wires. What does that mean for your plans?",
+   "options": [
+    "An electrician comes before the paint",
+    "You can work faster than planned",
+    "Nothing at all, if the lights work"
+   ],
+   "answer": 0,
+   "explain": "Possible aluminum. It isn't a do-it-yourself job.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "heater",
+   "type": "choice",
+   "prompt": "The water heater's dial is on its highest setting. What do you do?",
+   "options": [
+    "Turn it down to about 120 °F",
+    "Leave it, you like it hot",
+    "Turn it off at night"
+   ],
+   "answer": 0,
+   "explain": "At 140 °F a deep burn takes about six seconds.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "dresser",
+   "type": "choice",
+   "prompt": "What do you do with the tall dresser in the child's room?",
+   "options": [
+    "Strap it to a stud",
+    "Put it by the door",
+    "Fill the top drawers"
+   ],
+   "answer": 0,
+   "explain": "Heavy top drawers make tipping worse.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "stain",
+   "type": "choice",
+   "prompt": "There's an old brown ring on a ceiling. It's bone dry. What do you do?",
+   "options": [
+    "Mark its edge, watch it, then seal it",
+    "Tear down that part of the ceiling",
+    "Paint it white today and forget it"
+   ],
+   "answer": 0,
+   "explain": "If it stays inside the pencil line through a few rains, a stain-blocking primer finishes it.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "gfci-fail",
+   "type": "choice",
+   "prompt": "You press TEST by the kitchen sink and the lamp stays on. What does that mean?",
+   "options": [
+    "That outlet no longer protects you",
+    "The outlet passed its test",
+    "Its breaker has been switched off"
+   ],
+   "answer": 0,
+   "explain": "Have it replaced before you use it near water.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}

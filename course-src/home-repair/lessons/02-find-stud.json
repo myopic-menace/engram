@@ -1,0 +1,634 @@
+{
+ "finish": {
+  "inARow": 3,
+  "max": 9
+ },
+ "steps": [
+  {
+   "id": "blank",
+   "type": "scene",
+   "title": "You want to hang something heavy. Where?",
+   "alt": "A blank wall. Behind it stand vertical wood posts.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M16 20H324Q330 20 330 26V194Q330 200 324 200H16Q10 200 10 194V26Q10 20 16 20Z",
+     "color": "white"
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 42,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 127,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 212,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 297,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 0
+    },
+    {
+     "id": "q",
+     "shape": "text",
+     "x": 170,
+     "y": 116,
+     "text": "A blank wall",
+     "size": 15,
+     "color": "ink"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Drywall is chalky plaster between two sheets of paper. It's about half an inch thick, and heavy things pull right out of it."
+    },
+    {
+     "md": "Behind it stand vertical wood posts called **studs**. A screw into a stud holds. So how do you find one through the paint?",
+     "set": {
+      "s0": {
+       "o": 1
+      },
+      "s1": {
+       "o": 1
+      },
+      "s2": {
+       "o": 1
+      },
+      "s3": {
+       "o": 1
+      },
+      "q": {
+       "o": 0
+      },
+      "w": {
+       "o": 0.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "type": "scene",
+   "title": "Studs keep a rhythm",
+   "alt": "Studs evenly spaced, 16 inches from the middle of one to the middle of the next.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M16 20H324Q330 20 330 26V194Q330 200 324 200H16Q10 200 10 194V26Q10 20 16 20Z",
+     "color": "white"
+    },
+    {
+     "id": "s0",
+     "shape": "path",
+     "x": 42,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 1
+    },
+    {
+     "id": "s1",
+     "shape": "path",
+     "x": 127,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 1
+    },
+    {
+     "id": "s2",
+     "shape": "path",
+     "x": 212,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 1
+    },
+    {
+     "id": "s3",
+     "shape": "path",
+     "x": 297,
+     "y": 110,
+     "d": "M-5 -90H5Q8 -90 8 -87V87Q8 90 5 90H-5Q-8 90 -8 87V-87Q-8 -90 -5 -90Z",
+     "color": "sand",
+     "o": 1
+    },
+    {
+     "id": "a1",
+     "shape": "arrow",
+     "x": 84,
+     "y": 224,
+     "to": [
+      -38,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "a2",
+     "shape": "arrow",
+     "x": 85,
+     "y": 224,
+     "to": [
+      38,
+      0
+     ],
+     "color": "mint"
+    },
+    {
+     "id": "m",
+     "shape": "text",
+     "x": 84,
+     "y": 248,
+     "text": "16 in",
+     "size": 15,
+     "color": "mint"
+    },
+    {
+     "id": "tk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M42 206V236M127 206V236",
+     "color": "mint",
+     "line": 2
+    },
+    {
+     "id": "h1",
+     "shape": "ball",
+     "x": 212,
+     "y": 60,
+     "r": 5,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "h2",
+     "shape": "ball",
+     "x": 212,
+     "y": 104,
+     "r": 5,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "h3",
+     "shape": "ball",
+     "x": 212,
+     "y": 148,
+     "r": 5,
+     "color": "slate",
+     "o": 0
+    },
+    {
+     "id": "mg",
+     "shape": "path",
+     "x": 212,
+     "y": 104,
+     "d": "M-6 -12H6Q12 -12 12 -6V6Q12 12 6 12H-6Q-12 12 -12 6V-6Q-12 -12 -6 -12Z",
+     "color": "amber",
+     "o": 0
+    },
+    {
+     "id": "mt",
+     "shape": "text",
+     "x": 226,
+     "y": 88,
+     "text": "Magnet",
+     "size": 15,
+     "anchor": "start",
+     "o": 0,
+     "color": "amber"
+    }
+   ],
+   "frames": [
+    {
+     "md": "In most American houses, studs stand **16 inches** apart, measured from the middle of one to the middle of the next.",
+     "ask": "Always?",
+     "more": "Not always. Some walls use 24 inches, and there are extra studs beside doors, windows and corners. The rhythm tells you where to look, and then you check.",
+     "set": {
+      "w": {
+       "o": 0.3
+      }
+     }
+    },
+    {
+     "md": "The drywall is screwed to the studs. A strong magnet slid slowly over the wall sticks where a screw is.",
+     "set": {
+      "w": {
+       "o": 0.3
+      },
+      "h1": {
+       "o": 1
+      },
+      "h2": {
+       "o": 1
+      },
+      "h3": {
+       "o": 1
+      },
+      "mg": {
+       "o": 1
+      },
+      "mt": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "Check above and below. Screws in a vertical line mean a stud. Now count 16 inches to either side for the next ones.",
+     "set": {
+      "mg": {
+       "y": 148
+      },
+      "mt": {
+       "y": 130
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "what-magnet",
+   "type": "choice",
+   "prompt": "What does the magnet actually find?",
+   "options": [
+    "The screws in the stud",
+    "The wood itself",
+    "The cables in the wall"
+   ],
+   "answer": 0,
+   "explain": "Magnets ignore wood. They find the steel screws that hold the drywall to it.",
+   "feedback": [
+    null,
+    "Wood isn't magnetic.",
+    "Copper cable isn't magnetic either."
+   ],
+   "pic": {
+    "scene": "space",
+    "frame": 0,
+    "set": {
+     "w": {
+      "o": 1
+     },
+     "a1": {
+      "o": 0
+     },
+     "a2": {
+      "o": 0
+     },
+     "m": {
+      "o": 0
+     },
+     "tk": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "h1": {
+     "o": 1
+    },
+    "h2": {
+     "o": 1
+    },
+    "h3": {
+     "o": 1
+    },
+    "mg": {
+     "o": 1
+    },
+    "w": {
+     "o": 0.3
+    }
+   }
+  },
+  {
+   "id": "next",
+   "type": "input",
+   "prompt": "You find a stud **{=a} inches** from the corner. The studs are 16 inches apart. How far from the corner is the next one?",
+   "answer": "=a+16",
+   "explain": "{=a} + 16 = {=a+16} inches.",
+   "unit": "inches",
+   "vars": {
+    "a": [
+     14,
+     20,
+     30,
+     34
+    ]
+   },
+   "mistakes": [
+    {
+     "answer": "=a+24",
+     "feedback": "That's 24-inch spacing. This wall uses 16."
+    }
+   ]
+  },
+  {
+   "id": "behind",
+   "type": "scene",
+   "title": "What else is behind there",
+   "alt": "A wall with a cable running straight up from an outlet, and a pipe above a sink.",
+   "items": [
+    {
+     "id": "w",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M16 20H324Q330 20 330 26V214Q330 220 324 220H16Q10 220 10 214V26Q10 20 16 20Z",
+     "color": "white",
+     "o": 0.35
+    },
+    {
+     "id": "cb",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M90 150V20",
+     "color": "coral",
+     "line": 6,
+     "o": 0
+    },
+    {
+     "id": "op",
+     "shape": "path",
+     "x": 90,
+     "y": 176,
+     "d": "M-17 -44H17Q27 -44 27 -34V34Q27 44 17 44H-17Q-27 44 -27 34V-34Q-27 -44 -17 -44Z",
+     "color": "white"
+    },
+    {
+     "id": "os",
+     "shape": "path",
+     "x": 90,
+     "y": 176,
+     "d": "M-9 -28V-18M9 -28V-18M0 -9V-8M-9 12V22M9 12V22M0 31V32",
+     "color": "ink",
+     "line": 4.5
+    },
+    {
+     "id": "pp",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M250 128V20",
+     "color": "sky",
+     "line": 12,
+     "o": 0
+    },
+    {
+     "id": "sk",
+     "shape": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M218 128H282Q294 128 294 140V146Q294 158 282 158H218Q206 158 206 146V140Q206 128 218 128Z",
+     "color": "slate"
+    },
+    {
+     "id": "sl",
+     "shape": "text",
+     "x": 250,
+     "y": 176,
+     "text": "Sink",
+     "size": 15
+    },
+    {
+     "id": "c",
+     "shape": "text",
+     "x": 118,
+     "y": 60,
+     "text": "Cable",
+     "size": 15,
+     "anchor": "start",
+     "o": 0,
+     "color": "coral"
+    },
+    {
+     "id": "p",
+     "shape": "text",
+     "x": 238,
+     "y": 60,
+     "text": "Pipe",
+     "size": 15,
+     "anchor": "end",
+     "o": 0,
+     "color": "sky"
+    }
+   ],
+   "frames": [
+    {
+     "md": "Cables usually run straight up or down from outlets and switches. Pipes run behind sinks, tubs and toilets.",
+     "set": {
+      "cb": {
+       "o": 1
+      },
+      "pp": {
+       "o": 1
+      },
+      "c": {
+       "o": 1
+      },
+      "p": {
+       "o": 1
+      }
+     }
+    },
+    {
+     "md": "So **don't drill straight above or below an outlet or switch**. Use a short screw, and stop if the bit suddenly meets metal.",
+     "ask": "Why metal?",
+     "more": "Builders nail steel plates over studs where a cable or pipe passes close to the surface. If the bit skates on metal, that plate may be protecting something."
+    }
+   ]
+  },
+  {
+   "id": "drill-where",
+   "type": "choice",
+   "prompt": "You want to hang a shelf right above an outlet. What's the risk?",
+   "options": [
+    "Hitting the cable that feeds it",
+    "Making the outlet run too hot",
+    "Weakening the outlet's plastic box"
+   ],
+   "answer": 0,
+   "explain": "The cable very often runs straight up from the box. Move the hole sideways to another stud.",
+   "feedback": [
+    null,
+    "A shelf above doesn't heat it.",
+    "The screws don't touch the box. They could touch the cable."
+   ],
+   "pic": {
+    "scene": "behind",
+    "frame": 0,
+    "set": {
+     "cb": {
+      "o": 0
+     },
+     "pp": {
+      "o": 0
+     },
+     "c": {
+      "o": 0
+     },
+     "p": {
+      "o": 0
+     }
+    }
+   },
+   "after": {
+    "cb": {
+     "o": 1
+    },
+    "c": {
+     "o": 1
+    }
+   }
+  },
+  {
+   "id": "rule",
+   "type": "cloze",
+   "label": "The rule",
+   "text": "Studs are usually {{16}} inches apart, center to center. Find one with a {{magnet}}, and never drill in line with an {{outlet}}.",
+   "distractors": [
+    "12",
+    "level"
+   ],
+   "explain": "Find, count, check, and stay clear of the cable's path."
+  },
+  {
+   "id": "steps",
+   "type": "order",
+   "prompt": "You're about to hang something heavy. Put the steps in order.",
+   "items": [
+    "Slide a magnet until it sticks",
+    "Check for more screws above and below",
+    "Mark the middle of the stud",
+    "Drill a thin test hole",
+    "Drive the screw"
+   ],
+   "explain": "The thin test hole proves it. Wood dust and steady resistance mean stud. If the bit pops through into nothing, you missed.",
+   "label": "Back to the question"
+  },
+  {
+   "id": "pops",
+   "type": "choice",
+   "prompt": "Your test bit goes in half an inch, then suddenly pops through. What did you hit?",
+   "options": [
+    "The empty space between studs",
+    "The soft middle of a stud",
+    "A steel plate over a pipe"
+   ],
+   "answer": 0,
+   "explain": "In a stud the bit keeps biting into wood. Fill the small hole and try an inch to the side.",
+   "feedback": [
+    null,
+    "Wood would keep resisting.",
+    "Metal would stop it, not let it through."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "knock",
+   "type": "choice",
+   "prompt": "You knock along the wall. Where does it sound dull instead of hollow?",
+   "options": [
+    "Over a stud",
+    "Between the studs",
+    "Near the floor only"
+   ],
+   "answer": 0,
+   "explain": "Solid wood behind the drywall deadens the knock. It's a rough check, so confirm with a magnet.",
+   "pool": true,
+   "review": true
+  },
+  {
+   "id": "third",
+   "type": "input",
+   "prompt": "Studs are 16 inches apart. You find one. How many inches along is the **third** stud, counting the first as one?",
+   "answer": 32,
+   "explain": "First to second is 16, second to third is 16 more. That's 32.",
+   "unit": "inches",
+   "mistakes": [
+    {
+     "answer": 48,
+     "feedback": "That's the fourth stud. From the first to the third there are two gaps."
+    }
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "tv-width",
+   "type": "choice",
+   "prompt": "A TV mount is 32 inches wide. Why is that a handy size?",
+   "options": [
+    "Both ends can meet a stud",
+    "It matches most TV screens",
+    "It leaves room for cables"
+   ],
+   "answer": 0,
+   "explain": "Two gaps of 16 inches make 32, so both ends land on wood.",
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "skates",
+   "type": "choice",
+   "prompt": "Your drill bit hits something hard and shiny a half inch in. What do you do?",
+   "options": [
+    "Stop and move the hole",
+    "Push harder",
+    "Switch to a metal bit"
+   ],
+   "answer": 0,
+   "explain": "That's probably a plate protecting a cable or pipe.",
+   "feedback": [
+    null,
+    "The plate is there to stop you.",
+    "Cutting the plate opens the way to whatever it protects."
+   ],
+   "pool": true,
+   "review": false
+  },
+  {
+   "id": "window",
+   "type": "truefalse",
+   "prompt": "Next to a window you can expect extra studs.",
+   "answer": true,
+   "explain": "The wall needs more support around openings, so the framing is doubled there.",
+   "pool": true,
+   "review": false
+  }
+ ]
+}
