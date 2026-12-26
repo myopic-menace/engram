@@ -51,7 +51,7 @@
   B.canSpot = function (cid, c) { return B.on(c) && c.front && same(cid, c.img).length > 1; };
   B.spot = function (cid, c, wrap, entry, p) {
     var all = same(cid, c.img), w = c.size[0], h = c.size[1], done = false;
-    wrap.innerHTML = '<div class="glass card dask seen"><div class="dname" style="margin:4px 0 12px">' + esc(c.front) + '</div><div class="occ dimg spots" style="--ar:' + (w / h).toFixed(4) + '"><svg viewBox="0 0 ' + w + ' ' + h + '">' + image(cid, c) + all.map(function (o, i) { return rect(px(o), 'cov', ' data-at="' + i + '" tabindex="0" role="button" aria-label="Place ' + (i + 1) + '"'); }).join('') + '</svg></div></div><div class="muted small spoth">Tap where it belongs</div><div class="dfb" aria-live="polite"></div>';
+    wrap.innerHTML = '<div class="glass card dask seen spotq"><div class="dname" style="margin:4px 0 12px">' + esc(c.front) + '</div><div class="occ dimg spots" style="--ar:' + (w / h).toFixed(4) + '"><svg viewBox="0 0 ' + w + ' ' + h + '">' + image(cid, c) + all.map(function (o, i) { return rect(px(o), 'cov', ' data-at="' + i + '" tabindex="0" role="button" aria-label="Place ' + (i + 1) + '"'); }).join('') + '</svg></div></div><div class="muted small spoth">Tap where it belongs</div><div class="dfb" aria-live="polite"></div>';
     var svg = wrap.querySelector('svg'); p.footer('', false, null, true);
     function pick(i) {
       if (done) return; done = true;
@@ -241,14 +241,29 @@
     /** Reads the word in one box, unless a name is typed first. */
     function name(l) {
       if (!canvas || !E.Reader) return;
-      var b = l.b, pad = b.h * 0.25, z = Math.max(1, Math.min(4, 60 / (b.h * k))), cv = document.createElement('canvas'), x = cv.getContext('2d'); // small words are read larger
-      cv.width = Math.max(8, Math.round((b.w + 2 * pad) * k * z)); cv.height = Math.max(8, Math.round((b.h + 2 * pad) * k * z)); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
-      x.drawImage(canvas, (b.x - pad) * k, (b.y - pad) * k, (b.w + 2 * pad) * k, (b.h + 2 * pad) * k, 0, 0, cv.width, cv.height);
-      E.Reader.words(cv, 6).then(function (ws) {
-        var t = W.tidy(ws.filter(function (a) { return a.sure > 50; }).map(function (a) { return a.text; }).join(' '));
+      readBox(l.b).then(function (t) {
         if (!alive || !t || l.typed || l.front || labs.indexOf(l) < 0) return;
         l.front = t; var i = rows.querySelector('[data-id="' + l.id + '"] input'); if (i) i.value = t; tell();
       }).catch(function () {});
+    }
+    function readBox(b) {
+      var pad = b.h * 0.25, z = Math.max(1, Math.min(4, 60 / (b.h * k))), cv = document.createElement('canvas'), x = cv.getContext('2d'); // small words are read larger
+      cv.width = Math.max(8, Math.round((b.w + 2 * pad) * k * z)); cv.height = Math.max(8, Math.round((b.h + 2 * pad) * k * z)); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+      x.drawImage(canvas, (b.x - pad) * k, (b.y - pad) * k, (b.w + 2 * pad) * k, (b.h + 2 * pad) * k, 0, 0, cv.width, cv.height);
+      return E.Reader.words(cv, 6).then(function (ws) {
+        return W.tidy(ws.filter(function (a) { return a.sure > 50; }).map(function (a) { return a.text; }).join(' '));
+      });
+    }
+    /** On a tilted photo the reader can lose the first letter, which would then stay visible beside the cover: the box is widened to it and read again.
+        Kept only when the new word has the old one in it. */
+    function whole(found) {
+      var from = Date.now(), plain = function (t) { return t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); };
+      return found.reduce(function (before, g) {
+        return before.then(function () {
+          var w = alive && gray && Date.now() - from < 8000 && W.grow(gray, canvas.width, canvas.height, g); if (!w) return;
+          return readBox({ x: w.x / k, y: w.y / k, w: w.w / k, h: w.h / k }).then(function (t) { if (plain(t).length > plain(g.text).length && plain(t).indexOf(plain(g.text)) >= 0) { g.x = w.x; g.y = w.y; g.w = w.w; g.h = w.h; g.text = t; } });
+        });
+      }, Promise.resolve()).then(function () { return found; }, function () { return found; });
     }
 
     /* ----- reading the whole picture, once, when it is new ----- */
@@ -259,9 +274,9 @@
         if (!alive || !ways.length || got.length && Date.now() - from > 12000) return Promise.resolve();
         return E.Reader.words(canvas, 11, ways.shift()).then(function (w) { got.push(w); return next(); });
       }
-      next().catch(function (e) { if (!got.length) E.reportError(e); }).then(function () {
+      next().catch(function (e) { if (!got.length) E.reportError(e); }).then(function () { return whole(W.group(W.merge(got), canvas.width, canvas.height).slice(0, 60)); }).then(function (found) {
         if (!alive) return; reading = false; wait.hidden = true;
-        W.group(W.merge(got), canvas.width, canvas.height).slice(0, 60).forEach(function (g) { add({ x: g.x / k, y: g.y / k, w: g.w / k, h: g.h / k }, g.text); });
+        found.forEach(function (g) { add({ x: g.x / k, y: g.y / k, w: g.w / k, h: g.h / k }, g.text); });
         inOrder(); draw(); list(); if (labs.length) E.haptic('success');
         else how.textContent = 'No printed words found. Tap a label on the picture, or drag a box around it.';
       });

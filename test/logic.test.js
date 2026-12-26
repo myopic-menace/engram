@@ -264,6 +264,11 @@ t('labels: a tap finds the ink under it and nothing on empty paper', () => {
   const b = W.labelAt(gray, 1000, 600, 350, 212); assert.ok(b && b.x <= 300 && b.x + b.w >= 412 && b.y <= 200 && b.y + b.h >= 223 && b.w < 180, JSON.stringify(b));
   assert.equal(W.labelAt(gray, 1000, 600, 700, 450), null);
 });
+t('labels: a box that starts after the first letter grows to it, a right one stays', () => {
+  const gray = new Uint8Array(1000 * 600).fill(240); for (let y = 200; y < 224; y++) for (let x = 300; x < 420; x++) if (x % 12 < 5) gray[y * 1000 + x] = 20;
+  const cut = W.grow(gray, 1000, 600, { x: 322, y: 197, w: 98, h: 30, line: 24 }); assert.ok(cut && cut.x <= 300 && cut.x + cut.w >= 412 && cut.w < 180, JSON.stringify(cut));
+  assert.equal(W.grow(gray, 1000, 600, { x: 296, y: 196, w: 124, h: 32, line: 24 }), null);
+});
 console.log('logic tests: ' + n + ' passed' + (process.exitCode ? ' (with failures)' : ''));
 
 // The validator answers later, so its checks run after the count above.

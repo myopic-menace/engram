@@ -10,7 +10,7 @@
   function keep() { try { if (!now.ink.length) { localStorage.removeItem(KEEP); return; } var t = JSON.stringify(now); if (t.length < 600000) localStorage.setItem(KEEP, t); } catch (e) {} }
   /** Is there something here to work out? A typed number or formula, an equation, or a question with at least two numbers. */
   P.wants = function (s) {
-    if (!s || !E.Player.isGraded(s) || /^(truefalse|match|write|explain|label|page|graph|element|words)$/.test(s.type)) return false;
+    if (!s || !E.Player.isGraded(s) || /^(truefalse|match|write|explain|label|page|graph|element|words|cloze)$/.test(s.type)) return false;
     if (s.type === 'balance' || s._vals || s.type === 'input' && (s.math || s.numeric || typeof s.answer === 'number')) return true;
     var t = String(s.prompt || s.text || ''); return /\$[^$]*[=+\-^\\]/.test(t) || (t.replace(/\b(1[5-9]|20)\d\d\b/g, '').match(/\d[\d.,]*/g) || []).length > 1; // years are not sums
   };
