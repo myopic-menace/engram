@@ -34,6 +34,11 @@ check('a save with any one part missing or empty still opens every screen', asyn
   for (const k of Object.keys(S)) { const s = JSON.parse(full); delete s[k]; await tryIt('without ' + k, s); if (S[k] && typeof S[k] === 'object') { const e = JSON.parse(full); e[k] = Array.isArray(S[k]) ? [] : {}; await tryIt('empty ' + k, e); } }
   assert.deepEqual(bad, []);
 });
+check('Two players opens from the very end of the Library', async p => {
+  await go(p, 'library'); await p.waitForTimeout(400); await p.mouse.move(196, 400); await p.mouse.wheel(0, 20000); await p.waitForTimeout(500);
+  const at = await p.evaluate(() => { const r = document.querySelector('.view:not(.leave) .duelcard').getBoundingClientRect(), x = r.left + r.width / 2, hit = y => !!(document.elementFromPoint(x, y) || document.body).closest('.duelcard'); return { x, y: r.top + r.height / 2, clear: hit(r.top + 3) && hit(r.bottom - 3) }; });
+  assert(at.clear, 'something lies over the button'); await p.mouse.click(at.x, at.y); await p.waitForSelector('.sheet.on [data-start]');
+});
 check('leaving in the middle of a question and being closed keeps the place', async p => {
   await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.maxIndex = 2; c.done = 2; Engram.Player.rerender(); }); await p.waitForTimeout(300);
   const at = await p.evaluate(() => { const c = Engram.Player._cur(), at = [c.lesson.id, c.index]; Engram.leaving(); return at; }); await p.reload(); await p.waitForFunction('Engram.state && Engram.state()'); await go(p, 'today');
