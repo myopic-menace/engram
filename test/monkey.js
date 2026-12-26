@@ -35,9 +35,12 @@ async function play(b, seed, URL0) {
   await p.addInitScript(fake, {}); await p.goto(URL0); await p.waitForFunction('window.Engram && Engram.state && Engram.state()'); await p.waitForTimeout(200); if (seed % 4) { await seedLife(p); await p.evaluate(() => Engram.Decks.plan()); }
   const cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable'); const size0 = async () => { await cdp.send('HeapProfiler.collectGarbage'); const m = (await cdp.send('Performance.getMetrics')).metrics, g = n => m.find(x => x.name === n).value; return { nodes: g('Nodes'), listeners: g('JSEventListeners'), mb: g('JSHeapUsedSize') / 1e6 }; };
   const home = async () => { for (let i = 0; i < 14; i++) { const at = await p.evaluate(() => { const n = document.querySelectorAll('.sheet.on').length + (document.querySelector('#duel.on, #player.on:not(.out)') ? 1 : 0); if (!n && document.querySelector('#tabs [data-tab=today].on')) return true; Engram.back(); return false; }); if (at) return true; await p.waitForTimeout(60); } return false; };
+  // A page that freezes answers nothing, and the calls below would wait for it for ever: say where it is stuck and what came before.
+  let beat = Date.now(), stack = ''; await cdp.send('Debugger.enable'); cdp.on('Debugger.paused', e => { stack = e.callFrames.slice(0, 6).map(c => (c.functionName || '?') + ' ' + c.url.split('/').pop() + ':' + (c.location.lineNumber + 1) + ':' + c.location.columnNumber).join(' < '); cdp.send('Debugger.resume').catch(() => {}); });
+  const watch = setInterval(() => { if (Date.now() - beat < 30000) return; clearInterval(watch); cdp.send('Debugger.pause').catch(() => {}); setTimeout(() => { console.log('FAIL seed ' + seed + ', stuck at step ' + n + (stack ? ' in ' + stack : ', page idle') + '\n         after: ' + trail.slice(-12).join(' > ')); process.exit(1); }, 5000); }, 1000);
   const t0 = Date.now(); let n = 0, first = null, last = null;
   while (Date.now() - t0 < LONG) {
-    n++; let s; try { s = await p.evaluate(look); } catch (e) { if (/context was destroyed|navigation/.test(e.message)) { await p.waitForTimeout(300); continue; } bad('looking failed: ' + e.message.split('\n')[0]); break; }
+    n++; beat = Date.now(); let s; try { s = await p.evaluate(look); } catch (e) { if (/context was destroyed|navigation/.test(e.message)) { await p.waitForTimeout(300); continue; } bad('looking failed: ' + e.message.split('\n')[0]); break; }
     if (s.out.some(o => o === 'nothing to press')) { await p.waitForTimeout(700); s = await p.evaluate(look); } s.out.forEach(bad);
     const r = R();
     try {
@@ -53,7 +56,7 @@ async function play(b, seed, URL0) {
     await p.waitForTimeout(R() < .2 ? 320 : 25);
   }
   if (last && (last.nodes > first.nodes * 3 + 6000 || last.listeners > first.listeners * 3 + 1500 || last.mb > first.mb + 60)) bad('memory grows: ' + JSON.stringify(first) + ' to ' + JSON.stringify(last));
-  await ctx.close(); console.log((found.length ? 'FAIL' : 'ok  ') + ' seed ' + seed + ', ' + n + ' steps' + (last ? ', ' + Math.round(first.mb) + ' to ' + Math.round(last.mb) + ' MB' : ''));
+  await ctx.close(); clearInterval(watch); console.log((found.length ? 'FAIL' : 'ok  ') + ' seed ' + seed + ', ' + n + ' steps' + (last ? ', ' + Math.round(first.mb) + ' to ' + Math.round(last.mb) + ' MB' : ''));
   found.forEach(f => console.log('     ' + f[0] + '\n         after: ' + f[1].join(' > '))); return found.length;
 }
 (async () => {
