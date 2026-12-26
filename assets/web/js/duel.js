@@ -13,9 +13,16 @@
   function srcName(id) { return id && C()[id] ? C()[id].title : 'Everything'; }
 
   /* ---------- Questions: { q: html, pic: html, opts: [html], right: index, why: html, from: title } ---------- */
+  /** Asked out of the blue, these make no sense: they go on from the screen before ("So why…", "Why does it…", "What do you do first?", "the same trick"). */
+  var LEANS = [
+    /^\W*(so|and|but|then|or|also|still|instead)\b/i, /^(it|they|he|she|this|these|those|its|their|his|her|that)\b/i,
+    /^\W*((in|on|at|with|for|from|to|after|before|by) )?(why|how|what|where|when|who|which)( (much|many|long|often|far|else|\w+ly))?( (do|does|did|is|are|was|were|can|could|would|will|has|had|have|must|should|might|makes?|made|helps?|helped|kills?|causes?|caused)(n['’]t)?)? (it|its|they|their|them|he|she|his|him|her|this|these|those|that)\b/i,
+    /\b(the same (idea|trick|thing|rule|reason|pattern|way|story|principle|mistake)|like (this|that)|(this|these|that|those) (story|lesson|picture|case|trick|idea|rule|chain)s?)\b/i,
+    /\b(too|either|as well)[.?!]$/i, /^[^.!:]{0,60}\b(first|next|instead|here|now|then|again)\?$/i
+  ];
   /** A lesson question that can be read at a glance and stands alone. */
   U.fits = function (s) {
-    if (!s || (s.type !== 'choice' && s.type !== 'truefalse') || s.pic || s.ref || s.figure || s.audio || s.predict || s.context || !s.prompt || s.prompt.length > 170 || /!\[|\$\$|\n\s*\n|\|/.test(s.prompt)) return false;
+    if (!s || (s.type !== 'choice' && s.type !== 'truefalse') || s.pic || s.ref || s.figure || s.audio || s.predict || s.context || !s.prompt || s.prompt.length > 170 || /!\[|\$\$|\n\s*\n|\|/.test(s.prompt) || LEANS.some(function (r) { return r.test(s.prompt.trim()); })) return false;
     if (s.type === 'truefalse') return true;
     return !(Array.isArray(s.answer) && s.answer.length !== 1) && s.options.length >= 2 && s.options.length <= 4 && s.options.every(function (o) { return String(o).length <= 60 && !/!\[/.test(o); });
   };
@@ -27,7 +34,9 @@
       opts = order.map(function (i) { return MD.inline(String(s.options[i]), base); }); right = order.indexOf(a);
     }
     if (right < 0 || new Set(opts).size !== opts.length) return null;
-    return { id: cid + '|' + lesson.id + '|' + src._key, q: MD.render(s.prompt, base), opts: opts, right: right, why: s.explain ? MD.render(s.explain, base) : '', from: lesson.title };
+    var plain = function (t) { return String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }, ans = s.type === 'choice' ? plain(s.options[a]) : '';
+    var tells = ans && (' ' + plain(lesson.title) + ' ').indexOf(' ' + ans + ' ') >= 0; // a title that names the answer waits for The answers
+    return { id: cid + '|' + lesson.id + '|' + src._key, about: tells ? '' : lesson.title, q: MD.render(s.prompt, base), opts: opts, right: right, why: s.explain ? MD.render(s.explain, base) : '', from: lesson.title };
   }
   function fromCard(cid, c) {
     var all = cardsOf(cid), pool = c.box && E.Labels ? E.Labels.near(cid, c, all) : all, opts = L.shuffle(L.lookalikes(c.front, c.back, pool).concat(c.front)), pic = '';
@@ -126,7 +135,7 @@
     }
     var q = g.qs[g.at]; g.seen[q.id] = 1;
     [0, 1].forEach(function (i) {
-      say(i, '<div class="dq">' + (q.pic ? '<div class="dqp">' + q.pic + '</div>' : '') + (q.q ? '<div class="md">' + q.q + '</div>' : '') + '</div><div class="dopts' + (q.opts.length % 2 === 0 && q.opts.every(function (o) { return o.replace(/<[^>]+>/g, '').length < 17; }) ? ' two' : '') + '">' + q.opts.map(function (o, k) { return '<button class="opt" data-pick="' + k + '" disabled><span>' + o + '</span></button>'; }).join('') + '</div><div class="dsay" aria-live="polite"></div>');
+      say(i, '<div class="dq">' + (q.about ? '<div class="dqt">' + esc(q.about) + '</div>' : '') + (q.pic ? '<div class="dqp">' + q.pic + '</div>' : '') + (q.q ? '<div class="md">' + q.q + '</div>' : '') + '</div><div class="dopts' + (q.opts.length % 2 === 0 && q.opts.every(function (o) { return o.replace(/<[^>]+>/g, '').length < 17; }) ? ' two' : '') + '">' + q.opts.map(function (o, k) { return '<button class="opt" data-pick="' + k + '" disabled><span>' + o + '</span></button>'; }).join('') + '</div><div class="dsay" aria-live="polite"></div>');
       fit(i); H(i).className = 'dhalf h' + i;
       later(900 + (g.head && g.head - 1 !== i ? 2000 : 0), function () { if (g.phase !== 'ask') return; g.open[i] = true; H(i).querySelectorAll('[data-pick]').forEach(function (b) { b.disabled = false; }); });
     });
@@ -166,7 +175,7 @@
     });
   }
   function answers() {
-    ui.sheet('<h3>The answers</h3><div class="dlog">' + g.log.map(function (x) { return '<div class="dlg"><div class="muted small">' + esc(x.q.from) + '</div>' + (x.q.q ? '<div class="md">' + x.q.q + '</div>' : '') + '<div class="dlga">' + x.q.opts[x.q.right] + '<span>' + (x.who < 0 ? '' : esc(g.names[x.who])) + '</span></div>' + (x.q.why ? '<div class="md muted">' + x.q.why + '</div>' : '') + '</div>'; }).join('') + '</div><button class="btn primary block" data-x>Close</button>', function (el) { el.querySelector('[data-x]').onclick = function () { ui.closeSheet(); }; });
+    ui.sheet('<h3>The answers</h3><div class="dlog">' + g.log.map(function (x) { return '<div class="dlg"><div class="muted small">' + esc(x.q.from) + '</div>' + (x.q.q ? '<div class="md">' + x.q.q + '</div>' : '') + '<div class="dlga"><div>' + x.q.opts[x.q.right] + '</div><span>' + (x.who < 0 ? '' : esc(g.names[x.who])) + '</span></div>' + (x.q.why ? '<div class="md muted">' + x.q.why + '</div>' : '') + '</div>'; }).join('') + '</div><button class="btn primary block" data-x>Close</button>', function (el) { el.querySelector('[data-x]').onclick = function () { ui.closeSheet(); }; });
   }
   function again() {
     var o = g; clear();

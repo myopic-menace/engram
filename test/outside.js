@@ -39,6 +39,18 @@ check('Two players opens from the very end of the Library', async p => {
   const at = await p.evaluate(() => { const r = document.querySelector('.view:not(.leave) .duelcard').getBoundingClientRect(), x = r.left + r.width / 2, hit = y => !!(document.elementFromPoint(x, y) || document.body).closest('.duelcard'); return { x, y: r.top + r.height / 2, clear: hit(r.top + 3) && hit(r.bottom - 3) }; });
   assert(at.clear, 'something lies over the button'); await p.mouse.click(at.x, at.y); await p.waitForSelector('.sheet.on [data-start]');
 });
+check('Two players asks only what stands alone, says which lesson it is from, and keeps an answer with bold words in one piece', async p => {
+  const r = await p.evaluate(async () => {
+    const q = prompt => ({ type: 'choice', prompt, options: ['a', 'b'], answer: 0 }), F = Engram.Duel.fits;
+    return { leans: ['So why is the bird fine?', 'What do you do first?', 'Why does it work?', 'They feel fine. Why?', 'Which habit is the same idea?'].filter(t => F(q(t))), fine: ['Why does sweat cool you?', 'A lid on a pot makes water boil sooner. Why?', 'What is sin 180°?', 'Someone is unconscious but breathing. What do you do?'].filter(t => !F(q(t))),
+      qs: (await Engram.Duel.gather('ev.biology2', 20)).map(x => [x.from, x.about]) };
+  });
+  assert.deepEqual(r.leans, []); assert.deepEqual(r.fine, []); assert(r.qs.length >= 20 && r.qs.filter(x => x[1] && x[1] === x[0]).length > 14, JSON.stringify(r.qs));
+  await p.evaluate(() => { Engram.Duel.setup('ev.biology2'); }); await p.click('.sheet.on [data-start]'); await p.waitForSelector('[data-ready]'); await p.click('[data-ready="0"]'); await p.click('[data-ready="1"]'); await p.waitForSelector('.dqt', { timeout: 9000 });
+  await p.evaluate(() => { const g = Engram.Duel._game(); g.log.push({ q: Object.assign({}, g.qs[0], { opts: ['The <strong>signed area</strong> under f'], right: 0 }), who: 0 }); g.phase = 'over'; document.querySelector('.h1 .dbody').innerHTML = '<button data-log>x</button>'; }); await p.click('[data-log]');
+  assert.equal(await p.evaluate(() => { const a = document.querySelector('.dlga'); return a.children.length + a.children[0].innerText; }), '2The signed area under f');
+});
+check('no scratch paper for fill-in-the-rule questions', async p => { assert.deepEqual(await p.evaluate(() => [Engram.Pad.wants({ type: 'cloze', text: 'For every {{4}} feet up, go 1 foot out. Keep 3 points on.' }), Engram.Pad.wants({ type: 'input', prompt: '12 x 4', answer: 48 })]), [false, true]); });
 check('leaving in the middle of a question and being closed keeps the place', async p => {
   await lesson(p); await p.evaluate(() => { const c = Engram.Player._cur(); c.index = c.maxIndex = 2; c.done = 2; Engram.Player.rerender(); }); await p.waitForTimeout(300);
   const at = await p.evaluate(() => { const c = Engram.Player._cur(), at = [c.lesson.id, c.index]; Engram.leaving(); return at; }); await p.reload(); await p.waitForFunction('Engram.state && Engram.state()'); await go(p, 'today');

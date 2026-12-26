@@ -47,6 +47,17 @@
     return clamp({ x: x0 + box.l - pad, y: y0 + box.t - pad, w: box.r - box.l + 1 + 2 * pad, h: box.b - box.t + 1 + 2 * pad }, W, H);
   }
   function clamp(b, W, H) { var x = Math.max(0, b.x), y = Math.max(0, b.y); return { x: x, y: y, w: Math.min(W, b.x + b.w) - x, h: Math.min(H, b.y + b.h) - y }; }
+  /** A found label with the letters the reader missed at either end, or null when nothing more touches it. line: how tall its letters are. */
+  function grow(gray, W, H, b) {
+    var s = b.line || b.h, l = b.x, r = b.x + b.w, t = b.y, d = b.y + b.h, more = false;
+    [b.x + Math.min(b.w / 2, 0.6 * s), b.x + b.w - Math.min(b.w / 2, 0.6 * s)].forEach(function (x) {
+      var f = labelAt(gray, W, H, x, b.y + b.h / 2); if (!f || f.h > b.h + 1.2 * s) return;
+      var left = b.x - f.x, right = f.x + f.w - b.x - b.w;
+      if (left > 0.3 * s && left < 2.6 * s) { l = Math.min(l, f.x); more = true; t = Math.min(t, f.y); d = Math.max(d, f.y + f.h); }
+      if (right > 0.3 * s && right < 2.6 * s) { r = Math.max(r, f.x + f.w); more = true; t = Math.min(t, f.y); d = Math.max(d, f.y + f.h); }
+    });
+    return more ? clamp({ x: l, y: t, w: r - l, h: d - t }, W, H) : null;
+  }
   /** The reader's words, put together into labels: next to each other on a line, or lines close under each other.
       words: [{ x, y, w, h, text, sure }], sure 0 to 100. Returns [{ x, y, w, h, text }]. */
   function group(words, W, H) {
@@ -69,7 +80,7 @@
     });
     return out.map(function (l) {
       var pad = Math.max(2, 0.14 * l.size), b = clamp({ x: l.x - pad, y: l.y - pad, w: l.w + 2 * pad, h: l.h + 2 * pad }, W, H);
-      b.text = tidy(l.text); return b;
+      b.text = tidy(l.text); b.line = l.size; return b;
     }).filter(function (l) { return l.text; });
   }
   /** Several readings of the same picture as one. Each catches words the others miss; where two overlap, the surer and longer one stays. */
@@ -91,7 +102,7 @@
     if ((t.match(/\(/g) || []).length !== (t.match(/\)/g) || []).length) t = t.replace(/^\(|\)$|\($/g, '');
     return t.trim();
   }
-  var api = { labelAt: labelAt, group: group, merge: merge, tidy: tidy };
+  var api = { labelAt: labelAt, grow: grow, group: group, merge: merge, tidy: tidy };
   root.EngramWords = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
