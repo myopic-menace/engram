@@ -25,7 +25,7 @@ const look = () => { // what's on top, and anything that is wrong right now
 
 async function run(b, seed, port) { // each with its own server, which keeps the decks it makes
   const URL0 = 'http://localhost:' + port + '/', srv = spawn('python3', [ROOT + '/tools/preview.py', ...CS.map(c => ROOT + '/course-src/' + c), '--no-open', '--port=' + port], { stdio: 'ignore' });
-  try { for (let i = 0; i < 100; i++) { try { await fetch(URL0); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } } return await play(b, seed, URL0); } finally { srv.kill(); }
+  try { for (let i = 0; i < 100; i++) { try { await fetch(URL0, { signal: AbortSignal.timeout(2000) }); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } } return await play(b, seed, URL0); } finally { srv.kill(); }
 }
 async function play(b, seed, URL0) {
   const R = rng(seed), pick = a => a[Math.floor(R() * a.length)], size = SIZES[seed % SIZES.length], trail = [], found = [];
