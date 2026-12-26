@@ -11,6 +11,7 @@
     clamp: function (x, a, b) { return Math.min(Math.max(x, a), b); }
   };
   var CONSTS = { pi: Math.PI, e: Math.E, tau: Math.PI * 2 };
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', PART = { '½': 1 / 2, '⅓': 1 / 3, '⅔': 2 / 3, '¼': 1 / 4, '¾': 3 / 4, '⅕': 1 / 5, '⅛': 1 / 8 };
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
   /* opts.split: treat unknown names as products of one-letter variables ("xy" = x·y, "x(x+1)" = x·(x+1)) — for typed math answers */
@@ -43,7 +44,11 @@
       if (c === '·' || c === '×' || c === '⋅') { t.push({ k: 'op', v: '*' }); i++; continue; }
       if (c === '÷') { t.push({ k: 'op', v: '/' }); i++; continue; }
       if (c === '−' || c === '–') { t.push({ k: 'op', v: '-' }); i++; continue; }
-      if (c === '²' || c === '³') { t.push({ k: 'op', v: '^' }); t.push({ k: 'n', v: c === '²' ? 2 : 3 }); i++; continue; }
+      if (SUP.indexOf(c) >= 0) { // a phone keyboard's x² or x¹⁰
+        var up = ''; while (i < s.length && SUP.indexOf(s[i]) >= 0) up += SUP.indexOf(s[i++]);
+        t.push({ k: 'op', v: '^' }); t.push({ k: 'n', v: +up }); continue;
+      }
+      if (has(PART, c)) { t.push({ k: 'n', v: PART[c] }); i++; continue; } // and its ½
       if (c === '√') { t.push({ k: 'id', v: 'sqrt' }); i++; continue; }
       if (c === '[' || c === '{') { t.push({ k: '(', v: '(' }); i++; continue; }
       if (c === ']' || c === '}') { t.push({ k: ')', v: ')' }); i++; continue; }

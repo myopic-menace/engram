@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.33.0';
+  E.version = '2.34.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -264,7 +264,7 @@
   function fillAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('input[type=range]'), ui.fillRange); }
   document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
   document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input[type=range]')) ui.fillRange(e.target); }, true);
-  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function () { if (!fillQ) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
+  if (window.MutationObserver) { var fillQ = 0; new MutationObserver(function (ms) { if (!fillQ && ms.some(function (m) { return m.addedNodes.length && !m.target.ownerSVGElement; }) /* a moving picture redraws itself every frame */) fillQ = requestAnimationFrame(function () { fillQ = 0; fillAll(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
   document.addEventListener('keydown', function (e) {
     var top = sheetStack[sheetStack.length - 1]; if (!top) return;
     if (e.key === 'Escape') { e.preventDefault(); ui.closeSheet(); return; }
@@ -326,7 +326,7 @@
   var history = [];
   function isTab(n) { return TABS.some(function (t) { return t[0] === n; }); }
   function tabIndex(n) { for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === n) return i; return -1; }
-  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' ? 'library' : n === 'settings' ? 'today' : n; }
+  function tabOf(n) { return n === 'course' || n === 'notebook' || n === 'deck' || n === 'card' || n === 'cardlist' || n === 'label' ? 'library' : n === 'settings' ? 'today' : n; }
   function motionOff() { return !!S.settings.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   E.go = function (name, arg, opts) {
     var v = $('#view');
@@ -360,7 +360,8 @@
     var at = document.activeElement, kept = !anim && at && old.contains(at) && at.matches(':focus-visible') ? focusables(old).indexOf(at) : -1, keptTag = at && at.tagName; // redrawn in place: the keyboard stays where it was
     var fn = VIEWS[route.name] || VIEWS.today;
     var html;
-    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; }
+    dueNow = {};
+    try { html = fn(route.arg); } catch (e) { reportError(e); html = '<div class="err">Something went wrong: ' + esc(e.message) + '</div>'; } finally { dueNow = null; }
     var v = document.createElement('div'); v.id = 'view';
     v.innerHTML = html;
     if (anim && !motionOff()) {
@@ -453,7 +454,13 @@
   E.inUse = inUse;
   /** What a review would really ask today. */
   E.dueKeys = function (cid) { return L.dueKeys(S.srs, E.today(), cid || null).filter(inUse()); };
-  function dueCount(cid) { return E.dueKeys(cid).length; }
+  /* A screen asks for the count of every course: while one is being drawn, all of them are counted once. */
+  var dueNow = null;
+  function dueCount(cid) {
+    if (!dueNow) return E.dueKeys(cid).length;
+    if (!dueNow.by) { dueNow.by = {}; dueNow.all = 0; E.dueKeys().forEach(function (k) { var c = k.split('|')[0]; dueNow.by[c] = (dueNow.by[c] || 0) + 1; dueNow.all++; }); }
+    return cid ? dueNow.by[cid] || 0 : dueNow.all;
+  }
   E.dueCount = dueCount;
 
   /* ================= Views ================= */
@@ -582,6 +589,7 @@
   function courseMenu(cid) {
     var m = COURSES[cid], arch = !isLive(cid);
     ui.menu(m.title, [
+      E.Duel && !arch ? { label: 'Two players', icon: 'trophy', go: function () { E.Duel.setup(cid); } } : null,
       { label: 'Move to folder', icon: 'move', go: function () { chooseFolder(cid, m.suggestedFolder); } },
       E.Flags && E.Flags.count(cid) ? { label: 'Flagged questions (' + E.Flags.count(cid) + ')', icon: 'flag', go: function () { E.Flags.manage(cid); } } : null,
       arch ? { label: 'Restore from archive', icon: 'upload', go: function () { setArchived(cid, false); } }

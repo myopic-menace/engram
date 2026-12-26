@@ -395,15 +395,22 @@ public final class CourseStore {
             }
             Set<String> have = new HashSet<>();
             for (int i = 0; i < cs.length(); i++) have.add(cs.getJSONObject(i).getString("id"));
+            Map<String, String> moved = new HashMap<>();
             for (int i = 0; i < mine.length(); i++) {
                 JSONObject c = mine.getJSONObject(i);
                 if (have.contains(c.optString("id"))) continue;
                 String img = c.optString("img", "");
                 if (img.startsWith("img/") && PIC_RE.matcher(img.substring(4)).matches()) {
                     File from = new File(old, img);
-                    String name = img.substring(4);
-                    for (int n = 2; new File(tmp, "img/" + name).exists(); n++) name = n + "-" + img.substring(4);
-                    if (from.isFile()) { new File(tmp, "img").mkdirs(); writeFile(new File(tmp, "img/" + name), readAll(new FileInputStream(from))); c.put("img", "img/" + name); }
+                    String name = moved.get(img); // several cards can share a picture (one per label on it)
+                    if (name == null && from.isFile()) {
+                        byte[] pic = readAll(new FileInputStream(from));
+                        name = img.substring(4);
+                        for (int n = 2; new File(tmp, "img/" + name).exists() && !Arrays.equals(pic, readAll(new FileInputStream(new File(tmp, "img/" + name)))); n++) name = n + "-" + img.substring(4);
+                        if (!new File(tmp, "img/" + name).exists()) { new File(tmp, "img").mkdirs(); writeFile(new File(tmp, "img/" + name), pic); }
+                        moved.put(img, name);
+                    }
+                    if (name != null) c.put("img", "img/" + name);
                 }
                 cs.put(c);
             }

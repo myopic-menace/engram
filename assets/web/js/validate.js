@@ -387,6 +387,7 @@
         if (!c || [c.img, c.front, c.back].filter(isStr).length < 2) errs.push(cw + ': needs at least two of "front", "back" and "img"');
         if (c && c.img && !/^img\/[A-Za-z0-9][A-Za-z0-9._-]*\.(webp|png|jpe?g|gif)$/.test(c.img)) errs.push(cw + ': "img" must look like "img/trilobite.jpg"');
         else if (c && c.img) ctx.files.push({ path: c.img, where: cw });
+        if (c && c.box && !([c.box, c.size].every(Array.isArray) && c.box.length === 4 && c.size.length === 2 && c.box.concat(c.size).every(function (v) { return typeof v === 'number' && v >= 0; }) && c.box[0] + c.box[2] <= 1.001 && c.box[1] + c.box[3] <= 1.001 && c.size[0] > 0 && c.size[1] > 0 && isStr(c.img))) errs.push(cw + ': a label needs "img", "box": [x, y, width, height] as parts of the picture from 0 to 1, and "size": [width, height] in pixels');
         return;
       }
       if (!c || !isStr(c.id)) errs.push(cw + ': needs "id"');

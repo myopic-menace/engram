@@ -513,6 +513,55 @@ def awards_wait_until_the_lesson_is_over(pg):
     pg.evaluate('Engram.Player.requestClose()'); pg.wait_for_timeout(2300); assert 'Two' in pg.inner_text('.mstoast.on')
 
 
+@check
+def labels_on_a_picture_become_cards(pg):
+    old = deck(pg, [{'front': 'Trilobite', 'back': 'Old sea animal'}], 'Old deck'); before = st(pg, 'S.srs'); d = deck(pg, [], 'Rock lab')
+    pic = pg.evaluate("""() => { const c = document.createElement('canvas'); c.width = 1100; c.height = 700; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1100, 700); x.fillStyle = '#111'; x.font = '36px Arial, sans-serif';
+      [['Crust', 100, 120], ['Magma chamber', 600, 160], ['Outer core', 300, 560]].forEach(w => x.fillText(w[0], w[1], w[2])); return c.toDataURL('image/png').split(',')[1]; }""")
+    pg.evaluate("d => Engram.go('card', d + '|')", d); pg.wait_for_timeout(400)
+    with pg.expect_file_chooser() as fc:
+        pg.click('[data-labels]')
+    fc.value.set_files({'name': 'map.png', 'mimeType': 'image/png', 'buffer': base64.b64decode(pic)}); pg.wait_for_selector('.lbrow', timeout=60000); pg.wait_for_timeout(300)
+    names = lambda: sorted(pg.eval_on_selector_all('.lbrow input', 'x => x.map(i => i.value)')); assert names() == ['Crust', 'Magma chamber', 'Outer core'], names()
+    pg.locator('.lbrow input').first.fill('The crust'); pg.evaluate('Engram.back()'); pg.wait_for_timeout(500)  # Back saves too
+    cards = json.loads(urllib.request.urlopen(URL + 'courses/%s/course.json' % d).read())['cards']
+    assert len(cards) == 3 and all(len(c['box']) == 4 and c['size'] and c['img'] == cards[0]['img'] for c in cards) and 'The crust' in [c['front'] for c in cards], cards
+    now = st(pg, 'S.srs'); assert all(now[k] == before[k] for k in before), 'another deck changed'; assert len([k for k in now if k.startswith(d + '|')]) == 3
+    pg.evaluate("d => Engram.Player.startReview(d, 'type')", d); pg.wait_for_timeout(600); q = pg.evaluate("(() => { const c = Engram.Player._cur(), e = c.queue[c.index]; return e.srsKey; })()"); name = next(c['front'] for c in cards if c['id'] in q)
+    pg.fill('.dtype', name); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(500); pg.click('#player .pfoot .btn'); pg.wait_for_timeout(400); assert st(pg, "S.days[Engram.today()].correct") == 1
+
+
+@check
+def two_players_leave_reviews_alone(pg):
+    review(pg, 3, start=False); before = st(pg, '[S.srs, S.days, S.progress, S.cstats]'); pg.evaluate('Engram.Duel.setup()'); pg.wait_for_timeout(400); pg.click('[data-seg=to] [data-v="5"]'); pg.click('.sheet.on [data-start]')
+    pg.click('[data-ready="0"]'); pg.click('[data-ready="1"]')
+    for q in range(40):
+        pg.wait_for_function("(() => { const g = Engram.Duel._game(); return g.phase === 'over' || g.phase === 'ask' && g.open[0] && g.open[1]; })()", timeout=9000)
+        if pg.evaluate("Engram.Duel._game().phase") == 'over':
+            break
+        right = pg.evaluate("(() => { const g = Engram.Duel._game(); return g.qs[g.at].right; })()")
+        if q == 0:  # a wrong answer sits this one out
+            pg.locator('.h1 [data-pick]').nth((right + 1) % 2).dispatch_event('pointerdown'); pg.locator('.h1 [data-pick]').nth(right).dispatch_event('pointerdown')
+        pg.locator('.h0 [data-pick]').nth(right).dispatch_event('pointerdown'); pg.wait_for_timeout(120)
+        if pg.locator('[data-skip]').is_visible():
+            pg.click('[data-skip]')
+    assert pg.evaluate("Engram.Duel._game().phase") == 'over'; assert list(st(pg, 'S.duel.won').values()) == [1]; pg.evaluate('Engram.Duel.end()')
+    assert st(pg, '[S.srs, S.days, S.progress, S.cstats]') == before, 'the game changed reviews or the streak'
+
+
+@check
+def scratch_paper_stays_with_its_question(pg):
+    review(pg, 1, ids=('warm-integral',)); pg.evaluate("Engram.Pad.offer({ key: 'k', step: { type: 'input', numeric: true, prompt: '12 x 4' } }, document.querySelector('#player .step'))")
+    pg.locator('.padbtn').last.click(); pg.wait_for_timeout(200); r = pg.locator('.pad canvas').bounding_box()
+    def line(y):
+        pg.mouse.move(r['x'] + 40, r['y'] + y); pg.mouse.down(); pg.mouse.move(r['x'] + 160, r['y'] + y, steps=5); pg.mouse.up()
+    ink = lambda: pg.evaluate("(JSON.parse(localStorage.getItem('engram-pad')) || { ink: [] }).ink.length")
+    line(30); line(60); assert ink() == 2; pg.click('[data-p=undo]'); assert ink() == 1; pg.click('[data-p=rub]'); pg.mouse.click(r['x'] + 80, r['y'] + 30); assert ink() == 0; pg.click('[data-p=undo]'); assert ink() == 1
+    pg.evaluate('Engram.back()'); assert pg.evaluate('!Engram.Pad.isOpen() && Engram.Player.isOpen()'), 'Back should only put the paper away'
+    pg.evaluate("Engram.Pad.offer({ key: 'k', step: { type: 'input', numeric: true, prompt: '12 x 4' } }, document.querySelector('#player .step')); Engram.Pad.open()"); pg.click('[data-p=undo]'); assert ink() == 0, 'the ink was not there again'
+    assert pg.evaluate("[{type:'input',numeric:true,prompt:'x'},{type:'choice',prompt:'What is $3x=9$?',options:['a']},{type:'choice',prompt:'Who won in 1945?',options:['a']},{type:'choice',prompt:'Which rock floats?',options:['a']}].map(s => Engram.Pad.wants(s))") == [True, True, False, False]
+
+
 def run(name):
     global URL
     at = [c.__name__ for c in CHECKS].index(name); f = CHECKS[at]; port = 8800 + at; URL = 'http://localhost:%d/' % port

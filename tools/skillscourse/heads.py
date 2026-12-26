@@ -10,7 +10,7 @@ HEADS = {
         "author": "Claude", "icon": "🛠️", "accent": "#A8E4F2", "suggestedFolder": "Fundamentals",
         "tags": ["home repair", "skills"], "subject": "Practical skills", "sequential": False}),
     "outdoors": ("outdoors", "out", {
-        "format": 1, "id": "ev.outdoors", "version": "1.0.2", "title": "Bushcraft and survival",
+        "format": 1, "id": "ev.outdoors", "version": "1.0.3", "title": "Bushcraft and survival",
         "subtitle": "Warmth, fire, water, finding your way, and first aid",
         "description": "Each lesson works out one real problem outdoors with moving pictures. No experience needed.\n\n"
                        "**Where it ends up:** a day outside goes wrong, and you know what matters first, what can wait, and what to do with what's in your pack.\n\n"

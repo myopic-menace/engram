@@ -186,7 +186,7 @@
   /* ================= Review ================= */
   VIEWS.review = function () {
     var s = st(), cs = C(), today = E.today(), due = E.dueCount();
-    var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Spaced repetition · target ' + Math.round((s.settings.retention || 0.9) * 100) + '% recall</div></div></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Timed so you remember ' + Math.round((s.settings.retention || 0.9) * 100) + '%</div></div></div>';
     html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' +
       (due > s.settings.reviewBatch ? 'No rush: ' + s.settings.reviewBatch + ' per session, the most at-risk first. Missing a day costs little.' : due ? 'Each item comes back just before you would forget it' : 'New reviews appear as you finish lessons') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
@@ -237,7 +237,7 @@
       '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
       '<div class="set"><div class="t"><div>New day starts</div><div>For late nights</div></div>' + seg('dayStart', [0, 2, 4], function (v) { return v ? v + ' am' : '12 am'; }) + '</div></div>';
     html += '<div class="kicker">Memory</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Target recall %</div><div>Higher = more reviews</div></div>' + seg('retention', [0.8, 0.85, 0.9, 0.95], function (v) { return Math.round(v * 100); }) + '</div>' +
+      '<div class="set"><div class="t"><div>Remember, in %</div><div>Higher means more reviews</div></div>' + seg('retention', [0.8, 0.85, 0.9, 0.95], function (v) { return Math.round(v * 100); }) + '</div>' +
       '<div class="set"><div class="t"><div>New items a day</div><div>Spreads out a binge</div></div>' + seg('newPerDay', [10, 20, 40, 0], function (v) { return v || '∞'; }) + '</div>' +
       '<div class="set"><div class="t"><div>Reviews per session</div></div>' + seg('reviewBatch', [10, 20, 30, 50]) + '</div>' + personalRow() + '</div>';
     html += '<div class="kicker">Course fixes</div><div class="glass card" style="padding:4px 18px">' + act('voices', 'play', 'Voices for language courses', 'Check which languages can be read aloud, and add a voice') + act('flags', 'flag', 'Flagged questions' + (E.Flags && E.Flags.count() ? ' · ' + E.Flags.count() : ''), 'Questions you marked as wrong or confusing; share them for fixing') + act('removed', 'trash', 'Removed cards' + (E.Removed && E.Removed.list().length ? ' · ' + E.Removed.list().length : ''), 'Cards you took out of reviews; restore any of them') + '</div>';
@@ -258,9 +258,9 @@
   /* ================= Personal scheduler ================= */
   function personalRow() {
     var s = st(), n = L.personal.buildSeqs(s.revlog || []).n, need = L.personal.MIN_FIT_REVIEWS, p = s.settings.personal;
-    var sub = p ? 'Fitted to your memory on ' + fmtDay(p.day) + ' · predictions ' + p.gain + '% better' : n >= need ? 'Ready: ' + n + ' reviews to learn from' : 'Learns from your reviews · ' + n + ' of ' + need + ' so far';
-    return '<div class="set"><div class="t"><div>Personal scheduler</div><div>' + sub + '</div></div>' +
-      (p ? '<button class="btn small ghost" data-act="unpersonal">Defaults</button>' : '') + '<button class="btn small' + (n >= need ? ' primary' : '') + '" data-act="personal"' + (n >= need ? '' : ' disabled') + '>' + (p ? 'Refit' : 'Fit') + '</button></div>';
+    var sub = p ? 'Fitted to your memory on ' + fmtDay(p.day) + ' · ' + p.gain + '% better guesses' : n >= need ? 'Ready: ' + n + ' reviews to learn from' : 'Learns from your reviews · ' + n + ' of ' + need + ' so far';
+    return '<div class="set"><div class="t"><div>Review timing made for you</div><div>' + sub + '</div></div>' +
+      (p ? '<button class="btn small ghost" data-act="unpersonal">Undo</button>' : '') + '<button class="btn small' + (n >= need ? ' primary' : '') + '" data-act="personal"' + (n >= need ? '' : ' disabled') + '>' + (p ? 'Fit again' : 'Fit') + '</button></div>';
   }
   ACTIONS.personal = function () {
     var s = st(), f = L.personal.makeFitter(s.revlog || [], null, {});
@@ -274,18 +274,18 @@
       if (f.progress() < 1) return setTimeout(run, 0);
       var r = f.result(), gain = Math.round((1 - r.after.loss / r.before.loss) * 100);
       if (!r.improved) {
-        res.innerHTML = '<p>The default model already predicts your memory well (difference under 1%). Keeping the defaults.</p><div class="btnrow"><button class="btn primary" data-x>OK</button></div>';
+        res.innerHTML = '<p>The usual timing already fits your memory well, so nothing changes.</p><div class="btnrow"><button class="btn primary" data-x>OK</button></div>';
       } else {
         s.settings.fsrsW = r.w; s.settings.personal = { day: E.today(), gain: gain, n: r.n };
         L.setParams(r.w); E.save(true);
-        res.innerHTML = '<p><b>Done.</b> Recall predictions are ' + gain + '% more accurate for you (error ' + r.before.rmse.toFixed(3) + ' → ' + r.after.rmse.toFixed(3) + '). Future reviews use your personal model.</p><div class="btnrow"><button class="btn primary" data-x>Great</button></div>';
+        res.innerHTML = '<p><b>Done.</b> Engram now guesses ' + gain + '% better when you\'d forget something. Your reviews are timed by that from now on.</p><div class="btnrow"><button class="btn primary" data-x>Great</button></div>';
         E.haptic('success');
       }
       $('[data-x]', res).onclick = function () { ui.closeSheet(); E.refresh(); };
     })();
   };
   ACTIONS.unpersonal = function () {
-    var s = st(); delete s.settings.fsrsW; delete s.settings.personal; L.setParams(null); E.save(true); E.refresh(); ui.toast('Back to the default model');
+    var s = st(); delete s.settings.fsrsW; delete s.settings.personal; L.setParams(null); E.save(true); E.refresh(); ui.toast('Back to the usual timing');
   };
 
   /* ================= Course notebook ================= */

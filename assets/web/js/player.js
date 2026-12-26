@@ -96,6 +96,7 @@
   }
   var closeTimer = null, opener = null; // opener: what was tapped to get here; the keyboard goes back to it
   function leave() {
+    if (E.Pad) E.Pad.close();
     clearInterval(cur.timer);
     if (cur.ctl && cur.ctl.destroy) cur.ctl.destroy();
     window.removeEventListener('message', onPageMessage);
@@ -381,7 +382,7 @@
   }
 
   function showNext() {
-    cur.shownAt = Date.now();
+    cur.shownAt = Date.now(); if (E.Pad) E.Pad.close();
     while (cur.queue[cur.index] && cur.queue[cur.index].gone) cur.index++; // skipped or removed, and then an earlier answer was undone
     var oldStop = $('#player .cpstop'); if (oldStop) oldStop.remove();
     cur.hintUsed = false;
@@ -433,7 +434,7 @@
     if (!c || cur.checking) return;
     var r = c.check();
     if (!r) return;
-    cur.checking = true;
+    cur.checking = true; if (E.Pad) E.Pad.close();
     record(entry, r.correct);
     showFeedback(entry, r);
   }
@@ -619,7 +620,8 @@
     var hasCtx = s.type !== 'graph' && s.type !== 'text' && s.type !== 'page' && (s.ref || s.figure || s.pic);
     wrap.innerHTML = head + (hasCtx ? '<div class="sctx"></div>' : '') + audio + prompt + '<div class="sbody"></div>' + hint;
     if (s.audio && s.autoplay !== false && (s.autoplay || s.type !== 'text')) setTimeout(function () { if (cur && cur.queue[cur.index] === entry) E.Audio.play(s.audio, entry.cid); }, 350);
-    var hb = $('.hintbtn', wrap);
+    if (E.Pad) E.Pad.offer(entry, wrap);
+    var hb = s.hint && $('.hintbtn', wrap);
     if (hb) hb.onclick = function () { $('.hint', wrap).style.display = ''; hb.style.display = 'none'; cur.hintUsed = true; E.haptic('tap'); };
     var ctxDestroy = hasCtx ? renderContext(s, $('.sctx', wrap), entry) : null;
     var c = fn(s, $('.sbody', wrap), base, entry, body);
@@ -696,11 +698,15 @@
     el.classList.add('scn');
     el.innerHTML = (s.title ? '<h2 class="sch">' + MD.inline(s.title, base) + '</h2>' : '') + '<div class="scp"></div>' + (n > 1 ? '<div class="scdots" aria-hidden="true">' + s.frames.map(function () { return '<i></i>'; }).join('') + '</div>' : '') + '<div class="scw" aria-live="polite"></div>';
     var pic = E.Scene.mount($('.scp', el), s), w = $('.scw', el);
+    var body = $('#player .pbody');
+    /* Words that go on below the edge fade out there, so a sentence cut in half doesn't look like the end. */
+    function more() { if (el.isConnected) body.classList.toggle('more', body.scrollHeight - body.clientHeight - body.scrollTop > 6); }
     function show(move) {
-      if (move) pic.go(k);
+      if (move) { pic.go(k); body.scrollTop = 0; }
       w.innerHTML = '<div class="scf">' + E.Scene.words(s.frames[k], base) + '</div>';
       el.querySelectorAll('.scdots i').forEach(function (d, i) { d.className = i <= k ? 'on' : ''; });
       footer(k < n - 1 ? 'Next' : 'Continue', true, function () { E.haptic('tap'); if (k < n - 1) { k++; cur.shownAt = Date.now(); show(true); prevBtn(); } else advance(); });
+      more();
     }
     function prevBtn() { $('#player [data-prev]').style.visibility = canStepBack() || canLookBack() ? '' : 'hidden'; }
     c.back = function () { if (!k) return false; k--; show(true); prevBtn(); return true; };
@@ -716,9 +722,10 @@
       var over = w.getBoundingClientRect().top + $('#player .pbody').scrollTop + most + 8 - foot.getBoundingClientRect().top;
       if (over > 0) svg.style.maxHeight = Math.max(120, svg.getBoundingClientRect().height - over) + 'px';
     }
-    addEventListener('resize', fit);
-    c.destroy = function () { removeEventListener('resize', fit); pic.destroy(); };
-    show(false); fit();
+    function refit() { fit(); more(); }
+    addEventListener('resize', refit); body.addEventListener('scroll', more, { passive: true });
+    c.destroy = function () { removeEventListener('resize', refit); body.removeEventListener('scroll', more); body.classList.remove('more'); pic.destroy(); };
+    show(false); refit(); setTimeout(more, 400);
     return c;
   };
   R.choice = function (s, el, base) {
@@ -827,6 +834,7 @@
     draw();
     c.ready = function () { return inp.value.trim().length > 0; };
     c.check = function () {
+      if (!L.mathReadable(inp.value)) { E.ui.toast('That can\'t be read as a formula yet. Check for a missing bracket'); inp.focus(); return null; }
       inp.blur(); inp.disabled = true;
       var ok = L.checkInput(s, inp.value);
       inp.style.borderColor = ok ? 'var(--teal)' : 'var(--rose)';
@@ -1242,6 +1250,16 @@
   }
 
   /* ---------- Finish ---------- */
+  /** What comes after this, one tap away: the next lesson, the reviews still waiting, or the day's lesson. [label, go] or null. */
+  function goOn() {
+    var cid = cur.cid, mode = cur.mode, S = E.state(), t;
+    if (cur.kind === 'lesson') { t = E.nextLesson(cid); return t && ['Next: ' + t.lesson.title, function () { P.startLesson(cid, t.lesson.id); }]; }
+    if (cur.kind !== 'review' || cur.quick || !cur.queue.length) return null;
+    var more = E.dueCount(cid);
+    if (more) return ['Review ' + Math.min(more, S.settings.reviewBatch) + ' more', function () { P.startReview(cid, mode); }];
+    t = cid ? null : E.target();
+    return t && (E.day().lessons || 0) < S.settings.dailyLessons ? [(t.resume ? 'Resume: ' : 'Next: ') + t.lesson.title, function () { P.startLesson(t.cid, t.lesson.id); }] : null;
+  }
   function finish() {
     cur.finished = true;
     var S = E.state(), d = E.day(), acc = cur.answered ? cur.correct / cur.answered : 1;
@@ -1274,9 +1292,9 @@
     $('#player [data-lb]').style.visibility = 'hidden'; var fl0 = $('#player [data-flag]'); if (fl0) fl0.style.visibility = 'hidden';
     E.haptic('success');
     if (E.Fun) E.Fun.finished(cur, { prev: prevInfo, acc: acc });
-    var next = cur.kind === 'lesson' ? E.nextLesson(cur.cid) : null, cid = cur.cid;
+    var next = goOn();
     if (next) {
-      footer('Next: ' + next.lesson.title, true, function () { var c2 = cid, l2 = next.lesson.id; close(); P.startLesson(c2, l2); });
+      footer(next[0], true, function () { close(); next[1](); });
       var extra = document.createElement('button'); extra.className = 'btn ghost'; extra.textContent = 'Done for now';
       extra.style.cssText = 'width:100%;max-width:640px;display:flex;margin:10px auto 0';
       extra.onclick = function () { if (!tooSoon()) close(); };

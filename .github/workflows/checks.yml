@@ -50,6 +50,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Keep Maven's downloads # its server turns builds away when many ask at once
+        if: steps.new.outputs.go && contains(matrix.parts, 'widgets')
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: widget-shots-${{ hashFiles('tools/widget-shots/pom.xml', 'tools/widget-shots/shots.sh') }}
+          restore-keys: widget-shots-
       - name: Browser
         if: steps.new.outputs.go
         run: |

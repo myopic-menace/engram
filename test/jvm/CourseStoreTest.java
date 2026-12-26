@@ -109,6 +109,16 @@ public class CourseStoreTest {
         check(r.optBoolean("replaced") && dc.length() == 3 && dm.getJSONArray("units").length() == 0, "import merges own cards: " + dm);
         check(dc.getJSONObject(0).getString("id").equals("granite") && dc.getJSONObject(1).getString("id").equals("granite-2"), "steady ids: " + dc);
         check(dc.getJSONObject(2).getString("img").equals("img/2-b.webp") && other.resolve("deck.a", "img/2-b.webp") != null, "own picture kept beside a same-named one: " + dc);
+        // several labels on one picture: it is kept once, and an import of the same picture isn't doubled
+        String lb = "{\"format\":1,\"id\":\"deck.l\",\"title\":\"Cell\",\"deck\":true,\"units\":[],\"cards\":[{\"id\":\"a\",\"front\":\"Nucleus\",\"img\":\"img/p.webp\"},{\"id\":\"b\",\"front\":\"Wall\",\"img\":\"img/p.webp\"},{\"id\":\"c\",\"front\":\"Vacuole\",\"img\":\"img/p.webp\"}]}";
+        for (String theirs : new String[]{"mine", "other"}) {
+            s.saveDeck(lb); s.savePicture("deck.l", "p.webp", "mine".getBytes());
+            r = s.importZip(zip(tmp, "lab.zip", new String[][]{{"course.json", "{\"format\":1,\"id\":\"deck.l\",\"title\":\"Cell\",\"deck\":true,\"cards\":[{\"id\":\"a\",\"front\":\"Nucleus\",\"img\":\"img/p.webp\"}]}"}, {"img/p.webp", theirs}}));
+            dc = new JSONObject(new String(Files.readAllBytes(s.resolve("deck.l", "course.json").toPath()), "UTF-8")).getJSONArray("cards");
+            String want = theirs.equals("mine") ? "img/p.webp" : "img/2-p.webp";
+            check(r.optBoolean("ok") && dc.length() == 3 && dc.getJSONObject(1).getString("img").equals(want) && dc.getJSONObject(2).getString("img").equals(want) && new File(root, "courses/deck.l/img").list().length == (theirs.equals("mine") ? 1 : 2), "labels of one picture stay together: " + dc);
+            s.delete("deck.l");
+        }
         // a deck that comes with the app: an update keeps the test date, the name, changed cards and deletions made here
         String st0 = "{\"format\":1,\"id\":\"deck.s\",\"title\":\"Fossils\",\"deck\":true,\"starter\":true,\"version\":\"1.0.0\",\"cards\":[{\"id\":\"a\",\"front\":\"A\",\"back\":\"1\",\"img\":\"img/a.webp\"},{\"id\":\"b\",\"front\":\"B\",\"back\":\"1\"},{\"id\":\"c\",\"front\":\"C\",\"back\":\"1\"}]}";
         s.importZip(zip(tmp, "st0.zip", new String[][]{{"course.json", st0}, {"img/a.webp", "x"}}));
