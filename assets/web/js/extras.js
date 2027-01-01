@@ -120,20 +120,20 @@
     h.allLessons(m).forEach(function (x) { var r = p[x.lesson.id]; if (r && r.done && r.best != null && r.best < 0.85 && (!weak || r.best < weak.best)) weak = { l: x.lesson, best: r.best }; });
     var c = credit(cid);
     function cell(v, label) { return '<div class="glass"><b' + (String(v).length > 5 ? ' class="long"' : '') + '>' + v + '</b><span>' + label + '</span></div>'; }
-    var html = '<div class="kicker">Your stats</div><div class="statgrid cstats">' +
+    var html = '<div class="statgrid cstats">' +
       cell(pr.done + '/' + pr.total, 'lessons') + cell(cs.a ? Math.round(cs.c / cs.a * 100) + '%' : '—', 'accuracy') + cell(h.fmtTime ? h.fmtTime(cs.ms) : E.fmtTime(cs.ms), 'time') +
       cell(cs.rv, 'reviews') + cell(items, 'in memory') + cell(rn ? Math.round(rsum / rn * 100) + '%' : '—', 'recall today') + '</div>';
     var lines = [];
-    lines.push('<div class="set"><div class="t"><div>' + due7 + ' due in the next 7 days</div><div>' + (due7 ? 'Spaced out so a few a day keeps them' : 'Nothing coming up') + '</div></div></div>');
-    if (weak) lines.push('<button class="set" style="width:100%;text-align:left" data-lesson="' + esc(weak.l.id) + '"><div class="t"><div>Weakest: ' + esc(weak.l.title) + '</div><div>Best ' + Math.round(weak.best * 100) + '% on first tries · tap to redo</div></div></button>');
-    if (c.total >= 0.25) lines.push('<div class="set"><div class="t"><div>≈ ' + fmtCr(c.earned) + ' of ' + fmtCr(c.total) + ' credit hours · ' + esc(c.subject) + '</div><div>' + (c.authored ? 'Set by the course author' : 'Estimated from lesson time') + ' · rough equivalence, not a credential</div></div></div>');
-    if (!cs.a && pr.done) lines.push('<div class="muted small" style="padding:6px 0 2px">Time and accuracy are counted from version 2.3 on.</div>');
-    return html + '<div class="glass card" style="padding:4px 18px;margin-top:10px">' + lines.join('') + '</div>';
+    lines.push(h.line('', 'Due in the next 7 days', due7));
+    if (weak) lines.push(h.line('', 'Weakest: ' + esc(weak.l.title), Math.round(weak.best * 100) + '%', { attr: 'data-lesson="' + esc(weak.l.id) + '"', say: 'Weakest: ' + esc(weak.l.title) + ', best ' + Math.round(weak.best * 100) + '%. Redo' }));
+    if (c.total >= 0.25) lines.push(h.line('', 'Credit hours · ' + esc(c.subject), '≈ ' + fmtCr(c.earned) + ' of ' + fmtCr(c.total)));
+    if (!cs.a && pr.done) lines.push('<div class="muted small">Time and accuracy are counted from version 2.3 on.</div>');
+    return h.lines(h.fold('course.stats', 'stats', 'Your stats', items + ' in memory', html + lines.join('')));
   }
   var courseView = VIEWS.course;
   VIEWS.course = function (cid) {
     ensureInit();
-    var html = courseView(cid), at = html.search(/<div class="glass unit( won)?">/);
+    var html = courseView(cid), at = html.indexOf('<!--units-->');
     if (!C()[cid] || at < 0) return html;
     return html.slice(0, at) + voiceBanner(cid) + courseStats(cid) + '<div class="kicker">Lessons</div>' + html.slice(at);
   };
@@ -161,11 +161,8 @@
   };
 
   /* ================= Stats: milestones & credit equivalence ================= */
-  var statsView = VIEWS.stats;
-  VIEWS.stats = function () {
-    ensureInit();
-    var S = st(), html = statsView(), bs = bySubject(), subs = Object.keys(bs.subjects).sort(function (a, b) { return bs.subjects[b] - bs.subjects[a]; });
-    html += '<div class="kicker">College equivalence</div><div class="glass card">';
+  E.creditLines = function () {
+    var S = st(), html = '', out = {}, bs = bySubject(), subs = Object.keys(bs.subjects).sort(function (a, b) { return bs.subjects[b] - bs.subjects[a]; });
     if (!subs.length) html += '<div class="muted small">Finish lessons to start earning rough credit-hour equivalents. One credit hour is about 15 hours of instruction.</div>';
     else {
       html += '<div class="row" style="gap:14px;margin-bottom:10px">' + IC.cap.replace('<svg', '<svg style="width:30px;height:30px;color:var(--acc)"') + '<div class="grow"><div style="font-weight:650">≈ ' + fmtCr(bs.total) + ' credit hours</div><div class="muted small">' + (CR.reached(CR.TOTAL, bs.total) ? 'That\'s ' + CR.reached(CR.TOTAL, bs.total)[1] : 'Next: ' + CR.TOTAL[0][1] + ' at ' + CR.TOTAL[0][0]) + '</div></div></div>';
@@ -177,14 +174,14 @@
       });
       html += '<div class="muted small" style="margin-top:10px">A rough guide by credit hours (about 15 hours of instruction each), not an accredited credential.</div>';
     }
-    html += '</div>';
+    out.college = h.fold('stats.college', 'cap', 'College credit', subs.length ? '≈ ' + fmtCr(bs.total) : '', html);
     var log = (S.msLog || []).slice(-8).reverse(), n = Object.keys(S.msEarned || {}).length;
-    html += '<div class="kicker">Milestones · ' + n + '</div><div class="glass card" style="padding:6px 18px">' + (log.length ? log.map(function (x) {
+    out.milestones = h.fold('stats.milestones', 'star', 'Milestones', n, log.length ? log.map(function (x) {
       return '<div class="set"><span class="msi sm">' + (IC[x.icon] || IC.star) + '</span><div class="t"><div>' + esc(x.title) + '</div><div>' + esc(x.sub || '') + '</div></div><span class="muted small">' + esc(x.day.slice(5).replace('-', '/')) + '</span></div>';
-    }).join('') : '<div class="set"><div class="t"><div>' + (n ? n + ' reached before milestones were tracked' : 'None yet') + '</div><div>Streaks, lesson counts and course progress show up here</div></div></div>') + '</div>';
-    return html;
+    }).join('') : '<div class="set"><div class="t"><div>' + (n ? n + ' reached before milestones were tracked' : 'None yet') + '</div><div>Streaks, lesson counts and course progress show up here</div></div></div>');
+    return out;
   };
-  ['today', 'library'].forEach(function (k) { var f = VIEWS[k]; VIEWS[k] = function (a) { ensureInit(); return f.apply(this, arguments); }; });
+  ['today', 'library', 'stats'].forEach(function (k) { var f = VIEWS[k]; VIEWS[k] = function (a) { ensureInit(); return f.apply(this, arguments); }; });
 
   /* ================= Flag a question =================
      One tap in a lesson or review marks a question that looked wrong or confusing. The list can be shared
@@ -324,6 +321,7 @@
     }
   }
   E.afterRestore = function () { if (E.Bridge.native) syncReminder(false); }; // the restored reminder setting reaches the phone's alarm at once
+  E.fmtClock = fmtClock;
   function fmtClock(v) { var t = String(v || '19:00').split(':'), hh = +t[0]; return (hh % 12 || 12) + ':' + t[1] + (hh < 12 ? ' am' : ' pm'); }
   ACTIONS.remind = function () { var s = st().settings; s.remind = !s.remind; var b = document.querySelector('#view [data-act=remind]'); if (b) b.classList.toggle('on'); E.haptic('tick'); E.save(); syncReminder(true); setTimeout(E.refresh, E.motionOff() ? 0 : 200); };
   var bindSettings = BIND.settings;

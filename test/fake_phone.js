@@ -2,6 +2,7 @@
    with courses from tools/preview.py. window.phone is the test's hand on it: phone.fail(method, answer) makes a call fail,
    phone.calls lists what the app asked for, phone.intents holds files opened from other apps. */
 module.exports = (opt) => {
+  if (window !== window.top) return; // a course's own page in a frame is not the app
   const api = (m, u, b) => { const x = new XMLHttpRequest(); x.open(m, u, false); x.send(b); return JSON.parse(x.responseText); };
   const later = (cb, r) => setTimeout(() => window.__engramCb(cb, JSON.stringify(r)), 30), ph = window.phone = { calls: [], bad: {}, intents: [], reminder: { on: false, hour: 19, minute: 0 }, voice: true };
   ph.fail = (m, r) => { ph.bad[m] = r; }; ph.asked = m => ph.calls.filter(c => c[0] === m).map(c => c[1]);

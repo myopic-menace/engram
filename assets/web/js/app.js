@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = MD.esc;
   var E = window.Engram = window.Engram || {};
-  E.version = '2.34.1';
+  E.version = '2.35.0';
 
   /* ================= Bridge ================= */
   var Bridge = E.Bridge = { native: !!window.EngramNative, token: null, pending: {}, n: 0 };
@@ -479,6 +479,29 @@
     return '<div class="week">' + out.join('') + '</div>';
   }
 
+  /* ---------- One line for each thing; what is behind it opens right under it ----------
+     line(): icon (a name in ICON, or markup), title and value as markup. o: attr, cls, stat (a name for the value), due (a small count), end ('play', or '' for no arrow), say (read aloud instead).
+     fold(): a line that opens. Whether it is open is remembered until the app starts again. */
+  var opened = {};
+  function line(icon, title, val, o) {
+    o = o || {};
+    var plain = !o.attr, tag = plain ? 'div' : 'button';
+    return '<' + tag + ' class="ql' + (o.cls ? ' ' + o.cls : '') + '"' + (plain ? '' : ' ' + o.attr) + (o.stat ? ' data-stat="' + o.stat + '"' : '') + (o.say ? ' aria-label="' + o.say + '"' : '') + '>' + (icon ? '<span class="i">' + (IC[icon] || icon) + '</span>' : '') +
+      '<b>' + title + '</b>' + (o.due ? '<span class="due">' + o.due + '</span>' : '') + (val || val === 0 ? '<span class="v">' + val + '</span>' : '') + (plain || o.end === '' ? '' : IC[o.end || 'chev'].replace('<svg', '<svg class="e' + (o.end ? '' : ' chevr') + '"')) + '</' + tag + '>';
+  }
+  function fold(id, icon, title, val, body, o) {
+    var on = !!opened[id]; o = o || {};
+    return line(icon, title, val, Object.assign({}, o, { end: null, attr: (o.attr || '') + ' data-fold="' + esc(id) + '" aria-expanded="' + on + '"' })).replace(' chevr"', '"') + '<div class="qbody"' + (on ? '' : ' hidden') + '>' + body + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-fold]'); if (!t) return;
+    var body = t.nextElementSibling, on = body.hidden; opened[t.dataset.fold] = on;
+    body.hidden = !on; t.setAttribute('aria-expanded', on); haptic('tick'); placeSegs(body, true);
+    t.dispatchEvent(new CustomEvent('fold', { bubbles: true, detail: on }));
+  });
+  /** A card of such lines. */
+  function lines(h, cls) { return '<div class="glass card qcard' + (cls ? ' ' + cls : '') + '">' + h + '</div>'; }
+
   VIEWS.today = function () {
     var today = E.today(), d = S.days[today], sc = L.score(d, S.settings), st = L.streak(S.days, today, S.pauses), act = L.active(d);
     var ids = Object.keys(COURSES);
@@ -515,27 +538,25 @@
     if (!all.length) return html + '<div class="glass card empty">' + IC.library + '<div style="font-weight:650;color:var(--text);margin-bottom:6px">Your library is empty</div><div class="small">Tap + to import a course .zip. Each zip is one full course.</div></div>';
     var byFolder = {};
     ids.forEach(function (id) { var f = S.meta[id].folder; if (!S.folders.some(function (x) { return x.id === f; })) f = '_'; (byFolder[f] = byFolder[f] || []).push(id); });
-    function section(fid, name, open) {
-      var list = (byFolder[fid] || []).sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); });
-      var h = '<div class="folder' + (open ? '' : ' closed') + '" data-folder="' + esc(fid) + '"><div class="folder-h"><button class="row grow" data-toggle="' + esc(fid) + '" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">' + esc(name) + '</span><span class="count">' + list.length + '</span></button>' +
-        (fid !== '_' ? '<button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-fmenu="' + esc(fid) + '" aria-label="Folder options">' + IC.more + '</button>' : '') + '</div><div class="folder-b">';
-      if (!list.length) h += '<div class="muted small" style="padding:0 8px 12px">Empty. Move a course here from its ⋯ menu.</div>';
-      list.forEach(function (id) {
-        var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
-        h += '<div class="glass course tap"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons' + (due ? ' · ' + due + ' due' : '') + (pr.done === pr.total && pr.total ? ' · complete' : '') + '</div><div class="bar"><i style="width:' + Math.round(pr.pct * 100) + '%"></i></div></div><button class="iconbtn" style="width:36px;height:36px;background:none;border:0" data-cmenu="' + esc(id) + '" aria-label="Course options">' + IC.more + '</button></div>';
-      });
-      return h + '</div></div>';
+    function byName(list) { return list.sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); }); }
+    function row(id) {
+      var m = COURSES[id], pr = courseProgress(id), due = dueCount(id);
+      return line(courseIcon(m), esc(m.title), pr.done + '/' + pr.total, { attr: 'data-course="' + esc(id) + '"', due: due, end: '', say: esc(m.title) + ', ' + pr.done + ' of ' + pr.total + ' lessons' + (due ? ', ' + due + ' due' : '') });
     }
-    S.folders.forEach(function (f) { html += section(f.id, f.name, f.open !== false); });
-    if (byFolder._ || !S.folders.length) html += section('_', S.folders.length ? 'Unfiled' : 'All courses', S.unfiledOpen !== false);
-    if (archived.length) {
-      html += '<div class="folder' + (S.archiveOpen ? '' : ' closed') + '"><div class="folder-h"><button class="row grow" data-toggle="_arch" style="gap:8px">' + IC.chev.replace('<svg', '<svg class="chev"') + '<span class="ellipsis">Archived</span><span class="count">' + archived.length + '</span></button></div><div class="folder-b">' +
-        '<div class="muted small" style="padding:0 8px 10px">Hidden from Today and paused in reviews. Progress is kept.</div>' +
-        archived.sort(function (a, b) { return COURSES[a].title.localeCompare(COURSES[b].title); }).map(function (id) {
-          var m = COURSES[id], pr = courseProgress(id);
-          return '<div class="glass course tap archived"' + accentStyle(m) + ' data-course="' + esc(id) + '"><div class="cicon">' + courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + pr.done + ' / ' + pr.total + ' lessons · archived</div></div><button class="btn small" data-unarch="' + esc(id) + '">Restore</button></div>';
-        }).join('') + '</div></div>';
+    function section(fid, name, open, count, body) { // a folder's own menu shows once it is open
+      return '<div class="qfold">' + line('folder', esc(name), count, { attr: 'data-toggle="' + esc(fid) + '" aria-expanded="' + open + '"' }).replace(' chevr"', '"') +
+        (open && folderById(fid) ? '<button class="iconbtn" data-fmenu="' + esc(fid) + '" aria-label="Folder options">' + IC.more + '</button>' : '') + '</div>' + (open ? '<div class="qbody in">' + body + '</div>' : '');
     }
+    var out = byName(byFolder._ || []).map(row).join('');
+    S.folders.forEach(function (f) {
+      var list = byName(byFolder[f.id] || []);
+      out += section(f.id, f.name, f.open !== false, list.length, list.map(row).join('') || '<div class="muted small">Empty. Move a course here from its ⋯ menu.</div>');
+    });
+    if (archived.length) out += section('_arch', 'Archived', !!S.archiveOpen, archived.length, '<div class="muted small">Hidden from Today and paused in reviews. Progress is kept.</div>' + byName(archived).map(function (id) {
+      var m = COURSES[id];
+      return '<div class="qfold archived">' + line(courseIcon(m), esc(m.title), '', { attr: 'data-course="' + esc(id) + '"', end: '' }) + '<button class="btn small" data-unarch="' + esc(id) + '">Restore</button></div>';
+    }).join(''));
+    html += lines(out);
     return html;
   };
   BIND.library = function (v) {
@@ -547,7 +568,7 @@
       if ((t = e.target.closest('[data-fmenu]'))) { folderMenu(t.dataset.fmenu); return; }
       if ((t = e.target.closest('[data-toggle]'))) {
         var fid = t.dataset.toggle;
-        if (fid === '_') S.unfiledOpen = S.unfiledOpen === false; else if (fid === '_arch') S.archiveOpen = !S.archiveOpen; else { var f = folderById(fid); f.open = f.open === false; }
+        if (fid === '_arch') S.archiveOpen = !S.archiveOpen; else { var f = folderById(fid); f.open = f.open === false; }
         haptic('tick'); save(); E.refresh(); return;
       }
       if ((t = e.target.closest('[data-course]'))) { E.go('course', t.dataset.course); }
@@ -701,14 +722,19 @@
     var pr = courseProgress(cid), nx = nextLesson(cid), p = S.progress[cid] || {}, due = dueCount(cid);
     var html = '<div' + accentStyle(m) + '><div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><div class="grow"></div><button class="iconbtn" data-cmenu="' + esc(cid) + '" aria-label="Course options">' + IC.more + '</button></div>';
     html += '<div class="glass chead"><div class="row"><div class="cicon" style="width:64px;height:64px;font-size:30px">' + courseIcon(m) + '</div><div class="grow"><div class="muted small">' + esc(m.subtitle || (m.author ? 'by ' + m.author : '')) + '</div></div><div class="ring" style="width:58px;height:58px">' + ring(pr.pct, 58, 6) + '<div class="val" style="font-size:14px">' + Math.round(pr.pct * 100) + '%</div></div></div>' +
-      '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<p>' + MD.inline(m.description, m._base) + '</p>' : '') +
+      '<h2>' + esc(m.title) + '</h2>' + (m.description ? '<button class="cdesc' + (opened['about|' + cid] ? ' open' : '') + '" data-more aria-expanded="' + !!opened['about|' + cid] + '"><span>' + MD.inline(m.description, m._base) + '</span><b>More</b></button>' : '') +
       '<div class="btnrow">' + (nx ? '<button class="btn primary" data-play="' + esc(cid) + '|' + esc(nx.lesson.id) + '">' + IC.play + (pr.done ? 'Continue' : 'Start') + '</button>' : '<button class="btn primary" disabled>' + IC.check + 'Complete</button>') +
-      (due ? '<button class="btn" data-review="' + esc(cid) + '">' + IC.review + due + ' due</button>' : '') + '</div>' +
-      '<button class="btn ghost block small" style="margin-top:10px" data-nb>' + IC.book + 'Notebook · reread and search</button></div>';
+      (due ? '<button class="iconbtn cround" data-review="' + esc(cid) + '" aria-label="Review ' + due + ' due">' + IC.review + '<span class="due">' + (due > 99 ? '99+' : due) + '</span></button>' : '') +
+      '<button class="iconbtn cround" data-nb aria-label="Notebook">' + IC.book + '</button></div></div><!--units-->';
     var seq = !!m.sequential, unlocked = true;
+    var wonRow = false; // finished parts fold up to one line each, in one card
     m.units.forEach(function (u, ui2) {
       var udone = u.lessons.filter(function (l) { return p[l.id] && p[l.id].done; }).length, won = udone === u.lessons.length && udone > 0;
-      html += '<div class="glass unit' + (won ? ' won' : '') + '"><div class="row" style="gap:10px;align-items:flex-start"><h3 class="grow">' + esc(u.title) + '</h3><span class="uprog">' + IC.crown + udone + '/' + u.lessons.length + '</span></div>' + (u.description ? '<p>' + MD.inline(u.description, m._base) + '</p>' : '') + '</div><div class="path" data-unit="' + esc(u.id) + '">';
+      if (!won && wonRow) { html += '</div>'; wonRow = false; }
+      if (won && !wonRow) { html += '<div class="glass card qcard wonunits">'; wonRow = true; }
+      var unitHead = html; html = '';
+      if (!won) html += '<div class="glass unit"><div class="row" style="gap:10px;align-items:flex-start"><h3 class="grow">' + esc(u.title) + '</h3><span class="uprog">' + IC.crown + udone + '/' + u.lessons.length + '</span></div>' + (u.description ? '<p>' + MD.inline(u.description, m._base) + '</p>' : '') + '</div>'; else if (u.description) html += '<p class="muted small">' + MD.inline(u.description, m._base) + '</p>';
+      html += '<div class="path" data-unit="' + esc(u.id) + '">';
       u.lessons.forEach(function (l, i) {
         var done = p[l.id] && p[l.id].done, isNext = nx && nx.lesson.id === l.id, locked = seq && !unlocked, perfect = done && (p[l.id].best || 0) >= 1;
         var off = Math.round(Math.sin((i + ui2 * 0.7) * 1.15) * 28);
@@ -721,14 +747,19 @@
       var coff = Math.round(Math.sin((u.lessons.length + ui2 * 0.7) * 1.15) * 28);
       html += '<div class="pnode" data-off="' + coff + '" style="display:flex;justify-content:center;transform:translateX(' + coff + '%)"><button class="node crown' + (won ? ' won' : '') + '" data-crown="' + esc(u.id) + '"><div class="disc">' + IC.crown.replace('<svg', '<svg class="ic"') + '</div><div class="lbl">' + (won ? 'Unit crown earned' : 'Unit crown') + '</div><div class="mins">' + udone + ' of ' + u.lessons.length + ' lessons</div></button></div>';
       html += '</div>';
+      html = unitHead + (won ? fold('unit|' + cid + '|' + u.id, 'crown', esc(u.title), udone + '/' + u.lessons.length, html, { cls: 'unit won' }) : html);
     });
+    if (wonRow) html += '</div>';
     return html + '</div>';
   };
   BIND.course = function (v, cid) {
     bindCommon(v);
     S.lastCourse = cid; if (S.meta[cid]) S.meta[cid].last = Date.now(); save();
+    var about = $('.cdesc', v), words = about && about.firstChild;
+    if (about && !about.classList.contains('open') && words.scrollHeight <= words.clientHeight + 2) { about.classList.add('all'); about.disabled = true; } // it all fits on the line
     v.addEventListener('click', function (e) {
       var t;
+      if ((t = e.target.closest('[data-more]'))) { var on = t.classList.toggle('open'); opened['about|' + cid] = on; t.setAttribute('aria-expanded', on); haptic('tick'); return; }
       if ((t = e.target.closest('[data-nb]'))) { haptic('tap'); E.go('notebook', cid); return; }
       if ((t = e.target.closest('[data-cmenu]'))) { courseMenu(cid); return; }
       if ((t = e.target.closest('[data-lesson]'))) { haptic('tap'); lessonSheet(cid, t.dataset.lesson, t.classList.contains('locked')); }
@@ -789,25 +820,20 @@
     var wk = 0; for (var i = 0; i < 7; i++) wk += L.score(S.days[L.addDays(today, -i)], S.settings).total;
     var first = keys.filter(function (k) { return L.active(S.days[k]); }).sort()[0], since = first ? Math.max(1, Math.min(7, L.daysBetween(first, today) + 1)) : 7; // someone new isn't averaged over days before they started
     var completed = Object.keys(COURSES).filter(function (c) { var p = courseProgress(c); return p.total && p.done === p.total; }).length;
-    var html = '<div class="hdr"><div class="grow"><h1>Stats</h1><div class="sub">Productivity score & streaks</div></div></div>';
+    var html = '<div class="hdr"><div class="grow"><h1>Stats</h1></div></div>';
     html += '<div class="glass card"><div class="row"><div class="ring" style="width:110px;height:110px;flex:none">' + ring(sc.total / 100, 110, 11) + '<div class="val">' + sc.total + '</div></div><div class="grow parts">' +
       [['Learn', sc.parts.learn, (S.days[today] && S.days[today].dueStart) || (d && d.reviews) ? 40 : 65], ['Review', sc.parts.review, 25], ['Accuracy', sc.parts.accuracy, 20], ['Focus', sc.parts.focus, 15]].map(function (p) {
         return '<div class="prow"><span>' + p[0] + '</span><div class="bar"><i style="width:' + (p[2] ? Math.round(p[1] / p[2] * 100) : 0) + '%"></i></div><span>' + Math.round(p[1]) + '/' + p[2] + '</span></div>';
       }).join('') + '</div></div><div class="muted small" style="margin-top:6px">Today: <b style="color:var(--text)">' + L.tier(sc.total) + '</b> · goal ' + S.settings.dailyLessons + ' lesson' + (S.settings.dailyLessons > 1 ? 's' : '') + ' and ' + S.settings.focusMinutes + ' focused min</div></div>';
-    html += '<div class="statgrid"><div class="glass"><b>' + L.streak(S.days, today, S.pauses) + '</b><span>streak</span></div><div class="glass"><b>' + L.longestStreak(S.days, S.pauses) + '</b><span>longest</span></div><div class="glass"><b>' + Math.round(wk / since) + '</b><span>7-day avg</span></div>' +
-      '<div class="glass"><b>' + best + '</b><span>best day</span></div><div class="glass"><b>' + perfect + '</b><span>peak days</span></div><div class="glass"><b>' + (ans ? Math.round(cor / ans * 100) + '%' : '—') + '</b><span>accuracy</span></div>' +
-      '<div class="glass"><b>' + lessons + '</b><span>lessons</span></div><div class="glass"><b>' + reviews + '</b><span>reviews</span></div><div class="glass"><b>' + fmtTime(ms) + '</b><span>learning</span></div></div>';
-    html += '<div class="kicker">Last 7 days</div><div class="glass card">' + weekBars() + '</div>';
-    // 5-week heat map aligned to weekday columns
-    var cells = [], start = L.addDays(today, -34);
-    var sd = new Date(+start.slice(0, 4), +start.slice(5, 7) - 1, +start.slice(8, 10)).getDay();
-    for (var j = 0; j < sd; j++) cells.push('<i style="opacity:0"></i>');
-    for (var k2 = 0; k2 < 35; k2++) {
-      var key = L.addDays(start, k2), s2 = L.score(S.days[key], S.settings).total;
-      cells.push('<i title="' + key + ': ' + s2 + '" style="' + (s2 ? 'background:rgba(180,192,255,' + (0.15 + s2 / 100 * 0.75).toFixed(2) + ')' : '') + (key === today ? ';outline:2px solid var(--text);outline-offset:1px' : '') + '"></i>');
-    }
-    html += '<div class="kicker">Last 5 weeks</div><div class="glass card"><div class="heat">' + cells.join('') + '</div></div>';
-    html += '<div class="kicker">Courses</div><div class="statgrid"><div class="glass"><b>' + Object.keys(COURSES).filter(function (c) { return !COURSES[c].deck; }).length + '</b><span>installed</span></div><div class="glass"><b>' + completed + '</b><span>completed</span></div><div class="glass"><b>' + S.folders.length + '</b><span>folders</span></div></div>';
+    var week = []; for (var w = 0; w < 7; w++) week.push(L.score(S.days[L.addDays(today, -w)], S.settings).total);
+    var streak = L.streak(S.days, today, S.pauses), longest = L.longestStreak(S.days, S.pauses), avg = Math.round(wk / since), right = ans ? Math.round(cor / ans * 100) + '%' : '—', installed = Object.keys(COURSES).filter(function (c) { return !COURSES[c].deck; }).length;
+    html += lines('<div class="qsum"><span data-stat="streak"><b>' + streak + '</b>streak</span><span data-stat="7-day avg"><b>' + avg + '</b>7-day average</span><span data-stat="accuracy"><b>' + right + '</b>accuracy</span></div>');
+    var F = E.Fun || {}, credit = E.creditLines ? E.creditLines() : { college: '', milestones: '' };
+    html += lines(fold('stats.week', 'stats', 'Last 7 days', 'best ' + Math.max.apply(null, week), weekBars()) +
+      fold('stats.streaks', 'flameLine', 'Streaks', 'longest ' + longest, line('', 'Now', streak) + line('', 'Longest', longest, { stat: 'longest' })) +
+      fold('stats.all', 'book', 'All time', lessons + ' lesson' + (lessons === 1 ? '' : 's'), line('', 'Lessons', lessons, { stat: 'lessons' }) + line('', 'Reviews', reviews, { stat: 'reviews' }) + line('', 'Time learning', fmtTime(ms), { stat: 'learning' }) + line('', 'Best day', best, { stat: 'best day' }) + line('', 'Peak days', perfect, { stat: 'peak days' })) +
+      fold('stats.courses', 'library', 'Courses', installed, line('', 'Installed', installed, { stat: 'installed' }) + line('', 'Completed', completed, { stat: 'completed' }) + line('', 'Folders', S.folders.length, { stat: 'folders' })) +
+      (F.yearLine ? F.yearLine() : '') + (F.leagueLine ? F.leagueLine('stats.league') : '') + (F.yearLine ? line('gift', 'Last week\'s recap', '', { attr: 'data-act="recap"' }) : '') + credit.college + credit.milestones);
     return html;
   };
   function fmtTime(ms) { var m = Math.round(ms / 60000); return m < 60 ? m + 'm' : (m / 60).toFixed(m < 600 ? 1 : 0) + 'h'; }
@@ -963,7 +989,7 @@
     Bridge.call('updateWidget', { streak: L.streak(S.days, today, S.pauses), lastActive: lastActive, aliveUntil: L.aliveUntil(S.days, today, S.pauses), rest: !!S.pauses[today], scoreDay: today, score: sc.total, tier: L.tier(sc.total), due: dueOn[today], dueOn: dueOn, next: nx ? nx.lesson.title : '', course: nx ? COURSES[nx.cid].title : '', dayStart: S.settings.dayStart, restDays: Object.keys(S.pauses).filter(function (k) { return k >= today; }) });
   }
 
-  E.h = { courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, dayName: dayName, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
+  E.h = { opened: opened, line: line, fold: fold, lines: lines, courseIcon: courseIcon, accentStyle: accentStyle, courseProgress: courseProgress, weekBars: weekBars, greeting: greeting, dayName: dayName, bindCommon: bindCommon, fmtTime: fmtTime, allLessons: allLessons, ACCENTS: ACCENTS };
 
   /* ================= Errors ================= */
   function reportError(e) {

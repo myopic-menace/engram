@@ -153,8 +153,8 @@
       });
     });
   };
-  function planRow(done, n, title, sub, attr) {
-    return '<button class="planrow' + (done ? ' done' : '') + '" ' + attr + '><span class="pnum">' + (done ? ic('check', 16) : n) + '</span><span class="grow"><b>' + title + '</b><small>' + sub + '</small></span>' + (done ? '' : ic('play', 14)) + '</button>';
+  function planRow(done, n, title, val, attr, say) {
+    return h.line('<span class="pnum">' + (done ? ic('check', 14) : n) + '</span>', title, val, { attr: attr, cls: 'planrow' + (done ? ' done' : ''), end: done ? '' : 'play', say: say });
   }
   VIEWS.today = function () {
     var s = st(), today = E.today(), d = s.days[today] || {}, sc = L.score(d, s.settings), streak = L.streak(s.days, today, s.pauses), act = L.active(d), rest = !!s.pauses[today];
@@ -169,26 +169,29 @@
     }
     var due = E.dueCount(), t = target(), goal = s.settings.dailyLessons, lessons = d.lessons || 0, weak = weakKeys().length, n = 0, rows = '', cta = '';
     // reviews first: recalling yesterday's material before adding new material is the efficient order
-    rows += planRow(!due, ++n, 'Reviews', due ? due + ' due · most at risk first' : (d.reviews ? d.reviews + ' done today' : 'Nothing due'), due ? 'data-review=""' : 'data-go="review"');
-    if (t) {
-      var m = C()[t.cid];
-      rows += planRow(lessons >= goal, ++n, (t.resume ? 'Resume: ' : 'Learn: ') + esc(t.lesson.title), esc(m.title) + ' · ' + lessons + ' of ' + goal + ' lesson' + (goal > 1 ? 's' : '') + ' today', 'data-play="' + esc(t.cid) + '|' + esc(t.lesson.id) + '"');
-    } else rows += planRow(true, ++n, 'Lessons', 'Every course is complete. Import another to keep going.', 'data-go="library"');
-    if (weak) rows += planRow(false, ++n, 'Weak spots', weak + ' item' + (weak > 1 ? 's' : '') + ' you keep missing · optional', 'data-act="weak"');
+    rows += planRow(!due, ++n, 'Reviews', due || (d.reviews ? d.reviews + ' done' : 'none'), due ? 'data-review=""' : 'data-go="review"', due ? 'Reviews, ' + due + ' due' : '');
+    if (t) rows += planRow(lessons >= goal, ++n, esc(t.lesson.title), t.resume ? 'resume' : lessons + '/' + goal, 'data-play="' + esc(t.cid) + '|' + esc(t.lesson.id) + '"', (t.resume ? 'Resume: ' : 'Learn: ') + esc(t.lesson.title) + ', ' + lessons + ' of ' + goal + ' lessons today');
+    else rows += planRow(true, ++n, 'Lessons', 'all done', 'data-go="library"');
+    if (weak) rows += planRow(false, ++n, 'Weak spots', weak, 'data-act="weak"', 'Weak spots, ' + weak + ' to practice');
+    var F = E.Fun || {}, quick = F.quickCount ? F.quickCount() : 0;
+    if (quick) rows += planRow(false, ++n, 'Just 2 minutes', quick, 'data-act="quick"', 'Just 2 minutes, ' + quick + ' questions');
     if (due) cta = '<button class="btn primary block" data-review="">' + ic('review', 20) + 'Start reviews</button>';
     else if (t && lessons < goal) cta = '<button class="btn primary block" data-play="' + esc(t.cid) + '|' + esc(t.lesson.id) + '">' + ic('play', 18) + (t.resume ? 'Resume lesson' : 'Start lesson') + '</button>';
     else if (t) cta = '<button class="btn block" data-play="' + esc(t.cid) + '|' + esc(t.lesson.id) + '">' + ic('play', 18) + 'Goal met · keep going</button>';
-    html += '<div class="kicker">Today\'s plan</div><div class="glass card plan"' + (t ? h.accentStyle(C()[t.cid]) : '') + '>' + rows + (cta ? '<div style="margin-top:14px">' + cta + '</div>' : '') + '</div>';
-    html += '<div class="kicker">This week</div><div class="glass card">' + h.weekBars() + '</div>';
+    html += (F.comeback ? F.comeback() : '') + '<div class="kicker">Today\'s plan</div>' + h.lines(rows + cta, 'plan' + (cta ? ' cta' : ''));
+    var chests = F.todayCards ? F.todayCards() : ['', ''], avg = Math.round([0, 1, 2, 3, 4, 5, 6].reduce(function (a, i) { return a + L.score(s.days[L.addDays(today, -i)], s.settings).total; }, 0) / weekDays());
+    html += chests[0] + h.lines((F.questLine ? F.questLine() : '') + chests[1] + (F.leagueLine ? F.leagueLine('today.league') : '') + h.fold('today.week', 'stats', 'This week', 'average ' + avg, h.weekBars()));
     return html;
   };
+
+  /** Someone new isn't averaged over days before they started. */
+  function weekDays() { var s = st(), first = Object.keys(s.days).filter(function (k) { return L.active(s.days[k]); }).sort()[0]; return first ? Math.max(1, Math.min(7, L.daysBetween(first, E.today()) + 1)) : 7; }
 
   /* ================= Review ================= */
   VIEWS.review = function () {
     var s = st(), cs = C(), today = E.today(), due = E.dueCount();
-    var html = '<div class="hdr"><div class="grow"><h1>Review</h1><div class="sub">Timed so you remember ' + Math.round((s.settings.retention || 0.9) * 100) + '%</div></div></div>';
-    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin-top:12px">' + (due ? 'Ready to review' : 'All caught up') + '</div><div class="muted small" style="margin:4px 0 16px">' +
-      (due > s.settings.reviewBatch ? 'No rush: ' + s.settings.reviewBatch + ' per session, the most at-risk first. Missing a day costs little.' : due ? 'Each item comes back just before you would forget it' : 'New reviews appear as you finish lessons') + '</div>' +
+    var html = '<div class="hdr"><h1>Review</h1></div>';
+    html += '<div class="glass card center" style="padding:26px 18px"><div class="ring" style="margin:0 auto">' + ui.ring(due ? 1 : 0, 104, 10) + '<div class="val">' + due + '</div></div><div style="font-weight:700;font-size:18px;margin:12px 0 16px">' + (due ? 'Ready to review' : 'All caught up') + '</div>' +
       '<button class="btn primary block" data-review=""' + (due ? '' : ' disabled') + '>' + IC.review + 'Start review</button></div>';
     var counts = {}, total = 0, fc = [0, 0, 0, 0, 0, 0, 0], rv = 0, ok = 0, used = E.inUse();
     Object.keys(s.srs).forEach(function (k) {
@@ -198,25 +201,19 @@
       if (off < 7) fc[off]++;
     });
     for (var i = 0; i < 30; i++) { var dd = s.days[L.addDays(today, -i)]; if (dd) { rv += dd.rv || 0; ok += dd.rvOk || 0; } }
-    html += '<div class="statgrid"><div class="glass"><b>' + fc[1] + '</b><span>tomorrow</span></div><div class="glass"><b>' + total + '</b><span>in memory</span></div><div class="glass"><b>' + (rv ? Math.round(ok / rv * 100) + '%' : '—') + '</b><span>recalled (30 d)</span></div></div>';
     var max = Math.max.apply(null, fc.concat([1])), names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-    html += '<div class="kicker">Coming up</div><div class="glass card"><div class="week">' + fc.map(function (n, j) {
+    var week = '<div class="week upcoming">' + fc.map(function (n, j) {
       var k = L.addDays(today, j), dow = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)).getDay();
       return '<div class="col"><div class="n">' + (n || '') + '</div><div class="b alt' + (n ? '' : ' zero') + (j === 0 ? ' today' : '') + '" style="height:' + Math.max(4, n / max * 100) + '%"></div><div class="d">' + (j === 0 ? 'now' : names[dow]) + '</div></div>';
-    }).join('') + '</div></div>';
-    var weak = weakKeys(), wl = weakLessons();
-    html += '<div class="kicker">Weak spots</div><div class="glass card"><div class="row"><div class="cicon" style="--cacc:var(--lav)">' + ic('target', 26) + '</div><div class="grow"><div style="font-weight:700;font-size:17px">' + (weak.length ? weak.length + ' item' + (weak.length > 1 ? 's' : '') + ' you keep missing' : 'No weak spots') + '</div><div class="muted small">' + (weak.length ? 'Extra practice. It doesn\'t change the review schedule.' : 'Anything you miss more than once shows up here for extra practice.') + '</div></div></div>' +
-      (weak.length ? '<button class="btn block" style="margin-top:14px" data-act="weak">' + ic('play', 16) + 'Practice ' + Math.min(10, weak.length) + '</button>' : '') +
-      wl.map(function (w) { var info = E.lessonInfo(w.cid, w.lid); return '<button class="planrow" style="margin-top:10px" data-play="' + esc(w.cid) + '|' + esc(w.lid) + '"><span class="pnum">' + w.n + '</span><span class="grow"><b>Redo: ' + esc(info.lesson.title) + '</b><small>' + esc(cs[w.cid].title) + ' · most misses come from here</small></span>' + ic('play', 14) + '</button>'; }).join('') + '</div>';
-    var cids = Object.keys(counts);
-    if (cids.length > 1) {
-      html += '<div class="kicker">By course</div><div class="glass card rowlist">'; // 2.15: rows in one card
-      cids.forEach(function (cid) {
-        var m = cs[cid];
-        html += '<div class="course tap"' + h.accentStyle(m) + ' data-review="' + esc(cid) + '"><div class="cicon">' + h.courseIcon(m) + '</div><div class="grow"><div style="font-weight:700" class="ellipsis">' + esc(m.title) + '</div><div class="meta">' + counts[cid] + ' due</div></div>' + ic('play', 20) + '</div>';
-      });
-      html += '</div>';
-    }
+    }).join('') + '</div>';
+    var weak = weakKeys(), wl = weakLessons(), cids = Object.keys(counts);
+    html += h.lines((cids.length > 1 ? cids.map(function (cid) {
+      return h.line(h.courseIcon(cs[cid]), esc(cs[cid].title), counts[cid], { attr: 'data-review="' + esc(cid) + '"', cls: 'bycourse', end: 'play', say: 'Review ' + esc(cs[cid].title) + ', ' + counts[cid] + ' due' });
+    }).join('') : '') + h.fold('review.weak', 'target', 'Weak spots', weak.length || 'none', weak.length || wl.length ?
+      (weak.length ? '<button class="btn block" data-act="weak">' + ic('play', 16) + 'Practice ' + Math.min(10, weak.length) + '</button>' : '') +
+      wl.map(function (w) { return h.line('', 'Redo: ' + esc(E.lessonInfo(w.cid, w.lid).lesson.title), w.n + ' missed', { attr: 'data-play="' + esc(w.cid) + '|' + esc(w.lid) + '"', end: 'play' }); }).join('') :
+      '<div class="muted small">Anything you miss more than once shows up here.</div>'));
+    html += h.lines(h.fold('review.week', 'clock', 'Tomorrow', fc[1], week, { stat: 'tomorrow' }) + h.line('cards', 'In memory', total, { stat: 'in memory' }) + h.line('checkCircle', 'Recalled this month', rv ? Math.round(ok / rv * 100) + '%' : '—', { stat: 'recalled' }));
     return html;
   };
 
@@ -225,41 +222,43 @@
     var s = st().settings;
     function seg(key, vals, fmt) { return '<div class="seg">' + vals.map(function (v) { return '<button data-set="' + key + '" data-v="' + v + '" aria-pressed="' + (s[key] === v) + '" class="' + (s[key] === v ? 'on' : '') + '">' + (fmt ? fmt(v) : v) + '</button>'; }).join('') + '</div>'; }
     function tog(key) { return '<button class="toggle' + (s[key] ? ' on' : '') + '" role="switch" aria-checked="' + !!s[key] + '" data-tog="' + key + '" aria-label="' + ({ reduceMotion: 'Reduce motion', haptics: 'Haptics', sounds: 'Sounds' }[key] || key) + '"></button>'; }
-    function act(name, icon, title, sub) { return '<button class="set" style="width:100%;text-align:left" data-act="' + name + '">' + ic(icon, 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>' + title + '</div><div>' + sub + '</div></div></button>'; }
-    var diag = E.Bridge.call('diag') || {}, rest = upcomingRest();
+    function one(label, control) { return '<div class="set"><div class="t"><div>' + label + '</div></div>' + control + '</div>'; }
+    function act(name, icon, title, val) { return h.line(icon, title, val, { attr: 'data-act="' + name + '"' }); }
+    function tag(n) { return n ? String(n) : ''; }
+    var diag = E.Bridge.call('diag') || {}, rest = upcomingRest(), S = st(), F = E.Fun || {}, more = F.settingLines ? F.settingLines() : { sound: '', val: '', collection: '' };
     var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Settings</h1></div>';
+    var size = { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }, flags = E.Flags ? E.Flags.count() : 0, gone = E.Removed ? E.Removed.list().length : 0;
     // Duskfall 2.13: one palette, so the accent picker is gone (the saved accent stays in settings, unused).
-    html += '<div class="kicker">Look</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Open to</div></div>' + seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; }) + '</div>' +
-      '<div class="set"><div class="t"><div>Lesson text size</div></div>' + seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return { 0.9: 'S', 1: 'M', 1.15: 'L', 1.3: 'XL' }[v]; }) + '</div><div class="set"><div class="t"><div>Reduce motion</div></div>' + tog('reduceMotion') + '</div><div class="set"><div class="t"><div>Haptics</div></div>' + tog('haptics') + '</div>' + (E.atDesk() ? '<button class="set" style="width:100%;text-align:left" data-act="keys"><div class="t"><div>Keyboard</div><div>Keys for studying without the mouse</div></div></button>' : '') + '</div>';
-    html += '<div class="kicker">Goals & score</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Daily lessons</div><div>Counts toward Learn</div></div>' + seg('dailyLessons', [1, 2, 3, 5]) + '</div>' +
-      '<div class="set"><div class="t"><div>Focus minutes</div><div>Counts toward Focus</div></div>' + seg('focusMinutes', [10, 15, 20, 30]) + '</div>' +
-      '<div class="set"><div class="t"><div>New day starts</div><div>For late nights</div></div>' + seg('dayStart', [0, 2, 4], function (v) { return v ? v + ' am' : '12 am'; }) + '</div></div>';
-    html += '<div class="kicker">Memory</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Remember, in %</div><div>Higher means more reviews</div></div>' + seg('retention', [0.8, 0.85, 0.9, 0.95], function (v) { return Math.round(v * 100); }) + '</div>' +
-      '<div class="set"><div class="t"><div>New items a day</div><div>Spreads out a binge</div></div>' + seg('newPerDay', [10, 20, 40, 0], function (v) { return v || '∞'; }) + '</div>' +
-      '<div class="set"><div class="t"><div>Reviews per session</div></div>' + seg('reviewBatch', [10, 20, 30, 50]) + '</div>' + personalRow() + '</div>';
-    html += '<div class="kicker">Course fixes</div><div class="glass card" style="padding:4px 18px">' + act('voices', 'play', 'Voices for language courses', 'Check which languages can be read aloud, and add a voice') + act('flags', 'flag', 'Flagged questions' + (E.Flags && E.Flags.count() ? ' · ' + E.Flags.count() : ''), 'Questions you marked as wrong or confusing; share them for fixing') + act('removed', 'trash', 'Removed cards' + (E.Removed && E.Removed.list().length ? ' · ' + E.Removed.list().length : ''), 'Cards you took out of reviews; restore any of them') + '</div>';
-    html += '<div class="kicker">Reminder & pacing</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Daily reminder</div><div>' + (s.remind ? 'Only if you haven\'t studied yet · skips rest days' : 'One gentle nudge a day, never more') + '</div></div>' +
-      (s.remind ? '<input type="time" class="tinput" data-remat value="' + esc(s.remindAt || '19:00') + '">' : '') + '<button class="toggle' + (s.remind ? ' on' : '') + '" role="switch" aria-checked="' + !!s.remind + '" data-act="remind" aria-label="Daily reminder"></button></div>' +
-      '<div class="set"><div class="t"><div>Checkpoints</div><div>A pause point every few screens</div></div>' + seg('checkpointEvery', [0, 3, 4, 5], function (v) { return v || 'Off'; }) + '</div></div>';
-    html += '<div class="kicker">Streak</div><div class="glass card" style="padding:6px 18px">' + act('pause', 'moon', 'Rest days', rest.length ? 'Paused: ' + rest.map(fmtDay).join(', ') : 'Pause the streak for drill weekends or days off') + '</div>';
-    html += '<div class="kicker">Data</div><div class="glass card" style="padding:6px 18px">' +
-      act('export', 'download', 'Export backup', 'Progress, folders and courses in one file') + act('restore', 'upload', 'Restore backup', 'Replaces everything on this device') +
-      '<div class="set"><div class="t"><div>Automatic backup</div><div>' + (s.autoBackup === false ? 'Off' : st().autoErr ? 'The last one didn\'t save: ' + esc(st().autoErr) : 'Once a day, to Download/Engram' + (st().autoAt ? ' · last ' + fmtDay(st().autoAt) : '')) + '</div></div><button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button></div>' +
-      act('bin', 'trash', 'Recently removed', 'Courses and decks, kept for 30 days') + act('sample', 'book', 'Reinstall built-in courses', 'Every course and flashcard deck that comes with Engram') + '</div>';
-    html += '<div class="kicker">About</div><div class="glass card"><div class="set"><div class="t"><div>Engram</div><div>Version ' + esc(diag.version || E.version) + ' · course format 1 · offline</div></div></div>' +
-      '<button class="set" style="width:100%;text-align:left" data-act="diag"><div class="t"><div>Diagnostics</div><div>' + (diag.crash ? '<span style="color:var(--rose)">A crash was recorded. Tap to view.</span>' : 'Crash and error log') + '</div></div></button></div>';
+    html += h.lines(
+      h.fold('set.look', 'grid', 'Look', 'Text ' + (size[s.textScale] || 'M'),
+        one('Open to', seg('openTo', [0, 1, 2], function (v) { return ['Today', 'Lessons', 'Flashcards'][v]; })) + one('Lesson text size', seg('textScale', [0.9, 1, 1.15, 1.3], function (v) { return size[v]; })) + one('Reduce motion', tog('reduceMotion'))) +
+      h.fold('set.sound', 'speaker', 'Sound and haptics', more.val, more.sound + one('Haptics', tog('haptics'))) +
+      (E.atDesk() ? act('keys', 'edit', 'Keyboard', '') : '') + more.collection);
+    html += h.lines(
+      h.fold('set.goals', 'target', 'Goals', s.dailyLessons + ' lesson' + (s.dailyLessons > 1 ? 's' : '') + ', ' + s.focusMinutes + ' min',
+        one('Daily lessons', seg('dailyLessons', [1, 2, 3, 5])) + one('Focus minutes', seg('focusMinutes', [10, 15, 20, 30])) + one('New day starts', seg('dayStart', [0, 2, 4], function (v) { return v ? v + ' am' : '12 am'; }))) +
+      h.fold('set.memory', 'bulb', 'Memory', Math.round((s.retention || 0.9) * 100) + '%',
+        one('Remember, in %', seg('retention', [0.8, 0.85, 0.9, 0.95], function (v) { return Math.round(v * 100); })) + one('New items a day', seg('newPerDay', [10, 20, 40, 0], function (v) { return v || '∞'; })) + one('Reviews per session', seg('reviewBatch', [10, 20, 30, 50])) + personalRow()) +
+      h.fold('set.remind', 'bell', 'Reminder', s.remind ? E.fmtClock(s.remindAt) : 'Off',
+        one('Daily reminder', (s.remind ? '<input type="time" class="tinput" data-remat aria-label="Reminder time" value="' + esc(s.remindAt || '19:00') + '">' : '') + '<button class="toggle' + (s.remind ? ' on' : '') + '" role="switch" aria-checked="' + !!s.remind + '" data-act="remind" aria-label="Daily reminder"></button>')) +
+      act('pause', 'moon', 'Rest days', rest.length ? rest.map(fmtDay).join(', ') : 'None') +
+      h.fold('set.checkpoints', 'clock', 'Checkpoints', s.checkpointEvery ? 'Every ' + s.checkpointEvery : 'Off', one('Every few screens', seg('checkpointEvery', [0, 3, 4, 5], function (v) { return v || 'Off'; }))));
+    html += h.lines(
+      h.fold('set.fixes', 'flag', 'Course fixes', tag(flags + gone), act('voices', 'speaker', 'Voices for language courses', '') + act('flags', 'flag', 'Flagged questions', tag(flags)) + act('removed', 'trash', 'Removed cards', tag(gone))) +
+      h.fold('set.backup', 'download', 'Backup', s.autoBackup === false ? 'Off' : S.autoErr ? '<span class="bad">Didn\'t save</span>' : S.autoAt ? fmtDay(S.autoAt) : 'Daily',
+        (S.autoErr && s.autoBackup !== false ? '<div class="small bad">The last one didn\'t save: ' + esc(S.autoErr) + '</div>' : '') +
+        one('Daily, to Download/Engram', '<button class="toggle' + (s.autoBackup === false ? '' : ' on') + '" role="switch" aria-checked="' + (s.autoBackup !== false) + '" data-act="autobackup" aria-label="Automatic backup"></button>') +
+        act('export', 'download', 'Export backup', '') + act('restore', 'upload', 'Restore backup', '') + act('sample', 'book', 'Reinstall built-in courses', '')) +
+      act('bin', 'trash', 'Recently removed', '') +
+      h.fold('set.about', 'info', 'About', diag.crash ? '<span class="bad">Crash recorded</span>' : esc(diag.version || E.version), h.line('', 'Version', esc(diag.version || E.version)) + h.line('', 'Course format', '1') + act('diag', 'edit', 'Diagnostics', diag.crash ? '<span class="bad">Crash recorded</span>' : '')));
     return html;
   };
 
   /* ================= Personal scheduler ================= */
   function personalRow() {
     var s = st(), n = L.personal.buildSeqs(s.revlog || []).n, need = L.personal.MIN_FIT_REVIEWS, p = s.settings.personal;
-    var sub = p ? 'Fitted to your memory on ' + fmtDay(p.day) + ' · ' + p.gain + '% better guesses' : n >= need ? 'Ready: ' + n + ' reviews to learn from' : 'Learns from your reviews · ' + n + ' of ' + need + ' so far';
-    return '<div class="set"><div class="t"><div>Review timing made for you</div><div>' + sub + '</div></div>' +
+    var sub = p ? 'Fitted ' + fmtDay(p.day) + ' · ' + p.gain + '% better' : n >= need ? 'Ready' : n + ' of ' + need + ' reviews';
+    return '<div class="set"><div class="t"><div>Timing made for you</div><div>' + sub + '</div></div>' +
       (p ? '<button class="btn small ghost" data-act="unpersonal">Undo</button>' : '') + '<button class="btn small' + (n >= need ? ' primary' : '') + '" data-act="personal"' + (n >= need ? '' : ' disabled') + '>' + (p ? 'Fit again' : 'Fit') + '</button></div>';
   }
   ACTIONS.personal = function () {
@@ -334,9 +333,10 @@
         items.forEach(function (it, i) {
           if (q && it.text.indexOf(q) < 0) return;
           shown++;
-          if (it.unit !== lastUnit) { html += '<div class="kicker">' + esc(it.unit.title) + '</div>'; lastUnit = it.unit; }
-          html += '<details class="glass nb" data-i="' + i + '"><summary><span class="grow"><b>' + esc(it.lesson.title) + '</b><small>' + (it.done ? 'Finished' : 'Not finished yet') + (it.cards.length ? ' · ' + it.cards.length + ' key fact' + (it.cards.length > 1 ? 's' : '') : '') + '</small></span>' + ic('chev', 18) + '</summary><div class="nbbody"></div></details>';
+          if (it.unit !== lastUnit) { html += (lastUnit ? '</div>' : '') + '<div class="kicker">' + esc(it.unit.title) + '</div><div class="glass card qcard">'; lastUnit = it.unit; }
+          html += '<details class="nb' + (it.done ? ' done' : '') + '" data-i="' + i + '"><summary><b class="grow">' + esc(it.lesson.title) + '</b>' + (it.done ? '<span class="nbok" role="img" aria-label="Finished">' + ic('check', 17) + '</span>' : '') + ic('chev', 15) + '</summary><div class="nbbody"></div></details>';
         });
+        if (lastUnit) html += '</div>';
         var vp = E.Vocab.progress(cid).filter(function (x) { return !q || (x.v.word + ' ' + (x.v.reading || '') + ' ' + x.v.meaning).toLowerCase().indexOf(q) >= 0; });
         if (vp.length) { shown++; html += '<div class="kicker">Vocabulary · ' + vp.filter(function (x) { return x.known != null; }).length + ' of ' + E.Vocab.list(cid).length + ' learned</div><div class="glass card vocablist">' + vp.map(function (x) {
           var v = x.v, pct = x.known == null ? null : Math.round(x.known * 100);

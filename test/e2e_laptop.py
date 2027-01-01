@@ -151,14 +151,14 @@ def cards_open_with_tab_and_enter(pg):
     pg.evaluate("Engram.state().settings.libView = 'classic'"); go(pg, 'library')
     for _ in range(40):
         pg.keyboard.press('Tab')
-        if pg.evaluate("!!document.activeElement.dataset.course && document.activeElement.matches('.tap')"):
+        if pg.evaluate("!!document.activeElement.dataset.course"):
             break
     pg.keyboard.press('Enter'); pg.wait_for_timeout(400); assert pg.evaluate('Engram.route().name') == 'course'
 
 
 @check
 def focus_stays_after_a_setting(pg):
-    go(pg, 'settings'); pg.keyboard.press('Tab')
+    go(pg, 'settings'); pg.click('[data-fold="set.goals"]'); pg.keyboard.press('Tab')
     pg.evaluate("document.querySelector('[data-set=dailyLessons][data-v=\"3\"]').focus()"); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
     assert pg.evaluate("document.activeElement.dataset.set + document.activeElement.dataset.v") == 'dailyLessons3', 'the keyboard lost its place'
 
@@ -228,7 +228,7 @@ def every_window_size(pg):
 
 @check
 def skies_are_small_pictures(pg):
-    go(pg, 'collection'); b = pg.locator('.citem .pv.sky').first.bounding_box(); assert abs(b['width'] - b['height']) < 2, b
+    go(pg, 'collection'); pg.click('[data-fold="coll.sky"]'); b = pg.locator('.citem .pv.sky').first.bounding_box(); assert abs(b['width'] - b['height']) < 2, b
 
 
 @check

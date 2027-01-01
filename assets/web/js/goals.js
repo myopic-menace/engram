@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, F = E.Fun;
-  var esc = MD.esc, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS, ic = F.ic;
+  var esc = MD.esc, h = E.h, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS, ic = F.ic;
   function st() { return E.state(); }
   function fun() { var S = st(); if (!S.fun) S.fun = {}; return S.fun; }
   function C() { return E.courses(); }
@@ -72,14 +72,12 @@
     if (F.earn('quests:' + today(), true)) { F.sound('promo'); F.toast({ icon: 'gift', title: 'Daily quests complete', sub: 'All three done. A chest is waiting on Today.' }); }
   }
   F.checkQuests = checkQuests;
-  function questCard() {
-    var qs = quests(), n = qs.filter(function (q) { return q.done; }).length, all = n === 3;
-    return '<div class="kicker row" style="justify-content:space-between"><span>Daily quests</span><span class="setprog' + (all ? ' done' : '') + '">' + (all ? ic('check', 13) + 'Chest earned' : n + ' / 3') + '</span></div><div class="glass card quests">' +
-      qs.map(function (q) {
-        var pct = q.v / q.goal;
-        return '<div class="quest' + (q.done ? ' done' : '') + '"><span class="qring" style="--p:' + (pct * 100).toFixed(0) + '">' + (q.done ? ic('check', 14) : '') + '</span><div class="grow"><div class="qt">' + esc(q.text) + '</div>' + (q.goal > 1 && !q.done ? '<div class="muted small">' + q.v + ' of ' + q.goal + '</div>' : '') + '</div></div>';
-      }).join('') + (all ? '' : '<div class="muted small" style="margin-top:6px">Finish all three for a reward chest. New quests tomorrow.</div>') + '</div>';
-  }
+  F.questLine = function () {
+    var qs = quests(), n = qs.filter(function (q) { return q.done; }).length;
+    return h.fold('today.quests', 'target', 'Daily quests', n + ' of 3', '<div class="quests">' + qs.map(function (q) {
+      return '<div class="quest' + (q.done ? ' done' : '') + '"><span class="qring" style="--p:' + (q.v / q.goal * 100).toFixed(0) + '">' + (q.done ? ic('check', 14) : '') + '</span><div class="grow qt">' + esc(q.text) + '</div>' + (q.goal > 1 && !q.done ? '<span class="muted small">' + q.v + ' of ' + q.goal + '</span>' : '') + '</div>';
+    }).join('') + '<div class="muted small" style="margin-top:6px">' + (n === 3 ? 'Chest earned. New quests tomorrow.' : 'All three earn a reward chest.') + '</div></div>');
+  };
 
   /* ================= Welcome back ================= */
   function gapDays() {
@@ -92,21 +90,11 @@
   F.gapDays = gapDays;
 
   /* ================= Today additions ================= */
-  function quickSays(learned) { // what startQuick will really bring
-    var due = dueNow(), n = Math.min(5, due || learned), one = n === 1;
-    return due ? n + ' quick review' + (one ? '' : 's') + (due > 5 ? ', most at risk first' : '') : n + ' quick question' + (one ? '' : 's') + ' from things you\'ve learned';
-  }
-  var todayView = VIEWS.today;
-  VIEWS.today = function () {
-    var html = todayView.apply(this, arguments);
-    if (!Object.keys(C()).length) return html;
-    var top = '', gap = gapDays(), S = st(), used = E.inUse(), learned = Object.keys(S.srs).filter(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); }).length;
-    if (gap >= 2 && learned) top += '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
-    if (learned) top += '<button class="glass card tap quickcard" data-act="quick"><span class="qicon">' + ic('review', 20) + '</span><div class="grow"><div style="font-weight:700">Just 2 minutes</div><div class="muted small">' + quickSays(learned) + '</div></div>' + ic('play', 18) + '</button>';
-    var at = html.indexOf('<div class="kicker">');
-    html = at < 0 ? html + top : html.slice(0, at) + top + html.slice(at);
-    var qc = questCard(), at2 = html.indexOf('<div class="kicker">This week');
-    return at2 < 0 ? html + qc : html.slice(0, at2) + qc + html.slice(at2);
+  function learnedCount() { var S = st(), used = E.inUse(); return Object.keys(S.srs).filter(function (k) { return !S.srs[k].suspended && !L.isNew(S.srs[k]) && used(k); }).length; }
+  F.quickCount = function () { var learned = learnedCount(); return learned ? Math.min(5, dueNow() || learned) : 0; }; // what startQuick will really bring
+  F.comeback = function () {
+    if (gapDays() < 2 || !learnedCount()) return '';
+    return '<div class="glass card comeback"><div class="row" style="gap:14px"><div class="chestmini">' + F.chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:17px">Welcome back</div><div class="muted small">Good to see you. A 5-question warm-up gets you going again, and there\'s a chest in it.</div></div></div><button class="btn primary block" data-act="comeback" style="margin-top:12px">' + ic('play', 16) + 'Start the warm-up</button></div>';
   };
   ACTIONS.quick = function () { E.haptic('tap'); E.Player.startQuick(); };
   ACTIONS.comeback = function () { E.haptic('tap'); E.Player.startQuick({ comeback: true }); };
@@ -114,7 +102,7 @@
   BIND.today = function () { var r = todayBind.apply(this, arguments); checkQuests(); setTimeout(maybeRecap, 700); return r; };
 
   /* ================= Year heatmap ================= */
-  function heatmap() {
+  F.yearLine = function () {
     var S = st(), t = today(), start = F.parseDay(F.weekOf(t)); start.setDate(start.getDate() - 7 * 52);
     var cells = '', k = F.dayKey(start), days = 0, best = 0, bestK = null, months = '', lastM = -1, col = 0;
     while (k <= t) {
@@ -127,14 +115,8 @@
       cells += '<i class="l' + lv + (S.pauses[k] && !p ? ' rest' : '') + (k === t ? ' now' : '') + '" style="grid-column:' + col + ';grid-row:' + (dowi + 1) + '" title="' + k + ' · ' + p + ' pts"></i>';
       k = addDays(k, 1);
     }
-    return '<div class="kicker">Your year</div><div class="glass card yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + cells + '</div></div>' +
-      '<div class="row small" style="margin-top:10px;gap:10px"><span class="grow muted">' + days + ' study day' + (days === 1 ? '' : 's') + ' in the last year' + (bestK ? ' · best day ' + best + ' pts' : '') + '</span><span class="hkey"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div></div>';
-  }
-  var statsView = VIEWS.stats;
-  VIEWS.stats = function () {
-    var html = statsView.apply(this, arguments).replace(/<div class="kicker">Last 5 weeks<\/div><div class="glass card"><div class="heat">[\s\S]*?<\/div><\/div>/, ''), add = heatmap() + '<button class="glass card tap recapbtn" data-act="recap"><span class="qicon">' + ic('trophy', 20) + '</span><div class="grow"><div style="font-weight:700">Last week\'s recap</div><div class="muted small">Your week in one card</div></div>' + ic('chev', 18).replace('<svg', '<svg class="chevr"') + '</button>';
-    var at = html.indexOf('<div class="kicker">', html.indexOf('league') + 1);
-    return at < 0 ? html + add : html.slice(0, at) + add + html.slice(at);
+    return h.fold('stats.year', 'today', 'Your year', days + ' day' + (days === 1 ? '' : 's'), '<div class="yearheat"><div class="heatwrap"><div class="hmonths" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + months + '</div><div class="hgrid" style="grid-template-columns:repeat(' + col + ',minmax(0,1fr))">' + cells + '</div></div>' +
+      '<div class="row small" style="margin-top:10px;gap:10px"><span class="grow muted">' + days + ' study day' + (days === 1 ? '' : 's') + ' in the last year' + (bestK ? ' · best day ' + best + ' pts' : '') + '</span><span class="hkey"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div></div>');
   };
 
   /* ================= Weekly recap ================= */
@@ -207,8 +189,7 @@
   VIEWS.course = function (cid) {
     var html = courseView.apply(this, arguments);
     if (!courseDone(cid)) return html;
-    var at = html.indexOf('<div class="glass unit');
-    if (at < 0) at = html.indexOf('<div class="kicker">');
+    var at = html.indexOf('<div class="kicker">Lessons');
     return at < 0 ? html + masteryCard(cid) : html.slice(0, at) + masteryCard(cid) + html.slice(at);
   };
   var courseBind = BIND.course;

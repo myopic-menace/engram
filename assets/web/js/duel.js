@@ -229,6 +229,6 @@
   var lib = E.VIEWS.library;
   E.VIEWS.library = function () {
     var html = lib.apply(this, arguments); if (!live().length) return html;
-    return html + '<button class="glass card tap quickcard duelcard" data-act="duel"><span class="qicon">' + IC.trophy.replace('<svg', '<svg style="width:20px;height:20px"') + '</span><div class="grow"><div style="font-weight:700">Two players</div><div class="muted small">One phone between you, first right answer wins</div></div></button>';
+    return html + E.h.lines(E.h.line('trophy', 'Two players', '', { attr: 'data-act="duel"' }), 'duelcard');
   };
 })();

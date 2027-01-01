@@ -110,9 +110,9 @@
     return cards.map(function (c) {
       if (c.box) {
         if (seen[c.img]) return ''; seen[c.img] = 1; var all = cards.filter(function (x) { return x.box && x.img === c.img; });
-        return '<button class="course tap dcard" data-label="' + esc(c.img) + '">' + pic(cid, { img: c.img }, 'dthumb') + '<div class="grow"><div>Picture with ' + n(all.length, 'label') + '</div><div class="meta dclip">' + esc(all.map(function (x) { return x.front || 'no name yet'; }).join(', ')) + '</div></div></button>';
+        return h.line(pic(cid, { img: c.img }, 'dthumb'), 'Picture with ' + n(all.length, 'label'), '', { attr: 'data-label="' + esc(c.img) + '"', end: '' });
       }
-      return '<button class="course tap dcard" data-card="' + esc(c.id) + '">' + pic(cid, c, 'dthumb') + '<div class="grow"><div>' + (esc(c.front) || '<span class="muted">No name yet</span>') + '</div>' + (c.back ? '<div class="meta dclip">' + esc(c.back) + '</div>' : c.front ? '<div class="meta">No description yet</div>' : '') + '</div></button>';
+      return h.line(c.img ? pic(cid, c, 'dthumb') : 'cards', esc(c.front) || '<span class="muted">No name yet</span>', '', { attr: 'data-card="' + esc(c.id) + '"', end: '' });
     }).join('');
   }
 
@@ -122,10 +122,11 @@
     var html = lib.apply(this, arguments).replace(/data-act="import" aria-label="Import course"/, 'data-act="add" aria-label="Add"');
     var ds = D.list(); if (!ds.length) return html;
     var at = html.indexOf('</div>') + 6; // right after the title row
-    return html.slice(0, at) + '<div class="kicker">Flashcards</div><div class="glass card rowlist">' + ds.map(function (cid) {
+    return html.slice(0, at) + '<div class="kicker">Flashcards</div>' + h.lines(ds.map(function (cid) {
       var due = E.dueCount(cid);
-      return '<button class="course tap" data-deck="' + esc(cid) + '">' + thumb(cid) + '<div class="grow"><div class="ellipsis">' + esc(C()[cid].title) + '</div><div class="meta">' + n(C()[cid].cards.length, 'card') + (due ? ' · ' + due + ' to study' : '') + '</div></div></button>';
-    }).join('') + '</div><div class="kicker">Courses</div>' + html.slice(at);
+      var all = C()[cid].cards.length, name = esc(C()[cid].title);
+      return h.line(thumb(cid), name, all, { attr: 'data-deck="' + esc(cid) + '"', due: due, end: '', say: name + ', ' + n(all, 'card') + (due ? ', ' + due + ' to study' : '') });
+    }).join('')) + '<div class="kicker">Courses</div>' + html.slice(at);
   };
   BIND.library = function (v) {
     var r = libBind.apply(this, arguments);
@@ -161,7 +162,7 @@
     var md = mode();
     html += '<div class="glass card dstudy"><button class="btn primary block" data-study' + (ok ? '' : ' disabled') + '>' + ic('play', 18) + (due || (ok && !begun(cid)) ? 'Study ' + n(due || ok, 'card') : ok ? 'Practice ' + (ok === 1 ? '1 card' : 'all ' + ok) : 'Name your cards first') + '</button>' +
       '<div class="dmodes" role="group" aria-label="Study with">' + MODES.map(function (w) { return '<button data-mode="' + w[0] + '" aria-pressed="' + (md === w[0]) + '" class="' + (md === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div></div>';
-    return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div><div class="glass card rowlist">' + rowsOf(cid, cards) + '</div>';
+    return html + '<div class="kicker row" style="justify-content:space-between"><span>' + n(cards.length, 'card') + '</span><button class="btn small" data-add>' + ic('plus', 16) + 'Add</button></div>' + h.lines(rowsOf(cid, cards));
   };
   var MODES = [['cards', 'Cards'], ['type', 'Type'], ['quiz', 'Quiz'], ['game', 'Game']];
   /** The way used last is the one the Study button starts. */

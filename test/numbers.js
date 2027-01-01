@@ -48,16 +48,16 @@ async function live(b, name, url) {
   }, [days, rest, start, o, day]);
   const got = await p.evaluate(async day => {
     const E = Engram, q = (s, r) => (r || document).querySelector(s), txt = e => e ? e.textContent.trim() : null, wait = t => new Promise(r => setTimeout(r, t)), v = () => q('.view:not(.leave)'), out = { today: E.today() };
-    const stats = () => { const o = {}; v().querySelectorAll('.statgrid > .glass').forEach(g => { const s = txt(q('span', g)); if (!(s in o)) o[s] = txt(q('b', g)); }); return o; };
+    const stats = () => { const o = {}; v().querySelectorAll('[data-stat]').forEach(g => { o[g.dataset.stat] = txt(q('.v', g) || q('b', g)); }); return o; };
     const bars = w => [...w.querySelectorAll('.col')].map(c => [+txt(q('.n', c)) || 0, txt(q('.d', c))]);
-    const card = t => [...v().querySelectorAll('.kicker')].filter(k => k.textContent.trim().startsWith(t)).map(k => k.nextElementSibling)[0];
-    const go = async (r, a) => { E.go(r, a); await wait(150); out.words = (out.words || '') + '\n== ' + r + '\n' + v().innerText; };
+    const card = id => q('[data-fold="' + id + '"]', v()).nextElementSibling;
+    const go = async (r, a) => { E.go(r, a); await wait(150); v().querySelectorAll('[data-fold][aria-expanded=false]').forEach(b => b.click()); out.words = (out.words || '') + '\n== ' + r + '\n' + v().innerText; };
     out.used = Object.keys(E.state().srs).filter(E.inUse()).length;
     E.day(); const sent = []; window.EngramNative = { call: (t, m, a) => { if (m === 'updateWidget') sent.push(JSON.parse(a)); return '{"ok":true}'; } }; E.Bridge.native = true; E.save(true); E.Bridge.native = false; delete window.EngramNative; out.widget = sent[0];
     await go('review'); await go('today');
-    out.t = { hello: txt(q('h1', v())).replace(/\s*★.*/, ''), date: txt(q('.sub', v())), streak: +q('[data-sk-num]').dataset.skNum, note: txt(q('.lead-n')), score: +txt(q('.scorecard .val')), tier: txt(q('.score-t')), week: bars(card('This week')), plan: [...v().querySelectorAll('.planrow')].map(r => [txt(q('b', r)), txt(q('small', r))]), badge: (b => b && b.checkVisibility() ? txt(b) : null)(q('#tabs [data-tab=review] .badge')) };
-    await go('review'); out.r = { ring: +txt(q('.ring .val', v())), s: stats(), up: bars(card('Coming up')), by: [...v().querySelectorAll('.rowlist .meta')].map(m => parseInt(m.textContent)) };
-    await go('stats'); out.s = { ring: +txt(q('.ring .val', v())), s: stats(), parts: [...v().querySelectorAll('.prow')].map(r => txt(r.lastElementChild)), week: bars(card('Last 7 days')), year: txt(q('.yearheat .grow')), lit: v().querySelectorAll('.hgrid i:not(.l0)').length, cells: v().querySelectorAll('.hgrid i').length };
+    out.t = { avg: txt(q('[data-fold="today.week"] .v', v())), hello: txt(q('h1', v())).replace(/\s*★.*/, ''), date: txt(q('.sub', v())), streak: +q('[data-sk-num]').dataset.skNum, note: txt(q('.lead-n')), score: +txt(q('.scorecard .val')), tier: txt(q('.score-t')), week: bars(card('today.week')), plan: [...v().querySelectorAll('.planrow')].map(r => [txt(q('b', r)), txt(q('.v', r)), r.classList.contains('done')]), badge: (b => b && b.checkVisibility() ? txt(b) : null)(q('#tabs [data-tab=review] .badge')) };
+    await go('review'); out.r = { ring: +txt(q('.ring .val', v())), s: stats(), up: bars(card('review.week')), by: [...v().querySelectorAll('.bycourse .v')].map(m => parseInt(m.textContent)) };
+    await go('stats'); out.s = { ring: +txt(q('.ring .val', v())), s: stats(), parts: [...v().querySelectorAll('.prow')].map(r => txt(r.lastElementChild)), week: bars(card('stats.week')), year: txt(q('.yearheat .grow')), lit: v().querySelectorAll('.hgrid i:not(.l0)').length, cells: v().querySelectorAll('.hgrid i').length };
     E.ACTIONS.recap(); await wait(100); const rs = q('.sheet.on'); out.recap = {}; rs.querySelectorAll('.stat').forEach(x => { out.recap[txt(q('span', x))] = txt(q('b', x)); }); out.words += '\n== recap\n' + rs.innerText; E.ui.closeSheet(); await wait(100);
     out.c = {}; for (const c of Object.keys(E.courses())) if (!E.courses()[c].deck) { await go('course', c); out.c[c] = v().innerText; }
     return out;
@@ -83,13 +83,14 @@ async function live(b, name, url) {
   is('days studied in the year', parseInt(got.s.year), Object.keys(days).filter(d => did(days[d]) && d > add(day, -365)).length > 300 ? parseInt(got.s.year) : got.s.lit);
   // last week, Monday to Sunday
   const dow = (new Date(day + 'T12:00Z').getUTCDay() + 6) % 7, mon = add(day, -dow - 7), wk = [0, 1, 2, 3, 4, 5, 6].map(i => days[add(mon, i)]).filter(Boolean);
+  is('the average on Today', parseInt(got.t.avg.replace(/\D+/, '')), +got.s.s['7-day avg']);
   is('recap lessons', +got.recap.lessons, sumOf('lessons', wk)); is('recap reviews', +got.recap.reviews, sumOf('reviews', wk)); is('recap days', got.recap['days studied'], wk.filter(did).length + '/7'); is('recap accuracy', got.recap.accuracy, sumOf('answered', wk) ? Math.round(sumOf('correct', wk) / sumOf('answered', wk) * 100) + '%' : '—');
   is('seven days average', +got.s.s['7-day avg'], Math.round(got.s.week.reduce((a, x) => a + x[0], 0) / Math.max(1, Math.min(7, first ? Math.round((Date.parse(day) - Date.parse(first)) / 864e5) + 1 : 1))));
   // words that fit the hour and the log
   const h = +now.slice(11, 13), hello = h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; if (!got.t.hello.startsWith(hello)) bad.push('says "' + got.t.hello + '" at ' + now.slice(11));
   is('the date', got.t.date, new Date(day + 'T12:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })); is('the last bar is today', got.t.week[6][1], got.t.date[0]);
   is('the note by the streak', got.t.note, rest[day] ? 'Rest day' : streak && !did(days[day]) ? 'Keep it alive' : null);
-  const learn = got.t.plan[1]; if (o.all) is('nothing left to learn', [learn[0], got.widget.next], ['Lessons', '']); else { is('next lesson on the widget', got.widget.next, learn[0].replace(/^(Learn|Resume): /, '')); is('lessons today', (learn[1].match(/(\d+) of \d+ lesson/) || [])[1], '' + ((days[day] || {}).lessons || 0)); }
+  const learn = got.t.plan[1]; if (o.all) is('nothing left to learn', [learn[0], got.widget.next], ['Lessons', '']); else { is('next lesson on the widget', got.widget.next, learn[0]); is('lessons today', learn[1].split('/')[0], '' + ((days[day] || {}).lessons || 0)); }
   const odd = /.{0,30}(undefined|NaN|Infinity|\[object|\bnull\b|Invalid Date|-\d+ (due|day|lesson)|\b1 (days|lessons|reviews|items|points|weeks) ).{0,30}/.exec(got.words); if (odd) bad.push('odd words: ' + odd[0]);
   (got.words.match(/\d+%/g) || []).forEach(x => { if (parseInt(x) > 100) bad.push('more than everything: ' + x); });
   await ctx.close(); return bad;
