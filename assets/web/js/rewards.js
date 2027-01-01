@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var E = window.Engram, L = window.EngramLogic, MD = window.EngramMD, IC = window.ICON, F = E.Fun;
-  var esc = MD.esc, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS, PAL = F.PAL, ic = F.ic;
+  var esc = MD.esc, h = E.h, ui = E.ui, VIEWS = E.VIEWS, BIND = E.BIND, ACTIONS = E.ACTIONS, PAL = F.PAL, ic = F.ic;
   function st() { return E.state(); }
   function fun() { var S = st(); if (!S.fun) S.fun = {}; return S.fun; }
   function C() { return E.courses(); }
@@ -273,19 +273,21 @@
   VIEWS.collection = function () {
     var f = fun(), o = owned(), total = ITEMS.length, have = ITEMS.filter(function (x) { return o[x.id]; }).length, eq = equip();
     var html = '<div class="hdr"><button class="iconbtn" data-back aria-label="Back">' + IC.back + '</button><h1>Collection</h1></div>';
-    html += '<div class="glass card collsum"><div class="row" style="gap:14px"><div class="chestmini">' + chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:18px">' + have + ' of ' + total + ' collected</div><div class="bar" style="margin:8px 0 6px"><i style="width:' + (have / total * 100).toFixed(1) + '%"></i></div><div class="muted small">Every chest holds one thing. Finish a set for a bonus chest.</div></div></div>' +
-      '<div class="inv"><div><b>' + (f.shards || 0) + '</b><span>shards</span></div><div><b>' + (f.shields || 0) + '/' + MAXSHIELD + '</b><span>streak shields</span></div><div><b>' + (f.boosts || 0) + '</b><span>double points</span></div></div>' +
-      ((f.boosts > 0) ? '<button class="btn primary block small" data-act="boost" style="margin-top:12px">' + (F.boostLeft() ? 'Add 15 more minutes of double points' : 'Use double points · 15 min') + '</button>' : '') +
-      (chests().pending ? '<button class="btn block small" data-act="chest" style="margin-top:8px">' + ic('gift', 16) + 'Open ' + chests().pending + ' chest' + (chests().pending > 1 ? 's' : '') + '</button>' : '') + '</div>';
-    CATS.forEach(function (c) {
+    html += '<div class="glass card collsum"><div class="row" style="gap:14px"><div class="chestmini">' + chestSvg() + '</div><div class="grow"><div style="font-weight:750;font-size:18px">' + have + ' of ' + total + ' collected</div><div class="bar" style="margin:8px 0 0"><i style="width:' + (have / total * 100).toFixed(1) + '%"></i></div></div></div>' +
+      '<div class="muted small center inv1">' + (f.shards || 0) + ' shards · ' + (f.shields || 0) + '/' + MAXSHIELD + ' streak shields · ' + (f.boosts || 0) + ' double points</div>' +
+      (chests().pending ? '<button class="btn primary block" data-act="chest">' + ic('gift', 16) + 'Open ' + chests().pending + ' chest' + (chests().pending > 1 ? 's' : '') + '</button>' : '') +
+      ((f.boosts > 0) ? '<button class="btn block small" data-act="boost">' + (F.boostLeft() ? 'Add 15 more minutes of double points' : 'Use double points · 15 min') + '</button>' : '') + '</div>';
+    html += h.lines(CATS.map(function (c) {
       var its = ITEMS.filter(function (x) { return x.cat === c.id; }), got = its.filter(function (x) { return o[x.id]; }).length, done = got === its.length;
-      html += '<div class="kicker row" style="justify-content:space-between"><span>' + esc(c.name) + '</span><span class="setprog' + (done ? ' done' : '') + '">' + (done ? ic('check', 13) + 'Set complete' : got + ' / ' + its.length) + '</span></div><div class="glass card collcard"><div class="muted small" style="margin-bottom:10px">' + esc(c.what) + (done ? '' : ' · complete the set for a bonus chest') + '</div><div class="collgrid">' +
+      function isOn(it) { return o[it.id] && (eq[c.slot] ? eq[c.slot] === it.id : it.def); }
+      var now = its.filter(isOn)[0] || its[0];
+      return h.fold('coll.' + c.id, '<span class="cmini">' + preview(now) + '</span>', esc(c.name), done ? ic('check', 13) + ' ' + got + '/' + its.length : got + '/' + its.length, '<div class="muted small" style="margin-bottom:10px">' + esc(c.what) + (done ? '' : ' · complete the set for a bonus chest') + '</div><div class="collgrid">' +
         its.map(function (it) {
-          var mine = o[it.id], on = mine && (eq[c.slot] ? eq[c.slot] === it.id : it.def);
+          var mine = o[it.id], on = isOn(it);
           return '<button class="citem' + (mine ? '' : ' locked') + (on ? ' on' : '') + '" data-item="' + esc(it.id) + '">' + preview(it) + '<span class="cname">' + esc(it.name) + '</span>' + (on ? '<span class="cbadge">' + ic('check', 11) + '</span>' : mine ? '' : '<span class="cbadge lock">' + ic('lock', 11) + '</span>') + '</button>';
-        }).join('') + '</div></div>';
-    });
-    html += '<div class="muted small" style="margin:14px 4px 0">Chests come from every 10 lessons, each unit crown, every 7-day streak, every 5 flawless lessons, league promotions, daily quests, mastery levels, welcome-back sessions and finished sets. A duplicate becomes ' + DUPE + ' shards; ' + PRICE + ' shards buy any locked item.</div>';
+        }).join('') + '</div>');
+    }).join(''));
+    html += h.lines(h.fold('coll.where', 'info', 'Where chests come from', '', '<div class="muted small">Every chest holds one thing. Chests come from every 10 lessons, each unit crown, every 7-day streak, every 5 flawless lessons, league promotions, daily quests, mastery levels, welcome-back sessions and finished sets. A duplicate becomes ' + DUPE + ' shards; ' + PRICE + ' shards buy any locked item.</div>'));
     return html;
   };
   BIND.collection = function (v) {
@@ -311,13 +313,14 @@
   };
 
   /* ================= Today cards + title ================= */
+  /** [the double-points card while it runs, the line for waiting chests] */
   F.todayCards = function () {
     if (!fun().chestInit || !fun().chestInit29) checkChests(true);
     applyShields();
-    var c = chests(), html = '', left = F.boostLeft();
-    if (c.pending) html += '<div class="glass card tap chestcard" data-act="chest"><div class="chestmini">' + chestSvg() + '</div><div class="grow"><div style="font-weight:700">' + (c.pending > 1 ? c.pending + ' reward chests' : 'Reward chest') + ' ready</div><div class="muted small">Tap to open · ' + (ITEMS.length - ITEMS.filter(function (x) { return owned()[x.id]; }).length) + ' things left to collect</div></div>' + ic('chev', 18).replace('<svg', '<svg class="chevr"') + '</div>';
+    var c = chests(), html = '', row = '', left = F.boostLeft();
+    if (c.pending) row = h.line('gift', 'Reward chest' + (c.pending > 1 ? 's' : ''), c.pending, { attr: 'data-act="chest"' });
     if (left) html += '<div class="glass card boostcard"><span class="pv boostpv"><b>2×</b></span><div class="grow"><div style="font-weight:700">Double points</div><div class="muted small">' + Math.ceil(left / 60000) + ' min left · right answers and lessons count twice</div></div></div>';
-    return html;
+    return [html, row];
   };
   var todayView = VIEWS.today;
   VIEWS.today = function () {
@@ -328,15 +331,14 @@
   };
 
   /* ================= Settings: sound & celebration ================= */
-  var settingsView = VIEWS.settings;
-  VIEWS.settings = function () {
-    var html = settingsView.apply(this, arguments), s = st().settings;
-    var card = '<div class="kicker">Sound & celebration</div><div class="glass card">' +
-      '<div class="set"><div class="t"><div>Sounds</div><div>Soft chimes for answers and finished lessons</div></div><button class="toggle' + (s.sounds ? ' on' : '') + '" role="switch" aria-checked="' + !!s.sounds + '" data-tog="sounds" aria-label="Sounds"></button></div>' +
-      (s.sounds ? '<div class="set"><div class="t"><div>Volume</div></div><div class="seg">' + [[0.5, 'Soft'], [1, 'Normal']].map(function (v) { return '<button data-set="soundLevel" data-v="' + v[0] + '" class="' + ((s.soundLevel || 0.5) === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div></div>' : '') +
-      '<button class="set" style="width:100%;text-align:left" data-go="collection">' + ic('gift', 22).replace('flex:none', 'flex:none;color:var(--text2)') + '<div class="t"><div>Collection</div><div>Skies, map trails, bubbles, flames, celebrations, sounds, icons and titles · ' + ITEMS.filter(function (x) { return owned()[x.id]; }).length + ' of ' + ITEMS.length + '</div></div></button></div>';
-    var at = html.indexOf('<div class="kicker">Goals');
-    return at < 0 ? html + card : html.slice(0, at) + card + html.slice(at);
+  F.settingLines = function () {
+    var s = st().settings;
+    return {
+      val: s.sounds ? (s.soundLevel || 0.5) === 1 ? 'Normal' : 'Soft' : 'Off',
+      sound: '<div class="set"><div class="t"><div>Sounds</div></div><button class="toggle' + (s.sounds ? ' on' : '') + '" role="switch" aria-checked="' + !!s.sounds + '" data-tog="sounds" aria-label="Sounds"></button></div>' +
+        (s.sounds ? '<div class="set"><div class="t"><div>Volume</div></div><div class="seg">' + [[0.5, 'Soft'], [1, 'Normal']].map(function (v) { return '<button data-set="soundLevel" data-v="' + v[0] + '" class="' + ((s.soundLevel || 0.5) === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div></div>' : ''),
+      collection: h.line('gift', 'Collection', ITEMS.filter(function (x) { return owned()[x.id]; }).length + ' of ' + ITEMS.length, { attr: 'data-go="collection"' })
+    };
   };
 
   applyLook();

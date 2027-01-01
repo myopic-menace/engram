@@ -80,7 +80,7 @@ def unfinished_or_missing_cards_are_not_due(pg):
     pg.wait_for_timeout(1200)  # numbers count up
     assert pg.evaluate('d => Engram.dueCount(d)', d) == 1
     assert pg.inner_text('#view .ring .val') == '1'
-    assert pg.locator('#view .statgrid b').nth(1).inner_text() == '1', 'in memory counts cards that are never shown'
+    assert pg.locator('#view [data-stat="in memory"] .v').inner_text() == '1', 'in memory counts cards that are never shown'
 
 
 @check
@@ -89,8 +89,8 @@ def by_course_leaves_out_archived_and_removed(pg):
       const L = Engram.courses(), ids = c => L[c].units[0].lessons[0].id;
       add(a + '|' + ids(a) + '|x1'); add(a + '|' + ids(a) + '|x2', { suspended: true, removed: t }); add(b + '|' + ids(b) + '|y1'); S.meta[b].archived = true; Engram.go('review'); }''', [BIO, CALC])
     pg.wait_for_timeout(300)
-    assert pg.locator('#view .statgrid b').nth(1).inner_text() == '1'
-    assert pg.locator('#view .rowlist [data-review]').count() == 0
+    assert pg.locator('#view [data-stat="in memory"] .v').inner_text() == '1'
+    assert pg.locator('#view .bycourse').count() == 0
 
 
 @check
@@ -407,6 +407,7 @@ def undo_brings_back_the_place_in_a_lesson(pg):
 @check
 def course_numbers_leave_out_what_is_gone(pg):
     review(pg, 2, start=False); pg.evaluate("c => { Engram.state().srs[c + '|gone-lesson|x'] = { due: Engram.today(), new: 1 }; Engram.go('course', c); }", CALC); pg.wait_for_timeout(500)
+    pg.click('#view [data-fold="course.stats"]')
     assert pg.locator('#view .cstats > div', has_text='in memory').locator('b').inner_text() == '2'
 
 
@@ -583,6 +584,32 @@ def run(name):
         return name, str(e).split('\n')[0][:300] or type(e).__name__
     finally:
         srv.terminate(); srv.wait()
+
+
+@check
+def folded_lines_open_and_stay_open(pg):
+    def words(): return pg.inner_text('#view')
+    pg.evaluate("c => { const S = Engram.state(), u = Engram.courses()[c].units[0]; S.progress[c] = {}; u.lessons.forEach(l => S.progress[c][l.id] = { done: 1, best: 1, runs: 1 }); S.folders.push({ id: 'f1', name: 'Shelf', open: false }); S.meta[c].folder = 'f1'; Engram.go('settings'); }", BIO); pg.wait_for_timeout(300)
+    assert 'Daily lessons' not in words(); pg.click('[data-fold="set.goals"]'); pg.click('[data-set=dailyLessons][data-v="3"]'); pg.wait_for_timeout(500)
+    assert 'Daily lessons' in words() and '3 lessons' in words(), 'a setting closed its own line'
+    for name, has in (('look', 'Lesson text size'), ('sound', 'Haptics'), ('memory', 'Timing made for you'), ('remind', 'Daily reminder'), ('checkpoints', 'Every few screens'), ('fixes', 'Removed cards'), ('backup', 'Restore backup'), ('about', 'Diagnostics')):
+        assert has not in words(), has; pg.click('[data-fold="set.%s"]' % name); assert has in words(), has
+    pg.evaluate("Engram.go('stats')"); pg.wait_for_timeout(300); pg.click('[data-fold="stats.all"]'); assert 'Peak days' in words() and 'Time learning' in words()
+    pg.evaluate("Engram.go('library')"); pg.wait_for_timeout(300); assert not pg.locator('#view [data-fmenu=f1]').count() and not pg.locator('#view [data-course="%s"]' % BIO).count()
+    pg.click('#view [data-toggle=f1]'); pg.wait_for_timeout(300); assert pg.locator('#view [data-fmenu=f1]').count() == 1; pg.click('#view [data-course="%s"]' % BIO); pg.wait_for_timeout(400)
+    first = pg.evaluate("c => Engram.courses()[c].units[0].lessons[0].title", BIO)
+    assert first not in words(), 'a finished part is not folded'; pg.click('#view .unit.won'); pg.wait_for_timeout(300)
+    assert first in words() and pg.locator('#view .wonunits svg.trail').count() == 1, 'its map is not drawn'
+    pg.click('#view .wonunits [data-crown]'); pg.wait_for_timeout(300); assert 'Crown earned' in pg.inner_text('.sheet.on') or 'CROWN EARNED' in pg.inner_text('.sheet.on')
+
+
+@check
+def one_button_looks_back_and_flags(pg):
+    pg.evaluate("c => Engram.Player.startLesson(c, Engram.courses()[c].units[0].lessons[0].id, { fresh: true })", BIO); pg.wait_for_timeout(700)
+    pg.evaluate("() => { const c = Engram.Player._cur(), n = c.queue.findIndex((e, i) => i && e.src && e.src.type === 'choice'); c.index = c.maxIndex = n; Engram.Player.rerender(); }"); pg.wait_for_timeout(400)
+    assert not pg.locator('#player .opt .key').first.is_visible(), 'numbers beside the answers on a phone'
+    pg.click('#player [data-flag]'); pg.click('.sheet.on .mopt:has-text("Look back")'); pg.wait_for_timeout(500); assert pg.locator('.sheet.on .lbitem').count() > 0
+    pg.evaluate('Engram.ui.closeSheet()'); pg.wait_for_timeout(500); pg.click('#player [data-flag]'); pg.click('.sheet.on .mopt:has-text("Flag")'); pg.wait_for_timeout(300); assert pg.locator('.sheet.on [data-a=ok]').count() == 1
 
 
 if __name__ == '__main__':

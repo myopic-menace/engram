@@ -24,7 +24,7 @@
   ['pointermove', 'pointerdown'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType === 'mouse') mouse(true); else if (e.pointerType === 'touch') mouse(false); }, { capture: true, passive: true }); });
   /** Someone with a mouse or a keyboard: Settings then shows the list of keys. */
   E.atDesk = function () { return html.classList.contains('mouse') || typed; };
-  var typed = false;
+  var typed = false; // set by a real keyboard; the numbers beside answers show then too
 
   /* A row that runs off the side is pulled along with the mouse, as a finger does. */
   function sideways(n) { for (; n && n !== document.body && n.nodeType === 1; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return n; return null; }
@@ -84,7 +84,7 @@
   }
   document.addEventListener('keydown', function (e) {
     if (!E.state()) return;
-    if (e.key && e.key !== 'Unidentified' && e.key.length > 1 && !/^(Enter|Backspace|GoBack|Process)$/.test(e.key)) typed = true; // a key no on-screen keyboard has
+    if (e.key && e.key !== 'Unidentified' && e.key.length > 1 && !/^(Enter|Backspace|GoBack|Process)$/.test(e.key)) { typed = true; html.classList.add('typed'); } // a key no on-screen keyboard has
     if (e.defaultPrevented || e.metaKey || e.isComposing) return;
     var a = document.activeElement, typing = a && a.matches('input:not([type=range]), textarea, select, [contenteditable]'), sheets = document.querySelectorAll('.sheet.on');
     if (sheets.length) { inSheet(e, sheets[sheets.length - 1], typing); return; }

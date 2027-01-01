@@ -197,18 +197,15 @@
     var bg = color === 'aurora' ? 'linear-gradient(135deg,' + PAL.teal + ',' + PAL.peri + ' 45%,' + PAL.violet + ' 70%,' + PAL.rose + ')' : 'linear-gradient(150deg,' + color + ', color-mix(in srgb,' + color + ' 55%, #364564))';
     return '<span class="gem" style="width:' + px + 'px;height:' + px + 'px;background:' + bg + '">' + ic('trophy', Math.round(px * 0.5)) + '</span>';
   }
-  function leagueCard(compact) {
-    var x = lg(), DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][x.day];
-    if (compact) {
-      var need = Math.max(0, x.target - x.now);
-      return '<div class="glass card tap leaguemini" data-go="stats">' + gem(x.divColor, 40) + '<div class="grow"><div style="font-weight:700">' + esc(x.divName) + ' division · ' + x.now + ' pts</div><div class="muted small">' +
-        (x.next ? (need ? need + ' more to beat last week and reach ' + esc(x.next) : 'Ahead of last week · on track for ' + esc(x.next)) : (need ? need + ' more to stay at the top' : 'Holding the top division')) + '</div></div>' + ic('chev', 18).replace('<svg', '<svg class="chevr"') + '</div>';
-    }
+  /** One line with the points; the race, the ladder and the past weeks open under it. */
+  F.leagueLine = function (id) { var x = lg(); return h.fold(id, 'trophy', esc(x.divName) + ' division', x.now + ' pts', leagueCard(x)); };
+  function leagueCard(x) {
+    var DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][x.day];
     var rows = [['You · this week', x.now, 'me']];
     if (x.last) rows.push(['Last week by ' + DAYN, x.last.pace, 'ghost', x.last.total]);
     if (x.best && (!x.last || x.best.total !== x.last.total)) rows.push(['Best week by ' + DAYN, x.best.pace, 'ghost best', x.best.total]);
     var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r[1], r[3] || 0); }).concat([x.target, 1]));
-    var html = '<div class="kicker">Your league</div><div class="glass card league"><div class="row" style="gap:14px">' + gem(x.divColor, 52) + '<div class="grow"><div style="font-weight:750;font-size:18px">' + esc(x.divName) + ' division</div><div class="muted small">' +
+    var html = '<div class="league"><div class="row" style="gap:14px">' + gem(x.divColor, 40) + '<div class="grow"><div class="muted small">' +
       (x.next ? 'Beat last week (' + (x.last ? x.last.total : 0) + ' pts) to move up to ' + esc(x.next) : 'The top. Beat last week to stay here.') + '</div></div></div>';
     html += '<div class="race">' + rows.map(function (r) {
       return '<div class="lane ' + r[2] + '"><div class="row small"><span class="grow">' + r[0] + '</span><b>' + r[1] + '</b>' + (r[3] != null ? '<span class="muted"> / ' + r[3] + '</span>' : '') + '</div><div class="track">' +
@@ -253,8 +250,8 @@
     }
     var pts = (lesson ? 20 : 0) + (cur.correct || 0) * 2 + (cur.kind === 'review' ? cur.answered || 0 : 0);
     if (pts) chips.push(['trophy', '+' + pts + ' league pts']);
-    var h2 = document.querySelector('#player .done-wrap h2 + p') || document.querySelector('#player .done-wrap h2');
-    if (h2 && chips.length) h2.insertAdjacentHTML('afterend', '<div class="donechips">' + chips.map(function (c, i) { return '<span class="dchip" style="animation-delay:' + (0.45 + i * 0.12).toFixed(2) + 's">' + ic(c[0], 15) + esc(c[1]) + '</span>'; }).join('') + '</div>');
+    var more = document.querySelector('#player .donemore');
+    if (more && chips.length) more.insertAdjacentHTML('afterbegin', '<div class="donechips">' + chips.map(function (c, i) { return '<span class="dchip" style="animation-delay:' + (0.45 + i * 0.12).toFixed(2) + 's">' + ic(c[0], 15) + esc(c[1]) + '</span>'; }).join('') + '</div>');
     setTimeout(function () { F.confetti(null, lesson ? (flawless ? 1.25 : 1) : 0.55); }, 180);
     E.save();
     setTimeout(function () { checkChests(false); }, 2200); // after any milestone toasts
@@ -304,27 +301,13 @@
     bindCourse.apply(this, arguments);
     requestAnimationFrame(function () { drawTrail(v); });
     setTimeout(function () { if (v.isConnected) drawTrail(v); }, 600);
+    v.addEventListener('fold', function (e) { if (e.detail) drawTrail(v); }); // a finished part that opens has its map drawn then
   };
   window.addEventListener('resize', function () { var v = document.querySelector('.view:not(.leave)'); if (v && v.querySelector('.path')) drawTrail(v); });
 
-  /* ================= Today: chest + league row ================= */
-  var todayView = VIEWS.today;
-  VIEWS.today = function () {
-    var html = todayView.apply(this, arguments);
-    if (!Object.keys(C()).length) return html;
-    var add = (F.todayCards ? F.todayCards() : '') + leagueCard(true);
-    var at = html.indexOf('<div class="kicker">This week');
-    return at < 0 ? html + add : html.slice(0, at) + add + html.slice(at);
-  };
+  /* ================= Today: last week's league result ================= */
   var todayBind = BIND.today;
   BIND.today = function () { var r = todayBind.apply(this, arguments); checkLeague(); return r; };
 
-  /* ================= Stats: league card ================= */
-  var statsView = VIEWS.stats;
-  VIEWS.stats = function () {
-    var html = statsView.apply(this, arguments), card = leagueCard(false), at = html.indexOf('<div class="kicker">');
-    return at < 0 ? html + card : html.slice(0, at) + card + html.slice(at);
-  };
-
-  F.SOUNDSETS = SOUNDSETS; F.CONFETTI = CONFETTI; F.weekOf = weekOf; F.dayKey = key; F.parseDay = parse; F.leagueCard = leagueCard; F.ic = ic; F.PAL = PAL; F.gem = gem;
+  F.SOUNDSETS = SOUNDSETS; F.CONFETTI = CONFETTI; F.weekOf = weekOf; F.dayKey = key; F.parseDay = parse; F.ic = ic; F.PAL = PAL; F.gem = gem;
 })();

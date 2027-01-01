@@ -61,7 +61,7 @@
     if (cur) leave();
     cur = session; session.openedAt = Date.now();
     var el = $('#player');
-    el.innerHTML = '<div class="ptop"><button class="iconbtn" data-x aria-label="Close">' + IC.close + '</button><button class="iconbtn" data-prev aria-label="Previous screen" style="visibility:hidden">' + IC.back + '</button><div class="bar"><i style="width:0"></i></div><div class="pcount muted small" style="width:44px;flex:none;text-align:right"></div><button class="iconbtn lookback" data-lb aria-label="Look back" style="visibility:hidden">' + IC.book + '</button><button class="iconbtn flagbtn" data-flag aria-label="Flag this question" style="visibility:hidden">' + IC.flag + '</button></div>' +
+    el.innerHTML = '<div class="ptop"><button class="iconbtn" data-x aria-label="Close">' + IC.close + '</button><button class="iconbtn" data-prev aria-label="Previous screen" style="visibility:hidden">' + IC.back + '</button><div class="bar"><i style="width:0"></i></div><div class="pcount muted small" style="width:44px;flex:none;text-align:right"></div><button class="iconbtn flagbtn" data-flag aria-label="Flag this question" style="visibility:hidden">' + IC.flag + '</button></div>' +
       '<div class="pbody"></div><div class="pfoot"><button class="btn primary" disabled>Check</button></div><div class="fb"></div>';
     if (session.accent) el.style.setProperty('--ca', E.safeAccent(session.accent)); else el.style.removeProperty('--ca'); // Duskfall: controls keep the one gradient
     clearTimeout(closeTimer); el.classList.remove('out');
@@ -69,14 +69,14 @@
     el.classList.add('on'); E.ui.inert();
     $('#tabs').classList.add('hide');
     $('[data-x]', el).onclick = function () { E.haptic('tap'); P.requestClose(); };
-    $('[data-lb]', el).onclick = function () { E.haptic('tap'); lookBack(); };
     $('[data-prev]', el).onclick = function () { E.haptic('tap'); if (P.stepBack()) return; if (canLookBack()) lookBack(); else P.undoLast(); };
     $('[data-flag]', el).onclick = function () {
       E.haptic('tap'); var en = cur && cur.queue[cur.index]; if (!en) return;
       if (cur.kind !== 'lesson' && en.srsKey && E.state().srs[en.srsKey]) { P.cardMenu(); return; } // reviews: the ⋯ menu
-      if (E.Flags) E.Flags.open(en, cur);
+      var flag = function () { if (E.Flags) E.Flags.open(en, cur); }, can = canDo(en);
+      if (can.look && can.flag) E.ui.menu('', [{ label: 'Look back', icon: 'book', go: lookBack }, { label: E.Flags && E.Flags.has(en) ? 'Flagged · change or remove the flag' : 'Flag this question', icon: 'flag', go: flag }]);
+      else if (can.look) lookBack(); else if (can.flag) flag();
     };
-    if (E.Decks && E.Decks.is(session.cid)) $('[data-lb]', el).style.display = 'none'; // a deck has no lesson to look back at: the bar gets the room
     var ot = $('#toast'); if (ot) ot.classList.remove('on'); // a message from the last screen doesn't follow into this one
     if (E.Milestones && E.Milestones.hush) E.Milestones.hush();
     session.lastTouch = Date.now();
@@ -215,6 +215,11 @@
       { label: 'Delete card', icon: 'trash', danger: true, go: function () { P.removeCurrent(false); } }
     ]);
   };
+  /** What the button at the top right offers on this screen. */
+  function canDo(en) {
+    if (cur.kind !== 'lesson' && en.srsKey && E.state().srs[en.srsKey]) return { menu: true };
+    return { look: earlierContent(en).length > 0, flag: !!en.card || !!en.step && isGraded(en.step) };
+  }
   P.rerender = function () { rerenderCurrent(); };
   function rerenderCurrent() {
     if (!cur) return;
@@ -400,14 +405,14 @@
       if (cur.snapNow && cur.snapNow.graded && cur.snapNow.index !== cur.index) cur.undo = cur.snapNow;
       cur.snapNow = snapshot(entry);
     }
-    $('#player [data-lb]').style.visibility = earlierContent(entry).length ? '' : 'hidden';
     var pv = $('#player [data-prev]'); pv.style.visibility = canStepBack() || canLookBack() || canUndo() ? '' : 'hidden';
     pv.setAttribute('aria-label', canStepBack() ? 'Previous screen' : canLookBack() ? 'Earlier in this lesson' : 'Undo last answer'); var wantUndo = !canStepBack() && canUndo(); if (pv.classList.contains('undo') !== wantUndo) { pv.classList.toggle('undo', wantUndo); pv.innerHTML = wantUndo ? IC.undo : IC.back; }
     var fl = $('#player [data-flag]'); if (fl) {
-      var menuMode = cur.kind !== 'lesson' && !!entry.srsKey && !!E.state().srs[entry.srsKey];
-      fl.style.visibility = menuMode || entry.card || (entry.step && isGraded(entry.step)) ? '' : 'hidden';
-      if (fl.dataset.mode !== (menuMode ? 'menu' : 'flag')) { fl.dataset.mode = menuMode ? 'menu' : 'flag'; fl.innerHTML = menuMode ? IC.more : IC.flag; fl.setAttribute('aria-label', menuMode ? 'Card options' : 'Flag this question'); }
-      fl.classList.toggle('on', !menuMode && !!(E.Flags && E.Flags.has(entry))); fl.classList.toggle('flagdot', menuMode && !!(E.Flags && E.Flags.has(entry)));
+      // one button: a menu when there is more than one thing behind it, else that thing itself
+      var can = canDo(entry), m = can.menu ? 'menu' : can.look && can.flag ? 'more' : can.look ? 'look' : 'flag', flagged = !!(E.Flags && E.Flags.has(entry));
+      fl.style.visibility = can.menu || can.look || can.flag ? '' : 'hidden';
+      if (fl.dataset.mode !== m) { fl.dataset.mode = m; fl.innerHTML = m === 'look' ? IC.book : m === 'flag' ? IC.flag : IC.more; fl.setAttribute('aria-label', { menu: 'Card options', more: 'Question options', look: 'Look back', flag: 'Flag this question' }[m]); }
+      fl.classList.toggle('on', m === 'flag' && flagged); fl.classList.toggle('flagdot', (m === 'menu' || m === 'more') && flagged);
     }
     var wrap = document.createElement('div'); wrap.className = 'step' + (cur.goingBack ? ' back' : '');
     cur.goingBack = false;
@@ -603,8 +608,9 @@
   function renderEntry(entry, wrap, body) {
     if (entry.card) return renderCard(entry, wrap);
     var s = entry.step, base = entry.base;
-    var label = s.label || (s.predict ? 'Take a guess' : TYPE_LABEL[s.type] || '');
-    if (entry.retry) label = 'Try again · ' + (TYPE_LABEL[s.type] || 'Review');
+    var kind = { choice: 1, truefalse: 1, input: 1 }[s.type] ? '' : TYPE_LABEL[s.type] || ''; // answers to pick and a box to type in speak for themselves
+    var label = s.label || (s.predict ? 'Take a guess' : kind);
+    if (entry.retry) label = 'Try again' + (kind ? ' · ' + kind : '');
     else if (cur.kind === 'review') label = 'Review · ' + entry.courseTitle;
     else if (cur.kind === 'practice') label = (cur.mastery ? 'Mastery' : cur.quick ? 'Quick practice' : 'Weak spot') + ' · ' + entry.courseTitle;
     var head = label ? '<div class="qtype">' + esc(label) + '</div>' : '';
@@ -1250,15 +1256,15 @@
   }
 
   /* ---------- Finish ---------- */
-  /** What comes after this, one tap away: the next lesson, the reviews still waiting, or the day's lesson. [label, go] or null. */
+  /** What comes after this, one tap away: the next lesson, the reviews still waiting, or the day's lesson. [label, go, its name] or null. */
   function goOn() {
     var cid = cur.cid, mode = cur.mode, S = E.state(), t;
-    if (cur.kind === 'lesson') { t = E.nextLesson(cid); return t && ['Next: ' + t.lesson.title, function () { P.startLesson(cid, t.lesson.id); }]; }
+    if (cur.kind === 'lesson') { t = E.nextLesson(cid); return t && ['Next lesson', function () { P.startLesson(cid, t.lesson.id); }, 'Next: ' + t.lesson.title]; }
     if (cur.kind !== 'review' || cur.quick || !cur.queue.length) return null;
     var more = E.dueCount(cid);
     if (more) return ['Review ' + Math.min(more, S.settings.reviewBatch) + ' more', function () { P.startReview(cid, mode); }];
     t = cid ? null : E.target();
-    return t && (E.day().lessons || 0) < S.settings.dailyLessons ? [(t.resume ? 'Resume: ' : 'Next: ') + t.lesson.title, function () { P.startLesson(t.cid, t.lesson.id); }] : null;
+    return t && (E.day().lessons || 0) < S.settings.dailyLessons ? [t.resume ? 'Resume lesson' : 'Next lesson', function () { P.startLesson(t.cid, t.lesson.id); }, (t.resume ? 'Resume: ' : 'Next: ') + t.lesson.title] : null;
   }
   function finish() {
     cur.finished = true;
@@ -1282,17 +1288,18 @@
     var sparks = '';
     var cols = ['#86DCCB', '#A8E4F2', '#BFD2FF', '#B3A4E8', '#EFA8C8'];
     for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, r = 70 + (i % 3) * 14; sparks += '<i style="background:' + cols[i % 5] + ';--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (0.15 + i * 0.012).toFixed(3) + 's"></i>'; }
-    var body = $('#player .pbody'); body.className = 'pbody'; body.style.paddingBottom = '';
+    var body = $('#player .pbody'), next = goOn(); body.className = 'pbody'; body.style.paddingBottom = '';
     body.innerHTML = '<div class="done-wrap step"><div class="burst">' + sparks + '<div class="core">' + IC.check + '</div></div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p>' +
-      '<div class="done-stats"><div class="glass"><b>' + Math.round(acc * 100) + '%</b><span>accuracy</span></div><div class="glass"><b>' + Math.max(1, Math.round(cur.ms / 60000)) + 'm</b><span>focused</span></div><div class="glass"><b>' + st + '</b><span>day streak</span></div></div>' +
-      '<div class="glass card" style="width:100%;max-width:420px;margin-top:12px;display:flex;align-items:center;gap:16px"><div class="ring" style="width:64px;height:64px;flex:none">' + E.ui.ring(sc.total / 100, 64, 7) + '<div class="val" style="font-size:18px">' + sc.total + '</div></div><div style="text-align:left"><div style="font-weight:700">Today\'s score · ' + L.tier(sc.total) + '</div><div class="muted small">' + (sc.total >= 100 ? 'Peak day. Outstanding.' : 'Keep going to raise it') + '</div></div></div></div>';
+      '<p class="donesum">' + (cur.answered ? Math.round(acc * 100) + '% right · ' : '') + Math.max(1, Math.round(cur.ms / 60000)) + ' min</p>' +
+      '<button class="btn ghost small" data-donemore aria-expanded="false">More</button><div class="donemore" hidden>' +
+      '<div class="qcard glass card">' + E.h.line('flameLine', 'Day streak', st) + E.h.line('stats', 'Today\'s score · ' + L.tier(sc.total), sc.total) + (next && next[2] ? '<div class="donenext">' + esc(next[2]) + '</div>' : '') + '</div></div></div>';
+    $('[data-donemore]', body).onclick = function () { var m = $('.donemore', body); m.hidden = false; this.remove(); E.haptic('tick'); m.scrollIntoView({ block: 'nearest', behavior: E.motionOff() ? 'auto' : 'smooth' }); };
     if (E.Decks && E.Decks.finished) E.Decks.finished(cur, body);
     $('#player .ptop .bar > i').style.width = '100%';
     $('#player .pcount').textContent = '';
-    $('#player [data-lb]').style.visibility = 'hidden'; var fl0 = $('#player [data-flag]'); if (fl0) fl0.style.visibility = 'hidden';
+    var fl0 = $('#player [data-flag]'); if (fl0) fl0.style.visibility = 'hidden'; $('#player [data-prev]').style.visibility = 'hidden';
     E.haptic('success');
     if (E.Fun) E.Fun.finished(cur, { prev: prevInfo, acc: acc });
-    var next = goOn();
     if (next) {
       footer(next[0], true, function () { close(); next[1](); });
       var extra = document.createElement('button'); extra.className = 'btn ghost'; extra.textContent = 'Done for now';

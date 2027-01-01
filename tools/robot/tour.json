@@ -9,8 +9,8 @@
     { "name": "Today", "steps": [] },
     { "name": "Library", "steps": ["Library"], "see": "New folder" },
     { "name": "Review", "steps": ["~^Review$"], "see": "caught up|weak spots" },
-    { "name": "Stats", "steps": ["Stats"], "see": "7-day avg" },
-    { "name": "Settings", "steps": ["Settings"], "see": "Reduce motion", "explore": 45 },
+    { "name": "Stats", "steps": ["Stats"], "see": "7-day av" },
+    { "name": "Settings", "steps": ["Settings", "~^Look\\b"], "see": "Reduce motion", "explore": 45 },
     { "name": "Lesson", "steps": ["Start lesson"], "explore": 60 },
     { "name": "Course", "steps": ["Library", "Biology"], "see": "Notebook" },
     { "name": "Notebook", "steps": ["Library", "Biology", "Notebook"] },
@@ -18,9 +18,9 @@
     { "name": "Two players", "steps": ["Library", "Biology", "Course options", "Two players"], "see": "Questions from", "explore": 8 },
     { "name": "Collection", "steps": ["Settings", "Collection"], "see": "Skies|Bubbles" },
     { "name": "Reward chest", "steps": ["Reward chest"] },
-    { "name": "Voices", "steps": ["Settings", "Voices for language courses"], "explore": 6 },
-    { "name": "Flagged questions", "steps": ["Settings", "Flagged questions"], "explore": 4 },
-    { "name": "Removed cards", "steps": ["Settings", "Removed cards"], "explore": 4 },
-    { "name": "Diagnostics", "steps": ["Settings", "Diagnostics"], "explore": 6 }
+    { "name": "Voices", "steps": ["Settings", "~^Course fixes", "Voices for language courses"], "explore": 6 },
+    { "name": "Flagged questions", "steps": ["Settings", "~^Course fixes", "Flagged questions"], "explore": 4 },
+    { "name": "Removed cards", "steps": ["Settings", "~^Course fixes", "Removed cards"], "explore": 4 },
+    { "name": "Diagnostics", "steps": ["Settings", "~^About", "Diagnostics"], "explore": 6 }
   ]
 }
