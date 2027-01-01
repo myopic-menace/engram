@@ -498,6 +498,9 @@
     var body = t.nextElementSibling, on = body.hidden; opened[t.dataset.fold] = on;
     body.hidden = !on; t.setAttribute('aria-expanded', on); haptic('tick'); placeSegs(body, true);
     t.dispatchEvent(new CustomEvent('fold', { bubbles: true, detail: on }));
+    var v = on && t.closest('#view'); if (!v) return; // opened low on the screen: what came out moves up into sight, its line stays on top
+    var tabs = $('#tabs'), bar = tabs.getBoundingClientRect(), box = v.getBoundingClientRect(), end = bar.height && bar.top > box.top + box.height / 2 ? bar.top : box.bottom;
+    var by = Math.min(body.getBoundingClientRect().bottom + 12 - end, t.getBoundingClientRect().top - box.top - 12); if (by > 0) v.scrollBy({ top: by, behavior: motionOff() ? 'auto' : 'smooth' });
   });
   /** A card of such lines. */
   function lines(h, cls) { return '<div class="glass card qcard' + (cls ? ' ' + cls : '') + '">' + h + '</div>'; }

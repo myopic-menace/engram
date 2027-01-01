@@ -594,6 +594,7 @@ def folded_lines_open_and_stay_open(pg):
     assert 'Daily lessons' in words() and '3 lessons' in words(), 'a setting closed its own line'
     for name, has in (('look', 'Lesson text size'), ('sound', 'Haptics'), ('memory', 'Timing made for you'), ('remind', 'Daily reminder'), ('checkpoints', 'Every few screens'), ('fixes', 'Removed cards'), ('backup', 'Restore backup'), ('about', 'Diagnostics')):
         assert has not in words(), has; pg.click('[data-fold="set.%s"]' % name); assert has in words(), has
+    pg.wait_for_timeout(700); low = pg.evaluate("document.querySelector('[data-act=diag]').getBoundingClientRect().bottom - document.querySelector('#tabs').getBoundingClientRect().top"); assert low <= 0, 'what opened last is behind the tab bar'
     pg.evaluate("Engram.go('stats')"); pg.wait_for_timeout(300); pg.click('[data-fold="stats.all"]'); assert 'Peak days' in words() and 'Time learning' in words()
     pg.evaluate("Engram.go('library')"); pg.wait_for_timeout(300); assert not pg.locator('#view [data-fmenu=f1]').count() and not pg.locator('#view [data-course="%s"]' % BIO).count()
     pg.click('#view [data-toggle=f1]'); pg.wait_for_timeout(300); assert pg.locator('#view [data-fmenu=f1]').count() == 1; pg.click('#view [data-course="%s"]' % BIO); pg.wait_for_timeout(400)
